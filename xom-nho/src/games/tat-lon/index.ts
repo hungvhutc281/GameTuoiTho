@@ -1,0 +1,134 @@
+import { sfx } from '../../audio.ts';
+import type { Ctx } from '../../art/figures.ts';
+import { play, type Game, type Info, type Stage } from '../../engine/shell.ts';
+import { clamp, pick } from '../../engine/util.ts';
+import { MAX_ANGLE, MIN_POWER, TatLon, type GameEvent } from './logic.ts';
+import { View, type Aim } from './view.ts';
+
+const LINES = {
+  hello: ['Ném đi, tui canh lon cho!', 'Trúng được mới lạ nha!'],
+  hit: ['Ui da, cái lon tui!', 'Hên thôi nha!', 'Trời, trúng nữa hả?'],
+  miss: ['Trật lất rồi!', 'Ném gì kỳ vậy?', 'Hụt rồi nha!'],
+  near: ['Xém trúng!', 'Hú hồn cái lon!'],
+  caught: ['Bắt được rồi nha!', 'Chạy chậm quá!'],
+  home: ['Nhanh dữ vậy!', 'Lần sau biết tay tui!', 'Thua keo này thôi!'],
+} as const;
+
+export function create(s: Stage): Game {
+  const game = new TatLon();
+  game.skip = [0, 4, 9, 15][s.level] ?? 0;
+  const view = new View(s);
+  const aim: Aim = { active: false, angle: 0, power: 0 };
+  let holding = false, armed = false, startX = 0, startY = 0, step = 0, thrown = !s.fresh, hand = 0;
+  view.say(pick(LINES.hello), 2.4);
+
+  const readAim = (x: number, y: number) => {
+    let dx = startX - x, dy = y - startY; // kéo xuống dưới là ném lên trên
+    if (dy < 0) { dx = -dx; dy = -dy; }   // người quen vuốt lên vẫn ném đúng hướng
+    aim.power = Math.min(1, Math.hypot(dx, dy) / view.pull);
+    aim.angle = clamp(Math.atan2(dx, Math.max(dy, 1)), -MAX_ANGLE, MAX_ANGLE);
+  };
+
+  const onEvent = (e: GameEvent) => {
+    const { dep, can, bi } = game;
+    switch (e.type) {
+      case 'throw': sfx.throw(e.power); break;
+      case 'bounce':
+        if (e.what === 'can') sfx.canBounce(e.force); else sfx.slap(e.force);
+        view.puff(e.what === 'can' ? can.x : dep.x, e.what === 'can' ? can.z : dep.z, 4, e.force);
+        break;
+      case 'hit':
+        sfx.keng(e.force);
+        s.shake(0.2 + e.force * 0.15);
+        navigator.vibrate?.(35);
+        view.puff(can.x, can.z, 9, 0.5 + e.force);
+        view.float(e.double ? 'KENG! X2' : 'KENG!', can.x, 2.2, can.z, '#ffd23f', 38);
+        view.float(`+${e.points}`, can.x + 0.9, 1.2, can.z);
+        view.say(pick(LINES.hit), 1.5);
+        break;
+      case 'ring': view.float(`Văng xa +${e.points}`, game.homeX - 1.5, 0.9, game.homeZ, '#b9f07c', 19, 0.9); break;
+      case 'run': if (game.runner.on) view.float('Coi chừng gà!', 0, 2.4, game.runner.z, '#ffb0a0', 20, 1.4); break;
+      case 'pickup': sfx.pickup(); view.float('Về lẹ!', bi.x, 2.6, bi.z, '#fff', 24, 0.8); break;
+      case 'home':
+        if (e.close) { sfx.close(); view.float(`Hú hồn! +${e.points}`, 0, 1.9, 0.6, '#ffd23f', 30, 1.2); } else sfx.home();
+        view.say(pick(LINES.home), 1.3);
+        break;
+      case 'miss':
+        sfx.miss();
+        view.float(e.near ? 'Xém trúng!' : 'Trượt rồi!', 0, 2, game.homeZ, '#ffb0a0', 28);
+        view.say(pick(e.near ? LINES.near : LINES.miss), 1.4);
+        s.lives(game.lives);
+        break;
+      case 'caught':
+        sfx.caught();
+        navigator.vibrate?.([40, 40, 70]);
+        view.float('Bị bắt!', bi.x, 2.7, bi.z, '#ffb0a0', 32, 1.3);
+        view.say(pick(LINES.caught), 1.5);
+        s.lives(game.lives);
+        break;
+      case 'chicken': {
+        const at = e.reason === 'dep' ? game.blocker : bi;
+        sfx.cluck();
+        view.float(e.reason === 'dep' ? 'Trúng gà! Ném lại' : 'Vấp gà!', at.x, 1.8, at.z, '#ffd23f');
+        break;
+      }
+      case 'over':
+        s.finish(game.hits, `${game.score} điểm`, 0);
+        break;
+    }
+    s.stat(0, game.hits);
+    s.stat(1, game.score);
+  };
+
+  const pull = (c: Ctx, dt: number) => { // vòng tròn chỉ cách kéo cho người mới
+    hand = (hand + dt / 1.7) % 1;
+    const k = clamp((hand - 0.18) / 0.5, 0, 1);
+    c.globalAlpha = hand < 0.18 ? hand / 0.18 : hand > 0.7 ? Math.max(0, 1 - (hand - 0.7) / 0.14) : 1;
+    c.strokeStyle = '#fff'; c.lineWidth = 4; c.fillStyle = 'rgba(255,255,255,.35)';
+    c.beginPath(); c.arc(s.w / 2, s.h * 0.82 + k * 76, 16, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.globalAlpha = 1;
+  };
+
+  return {
+    layout: () => view.layout(),
+    paint: (c) => view.paint(c),
+    frame(dt, c) {
+      const running = game.phase === 'run', hold = running && holding;
+      if (hold && game.bi.speed > 2 && (step += dt) > 0.17) { step = 0; sfx.step(); view.puff(game.bi.x, game.bi.z, 1, 0.1); }
+      game.update(dt, hold);
+      game.drain(onEvent);
+      if (game.phase !== 'aim') aim.active = false;
+      if (game.phase === 'aim') {
+        s.prompt(aim.active && !thrown ? (aim.power >= MIN_POWER ? 'Thả tay để ném' : 'Kéo thêm chút nữa')
+          : !thrown ? 'Kéo dép xuống rồi thả' : game.wind ? (game.wind > 0 ? 'Gió thổi sang phải →' : '← Gió thổi sang trái') : '');
+      } else if (running) s.prompt(game.bi.stumble > 0 ? 'Vấp rồi!' : hold ? '' : game.bi.back ? 'Giữ để chạy về vạch!' : 'Giữ màn hình để chạy!', true);
+      else if (game.phase !== 'over') s.prompt('');
+      view.draw(c, game, aim, dt);
+      if (game.phase === 'aim' && !aim.active && !thrown) pull(c, dt);
+    },
+    down(x, y) {
+      holding = true;
+      startX = x; startY = y;
+      armed = game.phase !== 'run';
+      if (armed && game.phase === 'aim') { aim.active = true; aim.power = aim.angle = 0; }
+    },
+    move(x, y) {
+      if (!armed || game.phase !== 'aim') return;
+      if (!aim.active) { aim.active = true; startX = x; startY = y; }
+      readAim(x, y);
+    },
+    up(_x, _y, ok) {
+      holding = false;
+      if (aim.active && ok && game.throwDep(aim.angle, aim.power)) thrown = true;
+      aim.active = false;
+    },
+    space(d) { holding = d; },
+  };
+}
+
+export const info: Info = {
+  id: 'tat-lon', stats: ['lon', 'điểm'], lives: 3, lead: 'Tui tạt trúng', unit: 'lon',
+  goals: [8, 12, 12, 14], goalText: (n, l) => `Tạt trúng ${n} lon${['', '', ', tay rung hơn, Tèo đuổi gấp', ', tay rung mạnh, Tèo đuổi sát'][l]}`,
+  titles: ['Lính mới xóm Tèo', 'Dân tạt lon', 'Tay ném có nghề', 'Cao thủ sân đình', 'Vua tạt lon của xóm'],
+};
+export const mount = (root: HTMLElement) => play(root, info, create);

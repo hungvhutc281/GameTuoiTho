@@ -1,0 +1,7 @@
+{
+  // Đưa thư mục dist lên Cloudflare Workers (tệp tĩnh, không giới hạn lượt xem).
+  "name": "xom-nho",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./dist" },
+  "workers_dev": true
+}

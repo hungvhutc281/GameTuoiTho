@@ -1,0 +1,55 @@
+import { BANNER } from '../art/banners.ts';
+import { ICON, KEEP, toyIcon } from '../art/icons.ts';
+import { tinBox } from '../art/scenery.ts';
+import { CHUYEN, DANH_MUC, DO, KHU, KY_VAT, MUC, linkOf, monOf, type Mon, type Part } from '../content.ts';
+import { hasKeep, save, tally, wonAny } from '../store.ts';
+import { backIcon, paintInto, pips, topbar } from '../ui.ts';
+
+/** Các chặng của dòng lịch sử, `den` là năm cuối của chặng. */
+const CHANG: [ten: string, den: number][] = [['Thuở dựng nước', 0], ['Nghìn năm giành lại nước', 937], ['Nước nhà độc lập', 1900], ['Thời ông bà, cha mẹ', 1999], ['Bây giờ', 9999]];
+
+const card = (part: Part, m: Mon) => `<li><a class="mon" href="${linkOf(part, m.id)}"><canvas data-icon="${m.id}" aria-hidden="true"></canvas><b>${m.ten}</b><small>${m.note}</small>${pips(part, m.id)}</a></li>`;
+
+function timeline() {
+  let from = -9999;
+  return CHANG.map(([ten, den]) => {
+    const list = CHUYEN.filter((m) => m.nam > from && m.nam <= den); from = den;
+    return `<h2>${ten}</h2><ol class="timeline">${list.map((m) => `<li><a class="row" href="${linkOf('chuyen', m.id)}"><img src="./img/chuyen/${m.id}.webp" alt="" width="96" height="66" loading="lazy" decoding="async"><span><b>${m.ten}</b><small>${m.note}</small>${pips('chuyen', m.id)}</span></a></li>`).join('')}</ol>`;
+  }).join('');
+}
+
+export function list(root: HTMLElement, part: Part) {
+  const k = KHU[part];
+  root.innerHTML = `
+    <main class="page">
+      <header class="banner"><canvas data-banner aria-hidden="true"></canvas><a class="round" href="#/" aria-label="Về xóm">${backIcon}</a><div><h1>${k.loai}</h1><p>${k.ten}</p></div></header>
+      <p class="lead">${k.loi}</p>
+      ${part === 'chuyen' ? timeline() : `<ul class="mons">${DANH_MUC[part].map((m) => card(part, m)).join('')}</ul>`}
+    </main>`;
+  const offs = [paintInto(root.querySelector('[data-banner]')!, BANNER[part])];
+  root.querySelectorAll<HTMLCanvasElement>('[data-icon]').forEach((el) => offs.push(paintInto(el, part === 'lam' ? toyIcon(el.dataset.icon!) : ICON[el.dataset.icon!])));
+  return () => offs.forEach((f) => f());
+}
+
+export function box(root: HTMLElement) {
+  const got = KY_VAT.filter(hasKeep).length, real = DO.filter((d) => save.madeForReal[d.id]);
+  const rows = MUC.map((m, i) => ({ m, i, ...tally(i) }));
+  root.innerHTML = `
+    <main class="page">
+      ${topbar('Hộp thiếc của ông')}
+      <canvas class="tin" aria-hidden="true"></canvas>
+      <p class="lead">Mỗi kỷ vật cần thắng một trò chơi, một món đồ chơi và một chuyện, mức nào cũng được. ${got ? `Bạn đang có ${got}/${KY_VAT.length}.` : ''}</p>
+      <ul class="keeps">
+        ${KY_VAT.map((k, i) => `<li class="${hasKeep(k) ? 'got' : ''}"><canvas data-keep="${i}" aria-hidden="true"></canvas><b>${k.ten}</b>
+          ${(['choi', 'lam', 'chuyen'] as const).map((p) => `<a href="${linkOf(p, k[p])}" class="${wonAny(p, k[p]) ? 'ok' : ''}">${monOf(p, k[p])!.ten}${wonAny(p, k[p]) ? '<span class="sr">, đã thắng</span>' : ''}</a>`).join('')}</li>`).join('')}
+      </ul>
+      <h2>Sổ ghi điểm</h2>
+      <table class="book"><thead><tr><th>Mức</th><th>Đã chơi</th><th>Thắng</th><th>Tỷ lệ</th></tr></thead>
+        <tbody>${rows.map((r) => `<tr><th><span class="muc${r.i}">${r.m}</span></th><td>${r.tries}</td><td>${r.wins}</td><td>${r.tries ? `${Math.round((r.wins / r.tries) * 100)}%` : '…'}</td></tr>`).join('')}</tbody></table>
+      <p class="note">Mức Siêu khó được canh để khoảng 100 ván mới thắng 15 ván. Thắng được là giỏi thật đó!</p>
+      ${real.length ? `<p class="stamp">Đã làm thật: ${real.map((d) => d.ten.toLowerCase()).join(', ')}!</p>` : ''}
+    </main>`;
+  const offs = [paintInto(root.querySelector('.tin')!, (c, w, h) => { c.clearRect(0, 0, w, h); const s = Math.min(w * 0.6, h * 0.92); tinBox(c, w / 2, h - s * 0.13 - 4, s, true); })];
+  root.querySelectorAll<HTMLCanvasElement>('[data-keep]').forEach((el) => offs.push(paintInto(el, KEEP[Number(el.dataset.keep)])));
+  return () => offs.forEach((f) => f());
+}
