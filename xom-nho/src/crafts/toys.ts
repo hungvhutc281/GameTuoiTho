@@ -1,8 +1,9 @@
-// Mười món đồ chơi: các bước làm trên máy, hình vẽ từng bước và cách làm thật ở nhà.
+// Các món đồ chơi: các bước làm trên máy, hình vẽ từng bước và cách làm thật ở nhà.
 import { INK, star, type Ctx } from '../art/figures.ts';
 import { lantern } from '../art/que.ts';
 import { poly } from '../art/scenery.ts';
 import { arc, type Toy } from './game.ts';
+import { TOYS_MOI } from './toys-moi.ts';
 
 type XY = [number, number];
 const TAU = Math.PI * 2, LW = 0.016;
@@ -318,4 +319,5 @@ export const TOYS: Toy[] = [
     safe: 'Vót nhẵn que tre để không xước tay. Dùng đèn điện, không dùng nến.',
     why: 'Năm que chống đẩy hai ngôi sao ra xa nhau, tạo khoảng rỗng để đặt đèn. Giấy bóng kính cho ánh sáng đi qua và nhuộm thành màu.',
   },
+  ...TOYS_MOI,
 ];

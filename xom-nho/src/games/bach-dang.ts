@@ -1,5 +1,5 @@
 // Con nước Bạch Đằng: cắm cọc lúc nước ròng, nhử thuyền lúc nước lên, thúc trống lúc nước rút.
-import { sfx } from '../audio.ts';
+import { phat, sfx } from '../audio.ts';
 import { INK, type Ctx } from '../art/figures.ts';
 import { drum, lightBoat, reed, warship } from '../art/props.ts';
 import { bamboo, seeded } from '../art/scenery.ts';
@@ -43,7 +43,7 @@ export function create(s: Stage): Game {
     if (x < s.w * 0.1 || x > s.w * 0.9 || y < zone.a || y > zone.b) { sfx.tick(); return; }
     if (stakes.some((k) => Math.hypot(k.x - x, k.y - y) < 24 * u)) { sfx.tick(); s.float('Sát quá', x, y - 14, '#ffe0b0', 17, 0.6); return; }
     stakes.push({ x, y, t: 0, used: false });
-    sfx.slap(0.7); s.puff(x, y, 4, 5, '#8a6c48'); s.stat(1, STAKES - stakes.length);
+    if (!phat('gay', { to: 0.85, cao: -4 })) sfx.slap(0.7); phat('nuoc', { to: 0.3, tre: 0.07 }); s.puff(x, y, 4, 5, '#8a6c48'); s.stat(1, STAKES - stakes.length);
   };
 
   const flee = () => { // chia thuyền theo luồng rồi xem cọc nào giữ được thuyền nào
@@ -108,10 +108,10 @@ export function create(s: Stage): Game {
         left++;
         if (t < p.delay + 0.5) continue;
         p.y -= s.h * 0.17 * dt; p.x += (laneX(p.lane, p.y) - p.x) * Math.min(1, dt * 6);
-        if (p.stake && p.y <= p.stake.y + 6 * u) { p.stuck = true; stuck++; s.stat(0, stuck); sfx.creak(); sfx.slap(0.8); s.shake(0.12); s.puff(p.x, p.y, 7, 5, '#e6f2ef'); s.float('Mắc cọc!', p.x, p.y - 34 * u, '#ffd23f', 20, 0.9); }
+        if (p.stake && p.y <= p.stake.y + 6 * u) { p.stuck = true; stuck++; s.stat(0, stuck); if (!phat('dut', { cao: -5 })) sfx.slap(0.8); phat('nuoc', { to: 0.7, tre: 0.08 }); s.shake(0.12); s.puff(p.x, p.y, 7, 5, '#e6f2ef'); s.float('Mắc cọc!', p.x, p.y - 34 * u, '#ffd23f', 20, 0.9); }
         else if (p.y < -40 * u) p.gone = true;
       }
-      if (!left) { over = true; if (stuck) { sfx.close(); sfx.clap(); } s.finish(stuck, `nhử được ${lured}, cọc giữ ${stuck}`, 1.4); }
+      if (!left) { over = true; if (stuck) { sfx.close(); sfx.clap(); sfx.reo(); } s.finish(stuck, `nhử được ${lured}, cọc giữ ${stuck}`, 1.4); }
     }
   };
 
@@ -188,7 +188,8 @@ export function create(s: Stage): Game {
 
 export const info: Info = {
   id: 'bach-dang', stats: ['thuyền', 'cọc'], auto: false, lead: 'Tui giữ được', unit: 'thuyền',
-  goals: [8, 8, 9, 9], goalText: (n, l) => `Cắm cọc ${PLANTS[l]} giây, giữ ${n} trên ${SHIPS} thuyền`,
+  luotGiay: 0,
+  goals: [6, 7, 8, 9], thu: 4, goalText: (n, l) => `Cắm cọc ${PLANTS[l]} giây, giữ ${n} trên ${SHIPS} thuyền`,
   titles: ['Mới học con nước', 'Cắm cọc có nghề', 'Tướng giỏi bày mưu', 'Thuộc từng con nước', 'Danh tướng Bạch Đằng'],
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

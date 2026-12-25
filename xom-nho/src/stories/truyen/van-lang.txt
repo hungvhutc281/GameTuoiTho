@@ -1,0 +1,78 @@
+loai: Khảo cổ và truyền thuyết
+nguon: Báo Nhân Dân: Vua Hùng trong đời sống tâm linh người Việt | https://nhandan.vn/vua-hung-trong-doi-song-tam-linh-nguoi-viet-post529644.html
+vai lac = Bé Lạc | be ao:#a8432e quan:#5e4632 dat
+vai chim = Bé Âu | be nu ao:#4f7f6a vien:#e8c98a dat toc:bim
+vai duc = Bác thợ đúc | kho quan:#6b4a34 mu:khan mau:#a8432e rau
+vai vua = Vua Hùng | gia dai ao:#d99a2e vien:#c23a24 mu:long raubac choang:#c23a24
+vai me = Mẹ Lạc | nu yem ao:#8a6a2e dai toc:xoa mu:luc
+vai ong = Ông nội | gia kho quan:#7a5a3a raubac mu:luc
+
+== sa 0
+Cách đây hơn hai nghìn năm, bên những dòng sông lớn, người Việt cổ dựng nên nhà nước đầu tiên: nước Văn Lang. Đứng đầu là các vua Hùng, đóng đô ở vùng đất Phú Thọ ngày nay.
+? Nhà nước đầu tiên của người Việt cổ tên là gì? | Văn Lang | Vạn Xuân | Đại Việt | Đại Cồ Việt | Văn Lang do các vua Hùng đứng đầu.
+
+== san som
+@ lac -0.6 0.2 vui gio; me 0.7 0 vui
++ nha-san 0 -1.9 0 1.15; cho 1.5 0.6 -30
+Bé Lạc sống trong ngôi nhà sàn mái cong như con thuyền. Nhà cao chân để tránh thú dữ và nước lũ, muốn lên phải leo cầu thang.
+lac> Mẹ ơi, sao nhà mình lại có chân?
+me> Để nước lên không ướt, cọp đến không vào được con ạ.
+? Vì sao người Văn Lang ở nhà sàn? | Tránh thú dữ và nước lũ | Để phơi cá | Để ngắm sao | Vì thiếu đất | Sàn cao giúp tránh ẩm, tránh lũ và thú dữ.
+
+== dong
+@ me -0.7 0 vui cui; lac 0.6 0.2 cuoi
++ trau 2 -0.9 -50
+Người Văn Lang trồng lúa nước, nuôi trâu, trồng dâu nuôi tằm. Mùa gặt, cả làng cùng ra đồng, tiếng hát vang khắp cánh đồng.
+me> Hạt lúa nặng tay, năm nay no rồi con!
+? Người Văn Lang sống chủ yếu bằng nghề gì? | Trồng lúa nước | Đào vàng | Nuôi lạc đà | Bán vải | Cây lúa nước nuôi người Việt từ thời ấy tới giờ.
+
+== san
+@ me -0.7 0 vui danh; chim 0.65 0.2 vui danh
++ coi 0 0.35 0 1.2; gao 1.5 0.6
+Muốn có cơm, phải giã gạo bằng chày tay. Hai người đứng đối nhau, một chày lên một chày xuống, thình thịch đều như nhịp trống.
+chim> Thùm, thụp! Thùm, thụp! Con giã giỏi chưa cô?
+? Trên trống đồng có khắc cảnh hai người cầm chày làm gì? | Giã gạo | Đánh trống | Câu cá | Chèo thuyền | Cảnh giã gạo đôi được khắc trên mặt trống đồng.
+
+== song
+@ ong -0.6 0 vui cheo y:0.28; lac 0.55 0.1 cuoi y:0.28
++ thuyen 0 0.05 90 1.15
+Sông ngòi là đường đi. Người ta đẽo thân cây lớn thành thuyền độc mộc, chèo đi đánh cá, đi thăm họ hàng.
+ong> Chèo đều tay, cháu! Một, hai! Một, hai!
+? Người Văn Lang đi lại nhiều nhất bằng gì? | Thuyền | Xe đạp | Lạc đà | Tàu hỏa | Vùng nhiều sông nên thuyền là phương tiện quen thuộc.
+
+== lo
+@ duc -0.2 0.1 quyet chi; lac 0.95 0.2 ngac
++ trong-dong 1.9 -0.7 0 0.9
+Bác thợ đúc nấu đồng cho chảy đỏ rồi rót vào khuôn đất. Đồng nguội, đập khuôn ra là có trống, có rìu, có lưỡi cày. Đó là tài khéo của người thời Đông Sơn.
+lac> Đồng cứng thế mà cũng chảy như nước hả bác?
+duc> Lửa đủ nóng thì đồng phải mềm thôi cháu.
+? Muốn đúc trống, người thợ phải làm gì với đồng? | Nấu chảy rồi rót vào khuôn | Ngâm nước | Phơi nắng | Cắt bằng kéo | Đồng nung chảy được rót vào khuôn, nguội thì thành hình.
+
+== sa 1
+Mặt trống đồng đẹp như một cuốn tranh. Chính giữa là ngôi sao nhiều cánh, thường được hiểu là mặt trời, vòng quanh là chim bay, hươu chạy và người đội mũ lông chim múa hát.
+? Giữa mặt trống đồng Đông Sơn có hình gì? | Ngôi sao nhiều cánh | Con rồng | Bông sen | Con rùa | Ngôi sao ở giữa thường được hiểu là mặt trời.
+
+== dong vang
+@ vua 0 -0.2 vui gio; lac -1 0.3 cuoi reo; chim 1 0.3 cuoi reo
++ trong-dong 0 0.75 0 0.9
+* lac 7 0 -1.4 4.4
+Ngày hội mùa, tiếng trống đồng nổi lên. Mọi người đội mũ cắm lông chim, thổi khèn, nhảy múa mừng lúa mới.
+vua> Đánh trống lên cho cả nước cùng vui!
+? Ngày hội, người Văn Lang đội gì trên đầu? | Mũ cắm lông chim | Nón bảo hiểm | Mũ rơm | Vương miện ngọc | Hình người đội mũ lông chim được khắc trên trống đồng.
+
+== nha dem
+@ ong 0 0.1 vui ngoi; lac -0.9 0.3 ngac ngoi; chim 0.9 0.3 vui ngoi
++ lua-trai 0 0.95 0 0.6
+Tối đến, cả nhà quây quần bên bếp lửa. Ông kể chuyện Rồng Tiên, chuyện chàng Gióng, chuyện chiếc bánh chưng. Chuyện cứ thế truyền từ đời này sang đời khác.
+chim> Ông kể nữa đi ông!
+ong> Khuya rồi, mai ông kể tiếp nhé.
+? Chuyện xưa còn tới ngày nay nhờ đâu? | Người đời trước kể cho đời sau | Có trên tivi thời ấy | Nhặt được ngoài biển | Do chim mang tới | Chuyện được truyền miệng qua nhiều đời trước khi chép vào sách.
+
+== dinhnui
+@ lac -0.5 0.1 vui chap; chim 0.5 0.1 vui chap
++ dinh-nho 0 -1.7 0 1; mam-le 0 0.75
+* dan 6 0 -0.8 4.6
+Ngày nay, mùng 10 tháng Ba âm lịch, con cháu khắp nơi về Đền Hùng làm lễ Giỗ Tổ. Tín ngưỡng thờ cúng Hùng Vương được UNESCO ghi danh năm 2012.
+lac> Dù ai đi ngược về xuôi…
+chim> Nhớ ngày Giỗ Tổ mùng mười tháng ba!
+? Giỗ Tổ Hùng Vương là ngày nào? | Mùng 10 tháng Ba âm lịch | Mùng 5 tháng Năm | Rằm tháng Tám | Mùng 1 tháng Giêng | "Dù ai đi ngược về xuôi, nhớ ngày Giỗ Tổ mùng mười tháng ba."

@@ -1,0 +1,82 @@
+loai: Chính sử và lời kể
+nguon: Giáo dục Việt Nam: Trận Ngọc Hồi, Đống Đa | https://giaoduc.net.vn/tieu-diem/nhin-lai-tran-ngoc-hoi-dong-da-nam-1789-post195246.gd
+vai hue = Nguyễn Huệ | giap ao:#a8432e vien:#f2c14a mu:luc cam:guom
+vai vua = Vua Quang Trung | giap ao:#c23a24 vien:#f2c14a mu:giap mau:#e0a93a cam:guom choang:#e0a93a
+vai linh = Lính Tây Sơn | tre ao:#a8432e vien:#e8c98a mu:khan mau:#c23a24
+vai ban = Lính đi cùng | tre ao:#8a3a2c vien:#e8c98a mu:khan mau:#c23a24
+vai si = Tôn Sĩ Nghị | dai ao:#3a4a72 vien:#cfd6d6 mu:quan rau
+vai ngoc = Công chúa Ngọc Hân | nu dai ao:#f3a9bd vien:#c23a24 mu:luc
+vai me = Bà hàng bánh | gia nu dai ao:#8a6a48
+vai be = Bé Đào | be nu ao:#e0567a dat toc:bim
+
+== nui
+@ hue 0 0 quyet gio
+* linh-co 7 0 -1.2 4.2
+Ở đất Tây Sơn, Bình Định, có ba anh em Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ đứng lên vì dân nghèo. Nguyễn Huệ dùng binh giỏi lạ thường, đánh đâu thắng đó.
+hue> Lấy của người giàu tham lam, chia cho người nghèo!
+? Ba anh em Nguyễn Huệ quê ở đâu? | Tây Sơn, Bình Định | Lam Sơn | Hoa Lư | Mê Linh | Vì thế gọi là khởi nghĩa Tây Sơn.
+
+== thanh am
+@ si 0 0 cuoi chong; me -1.2 0.3 lo
+* giac 6 0.4 -1.3 4
+Cuối năm 1788, vua Lê Chiêu Thống cầu cứu nhà Thanh. Tướng Tôn Sĩ Nghị đem hai mươi chín vạn quân chiếm Thăng Long, rồi cho lính nghỉ ngơi ăn Tết.
+si> Ra Giêng ngày mùng sáu ta mới đánh, cứ ăn chơi cho thỏa!
+? Tướng quân Thanh tên là gì? | Tôn Sĩ Nghị | Ô Mã Nhi | Quách Quỳ | Tiêu Tư | Hắn chủ quan, cho quân nghỉ ăn Tết.
+
+== nui som
+@ vua 0 0 quyet gio; linh -1.15 0.1 quyet; ban 1.15 0.1 quyet
++ trong 2 -0.2; co 1.6 -1
+* linh-co 8 0 -1.5 4.6
+Nghe tin, Nguyễn Huệ lên ngôi hoàng đế ở Phú Xuân, tức Huế, lấy hiệu là Quang Trung, rồi lập tức kéo đại quân ra Bắc.
+vua> Đánh cho để dài tóc, đánh cho để đen răng!
+? Nguyễn Huệ lên ngôi lấy hiệu là gì? | Quang Trung | Gia Long | Lý Thái Tổ | Minh Mạng | Ông lên ngôi ngày 22 tháng 12 năm 1788.
+
+== rung
+@ linh -0.6 0.2 vui chay; ban 0.5 0 vui chay
++ bay-voi 0 -2.2 90 0.8
+* linh 6 0 -1.1 4.4
+Đoàn quân đi nhanh như gió. Lời kể nói cứ ba người một nhóm, hai người võng một người ngủ, thay phiên nhau nên đi suốt ngày đêm.
+linh> Đến lượt cậu ngủ, để tớ khiêng cho!
+? Quân Tây Sơn đi nhanh nhờ cách nào? | Thay nhau võng, đi suốt ngày đêm | Đi tàu hỏa | Đi máy bay | Trượt tuyết | Hai người khiêng một người nghỉ, thay phiên nhau.
+
+== trai hoa
+@ vua 0 0 vui dua; linh -1.1 0.2 vui; ban 1.1 0.2 cuoi
++ banh-chung 0 0.85 0 1; cay-dao 2 -1; noi -1.9 -0.4
+* linh 5 0 -1.4 4
+Tới Tam Điệp, Ninh Bình, đúng dịp cuối năm. Vua cho cả đoàn quân ăn Tết trước, gói bánh chưng, đốt lửa ấm cả núi rừng.
+vua> Hôm nay ăn Tết trước. Mùng bảy ta vào Thăng Long ăn Tết khai hạ!
+? Vì sao gọi là "ăn Tết sớm"? | Vua cho quân ăn Tết trước rồi ra trận | Vì nhớ nhà | Vì lịch sai | Vì hết gạo | Ăn Tết trước để dồn sức đánh nhanh, thắng nhanh.
+
+== tran dem
+@ vua -0.4 0 quyet danh cuoi:voi; linh 1.35 0.3 quyet chay
+* linh 7 0 -1.6 4.6
+Đêm 30 Tết, đại quân bất ngờ vượt sông. Đồn Hà Hồi bị vây, quân Tây Sơn bắc loa gọi, mọi người dạ ran khiến giặc khiếp vía xin hàng.
+vua> Vây chặt lại! Không cho tên nào chạy về báo tin!
+? Trận đánh bắt đầu lúc nào? | Đêm 30 Tết | Rằm tháng Tám | Mùa hè | Ngày khai giảng | Giặc đang mải ăn Tết nên không kịp trở tay.
+
+== sa 2
+Mờ sáng mùng 5 Tết Kỷ Dậu 1789, quân ta đánh đồn Ngọc Hồi. Lính khiêng những tấm ván quấn rơm ướt che đạn, voi trận theo sau. Cùng lúc, cánh quân khác đánh Đống Đa.
+vua> Xông lên! Sau lưng ta là nhà mình!
+? Quân ta dùng gì để che đạn? | Ván quấn rơm ướt | Ô che mưa | Mâm đồng | Vách đất | Rơm ướt giúp ngăn đạn và lửa.
+
+== pho am
+@ si 0.3 0.1 lo chay q:-60; be -1.2 0.3 cuoi chi
+* giac 5 1.4 -1.2 2.6 -90
+Tôn Sĩ Nghị hoảng hốt, người không kịp mặc giáp, ngựa không kịp đóng yên, cuống cuồng chạy qua cầu phao sông Hồng.
+si> Ngựa đâu! Ngựa đâu! Chạy mau!
+? Tôn Sĩ Nghị bỏ chạy thế nào? | Không kịp mặc giáp, đóng yên | Thong thả đi bộ | Bay lên trời | Ngồi kiệu | Hắn chạy trước cả quân lính của mình.
+
+== thanh hoa
+@ vua 0 0 vui gio cuoi:voi; me -1.7 0.4 cuoi dua; be 1.7 0.4 cuoi reo
++ hoa-dao 2.5 0.2
+* dan-reo 6 0 -1.6 4.6
+Trưa mùng 5 Tết, vua Quang Trung vào Thăng Long, áo bào sạm đen khói súng, sớm hai ngày so với lời hẹn. Nhân dân mang bánh, mang hoa ra đón.
+me> Mời các chú ăn bánh, Tết thật là Tết rồi!
+? Vua vào Thăng Long ngày nào? | Mùng 5 Tết | Mùng 7 Tết | Rằm tháng Giêng | 30 Tết | Vua hẹn mùng 7 mà mùng 5 đã thắng.
+
+== phu hoa
+@ vua -0.6 0 vui dua; ngoc 0.65 0 vui om
++ hoa-dao 1.8 -0.5 0 1.1
+Tương truyền vua sai ngựa trạm mang một cành đào Nhật Tân về Phú Xuân tặng công chúa Ngọc Hân báo tin thắng trận. Mùng 5 Tết hằng năm, Hà Nội mở hội Gò Đống Đa.
+ngoc> Cành đào Thăng Long! Vậy là thắng rồi!
+? Vua gửi gì về báo tin vui? | Cành đào | Quả cam | Lá cờ | Trống đồng | Cành đào là quà mùa xuân từ Thăng Long chiến thắng.

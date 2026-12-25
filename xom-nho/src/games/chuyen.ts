@@ -1,0 +1,138 @@
+// Chơi chuyền: tung bóng lên, nhặt que cho kịp, rồi bắt bóng trước khi chạm đất. Vừa chơi vừa đọc đồng dao.
+import { phat, sfx } from '../audio.ts';
+import { HOA, INK, TEO, FRIENDS, kid, type Ctx } from '../art/figures.ts';
+import { paintCourt, shade } from '../art/props.ts';
+import { mat } from '../art/que.ts';
+import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import { TAU, clamp, lerp, rand } from '../engine/util.ts';
+
+interface Que { x: number; y: number; a: number; m: string; o: 'dat' | 'tay' | 'xong'; t: number }
+
+/** Đồng dao đọc theo từng lần tung; bàn mấy thì mỗi lần nhặt bấy nhiêu que. */
+export const DONG_DAO = [
+  ['Cái mốt', 'Cái mai', 'Con trai', 'Con hến', 'Con nhện', 'Chăng tơ', 'Quả mơ', 'Quả mít', 'Chuột chít', 'Lên bàn đôi!'],
+  ['Đôi tôi', 'Đôi chị', 'Đôi cành thị', 'Đôi cành na', 'Đôi lên ba!'],
+  ['Ba đi ra', 'Ba đi vào', 'Ba cành đào', 'Một lên tư!'],
+  ['Tư ông sư', 'Tư bà vãi', 'Hai lên năm!'],
+  ['Năm con tằm', 'Năm lên sáu!'],
+];
+const TEN = ['Bàn mốt', 'Bàn đôi', 'Bàn ba', 'Bàn tư', 'Bàn năm'];
+/** Theo mức: vào ở bàn mấy, bóng bay mấy giây, thêm mấy giây cho mỗi que phải nhặt, khoảng bắt bóng. */
+const M = { ban: [0, 0, 1, 1], bay: [1.9, 1.25, 0.95, 0.78], que: [0.5, 0.4, 0.33, 0.28], bat: [0.62, 0.46, 0.36, 0.3] };
+
+export function create(s: Stage): Game {
+  const l = Math.min(3, s.level), { w, h } = s, u = Math.min(w / 390, h / 740);
+  const tay = { x: w / 2, y: h * 0.83 }, dinh = h * 0.3, vung = { x0: w * 0.13, x1: w * 0.87, y0: h * 0.43, y1: h * 0.68 };
+  let ban = M.ban[l], lan = 0, got = 0, mang = 3, clock = 0, over = false, nghi = 0.6, bay = -1, dai = 2, nhip = 0;
+  let ques: Que[] = [], loi = { chu: '', t: 9 }, bx = tay.x, by = tay.y, roi = 0;
+  const k = () => ban + 1, con = () => ques.filter((q) => q.o === 'dat').length, cam = () => ques.filter((q) => q.o === 'tay').length;
+  let phai = 1;
+
+  const rai = () => {
+    ques = [];
+    for (let i = 0; i < 400 && ques.length < 10; i++) {
+      const q = { x: rand(vung.x0, vung.x1), y: rand(vung.y0, vung.y1) }, gan = 46 - i * 0.08;
+      if (ques.every((p) => Math.hypot(p.x - q.x, (p.y - q.y) * 1.2) > gan * u)) ques.push({ ...q, a: rand(-0.7, 0.7) + (Math.random() < 0.5 ? 0 : 0.9), m: ['#d9b061', '#cfa24c', '#e2c07a'][i % 3], o: 'dat', t: 0 });
+    }
+    lan = 0; if (!phat('tre', { to: 0.7 })) sfx.pebble(); phat('tre', { to: 0.4, cao: 4, tre: 0.09 }); s.float(TEN[ban], w / 2, h * 0.34, '#ffd23f', 34, 1.3); s.stat(1, ban + 1);
+  };
+  rai();
+
+  const truot = (vi: string) => {
+    mang--; bay = -1; roi = 0.7; nghi = 1.2; sfx.miss(); s.lives(mang); s.shake(0.15);
+    for (const q of ques) if (q.o === 'tay') { q.o = 'dat'; q.t = 0; }
+    s.float(vi, w / 2, h * 0.36, '#ffb0a0', 28, 1.2);
+    if (mang <= 0) { over = true; s.finish(got, `tới ${TEN[ban].toLowerCase()}`, 1.3); }
+  };
+  const batBong = () => {
+    if (cam() < phai) { truot('Thiếu que rồi!'); return; }
+    bay = -1; nghi = 0.12; nhip = 1; sfx.pickup(); let n = 0;
+    for (const q of ques) if (q.o === 'tay') { q.o = 'xong'; n++; }
+    got += n; lan++; s.stat(0, got);
+    if (!con()) { // hết mười que thì lên bàn
+      sfx.clap(); sfx.close(); sfx.reo(); nghi = 1.1; if (ban >= 4) ban = 0; else ban++;
+      choRai = 0.75;
+    }
+  };
+  let choRai = 0; // chờ một nhịp rồi rải que mới
+
+  const tung = () => {
+    phai = Math.min(k(), con()); dai = (M.bay[l] + M.que[l] * phai) * Math.max(0.6, 1 - got * [0, 0.003, 0.005, 0.0055][l]); bay = 0; // càng về sau bóng rơi càng nhanh
+    sfx.whoosh();
+    const bai = DONG_DAO[ban]; loi = { chu: bai[Math.min(lan, bai.length - 1)], t: 0 };
+    bai[lan] && sfx.flute([392, 440, 523, 587, 523, 440][lan % 6], 0.35, 0.09);
+  };
+
+  const cham = (x: number, y: number) => {
+    if (over || roi > 0) return;
+    const gan = Math.hypot(x - bx, y - by) < 62 * u || (y > h * 0.76);
+    if (bay < 0) { if (nghi <= 0 && choRai <= 0) tung(); return; }
+    const muon = dai - bay < M.bat[l]; // bóng sắp tới tay
+    if (gan && muon) { batBong(); return; }
+    if (cam() >= phai) return;
+    let q: Que | undefined, d0 = 40 * u;
+    for (const p of ques) if (p.o === 'dat') { const d = Math.hypot(p.x - x, p.y - y); if (d < d0) { d0 = d; q = p; } }
+    if (q) { q.o = 'tay'; q.t = 0; if (!phat('tre', { to: 0.45, cao: 7, dai: 0.16 })) sfx.pebble(); s.puff(q.x, q.y, 2, 3); if (cam() === phai) { sfx.tick(); if (l === 0) s.float('Đủ que!', q.x, q.y - 26, '#b9f07c', 20, 0.6); } }
+  };
+
+  const step = (dt: number) => {
+    clock += dt; loi.t += dt; nhip = Math.max(0, nhip - dt * 4); roi = Math.max(0, roi - dt);
+    for (const q of ques) q.t += dt;
+    if (choRai > 0 && (choRai -= dt) <= 0) rai();
+    if (bay >= 0) {
+      bay += dt; const e = clamp(bay / dai, 0, 1), c = 4 * e * (1 - e);
+      bx = tay.x + Math.sin(e * Math.PI) * w * 0.05; by = lerp(tay.y, dinh, c);
+      if (l === 0 && cam() >= phai && dai - bay < 0.06) { batBong(); return; } // mức Dễ: nhặt đủ que thì bóng tự rơi vào tay
+      if (bay >= dai + 0.12) { by = tay.y + 30 * u; if (!phat('cau', { to: 0.8, cao: -3 })) sfx.slap(0.6); truot(cam() < phai ? 'Chưa kịp nhặt!' : 'Rơi bóng rồi!'); }
+      return;
+    }
+    if (nghi > 0) nghi -= dt;
+    if (roi <= 0) { bx = tay.x; by = tay.y; }
+  };
+
+  const veQue = (c: Ctx, x: number, y: number, a: number, m: string, sang: boolean) => {
+    const d = 44 * u, dx = Math.cos(a) * d, dy = Math.sin(a) * d * 0.7; c.lineCap = 'round';
+    for (const [col, lw] of [[sang ? '#fffdf6' : INK, sang ? 13 : 10], [INK, 10], [m, 6]] as const) { c.strokeStyle = col; c.lineWidth = lw * u; c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke(); }
+    c.fillStyle = '#c23a24'; for (const p of [-1, 1]) { c.beginPath(); c.arc(x + dx * p, y + dy * p, 3.4 * u, 0, TAU); c.fill(); }
+  };
+
+  return {
+    paint(c) {
+      paintCourt(c, w, h, h * 0.3, 'gach', 19);
+      for (const [x, look] of [[0.15, TEO], [0.85, FRIENDS[4]]] as const) kid(c, w * x, h * 0.43, 112 * u, look, { view: 'front', stride: 0, running: false, arm: 0.3, mood: 'cuoi' });
+      mat(c, w * 0.04, h * 0.4, w * 0.92, h * 0.33);
+    },
+    frame(dt, c) {
+      step(dt);
+      const muon = bay >= 0 && dai - bay < M.bat[l], du = cam() >= phai;
+      if (!over) s.prompt(!s.fresh || got > 5 ? '' : bay < 0 ? (nghi <= 0 ? 'Chạm quả bóng để tung lên' : '') : !du ? (phai > 1 ? `Chạm ${phai} que trên chiếu` : 'Nhặt một que, nhanh lên!') : l === 0 ? 'Đủ rồi, chờ bóng rơi vào tay' : muon ? 'Chạm bóng để bắt!' : 'Chờ bóng rơi xuống…', muon && du && l > 0);
+      for (const q of ques) if (q.o === 'dat') veQue(c, q.x, q.y, q.a, q.m, bay >= 0 && !du && l === 0);
+      // Bạn Hoa ngồi chơi, tay phải cầm que, tay trái bắt bóng
+      const sz = 150 * u; shade(c, tay.x, h * 0.985, sz * 0.3);
+      kid(c, tay.x, h * 1.02, sz, HOA, { view: 'front', stride: 0, running: false, arm: bay >= 0 ? 0.7 : 0.25, mood: roi > 0 ? 'lo' : 'cuoi' });
+      ques.filter((q) => q.o === 'tay').forEach((q, i) => { const e = clamp(q.t / 0.18, 0, 1), tx = tay.x + (60 + i * 11) * u, ty = h * 0.9; veQue(c, lerp(q.x, tx, e), lerp(q.y, ty, e) - Math.sin(e * Math.PI) * 24, lerp(q.a, 1.35, e), q.m, false); });
+      const xong = ques.filter((q) => q.o === 'xong').length; for (let i = 0; i < xong; i++) veQue(c, w * 0.1 + i * 9 * u, h * 0.93, 1.45, '#d9b061', false);
+      // Quả bóng và vòng bắt bóng
+      if (bay >= 0 && du && l > 0) { c.strokeStyle = muon ? '#ffd23f' : 'rgba(255,253,246,.8)'; c.lineWidth = 6; c.beginPath(); c.arc(tay.x, tay.y, (30 + (muon ? 6 * Math.sin(clock * 20) : 0) + clamp((dai - bay - M.bat[l]) * 70, 0, 80)) * u, 0, TAU); c.stroke(); }
+      const r = 23 * u * (1 + nhip * 0.2); c.fillStyle = '#8fb84b'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(bx, by, r, 0, TAU); c.fill(); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(bx - r * 0.35, by - r * 0.4, r * 0.28, r * 0.18, -0.6, 0, TAU); c.fill();
+      c.fillStyle = '#4f7d3a'; c.beginPath(); c.ellipse(bx + 2, by - r, r * 0.42, r * 0.17, -0.3, 0, TAU); c.fill(); c.stroke();
+      if (bay < 0 && nghi <= 0 && choRai <= 0 && !over) { c.strokeStyle = `rgba(255,210,63,${0.6 + 0.4 * Math.sin(clock * 6)})`; c.lineWidth = 5; c.beginPath(); c.arc(bx, by, r * 1.5, 0, TAU); c.stroke(); }
+      // Câu đồng dao đang đọc
+      if (loi.chu && loi.t < 2.2 && roi <= 0) {
+        const e = clamp(loi.t / 0.15, 0, 1); c.globalAlpha = clamp((2.2 - loi.t) * 3, 0, 1); c.font = `400 ${(25 + 6 * e) * u}px Bungee, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+        const bw = c.measureText(loi.chu).width + 34 * u; c.fillStyle = '#fffdf6'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(w / 2 - bw / 2, h * 0.235 - 23 * u, bw, 46 * u, 16); c.fill(); c.stroke(); c.fillStyle = '#c23a24'; c.fillText(loi.chu, w / 2, h * 0.235 + 2); c.globalAlpha = 1;
+      }
+    },
+    down: cham,
+    space(d) { if (d) cham(tay.x, tay.y); },
+  };
+}
+
+export const info: Info = {
+  id: 'chuyen', stats: ['que', 'bàn'], lives: 3, lead: 'Chơi chuyền tui nhặt được', unit: 'que',
+  luotGiay: 90,
+  goals: [20, 30, 50, 60], thu: 5, goalText: (n, l) => `Nhặt ${n} que${[': xong bàn mốt, bàn đôi', ', phải tự tay bắt bóng', ', vào từ bàn đôi, bóng rơi nhanh', ', vào từ bàn đôi, bóng rơi rất nhanh'][l]}`,
+  titles: ['Bóng lăn mất rồi', 'Tay nhặt tay bắt', 'Lên bàn đều đều', 'Tay nhanh như chớp', 'Cao thủ chơi chuyền'],
+};
+export const mount = (root: HTMLElement) => play(root, info, create);

@@ -1,0 +1,80 @@
+loai: Chính sử và lời kể
+nguon: VTC News: Bà Triệu mang họ gì | https://vtcnews.vn/ba-trieu-mang-ho-gi-ar929865.html
+vai ba = Bà Triệu | tre nu dai ao:#e8b93f vien:#c23a24 mu:luc
+vai lon = Bà Triệu | nu giap ao:#e0a93a vien:#c23a24 mu:luc cam:guom choang:#c23a24
+vai anh = Triệu Quốc Đạt | dai ao:#4f7f4a vien:#e8c98a toc:cu cam:giao
+vai cu = Cụ già làng | gia dai ao:#7a6a4a raubac cam:gay
+vai ban = Cô bạn | tre nu dai ao:#4f7f6a vien:#e8c98a toc:bim
+vai giac = Tướng Ngô | giap ao:#4a5a72 vien:#8d979d mu:giap mau:#59616a rau
+vai be = Bé Na | be nu ao:#e0567a dat toc:bim
+
+== nui som
+@ ba 0 0.1 vui gio
++ da -1.4 0.3 0 0.8
+Ở vùng núi Nưa đất Cửu Chân, nay là Thanh Hóa, có cô gái tên là Triệu Thị Trinh. Cô mồ côi cha mẹ từ nhỏ, sống với anh trai, khỏe mạnh, giỏi võ, tính tình hào sảng.
+ba> Núi rừng này là nhà của ta!
+? Bà Triệu quê ở vùng nào? | Cửu Chân (Thanh Hóa) | Mê Linh | Cổ Loa | Lam Sơn | Bà lớn lên ở vùng núi Nưa, Thanh Hóa ngày nay.
+
+== rung
+@ ba -0.7 0.2 quyet dua; cu 1.05 0.2 lo chi
++ voi 0 -1.3 20 1.05
+Trong rừng có con voi trắng một ngà rất dữ, hay phá nương rẫy. Nghe dân kể, cô gái trẻ xin đi thuần phục nó.
+cu> Cháu ơi, con voi ấy dữ lắm!
+ba> Cụ yên tâm, cháu có cách.
+? Con voi trong chuyện có gì đặc biệt? | Voi trắng một ngà, rất dữ | Voi biết bay | Voi nhỏ bằng mèo | Voi ba chân | Lời kể nói đó là con voi trắng chỉ có một ngà.
+
+== song
+@ ba 0 0 cuoi gio cuoi:voi mau:#e6e2dc q:30
+@ ban 1.5 0.3 cuoi reo
+Cô cùng bạn bè dụ voi xuống bãi lầy rồi leo lên đầu voi, kiên nhẫn dỗ dành. Từ đó voi dữ hóa hiền, theo cô như hình với bóng.
+ban> Giỏi quá! Nó nghe lời chị rồi kìa!
+? Cô gái đã làm gì với con voi dữ? | Thuần phục nó | Đuổi đi mất | Bán đi | Nhốt vào chuồng | Voi trở thành bạn, cùng bà ra trận sau này.
+
+== lang am
+@ anh -0.7 0 buon; ba 0.7 0.1 quyet chong
++ rom 2 -0.4 0 0.7
+* giac 5 0 -1.6 3.8
+Bấy giờ quân Ngô đô hộ, bắt dân lên rừng tìm ngà voi, xuống biển mò ngọc trai. Làng xóm tiêu điều.
+ba> Anh ơi, em không thể ngồi nhìn dân mình khổ mãi.
+? Quân nào đô hộ nước ta thời Bà Triệu? | Quân Ngô | Quân Tống | Quân Thanh | Quân Nguyên | Đó là nhà Ngô thời Tam Quốc.
+
+== nha
+@ cu -0.75 0 binh; ba 0.75 0.1 quyet chi
+Có người khuyên cô lấy chồng cho yên thân. Cô đáp một câu mà người đời nhớ mãi.
+ba> Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ, chém cá kình ở Biển Đông!
+cu(ngac)> Chí khí lớn quá!
+? Bà Triệu nói muốn cưỡi thứ gì? | Cơn gió mạnh | Con thuyền buồm | Đám mây hồng | Con rồng lửa | "Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ…"
+
+== trai
+@ anh -0.7 0 quyet; ba 0.7 0.1 quyet gio
+* linh-co 8 0 -1.3 4.2
+Năm 248, anh em Bà Triệu dựng cờ khởi nghĩa ở núi Nưa. Nghĩa quân ngày ngày luyện tập, trai gái khắp vùng kéo về theo.
+anh> Em làm chủ tướng, anh sẽ hết lòng giúp em.
+? Bà Triệu khởi nghĩa năm nào? | Năm 248 | Năm 40 | Năm 544 | Năm 1288 | Cuộc khởi nghĩa nổ ra năm 248.
+
+== sa 1
+Ra trận, bà mặc áo giáp vàng, chít khăn, cài trâm, cưỡi voi trắng một ngà. Tiếng cồng chiêng vang dội, nghĩa quân tôn bà là Nhụy Kiều tướng quân.
+? Khi ra trận, Bà Triệu cưỡi con gì? | Voi | Ngựa | Trâu | Hổ | Bà cưỡi voi trắng một ngà, mặc áo giáp vàng.
+
+== tran
+@ giac 0.75 0.1 lo che; lon -0.75 0 quyet danh cuoi:voi mau:#e6e2dc q:40
+* giac 5 1.4 -1.5 2.8 180
+Quân Ngô nhiều phen thua trận. Lính giặc truyền nhau rằng cầm giáo đánh hổ còn dễ, đối mặt với bà mới khó.
+giac> Bà ấy tới rồi! Lui mau, lui mau!
+? Quân Ngô cảm thấy thế nào trước Bà Triệu? | Rất sợ | Coi thường | Vui mừng | Buồn ngủ | Chúng nói cầm giáo đánh hổ dễ, đối mặt với bà mới khó.
+
+== dinhnui chieu
+@ lon 0 0 quyet
++ co 1.4 -0.6; da -1.3 0.3
+* linh 5 0 -1 3.6
+Nhà Ngô phải sai tướng Lục Dận đem thêm quân lớn sang. Bà chiến đấu nhiều tháng, thế cô, sức yếu dần rồi mất trên núi Tùng khi mới ngoài hai mươi tuổi.
+lon> Ta thà ở lại với núi sông này!
+? Bà Triệu mất ở đâu? | Núi Tùng | Sông Hát | Hồ Gươm | Kinh đô nhà Ngô | Núi Tùng ở Hậu Lộc, Thanh Hóa, nay có đền Bà Triệu.
+
+== nha dem
+@ cu -0.6 0.1 vui ngoi; be 0.65 0.2 vui ngoi
++ noi-tre 1.7 -0.6; den-dem 0 0.8 0 1.2
+Ngày nay ở Thanh Hóa có đền thờ và lăng Bà Triệu. Trong lời ru của mẹ vẫn còn bóng bà cưỡi voi, đánh cồng.
+cu> Muốn coi lên núi mà coi, coi Bà Triệu tướng cưỡi voi đánh cồng.
+be> Cháu thuộc câu ấy rồi ạ!
+? Trong câu ca, Bà Triệu cưỡi voi làm gì? | Đánh cồng | Thổi sáo | Hái hoa | Đọc sách | "…coi Bà Triệu tướng cưỡi voi đánh cồng."

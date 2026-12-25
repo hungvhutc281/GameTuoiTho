@@ -1,0 +1,82 @@
+loai: Chính sử
+vai trac = Trưng Trắc | nu dai ao:#e8b93f vien:#c23a24 mu:luc choang:#c23a24 cam:guom
+vai nhi = Trưng Nhị | nu dai ao:#d9643a vien:#f2c14a mu:luc choang:#2f6f5f cam:guom
+vai thi = Thi Sách | dai ao:#4f7f4a vien:#e8c98a mu:khan
+vai to = Tô Định | dai ao:#4a5a72 vien:#8d979d mu:quan rau h:0.95
+vai ba = Bà cụ | gia nu dai ao:#8a6a48
+vai be = Bé Lúa | be nu ao:#e0567a dat toc:bim
+vai dan = Bác nông dân | ao:#7a5a48 mu:non dat
+
+== lang
+@ trac -0.6 0 vui; nhi 0.6 0 vui
+* tre 5 0 -1.2 3.6
+Gần hai nghìn năm trước, ở vùng Mê Linh có hai chị em là Trưng Trắc và Trưng Nhị, con gái một Lạc tướng. Hai chị em giỏi võ nghệ, thương dân, ai cũng quý.
+nhi> Chị ơi, hôm nay mình tập kiếm tiếp nhé!
+trac> Ừ, tập cho giỏi để còn bảo vệ xóm làng.
+? Hai Bà Trưng quê ở đâu? | Mê Linh | Hoa Lư | Lam Sơn | Phù Đổng | Mê Linh nay thuộc Hà Nội.
+
+== lang am
+@ to 0 0 gian chi; dan -1.2 0.2 lo cui; ba 1.15 0.2 buon
++ bao-gao -1.7 0.5; chau-bau 1.8 0.5
+* giac 4 0 -1.2 3.6
+Bấy giờ nước ta bị nhà Đông Hán cai trị. Thái thú Tô Định tham lam, bắt dân nộp đủ thứ thuế, ai chống lại thì bị bắt bớ.
+to> Nộp hết thóc lên đây! Không được thiếu một hạt!
+? Tô Định là người thế nào? | Tham lam, độc ác | Hiền lành | Thương dân | Giỏi làm ruộng | Hắn bắt dân nộp nhiều thuế nên bị người dân căm ghét.
+
+== nha dem
+@ thi -0.65 0 quyet; trac 0.65 0 quyet
++ den-dem 0 0.7 0 1.3
+Chồng bà Trưng Trắc là Thi Sách, con một Lạc tướng ở Chu Diên. Hai nhà cùng bàn việc đứng lên giành lại non sông.
+thi> Dân mình khổ quá rồi, phải đứng lên thôi.
+trac> Thiếp và em Nhị sẽ đi kêu gọi khắp nơi.
+? Thi Sách là ai? | Chồng bà Trưng Trắc | Vua Hán | Em bà Trưng Nhị | Tướng giặc | Hai nhà Lạc tướng cùng mưu việc lớn.
+
+== san am
+@ trac -0.4 0 buon chap; nhi 0.7 0.1 buon
++ tho -1.8 -0.8 20
+Tô Định nghe tin, giết hại Thi Sách hòng làm mọi người sợ. Nhưng nợ nước, thù nhà chỉ khiến Hai Bà thêm quyết tâm.
+nhi> Chị ơi, em luôn ở bên chị.
+trac(quyet)> Chúng ta không khóc nữa. Đánh trống lên, em!
+? Việc làm của Tô Định khiến Hai Bà thế nào? | Càng quyết tâm khởi nghĩa | Sợ hãi bỏ trốn | Xin tha | Không quan tâm | Hai Bà nổi dậy để đền nợ nước, trả thù nhà.
+
+== song som xa
+@ trac -0.5 0 quyet gio; nhi 0.7 0 quyet
++ trong-dong -1.7 0.3 0 0.9; co 1.8 -0.6
+* linh-co 9 0 -1.2 4.4
+Mùa xuân năm 40, trống đồng nổi lên ở cửa sông Hát. Hai Bà dựng cờ khởi nghĩa, người khắp nơi kéo về đông như hội.
+trac> Một xin rửa sạch nước thù!
+nhi> Hai xin đem lại nghiệp xưa họ Hùng!
+? Hai Bà Trưng khởi nghĩa năm nào? | Năm 40 | Năm 938 | Năm 248 | Năm 1010 | Cuộc khởi nghĩa nổ ra mùa xuân năm 40 ở cửa sông Hát.
+
+== lang
+@ ba -0.7 0.1 vui dua; be 0.4 0.3 cuoi gio; dan 1.2 0 quyet
++ giao -1.9 -0.4; gao 0 0.95 0 0.8
+* nu 5 0 -1.3 3.8
+Các nữ tướng từ nhiều vùng đem quân về theo. Bà cụ góp gạo, trai làng góp giáo mác, trẻ con cũng chạy theo đưa cơm nắm.
+be> Cháu mang cơm nắm cho các cô chú đây ạ!
+? Vì sao nghĩa quân đông rất nhanh? | Dân khắp nơi cùng hưởng ứng | Được thưởng vàng | Bị bắt đi | Đi xem hội | Người dân nhiều vùng cùng theo Hai Bà.
+
+== sa 1
+Hai Bà ngồi trên bành voi, đi đầu đoàn quân. Voi rống, trống đồng vang rền, quân ta đánh như vũ bão, giặc chưa đánh đã khiếp sợ.
+? Hai Bà Trưng ra trận bằng con vật nào? | Voi | Ngựa | Trâu | Hổ | Hình ảnh Hai Bà cưỡi voi ra trận được nhớ mãi.
+
+== thanh
+@ to -0.9 0.4 lo chay q:-60; trac 0.7 0 quyet chi cuoi:voi q:-40
+* giac 4 -1.7 -1 2 -90
+Quân giặc tan vỡ. Tô Định hoảng sợ, cắt tóc cạo râu, giả làm dân thường rồi trốn về nước.
+to> Chạy thôi! Bỏ lại hết, chạy thôi!
+? Tô Định làm gì khi thua trận? | Cắt tóc cạo râu bỏ trốn | Đứng lại đánh tiếp | Đầu hàng Hai Bà | Trốn lên núi ở luôn | Hắn bỏ cả ấn tín mà chạy trốn về nước.
+
+== cung vang
+@ trac 0 -0.3 vui; nhi -1.1 0.1 vui; ba 1.15 0.2 cuoi reo
+* dan-reo 7 0 -1.5 4.4
+Nghĩa quân giành lại sáu mươi lăm thành trì. Bà Trưng Trắc được suy tôn làm vua, gọi là Trưng Vương, đóng đô ở Mê Linh, miễn thuế cho dân hai năm liền.
+trac> Từ nay dân ta được tha thuế hai năm.
+? Hai Bà giành lại được bao nhiêu thành? | 65 thành | 5 thành | 12 thành | 100 thành | Sử chép Hai Bà lấy lại 65 thành ở Lĩnh Nam.
+
+== song chieu
+@ be 0 0.2 vui chap; dan 0.95 0 vui
++ dinh-nho -0.9 -1.3 10 0.85; sen 0.2 1 0 0.8
+Ba năm sau, nhà Hán sai tướng Mã Viện đem quân lớn sang. Hai Bà chiến đấu đến cùng, rồi hóa thân vào dòng sông Hát năm 43. Dân lập đền thờ, đến nay nhiều đường phố, trường học mang tên Hai Bà.
+be> Cháu muốn dũng cảm như Hai Bà!
+? Ngày nay ta nhớ Hai Bà Trưng bằng cách nào? | Lập đền thờ, đặt tên đường, tên trường | Quên hẳn | Xây sân bóng | Đổi tên sông | Khắp nước có đền thờ và đường phố mang tên Hai Bà Trưng.

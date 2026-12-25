@@ -1,0 +1,84 @@
+loai: Truyền thuyết
+nguon: Báo Tiền Phong: Ngôi đền thờ ông tổ nghề trồng dưa hấu | https://tienphong.vn/ngoi-den-tho-ong-to-nghe-trong-dua-hau-post1890505.tpo
+vai tiem = Mai An Tiêm | ao:#4f7f4a vien:#c9a455 quan:#5e4632 toc:cu dat
+vai vo = Vợ An Tiêm | nu dai ao:#a06a4a vien:#e8c98a
+vai con = Con trai | be ao:#e8a530 dat
+vai vua = Vua Hùng | gia dai ao:#d99a2e vien:#c23a24 mu:long raubac choang:#c23a24
+vai quan = Viên quan | dai ao:#6a4f8a vien:#f2c14a mu:quan rau
+vai lai = Người lái buôn | ao:#2f6fa8 vien:#f2c14a mu:khan rau
+vai chim = Chim biển | thu:chim
+
+== cung
+@ tiem 0.7 0 vui chap; vua -0.7 -0.1 vui dua
+Đời vua Hùng, có chàng Mai An Tiêm được vua nhận làm con nuôi. Chàng khéo tay, chăm chỉ, làm gì cũng giỏi nên vua rất quý, ban cho nhà cửa, của ngon vật lạ.
+vua> Những thứ này ta ban cho con.
+tiem> Con đội ơn đức vua!
+? Mai An Tiêm là gì của vua Hùng? | Con nuôi | Em trai | Thầy học | Người lái đò | An Tiêm được vua nhận làm con nuôi vì tài giỏi, chăm chỉ.
+
+== phu
+@ tiem 0.7 0 binh chi; quan -0.7 0 ngac nghi
++ chau-bau 1.8 -0.6; mam-le -1.7 -0.5
+Một bữa, có người khen nhà An Tiêm lắm của. Chàng thật thà nói rằng của người ta cho thì phải lo trả ơn, chỉ có của tự tay làm ra mới bền.
+tiem> Của biếu là của lo, của cho là của nợ.
+quan> Hừm, dám nói thế à? Ta phải tâu vua!
+? An Tiêm quý thứ của cải nào nhất? | Tự tay mình làm ra | Vua ban | Nhặt được | Đem đi đổi | Chàng tin của tự làm ra mới bền.
+
+== cung
+@ vua -0.3 -0.3 gian chi; quan 0.95 0 binh cui
+Viên quan đem lời ấy tâu lên. Vua nghe xong tưởng An Tiêm vô ơn, giận lắm, truyền đày cả nhà chàng ra đảo hoang ngoài biển.
+vua> Được! Để xem nó tự tay làm ra được những gì!
+? Vì sao vua Hùng giận An Tiêm? | Tưởng chàng vô ơn | Chàng làm vỡ trống đồng | Chàng ngủ quên | Chàng đánh nhau | Lời nói thật bị hiểu lầm thành lời vô ơn.
+
+== dao am
+@ vo -0.85 0.1 khoc; con 0 0.35 buon; tiem 0.85 0 quyet
++ thuyen-nho -2.3 -2.4 60
+Thuyền chở cả nhà ra hòn đảo vắng, chỉ có cát, gió và tiếng sóng, rồi quay mũi trở về. Vợ An Tiêm lo lắng ôm con mà khóc.
+vo> Nơi này hoang vắng, nhà mình sống sao đây?
+tiem> Trời sinh voi, trời sinh cỏ. Còn đôi tay là còn sống được.
+? Cả nhà An Tiêm bị đưa đi đâu? | Ra đảo hoang | Lên núi cao | Vào rừng sâu | Sang nước khác | Họ bị đày ra một hòn đảo vắng ngoài biển.
+
+== dao
+@ tiem -0.7 0 quyet danh; vo 0.5 0.1 vui om; con 1.3 0.3 vui
++ nha-la 0.1 -1.9 0 0.8; lua-trai -1.6 0.6 0 0.7; gio-ca 0.95 0.75 0 0.8
+Hai vợ chồng dựng lều bằng cành cây, bắt cá, hái rau dại, xúc cát tìm nước ngọt. Đói có rau cá, rét có bếp lửa, cả nhà vẫn cười.
+con> Bố ơi, hôm nay con bắt được những ba con cá!
+? Trên đảo, nhà An Tiêm ăn gì để sống? | Cá và rau dại | Bánh chưng | Thịt voi | Mì gói | Họ tự bắt cá, hái rau, dựng lều.
+
+== dao
+@ con -0.7 0.3 ngac chi; tiem 0.75 0 ngac nghi
+@ chim 0 -0.6 q:20 y:0.55
++ da 0 -0.6 0 0.9; dua-bo -0.1 0.55 0 0.55
+Một hôm có đàn chim từ phía tây bay tới, ăn mấy miếng quả đỏ rồi nhả lại vài hạt đen nhánh trên cát. An Tiêm nhặt lên ngắm nghía.
+con> Quả gì đỏ thế hả bố? Có ăn được không?
+tiem> Chim ăn được thì người ăn được. Bố con mình gieo thử!
+? Hạt dưa đến đảo nhờ ai? | Đàn chim | Lái buôn | Vua Hùng | Con rùa | Chim ăn quả rồi nhả hạt trên cát.
+
+== dao
+@ vo -0.8 0 vui; tiem 0.75 0.1 vui
++ day-dua 0 0.55 0 1.25; day-dua 0.1 -0.8 20 1.1
+Vợ chồng xới cát, gieo hạt, ngày ngày gánh nước tưới. Hạt nảy mầm, dây bò lan khắp bãi, rồi kết ra những quả tròn xanh mướt, sọc như vẽ.
+vo> Mình xem này, quả to bằng cái đầu rồi!
+? An Tiêm chăm dưa bằng cách nào? | Gieo hạt và tưới nước hằng ngày | Để mặc cho chim | Mua phân của lái buôn | Trồng trong nhà vua | Cả nhà xới cát, gieo hạt và tưới mỗi ngày.
+
+== dao vang
+@ con 0 0.35 cuoi reo; tiem -0.9 0 vui; vo 0.9 0 cuoi
++ dua-bo 0 0.85 0 0.9; dua-dong 1.7 -0.2 0 0.8
+An Tiêm bổ quả đầu tiên. Vỏ xanh, ruột đỏ tươi, hạt đen nhánh, nếm vào ngọt mát tới tận cổ. Cả nhà đặt tên là dưa đỏ, bây giờ ta gọi là dưa hấu.
+con> Ngọt quá! Mát quá! Con ăn thêm miếng nữa nhé!
+? Quả An Tiêm trồng được chính là quả gì? | Dưa hấu | Bưởi | Mít | Dừa | Vỏ xanh, ruột đỏ, hạt đen là dưa hấu.
+
+== bien
+@ tiem -0.75 0 vui dua; lai 0.8 0 ngac
++ thuyen-buom 0.4 -3 70 1.1; dua-dong -0.1 0.7
+Chàng khắc tên mình lên vỏ dưa rồi thả xuống biển. Sóng đưa dưa vào đất liền. Thuyền buôn tìm ra đảo, đem gạo, vải, cuốc đổi lấy dưa ngọt.
+lai> Dưa này là của chú à? Ngon nhất đời tôi được ăn!
+tiem> Bác cứ lấy, cho nhà tôi xin ít gạo là quý rồi.
+? Làm sao đất liền biết tới dưa của An Tiêm? | Chàng khắc tên lên dưa rồi thả xuống biển | Chàng gửi thư | Chàng đốt lửa | Chàng cưỡi voi về | Quả dưa có khắc tên trôi vào bờ, người ta lần theo ra đảo.
+
+== cung
+@ vua -0.75 0 vui dua; tiem 0.55 0 vui chap; vo 1.35 0.1 vui
++ dua-bo -0.1 0.75 0 0.8
+* dan-reo 6 0 -1.4 4
+Dưa về tới kinh đô, vua Hùng ăn thử, biết là của An Tiêm trồng thì hối hận, cho thuyền ra đón cả nhà về. Từ đó giống dưa đỏ được trồng khắp nơi, Tết đến nhà nào cũng thích có một quả.
+vua> Con nói đúng. Của tự tay làm ra mới thật quý!
+? Cuối chuyện, vua Hùng làm gì? | Đón cả nhà An Tiêm về | Bắt chàng nộp dưa | Ra đảo ở cùng | Cấm trồng dưa | Vua nhận ra mình hiểu lầm nên cho người ra đón.

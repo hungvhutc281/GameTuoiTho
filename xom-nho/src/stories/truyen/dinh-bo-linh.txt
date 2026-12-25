@@ -1,0 +1,78 @@
+loai: Chính sử và lời kể
+vai linh = Đinh Bộ Lĩnh | be ao:#a8573a vien:#e8c98a dat cam:lau
+vai lon = Đinh Bộ Lĩnh | giap ao:#a8432e vien:#f2c14a mu:giap cam:guom rau
+vai vua = Đinh Tiên Hoàng | dai ao:#e0a93a vien:#c23a24 mu:vua rau choang:#c23a24
+vai bac = Bạn Bặc | be ao:#4f7f4a dat
+vai dien = Bạn Điền | be ao:#5a7fb0 dat toc:ngan
+vai chu = Chú Dự | ao:#5a4a3a rau cam:gay mu:khan
+vai me = Mẹ Lĩnh | nu dai ao:#8a5a4a vien:#e8c98a
+vai lao = Bác nông dân | ao:#7a5a48 mu:non dat
+
+== nha
+@ me -0.6 0 vui dua; linh 0.6 0.2 vui
+Đinh Bộ Lĩnh quê ở Hoa Lư, Ninh Bình. Cha mất sớm, cậu theo mẹ về quê, hằng ngày đi chăn trâu cho chú.
+me> Đi chăn trâu nhớ về trước tối nghe con.
+linh> Dạ, hôm nay con còn phải tập trận nữa ạ!
+? Hồi nhỏ, Đinh Bộ Lĩnh làm việc gì? | Chăn trâu | Bán bánh | Đi học ở kinh đô | Đóng thuyền | Cậu chăn trâu cùng bạn bè trong thung lũng Hoa Lư.
+
+== dong
+@ linh 0 0 cuoi gio cuoi:trau
+@ bac -1.35 0.4 cuoi reo; dien 1.5 0.4 cuoi reo
++ lau 2.4 -0.5 0 1.1; lau -2.3 -0.6 0 1.2
+Ngoài đồng, Bộ Lĩnh rủ trẻ các làng bẻ bông lau làm cờ, chia hai phe tập trận. Cậu bày mưu giỏi nên lần nào cũng thắng.
+linh> Cờ lau phất, toàn quân tiến lên!
+bac> Tiến lên!
+? Bọn trẻ dùng gì làm cờ? | Bông lau | Lá chuối | Vải đỏ | Giấy màu | Bông lau trắng mọc đầy thung lũng Hoa Lư.
+
+== sa 0
+Lũ trẻ phục lắm, tôn Bộ Lĩnh làm tướng. Chúng khoanh tay làm kiệu rước cậu đi, phất cờ lau hai bên, y như rước một ông vua thật.
+? Bạn bè rước Bộ Lĩnh bằng gì? | Khoanh tay làm kiệu | Xe ngựa | Thuyền rồng | Xe đạp | Bạn bè chụm tay làm kiệu, hai bên phất cờ lau.
+
+== lang dem
+@ linh -0.6 0.1 vui; bac 0.4 0.3 cuoi; dien 1.2 0.3 cuoi
++ lua-trai 0 0.95 0 0.7; noi 1.9 -0.5
+Lời kể rằng có hôm thắng trận to, cậu mổ trâu của chú khao quân, rồi cắm cái đuôi xuống đất.
+linh> Ăn no nhé anh em, mai tập trận tiếp!
+? Bộ Lĩnh khao quân bằng gì? | Con trâu của chú | Bánh chưng | Cá nướng | Chè đậu | Theo lời kể dân gian, cậu lỡ khao cả con trâu của chú.
+
+== nui
+@ chu -0.7 0 gian chi; linh 0.7 0.2 lo
+Chú hỏi trâu đâu, cậu nói trâu chui xuống đất rồi. Chú kéo mãi, đuôi trâu bật lên, biết mình bị lừa liền đuổi theo.
+linh> Chú ơi, trâu chui tọt xuống đất rồi ạ!
+chu> Cháu dám lừa chú à?
+? Bộ Lĩnh nói dối chú thế nào? | Trâu chui xuống đất | Trâu bay lên trời | Trâu đi học | Trâu ngủ quên | Cậu cắm đuôi trâu xuống đất rồi bảo trâu chui xuống đó.
+
+== song chieu
+@ linh 0 0.1 ngac cuoi:rong y:0.5
+@ chu 1.9 0.4 ngac q:-50
+Chạy tới bờ sông thì hết đường. Dân gian kể có con rồng vàng hiện lên cõng cậu qua sông. Người chú thấy vậy sụp xuống lạy, biết cháu mình sẽ làm nên việc lớn.
+chu> Cháu ta được rồng cõng, sau này ắt là người khác thường!
+? Ai cõng Bộ Lĩnh qua sông? | Rồng vàng | Rùa vàng | Con trâu | Con cá | Đó là chi tiết kỳ ảo do dân gian kể lại.
+
+== lang am
+@ lao 0 0.1 buon; me -1.2 0 lo
+* linh 3 -2 -1.5 1.4; giac 3 2 -1.5 1.4
+Lớn lên, đất nước rơi vào cảnh rối ren. Mười hai thủ lĩnh chiếm giữ mỗi người một vùng, đánh lẫn nhau, gọi là loạn mười hai sứ quân.
+lao> Cứ đánh nhau mãi, ruộng đồng ai cày cấy?
+? Loạn mười hai sứ quân là gì? | Mười hai thủ lĩnh chia nhau đất, đánh lẫn nhau | Mười hai con rồng | Mười hai trận lụt | Mười hai ngày hội | Đất nước bị chia cắt, dân rất khổ.
+
+== tran
+@ lon 0 0.1 quyet danh cuoi:ngua
+* linh-co 9 0 -1.5 4.6
++ khoi 2.2 -1.2 0 0.8
+Bộ Lĩnh lúc này đã là vị tướng tài. Người thì ông đánh, người thì ông khuyên hàng. Đánh đâu thắng đó, ông được gọi là Vạn Thắng Vương.
+lon> Non sông phải về một mối!
+? "Vạn Thắng Vương" nghĩa là gì? | Vị vương đánh đâu thắng đó | Vị vương giàu nhất | Vị vương cao nhất | Vị vương hiền nhất | Vạn thắng là muôn lần đều thắng.
+
+== sa 2
+Năm 968, ông dẹp yên mười hai sứ quân, lên ngôi hoàng đế, tức Đinh Tiên Hoàng. Nước lấy tên là Đại Cồ Việt, đóng đô ở Hoa Lư giữa bốn bề núi đá.
+vua> Từ nay nước ta là Đại Cồ Việt!
+? Đinh Tiên Hoàng đặt tên nước là gì? | Đại Cồ Việt | Văn Lang | Âu Lạc | Vạn Xuân | Đại Cồ Việt có nghĩa là nước Việt lớn.
+
+== dinh vang
+@ bac -0.85 0.3 cuoi gio; dien 0.85 0.3 cuoi gio; vua 0 -0.3 vui
++ co-lau -1.9 -0.3; co-lau 1.8 -0.3
+* tre 6 0 -1.3 4.2
+Ngày nay về cố đô Hoa Lư, mùa lễ hội tháng Ba âm lịch, các bạn nhỏ lại cầm bông lau diễn cảnh cờ lau tập trận, nhớ cậu bé chăn trâu đã thống nhất đất nước.
+bac> Cờ lau phất lên nào!
+? Trong lễ hội Hoa Lư, trẻ em diễn lại trò gì? | Cờ lau tập trận | Đấu vật | Đua voi | Thả diều | Cảnh cờ lau tập trận được diễn lại hằng năm ở Hoa Lư.

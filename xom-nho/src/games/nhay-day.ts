@@ -1,5 +1,5 @@
 // Nhảy dây theo trống: chạm để nhảy đúng lúc dây quét qua chân.
-import { sfx } from '../audio.ts';
+import { phat, sfx } from '../audio.ts';
 import { BI, FRIENDS, HOA, INK, TEO, kid, type Ctx } from '../art/figures.ts';
 import { drum, paintCourt, shade } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
@@ -7,14 +7,16 @@ import { TAU, clamp } from '../engine/util.ts';
 
 
 export function create(s: Stage): Game {
-  const skip = [0, 14, 34, 58][s.level] ?? 0; // mức khó bắt đầu với nhịp dây nhanh hơn
+  const skip = [0, 6, 30, 58][s.level] ?? 0; // mức khó bắt đầu với nhịp dây nhanh hơn
+  const rong = s.level === 0 ? 0.06 : s.level === 1 ? 0.1 : 0.14; // sớm trễ chừng này vẫn tính là nhảy qua
+  const cham = s.level === 0 ? 1.18 : s.level === 1 ? 1.06 : 1; // mức nhẹ thì dây quay thong thả
   let beats = 0, score = 0, lives = 3, clean = 0;
   let angle = Math.PI, air = -1, queued = 0, tripped = 0, over = false, clock = 0, tapped = false;
   let rush = 0, beatHit = 0;           // rush: số nhịp nhanh còn lại
   let turned = false;                  // đã báo nhịp phách nhẹ ở đỉnh dây
 
   /** Thời gian một vòng dây, ngắn dần theo số nhịp đã nhảy. */
-  const period = () => Math.max(0.46 - Math.min(0.1, Math.max(0, beats + skip - 95) * 0.0006), 1.2 - (beats + skip) * 0.0078) * (rush > 0 ? 0.78 : 1);
+  const period = () => Math.max(0.46 - Math.min(0.1, Math.max(0, beats + skip - 95) * 0.0006), 1.2 - (beats + skip) * 0.0078) * cham * (rush > 0 ? 0.78 : 1);
   const hang = () => Math.min(0.5, period() * Math.max(0.58, 0.74 - (beats + skip) * 0.0009));
   const jump = () => {
     if (over || tripped > 0) return;
@@ -26,18 +28,18 @@ export function create(s: Stage): Game {
     sfx.drum(1); beatHit = 1;
     if (beats === 0 && !tapped) return; // chờ người mới nhìn quen nhịp
     const u = air < 0 ? -1 : air / hang();
-    if (u > 0.14 && u < 0.88) {
+    if (u > rong && u < 1.02 - rong) {
       const perfect = Math.abs(u - 0.5) < 0.2;
       beats++;
       clean = perfect ? clean + 1 : 0;
       score += perfect ? 10 : 5;
       s.float(perfect ? 'Đúng nhịp!' : 'Hơi lệch', s.w / 2, s.h * 0.4, perfect ? '#ffd23f' : '#fff', perfect ? 26 : 20, 0.6);
-      if (clean > 0 && clean % 10 === 0) { sfx.clap(); score += 20; s.float('Cả xóm vỗ tay! +20', s.w / 2, s.h * 0.33, '#b9f07c', 24, 1.2); }
+      if (clean > 0 && clean % 10 === 0) { sfx.clap(); sfx.reo(); score += 20; s.float('Cả xóm vỗ tay! +20', s.w / 2, s.h * 0.33, '#b9f07c', 24, 1.2); }
       if (rush > 0) rush--;
       else if (beats + skip >= 16 && beats % 12 === 4) { rush = 4; s.float('Nhanh lên!', s.w / 2, s.h * 0.27, '#ffb0a0', 32, 1.2); }
     } else {
       lives--; clean = 0; rush = 0; tripped = 1.1;
-      sfx.slap(1); sfx.miss(); s.shake(0.2); s.lives(lives);
+      if (!phat('vatnga', { to: 0.6 })) sfx.slap(1); sfx.miss(); phat('oa', { to: 0.45, tre: 0.2 }); s.shake(0.2); s.lives(lives);
       s.float('Vướng dây!', s.w / 2, s.h * 0.4, '#ffb0a0', 32);
       if (lives <= 0) {
         over = true;
@@ -50,12 +52,12 @@ export function create(s: Stage): Game {
   const step = (dt: number) => {
     clock += dt;
     beatHit = Math.max(0, beatHit - dt * 5);
-    if (air >= 0) { air += dt; if (air >= hang()) { air = -1; s.puff(s.w / 2, s.h * 0.72, 3, 5); if (queued > 0) { queued = 0; air = 0; } } }
+    if (air >= 0) { air += dt; if (air >= hang()) { air = -1; sfx.step(); s.puff(s.w / 2, s.h * 0.72, 3, 5); if (queued > 0) { queued = 0; air = 0; } } }
     queued = Math.max(0, queued - dt);
     if (over) return;
     if (tripped > 0) { tripped -= dt; if (tripped <= 0) { angle = Math.PI * 0.6; turned = false; } return; }
     angle += (TAU / period()) * dt;
-    if (!turned && angle >= Math.PI) { turned = true; sfx.tick(); }
+    if (!turned && angle >= Math.PI) { turned = true; if (!phat('vut', { to: 0.32, cao: 3 })) sfx.tick(); }
     if (angle >= TAU) { angle -= TAU; turned = false; onGround(); }
   };
 
@@ -101,7 +103,7 @@ export function create(s: Stage): Game {
 
 export const info: Info = {
   id: 'nhay-day', stats: ['nhịp', 'điểm'], lives: 3, lead: 'Tui nhảy dây được', unit: 'nhịp',
-  goals: [24, 60, 70, 82], goalText: (n) => `Nhảy đủ ${n} nhịp`,
+  goals: [12, 34, 55, 82], thu: 5, goalText: (n) => `Nhảy đủ ${n} nhịp`,
   titles: ['Còn vướng dây', 'Bắt được nhịp rồi', 'Dẻo như dây thun', 'Nhịp trống Mê Linh', 'Chân có lò xo'],
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

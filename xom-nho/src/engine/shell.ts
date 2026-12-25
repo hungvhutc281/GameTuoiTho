@@ -1,11 +1,14 @@
 // Khung chung cho mọi trò: canvas, vòng lặp, điểm, mạng, tạm dừng, bảng kết quả.
 import { INK, type Ctx } from '../art/figures.ts';
-import { sfx, toggleMute, unlockAudio } from '../audio.ts';
-import { KHU, MUC, type Part } from '../content.ts';
-import { save } from '../store.ts';
-import { backIcon, soundIcon } from '../ui.ts';
-import { levelMenu, showEnding, type Choice } from './ending.ts';
+import { khiMon } from '../am/phoi.ts';
+import { moAmLuong } from '../am-luong.ts';
+import { sfx, unlockAudio, type TenNen } from '../audio.ts';
+import { KHU, MUC, monOf, type Part } from '../content.ts';
+import { persist, save } from '../store.ts';
+import { backIcon, pauseIcon, soundIcon } from '../ui.ts';
+import { levelMenu, showEnding, showPractice } from './ending.ts';
 import { createLoop } from './loop.ts';
+import { NGUOI, bangXep, moiLuot, type ThemXep } from './nguoi.ts';
 import { TAU } from './util.ts';
 
 export interface Stage {
@@ -13,9 +16,22 @@ export interface Stage {
   readonly h: number;
   /** Người chơi mới, cần hướng dẫn kỹ hơn. */
   readonly fresh: boolean;
+  /** Ván chơi thử: luật mức Dễ, đích ngắn, không ghi thua. */
+  readonly practice: boolean;
   /** Mức đang chơi: 0 dễ, 1 trung bình, 2 hơi khó, 3 siêu khó. */
   readonly level: number;
   readonly goal: number;
+  /** Kiểu chơi đang chọn, 0 nếu trò chỉ có một kiểu. */
+  readonly kieu: number;
+  /** Mấy người cùng chơi trên một sân. Thi lần lượt thì mỗi lượt vẫn là 1. */
+  readonly nguoi: number;
+  /** Bản đồ đang chọn, và cả xóm đang chơi mấy bạn (tính cả bạn do máy đóng). */
+  readonly canh: number;
+  readonly soBan: number;
+  /** Khung chứa hai tấm vẽ, để trò 3D đặt thêm tấm của mình vào giữa. */
+  readonly khung: HTMLElement;
+  /** Thua liền mấy ván thì máy nhường 0, 1 hoặc 2 nấc. Chỉ có ở mức Dễ và Trung bình. */
+  readonly nhuong: number;
   prompt(text: string, strong?: boolean): void;
   stat(i: 0 | 1, v: string | number): void;
   lives(n: number): void;
@@ -24,6 +40,12 @@ export interface Stage {
   shake(s: number): void;
   /** Hết ván. Không truyền `won` thì tự so `value` với mục tiêu của mức. */
   finish(value: number, sub?: string, delay?: number, won?: boolean): void;
+  /** Bảng điểm từng người, thay cho hai ô điểm. `toi` là người đang tới lượt. */
+  bang(ds: { ten: string; mau: string; diem: number }[], toi: number): void;
+  /** Hết ván nhiều người trên một sân: xếp hạng theo điểm. */
+  tongKet(diem: number[], sub?: string, delay?: number, them?: ThemXep): void;
+  /** Dừng sân để hiện một bảng riêng của trò; gọi `dong` để chơi tiếp. */
+  moBang(ve: (el: HTMLElement, dong: () => void) => void): void;
   /** Vẽ sẵn một lớp hình để dùng lại nhiều khung. */
   layer(w: number, h: number, paint: (c: Ctx) => void): HTMLCanvasElement;
 }
@@ -33,11 +55,43 @@ export interface Game {
   /** Vẽ nền, chỉ gọi khi đổi cỡ màn hình. */
   paint(c: Ctx, w: number, h: number): void;
   frame(dt: number, c: Ctx): void;
-  down?(x: number, y: number): void;
-  move?(x: number, y: number): void;
+  down?(x: number, y: number, ngon: number): void;
+  move?(x: number, y: number, ngon: number): void;
   /** `ok` là false khi hệ thống ngắt giữa chừng. */
-  up?(x: number, y: number, ok: boolean): void;
+  up?(x: number, y: number, ok: boolean, ngon: number): void;
   space?(down: boolean): void;
+  /** Phím mũi tên hoặc WASD trên máy tính: hướng đang giữ, mỗi chiều -1, 0 hoặc 1. */
+  phim?(x: number, y: number): void;
+  /** Phím phụ: Shift giữ để chạy nhanh, Ctrl để cúi. */
+  phu?(k: 'nhanh' | 'cui', down: boolean): void;
+  /** Hết ván: chép cảnh đang hiện vào tấm nền để làm ảnh khoe. Chỉ trò 3D cần. */
+  chup?(c: Ctx, w: number, h: number): void;
+  /** Máy vẽ không kịp, giảm bớt độ nét. */
+  cham?(): void;
+  /** Trạng thái sân cho người chơi mô phỏng, chỉ dùng khi canh độ khó. */
+  soi?(): Record<string, unknown>;
+  /** Nhiều ngón cùng chạm một lúc: mỗi lần chạm gọi down, không gọi move và up. */
+  nhieuTay?: boolean;
+  /** Theo dõi từng ngón riêng, cho hai người cùng giữ cần: `ngon` là số của ngón đó. */
+  nhieuNgon?: boolean;
+}
+
+export interface KieuChoi {
+  ten: string;
+  /** Luật tóm tắt, hiện ngay trong bảng chọn. */
+  loi: string;
+  hinh: (c: Ctx, w: number, h: number) => void;
+  lead?: string; unit?: string; titles?: Info['titles'];
+  /** Đích của từng mức, khi mỗi kiểu một khác. */
+  dich?: (level: number, soBan: number) => string;
+  /** Chữ trên hai ô điểm, khi kiểu này đếm thứ khác. */
+  stats?: Info['stats'];
+  /** Kiểu này không dùng mạng. */
+  khongMang?: boolean;
+  /** Những số người chơi chung một sân ở kiểu này, khi khác với các kiểu còn lại. */
+  chung?: number[];
+  /** Nhiều người thật chuyền máy: không ghi vào hộp thiếc. */
+  chuyen?: boolean;
 }
 
 export interface Info {
@@ -50,11 +104,37 @@ export interface Info {
   titles: [string, string, string, string, string];
   goals: [number, number, number, number];
   goalText(goal: number, level: number): string;
+  /** Đích của ván chơi thử, mặc định bằng một phần ba đích mức Dễ. */
+  thu?: number;
   /** Đạt mục tiêu là thắng ngay. Tắt khi phải chờ hết ván mới biết. */
   auto?: boolean;
   /** Số giây ngắm thành quả trước khi hiện bảng thắng. */
   cheer?: number;
-  extra?: Choice[];
+  kieu?: KieuChoi[];
+  /** Nhiều bản đồ để chọn. */
+  canh?: string[];
+  /** Chọn cả xóm có mấy bạn cùng chơi, thay cho hàng chọn mấy người. */
+  soBan?: { tu: number; den: number; dau: number; loi: (n: number, kieu: number) => string };
+  /** Luật theo số người cho bảng Cách chơi, nếu khác lời chung. */
+  loiNhom?: [string, string][];
+  /** Những số người mà trò tự lo cả ván trên một sân. Số khác thì thi lần lượt, chuyền tay một máy. */
+  chung?: number[];
+  /** Chọn được mấy người, mặc định từ 1 đến 4. */
+  nguoi?: number[];
+  /** Lời ngắn dưới hàng chọn số người, khi chơi chung một sân. */
+  luatChung?: (nguoi: number) => string;
+  /** Luật khi chơi một mình, nếu khác với "đạt đích của mức là thắng". */
+  luatMot?: string;
+  /** Chữ nhỏ ở nút chọn mức khi có từ hai người. */
+  mucNhom?: (level: number) => string;
+  /** Chơi chung một sân thì không chia mức. */
+  chungMotMuc?: boolean;
+  /** Mỗi lượt thi dài nhất mấy giây; 0 là trò tự có giờ hoặc tự hết. */
+  luotGiay?: number;
+  /** Lời báo máy sẽ nhường, khi thua mấy ván liền. */
+  nhuongText?: (level: number, kieu: number) => string;
+  /** Tiếng nền theo bản đồ đang chọn, nếu khác tiếng nền chung của trò. */
+  nen?: (canh: number) => TenNen;
   /** Nơi nút quay về dẫn tới, mặc định là trang của thể loại. */
   back?: string;
 }
@@ -62,32 +142,55 @@ export interface Info {
 interface Float { text: string; x: number; y: number; t: number; life: number; size: number; color: string }
 interface Dust { x: number; y: number; vx: number; vy: number; t: number; life: number; r: number; color: string }
 
+/** Số ván thua liền ở từng mức, để nới tay cho bé. Chỉ nhớ trong lần mở này. */
+const thua = new Map<string, number>();
+/** Số người và kiểu chơi đã chọn, giữ nguyên khi sang trò khác để cả nhóm khỏi chọn lại. */
+let nhom = 1;
+const kieuDaChon = new Map<string, number>(), canhDaChon = new Map<string, number>(), banDaChon = new Map<string, number>();
+const PHIM: Record<string, [number, number]> = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
+const MUC_NHOM = ['Nhẹ nhàng, ai cũng theo được', 'Vừa sức cả nhà', 'Nhanh hơn, dễ lỡ hơn', 'Chỉ dành cho tay cừ'];
+
 export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): () => void {
   const lives = info.lives ?? 0, part = info.part ?? 'choi', auto = info.auto !== false;
   root.innerHTML = `
-    <div class="stage">
+    <div class="stage" data-tro="${info.id}" ${part === 'tho' ? 'data-tho' : ''}>
       <div class="scene"><canvas class="bg"></canvas><canvas class="fg"></canvas></div>
       <div class="hud">
         <a class="round" href="${info.back ?? KHU[part].link}" aria-label="Quay lại">${backIcon}</a>
-        <div class="tally"><b data-s0>0</b><span><span data-goal></span> ${info.stats[0]}</span></div>
-        ${info.stats[1] ? `<div class="tally score"><b data-s1>0</b><span>${info.stats[1]}</span></div>` : ''}
+        <div class="bang" data-bang hidden></div>
+        <div class="tally"><b data-s0>0</b><span><span data-goal></span> <span data-t0>${info.stats[0]}</span></span></div>
+        ${info.stats[1] ? `<div class="tally score"><b data-s1>0</b><span data-t1>${info.stats[1]}</span></div>` : ''}
         <div class="lives" data-lives role="img"></div>
-        <button class="round" data-mute></button>
+        <button class="round" data-nut></button>
       </div>
       <p class="prompt" data-prompt aria-live="polite"></p>
+      <p class="dang-luot" data-luot hidden></p>
       <div class="over" data-over hidden></div>
     </div>`;
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s);
   const stageEl = $('.stage')!, scene = $('.scene')!, over = $('[data-over]')!, promptEl = $('[data-prompt]')!;
-  const stats = [$('[data-s0]'), $('[data-s1]')], livesEl = $('[data-lives]')!, goalEl = $('[data-goal]')!, muteEl = $('[data-mute]')!;
+  const stats = [$('[data-s0]'), $('[data-s1]')], livesEl = $('[data-lives]')!, goalEl = $('[data-goal]')!, nutEl = $('[data-nut]')!, bangEl = $('[data-bang]')!, luotEl = $('[data-luot]')!;
   const bg = $<HTMLCanvasElement>('.bg')!, fg = $<HTMLCanvasElement>('.fg')!;
   const b = bg.getContext('2d', { alpha: false })!, c = fg.getContext('2d')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let w = 0, h = 0, quality = Math.min(devicePixelRatio || 1, 2);
+  const ngon = new Set<number>();
+  let hen = 0;
   let pointer = -1, paused = false, shake = 0, menuOpen = false;
-  let done: { value: number; sub?: string; won: boolean } | null = null, wait = 0, level = 0;
-  const goal = () => info.goals[level] ?? Infinity;
+  interface Ket { value: number; sub?: string; won: boolean; diem?: number[]; them?: ThemXep }
+  let done: Ket | null = null, wait = 0, level = 0, practice = false, so0 = 0, bangCu = '';
+  const folk = part === 'choi' || part === 'tho', soNguoi = folk ? info.nguoi ?? [1, 2, 3, 4] : [1], giay = info.luotGiay ?? 60;
+  let kieu = kieuDaChon.get(info.id) ?? 0, canh = canhDaChon.get(info.id) ?? 0, soBan = banDaChon.get(info.id) ?? info.soBan?.dau ?? 1, n = Math.max(...soNguoi.filter((x) => x <= nhom));
+  /** Cuộc thi lần lượt: tới lượt thứ mấy, điểm từng người, còn bao nhiêu giây. */
+  let thi: { luot: number; diem: number[]; con: number } | null = null;
+  const K = () => info.kieu?.[kieu], chungDuoc = (x: number) => !!(K()?.chung ?? info.chung)?.includes(x), chung = () => n > 1 && chungDuoc(n);
+  const ten = monOf(part, info.id)!.ten, khoa = (l: number) => `${part}/${info.id}/${kieu}/${l}`;
+  const nhuong = (l: number) => (folk && l < 2 ? Math.min(2, Math.max(0, (thua.get(khoa(l)) ?? 0) - 1)) : 0);
+  /** Thua từ hai ván liền ở mức Dễ hay Trung bình thì đích ngắn lại 20%, tối đa hai nấc. */
+  const goalOf = (l: number) => Math.max(1, Math.ceil(info.goals[l] * (1 - 0.2 * nhuong(l))));
+  const goal = () => (n > 1 && !practice ? Infinity : practice ? info.thu ?? Math.max(1, Math.ceil(info.goals[0] / 3)) : goalOf(level));
+  const dich = (l: number, g = goalOf(l)) => K()?.dich?.(l, soBan) ?? info.goalText(g, l);
   let promptText = '';
   // Mảng cấp sẵn, dùng lại liên tục để trình duyệt không phải dọn bộ nhớ giữa ván.
   const floats: Float[] = Array.from({ length: 10 }, () => ({ text: '', x: 0, y: 0, t: 9, life: 1, size: 20, color: '#fff' }));
@@ -97,9 +200,16 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const stage: Stage = {
     get w() { return w; },
     get h() { return h; },
-    get fresh() { return !(`${part}/${info.id}` in save.bests); },
+    get fresh() { return practice || !(`${part}/${info.id}` in save.bests); },
+    get practice() { return practice; },
     get level() { return level; },
     get goal() { return goal(); },
+    get kieu() { return kieu; },
+    get nguoi() { return practice || !chung() ? 1 : n; },
+    get canh() { return canh; },
+    get soBan() { return practice ? Math.min(4, soBan) : soBan; },
+    get khung() { return scene; },
+    get nhuong() { return n > 1 || practice ? 0 : nhuong(level); },
     prompt(text, strong = false) {
       if (text === promptText) return;
       promptText = text;
@@ -110,6 +220,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     stat(i, v) {
       const el = stats[i], s = String(v);
       if (el && el.textContent !== s) el.textContent = s;
+      if (i === 0) so0 = Number(v) || 0;
       if (i === 0 && auto && Number(v) >= goal() && !done) { stage.float('Thắng rồi!', w / 2, h * 0.36, '#ffd23f', 44, 1.4); sfx.right(); stage.finish(goal(), undefined, info.cheer ?? 1.1); }
     },
     lives(n) {
@@ -127,17 +238,30 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     },
     shake(s) { if (!calm) shake = Math.max(shake, s); },
     finish(value, sub, delay = 0.9, won = value >= goal()) { if (!done) { done = { value, sub, won }; wait = delay; } },
+    bang(ds, toi) {
+      const s = ds.map((d, i) => `<span class="${i === toi && ds.length > 1 ? 'on' : ''}" style="--m:${d.mau}"><small>${d.ten}</small><b>${d.diem}</b></span>`).join('');
+      if (s === bangCu) return;
+      bangCu = bangEl.innerHTML = s; bangEl.hidden = false; stageEl.classList.add('co-bang');
+    },
+    tongKet(diem, sub, delay = 1.2, them) { if (!done) { done = { value: 0, sub, won: true, diem, them }; wait = delay; } },
+    moBang(ve) {
+      menuOpen = true; buong();
+      stageEl.classList.add('choosing'); setNut(); over.hidden = false;
+      ve(over, () => { menuOpen = false; stageEl.classList.remove('choosing'); setNut(); over.hidden = true; over.innerHTML = ''; });
+    },
     layer(lw, lh, paint) {
       const el = document.createElement('canvas');
       el.width = Math.ceil(lw * quality); el.height = Math.ceil(lh * quality);
       const lc = el.getContext('2d')!;
       lc.scale(quality, quality);
-      paint(lc);
+      paint(lc); lops.push(el);
       return el;
     },
   };
 
   let game: Game;
+  let lops: HTMLCanvasElement[] = []; // tranh vẽ sẵn của ván: sang ván khác hay rời trò thì trả bộ nhớ
+  const nhaLop = () => { for (const el of lops) el.width = el.height = 0; lops = []; };
 
   const resize = () => {
     const r = stageEl.getBoundingClientRect();
@@ -184,64 +308,168 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
       const a = shake * 34;
       scene.style.transform = shake ? `translate3d(${(Math.random() - 0.5) * a}px,${(Math.random() - 0.5) * a}px,0) scale(1.03)` : '';
     }
+    if (thi && !done && !menuOpen && giay) { // mỗi lượt thi có giờ, để bạn khác không phải chờ lâu
+      thi.con -= dt; paintLuot();
+      if (thi.con <= 0) { stage.float('Hết giờ!', w / 2, h * 0.36, '#ffd23f', 40, 1.2); sfx.home(); stage.finish(so0, undefined, 0.7, true); }
+    }
     if (done && !menuOpen && (wait -= dt) <= 0) { const r = done; done = null; showResult(r); }
   };
 
   const loop = createLoop(frame, () => {
+    game.cham?.();
     if (quality > 1) { quality = Math.max(1, quality - 0.5); resize(); }
   });
 
-  function showResult(r: { value: number; sub?: string; won: boolean }) {
+  /** Ô nhỏ góc dưới: ai đang chơi, còn mấy giây. */
+  function paintLuot() {
+    const s = thi ? `${NGUOI[thi.luot].ten}${giay ? `, còn ${Math.max(0, Math.ceil(thi.con))} giây` : ' đang chơi'}` : '';
+    if (luotEl.textContent !== s) luotEl.textContent = s;
+    luotEl.hidden = !s; if (thi) luotEl.style.setProperty('--m', NGUOI[thi.luot].mau);
+  }
+
+  function showResult(r: Ket) {
     loop.stop();
     scene.style.transform = '';
     stage.prompt('');
-    const ranked = level < MUC.length;
+    game.chup?.(b, w, h);
+    if (practice) {
+      showPractice(over, ten, r.won, { vao: () => { practice = false; level = 0; restart(); }, lai: restart, cach: chiDan });
+      return;
+    }
+    const don = K()?.unit ?? info.unit;
+    if (thi) { thi.diem.push(r.value); if (++thi.luot < n) { moiChoi(); return; } r.diem = thi.diem; thi = null; paintLuot(); }
+    if (r.diem) { bangXep(over, { part, id: info.id, diem: r.diem, don, muc: chung() && info.chungMotMuc ? '' : MUC[level].toLowerCase(), ...r.them }, bg, () => batDau(level), choose); return; }
+    const cu = goal(), nhe = nhuong(level);
+    if (r.won) thua.delete(khoa(level)); else thua.set(khoa(level), (thua.get(khoa(level)) ?? 0) + 1);
+    const moi = goal();
     showEnding(over, {
-      part, id: info.id, level, won: r.won, value: r.value, sub: r.sub, unit: info.unit, lead: info.lead,
-      title: ranked ? info.titles[r.won ? level + 1 : 0] : r.sub ?? '', goal: ranked ? info.goalText(goal(), level) : '',
-    }, bg, (l) => { level = l; restart(); }, choose);
+      noi: r.won ? undefined : moi < cu ? `Ván sau cả xóm nới tay cho bạn: ${dich(level, moi).toLowerCase()}.` : info.nhuongText && nhuong(level) > nhe ? `${info.nhuongText(level, kieu)}.` : undefined,
+      part, id: info.id, level, won: r.won, value: r.value, sub: r.sub, unit: don, lead: K()?.lead ?? info.lead, kieu: info.kieu ? kieu : undefined,
+      title: (K()?.titles ?? info.titles)[r.won ? level + 1 : 0], goal: dich(level, cu),
+    }, bg, batDau, choose);
+  }
+
+  /** Vào ván mới: một người thì chơi luôn, thi lần lượt thì mời người đầu tiên. */
+  function batDau(l: number) {
+    level = l; practice = false;
+    if (n > 1 && !chung()) { thi = { luot: 0, diem: [], con: giay }; moiChoi(); } else { thi = null; restart(); }
+  }
+
+  const luatLuot = () => `Mỗi bạn một lượt${giay ? `, dài nhất ${giay} giây` : ''}, cùng một mức. Ai được nhiều ${(K()?.stats ?? info.stats)[0]} nhất thì thắng.`;
+
+  const luatNhom = (x: number) => (chungDuoc(x) ? info.luatChung!(x) : luatLuot());
+
+  /** Dừng sân, hiện bảng đưa máy cho người kế tiếp. */
+  function moiChoi() {
+    restart(); menuOpen = true;
+    stageEl.classList.add('choosing'); setNut(); luotEl.hidden = true;
+    moiLuot(over, { mon: ten, n, luot: thi!.luot, diem: thi!.diem, don: info.unit, luat: luatLuot() }, restart, choose);
   }
 
   /** Bảng chọn mức, phía sau là sân chơi đứng yên. */
-  function choose() {
-    level = 0;
+  function choose(yen: unknown = false) {
+    level = 0; practice = false; thi = null;
     restart();
     menuOpen = true;
-    stageEl.classList.add('choosing'); // nút quay về và nút tiếng vẫn bấm được
-    levelMenu(over, part, info.id, (l) => info.goalText(info.goals[l], l), (l) => { level = l; restart(); }, info.extra);
+    stageEl.classList.add('choosing'); setNut(); // nút quay về và nút tiếng vẫn bấm được
+    const motMinh = n === 1, motNut = chung() && !!info.chungMotMuc;
+    levelMenu(over, part, info.id, (l) => (motMinh ? dich(l) : (info.mucNhom ?? ((x) => MUC_NHOM[x]))(l)), batDau, folk ? {
+      cach: () => chiDan(), thu: choiThu, motNut, yen: yen === true,
+      nguoi: info.soBan ? undefined : { dang: n, ds: soNguoi, loi: motMinh ? '' : luatNhom(n), doi: (x) => { nhom = n = x; choose(true); } },
+      canh: info.canh && { ds: info.canh, dang: canh, doi: (x) => { canh = x; canhDaChon.set(info.id, x); choose(true); } },
+      soBan: info.soBan && { ...info.soBan, dang: soBan, loi: info.soBan.loi(soBan, kieu), doi: (x) => { soBan = x; banDaChon.set(info.id, x); choose(true); } },
+      kieu: info.kieu && { ds: info.kieu, dang: kieu, doi: (x) => { kieu = x; kieuDaChon.set(info.id, x); choose(true); } },
+    } : undefined, motMinh ? info.kieu && part === 'choi' ? (l) => !!save.kieu[`${part}/${info.id}/${kieu}/${l}`] : undefined : () => false);
+  }
+
+  function choiThu() { level = 0; practice = true; thi = null; restart(); stage.float('Chơi thử', w / 2, h * 0.34, '#b9f07c', 34, 1.4); }
+
+  /** Hướng dẫn có hình động, tải riêng vì chỉ cần khi mở. `ve` là việc làm khi đóng bảng. */
+  function chiDan(ve: () => void = choose, nut = 'Chọn mức') {
+    if (!menuOpen) { menuOpen = true; loop.start(); }
+    stageEl.classList.add('choosing'); setNut();
+    save.xem[info.id] = true; persist();
+    void import('./chi-dan.ts').then((m) => { if (root.isConnected && menuOpen) m.moChiDan(over, info.kieu && kieu ? `${info.id}/${kieu}` : info.id, K() && part === 'choi' ? `${ten}: ${K()!.ten.toLowerCase()}` : ten, { thu: choiThu, choi: ve, nut, nhom: loiNhom() }); }, () => ve());
+  }
+
+  /** Luật cho một người, hai người và nhiều người, hiện trong bảng Cách chơi. */
+  function loiNhom(): [string, string][] {
+    if (info.loiNhom) return info.loiNhom;
+    const ds: [string, string][] = [['1 người', info.luatMot ?? 'Chọn một trong bốn mức. Đạt đích của mức đó là thắng.']], dong = soNguoi.filter((x) => x > 2);
+    if (soNguoi.includes(2)) ds.push(['2 người', luatNhom(2)]);
+    if (dong.length) ds.push([`${dong.join(' hoặc ')} người`, `${luatNhom(dong[dong.length - 1])} Xong thì lên bục xếp hạng nhất, nhì, ba.`]);
+    return ds;
+  }
+
+  function tamDung() {
+    if (menuOpen || !over.hidden) return;
+    loop.stop(); buong();
+    game.space?.(false);
+    paused = false;
+    over.hidden = false;
+    over.innerHTML = `
+      <div class="panel" role="dialog" aria-label="Tạm dừng">
+        <h3>Nghỉ một chút</h3>
+        <button class="btn main" data-a>Chơi tiếp</button>
+        ${folk ? '<button class="btn" data-b>Cách chơi</button>' : ''}
+        <div class="pair"><button class="btn" data-c>${thi ? 'Lại lượt này' : 'Chơi lại'}</button><button class="btn" data-d>Đổi mức</button></div>
+        <button class="btn" data-e>Âm lượng</button>
+      </div>`;
+    const bam = (s: string, f: (b: HTMLButtonElement) => void) => { const el = over.querySelector<HTMLButtonElement>(s); if (el) el.onclick = () => { unlockAudio(); sfx.tap(); f(el); }; };
+    const tiep = () => { menuOpen = false; stageEl.classList.remove('choosing'); setNut(); over.hidden = true; over.innerHTML = ''; loop.start(); };
+    bam('[data-a]', tiep); bam('[data-b]', () => chiDan(tiep, 'Chơi tiếp')); bam('[data-c]', restart); bam('[data-d]', () => choose());
+    bam('[data-e]', () => moAmLuong());
   }
 
   function restart() {
-    done = null; pointer = -1; shake = 0; menuOpen = false;
+    done = null; pointer = -1; ngon.clear(); shake = 0; menuOpen = false;
     over.hidden = true; over.innerHTML = '';
-    stageEl.classList.remove('choosing');
-    goalEl.textContent = auto && level < MUC.length ? `/${goal()}` : '';
+    stageEl.classList.remove('choosing'); setNut();
+    if (info.kieu) { const st = K()?.stats ?? info.stats, o1 = $('[data-t1]'); $('[data-t0]')!.textContent = st[0]; if (o1) { o1.textContent = st[1] ?? ''; o1.parentElement!.hidden = !st[1]; } livesEl.classList.toggle('khong', !!K()?.khongMang); }
+    goalEl.textContent = auto && Number.isFinite(goal()) ? `/${goal()}` : '';
+    so0 = 0; bangCu = bangEl.innerHTML = ''; bangEl.hidden = true; stageEl.classList.remove('co-bang');
+    if (thi) thi.con = giay;
+    paintLuot();
     for (const f of floats) f.t = 9;
     stats.forEach((s) => { if (s) s.textContent = '0'; });
     stage.lives(lives);
     stage.prompt('');
+    nhaLop();
     game = make(stage);
     resize();
     loop.start();
   }
 
+  /** Coi như mọi ngón đã nhấc, khi ván bị ngắt giữa chừng. */
+  function buong() { if (pointer !== -1) { const p = pointer; pointer = -1; game.up?.(0, 0, false, p); } for (const p of [...ngon]) { ngon.delete(p); game.up?.(0, 0, false, p); } }
   const at = (e: PointerEvent) => { const r = stageEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
   const down = (e: PointerEvent) => {
     unlockAudio();
     if (paused) { paused = false; stage.prompt(''); loop.start(); return; }
-    if (pointer !== -1 || !over.hidden || (e.target as Element).closest('.round')) return;
+    if (!over.hidden || (e.target as Element).closest('.round')) return;
+    if (game.nhieuTay) { game.down?.(...at(e), e.pointerId); return; }
+    if (game.nhieuNgon) { ngon.add(e.pointerId); try { stageEl.setPointerCapture(e.pointerId); } catch { /* con trỏ đã nhả */ } game.down?.(...at(e), e.pointerId); return; }
+    if (pointer !== -1) return;
     pointer = e.pointerId;
     try { stageEl.setPointerCapture(pointer); } catch { /* con trỏ đã nhả */ }
-    game.down?.(...at(e));
+    game.down?.(...at(e), pointer);
   };
-  const move = (e: PointerEvent) => { if (e.pointerId === pointer) game.move?.(...at(e)); };
+  const move = (e: PointerEvent) => { if (e.pointerId === pointer || ngon.has(e.pointerId)) game.move?.(...at(e), e.pointerId); };
   const up = (e: PointerEvent) => {
     unlockAudio(); // iPhone đời cũ chỉ mở tiếng khi nhấc tay
+    if (ngon.delete(e.pointerId)) { game.up?.(...at(e), e.type === 'pointerup', e.pointerId); return; }
     if (e.pointerId !== pointer) return;
     pointer = -1;
-    game.up?.(...at(e), e.type === 'pointerup');
+    game.up?.(...at(e), e.type === 'pointerup', e.pointerId);
   };
+  const giuPhim = new Set<string>();
   const key = (e: KeyboardEvent) => {
+    const huong = PHIM[e.code];
+    if (huong && game.phim) { // buông phím thì luôn nhận, bấm thì chỉ nhận khi đang chơi
+      if (e.type === 'keyup') giuPhim.delete(e.code); else if (over.hidden) { giuPhim.add(e.code); e.preventDefault(); unlockAudio(); }
+      const v = [...giuPhim].reduce((s, k) => [s[0] + PHIM[k][0], s[1] + PHIM[k][1]], [0, 0]); game.phim(Math.sign(v[0]), Math.sign(v[1])); return;
+    }
+    if ((e.key === 'Shift' || e.key === 'Control') && game.phu && over.hidden) { if (!e.repeat) { e.preventDefault(); unlockAudio(); game.phu(e.key === 'Shift' ? 'nhanh' : 'cui', e.type === 'keydown'); } return; }
     if (e.code !== 'Space' || e.repeat || !over.hidden || (e.target as Element).closest?.('button, a')) return;
     e.preventDefault();
     if (e.type === 'keydown') unlockAudio();
@@ -250,8 +478,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const block = (e: Event) => e.preventDefault();
   const visibility = () => {
     if (!document.hidden || !loop.running) return;
-    loop.stop();
-    if (pointer !== -1) { pointer = -1; game.up?.(0, 0, false); }
+    loop.stop(); buong();
     game.space?.(false);
     paused = true;
     if (!menuOpen) stage.prompt('Chạm để chơi tiếp', true); else { paused = false; loop.start(); }
@@ -266,18 +493,23 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   addEventListener('keydown', key);
   addEventListener('keyup', key);
   document.addEventListener('visibilitychange', visibility);
-  const setMute = () => { muteEl.innerHTML = soundIcon(save.muted); muteEl.setAttribute('aria-label', save.muted ? 'Bật tiếng' : 'Tắt tiếng'); };
-  muteEl.onclick = () => { unlockAudio(); toggleMute(); setMute(); };
-  setMute();
+  /** Một nút hai việc: đang chọn mức thì mở bảng Âm lượng, đang chơi thì tạm dừng. */
+  function setNut() {
+    nutEl.innerHTML = menuOpen ? soundIcon(!!save.tat.tong) : pauseIcon;
+    nutEl.setAttribute('aria-label', menuOpen ? 'Âm lượng' : 'Tạm dừng');
+    clearTimeout(hen); hen = window.setTimeout(() => khiMon(part, info.id, !menuOpen, info.nen?.(canh)), 90); // vào ván và mở bảng nghe khác nhau
+  }
+  nutEl.onclick = () => { unlockAudio(); if (menuOpen) moAmLuong(setNut); else tamDung(); };
 
   const box = stageEl.getBoundingClientRect();
   w = box.width; h = box.height;
   choose();
+  if (folk && !save.xem[info.id] && !save.tries[`${part}/${info.id}`]) chiDan(); // lần đầu thì chỉ cách chơi trước
   const ro = new ResizeObserver(() => { const r = stageEl.getBoundingClientRect(); if (r.width !== w || r.height !== h) resize(); });
   ro.observe(stageEl);
 
   return () => {
-    loop.stop();
+    loop.stop(); clearTimeout(hen); nhaLop();
     ro.disconnect();
     removeEventListener('keydown', key);
     removeEventListener('keyup', key);

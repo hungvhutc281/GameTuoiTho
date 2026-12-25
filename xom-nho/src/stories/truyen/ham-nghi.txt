@@ -1,0 +1,85 @@
+loai: Chính sử
+nguon: Doanh nhân Plus: Hàm Nghi, vị vua họa sĩ | https://doanhnhanplus.vn/ham-nghi-vi-vua-hoa-si-137957.html
+nguon: Báo Tuổi Trẻ: Đưa 21 bức tranh của vua Hàm Nghi trở về | https://tuoitre.vn/dua-21-buc-tranh-cua-vua-ham-nghi-tro-ve-que-huong-20250324182045215.htm
+vai vua = Vua Hàm Nghi | tre dai ao:#e0a93a vien:#c23a24 mu:khan mau:#e0a93a
+vai rung = Vua Hàm Nghi | tre ao:#7a6a4a vien:#c23a24 mu:khan mau:#c23a24
+vai hoa = Họa sĩ Tử Xuân | dai ao:#2c3352 vien:#8d979d mu:khan cam:but
+vai thuyet = Tôn Thất Thuyết | giap ao:#8a3a2c vien:#f2c14a mu:khan mau:#3a2a22 rau cam:guom
+vai thiep = Tôn Thất Thiệp | tre ao:#4f7f4a vien:#e8c98a mu:khan cam:giao
+vai tay = Sĩ quan Pháp | ao:#c9b78a quan:#b5a272 mu:coi mau:#f1e6c4 rau da:#f2cda8
+vai dan = Bà Mường | gia nu dai ao:#5a4a6a vien:#c23a24 mu:luc
+vai be = Bé Tre | be ao:#e8a530 dat
+
+== kinh am
+@ tay 0.7 0 gian chi; be -0.8 0.3 lo
+* linh-tay 5 1 -0.9 3
+Cuối thế kỷ 19, thực dân Pháp đem tàu chiến, súng lớn đến chiếm dần nước ta. Triều đình Huế yếu thế, ký hết giấy này tới giấy khác.
+be> Mấy ông Tây kia đến đây làm gì vậy?
+? Nước nào xâm chiếm nước ta cuối thế kỷ 19? | Pháp | Tống | Nguyên | Ngô | Thực dân Pháp đánh chiếm nước ta từ năm 1858.
+
+== cung
+@ vua 0 -0.2 lo; thuyet -1.05 0.1 quyet chap
+* quan 5 0 -1.4 3.8
+Năm 1884, cậu bé Ưng Lịch được đưa lên ngôi, lấy hiệu là Hàm Nghi. Vua mới mười ba tuổi, nhưng ngồi rất thẳng, không chịu cúi đầu trước người Pháp.
+vua> Ta còn nhỏ, nhưng ta biết đây là nước của ta.
+? Vua Hàm Nghi lên ngôi năm mấy tuổi? | Khoảng 13 tuổi | 30 tuổi | 6 tuổi | 50 tuổi | Vua sinh năm 1871, lên ngôi năm 1884.
+
+== kinh dem
+@ thuyet 0 0 quyet danh
++ lua 1.8 -0.8 0 1.1; phao -1.7 -0.2 30 0.9; khoi 1.8 -0.8 0 0.9
+* linh 6 0 -0.9 4
+Đêm mùng 4 rạng ngày 5 tháng 7 năm 1885, Tôn Thất Thuyết ra lệnh tấn công quân Pháp ở Huế. Trận đánh dũng cảm nhưng súng ta thua kém, kinh thành thất thủ.
+thuyet> Đánh! Thà hy sinh chứ không chịu nhục!
+? Ai chỉ huy trận đánh đêm ở Huế năm 1885? | Tôn Thất Thuyết | Lê Lai | Nguyễn Trãi | Cao Lỗ | Ông là quan đại thần đứng đầu phái chủ chiến.
+
+== nui som
+@ vua -0.5 0 buon; thuyet 0.65 0.1 quyet chi
++ kieu -1.9 -0.7 40 0.9
+* linh 4 0.4 -1.2 3
+Vua rời ngai vàng, theo đoàn quân lên vùng núi Quảng Trị. Đường rừng gập ghềnh, có lúc vua xuống kiệu đi bộ cùng quân lính.
+vua> Kiệu nặng, để ta đi bộ với mọi người.
+? Rời kinh thành, vua đi đâu? | Lên vùng núi Quảng Trị | Ra đảo | Sang Pháp chơi | Về quê ngoại | Vua lên căn cứ Tân Sở ở miền núi Quảng Trị.
+
+== trai
+@ rung 0 -0.1 quyet dua; thuyet -1.1 0.1 quyet
++ chieu-thu 1.5 0 -15 1.2
+* linh-co 6 0 -1.4 4.2
+Tại Tân Sở, vua ra chiếu Cần Vương, kêu gọi mọi người giúp vua cứu nước. Từ Bắc vào Nam, văn thân, nông dân nổi dậy hưởng ứng suốt hơn mười năm.
+rung> Hỡi bà con, hãy cùng ta giữ lấy nước nhà!
+? Chiếu Cần Vương kêu gọi điều gì? | Giúp vua cứu nước | Nộp thuế | Đi học | Xây chùa | Cần Vương nghĩa là hết lòng giúp vua.
+
+== rung mua
+@ rung -0.5 0.1 vui; thiep 0.6 0.1 vui dua
++ nha-la 0.1 -2 0 0.9; lua-trai 1.8 0.2 0 0.6
+Ba năm trong rừng Quảng Bình, Hà Tĩnh, vua ở lều lá, ăn cơm nếp với muối, sốt rét, mưa dầm. Tôn Thất Thiệp còn rất trẻ, luôn canh gác bên vua.
+thiep> Bệ hạ ăn đi, cơm nắm còn nóng ạ.
+rung> Ta chia đôi, mỗi người một nửa.
+? Trong rừng, vua Hàm Nghi sống thế nào? | Thiếu thốn, ở lều lá | Sung sướng trong cung | Trên thuyền rồng | Trong khách sạn | Vua chịu khổ cùng nghĩa quân.
+
+== lang
+@ dan -0.6 0 vui dua; rung 0.6 0.1 vui chap
++ gao 0 0.8 0 0.7
+Đồng bào Mường, đồng bào các bản làng che giấu và nuôi vua. Giặc treo thưởng rất cao mà dân vẫn không ai chỉ chỗ.
+dan> Bản này không ai bán vua đâu, vua cứ ở đây!
+? Người dân bản đã làm gì? | Che giấu, nuôi vua | Báo cho giặc | Đuổi vua đi | Đòi tiền | Dân yêu nước nên giữ kín bí mật.
+
+== rung dem
+@ rung 0 0 quyet; thiep -1 0.1 quyet danh
+* linh-tay 4 1.8 -1.3 2 -30
+Cuối năm 1888, Trương Quang Ngọc phản bội, dẫn người đến bắt vua. Tôn Thất Thiệp hy sinh khi bảo vệ vua. Bị bắt, nhà vua mười bảy tuổi không hề khuất phục.
+rung> Các ông bắt được ta, nhưng không bắt được lòng dân nước ta.
+? Vì sao vua bị bắt? | Có kẻ phản bội dẫn đường | Vua ngủ quên | Vua đi lạc | Vua tự ra hàng | Trương Quang Ngọc phản bội, dẫn người tới bắt vua.
+
+== ben chieu
+@ hoa 0 0 buon
++ tau 1.7 -3.4 60 0.9; ban -1.4 0.2 0 0.7
+Người Pháp đày vua sang Algeria, tận châu Phi. Xa quê, ông mặc áo dài, búi tóc như ở nhà, và học vẽ. Tranh của ông toàn cánh đồng, hàng cây, chiều muộn.
+hoa> Nắng chiều ở đây sao giống nắng quê mình thế.
+? Ở nơi đi đày, vua Hàm Nghi làm nghề gì? | Vẽ tranh | Buôn bán | Lái tàu | Nấu ăn | Ông là một họa sĩ, bút danh Tử Xuân.
+
+== kinh vang
+@ be -0.5 0.3 vui chi; dan 0.6 0 vui
++ dan-chim 0 -1.4
+Ông mất năm 1944 nơi đất khách, chưa một lần được về quê. Hôm nay nhiều con đường, ngôi trường mang tên Hàm Nghi, và tranh của ông đã được đưa về Việt Nam.
+be> Vua nhỏ tuổi mà gan dạ thật!
+? Ta nhớ vua Hàm Nghi vì điều gì? | Còn trẻ mà yêu nước, không khuất phục | Giàu có | Cao lớn | Hát hay | Vị vua thiếu niên chọn gian khổ để giữ khí tiết.

@@ -2,26 +2,38 @@
 import type { KY_VAT, Part } from './content.ts';
 
 type Four = [number, number, number, number];
+/** Bốn thanh âm lượng: cả app, tiếng động khi chơi, nhạc và tiếng nền, giọng đọc. */
+export type Thanh = 'tong' | 'dong' | 'nhac' | 'giong';
+/** Mức lúc mới vào. Tiếng động và nhạc chừa chỗ để ai thích to hơn thì kéo lên. */
+export const AM_GOC: Record<Thanh, number> = { tong: 100, dong: 70, nhac: 70, giong: 100 };
 export interface Save {
   /** Kỷ lục theo tên trò. */
   bests: Record<string, number>;
   /** Số lần chơi và số lần thắng ở từng mức, khóa là "choi/tat-lon". */
   tries: Record<string, Four>;
   wins: Record<string, Four>;
-  muted: boolean;
+  /** Mức của từng thanh âm lượng, từ 0 đến 100, và thanh nào đang tắt. */
+  am: Record<Thanh, number>;
+  tat: Partial<Record<Thanh, boolean>>;
   madeForReal: Record<string, boolean>;
   /** Độ nới tay ở mức Siêu khó, xem ease(). */
   ease: Record<string, number>;
+  /** Trang đang đọc dở của từng chuyện. */
+  doc: Record<string, number>;
+  /** Trò đã xem cách chơi rồi thì lần sau vào thẳng bảng chọn mức. */
+  xem: Record<string, boolean>;
+  /** Kiểu chơi và mức đã thắng, khóa là "choi/ban-bi/1/3". */
+  kieu: Record<string, boolean>;
 }
 
 const KEY = 'xom-nho-v2';
-const empty = (): Save => ({ bests: {}, tries: {}, wins: {}, muted: false, madeForReal: {}, ease: {} });
+const empty = (): Save => ({ bests: {}, tries: {}, wins: {}, am: { ...AM_GOC }, tat: {}, madeForReal: {}, ease: {}, doc: {}, xem: {}, kieu: {} });
 
 function read(): Save {
   try {
     const old = JSON.parse(localStorage.getItem('xom-nho-v1') ?? '{}'); // bản trước khi chia bốn mức
-    const s = { ...empty(), muted: !!old.muted, madeForReal: old.madeForReal ?? {} };
-    return { ...s, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
+    const { muted = old.muted, nhac, ...moi } = JSON.parse(localStorage.getItem(KEY) ?? '{}'); // trước khi có thanh kéo thì chỉ có hai nút tắt bật
+    return { ...empty(), madeForReal: old.madeForReal ?? {}, tat: { tong: !!muted, nhac: nhac === false }, ...moi };
   } catch {
     return empty(); // trình duyệt chặn lưu trữ: vẫn chơi được, chỉ không nhớ
   }
@@ -37,7 +49,7 @@ export function record(part: Part, id: string, level: number, won: boolean) {
   const key = `${part}/${id}`;
   (save.tries[key] ??= [0, 0, 0, 0])[level]++;
   if (won) (save.wins[key] ??= [0, 0, 0, 0])[level]++;
-  if (level === 3 && part !== 'choi') save.ease[part] = Math.min(1.9, Math.max(0.15, ease(part) * (won ? 0.88 : 1.0228)));
+  if (level === 3 && part !== 'choi' && part !== 'tho') save.ease[part] = Math.min(1.9, Math.max(0.15, ease(part) * (won ? 0.88 : 1.0228)));
   persist();
 }
 

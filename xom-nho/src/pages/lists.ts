@@ -2,11 +2,12 @@ import { BANNER } from '../art/banners.ts';
 import { ICON, KEEP, toyIcon } from '../art/icons.ts';
 import { tinBox } from '../art/scenery.ts';
 import { CHUYEN, DANH_MUC, DO, KHU, KY_VAT, MUC, linkOf, monOf, type Mon, type Part } from '../content.ts';
+import { tuDo } from '../crafts/tu.ts';
 import { hasKeep, save, tally, wonAny } from '../store.ts';
-import { backIcon, paintInto, pips, topbar } from '../ui.ts';
+import { backIcon, nutTieng, paintInto, pips, topbar } from '../ui.ts';
 
 /** Các chặng của dòng lịch sử, `den` là năm cuối của chặng. */
-const CHANG: [ten: string, den: number][] = [['Thuở dựng nước', 0], ['Nghìn năm giành lại nước', 937], ['Nước nhà độc lập', 1900], ['Thời ông bà, cha mẹ', 1999], ['Bây giờ', 9999]];
+const CHANG: [ten: string, den: number][] = [['Thuở dựng nước', 0], ['Nghìn năm giành lại nước', 937], ['Dựng nước Đại Việt', 1300], ['Từ nhà Lê tới nhà Nguyễn', 1900], ['Thời ông bà, cha mẹ', 1999], ['Bây giờ', 9999]];
 
 const card = (part: Part, m: Mon) => `<li><a class="mon" href="${linkOf(part, m.id)}"><canvas data-icon="${m.id}" aria-hidden="true"></canvas><b>${m.ten}</b><small>${m.note}</small>${pips(part, m.id)}</a></li>`;
 
@@ -18,13 +19,16 @@ function timeline() {
   }).join('');
 }
 
+/** Kệ trưng bày những món bé đã tự làm trên máy này. */
+const ke = () => { const ds = tuDo(); return ds.length ? `<h2>Tủ đồ của bé</h2><ul class="ke-do">${ds.map((d) => `<li><a href="${linkOf('lam', d.id)}/ban"><img src="${d.anh}" alt="${monOf('lam', d.id)?.ten ?? ''} bé làm" width="110" height="110"></a></li>`).join('')}</ul>` : ''; };
+
 export function list(root: HTMLElement, part: Part) {
   const k = KHU[part];
   root.innerHTML = `
     <main class="page">
-      <header class="banner"><canvas data-banner aria-hidden="true"></canvas><a class="round" href="#/" aria-label="Về xóm">${backIcon}</a><div><h1>${k.loai}</h1><p>${k.ten}</p></div></header>
+      <header class="banner"><canvas data-banner aria-hidden="true"></canvas><a class="round" href="#/" aria-label="Về xóm">${backIcon}</a><div><h1>${k.loai}</h1><p>${k.ten}</p></div>${nutTieng()}</header>
       <p class="lead">${k.loi}</p>
-      ${part === 'chuyen' ? timeline() : `<ul class="mons">${DANH_MUC[part].map((m) => card(part, m)).join('')}</ul>`}
+      ${part === 'chuyen' ? timeline() : `${part === 'lam' ? ke() : ''}<ul class="mons">${DANH_MUC[part].map((m) => card(part, m)).join('')}</ul>`}
     </main>`;
   const offs = [paintInto(root.querySelector('[data-banner]')!, BANNER[part])];
   root.querySelectorAll<HTMLCanvasElement>('[data-icon]').forEach((el) => offs.push(paintInto(el, part === 'lam' ? toyIcon(el.dataset.icon!) : ICON[el.dataset.icon!])));

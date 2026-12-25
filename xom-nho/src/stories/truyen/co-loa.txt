@@ -1,0 +1,82 @@
+loai: Khảo cổ và truyền thuyết
+nguon: VnExpress: Bí mật về nỏ thần | https://vnexpress.net/bi-mat-ve-no-than-lien-chau-2414166.html
+nguon: Wikipedia: Âu Lạc | https://en.wikipedia.org/wiki/%C3%82u_L%E1%BA%A1c
+vai vua = An Dương Vương | dai ao:#c8922e vien:#c23a24 mu:vua rau choang:#8a2a1e
+vai lo = Cao Lỗ | ao:#7a4a2c vien:#e8c98a mu:khan mau:#3a2a22 rau
+vai rua = Thần Kim Quy | thu:rua h:0.95
+vai chau = Mị Châu | nu dai ao:#fbe3ea vien:#e0567a toc:xoa choang:#fffdf6
+vai thuy = Trọng Thủy | dai ao:#4a5a86 vien:#cfd6d6 toc:cu
+vai da = Triệu Đà | dai ao:#3a3f5a vien:#8d979d mu:giap mau:#59616a rau
+vai dan = Bác thợ xây | ao:#7a5a48 mu:non dat
+vai linh = Lính gác | giap ao:#8a3a2c mu:giap cam:giao
+
+== thanh
+@ vua 0 0 quyet chi
+* dan-cong 6 0 -1.3 4.2
++ gach -1.3 0.5; co 1.8 -0.8
+Sau thời các vua Hùng, Thục Phán lên ngôi, xưng là An Dương Vương, đặt tên nước là Âu Lạc. Sử thường chép là năm 257 trước Công nguyên. Vua dời đô xuống Cổ Loa.
+vua> Ở đây ta sẽ xây một tòa thành thật vững!
+? An Dương Vương đặt tên nước là gì? | Âu Lạc | Văn Lang | Đại Việt | Vạn Xuân | Nước Âu Lạc nối tiếp nước Văn Lang.
+
+== lang mua
+@ dan -0.7 0.1 khoc; vua 0.75 0 lo nghi
++ tuong-dat -1.6 -0.9 10 0.7; gach 0.1 0.6 20; gach 1.8 0.4 60
+Nhưng lạ thay, thành cứ đắp ngày nào, đêm lại đổ ngày ấy. Mọi người mệt mỏi mà không hiểu vì sao.
+dan> Tâu vua, đêm qua thành lại sập nữa rồi!
+? Chuyện gì xảy ra khi xây thành? | Đắp ngày nào đêm đổ ngày ấy | Thành bay mất | Thành chìm xuống biển | Xây một đêm là xong | Truyền thuyết kể thành cứ xây lại đổ cho tới khi được giúp.
+
+== song som
+@ vua -0.85 0 ngac chap
+@ rua 0.8 0.1 vui q:-30
+Vua lập đàn cầu khấn. Một sáng, có con rùa vàng từ phương đông bơi tới, nói được tiếng người. Đó là thần Kim Quy.
+rua> Ta là thần Kim Quy, đến giúp nhà vua xây thành.
+vua(vui)> May quá! Xin thần chỉ cách cho!
+? Ai đến giúp vua xây thành? | Thần Kim Quy | Thánh Gióng | Sơn Tinh | Long Quân | Kim Quy nghĩa là rùa vàng.
+
+== sa 0
+Nhờ thần chỉ dẫn, nửa tháng sau thành xây xong. Thành xoáy nhiều vòng như vỏ ốc nên gọi là Loa Thành. Dấu tích thành Cổ Loa nay vẫn còn ở Đông Anh, Hà Nội.
+? Vì sao gọi là Loa Thành? | Thành xoáy như vỏ ốc | Trong thành có nhiều loa | Thành làm bằng ốc | Thành hình cái loa phát thanh | Loa nghĩa là con ốc, thành xoáy nhiều vòng như vỏ ốc.
+
+== thanh chieu
+@ rua -0.85 0.1 vui q:30
+@ vua 0.85 0 ngac dua
++ mong-rua 0 0.75
+Từ biệt vua, thần Kim Quy rút một chiếc móng trao lại, dặn làm lẫy nỏ để giữ nước.
+rua> Lấy móng này làm lẫy nỏ. Nhưng nhớ: giữ nước cốt ở lòng người.
+? Thần Kim Quy tặng vua thứ gì? | Một chiếc móng | Một viên ngọc | Một thanh gươm | Một mai rùa | Chiếc móng rùa được dùng làm lẫy nỏ thần.
+
+== lo
+@ lo -0.1 0.1 quyet viet; vua 1.05 0 vui
++ no-than 0.2 0.95 0 0.7; giao 2 -0.8
+Tướng Cao Lỗ là người chế nỏ tài giỏi. Ông làm ra chiếc nỏ bắn một lần được nhiều mũi tên. Ở Cổ Loa, người ta đã đào được hàng vạn mũi tên đồng.
+lo> Tâu vua, nỏ này bắn một phát, trăm mũi tên bay!
+? Ai làm ra nỏ thần? | Cao Lỗ | Trọng Thủy | Triệu Đà | Mị Châu | Cao Lỗ là vị tướng giỏi chế tạo vũ khí của An Dương Vương.
+
+== tran
+@ linh -0.9 0.1 quyet; vua 0.4 0 quyet chi
++ no-than -0.2 0.8 0 0.9
+* giac 6 1.6 -2.2 3.4 180
+Triệu Đà nhiều lần đem quân sang đánh đều bị nỏ thần đẩy lui. Quân Âu Lạc đứng trên thành cao, giặc không sao lại gần được.
+vua> Bắn!
+linh> Giặc chạy rồi! Giặc chạy rồi!
+? Triệu Đà thua vì đâu? | Nỏ thần và thành vững | Trời mưa | Hết ngựa | Bị lạc | Âu Lạc có thành xoắn ốc và nỏ bắn nhiều tên.
+
+== cung
+@ chau -0.55 0 vui; thuy 0.65 0 binh; da 1.6 -0.3 quyet nghi
+Đánh không được, Triệu Đà giả làm hòa, xin cho con trai là Trọng Thủy cưới công chúa Mị Châu. Vua tin lời, nhận lời kết thân.
+chau> Từ nay hai nước không đánh nhau nữa, vui quá!
+? Triệu Đà dùng mưu gì? | Giả làm hòa, cho con cưới Mị Châu | Đào hầm | Đốt thành | Thả voi | Kẻ địch đánh không được thì đổi sang lừa gạt.
+
+== phu dem
+@ thuy -0.65 0 lo om; chau 0.75 0.1 vui
++ no-than -0.05 0.75 0 0.7; den-dem 1.7 -0.9 0 1.4 y:0.3
+Mị Châu thật thà, đem nỏ thần cho chồng xem. Trọng Thủy lén tráo lẫy nỏ rồi mang về nước.
+chau> Bí mật của cha em đấy, chàng xem thôi nhé.
+? Trọng Thủy đã làm gì với nỏ thần? | Tráo mất lẫy nỏ | Sơn lại nỏ | Tặng nỏ cho dân | Làm thêm nỏ | Mất lẫy thật, chiếc nỏ không còn thần kỳ nữa.
+
+== bien am
+@ vua -0.6 0 buon; chau 0.75 0 khoc
+@ rua -0.1 -1.6 buon q:0 y:0.05
+Giặc lại đến, vua giương nỏ thì nỏ không linh nữa, Âu Lạc mất. Chuyện xưa nhắc con cháu: phải luôn cảnh giác, và giữ kín điều quan trọng.
+vua> Ta đã quên lời thần dặn, chủ quan quá rồi!
+? Chuyện nhắc ta bài học gì? | Phải cảnh giác, không chủ quan | Không nên nuôi rùa | Không nên xây thành | Không nên đi biển | Vua chủ quan, Mị Châu quá tin người nên mất nước.

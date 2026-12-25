@@ -6,10 +6,57 @@ const { PI, sin, cos, abs } = Math, TAU = PI * 2;
 export const DA = '#e3ae7e', TOC = '#2a1d19', GO = '#7a4a2c', TRE = '#c9a455', RA = '#4f8a45', LA = '#6fa84c', NGOI = '#a8432e', VANG = '#f2c14a', SON = '#c23a24', TUONG = '#ecc56a', DA_XAM = '#a39c90', NUOC = '#5fb3bd';
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 
-export type Mu = 'non' | 'rom' | 'khan' | 'vua' | 'long' | 'coi' | 'giap' | 'bui';
-export type Cam = 'giao' | 'co' | 'lau' | 'guom' | 'tre' | 'den' | 'cam' | 'sach' | 'gau' | 'dui' | 'trong';
+export type Mu = 'non' | 'rom' | 'khan' | 'vua' | 'long' | 'coi' | 'giap' | 'bui' | 'quan' | 'beo' | 'van' | 'hoa' | 'sung' | 'luc';
+export type Cam = 'giao' | 'co' | 'lau' | 'guom' | 'tre' | 'den' | 'cam' | 'sach' | 'gau' | 'dui' | 'trong' | 'thu' | 'but' | 'gay' | 'hoa' | 'banh' | 'dua' | 'quat' | 'cuoc' | 'bat' | 'co-do' | 'no' | 'cheo' | 'buoi' | 'bua' | 'roi' | 'dieu';
 export interface Who { ao?: string; quan?: string; dai?: boolean; mu?: Mu; mauMu?: string; h?: number; tay?: [number, number]; cam?: Cam; ngoi?: boolean; choang?: string; da?: string }
 
+/** Mũ nón, khăn, búi tóc; tính theo đầu bán kính 0.155 ở độ cao 0.775. */
+export function hat(c: Clay, w: Mu, mu?: string) {
+  if (w === 'quan') { const k = mu ?? '#1f1a22'; c.cyl(k, 0.13, 0.165, 0.09, 0, 0.84, -0.01, 14); c.ball(k, 0, 0.95, -0.05, 0.1, 0.085, 0.08); for (const s of [-1, 1]) c.ball(k, s * 0.26, 0.92, -0.08, 0.13, 0.032, 0.012); }
+  if (w === 'beo') { const k = mu ?? '#7f8f58'; c.cyl(k, 0.17, 0.25, 0.05, 0, 0.82, 0, 16); c.ball(k, 0, 0.87, 0, 0.17, 0.11, 0.17); }
+  if (w === 'van') c.rope(mu ?? '#2b1d2c', Array.from({ length: 11 }, (_, i): V3 => { const a = PI * 0.04 + (i / 10) * PI * 0.92; return [cos(a) * 0.165, 0.81 + sin(a) * 0.09, 0.02 - sin(a) * 0.02]; }), 0.03);
+  if (w === 'hoa') for (let i = 0; i < 9; i++) { const a = (i / 9) * TAU; c.ball(['#f08aa4', '#ffd873', '#fffdf6'][i % 3], cos(a) * 0.16, 0.865, sin(a) * 0.155, 0.036); }
+  if (w === 'sung') { for (const s of [-1, 1]) c.rope(mu ?? '#f3dfae', [[s * 0.08, 0.92, 0.02], [s * 0.15, 1.04, -0.01], [s * 0.13, 1.15, -0.05]], 0.03, 0.01); c.cyl(VANG, 0.158, 0.162, 0.05, 0, 0.86, 0, 14); }
+  if (w === 'luc') { c.cyl(mu ?? SON, 0.17, 0.168, 0.045, 0, 0.845, 0, 14); }
+  if (w === 'non') c.cone(mu ?? '#ecd9a0', 0.28, 0.19, 0, 0.83, 0, 12);
+  if (w === 'bui') c.ball(TOC, 0, 0.93, -0.09, 0.075);
+  if (w === 'rom') { c.cyl(mu ?? '#e0b04c', 0.27, 0.29, 0.045, 0, 0.83, 0, 12); c.ball(mu ?? '#d9a640', 0, 0.86, 0, 0.18, 0.12, 0.18); }
+  if (w === 'coi') { c.cyl(mu ?? '#6b7d46', 0.22, 0.25, 0.03, 0, 0.84, 0, 12); c.ball(mu ?? '#75894c', 0, 0.86, 0, 0.175, 0.13, 0.185); }
+  if (w === 'khan') { c.cyl(mu ?? '#2c3352', 0.175, 0.172, 0.07, 0, 0.83, 0, 12); }
+  if (w === 'giap') { c.cone(mu ?? '#7a4a2c', 0.19, 0.17, 0, 0.83, 0, 8); c.ball(SON, 0, 1.01, 0, 0.032, 0.05, 0.032, 0); }
+  if (w === 'vua') { c.cyl(mu ?? VANG, 0.15, 0.17, 0.1, 0, 0.85, 0, 10); c.box(mu ?? VANG, 0.36, 0.025, 0.2, 0, 0.95, 0.01); for (const s of [-1, 1]) c.ball(SON, s * 0.16, 0.92, 0.1, 0.022, 0.03, 0.022, 0); }
+  if (w === 'long') for (let i = -3; i <= 3; i++) c.bar(i % 2 ? '#fdf6e0' : mu ?? '#e8b93f', [i * 0.035, 0.88, -0.02], [i * 0.1, 1.24 - abs(i) * 0.035, -0.08], 0.03, 0.008, 4);
+}
+/** Vật cầm ở bàn tay (x, y, z). */
+export function hold(c: Clay, w: Cam, x: number, y: number, z: number, mu?: string) {
+  if (w === 'thu') { c.box('#fff6dd', 0.17, 0.1, 0.012, x, y - 0.02, z + 0.05, 0, -0.5); c.box(SON, 0.03, 0.03, 0.016, x, y + 0.02, z + 0.055, 0, -0.5); }
+  if (w === 'but') { c.bar(GO, [x, y - 0.05, z + 0.02], [x - 0.03, y + 0.17, z - 0.02], 0.012); c.cone(TOC, 0.02, 0.05, x, y - 0.11, z + 0.03, 6, PI); }
+  if (w === 'gay') { c.bar('#8a5a34', [x + 0.02, 0.02, z + 0.03], [x, y + 0.24, z], 0.02); c.ball('#a9713d', x, y + 0.26, z, 0.035); }
+  if (w === 'hoa') { for (let i = 0; i < 5; i++) { const a = i * 1.26; c.bar(RA, [x, y - 0.04, z], [x + cos(a) * 0.06, y + 0.13, z + sin(a) * 0.06], 0.008); c.ball(i % 2 ? '#f08aa4' : '#ffd873', x + cos(a) * 0.06, y + 0.15, z + sin(a) * 0.06, 0.035); } }
+  if (w === 'banh') { c.box('#3d7a3e', 0.17, 0.09, 0.17, x, y, z + 0.05); c.box('#f0dfa0', 0.03, 0.094, 0.174, x, y, z + 0.05); c.box('#f0dfa0', 0.174, 0.094, 0.03, x, y, z + 0.05); }
+  if (w === 'dua') melon(c, x, y + 0.06, z + 0.07, 0.12);
+  if (w === 'quat') { c.bar(GO, [x, y - 0.04, z], [x, y + 0.08, z], 0.012); c.ball('#e8c56a', x, y + 0.16, z, 0.1, 0.09, 0.012); }
+  if (w === 'cuoc') { c.bar(GO, [x, y - 0.34, z + 0.06], [x, y + 0.42, z - 0.05], 0.018); c.box('#8d979d', 0.12, 0.02, 0.17, x, y + 0.4, z + 0.02); }
+  if (w === 'bat') { c.cyl('#fffdf6', 0.075, 0.04, 0.055, x, y, z + 0.05, 14); c.ball('#fff', x, y + 0.055, z + 0.05, 0.062, 0.03, 0.062); }
+  if (w === 'co-do') { c.bar(TRE, [x, y - 0.06, z], [x, y + 0.34, z], 0.01); c.box(SON, 0.24, 0.16, 0.012, x + 0.12, y + 0.18, z); star5(c, VANG, x + 0.12, y + 0.26, 0.055, 0.01 + z); }
+  if (w === 'no') { c.bar(GO, [x, y, z - 0.12], [x, y + 0.02, z + 0.26], 0.026); c.rope(TRE, [[x - 0.24, y + 0.02, z + 0.04], [x - 0.12, y + 0.02, z + 0.2], [x, y + 0.02, z + 0.24], [x + 0.12, y + 0.02, z + 0.2], [x + 0.24, y + 0.02, z + 0.04]], 0.018); c.bar('#f3ead0', [x - 0.24, y + 0.02, z + 0.04], [x + 0.24, y + 0.02, z + 0.04], 0.006); }
+  if (w === 'cheo') { c.bar(TRE, [x, y + 0.36, z - 0.16], [x, y - 0.42, z + 0.3], 0.016); c.box('#c98f4a', 0.1, 0.24, 0.02, x, y - 0.6, z + 0.36, 0, -0.5); }
+  if (w === 'buoi') { c.ball('#a9c44e', x, y + 0.06, z + 0.08, 0.13, 0.125, 0.13, 2); c.bar(RA, [x, y + 0.18, z + 0.08], [x + 0.02, y + 0.22, z + 0.08], 0.012); }
+  if (w === 'bua') { c.bar(GO, [x, y - 0.06, z], [x, y + 0.24, z + 0.06], 0.018); c.box('#6f7a84', 0.19, 0.09, 0.09, x, y + 0.2, z + 0.06); }
+  if (w === 'roi') c.bar('#59616a', [x, y - 0.06, z], [x, y + 0.56, z + 0.2], 0.022, 0.014);
+  if (w === 'dieu') kite(c, x, y + 0.1, z + 0.06, 0.2);
+  if (w === 'giao') { c.bar(GO, [x, y - 0.5, z], [x, y + 0.78, z], 0.018); c.cone('#cfd6d6', 0.04, 0.16, x, y + 0.76, z, 4); }
+  if (w === 'co') { c.bar(TRE, [x, y - 0.3, z], [x, y + 0.8, z], 0.018); c.sheet(mu ?? SON, 4, 1, (u, v) => [x + u * 0.5, y + 0.8 - v * 0.32, z + sin(u * 5) * 0.04], true); }
+  if (w === 'lau') { c.bar('#b9a24f', [x, y - 0.25, z], [x + 0.06, y + 0.62, z], 0.014); c.ball('#fbf4e0', x + 0.08, y + 0.74, z, 0.055, 0.17, 0.055); }
+  if (w === 'guom') { c.bar(GO, [x, y - 0.06, z], [x, y + 0.05, z], 0.024); c.box(VANG, 0.13, 0.025, 0.04, x, y + 0.05, z); c.box('#dfe6e8', 0.045, 0.5, 0.014, x, y + 0.07, z); }
+  if (w === 'tre') c.bar(RA, [x, y - 0.3, z - 0.3], [x, y + 0.7, z + 0.7], 0.03);
+  if (w === 'den') { c.bar(TRE, [x, y, z], [x, y + 0.34, z + 0.2], 0.014); c.ball('#ffcf4d', x, y + 0.36, z + 0.24, 0.1, 0.1, 0.05, 0); }
+  if (w === 'cam') c.ball('#ef8f22', x, y + 0.05, z + 0.03, 0.085);
+  if (w === 'sach') { c.box('#fffaf0', 0.2, 0.03, 0.15, x - 0.08, y, z + 0.05); c.box(SON, 0.21, 0.012, 0.16, x - 0.08, y - 0.012, z + 0.05); }
+  if (w === 'gau') { c.cyl('#a9713d', 0.1, 0.075, 0.13, x, y - 0.2, z, 8); c.ring('#5e4632', 0.09, 0.01, x, y - 0.07, z, 0); }
+  if (w === 'dui') { c.bar(TRE, [x, y, z], [x - 0.02, y + 0.1, z + 0.24], 0.02); c.ball(SON, x - 0.02, y + 0.1, z + 0.26, 0.04, 0.04, 0.04, 0); }
+  if (w === 'trong') { c.cyl(SON, 0.13, 0.13, 0.16, 0, 0.36, 0.26, 10); c.cyl('#f7e3b4', 0.12, 0.12, 0.02, 0, 0.52, 0.26, 10); }
+}
 /** Người chibi. `tay` là góc hai tay: 0 buông, 0.5 đưa ra trước, 1 giơ cao. */
 export function person(c: Clay, w: Who = {}) {
   const ao = w.ao ?? '#8a5a3c', quan = w.quan ?? '#4b3a34', da = w.da ?? DA, [tl, tr] = w.tay ?? [0.12, 0.12];
@@ -21,31 +68,17 @@ export function person(c: Clay, w: Who = {}) {
     c.cyl(w.mu === 'vua' ? VANG : '#5e3a26', 0.137, 0.142, 0.035, 0, 0.33, 0, 8);
     const hand: V3[] = [];
     for (const [s, a] of [[-1, tl], [1, tr]] as const) { const p: V3 = [s * 0.125, 0.585, 0], e: V3 = [s * (0.17 + 0.05 * sin(a * PI)), 0.585 - cos(a * PI) * 0.26, sin(a * PI) * 0.26 + 0.02]; c.bar(ao, p, [mix(p[0], e[0], 0.72), mix(p[1], e[1], 0.72), mix(p[2], e[2], 0.72)], 0.05, 0.058); c.ball(da, e[0], e[1], e[2], 0.05, 0.05, 0.05, 0); hand.push(e); }
-    c.ball(da, 0, 0.775, 0, 0.155, 0.158, 0.15);
-    c.ball(TOC, 0, 0.81, -0.034, 0.164, 0.15, 0.152);
-    for (const s of [-1, 1]) c.ball(TOC, s * 0.055, 0.775, 0.142, 0.017, 0.023, 0.014, 0);
+    c.at(0, 0.62 - 0.62 * 1.2, 0, 0, 1.2, () => {
+      c.ball(da, 0, 0.775, 0, 0.155, 0.158, 0.15);
+      c.ball(TOC, 0, 0.81, -0.034, 0.164, 0.15, 0.152);
+      for (const s of [-1, 1]) c.ball(TOC, s * 0.055, 0.775, 0.142, 0.017, 0.023, 0.014, 0);
+      if (w.mu) hat(c, w.mu, w.mauMu);
+      c.bar('#8a2f22', [-0.022, 0.715, 0.146], [0.022, 0.715, 0.146], 0.007); // miệng
+    });
     const mu = w.mauMu;
-    if (w.mu === 'non') c.cone(mu ?? '#ecd9a0', 0.28, 0.19, 0, 0.83, 0, 12);
-    if (w.mu === 'bui') c.ball(TOC, 0, 0.93, -0.09, 0.075);
-    if (w.mu === 'rom') { c.cyl(mu ?? '#e0b04c', 0.27, 0.29, 0.045, 0, 0.83, 0, 12); c.ball(mu ?? '#d9a640', 0, 0.86, 0, 0.18, 0.12, 0.18); }
-    if (w.mu === 'coi') { c.cyl(mu ?? '#6b7d46', 0.22, 0.25, 0.03, 0, 0.84, 0, 12); c.ball(mu ?? '#75894c', 0, 0.86, 0, 0.175, 0.13, 0.185); }
-    if (w.mu === 'khan') { c.cyl(mu ?? '#2c3352', 0.175, 0.172, 0.07, 0, 0.83, 0, 12); }
-    if (w.mu === 'giap') { c.cone(mu ?? '#7a4a2c', 0.19, 0.17, 0, 0.83, 0, 8); c.ball(SON, 0, 1.01, 0, 0.032, 0.05, 0.032, 0); }
-    if (w.mu === 'vua') { c.cyl(mu ?? VANG, 0.15, 0.17, 0.1, 0, 0.85, 0, 10); c.box(mu ?? VANG, 0.36, 0.025, 0.2, 0, 0.95, 0.01); for (const s of [-1, 1]) c.ball(SON, s * 0.16, 0.92, 0.1, 0.022, 0.03, 0.022, 0); }
-    if (w.mu === 'long') for (let i = -3; i <= 3; i++) c.bar(i % 2 ? '#fdf6e0' : mu ?? '#e8b93f', [i * 0.035, 0.88, -0.02], [i * 0.1, 1.24 - abs(i) * 0.035, -0.08], 0.03, 0.008, 4);
     if (w.choang) c.sheet(w.choang, 1, 3, (u, v) => [(u - 0.5) * mix(0.26, 0.46, v), 0.6 - v * 0.52, -0.12 - v * 0.12], true);
     const [x, y, z] = hand[1];
-    if (w.cam === 'giao') { c.bar(GO, [x, y - 0.5, z], [x, y + 0.78, z], 0.018); c.cone('#cfd6d6', 0.04, 0.16, x, y + 0.76, z, 4); }
-    if (w.cam === 'co') { c.bar(TRE, [x, y - 0.3, z], [x, y + 0.8, z], 0.018); c.sheet(mu ?? SON, 4, 1, (u, v) => [x + u * 0.5, y + 0.8 - v * 0.32, z + sin(u * 5) * 0.04], true); }
-    if (w.cam === 'lau') { c.bar('#b9a24f', [x, y - 0.25, z], [x + 0.06, y + 0.62, z], 0.014); c.ball('#fbf4e0', x + 0.08, y + 0.74, z, 0.055, 0.17, 0.055); }
-    if (w.cam === 'guom') { c.bar(GO, [x, y - 0.06, z], [x, y + 0.05, z], 0.024); c.box(VANG, 0.13, 0.025, 0.04, x, y + 0.05, z); c.box('#dfe6e8', 0.045, 0.5, 0.014, x, y + 0.07, z); }
-    if (w.cam === 'tre') c.bar(RA, [x, y - 0.3, z - 0.3], [x, y + 0.7, z + 0.7], 0.03);
-    if (w.cam === 'den') { c.bar(TRE, [x, y, z], [x, y + 0.34, z + 0.2], 0.014); c.ball('#ffcf4d', x, y + 0.36, z + 0.24, 0.1, 0.1, 0.05, 0); }
-    if (w.cam === 'cam') c.ball('#ef8f22', x, y + 0.05, z + 0.03, 0.085);
-    if (w.cam === 'sach') { c.box('#fffaf0', 0.2, 0.03, 0.15, x - 0.08, y, z + 0.05); c.box(SON, 0.21, 0.012, 0.16, x - 0.08, y - 0.012, z + 0.05); }
-    if (w.cam === 'gau') { c.cyl('#a9713d', 0.1, 0.075, 0.13, x, y - 0.2, z, 8); c.ring('#5e4632', 0.09, 0.01, x, y - 0.07, z, 0); }
-    if (w.cam === 'dui') { c.bar(TRE, [x, y, z], [x - 0.02, y + 0.1, z + 0.24], 0.02); c.ball(SON, x - 0.02, y + 0.1, z + 0.26, 0.04, 0.04, 0.04, 0); }
-    if (w.cam === 'trong') { c.cyl(SON, 0.13, 0.13, 0.16, 0, 0.36, 0.26, 10); c.cyl('#f7e3b4', 0.12, 0.12, 0.02, 0, 0.52, 0.26, 10); }
+    if (w.cam) hold(c, w.cam, x, y, z, mu);
   });
 }
 export const LINH: Who = { ao: '#8a3a2c', quan: '#4a3a30', mu: 'giap', cam: 'giao', tay: [0.1, 0.42] };
@@ -202,3 +235,14 @@ export function tower(c: Clay, w: number, h: number, col = '#8fb6c9') { c.box(co
 export function cake(c: Clay, s = 0.5) { c.box('#3d7a3e', s, s * 0.36, s); c.box('#4f8f47', s * 0.96, 0.012, s * 0.96, 0, s * 0.36); for (const o of [-0.17, 0.17]) { c.box('#f0dfa0', s * 0.05, s * 0.375, s * 1.02, s * o, -0.001); c.box('#f0dfa0', s * 1.02, s * 0.375, s * 0.05, 0, -0.001, s * o); } }
 export function fire(c: Clay, s = 0.3) { for (const [x, z, k, col] of [[0, 0, 1, '#ff9d2e'], [0.4, 0.2, 0.7, '#ffc23f'], [-0.36, 0.24, 0.76, '#f3702a'], [0.06, -0.36, 0.66, '#ffd873']] as const) c.cone(col, s * 0.42 * k, s * 1.9 * k, x * s, 0, z * s, 5); }
 export function table(c: Clay, w = 0.9, d = 0.4, h = 0.36, col = '#a9713d') { c.box(col, w, 0.05, d, 0, h); for (const x of [-1, 1]) for (const z of [-1, 1]) c.box(GO, 0.05, h, 0.05, x * w * 0.44, 0, z * d * 0.4); }
+export function melon(c: Clay, x: number, y: number, z: number, r: number) { c.ball('#4f9a45', x, y, z, r * 1.12, r, r, 2); for (let i = 0; i < 7; i++) { const a = (i / 7) * PI; c.at(x, y, z, a, r, () => c.ring('#23582f', 1.0, 0.055, 0, 0, 0, 0, 0)); } c.bar('#7a9a4a', [x, y + r * 0.9, z], [x + r * 0.2, y + r * 1.3, z], r * 0.09); }
+export function slice(c: Clay, r = 0.2) { const f = (k: number, col: string, z: number) => { for (let i = 0; i < 10; i++) { const a = PI + (i / 10) * PI, b = PI + ((i + 1) / 10) * PI; c.tri(col, [0, 0, z], [cos(a) * r * k, sin(a) * r * k, z], [cos(b) * r * k, sin(b) * r * k, z], true); } }; for (const z of [-0.02, 0.02]) { f(1, '#3f8a3c', z); f(0.92, '#f7f3d8', z * 1.1); f(0.84, '#e8473f', z * 1.2); for (let i = 0; i < 5; i++) c.ball(TOC, (i - 2) * r * 0.27, -r * (0.3 + (i % 2) * 0.2), z * 1.3, r * 0.05, r * 0.08, r * 0.03, 0); } }
+export function kite(c: Clay, x: number, y: number, z: number, r: number, col = '#e8573f', col2 = '#f6c343') {
+  c.sheet((u) => (abs(u - 0.5) < 0.2 ? col2 : col), 12, 3, (u, v) => { const a = (u - 0.5) * 2, w = 1 - abs(a) ** 2.2; return [x + a * r * 1.9, y + (v - 0.5) * r * w + abs(a) ** 2 * r * 0.35, z + abs(a) * r * 0.2]; }, true);
+  c.bar(TRE, [x, y - r * 0.6, z], [x, y + r * 0.6, z], r * 0.04); c.sheet(col, 5, 1, (u, v) => [x + sin(u * 7) * r * 0.16 + (v - 0.5) * r * 0.16, y - r * 0.5 - u * r * 1.5, z], true);
+}
+/** Mây tròn mềm, không viền mực. */
+export function cloud(c: Clay, s = 1, col = '#fffdf6') { c.soft(() => { for (const [x, y, r] of [[-0.7, 0, 0.42], [-0.2, 0.14, 0.56], [0.36, 0.08, 0.5], [0.84, -0.02, 0.34]]) c.ball(col, x * s, y * s, 0, r * s, r * s * 0.72, r * s * 0.6, 2); }); }
+export function rock(c: Clay, s = 0.4, col = '#a9a294') { c.ball(col, 0, s * 0.3, 0, s, s * 0.62, s * 0.8, 0); c.ball(col, s * 0.7, s * 0.14, s * 0.3, s * 0.5, s * 0.34, s * 0.44, 0); }
+export function pine(c: Clay, h = 2) { c.cyl('#6f5038', h * 0.03, h * 0.045, h * 0.4, 0, 0, 0, 6); for (let i = 0; i < 4; i++) c.cone(i % 2 ? '#3a7350' : '#2f6446', h * (0.24 - i * 0.045), h * 0.34, 0, h * (0.22 + i * 0.17), 0, 9); }
+export function banana(c: Clay, h = 1.6) { c.cyl('#a9b86a', h * 0.05, h * 0.07, h * 0.5, 0, 0, 0, 8); for (let i = 0; i < 7; i++) { const a = i * 0.9, r = h * 0.4; c.sheet(i % 2 ? '#7fb552' : '#5f9d45', 4, 1, (u, v) => [cos(a) * r * u - sin(a) * (v - 0.5) * h * 0.2 * sin(0.4 + u * 2.4), h * 0.5 + sin(u * 2.1) * h * 0.36 - u * u * h * 0.1, sin(a) * r * u + cos(a) * (v - 0.5) * h * 0.2 * sin(0.4 + u * 2.4)], true); } }

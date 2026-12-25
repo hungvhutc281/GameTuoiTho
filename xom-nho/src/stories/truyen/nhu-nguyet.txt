@@ -1,0 +1,76 @@
+loai: Chính sử
+nguon: Báo SGGP: Lý Thường Kiệt | https://www.sggp.org.vn/ly-thuong-kiet-khi-phach-tuyen-ngon-doc-lap-post466799.html
+luu: Người đời truyền rằng bài thơ do Lý Thường Kiệt cho đọc. Sách xưa không ghi rõ tác giả.
+vai kiet = Lý Thường Kiệt | giap ao:#8a3a2c vien:#f2c14a mu:giap cam:guom choang:#8a2a1e
+vai lan = Thái hậu Ỷ Lan | nu dai ao:#6a9a5a vien:#f2c14a mu:luc
+vai vua = Vua Lý Nhân Tông | be dai ao:#e0a93a vien:#c23a24 mu:vua h:1.05
+vai quy = Quách Quỳ | giap ao:#4a5a86 vien:#cfd6d6 mu:giap mau:#59616a rau
+vai linh = Anh lính trẻ | tre giap ao:#8a3a2c mu:giap cam:giao
+vai lao = Bà hàng nước | gia nu dai ao:#8a6a48
+vai be = Bé Tấm | be nu ao:#e0567a dat toc:bim
+
+== cung
+@ vua 0 -0.3 binh; lan -1 0 lo; kiet 1 0.1 quyet
+Năm 1075, vua Lý Nhân Tông mới mười tuổi, có Thái hậu Ỷ Lan và Thái úy Lý Thường Kiệt giúp việc nước. Nhà Tống đang tích lương, luyện quân, định đánh nước ta.
+vua> Thưa Thái úy, giặc sắp sang thật ạ?
+? Ai là vị tướng giúp vua Lý chống Tống? | Lý Thường Kiệt | Trần Hưng Đạo | Lê Lợi | Ngô Quyền | Lý Thường Kiệt giữ chức Thái úy, đứng đầu quân đội.
+
+== trai
+@ kiet 0 0 quyet chi; linh -1.1 0.1 ngac
+* linh-co 8 0 -1.4 4.4
+Ông không ngồi chờ. Ông đem quân sang phá các kho lương giặc đã chuẩn bị ở Ung Châu, Khâm Châu, Liêm Châu rồi lập tức rút về.
+kiet> Ngồi yên đợi giặc không bằng đem quân đánh trước để chặn mũi nhọn của giặc.
+? Lý Thường Kiệt phá thứ gì của giặc trước? | Kho lương thực | Trường học | Chùa chiền | Chợ búa | Ông phá kho lương và căn cứ quân sự rồi rút về nước.
+
+== song
+@ kiet -0.6 0 quyet chi; linh 0.7 0.1 quyet
++ tuong-dat 0 -1 0 1.4; coc -1.9 -0.4; coc 1.9 -0.4
+* dan-cong 6 0 -1.8 4.4
+Đoán giặc sẽ trả thù, ông chọn sông Như Nguyệt, tức sông Cầu, đắp lũy đất cao, đóng cọc tre dày mấy tầng dọc bờ nam.
+kiet> Giặc muốn vào Thăng Long thì phải qua dòng sông này.
+? Phòng tuyến được lập trên sông nào? | Sông Như Nguyệt | Sông Bạch Đằng | Sông Hương | Sông Hát | Sông Như Nguyệt là một khúc của sông Cầu.
+
+== lang am
+@ lao -0.6 0.1 lo dua; linh 0.6 0.1 quyet
++ noi 1.8 -0.3; gao -0.1 0.85 0 0.8
+Đầu năm 1077, Quách Quỳ dẫn mấy chục vạn quân Tống tràn sang. Dân hai bên bờ gửi cơm nước, rơm củi cho quân giữ sông.
+lao> Con ăn đi cho ấm bụng, giữ sông cho chắc nhé.
+? Tướng giặc Tống tên là gì? | Quách Quỳ | Ô Mã Nhi | Hoằng Tháo | Tô Định | Quách Quỳ chỉ huy quân Tống kéo sang đầu năm 1077.
+
+== sa 0
+Quân Tống đóng dày ở bờ bắc, mấy lần bắc cầu phao, đóng bè vượt sông đều bị đánh bật lại. Hai bên cầm cự hơn một tháng.
+quy> Sông có mấy bước mà sao qua không nổi?
+? Vì sao quân Tống không qua được sông? | Bị quân ta chặn lại nhiều lần | Vì không biết bơi | Vì trời nắng | Vì hết cầu | Phòng tuyến vững nên giặc vượt sông lần nào cũng thua.
+
+== song dem
+@ kiet -0.6 0 quyet; linh 0.6 0.1 ngac
++ den 1.6 -0.4; dinh-nho -1.6 -1.2 20 0.6
+Quân sĩ mỏi mệt vì chờ đợi. Một đêm, từ ngôi đền bên sông bỗng vang lên tiếng đọc thơ sang sảng.
+linh> Tướng quân nghe kìa, như tiếng thần đọc thơ!
+? Tiếng đọc thơ vang lên từ đâu? | Ngôi đền bên sông | Trên núi cao | Dưới giếng | Trong bếp | Tương truyền thơ vang lên từ đền thờ bên sông Như Nguyệt.
+
+== sa 1
+"Nam quốc sơn hà Nam đế cư…" nghĩa là: Sông núi nước Nam, vua Nam ở, sách trời đã định rõ ràng. Bài thơ được coi như bản tuyên ngôn độc lập đầu tiên của nước ta.
+kiet> Sông núi nước Nam, vua Nam ở!
+? Bài thơ nói ai làm chủ sông núi nước Nam? | Vua Nam, người nước Nam | Vua Tống | Các vị thần nước khác | Không ai cả | "Sông núi nước Nam, vua Nam ở."
+
+== tran dem
+@ kiet -0.5 0 quyet danh cuoi:ngua; linh 1.05 0.2 quyet chay
+* linh 8 0 -1.6 4.4
++ lua 2.3 -0.8 0 0.9
+Nghe thơ, quân sĩ phấn chấn. Lý Thường Kiệt cho quân lặng lẽ vượt sông trong đêm, đánh úp trại giặc, thắng lớn.
+kiet> Theo ta! Đánh thẳng vào trại giặc!
+? Quân ta tấn công trại giặc lúc nào? | Ban đêm | Giữa trưa | Lúc bình minh | Lúc trời mưa đá | Trận đánh úp trong đêm khiến giặc không kịp trở tay.
+
+== dinh
+@ kiet -0.6 0 vui dua; quy 0.65 0.1 buon cui
+Giặc đã yếu, ông lại chủ động đề nghị giảng hòa để giặc rút về, đỡ hao xương máu của cả hai bên. Quách Quỳ mừng quá, nhận lời ngay.
+kiet> Các ông về đi, từ nay đừng sang nữa.
+? Kết thúc chiến tranh, ông làm gì? | Đề nghị giảng hòa | Đuổi giặc ra biển | Bắt hết quân giặc | Bỏ về quê | Thắng rồi vẫn giảng hòa để dân hai nước đỡ khổ.
+
+== lang chieu
+@ lao -0.6 0.1 vui; be 0.6 0.3 vui chap
++ co 1.8 -0.6; dan-chim 0 -1.5
+Sông Cầu lại hiền hòa chảy qua làng xóm. Bài thơ bên sông thì còn được đọc mãi, trong lớp học của các bé hôm nay.
+be> Nam quốc sơn hà Nam đế cư… Cháu thuộc rồi!
+? "Nam quốc sơn hà" nghĩa là gì? | Sông núi nước Nam | Biển đảo nước Nam | Mùa xuân nước Nam | Rồng bay lên | Sơn là núi, hà là sông.

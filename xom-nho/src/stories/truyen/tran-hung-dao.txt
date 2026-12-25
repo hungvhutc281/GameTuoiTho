@@ -1,0 +1,79 @@
+loai: Chính sử
+nguon: Wikipedia: Battle of Bạch Đằng (1288) | https://en.wikipedia.org/wiki/Battle_of_B%E1%BA%A1ch_%C4%90%E1%BA%B1ng_(1288)
+vai dao = Trần Hưng Đạo | gia giap ao:#a8432e vien:#f2c14a mu:giap raubac cam:guom choang:#8a2a1e
+vai vua = Vua Trần Nhân Tông | dai ao:#e0a93a vien:#c23a24 mu:vua
+vai kieu = Yết Kiêu | kho quan:#4b3a34 mu:khan mau:#4b3a34
+vai ba = Bà hàng nước | gia nu dai ao:#8a6a48
+vai ma = Ô Mã Nhi | giap ao:#4a5a86 vien:#cfd6d6 mu:giap mau:#59616a rau
+vai khai = Trần Quang Khải | dai ao:#2f6f5f vien:#f2c14a mu:khan rau
+vai be = Bé Cọc | be ao:#e8a530 dat
+
+== phu
+@ dao 0 0 binh dua; khai 1.1 0.1 ngac
++ chau-bau -1.6 0.3 0 0.8
+Trần Quốc Tuấn, tước Hưng Đạo Vương, là vị tướng tài nhất đời Trần. Hai nhà vốn có hiềm khích, nhưng ông tự tay tắm gội cho Trần Quang Khải để xóa hiềm khích, cùng lo việc nước.
+dao> Việc nhà nhỏ, việc nước lớn. Anh em mình phải một lòng.
+? Trần Hưng Đạo đặt điều gì lên trên hết? | Việc nước | Việc nhà | Tiền bạc | Vui chơi | Ông gác chuyện riêng để đoàn kết đánh giặc.
+
+== trai
+@ vua -0.7 0 lo; dao 0.65 0 quyet
+* linh 6 0 -1.5 4
+Quân Nguyên đã hai lần sang đánh đều thua. Năm 1287, chúng lại kéo sang lần thứ ba, mang theo đoàn thuyền chở đầy lương thực.
+vua> Năm nay giặc sang, khanh thấy thế nào?
+dao> Tâu bệ hạ, năm nay đánh giặc nhàn!
+? Đây là lần thứ mấy quân Nguyên Mông sang đánh ta? | Lần thứ ba | Lần thứ nhất | Lần thứ mười | Lần thứ hai | Ba lần đều thua, vào các năm 1258, 1285 và 1288.
+
+== thuyen chieu
+@ kieu 0 0.2 quyet y:-0.42
++ thuyen-giac -1.8 -1.6 60 1 y:-0.05; thuyen-giac 1.8 -1.8 -60 1 y:-0.05
+Trong quân có Yết Kiêu lặn giỏi như cá. Người ta kể ông lặn xuống đáy sông, đục thủng thuyền giặc ngay dưới chân chúng.
+kieu> Suỵt! Chúng ngủ rồi, ta xuống đây.
+? Yết Kiêu nổi tiếng nhờ tài gì? | Bơi lặn | Cưỡi voi | Làm thơ | Nấu ăn | Yết Kiêu lặn giỏi, chuyên đục thuyền giặc.
+
+== bien am
+@ ma 0.6 0.1 gian; khai -0.8 0.1 vui
++ thuyen-giac 0.8 -3 60 1; bao-gao -1.7 0.6
+Ở Vân Đồn, tướng Trần Khánh Dư phục đánh chìm đoàn thuyền lương. Mất gạo ăn, quân Nguyên đói, đành tính đường rút về.
+ma> Gạo đâu? Thuyền lương đâu hết rồi?
+? Vì sao quân Nguyên phải rút lui? | Mất thuyền lương, hết gạo ăn | Nhớ nhà | Trời đẹp quá | Bị lạc | Thuyền chở lương thực bị quân ta đánh chìm ở Vân Đồn.
+
+== song
+@ dao -0.65 0 nghi; ba 0.7 0.1 vui chi
++ banyan -2.4 -1.4 0 0.7; ban 1.8 0 0 0.7
+Trần Hưng Đạo đi xem địa thế sông Bạch Đằng. Tương truyền bà hàng nước đã kể cho ông nghe thật rõ giờ nước triều lên xuống.
+ba> Đến trưa thì nước rút nhanh lắm, thưa ông.
+dao> Cụ vừa cho ta kế phá giặc rồi đó!
+? Bà hàng nước mách điều gì? | Giờ nước triều lên xuống | Chỗ bán trà ngon | Đường lên núi | Giá gạo | Biết giờ nước rút mới bày được trận cọc.
+
+== rung
+@ dao -0.7 0 quyet chi; kieu 0.7 0.1 quyet keo
++ coc-nam 0 0.7 0 0.9; coc 1.9 -0.5
+* dan-cong 6 0 -1.4 4.2
+Cả vùng vào rừng chặt gỗ lim, gỗ táu, vót nhọn, đóng thành bãi cọc lớn dưới lòng sông, phủ cỏ lên trên.
+dao> Người xưa thắng ở đây, ta cũng sẽ thắng ở đây.
+? Người xưa từng thắng giặc ở Bạch Đằng là ai? | Ngô Quyền | Thánh Gióng | Hai Bà Trưng | Lý Bí | Ngô Quyền thắng năm 938, Lê Hoàn thắng năm 981.
+
+== sa 0
+Ngày 9 tháng 4 năm 1288, đoàn thuyền Ô Mã Nhi tiến vào sông. Thuyền nhẹ của ta ra đánh rồi giả thua chạy, nhử giặc qua bãi cọc.
+ma> Đuổi theo! Bắt hết cho ta!
+? Trận Bạch Đằng này diễn ra năm nào? | Năm 1288 | Năm 938 | Năm 1010 | Năm 1789 | Ngày 9 tháng 4 năm 1288.
+
+== sa 1
+Nước rút! Cọc nhọn nhô lên lởm chởm. Thuyền giặc to nặng mắc cạn, va nhau vỡ toác. Quân ta từ hai bờ đổ ra, thả bè lửa đốt thuyền.
+dao> Nước rút rồi! Toàn quân đánh!
+? Ngoài cọc gỗ, quân ta còn dùng gì? | Bè lửa | Máy bay | Lưới cá | Pháo hoa | Bè lửa thả xuôi dòng đốt cháy thuyền giặc.
+
+== cung vang
+@ vua -0.6 -0.1 vui; dao 0.65 0 vui chap
+* dan-reo 7 0 -1.5 4.4
+Ô Mã Nhi bị bắt sống. Cả nước mở hội mừng ba ngày. Từ đó quân Nguyên không dám sang nữa. Vua Trần Nhân Tông làm thơ: non sông nghìn thuở vững âu vàng.
+vua> Khanh đã giữ yên bờ cõi cho muôn dân.
+? Tướng giặc nào bị bắt sống? | Ô Mã Nhi | Quách Quỳ | Tô Định | Hoằng Tháo | Ô Mã Nhi bị bắt trên sông Bạch Đằng.
+
+== dinh chieu
+@ dao -0.6 0 vui dua; vua 0.4 0 binh chap; be 1.2 0.4 vui chap
++ tho 0 -0.8
+Lúc tuổi già, vua hỏi kế giữ nước, ông dặn phải bớt sức dân để làm kế sâu rễ bền gốc. Nhân dân tôn ông là Đức Thánh Trần, nhiều nơi có đền thờ.
+dao> Khoan thư sức dân, đó là thượng sách giữ nước.
+be> Con chào Đức Thánh Trần ạ!
+? Trần Hưng Đạo dặn vua điều gì? | Phải thương dân, bớt sức dân | Phải xây nhiều cung điện | Phải tăng thuế | Phải nuôi nhiều voi | "Khoan thư sức dân để làm kế sâu rễ bền gốc."

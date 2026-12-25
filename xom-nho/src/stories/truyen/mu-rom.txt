@@ -1,0 +1,79 @@
+loai: Tư liệu
+vai hoa = Bạn Hòa | be nu ao:#fffdf6 quan:#2c3f6a toc:bim
+vai hr = Bạn Hòa | be nu ao:#fffdf6 quan:#2c3f6a toc:bim mu:rom
+vai lam = Bạn Lâm | be ao:#e8d9b0 quan:#4a3a34 toc:ngan dat
+vai lr = Bạn Lâm | be ao:#e8d9b0 quan:#4a3a34 toc:ngan dat mu:rom
+vai me = Mẹ Hòa | nu ao:#7a5ba6 quan:#2b2522 toc:bui
+vai ba = Bà Bủ | gia nu dai ao:#8a6a48
+vai co = Cô giáo Thu | tre nu ao:#fffdf6 quan:#2b2522 toc:xoa cam:sach
+
+== pho
+@ me -0.5 0 buon; hoa 0.5 0.3 buon
++ xe-dap 1.8 -0.4 40; sach -1.6 0.5
+Năm 1965, máy bay Mỹ ném bom miền Bắc. Để giữ an toàn, trẻ em Hà Nội phải rời thành phố về quê, gọi là đi sơ tán.
+hoa> Mẹ không đi cùng con ạ?
+me> Mẹ ở lại làm việc. Cuối tuần mẹ đạp xe về thăm con.
+? "Đi sơ tán" nghĩa là gì? | Rời thành phố về quê cho an toàn | Đi du lịch | Đi thi | Đi chợ | Trẻ em được đưa về quê để tránh bom.
+
+== lang chieu
+@ ba -0.6 0 vui dua; hoa 0.45 0.3 lo; lam 1.3 0.3 vui vay
++ ga -1.7 0.6 40 1.4; ga 2.1 0.5 -60 1.2
+Hòa về ở nhà bà Bủ. Bà nhường cho em chiếc giường tre, bát cơm nhiều nhất. Cu Lâm nhà bên đứng nhìn, chìa ra củ khoai nóng.
+ba> Vào đây con, từ nay đây là nhà con.
+lam> Cho cậu nửa củ khoai nè!
+? Người dân quê đối xử với Hòa thế nào? | Đùm bọc như người nhà | Xua đuổi | Bắt làm việc | Không nói chuyện | Bà con nhường cơm, nhường chỗ ngủ cho trẻ sơ tán.
+
+== san
+@ ba -0.4 0 vui viet ngoi; hoa 0.75 0.3 vui viet ngoi
++ rom 1.9 -0.5; mu-rom 0.1 0.8
+Bà dạy Hòa bện mũ rơm. Rơm nếp vàng óng, tết thành bím thật chặt, cuộn tròn từng vòng rồi khâu lại, vừa dày vừa êm.
+ba> Tết cho chặt tay vào, mũ dày thì mới che được đầu.
+? Mũ rơm được làm thế nào? | Tết rơm thành bím rồi cuộn, khâu lại | Đúc bằng sắt | Cắt giấy | Đan len | Bím rơm dày cuộn thành mũ, đội êm và che được mảnh văng.
+
+== san
+@ hr -0.5 0.2 cuoi; lr 0.55 0.2 cuoi chi
++ mu-rom-dong 1.8 0.3; cho -1.7 0.5 50
+Hai đứa đội mũ rơm nhìn nhau rồi phá lên cười, trông cứ như hai cây nấm to.
+lr> Cậu giống cây nấm quá!
+hr> Cậu cũng thế, nấm rơm biết đi!
+? Hai bạn thấy đội mũ rơm giống cái gì? | Cây nấm | Con rùa | Cái trống | Quả bưởi | Mũ to tròn, trông như tai nấm rơm.
+
+== dong som
+@ hr -0.6 0.2 vui; lr 0.4 0.2 vui chay
+* tre-rom 6 0 -1 4.2
+Sáng sáng, từng hàng mũ rơm nối nhau đi trên bờ ruộng. Vai đeo túi thuốc, tay ôm cặp sách, vừa đi vừa hát.
+hr> Đi học nào! Nhớ mang mũ nhé!
+? Đi học, các bạn mang theo gì? | Mũ rơm, túi thuốc, cặp sách | Vali to | Đồ chơi điện tử | Cần câu | Mũ rơm che đầu, túi thuốc để băng bó khi cần.
+
+== sa 1
+Lớp học dựng bằng tre, lợp rạ, có khi nằm nửa chìm dưới đất. Xung quanh đắp lũy dày, sát bàn có cửa thông ra hầm trú ẩn.
+co> Các em mở sách ra, hôm nay ta học bài Quê hương.
+? Lớp học thời ấy có gì đặc biệt? | Có lũy đất và hầm trú ẩn | Có máy lạnh | Có hồ bơi | Có thang máy | Lớp học được đào thấp, đắp lũy để tránh bom.
+
+== ham
+@ co 0 0 binh dua; hr -1 0.3 lo ngoi; lr 1 0.3 lo ngoi
++ den-dem 0 0.8 0 1
+Kẻng báo động! Cả lớp trật tự xuống hầm. Trong bóng tối, cô cất tiếng hát, cả lớp hát theo cho đỡ sợ.
+co> Các em ngồi sát vào nhau. Cô hát trước, các em hát theo nhé.
+? Khi nghe kẻng báo động, cả lớp làm gì? | Xuống hầm trú ẩn | Ra sân chơi | Trèo cây | Đi bơi | Ai cũng tập cho quen: nghe kẻng là xuống hầm.
+
+== lop
+@ co -0.65 0 vui dua; hr 0.55 0.2 vui gio
+* tre-rom 5 0.3 -0.8 3.4
+Hết báo động, cả lớp lại lên học tiếp, phấn vẫn trắng, chữ vẫn đều. Bom đạn không làm các bạn nhỏ bỏ một buổi học nào.
+hr> Thưa cô, em xin đọc tiếp đoạn vừa rồi ạ!
+? Hết báo động, các bạn làm gì? | Học tiếp | Về nhà ngủ | Nghỉ hẳn | Đi chợ | Thời ấy có phong trào thi đua học tốt dù khó khăn.
+
+== nha dem
+@ hoa -0.3 0.2 vui viet ngoi; ba 0.85 0 vui
++ den-dem -0.2 0.8 0 1.1
+Tối, Hòa ngồi viết thư cho mẹ dưới ngọn đèn dầu có che chụp giấy. Em kể chuyện bà Bủ, chuyện cu Lâm, chuyện cái mũ.
+hoa> Mẹ ơi, con nặng thêm hai cân rồi, con biết cả tát nước nữa!
+? Hòa viết thư cho ai? | Mẹ | Cô giáo | Cu Lâm | Bà Bủ | Em nhớ mẹ nên viết thư kể chuyện ở quê.
+
+== lang vang
+@ me 0.95 0 cuoi dua; hoa 0 0.3 cuoi chay q:60; ba -1 0 vui
++ xe-dap 2 -0.4 -40; mu-rom -1.8 0.6
+Hòa bình, Hòa trở về thành phố, nhưng năm nào cũng về thăm bà Bủ. Chiếc mũ rơm cũ em giữ mãi, vì trong đó có mùi rơm và tình người.
+ba> Nhớ về chơi với bà, mũ rơm bà vẫn để phần!
+? Vì sao Hòa giữ mãi chiếc mũ rơm? | Vì nhớ tình người nơi sơ tán | Vì mũ rất đắt | Để đem bán | Để nấu cơm | Chiếc mũ nhắc em nhớ tấm lòng của bà con.

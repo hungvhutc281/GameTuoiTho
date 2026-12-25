@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Báo Đại biểu Nhân dân: Việt sử giai thoại, Hội nghị Diên Hồng | https://daibieunhandan.vn/viet-su-giai-thoai-hoi-nghi-dien-hong-10043175.html
+vai thuong = Thượng hoàng Trần Thánh Tông | gia dai ao:#d99a2e vien:#c23a24 mu:vua raubac
+vai vua = Vua Trần Nhân Tông | dai ao:#e0a93a vien:#c23a24 mu:vua
+vai dao = Trần Hưng Đạo | giap ao:#a8432e vien:#f2c14a mu:giap raubac gia cam:guom
+vai an = Cụ An | gia dai ao:#7a6a4a raubac cam:gay mu:khan mau:#4b3a34
+vai binh = Cụ Bình | gia dai ao:#5a6a7a raubac mu:khan mau:#a8432e
+vai chau = Bé Mít | be ao:#e8a530 dat
+vai con = Con trai cụ An | ao:#7a5a48 vien:#e8c98a toc:cu
+vai su = Sứ giả của vua | dai ao:#2f6fa8 vien:#f2c14a mu:quan
+
+== cung am
+@ vua -0.6 0 lo; dao 0.7 0.1 quyet
+Cuối năm 1284, nhà Nguyên cho mấy chục vạn quân kéo xuống phương Nam. Đội quân ấy đã đánh chiếm rất nhiều nước, ai nghe tới cũng sợ.
+vua> Giặc mạnh như thế, ta nên hòa hay nên đánh?
+? Quân nào chuẩn bị đánh nước ta năm 1284? | Quân Nguyên | Quân Tống | Quân Thanh | Quân Ngô | Quân Nguyên lúc ấy nổi tiếng là đội quân mạnh nhất.
+
+== cung
+@ thuong -0.6 -0.1 nghi; vua 0.7 0 binh
+Thượng hoàng Trần Thánh Tông ngẫm nghĩ rồi nói: muốn thắng giặc mạnh, phải biết lòng dân. Hãy mời các bô lão cả nước về hỏi ý.
+thuong> Người già đại diện cho dân khắp làng khắp xóm. Ta hỏi các cụ!
+? Vua mời ai về kinh để hỏi ý? | Các bô lão cả nước | Các em bé | Lái buôn | Sứ giả nước Nguyên | Các cụ già được kính trọng, nói thay lòng dân.
+
+== lang
+@ su -0.7 0 vui dua; an 0.4 0.1 ngac; chau 1.2 0.3 ngac
+* dan 5 0 -1.4 4
+Sứ giả đi khắp các làng. Chưa bao giờ người dân quê lại được vua mời về cung bàn việc nước.
+su> Đức vua mời cụ về kinh đô ạ!
+an> Vua hỏi ý già này thật ư?
+? Sứ giả đến làng để làm gì? | Mời cụ già về kinh bàn việc nước | Thu thuế | Bán vải | Tìm trẻ lạc | Đây là lần hiếm có vua hỏi ý dân về chuyện hòa hay đánh.
+
+== nha dem
+@ an -0.1 0.1 nghi ngoi; con -1.15 0.1 quyet; chau 0.95 0.3 vui ngoi
++ den-dem 0.4 0.8 0 1.2
+Đêm trước khi đi, cụ An gọi con cháu lại hỏi. Cụ muốn mang theo tiếng nói của cả làng.
+con> Cha cứ nói là làng ta xin đánh!
+chau> Cháu cũng xin đánh ạ!
+? Trước khi đi, cụ An làm gì? | Hỏi ý con cháu trong nhà | Đi ngủ sớm | Đi câu cá | Bán trâu | Cụ mang theo ý của người trong nhà, trong làng.
+
+== nui som
+@ an -0.6 0.1 vui; binh 0.6 0.1 vui
++ ngua 1.9 -0.7 -40
+Từ miền núi, miền biển, các cụ chống gậy lên đường. Có cụ đi thuyền, có cụ được cháu dắt, có cụ đi bộ mấy ngày liền.
+binh> Cụ cũng về Thăng Long à? Đi cùng cho vui!
+an> Chân yếu nhưng lòng còn khỏe lắm!
+? Các cụ về kinh từ đâu? | Khắp mọi miền | Chỉ một làng | Chỉ trong cung | Nước ngoài | Bô lão khắp nơi cùng về dự.
+
+== cung vang
+@ thuong 0 -0.4 vui dua; an -1.05 0.2 vui; binh 1.05 0.2 vui
+* bo-lao 6 0 -1.4 4.2
+Đầu năm 1285, tại điện Diên Hồng, Thượng hoàng mở tiệc đãi các cụ. Người ngồi ghế rồng, người mặc áo vải, cùng bàn một việc.
+thuong> Giặc đến, nên hòa hay nên đánh? Xin các cụ nói cho trẫm biết!
+? Các bô lão họp ở điện nào? | Điện Diên Hồng | Điện Thái Hòa | Bến Bình Than | Loa Thành | Vì thế gọi là Hội nghị Diên Hồng.
+
+== cung
+@ an -0.55 0.1 quyet gio; binh 0.55 0.1 quyet gio
+* bo-lao 9 0 -1.1 4.4
+Không ai bảo ai, tất cả các cụ cùng hô to một tiếng. Sách sử chép: muôn người cùng nói như từ một miệng.
+an> Đánh!
+binh> Đánh!
+? Các bô lão trả lời thế nào? | Xin đánh | Xin hàng | Xin về | Xin nghĩ thêm | Các cụ đồng thanh hô "Đánh!"
+
+== trai
+@ dao 0 0 quyet viet; con -1.1 0.1 quyet; vua 1.1 0 vui
++ chieu-thu 1.9 -0.3 -15 1.1
+* linh-co 7 0 -1.5 4.4
+Có lòng dân, quân sĩ thêm vững tin. Trần Hưng Đạo viết Hịch tướng sĩ, binh lính thích lên tay hai chữ "Sát Thát", nghĩa là quyết đánh giặc.
+dao> Dẫu trăm thân này phơi ngoài nội cỏ, ta cũng vui lòng!
+? Trần Hưng Đạo viết bài gì khích lệ quân sĩ? | Hịch tướng sĩ | Chiếu dời đô | Truyện Kiều | Bình Ngô đại cáo | Bài hịch nổi tiếng khích lệ lòng quân.
+
+== lang am
+@ an 0 0.1 quyet chi; chau -1 0.3 vui om; con 1.1 0 quyet
++ bao-gao -1.7 0.6; gao 1.9 0.5
+* dan-cong 5 0 -1.5 4
+Khi giặc tới, dân làng cất giấu thóc gạo, làm vườn không nhà trống. Giặc đói, giặc mệt, giặc ốm. Quân ta phản công thắng lớn ở Hàm Tử, Chương Dương năm 1285.
+an> Giấu hết gạo đi, đừng để lại cho giặc một hạt!
+? "Vườn không nhà trống" là gì? | Cất giấu lương thực, để giặc không có gì ăn | Bán nhà bán vườn | Trồng thêm cây | Mở tiệc đãi giặc | Giặc thiếu lương nên yếu dần.
+
+== dinh chieu
+@ an -0.6 0.1 vui; chau 0.55 0.3 vui chi
+* dan-reo 6 0 -1.4 4.2
++ co 1.9 -0.6
+Tiếng "Đánh!" ở Diên Hồng còn vang tới hôm nay. Phòng họp lớn của Nhà Quốc hội ở Hà Nội cũng mang tên Diên Hồng, để nhớ rằng việc lớn phải hỏi lòng dân.
+chau> Ông ơi, mọi người cùng một lòng thì giặc nào cũng thua ạ?
+an> Đúng thế, cháu của ông!
+? Hội nghị Diên Hồng nhắc ta điều gì? | Đoàn kết, trên dưới một lòng | Ai mạnh người ấy thắng | Phải sợ giặc | Người già không nên nói | Vua tôi, già trẻ một lòng nên thắng được giặc mạnh.

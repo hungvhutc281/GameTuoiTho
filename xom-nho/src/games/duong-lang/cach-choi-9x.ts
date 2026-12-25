@@ -1,0 +1,70 @@
+// Cách chơi sáu trò 9x, 2k: mỗi bước là một đoạn phim ngắn quay từ chính trò chơi, thêm ngón tay chỉ và mũi tên.
+import type { Ctx } from '../../art/figures.ts';
+import { layAnh } from '../../art/anh.ts';
+import { chu, doan, lap, mui, tay, type CachChoi, type Ve } from '../cach-choi-net.ts';
+
+/** Mỗi tấm phim xếp 3 cột 4 hàng, mười hai hình nối nhau. */
+const COT = 3, HANG = 4;
+function phim(c: Ctx, w: number, h: number, t: number, ten: string, dai = 1.5) {
+  const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#a9dcf0'); g.addColorStop(0.5, '#f8ecc4'); g.addColorStop(1, '#cf9f6a'); c.fillStyle = g; c.fillRect(0, 0, w, h); const a = layAnh(ten); if (!a.complete || !a.naturalWidth) return;
+  const i = Math.floor(lap(t, dai) * COT * HANG), fw = a.naturalWidth / COT, fh = a.naturalHeight / HANG, s = Math.max(w / fw, h / fh), sw = w / s, sh = h / s; c.imageSmoothingQuality = 'high'; c.drawImage(a, (i % COT) * fw + (fw - sw) / 2, Math.floor(i / COT) * fh + (fh - sh) / 2, sw, sh, 0, 0, w, h);
+}
+const vuot = (c: Ctx, w: number, h: number, t: number, T: number, tu: [number, number], den: [number, number]) => { const k = lap(t, T), e = doan(k, 0.2, 0.6), x = w * (tu[0] + (den[0] - tu[0]) * e), y = h * (tu[1] + (den[1] - tu[1]) * e); if (k > 0.24 && k < 0.8) mui(c, w * tu[0], h * tu[1], x, y, '#ffd23f'); tay(c, x, y, k > 0.12 && k < 0.7 ? 1 : 0); };
+/** Bốn động tác chạy lần lượt: né, nhảy, cúi. */
+const NE: Ve = (c, w, h, t) => { phim(c, w, h, t, 'chay-ne', 1.6); const i = Math.floor(t / 1.8) % 3; vuot(c, w, h, t, 1.8, i ? [0.74, i === 1 ? 0.72 : 0.34] : [0.6, 0.55], i ? [0.74, i === 1 ? 0.34 : 0.72] : [0.86, 0.55]); chu(c, ['Né', 'Nhảy', 'Cúi'][i], w * 0.2, h * 0.16, 24); };
+const NHANH = (ten = 'chay-nhanh'): Ve => (c, w, h, t) => { phim(c, w, h, t, ten, 1.4); const k = lap(t, 2.4), on = k > 0.2 && k < 0.85; c.fillStyle = on ? '#ffd23f' : '#fffdf6'; c.strokeStyle = '#2b1d15'; c.lineWidth = 3; c.beginPath(); c.arc(w * 0.84, h * 0.74, 25, 0, Math.PI * 2); c.fill(); c.stroke(); c.lineWidth = 5; c.strokeStyle = '#4d9a3c'; c.beginPath(); c.arc(w * 0.84, h * 0.74, 19, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (on ? 1 - (k - 0.2) * 1.4 : 1)); c.stroke(); chu(c, 'Nhanh', w * 0.84, h * 0.74 - 38, 14); tay(c, w * 0.84, h * 0.76, on ? 1 : 0); };
+const cham = (ten: string, dai: number, x: number, y: number, T = 1.4): Ve => (c, w, h, t) => { phim(c, w, h, t, ten, dai); const k = lap(t, T); tay(c, w * x, h * y, k > 0.35 && k < 0.6 ? 1 : 0); };
+const BUOC_CHAY = (ai: string): CachChoi['buoc'] => [
+  { chu: 'Vuốt ngang để né sang làn khác. Vuốt lên để nhảy qua rào, qua mương. Vuốt xuống để cúi dưới cành cây.', ve: NE },
+  { chu: `Thanh ở trên cho biết ${ai} còn cách bao xa. Sắp bị bắt thì giữ nút Nhanh, nhưng coi chừng hết hơi.`, ve: NHANH() },
+];
+
+export const CACH9X: Record<string, CachChoi> = {
+  'treu-cho': {
+    buoc: [
+      { chu: 'Giữ tay để rón rén lại gần con chó đang ngủ. Tai nó vểnh lên thì buông tay ra, đứng im!', ve: (c, w, h, t) => { const k = lap(t, 3), giu = k < 0.62; phim(c, w, h, t, 'treu-cho-1', 2); tay(c, w * 0.74, h * 0.66, giu ? 1 : 0); chu(c, giu ? 'Giữ' : 'Buông!', w * 0.74, h * 0.24, 22, giu ? '#ffd23f' : '#ff8a70'); } },
+      { chu: 'Lại càng gần, độ gan càng cao, điểm càng nhiều. Chọn một cách chọc cho nó dậy rồi quay đầu chạy.', ve: cham('treu-cho-2', 2.2, 0.76, 0.72, 2.2) }, ...BUOC_CHAY('chó'),
+    ],
+    that: { can: 'một khoảng sân rộng và viên phấn. Trò này một bạn đóng vai chó, tuyệt đối không trêu chó thật.', nguoi: 'từ 4 tới 10 bạn.', luat: ['Vẽ một vòng tròn làm ổ chó, cách đó 15 bước vẽ một vạch làm sân nhà.', 'Oẳn tù tì chọn một bạn làm chó, nằm ngủ trong ổ, nhắm mắt.', 'Cả nhóm rón rén lại gần, ai cũng phải chạm được một chân vào vòng tròn.', 'Khi bạn làm chó sủa "Gâu! Gâu!" và bật dậy thì tất cả chạy về sân nhà.', 'Ai bị chạm vào người trước khi qua vạch thì ván sau làm chó.'], nho: 'Chó thật có thể cắn và lây bệnh dại. Gặp chó lạ thì đứng yên, không nhìn thẳng vào mắt nó, không chạy, và gọi người lớn. Lỡ bị cắn hay cào thì rửa vết thương bằng xà phòng dưới vòi nước 15 phút rồi đi tiêm ngay.' },
+  },
+  'trom-oi': {
+    buoc: [
+      { chu: 'Chạm vào trái ổi vàng để hái. Trái xanh thì chát, trái có sâu thì làm cả bọn la lên.', ve: cham('trom-oi-1', 2, 0.6, 0.36) },
+      { chu: 'Mỗi lần hái là cây rung. Cửa sổ kêu cọt kẹt thì dừng tay. Ông Năm ngó ra mà cây còn rung quá vạch đỏ là lộ!', ve: (c, w, h, t) => { phim(c, w, h, t, 'trom-oi-2', 2); chu(c, 'Dừng tay!', w * 0.3, h * 0.18, 22, '#ff8a70'); } },
+      { chu: 'Đủ ổi thì bấm Chuồn thôi. Tham thêm vài trái cũng được, mà dễ bị phát hiện lắm nha.', ve: cham('trom-oi-3', 2, 0.5, 0.74, 1.8) }, ...BUOC_CHAY('ông Năm'),
+    ],
+    that: { can: 'một sợi dây, vài trái cây cắt bằng giấy, mấy cái chuông nhỏ hoặc lon có sỏi.', nguoi: 'từ 3 tới 8 bạn.', luat: ['Căng dây ngang ngực, treo trái cây giấy xen với chuông.', 'Một bạn làm ông chủ vườn, đứng quay lưng lại.', 'Từng bạn rón rén vào hái. Chuông kêu thì ông chủ vườn quay lại, ai còn nhúc nhích là bị bắt.', 'Hái được trái nào thì mang về nhà. Hết giờ, ai nhiều trái nhất là thắng.'], nho: 'Trái cây trong vườn là công chăm bón của người ta. Muốn ăn thì gõ cửa xin một tiếng, cô bác vui vẻ cho ngay. Leo cây phải có người lớn đứng cạnh.' },
+  },
+  'be-ngo': {
+    buoc: [
+      { chu: 'Kéo ngón tay để đi trong ruộng ngô. Vệt sáng là chỗ chú Ba đang nhìn, đừng chạy vào đó.', ve: (c, w, h, t) => { phim(c, w, h, t, 'be-ngo-1', 2.4); const a = t * 1.6; tay(c, w * (0.74 + Math.cos(a) * 0.06), h * (0.62 + Math.sin(a) * 0.1), 1); } },
+      { chu: 'Lỡ bị rọi trúng thì đứng im trong ngô, chú tưởng là gió. Cử động là lộ liền.', ve: (c, w, h, t) => { phim(c, w, h, t, 'be-ngo-2', 2.4); chu(c, 'Đứng im!', w * 0.74, h * 0.18, 22, '#ff8a70'); } },
+      { chu: 'Đứng cạnh bắp ngô vàng một chút là bẻ được. Bẻ lúc gió thổi thì không ai nghe tiếng rắc.', ve: (c, w, h, t) => { phim(c, w, h, t, 'be-ngo-3', 2); chu(c, lap(t, 2) > 0.5 ? 'Rắc!' : 'Gió lên!', w * 0.28, h * 0.18, 22); } }, ...BUOC_CHAY('chú Ba'),
+    ],
+    that: { can: 'một sân có vài chỗ nấp, ít que hoặc bắp ngô nhựa làm "ngô", một chiếc đèn pin.', nguoi: 'từ 4 tới 10 bạn.', luat: ['Rải "ngô" khắp sân. Một bạn làm chú Ba cầm đèn pin, đi tuần chậm rãi.', 'Các bạn khác xuất phát từ mép sân, vào nhặt từng bắp mang về.', 'Đèn rọi trúng thì phải đứng im như cây ngô. Ai nhúc nhích thì trả ngô, về vạch làm lại.', 'Nhặt hết ngô thì cả đội thắng. Hết 3 phút còn ngô là chú Ba thắng.'], nho: 'Ruộng ngô là mồ hôi của người nông dân. Muốn ăn ngô nướng thì xin hoặc mua, đừng bẻ trộm và đừng giẫm nát ruộng. Không chơi trong ruộng lúc trời tối.' },
+  },
+  'tam-song': {
+    buoc: [
+      { chu: 'Kéo ngón tay để bơi, chạm vào bạn nào là bắt được bạn đó. Đừng bơi qua dây phao đỏ.', ve: (c, w, h, t) => { phim(c, w, h, t, 'tam-song-1', 2.2); const k = doan(lap(t, 2.2), 0.1, 0.8); tay(c, w * (0.64 + k * 0.14), h * (0.7 - k * 0.16), 1); } },
+      { chu: 'Bấm Lặn để chui xuống nước, bơi nhanh hơn mà bạn không thấy mình tới.', ve: cham('tam-song-2', 2, 0.84, 0.72, 2) },
+      { chu: 'Mẹ gọi về ăn cơm thì bơi lẹ vô bờ, nhặt đủ đôi dép, cái nón, cái khăn rồi chạy!', ve: (c, w, h, t) => { phim(c, w, h, t, 'tam-song-3', 2.2); chu(c, 'Mẹ gọi!', w * 0.72, h * 0.18, 22, '#ff8a70'); } }, ...BUOC_CHAY('mẹ'),
+    ],
+    that: { can: 'hồ bơi hoặc bãi tắm có người cứu hộ, áo phao vừa người, và người lớn biết bơi xuống nước cùng.', nguoi: 'từ 3 bạn trở lên, cộng ít nhất một người lớn đứng canh suốt buổi.', luat: ['Khởi động tay chân 5 phút, vỗ nước lên ngực và gáy cho quen lạnh.', 'Người lớn chăng dây phao, chỉ chơi ở chỗ nước tới ngực.', 'Một bạn đi bắt, các bạn khác bơi né. Bị chạm vào vai thì đổi vai.', 'Nghe còi thì tất cả lên bờ ngay, lau khô và uống nước ấm.'], nho: 'Không bao giờ tắm sông, ao, hồ khi không có người lớn. Thấy bạn đuối nước thì đừng nhảy xuống: hô to gọi người lớn, ném phao, can nhựa hoặc đưa sào cho bạn bám. Gọi 115.' },
+  },
+  'phao-giay': {
+    buoc: [
+      { chu: 'Ba cái pháo giấy, ba tiếng trống. Vòng sáng khép lại vừa khít cái nào thì chạm ngay cái đó.', ve: (c, w, h, t) => { phim(c, w, h, t, 'phao-giay-1', 1.8); const k = lap(t, 1.2), x = w * 0.5, y = h * 0.5; c.strokeStyle = k > 0.8 ? '#ffd23f' : '#fffdf6'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, 18 + (1 - k) * 42, 0, Math.PI * 2); c.stroke(); tay(c, x, y + 4, k > 0.86 || k < 0.1 ? 1 : 0); } },
+      { chu: 'Bấm trúng nhịp liền nhau thì giấy màu bay càng cao, khán giả càng vỗ tay to.', ve: cham('phao-giay-2', 1.8, 0.24, 0.6, 1.2) },
+      { chu: 'Diễn xong phải dọn! Chạy dọc đường hội, nhặt hết giấy màu trước khi bác trưởng ban đi kiểm tra tới.', ve: (c, w, h, t) => { phim(c, w, h, t, 'phao-giay-3', 1.6); chu(c, 'Nhặt giấy!', w * 0.26, h * 0.16, 20); } }, ...BUOC_CHAY('bác trưởng ban'),
+    ],
+    that: { can: 'một tờ giấy vở hoặc giấy báo khổ lớn. Muốn có giấy màu bay thì thêm lõi giấy vệ sinh, một quả bóng bay và giấy vụn.', nguoi: 'một mình cũng làm được, càng đông càng vui.', meoTen: 'Ống tung giấy màu', meo: ['Buộc thắt đáy quả bóng bay, cắt bỏ phần đầu rồi bọc kín một đầu lõi giấy.', 'Bỏ giấy vụn vào ống.', 'Hướng ống lên trời, kéo núm bóng ra rồi thả tay: phụt!'], luat: ['Gập đôi tờ giấy theo chiều dài rồi mở ra lấy nếp.', 'Gập bốn góc vào nếp giữa, gập đôi tờ giấy lại theo chiều dài.', 'Gập đôi lần nữa, bẻ hai mũi nhọn xuống thành hình tam giác.', 'Cầm hai mũi nhọn, vung mạnh tay từ trên xuống: BỐP! Giấy bung ra kêu thật to.'], nho: 'Pháo giấy kêu nhờ hơi, không có thuốc nổ, nên an toàn. Đừng tự chế pháo diêm hay pháo có thuốc: rất dễ bỏng tay, hỏng mắt, và pháp luật cấm. Vung pháo giấy xa tai bạn, chơi xong nhớ nhặt sạch giấy.' },
+  },
+  'nem-bun': {
+    buoc: [
+      { chu: 'Chạm vào mục tiêu để ném bùn. Trúng bù nhìn, trúng cái mẹt, trúng xô là có điểm.', ve: cham('nem-bun-1', 2, 0.55, 0.36, 1.1) },
+      { chu: 'Bên kia ném lại thì bấm Cúi cho kịp. Trúng một cục là bùn che hết mắt!', ve: (c, w, h, t) => { phim(c, w, h, t, 'nem-bun-2', 2); const k = lap(t, 2); chu(c, 'Cúi!', w * 0.82, h * 0.3, 22, '#ff8a70'); tay(c, w * 0.82, h * 0.66, k > 0.4 && k < 0.7 ? 1 : 0); } },
+      { chu: 'Hết giờ thì chạy đua về nhà. Đội bên kia tay đầy bùn đuổi sát sau lưng!', ve: (c, w, h, t) => { phim(c, w, h, t, 'nem-bun-3', 1.6); chu(c, 'Chạy!', w * 0.24, h * 0.16, 22); } }, ...BUOC_CHAY('đội bên kia'),
+    ],
+    that: { can: 'một bãi đất trống, đất mềm đã nhặt hết sỏi, mảnh sành, và một chậu nước. Quần áo cũ, kính bơi càng tốt.', nguoi: 'từ 4 bạn, chia hai đội.', luat: ['Trộn đất với nước cho dẻo, vo thành viên nhỏ bằng quả chanh, để mềm chứ đừng phơi khô.', 'Dựng vài tấm mẹt, thùng giấy làm mục tiêu cho mỗi bên.', 'Đứng sau vạch, cách nhau 6 bước. Mỗi lượt mỗi bạn ném một viên.', 'Trúng mục tiêu của đội kia được 1 điểm. Đội nào tới 10 điểm trước là thắng.', 'Chơi xong cả hai đội cùng dọn sân rồi đi tắm.'], nho: 'Chỉ ném vào mục tiêu hoặc từ vai trở xuống, không bao giờ ném vào mặt. Không ném đất khô, đất có sỏi đá. Bùn vào mắt thì rửa bằng nước sạch, đừng dụi.' },
+  },
+};

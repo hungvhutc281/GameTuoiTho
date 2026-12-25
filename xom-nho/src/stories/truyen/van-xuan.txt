@@ -1,0 +1,77 @@
+loai: Chính sử
+nguon: Cổng TTĐT Thủ đô: Lý Nam Đế | https://thanglong.chinhphu.vn/english/ly-nam-de-founder-of-the-state-of-van-xuan-110230.htm
+vai bi = Lý Bí | dai ao:#4f7f4a vien:#e8c98a toc:cu rau
+vai vua = Lý Nam Đế | dai ao:#e0a93a vien:#c23a24 mu:vua rau choang:#c23a24
+vai thieu = Tinh Thiều | dai ao:#5a6a9a vien:#e8c98a mu:khan cam:sach
+vai tuc = Phạm Tu | gia giap ao:#8a3a2c vien:#f2c14a mu:giap raubac cam:guom
+vai phuc = Triệu Quang Phục | giap ao:#2f6f5f vien:#f2c14a mu:giap cam:giao
+vai tu = Tiêu Tư | dai ao:#4a5a72 vien:#8d979d mu:quan rau
+vai be = Bé Xuân | be ao:#e8a530 dat
+
+== lang
+@ bi 0 0 vui; be -1 0.3 vui; thieu 1.1 0 binh
+Khoảng năm 540, nhà Lương đô hộ nước ta. Ở vùng Thái Bình xưa có Lý Bí, người giỏi cả văn lẫn võ, từng làm một chức quan nhỏ rồi bỏ về quê vì thương dân.
+bi> Làm quan mà để dân khổ thì ta về với dân.
+? Vì sao Lý Bí bỏ quan về quê? | Vì thương dân bị áp bức | Vì bị ốm | Vì thích câu cá | Vì hết tiền | Ông không chịu được cảnh quan lại nhà Lương hà hiếp dân.
+
+== cung
+@ tu 0.6 -0.1 gian chi; thieu -0.8 0.1 buon cui
+Bạn ông là Tinh Thiều học rất giỏi, lên kinh xin làm quan. Người nhà Lương chỉ cho gác cổng thành, vì chê họ ông không phải họ sang.
+thieu> Học hành bao năm mà chỉ được đi gác cổng ư?
+? Tinh Thiều bị đối xử thế nào? | Bị coi thường, cho gác cổng | Được làm tướng | Được thưởng vàng | Được phong vua | Ông xấu hổ bỏ về quê, cùng Lý Bí mưu việc lớn.
+
+== lang am
+@ tu 0 0.1 gian chong; be -1.15 0.3 lo
++ bao-gao 1.3 0.4
+* giac 4 0.4 -1.2 3
+Thứ sử Tiêu Tư tham lam vô độ. Có cây dâu cao một thước hắn cũng đánh thuế, bán vợ đợ con hắn cũng thu tiền.
+tu> Cây dâu kia cũng phải nộp thuế!
+be> Cây bé tí thế cũng phải nộp ạ?
+? Tiêu Tư đánh thuế cả thứ gì? | Cây dâu | Đám mây | Tiếng hát | Con kiến | Sử kể cây dâu cao một thước cũng phải nộp thuế.
+
+== nha dem
+@ bi -0.2 0 quyet; thieu -1.15 0.1 quyet; tuc 1 0.1 quyet
++ den-dem 0.4 0.75 0 1.3; ban 0.4 0.75 0 0.01
+Lý Bí họp các hào kiệt: Tinh Thiều, Phạm Tu, Triệu Túc và nhiều người khác. Ai nấy một lòng đứng lên.
+bi> Trước lo cứu dân, sau dựng lại nước. Các ông có theo ta không?
+tuc> Già này xin đi đầu!
+? Lý Bí đã làm gì để khởi nghĩa? | Họp hào kiệt các nơi | Đi một mình | Xin quân nhà Lương | Bỏ trốn | Hào kiệt nhiều vùng cùng hưởng ứng ông.
+
+== tran
+@ tuc -0.6 0 quyet danh cuoi:ngua; bi 1 0.1 quyet gio
+* linh-co 7 0 -1.6 4.2
+Đầu năm 542, khởi nghĩa bùng nổ. Chưa đầy ba tháng, nghĩa quân chiếm hầu hết các quận huyện. Tiêu Tư sợ hãi bỏ thành chạy về Trung Quốc.
+bi> Tiến lên, giành lại thành Long Biên!
+? Khởi nghĩa Lý Bí nổ ra năm nào? | Năm 542 | Năm 40 | Năm 1010 | Năm 1428 | Năm 542, chưa đầy ba tháng đã giành được hầu hết các quận huyện.
+
+== sa 1
+Mùa xuân năm 544, Lý Bí lên ngôi hoàng đế, gọi là Lý Nam Đế. Đây là lần đầu tiên một người Việt xưng đế, ngang hàng với vua phương Bắc.
+? Lý Bí lên ngôi, xưng là gì? | Lý Nam Đế | Hùng Vương | An Dương Vương | Lý Thái Tổ | Nam Đế nghĩa là hoàng đế nước Nam.
+
+== cung hoa
+@ vua 0 -0.3 vui dua; thieu -1.1 0.1 vui; tuc 1.1 0.1 vui
+Vua đặt tên nước là Vạn Xuân, mong đất nước được muôn mùa xuân yên vui. Tinh Thiều đứng đầu quan văn, Phạm Tu đứng đầu quan võ.
+vua> Nước ta tên là Vạn Xuân: mười nghìn mùa xuân!
+? Tên nước Vạn Xuân có ý nghĩa gì? | Mong đất nước muôn mùa xuân yên vui | Nước có nhiều hoa | Nước chỉ có một mùa | Nước rất rộng | Vạn là mười nghìn, Xuân là mùa xuân.
+
+== chua
+@ vua -0.6 0 vui chap; be 0.6 0.3 vui chap
++ chuong 1.7 -0.4
+Vua cho đúc tiền riêng, lập triều đình và dựng chùa Khai Quốc, nghĩa là mở nước. Ngôi chùa ấy nay là chùa Trấn Quốc, soi bóng bên Hồ Tây, Hà Nội.
+be> Chùa đẹp quá! Bao giờ cháu lớn chùa còn không ạ?
+? Chùa Khai Quốc ngày nay tên là gì? | Chùa Trấn Quốc | Chùa Một Cột | Chùa Hương | Chùa Thiên Mụ | Chùa nằm bên Hồ Tây, là một trong những ngôi chùa cổ nhất Hà Nội.
+
+== song am
+@ vua -0.6 0 buon; phuc 0.7 0 quyet chap
+* linh 5 0 -1.1 3.6
+Năm 545, nhà Lương lại đem quân lớn sang đánh. Vua bị ốm nặng, trao quyền cho tướng trẻ Triệu Quang Phục.
+vua> Giang sơn này ta trao lại cho khanh.
+phuc> Thần xin giữ lời đến cùng!
+? Lý Nam Đế trao quyền cho ai? | Triệu Quang Phục | Tiêu Tư | Tô Định | Lê Lợi | Ông là con Triệu Túc, về sau gọi là Triệu Việt Vương.
+
+== song dem domdom
+@ phuc -0.4 0 quyet cheo y:0.26; be 0.6 0.1 vui y:0.26
++ thuyen-nho 0.1 0.05 90 1.7; lau -1.7 -0.4 0 1.2; lau 1.9 -0.6 0 1.3; sen 0.2 1.1
+Triệu Quang Phục đưa quân vào đầm Dạ Trạch lau sậy mênh mông. Ban ngày tắt bếp giấu người, ban đêm chèo thuyền ra đánh. Năm 550, giặc bị đuổi đi, nước Vạn Xuân đứng vững thêm hơn năm mươi năm.
+phuc> Suỵt! Chèo nhẹ thôi, giặc ngủ say rồi.
+? Triệu Quang Phục đánh giặc ở đâu? | Đầm Dạ Trạch | Hồ Gươm | Núi Nưa | Sông Bạch Đằng | Đầm lầy lau sậy ở Hưng Yên ngày nay, quân ta ngày ẩn đêm đánh.

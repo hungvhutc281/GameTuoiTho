@@ -1,0 +1,77 @@
+loai: Chính sử
+vai man = Bé Mận | be nu ao:#e0567a quan:#3a2f2a toc:bim
+vai ong = Ông nội | gia dai ao:#3a3f5a vien:#8d979d mu:khan raubac cam:gay
+vai me = Mẹ Mận | nu dai ao:#8a5a4a vien:#e8c98a mu:van
+vai bo = Bố Mận | ao:#5a6a4a quan:#4c4a36 mu:coi
+vai co = Cô may cờ | tre nu dai ao:#7a5ba6 vien:#e8d9b0
+vai bac = Bác Hồ | ao:#d9cba8
+
+== nha am
+@ me 0 0.1 buon om; man 0.95 0.3 buon ngoi; ong -1 0 buon
++ noi 1.9 -0.5 0 0.8
+Hơn tám mươi năm nước ta bị thực dân Pháp cai trị, rồi phát xít Nhật lại kéo vào. Mùa xuân năm 1945, nạn đói khủng khiếp xảy ra, nhà nào cũng thiếu ăn.
+man> Mẹ ơi, sao mẹ không ăn?
+me> Mẹ no rồi, con ăn hết củ khoai đi.
+? Năm 1945, chuyện đau buồn gì xảy ra? | Nạn đói | Tuyết rơi | Động đất | Mất trâu | Giặc vơ vét thóc gạo nên dân đói khổ.
+
+== nha dem
+@ bo -0.55 0 quyet; ong 0.65 0 quyet
++ den-dem 0 0.75 0 1.1
+Bố Mận hay đi đêm, về khuya. Bố theo Việt Minh, họp bàn việc đánh đuổi giặc, giành lại nước.
+bo> Thầy ạ, thời cơ sắp đến rồi. Cả nước sẽ cùng đứng lên.
+? Bố Mận tham gia tổ chức nào? | Việt Minh | Quân Pháp | Quân Nhật | Quân Thanh | Việt Minh lãnh đạo nhân dân giành độc lập.
+
+== phu dem
+@ co -0.5 0.1 vui viet; man 0.7 0.3 ngac chi
++ co-sao 1.8 -0.7 0 0.85; ban -0.4 0.8 0 0.8
+Cô hàng xóm thức suốt đêm may cờ. Nền cờ đỏ thắm, giữa là ngôi sao vàng năm cánh.
+man> Cô ơi, ngôi sao vàng đẹp quá!
+co> Đợi vài hôm nữa, phố mình sẽ rợp cờ này.
+? Lá cờ cô may có hình gì? | Ngôi sao vàng trên nền đỏ | Mặt trăng trắng | Bông sen hồng | Con rồng xanh | Cờ đỏ sao vàng là Quốc kỳ của nước ta.
+
+== pho
+@ bo -0.6 0 quyet reo; man 0.5 0.3 cuoi gio; me 1.3 0 cuoi
+* dan-co 9 0 -1.3 4.6
+Ngày 19 tháng 8 năm 1945, người Hà Nội xuống đường như nước vỡ bờ, giành lấy chính quyền. Huế, Sài Gòn và khắp nơi cũng đứng lên. Đó là Cách mạng Tháng Tám.
+bo> Chính quyền về tay nhân dân!
+? Cách mạng Tháng Tám diễn ra năm nào? | Năm 1945 | Năm 1975 | Năm 1954 | Năm 1804 | Chỉ khoảng nửa tháng, cả nước đã giành được chính quyền.
+
+== pho som
+@ ong -0.6 0 vui; man 0.35 0.3 cuoi chay; me 1.2 0 vui
++ xe-dap -1.9 -0.4 60
+* dan-co 6 0 -1.6 4.6
+Sáng 2 tháng 9, Mận dậy thật sớm. Ông mặc áo the, mẹ mặc áo đẹp nhất. Cả phố kéo nhau về quảng trường Ba Đình.
+man> Ông đi nhanh lên, kẻo hết chỗ đứng!
+? Cả nhà Mận đi đâu? | Quảng trường Ba Đình | Bến Bình Than | Hồ Tây | Núi Nưa | Ba Đình là nơi diễn ra buổi lễ lớn của cả nước.
+
+== sa 0
+Quảng trường đông nghịt. Người mặc áo dài, người đội nón lá, có cả các cụ già, các nhà sư, các em nhỏ. Cờ đỏ sao vàng bay rợp trời thu.
+ong> Cả đời ông chưa thấy ngày nào vui thế này.
+? Quảng trường hôm ấy thế nào? | Rất đông người và cờ đỏ sao vàng | Vắng vẻ | Trời mưa tuyết | Chỉ có lính | Mấy chục vạn người đã về dự lễ.
+
+== sa 1
+Trên lễ đài, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập. Đang đọc, Người dừng lại hỏi một câu giản dị.
+bac> Tôi nói đồng bào nghe rõ không?
+? Ai đọc Tuyên ngôn Độc lập? | Chủ tịch Hồ Chí Minh | Vua Gia Long | Lê Lợi | Trần Hưng Đạo | Bác Hồ đọc Tuyên ngôn ngày 2 tháng 9 năm 1945.
+
+== quangtruong
+@ man -0.1 0.3 cuoi reo; ong -1 0 cuoi gio; me 0.95 0 cuoi gio
++ co-sao -2.1 -0.4; co-sao 1.8 -0.6
+Cả quảng trường đáp lại bằng một tiếng vang như sấm. Từ giây phút ấy, ai cũng thấy Bác thật gần gũi.
+man> Có!
+ong> Có!
+? Mọi người đáp lại Bác thế nào? | "Có!" vang như sấm | Im lặng | "Không ạ!" | Vỗ tay một cái | Mấy chục vạn người cùng đáp một tiếng "Có!"
+
+== quangtruong vang
+@ ong -0.5 0 vui dua; man 0.5 0.3 ngac
+Bản Tuyên ngôn khẳng định: nước Việt Nam có quyền hưởng tự do và độc lập. Nước Việt Nam Dân chủ Cộng hòa ra đời.
+man> Độc lập là gì hả ông?
+ong> Là nước mình do người mình làm chủ, cháu ạ.
+? "Độc lập" nghĩa là gì? | Nước mình do người mình làm chủ | Ở một mình | Được nghỉ học | Có nhiều tiền | Không ai được cai trị thay ta nữa.
+
+== pho dem phaohoa
+@ man 0 0.3 cuoi gio; bo -0.95 0 vui; me 0.95 0 vui
++ co-sao 1.9 -0.6; den -1.9 -0.2
+Từ đó, 2 tháng 9 là ngày Quốc khánh. Năm nào đến ngày này, nhà nhà cũng treo cờ, và bé Mận kể lại chuyện mùa thu ấy cho con cháu nghe.
+man> Hôm đó tớ đã trả lời "Có!" to nhất phố đấy!
+? Ngày Quốc khánh của nước ta là ngày nào? | 2 tháng 9 | 30 tháng 4 | 1 tháng 1 | 20 tháng 11 | Quốc khánh kỷ niệm ngày đọc Tuyên ngôn Độc lập.

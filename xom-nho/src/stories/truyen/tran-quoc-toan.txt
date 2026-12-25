@@ -1,0 +1,81 @@
+loai: Chính sử
+vai toan = Trần Quốc Toản | tre dai ao:#c8922e vien:#c23a24 toc:cu
+vai giap = Trần Quốc Toản | tre giap ao:#c8922e vien:#c23a24 mu:giap cam:guom
+vai me = Mẹ Quốc Toản | nu dai ao:#8a5a6a vien:#f2c14a mu:luc
+vai linh = Lính canh | giap ao:#8a3a2c mu:giap cam:giao
+vai vua = Vua Trần Nhân Tông | dai ao:#e0a93a vien:#c23a24 mu:vua
+vai chu = Chú Chiêu Thành | dai ao:#2f6f5f vien:#f2c14a mu:khan rau
+vai ban = Bạn Lân | tre ao:#4f7f4a vien:#e8c98a toc:cu
+vai giac = Lính Nguyên | giap ao:#4a5a72 vien:#8d979d mu:giap mau:#59616a
+
+== phu
+@ toan 0.5 0.1 quyet; me -0.7 0 vui
++ giao 1.8 -0.8 -20 0.8
+Trần Quốc Toản là cháu nhà vua, mồ côi cha từ sớm. Mười sáu tuổi, chàng mê binh thư, mê cung kiếm, lòng chỉ nghĩ đến việc nước.
+toan> Mẹ ơi, bao giờ con được ra trận giúp vua?
+me> Con còn nhỏ, hãy gắng học cho giỏi đã.
+? Khi ấy Trần Quốc Toản bao nhiêu tuổi? | Mười sáu tuổi | Ba mươi tuổi | Mười tuổi | Hai mươi lăm tuổi | Chàng mới mười sáu, chưa đủ tuổi bàn việc quân.
+
+== ben am
+@ toan 0 0.1 lo nghi; chu -1.1 0 binh
++ thuyen-rong 2.2 -2.6 -50 1
+Năm 1282, giặc Nguyên lăm le cướp nước ta. Vua Trần họp các vương hầu trên thuyền rồng ở bến Bình Than để bàn kế đánh giặc.
+toan> Giặc sang tới nơi, cháu nóng ruột quá chú ơi!
+? Hội nghị bàn đánh giặc họp ở đâu? | Bến Bình Than | Điện Diên Hồng | Thành Cổ Loa | Hồ Gươm | Hội nghị Bình Than họp trên thuyền năm 1282.
+
+== ben
+@ linh -0.6 0 gian che; toan 0.7 0.1 quyet chi
+* linh 4 -0.8 -1.2 2.6
+Vì còn nhỏ tuổi, chàng không được dự họp. Đợi mãi trên bờ, chàng liều xô mấy người lính gác để xuống thuyền.
+toan> Cho ta gặp vua! Ta có lời xin đánh!
+linh> Không được! Chưa đủ tuổi thì phải ở ngoài!
+? Vì sao Quốc Toản không được dự họp? | Vì còn nhỏ tuổi | Vì đến muộn | Vì quên áo | Vì ngủ quên | Chỉ các vương hầu đủ tuổi mới được bàn việc quân.
+
+== cung
+@ toan 0.6 0.2 quyet quy; vua -0.6 -0.1 ngac
+Nghe ồn ào, vua cho vào. Chàng quỳ xuống tâu một câu thật to.
+toan> Cho giặc mượn đường là mất nước. Xin bệ hạ cho đánh!
+vua(vui)> Quốc Toản làm trái phép nước, nhưng còn trẻ mà biết lo việc nước, ta khen.
+? Quốc Toản xin vua điều gì? | Cho đánh giặc | Cho nghỉ học | Cho mượn thuyền | Cho ăn cam | Chàng xin đánh, không cho giặc mượn đường.
+
+== sa 1
+Vua ban cho chàng một quả cam rồi bảo về. Quốc Toản tạ ơn mà ấm ức: vua coi mình như trẻ con. Nghĩ tới quân giặc, hai bàn tay chàng cứ siết chặt.
+? Vua ban cho Quốc Toản thứ gì? | Quả cam | Thanh gươm | Con ngựa | Quyển sách | Vua ban cam vì thấy chàng còn trẻ mà có lòng.
+
+== ben
+@ toan 0.4 0.1 ngac dua; ban -0.7 0.1 ngac
++ cam 1.5 0.5
+Lên bờ, bạn bè xúm lại đòi xem cam vua ban. Chàng xòe tay ra thì quả cam đã nát bét từ lúc nào.
+ban> Ôi, cam vua ban sao nát thế này?
+toan(quyet)> Ta bóp nát nó mà không biết. Ta sẽ tự đi đánh giặc!
+? Vì sao quả cam bị nát? | Chàng bóp nát vì căm giặc | Chàng giẫm phải | Bạn cắn mất | Cam chín quá | Nghĩ đến giặc, chàng nghiến răng bóp chặt tay.
+
+== phu
+@ toan -0.5 0.1 quyet gio; me 0.75 0 vui om
++ co-theu 1.8 -0.7 0 0.8
+* linh 4 -0.6 -1.1 3
+Chàng về nhà tập hợp hơn nghìn gia nô và người thân, sắm vũ khí, đóng thuyền chiến. Mẹ may cho lá cờ thêu sáu chữ vàng.
+me> Phá cường địch, báo hoàng ân. Con hãy sống xứng với lá cờ này.
+? Lá cờ thêu mấy chữ vàng? | Sáu chữ | Hai chữ | Mười chữ | Một chữ | "Phá cường địch, báo hoàng ân" có sáu chữ.
+
+== san
+@ giap 0 0.1 quyet danh; ban 1.05 0.1 quyet danh
+* linh 8 0 -1.3 4.2
+Ngày ngày họ luyện tập từ tờ mờ sáng. Đội quân trẻ tuổi mà kỷ luật, ai cũng nể.
+giap> Tập thêm một lượt nữa! Giặc không chờ mình giỏi đâu!
+? Đội quân của Quốc Toản thế nào? | Trẻ tuổi, chăm luyện tập | Già yếu | Hay ngủ | Chỉ biết hát | Chàng cùng gia nô, bạn bè luyện tập ngày đêm.
+
+== tran
+@ giap -0.5 0 quyet danh cuoi:ngua; giac 1.1 0.1 lo che
++ co-theu -1.7 -1 0 0.9
+* linh 5 -1.3 -1.6 2.4; giac 4 1.8 -1.6 2 -140
+Năm 1285 giặc Nguyên tràn sang. Lá cờ sáu chữ vàng xông pha trước nhất. Trong các trận Tây Kết, Hàm Tử, giặc thấy cờ ấy là phải lùi.
+giac> Lá cờ sáu chữ kìa! Lùi, lùi mau!
+? Giặc sợ gì khi thấy đội quân trẻ? | Lá cờ sáu chữ và khí thế của họ | Tiếng trống trường | Mùi cam | Con trâu | Sử chép giặc trông thấy phải tránh, không dám đối địch.
+
+== dinh chieu
+@ vua -0.5 0 buon chap; me 0.7 0 buon
++ tho 0 -0.8; co-theu 1.9 -0.6 0 0.8
+Quốc Toản hy sinh khi mới mười tám tuổi. Vua thương tiếc, tự làm văn tế và phong tước Hoài Văn Vương. Tuổi trẻ của chàng sáng mãi như sáu chữ vàng trên lá cờ.
+vua> Tuổi còn trẻ mà chí lớn. Non sông không quên khanh.
+? Vua phong cho Trần Quốc Toản tước gì? | Hoài Văn Vương | Hưng Đạo Vương | Vạn Thắng Vương | Bố Cái Đại Vương | Trước là Hoài Văn Hầu, sau truy phong Hoài Văn Vương.

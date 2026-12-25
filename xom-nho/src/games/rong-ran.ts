@@ -1,5 +1,5 @@
 // Rồng rắn lên mây: dắt đoàn đi đón bạn, người đứng đầu che cho người cuối.
-import { sfx } from '../audio.ts';
+import { chanChay, sfx } from '../audio.ts';
 import { BI, DOCTOR, FRIENDS, INK, kid, type KidLook } from '../art/figures.ts';
 import { paintCourt, shade, speech } from '../art/props.ts';
 import { house } from '../art/scenery.ts';
@@ -7,11 +7,10 @@ import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
 import { Joy, TAU, clamp, dist, pick, rand } from '../engine/util.ts';
 
 const SONG = ['Rồng rắn lên mây', 'Có cây lúc lắc', 'Có nhà hiển vinh', 'Thầy thuốc có nhà hay không?'];
-const TUNE = [392, 440, 523, 440, 392, 330, 392, 440];
 const TOTAL = 90;
 
 export function create(s: Stage): Game {
-  const joy = new Joy();
+  const joy = new Joy(), chan = chanChay(0.2);
   const U = () => s.w / 390;
   const top = () => s.h * 0.29;
   const head = { x: s.w / 2, y: s.h * 0.72, stride: 0, moving: false, dx: 0, dy: -1 };
@@ -22,7 +21,7 @@ export function create(s: Stage): Game {
   const line: KidLook[] = [FRIENDS[0], FRIENDS[1], FRIENDS[2]];
   const waiting = Array.from({ length: 3 }, () => ({ x: 0, y: 0, look: FRIENDS[0], t: 0 }));
   const doc = { x: s.w / 2, y: top() + 6, mode: 'hat' as 'hat' | 'duoi' | 'choang' | 'dat', t: 0, stride: 0, prize: null as KidLook | null };
-  let left = TOTAL, best = 4, clock = 0, verse = 0, over = false, note = 0, beat = 0, chase = [0, 1, 3, 5][s.level] ?? 0, blocks = 0, seen = false;
+  let left = TOTAL, best = 4, clock = 0, verse = 0, over = false, chase = [0, 1, 3, 5][s.level] ?? 0, blocks = 0, seen = false;
 
   const place = (k: (typeof waiting)[number]) => {
     for (let i = 0; i < 12; i++) { k.x = rand(30, s.w - 30); k.y = rand(top() + 70, s.h - 30); if (dist(k, head) > 110) break; }
@@ -63,7 +62,7 @@ export function create(s: Stage): Game {
         sfx.pickup(); s.float('Nối đuôi!', head.x, head.y - 58 * u, '#b9f07c', 20, 0.7);
       }
     }
-    stepDoctor(dt, u);
+    stepDoctor(dt, u); chan(dt, head.moving || doc.mode === 'duoi');
     s.stat(0, line.length + 1); s.stat(1, Math.max(0, Math.ceil(left)));
     if (left <= 0) end(`dài nhất ${best} người`);
   };
@@ -74,7 +73,6 @@ export function create(s: Stage): Game {
     doc.t += dt;
     if (doc.mode === 'hat') { // hát đồng dao, lúc này an toàn
       go(home, 110 * u);
-      if ((beat -= dt) < 0) { beat = 0.34; sfx.flute(TUNE[note++ % TUNE.length], 0.3, 0.05); }
       verse = Math.min(SONG.length - 1, Math.floor(doc.t / 1.7));
       if (doc.t > 7.6) { doc.mode = 'duoi'; doc.t = 0; chase++; blocks = 0; sfx.drum(1); s.float('Có nhà! Xin khúc đuôi!', s.w / 2, top() + 30, '#ffb0a0', 25, 1.5); }
     } else if (doc.mode === 'duoi') {
@@ -84,7 +82,7 @@ export function create(s: Stage): Game {
         const d = dist(doc, head) || 1, kx = (doc.x - head.x) / d, ky = (doc.y - head.y) / d;
         doc.x = clamp(doc.x + kx * 46 * u, 16, s.w - 16); doc.y = clamp(doc.y + ky * 46 * u, top() + 20, s.h - 10);
         if (blocks >= 2) { line.push(pick(FRIENDS), pick(FRIENDS)); best = Math.max(best, line.length + 1); }
-        sfx.clap(); s.float(blocks >= 2 ? 'Thầy chịu thua! +2 bạn' : 'Chặn được!', doc.x, doc.y - 60 * u, '#ffd23f', 25);
+        sfx.reo(); s.float(blocks >= 2 ? 'Thầy chịu thua! +2 bạn' : 'Chặn được!', doc.x, doc.y - 60 * u, '#ffd23f', 25);
       } else if (dist(doc, tail()) < 21 * u && line.length) {
         const cut = Math.min(line.length, 1 + Math.floor(line.length / 5)); // đoàn càng dài, khúc đuôi bị xin càng to
         doc.prize = line[line.length - 1]; line.length -= cut; doc.mode = 'dat'; doc.t = 0;
@@ -134,7 +132,8 @@ export function create(s: Stage): Game {
 
 export const info: Info = {
   id: 'rong-ran', stats: ['người', 'giây'], lead: 'Đoàn rồng rắn của tui có', unit: 'người',
-  goals: [19, 22, 24, 27], goalText: (n) => `Đoàn dài ${n} người trong ${TOTAL} giây`,
+  luotGiay: 0,
+  goals: [17, 20, 22, 27], thu: 8, goalText: (n) => `Đoàn dài ${n} người trong ${TOTAL} giây`,
   titles: ['Lạc mất đuôi', 'Rắn con lên núi', 'Đoàn đông vui', 'Đầu rồng chỉ huy', 'Rồng bay lên mây'],
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

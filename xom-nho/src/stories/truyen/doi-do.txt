@@ -1,0 +1,78 @@
+loai: Chính sử và lời kể
+nguon: Cổng TTĐT Thủ đô: Chiếu dời đô | https://thanglong.chinhphu.vn/english/the-royal-edict-on-the-transfer-of-the-capital-of-thang-long-in-the-year-1010-110109.htm
+vai uan = Lý Công Uẩn | be ao:#a9713d toc:troc dat
+vai vua = Vua Lý Thái Tổ | dai ao:#e0a93a vien:#c23a24 mu:vua choang:#c23a24
+vai su = Sư Vạn Hạnh | gia dai ao:#c98f4a vien:#7a4a2c toc:troc raubac cam:gay
+vai quan = Quan đại thần | dai ao:#6a4f8a vien:#f2c14a mu:quan rau
+vai lao = Bác lái đò | ao:#7a5a48 mu:non dat rau
+vai be = Bé Sen | be nu ao:#f3a9bd dat toc:bim
+
+== chua
+@ su -0.6 0 vui dua; uan 0.6 0.3 vui
++ chuong 1.8 -0.3
+Lý Công Uẩn quê ở Cổ Pháp, Bắc Ninh. Cậu được nuôi dạy trong chùa từ bé, học với nhà sư Vạn Hạnh, thông minh và hay hỏi.
+su> Hôm nay con đã quét sân, đã học bài chưa?
+uan> Dạ rồi ạ. Thầy ơi, sao trên trời có bao nhiêu ngôi sao?
+? Lý Công Uẩn lớn lên ở đâu? | Trong chùa | Trên thuyền | Trong rừng | Ngoài đảo | Cậu được các nhà sư nuôi dạy từ nhỏ.
+
+== chua dem domdom
+@ uan 0 0.2 vui nam
+@ su 1.3 0 cuoi nghi
+Người ta kể có lần cậu nghịch, bị phạt nằm dưới đất qua đêm. Cậu nhìn trời, ứng khẩu bài thơ rằng không dám duỗi chân vì sợ làm nghiêng cả non sông.
+uan> Đêm khuya chẳng dám duỗi chân, chỉ e non nước xã tắc nghiêng!
+su> Cậu bé này khí phách lắm.
+? Vì sao cậu bé nói không dám duỗi chân? | Sợ làm nghiêng non sông | Sợ lạnh | Sợ kiến cắn | Sợ thầy la | Câu thơ trong lời kể cho thấy cậu có chí lớn.
+
+== cung vang
+@ quan -0.75 0 vui chap; vua 0.65 -0.1 binh dua
+* quan 6 0 -1.4 4
+Lớn lên, ông làm quan võ ở Hoa Lư, nổi tiếng đức độ. Năm 1009, triều đình tôn ông lên ngôi, mở đầu nhà Lý. Sử gọi là Lý Thái Tổ.
+vua> Ta sẽ cố hết sức cho dân được yên vui.
+? Lý Công Uẩn mở đầu triều đại nào? | Nhà Lý | Nhà Trần | Nhà Lê | Nhà Đinh | Nhà Lý kéo dài hơn hai trăm năm.
+
+== nui
+@ vua -0.65 0 nghi binh; quan 0.75 0 binh
+Kinh đô Hoa Lư có núi đá bao quanh, giữ thì chắc nhưng chật hẹp. Vua nghĩ: muốn đất nước lớn mạnh lâu dài, kinh đô phải ở nơi rộng rãi.
+quan> Tâu bệ hạ, núi này che chở ta khỏi giặc.
+vua> Nhưng dân đông rồi, lấy chỗ đâu mà ở, mà buôn bán?
+? Vì sao vua muốn dời kinh đô khỏi Hoa Lư? | Vì nơi ấy chật hẹp | Vì có ma | Vì quá nóng | Vì hết cá | Hoa Lư hiểm trở nhưng chật, khó phát triển lâu dài.
+
+== cung
+@ vua 0 -0.2 vui viet; quan 1.1 0.1 ngac
++ ban 0 0.55 0 0.9; chieu-thu -1.5 -0.1 15 1.2
+Mùa xuân năm 1010, vua tự tay viết Chiếu dời đô. Chiếu nói thành Đại La ở giữa đất trời, thế rồng cuộn hổ ngồi, đất rộng mà bằng, cao mà thoáng.
+vua> Đây là nơi hội tụ của bốn phương!
+? Vua viết bài chiếu tên là gì? | Chiếu dời đô | Bình Ngô đại cáo | Hịch tướng sĩ | Nam quốc sơn hà | Chiếu dời đô được viết năm 1010.
+
+== song som
+@ vua -0.6 0 vui y:0.35; quan 0.6 0 vui y:0.35
++ thuyen-rong 0 -0.1 90 1.25
+* dan-reo 4 0 -1.6 4
+Mùa thu năm ấy, đoàn thuyền rời Hoa Lư, xuôi theo các dòng sông. Dân hai bên bờ ra đứng xem đông nghịt.
+quan> Tâu bệ hạ, sắp tới thành Đại La rồi ạ.
+? Đoàn dời đô đi bằng gì? | Thuyền | Xe lửa | Máy bay | Lạc đà | Đoàn thuyền đi theo đường sông tới thành Đại La.
+
+== sa 1
+Thuyền vừa đậu dưới chân thành, tương truyền có con rồng vàng bay vút lên trời. Vua cho là điềm lành, đặt tên kinh đô là Thăng Long, nghĩa là rồng bay lên.
+? Thăng Long nghĩa là gì? | Rồng bay lên | Rồng ngủ | Hổ ngồi | Sông dài | Thăng là bay lên, Long là rồng.
+
+== pho
+@ lao -0.7 0.1 vui; be 0.6 0.3 vui chi
++ cam 1.7 0.3; gio-ca -1.8 0.4
+* dan 6 0 -1.8 3.4
+Thăng Long mỗi ngày một đông vui. Người làm gốm, người dệt lụa, người đúc đồng tụ về mở phường, mở chợ, thành ra phố xá.
+be> Bác ơi, phố này toàn bán lụa là lụa!
+? Người dân kéo về Thăng Long để làm gì? | Làm nghề, buôn bán | Đi săn voi | Đi trốn | Đào vàng | Phố phường nghề của Hà Nội có từ rất lâu đời.
+
+== chua hoa
+@ vua -0.4 0 vui; su -1.35 0.1 vui; be 0.7 0.3 vui chap
++ sen 0.3 1 0 0.9; bia 1.9 -0.5 0 0.8
+Các vua Lý tiếp theo dựng chùa Một Cột như đóa sen trên mặt nước, lập Văn Miếu năm 1070 và mở Quốc Tử Giám năm 1076, trường học đầu tiên của nước ta.
+be> Cháu cũng muốn đi học ở đó!
+? Trường học đầu tiên của nước ta tên là gì? | Quốc Tử Giám | Chùa Một Cột | Loa Thành | Hoàng thành | Quốc Tử Giám mở năm 1076, nằm trong Văn Miếu.
+
+== ho
+@ be -0.55 0.3 vui vay; lao 0.6 0.1 vui
+Trải hơn một nghìn năm, Thăng Long nay là thủ đô Hà Nội. Khu Hoàng thành Thăng Long được UNESCO công nhận là Di sản thế giới năm 2010, đúng dịp nghìn năm tuổi.
+lao> Đi đâu thì cũng nhớ, Hà Nội là nơi rồng bay lên.
+? Thăng Long ngày nay là thành phố nào? | Hà Nội | Huế | Hải Phòng | Đà Lạt | Hà Nội tròn một nghìn năm tuổi vào năm 2010.

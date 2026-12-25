@@ -1,0 +1,75 @@
+loai: Chính sử
+vai quyen = Ngô Quyền | giap ao:#a8432e vien:#f2c14a mu:giap rau cam:guom choang:#8a2a1e
+vai vua = Ngô Vương | dai ao:#e0a93a vien:#c23a24 mu:vua rau
+vai tat = Bác Cả chài | kho quan:#6b4a34 mu:khan mau:#4b3a34 rau
+vai linh = Anh lính trẻ | tre giap ao:#8a3a2c mu:giap cam:giao
+vai be = Bé Sóng | be ao:#5aa5d6 dat
+vai thao = Hoằng Tháo | tre giap ao:#4a5a86 vien:#cfd6d6 mu:giap mau:#59616a cam:guom
+vai me = Chị nuôi quân | nu dai ao:#a06a4a vien:#e8c98a
+
+== lang
+@ quyen -0.6 0 vui; be 0.6 0.3 vui
+* dan 4 0 -1.3 3.6
+Ngô Quyền là người làng Đường Lâm, sức khỏe hơn người, mưu cao chí lớn. Ông là tướng giỏi và là con rể của Dương Đình Nghệ, người vừa giành lại quyền tự chủ cho nước ta.
+be> Chú Quyền cho cháu cầm thử gươm với!
+? Ngô Quyền quê ở đâu? | Đường Lâm | Hoa Lư | Mê Linh | Thăng Long | Đường Lâm được gọi là đất hai vua: Phùng Hưng và Ngô Quyền.
+
+== trai am
+@ linh -0.7 0.1 lo; quyen 0.7 0 quyet nghi
+Năm 938, tên phản bội Kiều Công Tiễn cầu cứu nhà Nam Hán. Vua Nam Hán sai con là Hoằng Tháo đem đoàn thuyền chiến lớn kéo sang theo đường biển.
+linh> Thưa chủ tướng, thuyền giặc đông kín mặt biển!
+quyen> Thuyền to thì sợ nước cạn. Để ta tính.
+? Quân nào kéo sang đánh nước ta năm 938? | Nam Hán | Nguyên | Thanh | Minh | Tướng giặc là Hoằng Tháo, con vua Nam Hán.
+
+== song
+@ tat -0.7 0.1 vui chi; quyen 0.7 0 ngac nghi
++ thuyen-nho 1.9 -1.6 60 1
+Ngô Quyền ra cửa sông Bạch Đằng hỏi chuyện dân chài. Ở đây mỗi ngày nước lên rồi nước xuống, chênh nhau rất cao.
+tat> Thưa tướng quân, nước lên thì mênh mông, nước rút thì trơ cả bãi!
+? Ngô Quyền học được điều gì từ dân chài? | Giờ nước lên, nước xuống | Cách nấu canh | Cách làm diều | Đường lên núi | Ông biết dựa vào con nước nhờ hỏi dân địa phương.
+
+== trai dem
+@ quyen 0 0 quyet chi; linh -1.1 0.1 ngac; tat 1.1 0.1 vui
++ ban 0 0.75 0 0.9; coc-nam 0 0.75 0 0.28 y:0.4
+Ông họp các tướng, bày một kế chưa ai từng nghĩ tới: đóng cọc nhọn bịt sắt dưới lòng sông.
+quyen> Nước lên che cọc, ta nhử giặc vào. Nước xuống, cọc nhô lên, thuyền giặc mắc cạn!
+? Kế của Ngô Quyền là gì? | Đóng cọc nhọn dưới lòng sông | Đốt rừng | Đào hầm | Xây tường | Cọc gỗ đầu bịt sắt được giấu dưới nước triều.
+
+== rung
+@ linh -0.5 0.1 quyet danh; me 0.9 0.2 vui dua
++ coc-nam -1.6 0.4 20 1; coc 1.9 -0.6
+* dan-cong 6 0 -1.3 4
+Quân dân vào rừng đốn gỗ lim, gỗ sến, vót nhọn đầu, bịt sắt. Người chặt, người kéo, người nấu cơm, không ai chịu nghỉ tay.
+me> Ăn nắm cơm cho khỏe rồi kéo tiếp nào!
+? Cọc được làm bằng gì? | Gỗ, đầu bịt sắt | Đá | Tre khô | Đồng | Gỗ tốt vót nhọn, đầu bịt sắt để đâm thủng thuyền.
+
+== song am
+@ tat 0 0.2 quyet danh
++ coc-hang 0 -0.9 0 1; thuyen-nho -1.9 -2.4 70
+Chờ lúc nước rút, mọi người lội xuống đóng cọc thật chắc, hàng nối hàng. Nước dâng lên, mặt sông lại phẳng lặng như không có gì.
+tat> Cọc này sóng to cũng chẳng nhổ được!
+? Khi nước dâng, cọc gỗ thế nào? | Chìm khuất dưới nước | Trôi đi mất | Nổi lên trên | Gãy hết | Nước triều lên che kín bãi cọc, giặc không nhìn thấy.
+
+== sa 0
+Thuyền chiến Nam Hán hung hăng tiến vào cửa sông. Quân ta chèo thuyền nhỏ ra khiêu chiến rồi giả thua chạy. Hoằng Tháo tưởng thật, hò quân đuổi theo.
+thao> Đuổi theo mau! Chúng thua rồi!
+? Thuyền nhỏ của ta làm gì? | Giả thua để nhử giặc | Đầu hàng | Đi câu cá | Chở lúa | Đó là kế nhử giặc vượt qua bãi cọc.
+
+== sa 1
+Nước triều rút ào ào. Ngô Quyền ra lệnh phản công. Thuyền giặc quay đầu bỏ chạy thì va phải cọc nhọn, thủng đáy, nghiêng ngả, không sao thoát được.
+quyen> Nước rút rồi! Đánh!
+? Thuyền giặc bị thủng vì đâu? | Va vào cọc nhọn | Bị cá cắn | Trời mưa đá | Va vào nhau | Nước xuống, cọc nhô lên đâm thủng thuyền.
+
+== song chieu
+@ quyen -0.6 0 vui gio; linh 0.6 0.1 cuoi reo
+* linh-co 7 0 -1.1 4
+Trận đánh chỉ gói trong một con nước mà thắng lớn. Vua Nam Hán đang đem quân tiếp ứng, nghe tin liền thu quân về.
+linh> Thắng rồi! Sông Bạch Đằng thắng rồi!
+? Chiến thắng Bạch Đằng của Ngô Quyền năm nào? | Năm 938 | Năm 40 | Năm 1288 | Năm 1789 | Năm 938 chấm dứt hơn một nghìn năm Bắc thuộc.
+
+== thanh vang
+@ vua 0 -0.1 vui dua; be -1 0.3 cuoi reo; me 1 0.2 vui
+* dan-reo 7 0 -1.5 4.4
+Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa, chọn đúng nơi An Dương Vương từng dựng nước. Hơn một nghìn năm bị đô hộ đã khép lại.
+vua> Từ nay nước ta do người mình làm chủ!
+? Ngô Quyền đóng đô ở đâu? | Cổ Loa | Thăng Long | Huế | Hoa Lư | Ông chọn Cổ Loa để nối tiếp truyền thống từ thời Âu Lạc.

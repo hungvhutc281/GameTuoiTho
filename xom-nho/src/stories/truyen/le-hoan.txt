@@ -1,0 +1,83 @@
+loai: Chính sử
+nguon: Báo Sài Gòn Giải Phóng: Lê Đại Hành, rạng danh muôn thuở | https://www.sggp.org.vn/le-dai-hanh-rang-danh-muon-thuo-post508072.html
+nguon: Báo Nhân Dân: Lễ hội Tịch điền Đọi Sơn | https://nhandan.vn/le-hoi-tich-dien-doi-son-post226047.html
+vai hoan = Lê Hoàn | giap ao:#a8432e vien:#f2c14a mu:giap rau cam:guom
+vai vua = Vua Lê Đại Hành | dai ao:#e0a93a vien:#c23a24 mu:vua rau
+vai cay = Vua Lê Đại Hành | dai ao:#e0a93a vien:#c23a24 mu:khan mau:#c23a24 rau
+vai nga = Thái hậu Dương Vân Nga | nu dai ao:#c23a4a vien:#f2c14a mu:luc choang:#e0a93a
+vai toan = Vua Đinh Toàn | be dai ao:#e0b04a vien:#c23a24 mu:vua h:0.95
+vai luong = Phạm Cự Lạng | giap ao:#2f6f5f vien:#f2c14a mu:giap cam:giao
+vai hau = Hầu Nhân Bảo | giap ao:#4a5a86 vien:#cfd6d6 mu:giap mau:#59616a rau
+vai lao = Bác nông dân | ao:#7a5a48 mu:non dat
+vai be = Bé Thóc | be nu ao:#e0567a dat toc:bim
+
+== cung
+@ toan 0 -0.2 lo; nga 0.95 0 buon; hoan -1 0.1 quyet
+Năm 979, vua Đinh Tiên Hoàng mất, con là Đinh Toàn mới sáu tuổi lên ngôi. Mẹ vua là Thái hậu Dương Vân Nga trông coi việc nước, giao quân đội cho Thập đạo tướng quân Lê Hoàn.
+toan> Mẹ ơi, ngai này rộng quá!
+? Vua Đinh Toàn lên ngôi khi mấy tuổi? | Sáu tuổi | Mười tám tuổi | Ba mươi tuổi | Một tuổi | Vua còn quá nhỏ để lo việc đánh giặc.
+
+== trai am
+@ luong -0.65 0 lo; hoan 0.65 0 quyet
+* linh 5 0 -1.4 3.8
+Nhà Tống thấy vua nước ta còn nhỏ, liền sai Hầu Nhân Bảo đem quân sang đánh. Tin dữ truyền về Hoa Lư.
+luong> Giặc kéo sang theo cả đường bộ lẫn đường biển!
+? Quân nào sang đánh nước ta khi ấy? | Quân Tống | Quân Nguyên | Quân Minh | Quân Thanh | Tướng giặc là Hầu Nhân Bảo.
+
+== cung
+@ luong -0.9 0.1 quyet gio; nga 0.5 0 nghi; toan 1.3 0.1 binh
+* linh 6 0 -1.4 4
+Trước giờ xuất quân, tướng Phạm Cự Lạng cùng ba quân xin tôn Lê Hoàn làm vua để có người đủ sức cầm quân.
+luong> Vua còn nhỏ, ai sẽ biết công cho quân sĩ? Xin tôn Thập đạo tướng quân!
+? Vì sao ba quân muốn tôn Lê Hoàn làm vua? | Vua còn nhỏ, cần người giỏi cầm quân | Vì ông giàu | Vì ông cao | Vì ông biết hát | Đất nước lâm nguy cần người đứng đầu đủ tài.
+
+== cung vang
+@ nga -0.5 0 quyet dua; hoan 0.55 0 ngac quy
+* linh 6 0 -1.5 4.2
+Thái hậu Dương Vân Nga đặt việc nước lên trên hết. Bà sai lấy áo long bào khoác lên vai Lê Hoàn. Quân sĩ hô vang vạn tuế.
+nga> Vì non sông, xin tướng quân nhận lấy áo này!
+? Thái hậu trao cho Lê Hoàn thứ gì? | Áo long bào | Thanh gươm gỗ | Bông lau | Quả cam | Khoác áo long bào nghĩa là trao ngôi vua.
+
+== song
+@ vua -0.6 0 quyet chi; luong 0.7 0.1 quyet
++ coc-hang 0 -1 0 0.9
+* dan-cong 5 0 -1.6 4
+Lên ngôi, vua Lê Đại Hành đích thân cầm quân. Vua học kế của Ngô Quyền, cho đóng cọc ngăn thuyền giặc trên sông Bạch Đằng.
+vua> Kế hay của người xưa, ta phải biết dùng lại.
+? Vua Lê Đại Hành học kế đóng cọc của ai? | Ngô Quyền | An Dương Vương | Thánh Gióng | Lý Bí | Bốn mươi ba năm trước, Ngô Quyền đã thắng bằng bãi cọc.
+
+== nui am
+@ hau -0.5 0.1 vui chi; luong 1 -0.4 vui cui
+* giac 5 -0.8 -1.5 2.8
+Giặc mạnh, vua cho người giả vờ xin hàng. Hầu Nhân Bảo tưởng thật, hí hửng đem quân đi sâu vào chỗ hiểm.
+hau> Ha ha, chúng sợ rồi! Cứ thế mà tiến!
+? Vua dùng mẹo gì để lừa giặc? | Giả vờ xin hàng | Thả diều | Đốt pháo | Bỏ kinh đô | Kế trá hàng khiến giặc chủ quan.
+
+== tran
+@ vua -0.6 0 quyet danh cuoi:ngua; hau 1.2 0.1 lo che
+* linh 6 -1.2 -1.6 2.6 30; giac 4 1.8 -1.5 2 -140
+Phục binh bốn phía đổ ra. Năm 981, quân Tống đại bại, các cánh quân khác nghe tin vội rút chạy về nước.
+vua> Ba quân, xông lên!
+? Chiến thắng quân Tống của Lê Đại Hành năm nào? | Năm 981 | Năm 938 | Năm 1077 | Năm 1427 | Năm 981, đất nước Đại Cồ Việt được giữ vững.
+
+== dinh
+@ vua -0.6 0 vui dua; hau 0.65 0.1 buon cui
+Thắng rồi, vua thả tù binh, sai sứ sang nhà Tống giảng hòa. Hai nước lại đi lại, buôn bán như thường.
+vua> Đánh giặc là để giữ nước, không phải để gây oán thù.
+? Sau khi thắng, vua Lê làm gì? | Giảng hòa với nhà Tống | Kéo quân sang đánh Tống | Bỏ ngôi | Đóng cửa biển | Vua muốn dân được sống yên bình lâu dài.
+
+== dong som
+@ cay 0 0.1 vui dua; lao -1.3 0.3 ngac; be 1.25 0.4 cuoi reo
++ trau 0.3 -0.9 70 1.1
+* dan 5 0 -2 4.6
+Mùa xuân năm 987, vua xuống ruộng ở núi Đọi, tự tay cầm cày xới những luống đất đầu tiên. Đó là lễ Tịch điền, khuyến khích mọi người chăm làm ruộng.
+be> Ôi, nhà vua cũng đi cày kìa!
+cay> Có hạt lúa thì nước mới mạnh, cháu ạ.
+? Lễ Tịch điền là lễ gì? | Vua xuống ruộng đi cày | Vua đi săn | Vua chèo thuyền | Vua thả diều | Vua cày làm gương để khuyến khích nghề nông.
+
+== dong
+@ be -0.5 0.3 vui vay; lao 0.6 0.1 vui
++ co 1.8 -0.6; trong -1.7 -0.2
+Hơn một nghìn năm sau, mỗi dịp đầu xuân, hội Tịch điền Đọi Sơn ở Hà Nam xưa vẫn mở, có người đóng vai vua Lê đi cày. Bát cơm hôm nay vẫn nhắc ta ơn người giữ nước, người làm ruộng.
+be> Mai cháu ăn cơm sẽ không bỏ thừa hạt nào!
+? Hội Tịch điền Đọi Sơn tổ chức vào dịp nào? | Đầu xuân | Trung thu | Mùa đông | Khai giảng | Hội mở vào những ngày đầu năm mới âm lịch.

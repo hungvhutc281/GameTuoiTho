@@ -1,0 +1,81 @@
+loai: Đời sống
+nguon: Báo Nhân Dân: Việt Nam gia nhập ASEAN | https://special.nhandan.vn/vietnam_gianhap_asean/index.html
+vai bi = Bé Bi | be ao:#1f8f8a quan:#4a3a34 toc:ngan
+vai hoa = Bé Hoa | be nu ao:#f3a9bd quan:#7a4a5a toc:bim
+vai teo = Bé Tèo | be ao:#e8a530 quan:#5a4a3a toc:troc
+vai bac = Bác Ba có tivi | ao:#5a7fb0 quan:#4a4238 rau
+vai ba = Bà ngoại | gia nu dai ao:#8a6a48 cam:quat
+vai me = Mẹ Bi | nu ao:#a06a8a quan:#2b2522 toc:bui
+
+== lang chieu
+@ bi -0.8 0.3 cuoi; hoa 0.1 0.2 cuoi gio; teo 0.95 0.3 cuoi
++ ga -1.9 0.4 40 1.3; cho 2 0.4 -40
+Những năm 1990, ở một xóm nhỏ có con đường đất, cây rơm và hàng cau. Bi, Hoa, Tèo chơi với nhau từ lúc biết chạy.
+teo> Tan học rồi, ra gốc đa chơi đi!
+? Ba bạn nhỏ trong chuyện tên gì? | Bi, Hoa, Tèo | Bi, Mận, Sen | Tý, Na, Lâm | Lạc, Âu, Gióng | Ba bạn chơi thân với nhau trong xóm nhỏ.
+
+== lang
+@ teo -0.7 0.2 vui cui; bi 0.4 0.2 vui cui; hoa 1.25 0.2 vui
++ da 2.1 -0.2 0 0.7
+Đồ chơi là viên bi ve, con quay gỗ, lon sữa bò xếp chồng. Chỉ cần một khoảng sân là chơi được từ trưa đến tối.
+bi> Lon đổ rồi! Chạy mau, Hoa ơi!
+? Đồ chơi của các bạn là gì? | Bi ve, con quay, lon sữa | Máy tính bảng | Xe điện | Robot | Toàn đồ tự làm hoặc nhặt nhạnh được.
+
+== san chieu
+@ bac 0 -0.1 vui dua; bi -1 0.3 ngac reo; hoa 1 0.3 ngac
++ tivi 0 -0.95 0 1; antenna 2.2 -0.9
+Một hôm, bác Ba chở về một thùng to. Bên trong là chiếc tivi đen trắng, cả xóm chỉ có một chiếc ấy.
+bac> Tối nay mời cả xóm sang xem nhé!
+bi> Oa! Trong hộp có người thật kìa!
+? Cả xóm có mấy chiếc tivi? | Một chiếc | Mười chiếc | Không có chiếc nào | Mỗi nhà một chiếc | Vì vậy tối nào sân nhà bác Ba cũng đông kín.
+
+== sa 0
+Trời vừa tối, người lớn trẻ con đã kéo sang, ngồi chật cả sân. Người mang chiếu, người mang quạt, có cả ấm nước vối chuyền tay nhau.
+? Mọi người xem tivi ở đâu? | Sân nhà bác Ba | Rạp chiếu phim | Nhà văn hóa | Trên tàu | Cả xóm trải chiếu ngồi xem chung.
+
+== san dem
+@ bac 1.2 -0.1 lo keo; teo -0.6 0.3 cuoi reo; ba 0.2 0 cuoi
++ antenna 1.75 -0.1; tivi -1.7 -0.9 30 0.9
+Đang đến đoạn hay thì tivi nhiễu, sọc ngang sọc dọc. Bác Ba chạy ra xoay cần ăng-ten, cả sân cùng la.
+bac> Được chưa? Rõ chưa?
+teo> Rõ rồi! Rõ rồi! Đừng xoay nữa bác ơi!
+? Tivi nhiễu thì phải làm gì? | Xoay cần ăng-ten | Tưới nước | Thổi vào màn hình | Mua tivi mới | Ăng-ten quay đúng hướng thì hình mới rõ.
+
+== san dem domdom
+@ ba 0 0 vui ngoi; bi -0.95 0.3 ngac ngoi; hoa 0.95 0.3 vui ngoi
++ den -1.9 -0.4
+Hôm nào mất điện thì nằm chõng tre ngắm sao, nghe bà kể chuyện chú Cuội cung trăng.
+hoa> Bà ơi, chú Cuội ở trên đó có buồn không ạ?
+ba> Buồn chứ, nên chú mới nhìn xuống xem các cháu chơi.
+? Mất điện, bà kể chuyện gì? | Chú Cuội cung trăng | Cô bé bán diêm | Người nhện | Siêu nhân | Chuyện chú Cuội ngồi gốc cây đa trên cung trăng.
+
+== dong chieu
+@ bi -0.6 0.2 cuoi keo; teo 0.5 0.2 cuoi gio; hoa 1.3 0.3 cuoi
++ dieu-bay -0.8 -1.3; dieu-bay 1.4 -1.6 0 0.9; trau -2.2 -0.8 50 0.9
+Mùa hè thì thả diều, tắm sông, bắt cào cào. Con diều dán bằng giấy vở cũ mà bay cao ơi là cao.
+bi> Dây hết rồi mà nó còn muốn bay nữa!
+? Diều của các bạn dán bằng gì? | Giấy vở cũ | Lụa quý | Ni lông mới | Lá chuối | Giấy vở học xong được tận dụng làm diều.
+
+== lang chieu
+@ me 1 0 vui gio; bi -0.6 0.3 lo; teo -1.4 0.3 cuoi
++ noi 1.9 -0.3 0 0.7
+Mặt trời xuống sau lũy tre, mùi cơm mới và cá kho bay khắp ngõ. Nhà nào cũng vang tiếng gọi con.
+me> Bi ơi! Về ăn cơm!
+bi> Cho con chơi nốt ván này thôi mẹ!
+? Mẹ gọi Bi về làm gì? | Ăn cơm | Đi ngủ | Làm bài tập | Đi chợ | Tiếng gọi về ăn cơm là âm thanh không ai quên được.
+
+== san dem
+@ bac -0.6 0 vui chi; hoa 0.6 0.3 ngac; bi 1.4 0.3 ngac
++ tivi 0 -0.9 0 1
+Tối 28 tháng 7 năm 1995, tivi đưa tin Việt Nam gia nhập ASEAN, có thêm nhiều nước bạn. Bác Ba bảo, sau này các cháu sẽ được đi đây đi đó.
+hoa> ASEAN là gì hả bác?
+bac> Là mái nhà chung của các nước Đông Nam Á, cháu ạ.
+? Việt Nam gia nhập ASEAN năm nào? | Năm 1995 | Năm 1975 | Năm 1945 | Năm 2025 | Ngày 28 tháng 7 năm 1995.
+
+== lang vang
+@ bi -0.85 0.3 cuoi vay; hoa 0 0.3 cuoi vay; teo 0.9 0.3 cuoi vay
++ dan-chim 0 -1.4; den-sao 2 0 0 0.8
+* dan-reo 5 0 -1.5 4
+Nay đường đất đã thành đường bê tông, nhà nào cũng có tivi màu, điện thoại. Nhưng ai từng lớn lên ở xóm nhỏ đều nhớ một thời ngồi chung một chiếc chiếu.
+teo> Lớn lên mình vẫn chơi với nhau nhé!
+? Điều gì làm mọi người nhớ mãi xóm nhỏ? | Tình làng nghĩa xóm | Chiếc xe máy | Bộ quần áo mới | Đường bê tông | Cả xóm quây quần, chia sẻ với nhau.

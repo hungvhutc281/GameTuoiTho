@@ -1,0 +1,79 @@
+loai: Truyền thuyết
+nguon: Báo Nhân Dân: Vua Hùng trong đời sống tâm linh người Việt | https://nhandan.vn/vua-hung-trong-doi-song-tam-linh-nguoi-viet-post529644.html
+vai quan = Lạc Long Quân | dai ao:#2f6fa8 vien:#7fd4d8 choang:#1f8f8a mu:sung
+vai co = Âu Cơ | nu dai ao:#fdeef0 vien:#f08aa4 choang:#f3a9bd toc:xoa mu:hoa
+vai dan = Bác dân chài | kho quan:#8a5a3c cam:giao rau
+vai ba = Bà cụ | gia nu dai ao:#8a6a48 vien:#5e3a26
+vai con = Con trai cả | tre ao:#e8a530 vien:#c23a24 toc:cu dat
+vai be = Bé út | be nu ao:#f3a9bd dat toc:bim
+vai ca = Thủy quái Ngư Tinh | thu:ca ao:#59616a h:2.4
+
+== sa 0
+Ngày xửa ngày xưa, khi nước ta chưa có tên, miền biển có Lạc Long Quân thuộc giống Rồng, miền núi có nàng Âu Cơ thuộc dòng Tiên. Câu chuyện của người Việt bắt đầu từ đó.
+? Lạc Long Quân thuộc giống gì? | Rồng | Tiên | Rùa | Hổ | Cha Lạc Long Quân giống Rồng ở biển, mẹ Âu Cơ dòng Tiên trên núi.
+
+== thuycung
+@ quan 0 0 vui chong
+Lạc Long Quân sống trong thủy cung lộng lẫy dưới đáy nước. Chàng có sức khỏe phi thường, lại biết nhiều phép lạ và rất thương người dân trên bờ.
+quan> Trên kia có tiếng dân gọi. Ta phải lên xem mới được!
+? Lạc Long Quân thường sống ở đâu? | Dưới nước | Trên mây | Trong hang núi | Giữa rừng già | Chàng quen sống ở thủy cung, thỉnh thoảng mới lên cạn giúp dân.
+
+== bien am
+@ dan -1 0.3 lo che; quan 0.4 0.1 quyet danh
++ song-dang 0 -2.4
+@ ca 2.1 -1.4 gian q:-50 y:0.2
+Ngoài khơi có con cá thành tinh hay lật thuyền của dân chài. Long Quân lên tiếng gọi sóng, một mình đánh đuổi nó ra khơi xa, trả lại biển yên cho mọi người.
+dan> Cứu với! Con quái vật lại lật thuyền nữa rồi!
+quan> Bà con đứng yên trên bờ, để ta lo!
+? Lạc Long Quân đã giúp dân chài việc gì? | Đuổi thủy quái | Xây cầu qua biển | Đào giếng nước ngọt | Bắt cá thay dân | Chàng đuổi Ngư Tinh, con cá thành tinh hay lật thuyền.
+
+== dong
+@ quan -0.7 0 vui dua; ba 0.75 0.1 cuoi chap
++ gao 0 0.7
+* dan 4 0 -1.3 3.6
+Không chỉ trừ yêu quái, Long Quân còn dạy dân trồng lúa nước, nấu cơm, dựng nhà. Dân biết ơn, có việc gì khó lại hướng ra biển mà gọi chàng.
+ba> Nhờ ngài mà năm nay bát cơm nào cũng đầy!
+quan> Bà con khó khăn cứ gọi, ta sẽ về ngay.
+? Long Quân dạy dân làm gì? | Trồng lúa nước | Luyện thép | Làm giấy | Nuôi tằm trên núi tuyết | Trồng lúa, nấu cơm là những điều truyền thuyết kể chàng dạy dân.
+
+== rung hoa
+@ co 0.6 0 ngac nghi; quan -0.7 0.1 vui vay
+Trên vùng núi cao phương Bắc có nàng Âu Cơ xinh đẹp tuyệt trần. Nghe nói vùng đất Lạc nhiều hoa thơm cỏ lạ, nàng tìm đến chơi và gặp Lạc Long Quân.
+co> Hoa ở đây thơm quá! Chàng là người vùng này ư?
+quan> Ta ở dưới biển. Nàng từ trên núi xuống à?
+? Vì sao Âu Cơ tìm đến đất Lạc? | Nghe nói có hoa thơm cỏ lạ | Đi tìm vàng | Đi lạc đường | Đi bán lụa | Nàng thích cảnh đẹp nên tìm đến và gặp Long Quân.
+
+== cung hoa
+@ quan -0.45 0 vui; co 0.45 0 cuoi
+* dan-reo 6 0 -1.4 4
+Hai người đem lòng yêu nhau rồi nên vợ nên chồng. Con Rồng cháu Tiên cùng sống trên cạn, trong cung điện Long Trang.
+quan> Từ nay núi và biển là một nhà.
+co> Vâng, một nhà!
+? Âu Cơ thuộc dòng gì? | Tiên | Rồng | Rùa thần | Chim Lạc | Âu Cơ là dòng Tiên ở vùng núi cao.
+
+== nha som
+@ co -0.85 0 ngac dua; quan 0.95 0 ngac
++ boc-trung 0.05 0.3 0 1.05
+Ít lâu sau, Âu Cơ có mang. Đến kỳ sinh nở, chuyện thật lạ xảy ra: nàng sinh ra một cái bọc trăm trứng, quả nào quả nấy trắng muốt.
+co> Chàng ơi, một trăm quả trứng!
+quan> Để ta đếm lại xem… Đúng một trăm!
+? Âu Cơ sinh ra bọc có bao nhiêu trứng? | Một trăm | Năm mươi | Mười hai | Mười tám | Truyền thuyết kể về bọc trăm trứng.
+
+== sa 1
+Trăm trứng nở ra trăm người con hồng hào, đẹp đẽ. Đàn con không cần bú mớm mà tự lớn lên như thổi, khỏe mạnh như thần.
+? Trăm trứng nở ra cái gì? | Một trăm người con | Một trăm con rồng | Một trăm viên ngọc | Một trăm con chim | Nở thành trăm người con khỏe mạnh, lớn nhanh như thổi.
+
+== bien chieu
+@ quan -0.95 0 buon; co 0.95 0 buon; be 0.15 0.35 lo gio; con -0.3 -0.35 quyet
+Long Quân quen ở nước nên phải về biển, Âu Cơ nhớ núi cao. Hai người bàn nhau chia con: năm mươi con theo cha xuống biển, năm mươi con theo mẹ lên núi.
+quan> Kẻ miền núi, người miền biển, khi có việc thì giúp đỡ lẫn nhau, đừng quên lời hẹn.
+be> Chúng con nhớ rồi ạ!
+? Các con được chia như thế nào? | 50 theo cha, 50 theo mẹ | 100 theo cha | 100 theo mẹ | 30 theo cha, 70 theo mẹ | Nửa xuống biển, nửa lên núi, hẹn khi có việc thì giúp nhau.
+
+== dinhnui som
+@ con 0 0 quyet gio
++ trong-dong -1.3 0.1; co 1.3 -0.4
+* lac 6 0 -1.1 3.4
+Người con cả theo mẹ lên vùng đất Phong Châu, được tôn làm vua, lấy hiệu là Hùng Vương, đặt tên nước là Văn Lang. Vì cùng sinh từ một bọc, người Việt gọi nhau là đồng bào.
+con> Tất cả chúng ta là anh em một nhà!
+? "Đồng bào" nghĩa là gì? | Cùng một bọc | Cùng một làng | Cùng một ruộng | Cùng một họ | Đồng là cùng, bào là cái bọc. Người Việt là anh em cùng một bọc trứng.

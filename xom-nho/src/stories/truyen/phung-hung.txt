@@ -1,0 +1,88 @@
+loai: Chính sử và lời kể
+nguon: Báo VTC News: Vị vua giết hổ dữ khiến tướng giặc sợ hãi | https://www.vtcnews.vn/vi-vua-nao-giet-ho-du-khien-tuong-giac-so-hai-phat-benh-ma-chet-ar768798.html
+vai hung = Phùng Hưng | ao:#a8573a vien:#e8c98a toc:cu rau h:1.08
+vai hai = Phùng Hải | ao:#4f7f4a vien:#e8c98a toc:cu
+vai cu = Cụ trưởng làng | gia dai ao:#7a6a4a raubac cam:gay
+vai be = Bé Tẹo | be ao:#e8a530 dat
+vai co = Cô hàng xóm | tre nu dai ao:#a06a4a vien:#e8c98a
+vai cao = Cao Chính Bình | dai ao:#4a5a72 vien:#8d979d mu:quan rau
+vai ho = Hổ dữ | thu:ho h:1.25
+vai an = Phùng An | tre dai ao:#6a4f8a vien:#f2c14a toc:cu
+
+== lang
+@ hung -0.2 0 vui chong; hai -1.2 0 vui; be 0.85 0.3 ngac
++ da 1.8 0.3 0 1
+Hơn một nghìn hai trăm năm trước, ở làng Đường Lâm có anh em Phùng Hưng, Phùng Hải nổi tiếng khỏe mạnh. Sách kể Phùng Hưng kéo được trâu, vật được hổ.
+be> Anh Hưng ơi, anh nhấc hòn đá kia được không?
+hung> Dễ thôi! Đứng ra xa nhé.
+? Phùng Hưng quê ở đâu? | Đường Lâm | Cổ Loa | Hoa Lư | Lam Sơn | Làng cổ Đường Lâm nay ở Sơn Tây, Hà Nội, cũng là quê Ngô Quyền.
+
+== dong
+@ hung 0 0.1 quyet keo; be -1.3 0.4 cuoi reo; co 1.45 0.3 ngac
++ trau -0.1 -1.1 60 1.1
+Người ta kể một hôm hai con trâu mộng húc nhau, không ai dám lại gần. Phùng Hưng bước tới, nắm sừng ghì hai con ra.
+co> Cẩn thận! Trâu húc đấy!
+hung> Thôi nào, anh em một đồng cỏ, húc nhau làm gì!
+? Phùng Hưng đã làm gì với hai con trâu? | Ghì sừng tách chúng ra | Cho ăn cỏ | Cưỡi đi chơi | Đem bán | Chuyện kể ông khỏe tới mức tách được hai con trâu đang húc nhau.
+
+== rung am
+@ cu -0.7 0.1 lo; be 0.6 0.3 lo che
+@ ho 0.3 -2.2 gian q:-20
+Rồi có con hổ dữ về quanh làng, tối đến là gầm vang. Cả làng sợ, chiều xuống nhà nào cũng cài then thật chặt.
+be> Ông ơi, cháu không dám đi học nữa đâu!
+cu> Phải có người trị nó mới yên được.
+? Vì sao cả làng cài then thật sớm? | Sợ hổ dữ | Sợ mưa | Để ngủ trưa | Đang thi | Con hổ hay về quanh làng khiến ai cũng sợ.
+
+== san
+@ hung -0.5 0.1 vui viet; hai 0.7 0 ngac
++ rom 1.8 -0.5 0 0.8; tre -1.9 -0.8
+Phùng Hưng không vội. Ông bện rơm thành một hình người, mặc quần áo cho nó, tự tay cầm giáo đứng trước rồi để hổ quen dần với người rơm.
+hai> Anh làm người rơm để làm gì thế?
+hung> Đánh hổ phải dùng cái đầu trước đã.
+? Phùng Hưng dùng thứ gì để lừa hổ? | Người rơm | Con cừu | Tấm gương | Cái chuông | Lời kể nói ông làm người rơm để hổ quen, không đề phòng.
+
+== rung dem
+@ hung -0.75 0 quyet danh
+@ ho 0.85 0 gian q:-50
+Mấy hôm sau, ông đội rơm đứng thế chỗ người rơm. Hổ tưởng vẫn là hình rơm, thong thả đi tới. Ông bật dậy và chế ngự được nó. Từ đó làng yên ổn.
+hung> Từ nay mày hết dọa dân làng nhé!
+? Chuyện đánh hổ cho thấy Phùng Hưng thế nào? | Vừa khỏe vừa mưu trí | Chỉ biết dùng sức | Hay ngủ quên | Nhút nhát | Ông nghĩ kế trước rồi mới ra tay.
+
+== lang am
+@ cao 0 0 gian chi; co -1.2 0.2 khoc; cu 1.2 0.2 buon
++ bao-gao -1.9 0.5
+* giac 4 0 -1.3 3.4
+Thời ấy nhà Đường đô hộ, viên quan Cao Chính Bình thu thuế rất nặng, dân không còn gạo ăn.
+cao> Thuế năm nay tăng gấp đôi!
+co> Trời ơi, lấy gì mà nộp nữa!
+? Cao Chính Bình bị dân ghét vì sao? | Thu thuế quá nặng | Hát quá to | Không biết bơi | Nuôi hổ | Hắn vơ vét khiến dân khổ cực.
+
+== dinh
+@ hung 0 0 quyet gio; hai -1.1 0.1 quyet; cu 1.1 0.1 quyet
+* linh-co 8 0 -1.5 4.6
+Anh em họ Phùng phất cờ khởi nghĩa. Người Đường Lâm rồi khắp các châu xung quanh nô nức đi theo.
+hung> Hổ dữ ta còn không sợ, sợ gì quan tham!
+? Ai cùng Phùng Hưng khởi nghĩa? | Em trai Phùng Hải và dân các châu | Cao Chính Bình | Quân nhà Đường | Chỉ mình ông | Hai anh em cùng dân nhiều vùng đứng lên.
+
+== thanh
+@ hung -0.6 0 quyet chi cuoi:ngua; hai 0.95 0.1 quyet
+* linh 8 0 -1.6 4.4
+Năm 791, nghĩa quân chia năm đạo vây kín phủ thành Tống Bình, tức Hà Nội ngày nay. Cao Chính Bình không dám ra đánh, lo sợ sinh bệnh rồi chết.
+hai> Anh ơi, chúng đóng chặt cổng, không dám ra!
+? Thành Tống Bình nay là vùng nào? | Hà Nội | Huế | Đà Nẵng | Cần Thơ | Tống Bình là tên cũ của vùng đất Hà Nội.
+
+== cung vang
+@ hung -0.6 -0.1 vui dua; cu 0.7 0.1 cuoi
+* dan-reo 7 0 -1.5 4.2
+Phùng Hưng vào thành, sắp đặt việc nước, giảm thuế, cho dân yên ổn cày cấy.
+cu> Có ngài, dân như có cha có mẹ!
+hung> Dân no thì nước mới vững, cụ ạ.
+? Vào thành, Phùng Hưng làm gì? | Giảm thuế, cho dân yên ổn làm ăn | Tăng thuế | Bỏ đi chơi | Phá hết nhà cửa | Ông lo cho dân nên ai cũng thương.
+
+== dinh chieu
+@ an -0.65 0 vui chap; be 0.6 0.3 vui
++ mam-le 0 0.8; trong 1.7 -0.3
+Khi ông mất, con trai là Phùng An dâng tên hiệu Bố Cái Đại Vương. Tiếng Việt xưa, bố là cha, cái là mẹ. Nay ở Đường Lâm vẫn có đình thờ ông.
+be> Bố Cái là vừa bố vừa mẹ ạ?
+an> Đúng rồi, vì ông thương dân như con.
+? "Bố Cái Đại Vương" có nghĩa là gì? | Vị vua như cha như mẹ của dân | Vua to lớn | Vua có nhiều con gái | Vua thích trống cái | Tiếng Việt cổ: bố là cha, cái là mẹ.

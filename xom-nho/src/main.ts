@@ -5,8 +5,11 @@ import '@fontsource/be-vietnam-pro/latin-500.css';
 import '@fontsource/be-vietnam-pro/vietnamese-700.css';
 import '@fontsource/be-vietnam-pro/latin-700.css';
 import './styles.css';
+import { khiTrang } from './am/phoi.ts';
+import { can, nhuongLoi, sfx } from './audio.ts';
 import { KHU, PARTS, monOf, type Part } from './content.ts';
 import { home } from './pages/home.ts';
+import { veNutAm } from './am-luong.ts';
 
 type Cleanup = void | (() => void);
 type Page = (root: HTMLElement) => Cleanup | Promise<Cleanup>;
@@ -16,19 +19,45 @@ const GAMES: Record<string, () => Promise<{ mount(root: HTMLElement): Cleanup }>
   'tat-lon': () => import('./games/tat-lon/index.ts'),
   'nhay-day': () => import('./games/nhay-day.ts'),
   'dap-nieu': () => import('./games/dap-nieu.ts'),
-  'ban-bi': () => import('./games/ban-bi.ts'),
+  'ban-bi': () => import('./games/ban-bi/index.ts'),
   'tha-dieu': () => import('./games/tha-dieu.ts'),
   'rong-ran': () => import('./games/rong-ran.ts'),
   'danh-quay': () => import('./games/danh-quay.ts'),
   'co-lau': () => import('./games/co-lau.ts'),
   'bach-dang': () => import('./games/bach-dang.ts'),
   'o-an-quan': () => import('./games/o-an-quan/index.ts'),
+  'tron-tim': () => import('./games/tron-tim.ts'),
+  'tron-tim-xom': () => import('./games/tron-tim-xom/index.ts'),
+  'keo-co': () => import('./games/keo-co.ts'),
+  'lo-co': () => import('./games/lo-co.ts'),
+  'bat-de': () => import('./games/bat-de.ts'),
+  'chuyen': () => import('./games/chuyen.ts'),
+  'ca-kheo': () => import('./games/ca-kheo.ts'),
+  'bao-bo': () => import('./games/bao-bo.ts'),
+  'da-cau': () => import('./games/da-cau.ts'),
+  'dung-dang': () => import('./games/dung-dang.ts'),
+  'keo-cua': () => import('./games/keo-cua.ts'),
+  'cuop-co': () => import('./games/cuop-co.ts'),
+  'nhay-sap': () => import('./games/nhay-sap.ts'),
+  'bac-kim-thang': () => import('./games/bac-kim-thang.ts'),
+  'danh-phet': () => import('./games/danh-phet.ts'),
+  'dau-vat': () => import('./games/dau-vat.ts'),
+  'danh-du': () => import('./games/danh-du.ts'),
+  'day-gay': () => import('./games/day-gay.ts'),
+  'danh-khang': () => import('./games/danh-khang.ts'),
+  'treu-cho': () => import('./games/duong-lang/treu-cho.ts'),
+  'trom-oi': () => import('./games/duong-lang/trom-oi.ts'),
+  'be-ngo': () => import('./games/duong-lang/be-ngo.ts'),
+  'tam-song': () => import('./games/duong-lang/tam-song.ts'),
+  'phao-giay': () => import('./games/duong-lang/phao-giay.ts'),
+  'nem-bun': () => import('./games/duong-lang/nem-bun.ts'),
 };
 
-/** Trang của một món. `extra` là phần sau id: "thu" (làm thử) hoặc "do" (đố vui). */
+/** Trang của một món. `extra` là phần sau id: "ban" (bàn thủ công), "thu" (thử tài bốn mức) hoặc "do" (đố vui). */
 const ITEM: Record<Part, (root: HTMLElement, id: string, extra?: string) => Promise<Cleanup>> = {
   choi: async (r, id) => (await GAMES[id]()).mount(r),
-  lam: async (r, id, extra) => { const p = await import('./pages/craft.ts'); return extra === 'thu' ? p.playCraft(r, id) : p.craftPage(r, id); },
+  tho: async (r, id) => (await GAMES[id]()).mount(r),
+  lam: async (r, id, extra) => { const p = await import('./pages/craft.ts'); if (extra === 'ban') return (await import('./crafts/ban.ts')).banThuCong(r, id); return extra === 'thu' ? p.playCraft(r, id) : p.craftPage(r, id); },
   chuyen: async (r, id, extra) => { const p = await import('./pages/story.ts'); return extra === 'do' ? p.storyQuiz(r, id) : p.story(r, id); },
   toan: async (r, id) => (await import('./math/index.ts')).mount(r, id),
 };
@@ -43,6 +72,9 @@ function find(path: string): [title: string, page: Page] {
 }
 
 const app = document.getElementById('app')!;
+// Trình duyệt giữ bộ nhớ của tranh vẽ rất lâu sau khi màn cũ đã đóng, điện thoại yếu chơi một lúc là sập trang.
+// Tranh nào vừa bị gỡ khỏi trang thì trả bộ nhớ ngay.
+new MutationObserver((ds) => { for (const d of ds) for (const n of d.removedNodes) if (n instanceof Element && !n.isConnected) for (const el of n instanceof HTMLCanvasElement ? [n] : n.querySelectorAll('canvas')) el.width = el.height = 0; }).observe(app, { childList: true, subtree: true });
 let cleanup: Cleanup;
 let visit = 0;
 
@@ -52,13 +84,14 @@ async function show() {
   const mine = ++visit;
   cleanup?.();
   cleanup = undefined;
+  nhuongLoi(false); khiTrang(path);
   const root = document.createElement('div');
   root.className = 'view';
   app.replaceChildren(root);
-  document.title = title === 'Xóm Nhỏ' ? 'Xóm Nhỏ: trò chơi dân gian, đồ chơi, chuyện sử, toán' : `${title} | Xóm Nhỏ`;
+  document.title = title === 'Xóm Nhỏ' ? 'Xóm Nhỏ: trò chơi dân gian, game 9x 2k, đồ chơi, chuyện sử, toán' : `${title} | Xóm Nhỏ`;
   try {
     const off = await page(root);
-    if (mine === visit) cleanup = off; else off?.(); // người chơi đã chuyển trang trong lúc tải
+    if (mine === visit) { cleanup = off; veNutAm(); } else off?.(); // người chơi đã chuyển trang trong lúc tải
   } catch (err) {
     console.error(err);
     if (mine === visit) root.innerHTML = '<main class="page"><p class="lead">Mạng yếu quá, chưa tải được trang này.</p><button class="btn main" onclick="location.reload()">Tải lại</button></main>';
@@ -66,6 +99,9 @@ async function show() {
 }
 
 addEventListener('hashchange', () => void show());
+addEventListener('click', (e) => { if ((e.target as Element).closest?.('a[href^="#"]')) sfx.tap(); }, true);
 // Chữ trên canvas cần phông sẵn sàng; chờ tối đa 1,2 giây rồi vẫn chạy.
 const fonts = Promise.all([document.fonts.load('400 20px Bungee', 'Đ'), document.fonts.load('700 16px "Be Vietnam Pro"', 'Đ')]);
 void Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).catch(() => {}).then(show);
+// Trang đầu hiện xong mới tải tiếng, để không giành mạng với chữ và hình.
+if (!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) setTimeout(() => void can('chung'), 2500);

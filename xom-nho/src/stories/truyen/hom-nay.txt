@@ -1,0 +1,82 @@
+loai: Đời sống
+nguon: Báo Lao Động: Di sản Thế giới thứ 9 | https://news.laodong.vn/van-hoa-giai-tri/unesco-cong-nhan-di-san-the-gioi-thu-9-cua-viet-nam-1539155.ldo
+vai an = Bé An | be ao:#fffdf6 quan:#2c3f6a khan:#d8262a toc:ngan
+vai my = Bé My | be nu ao:#fffdf6 quan:#2c3f6a khan:#d8262a toc:bim
+vai ong = Ông nội | gia ao:#8fa8b8 quan:#5a5248 raubac cam:gay
+vai me = Mẹ | nu dai ao:#e0567a vien:#ffd873 toc:xoa
+vai hmong = Bạn Mỷ | be nu dai ao:#2f6fa8 vien:#e0567a mu:luc
+vai cham = Bạn Chế Linh | be dai ao:#fffdf6 vien:#c23a24 mu:khan mau:#c23a24
+vai haiq = Chú hải quân | ao:#fffdf6 quan:#2c3f6a mu:coi mau:#fffdf6
+vai ks = Cô kỹ sư | tre nu ao:#5aa5d6 quan:#2b3a5a mu:coi mau:#f6c343 toc:xoa
+vai dan = Bác nông dân | ao:#7a5a48 mu:non dat
+
+== lop
+@ my 0.6 0.2 vui gio; an -0.5 0.2 vui
++ may-tinh -0.4 0.8 0 1; sach 0.7 0.85
+Các bé đã đi qua mấy nghìn năm, từ bọc trăm trứng tới chiếc tivi của xóm nhỏ. Bây giờ là câu chuyện của chính chúng mình.
+my> Thưa cô, em xin kể chuyện nước mình hôm nay!
+? Câu chuyện hôm nay kể về ai? | Chúng mình | Vua Hùng | Quân Nguyên | Thần Kim Quy | Hôm nay các bé là người viết tiếp lịch sử.
+
+== phomoi
+@ an -0.55 0.2 cuoi chi; ong 0.6 0 vui
++ metro 0 -1.6 0 0.9
+Thành phố có tàu điện chạy trên cao và chạy cả dưới lòng đất, có những cây cầu dài bắc qua sông rộng.
+an> Ông ơi, ngày xưa ông đi học bằng gì?
+ong> Ông đi chân đất, con ạ!
+? Tàu điện trong thành phố chạy ở đâu? | Trên cao và dưới lòng đất | Dưới biển | Trên mây | Trong rừng | Hà Nội và Thành phố Hồ Chí Minh đều đã có tàu điện đô thị.
+
+== dinh
+@ hmong -0.1 0.1 cuoi; cham -1.1 0.3 vui vay; my 0.95 0.3 cuoi reo
+* tre 6 0 -1.3 4.2
+Nước mình có hơn một trăm triệu người, 54 dân tộc anh em, mỗi dân tộc có áo đẹp, điệu múa hay, món ăn ngon riêng.
+hmong> Cho cậu mượn khăn thêu của tớ này!
+? Nước ta có bao nhiêu dân tộc anh em? | 54 | 12 | 34 | 100 | 54 dân tộc cùng chung sống trên đất nước ta.
+
+== bien
+@ haiq 0.6 0 vui gio; an -0.55 0.3 vui gio
++ co-sao -1.8 -0.4; thuyen-buom 1.2 -3 70 0.9; dan-chim 0 -1.6
+Nước mình có bờ biển dài hơn 3.200 cây số. Ngoài khơi xa, Hoàng Sa, Trường Sa vẫn có những chú hải quân ngày đêm canh giữ.
+an> Cháu gửi thư cho các chú ngoài đảo được không ạ?
+haiq> Được chứ, các chú thích thư lắm!
+? Bờ biển nước ta dài khoảng bao nhiêu? | Hơn 3.200 km | 100 km | 10 km | 50.000 km | Bờ biển dài khoảng 3.260 cây số.
+
+== dong
+@ dan -0.6 0 vui dua; my 0.6 0.3 vui
++ trau 2.1 -0.8 -50 0.95; may-bay-lon 0 -3 0 0.35
+Bên cạnh nhà cao, vẫn còn những cánh đồng thơm mùi lúa mới. Hạt gạo Việt Nam đi khắp thế giới, có nơi rất xa vẫn nấu cơm bằng gạo quê mình.
+dan> Gạo này mai lên tàu sang tận châu Phi đấy cháu!
+? Thứ gì của nước ta được bán đi nhiều nước? | Gạo | Tuyết | Cát sa mạc | Lạc đà | Việt Nam là một trong những nước xuất khẩu gạo nhiều nhất thế giới.
+
+== doi vang
+@ ks -0.5 0 vui chi; an 0.6 0.3 ngac
++ quat-gio -1.5 -5 10 0.66; quat-gio 0.5 -6 10 0.66; quat-gio 2.5 -5.4 10 0.66; pin-mat-troi 1.9 -0.6 -20 0.9
+Người trẻ làm phần mềm, làm chíp, dựng quạt gió khổng lồ để lấy điện từ gió, lấy điện từ nắng.
+ks> Gió thổi, cánh quạt quay là có điện thắp sáng nhà em đó.
+an> Lớn lên em cũng làm kỹ sư!
+? Quạt gió khổng lồ dùng để làm gì? | Làm ra điện | Quạt mát cho trâu | Đuổi chim | Làm cảnh | Điện gió là nguồn điện sạch.
+
+== kinh
+@ me -0.5 0 vui; my 0.55 0.3 cuoi vay
++ den 1.9 -0.3
+Nước mình có chín Di sản Thế giới được UNESCO ghi danh: Huế, Hội An, Mỹ Sơn, vịnh Hạ Long, Phong Nha, Thăng Long, Thành nhà Hồ, Tràng An và Yên Tử cùng các di tích liên quan.
+my> Mẹ ơi, năm nay mình đi thăm nơi nào?
+? Nước ta có bao nhiêu Di sản Thế giới? | 9 | 1 | 54 | 100 | Di sản thứ chín được ghi danh năm 2025.
+
+== nha hoa
+@ ong -0.95 0 vui; me 0.95 0 vui; an -0.1 0.3 cuoi gio
++ banh-chung 0 0.9 0 0.9; hoa-dao 1.9 -0.6
+Tết đến, dù ở xa bao nhiêu, ai cũng muốn về nhà. Bánh chưng của Lang Liêu, dưa hấu của An Tiêm, cành đào của vua Quang Trung vẫn ở trên bàn.
+an> Chuyện xưa ở ngay trong mâm cỗ nhà mình!
+? Món nào trên mâm Tết gắn với chuyện Lang Liêu? | Bánh chưng | Dưa hấu | Cành đào | Quả cam | Bánh chưng từ chuyện Lang Liêu, dưa hấu từ chuyện An Tiêm.
+
+== sa 2
+Từ ngày 1 tháng 7 năm 2025, cả nước sắp xếp lại còn 34 tỉnh, thành phố. Bản đồ có thể vẽ lại, còn tiếng Việt, câu hò, cánh diều thì vẫn vậy.
+? Từ tháng 7 năm 2025, nước ta có bao nhiêu tỉnh, thành phố? | 34 | 63 | 54 | 12 | 34 tỉnh, thành phố, trong đó có 6 thành phố trực thuộc trung ương.
+
+== pho dem phaohoa
+@ an -0.95 0.3 cuoi reo; my 0 0.3 cuoi reo; hmong 0.9 0.3 cuoi vay
++ co-sao -2.1 -0.6; co-sao 1.9 -0.6
+* tre 6 0 -1.3 4.2
+Trang này còn để trống. Chuyện tiếp theo của đất nước, bé sẽ là người viết: bằng việc học hôm nay, bằng một việc tốt, bằng một ước mơ thật to.
+my> Còn cậu, cậu muốn viết gì vào trang tiếp theo?
+? Ai sẽ viết tiếp câu chuyện của đất nước? | Các bé hôm nay | Giặc ngoại xâm | Rùa Vàng | Không ai cả | Mỗi việc tốt của bé là một dòng trong câu chuyện ấy.

@@ -1,0 +1,85 @@
+loai: Chính sử và lời kể
+luu: Chuyện gươm thần và Rùa Vàng là truyền thuyết, cuộc khởi nghĩa Lam Sơn là chính sử.
+nguon: Wikipedia: Lam Sơn uprising | https://en.wikipedia.org/wiki/Lam_S%C6%A1n_uprising
+vai loi = Lê Lợi | dai ao:#4f7f4a vien:#e8c98a toc:cu rau
+vai tuong = Chủ tướng Lê Lợi | giap ao:#a8432e vien:#f2c14a mu:giap rau cam:guom choang:#8a2a1e
+vai vua = Vua Lê Thái Tổ | dai ao:#e0a93a vien:#c23a24 mu:vua rau
+vai than = Lê Thận | kho quan:#5e4632 mu:khan mau:#4b3a34
+vai trai = Nguyễn Trãi | dai ao:#5a6a9a vien:#e8c98a mu:quan rau
+vai lai = Lê Lai | giap ao:#e0a93a vien:#c23a24 mu:giap rau
+vai rua = Rùa Vàng | thu:rua h:0.95
+vai linh = Nghĩa quân | tre ao:#7a5a48 mu:khan mau:#a8432e cam:giao
+vai giac = Tướng Minh | giap ao:#4a5a86 vien:#cfd6d6 mu:giap mau:#59616a rau
+vai be = Bé Sen | be nu ao:#f3a9bd dat toc:bim
+
+== lang am
+@ loi 0 0 quyet nghi; be -1.1 0.3 buon
++ bao-gao 1.5 0.4
+* giac 3 1.6 -1.4 2
+Đầu thế kỷ 15, giặc Minh chiếm nước ta, bắt dân lên núi tìm vàng, xuống biển mò ngọc. Ở vùng Lam Sơn, Thanh Hóa, có Lê Lợi là người hào phóng, được bà con tin yêu.
+loi> Ta không thể cúi đầu làm đầy tớ cho giặc mãi được.
+? Lê Lợi quê ở đâu? | Lam Sơn, Thanh Hóa | Hoa Lư | Tây Sơn | Cổ Loa | Lam Sơn là nơi ông dấy nghĩa.
+
+== song dem
+@ than 0 0.1 ngac keo
++ guom-luoi 1.05 0.3 0 0.9; thuyen-nho -1.8 -1.8 70
+Truyền thuyết kể, có người đánh cá tên Lê Thận ba lần kéo lưới, cả ba lần chỉ được một thanh sắt. Đưa lại gần lửa soi, hóa ra là một lưỡi gươm.
+than> Lạ thật! Thả chỗ nào cũng kéo lên thanh sắt này.
+? Lê Thận kéo lưới được thứ gì? | Lưỡi gươm | Con rùa | Quả bưởi | Trống đồng | Ba lần thả lưới ở ba nơi đều vớt được lưỡi gươm ấy.
+
+== nui
+@ loi -0.5 0.1 quyet; trai 0.7 0 vui
++ co 1.8 -0.7
+* linh-co 8 0 -1.4 4.4
+Mùa xuân năm 1418, Lê Lợi dựng cờ khởi nghĩa ở Lam Sơn, xưng là Bình Định Vương. Nguyễn Trãi, một người học rộng tài cao, tìm đến dâng kế đánh giặc.
+trai> Đánh vào lòng người trước, rồi mới đánh vào thành.
+? Ai dâng kế và giúp Lê Lợi? | Nguyễn Trãi | Cao Lỗ | Lý Thường Kiệt | Tinh Thiều | Nguyễn Trãi là mưu sĩ, nhà thơ lớn của nước ta.
+
+== rung am
+@ tuong -0.6 0 buon; linh 0.6 0.1 buon
++ lua-trai 0 0.8 0 0.7; noi 1.8 -0.2
+Những năm đầu gian khổ vô cùng. Ba lần nghĩa quân phải rút lên núi Chí Linh, có lúc hết sạch gạo, phải ăn măng rừng.
+linh> Chủ tướng ơi, chỉ còn măng rừng thôi ạ.
+tuong> Ăn măng cũng đánh được giặc. Cố lên các con!
+? Lúc khó khăn, nghĩa quân ăn gì? | Măng rừng | Bánh chưng | Cá biển | Mì gói | Có lúc hết lương, họ ăn măng tre, rau rừng qua ngày.
+
+== nui am
+@ lai -0.6 0 quyet chap; tuong 0.7 0 buon
+* linh 5 0 -1.3 3.6
+Có lần bị vây chặt, Lê Lai xin mặc áo của Lê Lợi, giả làm chủ tướng phá vòng vây để đánh lạc hướng giặc. Nhờ ông hy sinh, nghĩa quân thoát hiểm.
+lai> Chủ tướng cho tôi đổi áo. Còn chủ tướng là còn Lam Sơn!
+? Lê Lai đã làm gì để cứu Lê Lợi? | Mặc áo chủ tướng, dụ giặc đuổi theo mình | Cho mượn ngựa | Nấu cơm | Chèo thuyền | Dân ta có câu: hăm mốt Lê Lai, hăm hai Lê Lợi, để nhớ ơn ông.
+
+== rung som
+@ loi -0.4 0.1 ngac chi; than 1.1 0.1 ngac
++ cay 0.3 -0.8 0 1.1; guom-than 0.3 0.35 0 0.75
+Truyền thuyết kể tiếp: Lê Lợi thấy trên ngọn đa có chiếc chuôi gươm nạm ngọc. Đem lưỡi gươm của Lê Thận tra vào thì vừa như in. Trên gươm có hai chữ Thuận Thiên.
+than> Đây là gươm trời trao cho chủ tướng!
+? Chuôi gươm được tìm thấy ở đâu? | Trên ngọn cây đa | Dưới sông | Trong bếp | Trong hang | Lưỡi từ dưới nước, chuôi từ trên rừng, ghép lại vừa khít.
+
+== tran
+@ tuong -0.6 0 quyet danh cuoi:ngua; giac 1.15 0.1 lo che
+* linh 6 -1.2 -1.6 2.6 30; giac 4 1.8 -1.6 2 -140
+Từ đó nghĩa quân càng đánh càng thắng: Tốt Động, Chúc Động, rồi Chi Lăng năm 1427. Tướng Liễu Thăng thua trận, quân Minh phải xin hòa rút về.
+tuong> Trận này, ta quyết giành lại non sông!
+? Trận thắng lớn năm 1427 ở đâu? | Chi Lăng | Bạch Đằng | Đống Đa | Như Nguyệt | Ải Chi Lăng ở Lạng Sơn, địa thế rất hiểm.
+
+== cung vang
+@ trai -0.65 0 vui; vua 0.6 -0.1 vui
++ chieu-thu -1.8 0 15 1.1
+* dan-reo 6 0 -1.4 4
+Năm 1428, sau mười năm gian khổ, Lê Lợi lên ngôi vua. Nguyễn Trãi viết Bình Ngô đại cáo, tuyên bố nước ta từ nay độc lập.
+trai> Như nước Đại Việt ta từ trước, vốn xưng nền văn hiến đã lâu!
+? Ai viết Bình Ngô đại cáo? | Nguyễn Trãi | Lê Lai | Lý Thái Tổ | Trần Hưng Đạo | Bài cáo được xem là áng thiên cổ hùng văn.
+
+== sa 1
+Một hôm vua dạo thuyền trên hồ Lục Thủy giữa kinh thành. Bỗng Rùa Vàng nổi lên mặt nước, bơi đến gần thuyền vua.
+rua> Giặc đã tan rồi, xin bệ hạ trả lại gươm cho Long Quân.
+? Rùa Vàng nổi lên để làm gì? | Xin lại gươm thần | Xin ăn | Chở vua qua hồ | Tặng ngọc | Long Quân cho mượn gươm đánh giặc, xong việc thì đòi lại.
+
+== ho chieu
+@ vua -0.6 0 vui dua; be 0.75 0.3 ngac chi
+@ rua 0 -2.2 vui q:10 y:-0.1
+Vua trao gươm. Rùa ngậm lấy rồi lặn xuống, mặt hồ còn loang ánh vàng. Từ đó hồ mang tên Hoàn Kiếm, nghĩa là trả gươm. Đất nước yên thì gươm được cất đi.
+be> Hồ Gươm ngày nay chính là hồ này ạ!
+? Hồ Hoàn Kiếm nghĩa là gì? | Hồ trả gươm | Hồ nhiều rùa | Hồ nước xanh | Hồ của vua | Hoàn là trả lại, Kiếm là gươm.

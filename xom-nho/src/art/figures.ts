@@ -65,11 +65,7 @@ export function kid(c: Ctx, x: number, y: number, h: number, look: KidLook, pose
 
   c.translate(0, -bob);
 
-  // Quần
-  c.fillStyle = look.shorts; c.strokeStyle = INK; c.lineWidth = 2.2;
-  c.beginPath();
-  c.moveTo(-13, -40); c.lineTo(13, -40); c.lineTo(14, -24); c.lineTo(2, -24); c.lineTo(0, -29); c.lineTo(-2, -24); c.lineTo(-14, -24);
-  c.closePath(); c.fill(); c.stroke();
+  quan(c, look);
 
   // Tay
   for (const side of [-1, 1]) {
@@ -82,7 +78,20 @@ export function kid(c: Ctx, x: number, y: number, h: number, look: KidLook, pose
     }
   }
 
-  // Áo
+  ao(c, look, back);
+  dau(c, look, pose);
+  c.restore();
+}
+
+/** Quần, áo, đầu tách riêng để người dẻo trong nguoi-deo.ts dùng lại. Hệ tọa độ cao 100, chân ở 0. */
+export function quan(c: Ctx, look: KidLook) {
+  c.fillStyle = look.shorts; c.strokeStyle = INK; c.lineWidth = 2.2;
+  c.beginPath();
+  c.moveTo(-13, -40); c.lineTo(13, -40); c.lineTo(14, -24); c.lineTo(2, -24); c.lineTo(0, -29); c.lineTo(-2, -24); c.lineTo(-14, -24);
+  c.closePath(); c.fill(); c.stroke();
+}
+
+export function ao(c: Ctx, look: KidLook, back = false) {
   c.fillStyle = look.shirt; c.strokeStyle = INK; c.lineWidth = 2.2;
   c.beginPath();
   if (look.tank) { c.moveTo(-9, -64); c.quadraticCurveTo(-8, -56, -13, -52); }
@@ -95,8 +104,11 @@ export function kid(c: Ctx, x: number, y: number, h: number, look: KidLook, pose
     c.fillStyle = '#ffd23f';
     star(c, 0, -49, 6); c.fill();
   }
+}
 
-  // Đầu
+/** `quay` từ -1 đến 1 là mặt ngó sang trái hay phải. */
+export function dau(c: Ctx, look: KidLook, pose: Pick<KidPose, 'view' | 'mood' | 'blink'>, quay = 0) {
+  const back = pose.view === 'back';
   c.fillStyle = look.skin; c.strokeStyle = INK; c.lineWidth = 2.2;
   for (const side of [-1, 1]) { c.beginPath(); c.arc(side * 17, -78, 4, 0, TAU); c.fill(); c.stroke(); }
   c.beginPath(); c.ellipse(0, -80, 17, 16.5, 0, 0, TAU); c.fill(); c.stroke();
@@ -119,9 +131,8 @@ export function kid(c: Ctx, x: number, y: number, h: number, look: KidLook, pose
     c.beginPath(); c.moveTo(11, -94); c.lineTo(20, -99); c.lineTo(20, -88); c.closePath(); c.fill(); c.stroke();
     c.beginPath(); c.moveTo(11, -94); c.lineTo(3, -100); c.lineTo(3, -89); c.closePath(); c.fill(); c.stroke();
   }
-  if (!back) face(c, pose);
+  if (!back) { c.save(); c.translate(quay * 5.5, 0); face(c, pose); c.restore(); }
   if (look.hat) hat(c, look.hat, back);
-  c.restore();
 }
 
 function hat(c: Ctx, kind: 'non' | 'khan' | 'bitmat', back: boolean) {
@@ -141,7 +152,7 @@ function hat(c: Ctx, kind: 'non' | 'khan' | 'bitmat', back: boolean) {
   }
 }
 
-function face(c: Ctx, pose: KidPose) {
+function face(c: Ctx, pose: Pick<KidPose, 'mood' | 'blink'>) {
   c.fillStyle = INK; c.strokeStyle = INK; c.lineWidth = 2;
   for (const side of [-1, 1]) {
     c.beginPath();

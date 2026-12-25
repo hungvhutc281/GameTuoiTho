@@ -1,0 +1,82 @@
+loai: Tư liệu và lời kể
+nguon: Báo Tuổi Trẻ: Hải thuyền Hoàng Sa | https://tuoitre.vn/nguoi-viet-chinh-phuc-dai-duong-ky-2-hai-thuyen-hoang-sa-475170.htm
+nguon: Báo Tuổi Trẻ: Đội hùng binh Hoàng Sa trong sâu thẳm Lý Sơn | https://tuoitre.vn/doi-hung-binh-hoang-sa-trong-sau-tham-ly-son-20190420175810263.htm
+vai doi = Đội trưởng | ao:#8a3a2c vien:#f2c14a mu:khan mau:#3a2a22 rau
+vai linh = Anh lính Hoàng Sa | tre ao:#a8573a vien:#e8c98a mu:khan mau:#4b3a34 dat
+vai me = Mẹ già | gia nu dai ao:#8a6a48
+vai be = Bé Tỏi | be ao:#5aa5d6 dat
+vai quan = Quan huyện | dai ao:#2f6fa8 vien:#f2c14a mu:quan rau
+vai ong = Ông nội | gia dai ao:#7a6a4a raubac mu:khan cam:gay
+vai lai = Bạn lái thuyền | kho quan:#4b3a34 mu:non
+
+== bien som
+@ be -0.5 0.3 vui chi; ong 0.7 0 vui
++ thuyen-cau 1.2 -3.2 60 1
+Ngoài khơi Quảng Ngãi có đảo Lý Sơn, quê hương của những người đi biển gan dạ. Từ thời các chúa Nguyễn, trai làng An Vĩnh đã được giao một việc rất lớn.
+be> Ông ơi, xa kia nữa là gì ạ?
+ong> Là Hoàng Sa, vùng đảo của nước mình đó cháu.
+? Đảo Lý Sơn thuộc tỉnh nào? | Quảng Ngãi | Hà Nội | Lạng Sơn | Cần Thơ | Lý Sơn là hòn đảo ngoài khơi Quảng Ngãi.
+
+== cung
+@ quan -0.6 0 binh dua; doi 0.65 0.1 quyet chap
++ chieu-thu -1.7 -0.1 15 1
+Các chúa Nguyễn lập ra đội Hoàng Sa. Sách Phủ biên tạp lục của Lê Quý Đôn, viết năm 1776, chép đội có 70 người, lấy dân xã An Vĩnh, mỗi năm nhận lệnh ra đảo.
+quan> Lệnh cho đội Hoàng Sa ra khơi, làm việc cho nước.
+? Sách nào chép về đội Hoàng Sa? | Phủ biên tạp lục | Truyện Kiều | Bình Ngô đại cáo | Đại thành toán pháp | Lê Quý Đôn viết sách này năm 1776.
+
+== lang
+@ me -0.6 0 lo dua; linh 0.6 0.1 vui
++ bao-gao 1.7 0.4; chum -1.7 0.2
+Đến kỳ, mỗi người mang theo lương ăn đủ sáu tháng, mắm muối, nước ngọt, dây lưới. Cả nhà bịn rịn tiễn đưa.
+me> Con đi chân cứng đá mềm nghe con.
+linh> Má yên tâm, xong việc nước con về.
+? Người lính mang lương ăn đủ bao lâu? | Sáu tháng | Một ngày | Một tuần | Mười năm | Sách chép họ mang lương đủ sáu tháng cho cả chuyến đi.
+
+== bien
+@ doi -0.7 0 quyet chi; lai 0.7 0.1 vui
++ thuyen-cau -1.9 -2.6 60 0.9; thuyen-cau 0.4 -3.4 60 0.9; thuyen-cau 2.6 -2.8 60 0.9
+Đội đi bằng thuyền câu nhỏ. Sách chép có năm chiếc, lướt trên sóng cả. Thuyền nhẹ, buồm căng, người lái phải thuộc từng con gió.
+lai> Gió nồm lên rồi, giương buồm thôi anh em!
+? Đội Hoàng Sa đi bằng gì? | Thuyền câu nhỏ | Tàu sắt | Máy bay | Bè chuối | Những chiếc thuyền câu nhỏ mà vượt được sóng lớn.
+
+== thuyen dem
+@ doi -0.4 0 binh chi y:0.32; linh 0.6 0 vui cheo y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05
+Thuyền đi ba ngày ba đêm. Không có la bàn hiện đại, họ nhìn sao trời, nhìn màu nước, nhìn đường chim bay mà tìm hướng.
+doi> Thấy ngôi sao kia không? Cứ hướng ấy mà đi.
+? Ban đêm họ nhìn gì để tìm hướng? | Các vì sao | Biển báo | Điện thoại | Đèn giao thông | Người đi biển xưa dựa vào sao trời, hướng gió, màu nước.
+
+== thuyen mua
+@ doi -0.4 0 quyet gio y:0.32; linh 0.6 0 lo keo y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05; song-dang 0 -3.4
+Biển cả không phải lúc nào cũng hiền. Có lúc bão ập đến, sóng cao hơn cột buồm. Nhiều người đã ra đi mà không trở về.
+doi> Hạ buồm! Giữ chặt lấy nhau!
+? Khó khăn lớn nhất của chuyến đi là gì? | Sóng to, bão biển | Tắc đường | Hổ dữ | Tuyết rơi | Chuyến đi hiểm nguy, nhiều người lính không về nữa.
+
+== dao
+@ linh -0.6 0.1 vui dua; doi 0.7 0 vui viet
++ moc 0.05 0.3 0 0.9; gio-ca 1.8 0.4
+Tới Hoàng Sa, họ đo đạc luồng lạch, trồng cây, dựng bia, thu nhặt hàng hóa từ các tàu đắm, bắt cá, tìm hải sâm. Từ thời vua Minh Mạng, việc đo vẽ, cắm mốc được làm đều đặn.
+doi> Ghi lại đi: bãi này sâu ba sải, có nước ngọt.
+? Trên đảo, đội Hoàng Sa làm gì? | Đo đạc, dựng bia, trồng cây | Mở chợ | Xây rạp hát | Đi ngủ | Đó là cách ông cha ta trông coi biển đảo.
+
+== ben chieu
+@ linh 0.5 0.1 vui vay; me -0.7 0 cuoi; be -1.4 0.4 cuoi reo
++ thuyen-cau 1.2 -2.6 -120 1
+Khoảng tháng Tám, thuyền xuôi gió trở về. Cả làng ra bến đón. Có tiếng cười, và có cả những giọt nước mắt thương người còn ở lại với biển.
+linh> Má ơi, con về rồi!
+? Đội Hoàng Sa trở về vào khoảng tháng nào? | Tháng Tám | Tháng Giêng | Tháng Chạp | Tháng Hai | Họ đi từ đầu năm, mang lương sáu tháng, tới khoảng tháng Tám thì về.
+
+== san
+@ ong -0.6 0 buon chap; be 0.6 0.3 buon chap
++ tho 0 -0.9 0 0.9; thuyen-nho 1.9 0.4 60 0.6
+Ở Lý Sơn, mỗi mùa xuân các họ tộc làm lễ Khao lề thế lính Hoàng Sa. Người ta nặn hình người, làm thuyền nhỏ thả ra biển để tưởng nhớ những người lính năm xưa.
+ong> Hoàng Sa trời nước mênh mông, người đi thì có mà không thấy về.
+? Lễ Khao lề thế lính để làm gì? | Tưởng nhớ những người lính Hoàng Sa | Mừng mùa gặt | Đón Trung thu | Thi bơi | Nghi lễ ấy được người Lý Sơn giữ mấy trăm năm nay.
+
+== bien vang
+@ be 0 0.2 quyet gio; ong 1.1 0 vui
++ co-sao -1.4 -0.3 0 1; dan-chim 0 -1.8
+Hoàng Sa, Trường Sa là máu thịt của Tổ quốc Việt Nam. Mỗi lần nhìn ra Biển Đông, ta nhớ những chiếc thuyền câu bé nhỏ mà can trường.
+be> Lớn lên cháu sẽ đi giữ biển, ông nhé!
+? Hoàng Sa, Trường Sa nằm ở vùng biển nào? | Biển Đông | Biển Đỏ | Hồ Tây | Sông Hồng | Hai quần đảo nằm giữa Biển Đông.

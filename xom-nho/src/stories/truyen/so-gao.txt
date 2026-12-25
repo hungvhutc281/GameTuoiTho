@@ -1,0 +1,79 @@
+loai: Tư liệu
+vai ty = Bé Tý | be ao:#e8a530 quan:#4a5a6a toc:ngan
+vai me = Mẹ Tý | nu ao:#8a5a6a quan:#2b2522 toc:bui
+vai bo = Bố Tý | ao:#8fa8b8 quan:#5a5248
+vai co = Cô mậu dịch | nu ao:#fffdf6 quan:#2c3352 toc:bui
+vai bac = Bác Năm hàng xóm | gia ao:#7a6a4a quan:#4b4238
+vai ba = Bà bán rau | gia nu dai ao:#7a5a48 mu:non
+vai na = Bé Na | be nu ao:#e0567a quan:#4a3a5a toc:bim
+
+== khu
+@ ty -0.5 0.3 vui; me 0.6 0 vui
++ xe-dap 1.8 -0.4 40; voi-nuoc -1.8 0.2
+Sau chiến tranh, đất nước còn rất nghèo. Từ năm 1976 đến 1986 người ta hay gọi là thời bao cấp. Nhà Tý ở khu tập thể, cả dãy chung nhau một vòi nước.
+ty> Mẹ ơi, đến lượt nhà mình hứng nước rồi!
+? Thời ấy người ta gọi là thời gì? | Thời bao cấp | Thời Văn Lang | Thời nhà Lý | Thời Tây Sơn | Nhà nước phân phối gạo, vải, dầu theo tiêu chuẩn.
+
+== nha dem
+@ me -0.5 0 lo; ty 0.6 0.3 ngac
++ ban 0 0.75 0 0.7; so-gao 0 0.75 0 0.8 y:0.32; den-dem -1.7 -0.5 0 1.1 y:0.2
+Mỗi nhà có một cuốn sổ gạo. Trong sổ ghi tháng này được mua bao nhiêu cân. Mất sổ gạo thì cả nhà không biết lấy gì ăn.
+me> Con cất sổ vào hộp sắt giúp mẹ, cẩn thận kẻo mất.
+? Cuốn sổ gạo dùng để làm gì? | Mua gạo theo tiêu chuẩn | Vẽ tranh | Ghi bài học | Chép thơ | Người ta còn nói "mặt như mất sổ gạo" để tả ai buồn rầu.
+
+== khu som
+@ ty -0.2 0.3 ngu; me -1.1 0 binh; bac 0.95 0.1 vui
++ cua-hang 0.2 -1.7 0 0.85; xep-hang 0.6 0.8 0 0.8
+Bốn giờ sáng, hai mẹ con đã ra cửa hàng mậu dịch xếp hàng. Ai bận quá thì đặt viên gạch, cái nón rách giữ chỗ.
+bac> Viên gạch này là của bác, cháu trông hộ nhé!
+? Người ta dùng gì để giữ chỗ xếp hàng? | Viên gạch, cái nón | Con mèo | Quả bóng | Bông hoa | Viên gạch được coi như một người đứng xếp hàng.
+
+== khu
+@ co 0.6 -0.3 binh dua; me -0.6 0.1 vui dua; ty -1.4 0.3 vui
++ cua-hang 0.7 -1.7 0 0.85; can -0.1 0.6; bao-gao 1.9 0.4
+Đến lượt, cô mậu dịch cân gạo, đóng dấu vào sổ. Gạo khi thì hẩm, khi độn thêm mì, thêm khoai.
+co> Tháng này một nửa gạo, một nửa bột mì nhé chị.
+? Thiếu gạo, người ta ăn độn thêm gì? | Khoai, bột mì | Kẹo | Kem | Hoa quả nhập khẩu | Cơm độn khoai, độn mì là món quen thời bao cấp.
+
+== nha
+@ ty -0.65 0.2 vui ngoi; bo 0.1 0 vui ngoi; me 0.9 0.1 vui ngoi
++ mam-le 0 0.8 0 0.6
+Bữa cơm có đĩa rau muống, bát nước mắm, mấy miếng thịt mỏng như tờ giấy. Bố gắp cho mẹ, mẹ gắp cho Tý, Tý lại gắp cho bố.
+ty> Con nhường bố miếng này, bố còn đi làm!
+? Miếng thịt trong bữa cơm được mọi người làm gì? | Nhường nhau | Giấu đi | Bỏ thừa | Đem bán | Nghèo mà cả nhà nhường nhịn, yêu thương nhau.
+
+== khu chieu
+@ me -0.55 0 lo dua; bac 0.6 0 vui dua
++ gao 0 0.8 0 0.6
+Cuối tháng hết gạo, mẹ sang bác Năm vay một bơ. Bác xúc đầy có ngọn. Đầu tháng có gạo, mẹ mang sang trả, cũng đầy có ngọn.
+bac> Cầm lấy mà nấu cho cháu, khi nào có thì trả.
+? Hết gạo, nhà Tý làm thế nào? | Vay hàng xóm | Nhịn luôn | Đi trộm | Bán nhà | Hàng xóm tối lửa tắt đèn có nhau.
+
+== khu chieu
+@ bo -0.4 0.1 vui viet; ty 0.7 0.3 cuoi
++ xe-dap -1.8 -0.3 40; den-long 0.12 0.55 0 0.75
+Đồ chơi thì tự làm. Bố lấy lon sữa bò đục lỗ, thắp nến bên trong, gắn bánh xe chỉ. Chiếc đèn lon ấy lăn tới đâu, hoa sáng nở tới đó.
+ty> Đèn của con quay được này! Đẹp nhất xóm!
+? Đèn Trung thu của Tý làm bằng gì? | Lon sữa bò | Pha lê | Vàng | Nhựa mua sẵn | Lon sữa đục lỗ, thắp nến là thành đèn lung linh.
+
+== khu dem
+@ ty -0.3 0.3 cuoi; na 0.6 0.3 cuoi reo; bac 1.5 -0.1 vui
++ den-sao -1.4 0.3 0 0.8; den-sao 2.2 0.2 0 0.7; den 0.1 -0.9
+* tre 5 0 -1.6 3.8
+Mất điện là cả khu tập thể ùa ra sân. Người lớn quạt mo, trẻ con rước đèn, chơi trốn tìm dưới ánh trăng.
+na> Mất điện rồi! Ra sân chơi thôi!
+? Khi mất điện, trẻ con làm gì? | Ra sân chơi dưới trăng | Đi ngủ hết | Xem tivi | Khóc | Trăng sáng, cả khu ra sân chuyện trò, vui chơi.
+
+== cho
+@ ba -0.7 0 cuoi dua; me 0.5 0 cuoi; ty 1.3 0.3 cuoi chi
++ cam 0 0.8 0 0.9; bao-gao 2 0.3
+Năm 1986, đất nước bắt đầu Đổi Mới. Người nông dân được tự lo ruộng của mình, chợ búa đông vui trở lại, không còn phải xếp hàng bằng viên gạch.
+ty> Mẹ ơi, gạo bán đầy chợ, muốn mua bao nhiêu cũng được!
+? Đất nước bắt đầu Đổi Mới năm nào? | Năm 1986 | Năm 1945 | Năm 1804 | Năm 2010 | Chỉ vài năm sau, nước ta đã có gạo bán ra nước ngoài.
+
+== nha vang
+@ me -0.55 0 vui dua; ty 0.6 0.2 vui
++ ban 0 0.6 0 0.7; so-gao 0 0.6 0 0.9 y:0.32; bao-gao 1.8 -0.2; tivi -1.9 -0.9 25 0.8
+Cuốn sổ gạo hết việc, mẹ gói lại cất trong ngăn tủ. Thỉnh thoảng giở ra, cả nhà lại nhớ một thời thiếu thốn mà thương nhau.
+me> Giữ lại để sau này con kể cho con của con nghe.
+? Vì sao mẹ giữ lại cuốn sổ gạo? | Làm kỷ niệm kể cho con cháu | Để mua gạo tiếp | Để đốt lò | Để làm diều | Kỷ vật nhắc ta quý hạt gạo hôm nay.

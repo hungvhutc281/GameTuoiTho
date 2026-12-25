@@ -1,0 +1,86 @@
+loai: Chính sử và lời kể
+vai hien = Nguyễn Hiền | be ao:#e8d9b0 vien:#7a5a34 dat
+vai trang = Trạng Hiền | be dai ao:#2f6fa8 vien:#f2c14a mu:quan h:1.05
+vai me = Mẹ Hiền | nu dai ao:#8a5a4a vien:#e8c98a mu:van
+vai su = Sư thầy | gia dai ao:#c98f4a vien:#7a4a2c toc:troc raubac
+vai vua = Vua Trần Thái Tông | dai ao:#e0a93a vien:#c23a24 mu:vua rau
+vai sg = Sứ giả nước ngoài | dai ao:#4a5a86 vien:#cfd6d6 mu:quan rau
+vai quan = Quan đi mời | dai ao:#6a4f8a vien:#f2c14a mu:quan
+vai ban = Bạn Tí | be ao:#e8a530 dat toc:ngan
+
+== lang
+@ hien 0 0.2 vui gio; ban 1 0.3 vui
++ dieu-bay -1 -1.4
+* tre 4 -1.6 -1 1.8
+Gần tám trăm năm trước, ở làng Dương A, Nam Định, có cậu bé Nguyễn Hiền nhà nghèo, mồ côi cha. Cậu mê thả diều lắm, và cũng mê học không kém.
+hien> Diều lên rồi! Để tớ buộc thêm cái sáo!
+? Nguyễn Hiền thích chơi trò gì? | Thả diều | Bắn bi | Đá bóng | Đánh cờ | Vì thế mọi người gọi là Trạng thả diều.
+
+== chua
+@ hien 0.5 0.3 vui chap; su -0.7 0 ngac
++ sach 1.5 0.2 20 1.2
+Không có tiền đi học, cậu lân la ngoài cửa chùa nghe thầy giảng. Nghe đâu hiểu đấy, nhìn trang sách một lượt là thuộc.
+su> Con nhắc lại được cả bài thầy vừa giảng ư?
+hien> Dạ, con nghe ngoài cửa nên thuộc rồi ạ.
+? Nguyễn Hiền học bài bằng cách nào? | Đứng ngoài nghe thầy giảng | Thuê thầy riêng | Xem tivi | Không học gì | Nhà nghèo, cậu đứng ngoài nghe giảng rồi mượn vở bạn.
+
+== dong
+@ hien 0 0 vui viet cuoi:trau
+@ ban 1.6 0.4 vui
++ rom -2.2 -0.6 0 0.8
+Ban ngày đi chăn trâu, sách của cậu là lưng trâu và nền cát, bút là ngón tay hay mảnh gạch vỡ.
+hien> Trâu ơi đứng yên, tớ viết nốt chữ này đã.
+? Nguyễn Hiền dùng gì làm vở viết? | Lưng trâu, nền cát | Giấy trắng | Bảng điện tử | Lụa | Cậu viết lên lưng trâu, nền cát bằng ngón tay, mảnh gạch.
+
+== nha dem domdom
+@ hien -0.5 0.2 vui viet ngoi; me 0.8 0 vui
++ sach -0.3 0.75 10 0.9
+Tối đến không có dầu thắp, cậu bắt đom đóm bỏ vào vỏ trứng làm đèn. Ánh sáng nhỏ xíu mà soi được cả một chân trời.
+me> Con nghỉ đi, khuya rồi.
+hien> Đom đóm còn sáng, con đọc thêm một trang mẹ nhé.
+? Đèn học của Nguyễn Hiền là gì? | Đom đóm trong vỏ trứng | Đèn pin | Nến to | Đèn điện | Cậu dùng vỏ trứng thả đom đóm vào trong để đọc sách.
+
+== lang vang
+@ hien 0 0.2 vui gio; su -1.1 0 vui
++ dieu-bay 0.9 -1.2 0 1.2
+Diều của cậu buộc thêm chiếc lông ngỗng, tiếng sáo vi vút tầng mây. Bài thi thì viết vào lá chuối khô, nhờ bạn đem tới xin thầy chấm hộ.
+su> Bài của con hay hơn cả học trò của ta!
+? Nguyễn Hiền viết bài thi vào đâu? | Lá chuối khô | Vỏ dưa | Mảnh lụa | Tấm gỗ quý | Cậu viết vào lá chuối khô rồi nhờ thầy chấm.
+
+== cung
+@ hien 0.5 0.2 vui chap; vua -0.7 -0.1 ngac
+* quan 6 0 -1.4 4
+Khoa thi năm 1247, Nguyễn Hiền đỗ Trạng nguyên khi mới mười ba tuổi. Cậu là Trạng nguyên trẻ nhất trong lịch sử nước ta.
+vua> Trạng nguyên mà bé thế này ư? Con học ai?
+hien> Dạ, con học thầy, học bạn, học cả sách ạ.
+? Nguyễn Hiền đỗ Trạng nguyên năm mấy tuổi? | 13 tuổi | 30 tuổi | 20 tuổi | 5 tuổi | Đỗ năm 1247 khi mới mười ba tuổi, trẻ nhất nước ta.
+
+== san
+@ hien 0.6 0.2 vui; me -0.6 0 vui dua
++ dieu 1.6 0.2 0 1; rom 2 -0.8 0 0.7
+Vua thấy cậu còn nhỏ, cho về quê học thêm vài năm rồi mới ra làm quan. Trạng lại về với con trâu, cánh diều.
+me> Trạng nguyên của mẹ, vào ăn cơm nào!
+? Vì sao vua cho Trạng về quê? | Vì cậu còn nhỏ tuổi | Vì cậu lười | Vì vua giận | Vì cậu ốm | Vua muốn cậu học thêm cho chín chắn.
+
+== cung
+@ sg -0.6 0 vui dua; vua 0.7 -0.1 lo nghi
++ da 0 0.7 0 0.22 y:0.1
+Một ngày, sứ giả nước ngoài mang tới một con ốc vặn, thách người nước ta xâu được sợi chỉ qua ruột ốc xoắn. Cả triều đình chịu thua.
+sg> Nước lớn thế này mà không ai xâu nổi ư?
+? Sứ giả đố điều gì? | Xâu chỉ qua ruột ốc xoắn | Cưỡi voi | Đếm sao | Nấu cơm không lửa | Ruột ốc xoắn vòng nên không thể luồn chỉ thẳng.
+
+== san
+@ hien -0.2 0.2 cuoi chi; quan 1.05 0 ngac
++ kien 0.1 0.85 60 1.7
+* tre 4 -0.4 -1.1 3
+Vua sai người về hỏi Trạng. Cậu đang chơi với bạn, cười rồi hát: bắt con kiến càng, buộc chỉ ngang lưng, bên bôi mỡ, bên thả kiến, kiến mừng kiến sang!
+hien> Buộc chỉ vào lưng con kiến, nó thấy mỡ là bò qua ngay!
+quan> Giỏi quá! Thế mà cả triều nghĩ không ra.
+? Trạng Hiền nhờ con gì xâu chỉ? | Con kiến | Con ong | Con ốc | Con chim | Kiến ngửi thấy mỡ sẽ bò qua ruột ốc, kéo theo sợi chỉ.
+
+== dong vang
+@ trang 0 0.1 vui vay; ban 1.05 0.3 cuoi reo; me -1.1 0 vui
++ dieu-bay 0.3 -1.4 0 1.1; dieu-bay -1.8 -1.8 0 0.9
+Về sau, ông làm quan đến chức Thượng thư, giúp dân đắp đê, mở mang ruộng đồng. Cánh diều tuổi nhỏ vẫn bay trong chuyện kể: vừa chơi giỏi, vừa học giỏi.
+ban> Trạng ơi, thả diều với bọn tớ đi!
+? Chuyện Nguyễn Hiền dạy ta điều gì? | Chăm học thì nghèo vẫn giỏi | Chỉ nên chơi | Không cần học | Phải giàu mới giỏi | Cậu nghèo nhưng ham học, biết học ở mọi lúc mọi nơi.

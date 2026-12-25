@@ -1,0 +1,80 @@
+loai: Tư liệu
+nguon: Báo Nhân Dân: Buổi sáng 30-4 lịch sử | https://nhandan.vn/buoi-sang-30-4-lich-su-post524741.html
+vai ba = Bà Tư | gia nu dai ao:#5a4a6a
+vai be = Bé Nam | be ao:#5aa5d6 quan:#3a4a5a toc:ngan
+vai ma = Má bé Nam | nu ao:#7a5ba6 quan:#2b2522 toc:bui
+vai bac = Bác Hai | ao:#5f7348 quan:#4c5c3a mu:beo
+vai lai = Anh lái xe tăng | tre ao:#5f7348 quan:#4c5c3a mu:coi
+vai nu = Cô giao liên | tre nu ao:#3a3532 quan:#2b2522 toc:xoa khan:#b8b0a0 mu:beo
+vai chi = Chị Hai ngoài Bắc | nu dai ao:#8a5a4a vien:#e8c98a mu:non
+
+== song am
+@ ba 0 0 buon che; be 0.95 0.3 ngac
++ co 1.9 -0.8
+Từ năm 1954, đất nước tạm chia đôi ở sông Bến Hải, vĩ tuyến 17. Nhiều nhà kẻ ở miền Bắc, người ở miền Nam, đứng bên này sông mà không sang được bên kia.
+be> Bà nhìn gì bên kia sông vậy bà?
+ba> Bà nhìn quê ngoại của con đó.
+? Đất nước bị chia đôi ở con sông nào? | Sông Bến Hải | Sông Hồng | Sông Hương | Sông Cửu Long | Sông Bến Hải ở Quảng Trị, gần vĩ tuyến 17.
+
+== nha dem
+@ ba -0.55 0.1 buon; ma 0.7 0 buon om
++ den-dem 0 0.8; tho -1.9 -0.9 20 0.7
+Bà Tư có người con trai tập kết ra Bắc. Hai mươi năm, bà chỉ nhận được vài lá thư ngắn, mỏng như lá me.
+ma> Thư anh Hai nói năm nay ngoài đó được mùa, má à.
+ba> Đọc lại cho má nghe lần nữa đi con.
+? Con trai bà Tư ở đâu? | Miền Bắc | Nước ngoài | Ngoài đảo | Trong rừng sâu | Nhiều người phải xa nhà suốt hai mươi năm.
+
+== rung
+@ nu -0.5 0.1 vui chi; bac 0.7 0 quyet
++ xe-tho 1.9 -0.4 50 0.9
+* bo-doi 5 0 -1.4 4
+Dọc dãy Trường Sơn, những con đường mòn được mở xuyên rừng. Bộ đội, thanh niên xung phong đi qua đó, dưới bom đạn, sốt rét, mưa lũ.
+nu> Qua con suối này là tới trạm nghỉ rồi, các anh ơi!
+? Con đường xuyên rừng ấy nằm trên dãy núi nào? | Trường Sơn | Tam Điệp | Ba Vì | Yên Tử | Đường Trường Sơn còn gọi là đường mòn Hồ Chí Minh.
+
+== doi som
+@ lai -0.5 0 quyet gio; bac 0.8 0.1 quyet
++ xe-tang -1.8 -1 30 0.9; xe-tang-390 1.8 -1.3 -20 0.9
+* bo-doi 5 0 -1.8 3
+Mùa xuân năm 1975, quân ta thắng liên tiếp ở Tây Nguyên, Huế, Đà Nẵng. Ngày 26 tháng 4, chiến dịch Hồ Chí Minh bắt đầu, năm cánh quân tiến về Sài Gòn.
+lai> Lên xe! Thần tốc, thần tốc hơn nữa!
+? Chiến dịch cuối cùng mang tên gì? | Chiến dịch Hồ Chí Minh | Chiến dịch Biên giới | Chiến dịch Tây Bắc | Chiến dịch Thu Đông | Bắt đầu ngày 26 tháng 4 năm 1975.
+
+== pho som
+@ ma -0.6 0 lo om; be 0.35 0.3 ngac chi; ba 1.2 0 lo
+Sáng 30 tháng 4, đường phố Sài Gòn vắng lặng rồi bỗng rầm rì tiếng xe. Bé Nam nép sau cánh cửa, hé mắt nhìn ra.
+be> Má ơi, xe tăng! Trên xe có cắm cờ!
+? Bé Nam nhìn thấy gì ngoài phố? | Xe tăng cắm cờ | Đoàn xiếc | Đám rước đèn | Xe hoa | Đoàn quân giải phóng tiến vào thành phố.
+
+== sa 1
+Xe tăng 843 húc cổng phụ, xe 390 húc đổ cổng chính, tiến thẳng vào sân Dinh Độc Lập.
+lai> Tới rồi! Dinh Độc Lập đây rồi!
+? Hai chiếc xe tăng vào Dinh Độc Lập mang số nào? | 843 và 390 | 111 và 222 | 30 và 4 | 19 và 75 | Hai xe tăng số hiệu 843 và 390.
+
+== sa 2
+11 giờ 30 phút trưa 30 tháng 4 năm 1975, lá cờ giải phóng tung bay trên nóc dinh. Tiếng súng ngừng hẳn. Chiến tranh kết thúc.
+? Lá cờ bay trên nóc dinh lúc mấy giờ? | 11 giờ 30 trưa | 6 giờ sáng | 8 giờ tối | Nửa đêm | 11 giờ 30 phút ngày 30 tháng 4 năm 1975.
+
+== pho
+@ be 0 0.3 cuoi reo; nu -1 0 cuoi vay; lai 1 0 cuoi vay
++ xe-tang 2.6 -1.8 -30 0.9; den -2 0
+* dan-reo 7 0 -1.4 4.6
+Người ra đường mỗi lúc một đông. Có người cười, có người khóc, người lạ cũng nắm tay nhau như người quen.
+be> Hết đánh nhau rồi hả chú?
+lai> Hết rồi cháu ơi, hòa bình rồi!
+? Mọi người vui vì điều gì nhất? | Hòa bình, không còn chiến tranh | Được nghỉ học | Trời hết mưa | Có hội chợ | Sau bao năm, tiếng súng đã im.
+
+== lang chieu
+@ bac 0.5 0 khoc dua; ba -0.45 0.1 khoc dua; be 1.35 0.3 ngac
++ xe-dap 2.3 -0.4 -40
+Vài tuần sau, có người đàn ông tóc đã bạc dừng trước ngõ. Bà Tư nhìn thật lâu rồi đánh rơi cả cây quạt.
+ba> Hai… Hai đó phải không con?
+bac> Má ơi, con về rồi đây!
+? Ai trở về nhà với bà Tư? | Người con trai xa cách hai mươi năm | Người bán hàng | Ông thầy đồ | Chú đưa thư | Rất nhiều gia đình được đoàn tụ sau ngày thống nhất.
+
+== song vang
+@ ba -1 0 vui; be 0 0.3 cuoi reo; chi 0.95 0 cuoi vay
++ co-sao 2 -0.7; dan-chim 0 -1.5
+Năm 1976, cả nước chung một tên: Cộng hòa Xã hội chủ nghĩa Việt Nam. Tàu Thống Nhất chạy suốt từ Bắc vào Nam. Bến Hải lại là một dòng sông hiền cho trẻ con tắm mát.
+be> Bà ơi, mai mình qua sông thăm quê ngoại nha!
+? Từ năm nào cả nước chung một tên như hôm nay? | Năm 1976 | Năm 1945 | Năm 1804 | Năm 1995 | Nước Cộng hòa Xã hội chủ nghĩa Việt Nam, đặt tên năm 1976.

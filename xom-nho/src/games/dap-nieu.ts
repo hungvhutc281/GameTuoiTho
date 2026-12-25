@@ -1,5 +1,5 @@
 // Đập niêu: nhìn vị trí niêu, bịt mắt, nghe bạn chỉ đường rồi vung gậy.
-import { sfx } from '../audio.ts';
+import { phat, sfx } from '../audio.ts';
 import { BI, HOA, INK, TEO, kid, type Ctx } from '../art/figures.ts';
 import { paintCourt, pot, potSign, shade } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
@@ -42,11 +42,11 @@ export function create(s: Stage): Game {
     phase = 'mo'; const early = t < walk; t = 0; swing = 1;
     const hit = early ? undefined : pots.find((p) => Math.abs(p.x - x) < half * 0.82);
     if (hit) {
-      hit.broken = true; sfx.smash(); s.shake(0.25); s.puff(hit.x, barY() + 20, 12, 7, '#b8653a'); navigator.vibrate?.(40);
-      if (hit.kind === 'keo') { got++; sfx.close(); s.puff(hit.x, barY() + 30, 10, 6, '#ffd23f'); s.float('Trúng niêu kẹo!', hit.x, barY() - 40, '#ffd23f', 30, 1.4); }
-      else { wet = 1; sfx.splash(); s.puff(hit.x, barY() + 30, 14, 6, '#4fa6d8'); s.float('Ướt như chuột!', hit.x, barY() - 40, '#a9dcff', 28, 1.4); }
+      hit.broken = true; phat('gay', { to: 0.6 }); sfx.smash(); s.shake(0.25); s.puff(hit.x, barY() + 20, 12, 7, '#b8653a'); navigator.vibrate?.(40);
+      if (hit.kind === 'keo') { got++; sfx.close(); sfx.reo(); s.puff(hit.x, barY() + 30, 10, 6, '#ffd23f'); s.float('Trúng niêu kẹo!', hit.x, barY() - 40, '#ffd23f', 30, 1.4); }
+      else { wet = 1; sfx.splash(); phat('cuoi', { to: 0.8, tre: 0.4 }); s.puff(hit.x, barY() + 30, 14, 6, '#4fa6d8'); s.float('Ướt như chuột!', hit.x, barY() - 40, '#a9dcff', 28, 1.4); }
     } else {
-      sticks--; sfx.whoosh(); sfx.miss(); s.lives(sticks);
+      sticks--; if (!phat('vut')) sfx.whoosh(); phat('oa', { to: 0.55, tre: 0.2 }); s.lives(sticks);
       s.float(early ? 'Vung gậy sớm quá!' : 'Đập trượt rồi!', s.w / 2, barY() - 40, '#ffb0a0', 28, 1.4);
       if (sticks <= 0) { over = true; s.finish(got, `${round - from} lần vung gậy`, 1.6); }
     }
@@ -153,7 +153,8 @@ export function create(s: Stage): Game {
 
 export const info: Info = {
   id: 'dap-nieu', stats: ['niêu'], lives: 3, lead: 'Bịt mắt mà tui đập trúng', unit: 'niêu',
-  goals: [6, 7, 7, 9], goalText: (n, l) => `Đập trúng ${n} niêu kẹo${['', ', Tèo hay chỉ bậy', ', bịt mắt đi rất lảo đảo', ', lảo đảo và ít thời gian'][l]}`,
+  luotGiay: 90,
+  goals: [5, 5, 6, 9], thu: 2, goalText: (n, l) => `Đập trúng ${n} niêu kẹo${['', ', Tèo hay chỉ bậy', ', bịt mắt đi rất lảo đảo', ', lảo đảo và ít thời gian'][l]}`,
   titles: ['Đập vào không khí', 'Trúng niêu có quà', 'Đập đâu trúng đó', 'Tai thính nhất hội', 'Bịt mắt như không'],
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

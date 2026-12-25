@@ -1,0 +1,77 @@
+loai: Chính sử và lời kể
+vai vinh = Lương Thế Vinh | be ao:#5a8a5a vien:#e8c98a dat
+vai trang = Trạng Lường | dai ao:#2f6fa8 vien:#f2c14a mu:quan rau
+vai ty = Bạn Tý | be ao:#e8a530 dat toc:ngan
+vai sen = Bạn Sen | be nu ao:#f3a9bd dat toc:bim
+vai thay = Thầy đồ | gia dai ao:#6a5a7a raubac mu:khan cam:sach
+vai vua = Vua Lê Thánh Tông | dai ao:#e0a93a vien:#c23a24 mu:vua
+vai su = Sứ giả | dai ao:#4a5a86 vien:#cfd6d6 mu:quan rau
+vai dan = Bác nông dân | ao:#7a5a48 mu:non dat
+
+== lang
+@ vinh -0.2 0.2 vui; ty 0.9 0.3 cuoi gio; sen -1.2 0.3 vui
++ buoi 1.8 0.5
+Hơn năm trăm năm trước, ở làng Cao Hương, Nam Định, có cậu bé Lương Thế Vinh. Cậu thông minh, học đâu nhớ đấy, nhưng cũng mê bơi lội, thả diều, đá bóng lắm.
+ty> Vinh ơi, ra bãi cỏ chơi bóng đi!
+? Lương Thế Vinh thích gì ngoài việc học? | Vui chơi cùng bạn | Ngủ cả ngày | Đi săn hổ | Đánh giặc | Cậu học giỏi mà chơi cũng giỏi.
+
+== dong
+@ ty -0.6 0.2 cuoi chay; vinh 0.5 0.1 vui chay; sen 1.35 -0.1 cuoi reo
++ rom 2.4 -0.8 0 0.8
+Ngày ấy làm gì có bóng da. Lũ trẻ hái quả bưởi non làm bóng, đá tới đá lui, cười vang cả bãi.
+sen> Sút đi! Sút đi!
+? Lũ trẻ lấy quả gì làm bóng? | Quả bưởi | Quả cam | Quả dưa hấu | Quả mít | Bưởi tròn, nhẹ, trẻ con hay lấy làm bóng.
+
+== dong am
+@ ty -0.8 0.1 lo chi; sen 0.9 0.1 lo; vinh 0.05 -0.3 nghi binh
++ ho-dat 0 0.7 0 1.2
+Bỗng quả bưởi lăn tọt xuống một cái hố hẹp và sâu. Thò tay không tới, lấy gậy khều thì bưởi lại càng lăn vào trong.
+ty> Thôi hỏng rồi! Tay ngắn quá, với không tới!
+? Vì sao không lấy được quả bưởi? | Hố hẹp và sâu | Bưởi quá to | Có rắn | Trời tối | Tay với không tới, gậy khều không được.
+
+== dong
+@ vinh -0.2 0.1 vui gio; ty 0.95 0.2 ngac; sen -1.2 0.2 ngac
++ ho-dat 0.4 0.85 0 1
+Vinh ngồi im nhìn cái hố, rồi bật dậy reo lên. Cậu bảo các bạn chạy ra bờ ao múc nước.
+vinh> Đừng khều nữa! Múc nước đổ vào hố đi các cậu!
+sen> Đổ nước để làm gì hả Vinh?
+? Vinh bảo các bạn làm gì? | Đổ nước vào hố | Lấp đất | Gọi người lớn | Hái quả khác | Cậu nghĩ ra cách nhờ nước đưa bưởi lên.
+
+== sa 1
+Nước dâng tới đâu, bưởi nổi lên tới đó, cuối cùng nổi lềnh bềnh ngay miệng hố. Cả bọn nhặt lên, phục lăn cậu bạn nhỏ.
+ty> Nó tự nổi lên kìa!
+? Vì sao quả bưởi nổi lên? | Bưởi nhẹ hơn nước | Bưởi biết bơi | Có cá đẩy | Có gió thổi | Vật nhẹ hơn nước thì nổi trên mặt nước.
+
+== nha dem
+@ vinh -0.55 0.2 vui viet ngoi; thay 0.8 0 vui
++ sach -0.3 0.8 0 0.9; den-dem 0.2 0.75 0 1.1
+Ban ngày chơi hết mình, tối đến Vinh ngồi vào bàn là học hết mình. Cái gì chưa hiểu cậu hỏi cho bằng được.
+thay> Học thì ra học, chơi thì ra chơi. Trò này sẽ giỏi!
+? Vinh học và chơi thế nào? | Lúc nào ra lúc ấy | Vừa học vừa ngủ | Chỉ chơi | Chỉ học | Khi học tập trung học, khi chơi vui hết mình.
+
+== cung vang
+@ vua -0.6 -0.1 vui dua; trang 0.65 0 vui chap
+* quan 6 0 -1.4 4
+Năm 1463, mới ngoài hai mươi tuổi, ông đỗ Trạng nguyên dưới thời vua Lê Thánh Tông.
+vua> Khanh giỏi văn mà còn giỏi cả tính toán!
+? Lương Thế Vinh đỗ Trạng nguyên năm nào? | Năm 1463 | Năm 1247 | Năm 1010 | Năm 1789 | Ông đỗ Trạng nguyên khoa thi năm 1463.
+
+== song
+@ trang -0.75 0.1 vui chi; su 0.85 0 ngac
++ thuyen 0.4 -2.6 90 1.3; voi -1.9 -1.2 40 0.8; da 1.8 0.4
+Lời kể rằng sứ giả thách ông cân một con voi. Ông cho voi xuống thuyền, vạch dấu mép nước, rồi dắt voi lên, xếp đá xuống cho tới đúng vạch ấy. Cân đá là biết voi nặng bao nhiêu.
+su> Không có cân nào to thế, mà ông vẫn cân được voi!
+? Ông dùng gì để biết voi nặng bao nhiêu? | Chiếc thuyền và đá | Cái cân nhỏ | Cây thước | Đếm bước chân | Thuyền chìm tới cùng một vạch thì đá nặng bằng voi.
+
+== cho
+@ trang -0.5 0 vui dua; dan 0.7 0.1 vui
++ sach 0 0.8 0 1.1; can 1.8 0.2
+Thấy dân buôn bán, đo ruộng hay nhầm lẫn, ông viết sách Đại thành toán pháp, dạy cộng trừ nhân chia, cách đo ruộng, cân thóc.
+dan> Nhờ sách này tôi đo ruộng không sai nữa!
+? Ông viết sách về môn gì cho dân dùng? | Toán | Nấu ăn | Đánh cờ | Vẽ tranh | Đại thành toán pháp là cuốn sách toán của ông.
+
+== lop
+@ sen 0 0.1 vui gio; ty -1 0.2 vui; vinh 1.05 0.2 vui
+Người dân yêu mến gọi ông là Trạng Lường, vì lường nghĩa là đo đếm. Bây giờ, mỗi lần thấy vật gì nổi trên nước, bé hãy nhớ chuyện quả bưởi nhé.
+sen> Tớ cũng muốn học toán giỏi như Trạng Lường!
+? Vì sao dân gọi ông là Trạng Lường? | Vì ông giỏi đo lường, tính toán | Vì ông thích ăn lươn | Vì ông cao lớn | Vì ông lười | Lường là đo lường.

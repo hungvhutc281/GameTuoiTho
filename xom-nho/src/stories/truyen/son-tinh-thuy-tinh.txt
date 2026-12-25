@@ -1,0 +1,82 @@
+loai: Truyền thuyết
+nguon: Wikipedia: Sơn Tinh, Thủy Tinh | https://en.wikipedia.org/wiki/S%C6%A1n_Tinh_%E2%80%93_Th%E1%BB%A7y_Tinh
+vai vua = Vua Hùng | gia dai ao:#d99a2e vien:#c23a24 mu:long raubac choang:#c23a24
+vai mi = Mị Nương | nu dai ao:#fbe3ea vien:#e0567a toc:xoa mu:hoa
+vai son = Sơn Tinh | dai ao:#5a8a3c vien:#f2c14a toc:cu choang:#7a5a34 cam:gay
+vai thuy = Thủy Tinh | dai ao:#2f6fa8 vien:#9fe0ea toc:xoa da:#bcd8d2 choang:#1f8f9a mu:sung
+vai lac = Lạc hầu | dai ao:#6a4f8a vien:#f2c14a mu:long rau
+vai dan = Bác nông dân | ao:#7a5a48 mu:non dat
+vai be = Bé Tí | be ao:#e8a530 dat
+
+== cung
+@ vua -0.7 -0.1 vui; mi 0.7 0 vui chap
+Vua Hùng thứ mười tám có một người con gái tên là Mị Nương, người đẹp như hoa, tính nết hiền dịu. Vua yêu con lắm, muốn kén cho con một người chồng thật xứng đáng.
+vua> Con gái ta phải lấy người vừa tài giỏi vừa tốt bụng.
+? Mị Nương là con của ai? | Vua Hùng thứ mười tám | An Dương Vương | Lạc Long Quân | Lang Liêu | Nàng là con gái vua Hùng thứ mười tám.
+
+== dinh
+@ son -1 0 vui; thuy 1 0 quyet chong; vua 0 -0.7 ngac
+* dan 6 0 -1.7 4.4
+Một hôm có hai chàng trai cùng đến cầu hôn. Một người từ núi Tản Viên, gọi là Sơn Tinh. Một người từ miền nước thẳm, gọi là Thủy Tinh.
+son> Con ở núi Tản Viên, xin ra mắt đức vua.
+thuy> Còn ta là chúa miền biển cả!
+? Sơn Tinh từ đâu đến? | Núi Tản Viên | Biển Đông | Sông Hồng | Đảo xa | Sơn Tinh là thần núi Tản Viên, tức núi Ba Vì.
+
+== nui
+@ son 0 0 quyet gio
++ da -1.4 0.3 0 1.2; cay 1.7 -0.6 0 1.2; cay -1.8 -1 0 1; tre 2.3 -1.4
+Sơn Tinh trổ tài trước. Chàng vẫy tay về phía đông, phía đông nổi cồn bãi. Vẫy tay về phía tây, phía tây mọc lên từng dãy núi đồi.
+son> Mọc lên nào, núi ơi!
+? Sơn Tinh có tài gì? | Làm mọc lên núi đồi | Gọi mưa gió | Thổi ra lửa | Hóa thành cá | Vẫy tay về đâu là cồn bãi, núi đồi mọc lên ở đó.
+
+== bien mua
+@ thuy 0 0 quyet reo
++ song-dang 0 -2
+Thủy Tinh cũng chẳng kém. Chàng gọi gió, gió đến. Chàng hô mưa, mưa về. Sóng biển nghe tiếng chàng cuộn cao ngang mái nhà.
+thuy> Gió đâu! Mưa đâu! Sóng đâu!
+? Thủy Tinh có tài gì? | Hô mưa gọi gió | Dời núi | Trồng dưa | Đúc trống đồng | Thủy Tinh là thần nước, gọi được mưa gió và sóng lớn.
+
+== cung
+@ vua -0.6 -0.2 nghi lo; lac 0.75 0 vui chi
+Cả hai đều tài, vua Hùng không biết chọn ai. Bàn với các Lạc hầu xong, vua nghĩ ra cách thách sính lễ.
+vua> Ngày mai, ai mang lễ vật tới trước, ta gả con cho.
+lac> Voi chín ngà, gà chín cựa, ngựa chín hồng mao, mỗi thứ một đôi!
+? Vua Hùng thách lễ vật gì? | Voi chín ngà, gà chín cựa, ngựa chín hồng mao | Một trăm thỏi vàng | Trống đồng và nỏ thần | Ngọc trai và san hô | Đó đều là sản vật của rừng núi nên Sơn Tinh có lợi hơn.
+
+== lang som xa
+@ son -0.2 0.5 vui; mi 0.95 0.4 cuoi
++ voi-chin-nga -1.9 -1 35 0.95; ngua-chin-bom 1.9 -0.9 -35 0.95; ga-chin-cua -1.15 0.7 30 0.9
+Tờ mờ sáng hôm sau, Sơn Tinh đã mang đủ voi, gà, ngựa đến trước cửa thành. Chàng được rước Mị Nương về núi Tản.
+son> Thưa vua, lễ vật con mang đủ rồi ạ!
+? Ai mang lễ vật đến trước? | Sơn Tinh | Thủy Tinh | Lang Liêu | Cả hai cùng lúc | Sơn Tinh đến từ tờ mờ sáng nên được cưới Mị Nương.
+
+== song am
+@ thuy 0 0 gian chong
++ song-dang 0.4 -2.6
+Thủy Tinh đến sau, không lấy được vợ thì đùng đùng nổi giận. Thần đem quân đuổi theo, quyết cướp lại Mị Nương.
+thuy> Ta chỉ chậm có một chút! Ta không chịu!
+? Vì sao Thủy Tinh nổi giận? | Đến sau nên không cưới được Mị Nương | Bị mất voi | Bị vua mắng | Bị lạc đường về | Thần đến muộn, thấy Sơn Tinh đã rước dâu thì tức giận.
+
+== dong mua
+@ dan -0.6 0 lo che; be 0.6 0.2 khoc
++ song-dang 0 -2.2
+Thủy Tinh hô mưa gọi gió làm thành dông bão, dâng nước sông lên cuồn cuộn. Nước ngập ruộng đồng, ngập nhà cửa, dâng lên lưng đồi sườn núi.
+be> Nước ngập hết ruộng nhà mình rồi bác ơi!
+dan> Mau lên đồi cao, cháu!
+? Thủy Tinh đánh Sơn Tinh bằng cách nào? | Dâng nước, làm dông bão | Đốt rừng | Ném đá | Thả hổ | Thần nước dâng nước lên ngập cả ruộng đồng, nhà cửa.
+
+== dinhnui
+@ son -0.5 0 quyet danh; dan 0.85 0.1 quyet keo
++ da -1.5 0.3 0 1.1; da 1.7 0.4 40 0.9; tuong-dat 0 -1.2
+Sơn Tinh không hề nao núng. Nước dâng cao bao nhiêu, chàng cho đồi núi cao lên bấy nhiêu, cùng dân đắp lũy ngăn dòng nước.
+son> Nước lên một thước, núi lên một trượng!
+dan> Cả làng cùng đắp đê nào!
+? Khi nước dâng, Sơn Tinh làm gì? | Nâng đồi núi cao lên, đắp lũy ngăn nước | Lên thuyền bỏ đi | Xin hàng | Uống cạn nước | Nước cao bao nhiêu, núi cao bấy nhiêu.
+
+== dong chieu
+@ dan -0.6 0 vui chi; be 0.55 0.2 vui
++ dan-chim 0 -1.6
+Đánh nhau ròng rã mấy tháng, Thủy Tinh kiệt sức đành rút quân. Nhưng năm nào thần cũng nhớ chuyện cũ mà dâng nước, nên nước ta năm nào cũng có mùa mưa lũ, và người dân luôn chăm đắp đê.
+be> Bác ơi, thế năm nào Sơn Tinh cũng thắng ạ?
+dan> Ừ, vì năm nào dân mình cũng cùng nhau giữ đê!
+? Truyện giải thích hiện tượng gì? | Mưa lũ hằng năm | Trăng tròn trăng khuyết | Động đất | Cầu vồng | Người xưa kể chuyện này để giải thích mùa lũ và nhắc nhau đắp đê.

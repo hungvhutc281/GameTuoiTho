@@ -208,3 +208,25 @@ export function mat(c: Ctx, x: number, y: number, w: number, h: number) {
   for (const [o, lw, col] of [[9, 7, '#c23a24'], [19, 3, '#1f6f66']] as const) { c.strokeStyle = col; c.lineWidth = lw; c.strokeRect(x + o, y + o, w - o * 2, h - o * 2); }
   c.restore();
 }
+
+/** Con dê, bàn chân đặt tại (x, y). `chay` là nhịp chân, 0 khi đứng yên. */
+export function goat(c: Ctx, x: number, y: number, h: number, dir: number, chay = 0, col = '#fffaf0') {
+  const s = h / 100;
+  c.save(); c.translate(x, y); c.scale(s * dir, s); c.lineJoin = c.lineCap = 'round';
+  for (const [px, k] of [[-26, 0], [-14, Math.PI], [14, Math.PI], [24, 0]] as const) {
+    const d = chay ? Math.sin(chay + k) * 9 : 0;
+    for (const [m, lw] of [[INK, 9], [col, 5]] as const) { c.strokeStyle = m; c.lineWidth = lw; c.beginPath(); c.moveTo(px, -30); c.lineTo(px + d, -4); c.stroke(); }
+  }
+  c.strokeStyle = INK; c.lineWidth = 3; c.fillStyle = col;
+  c.beginPath(); c.moveTo(-36, -52); c.lineTo(-46, -66); c.lineTo(-32, -60); c.fill(); c.stroke();
+  c.beginPath(); c.ellipse(0, -44, 38, 20, 0, 0, TAU); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(22, -52); c.lineTo(34, -80); c.lineTo(48, -72); c.lineTo(38, -40); c.fill(); c.stroke();
+  c.strokeStyle = '#8a6b45'; c.lineWidth = 5; c.beginPath(); c.moveTo(38, -88); c.quadraticCurveTo(30, -108, 16, -106); c.moveTo(44, -88); c.quadraticCurveTo(40, -112, 26, -116); c.stroke();
+  c.strokeStyle = INK; c.lineWidth = 3;
+  c.beginPath(); c.ellipse(28, -80, 11, 5, 0.5, 0, TAU); c.fill(); c.stroke();
+  c.beginPath(); c.ellipse(48, -78, 17, 12, 0.35, 0, TAU); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(52, -67); c.lineTo(55, -52); c.lineTo(61, -68); c.fill(); c.stroke();
+  c.fillStyle = INK; c.beginPath(); c.arc(47, -82, 2.6, 0, TAU); c.fill();
+  c.fillStyle = '#f6c343'; c.beginPath(); c.arc(34, -48, 6, 0, TAU); c.fill(); c.stroke();
+  c.restore();
+}

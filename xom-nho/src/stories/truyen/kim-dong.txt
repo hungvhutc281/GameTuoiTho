@@ -1,0 +1,84 @@
+loai: Tư liệu và lời kể
+nguon: Người Quan Sát: Liệt sĩ Kim Đồng | https://nguoiquansat.vn/liet-si-hy-sinh-nam-14-tuoi-tung-truc-tiep-dan-duong-bao-ve-lanh-tu-nguyen-ai-quoc-duoc-truy-tang-anh-hung-luc-luong-vu-trang-nhan-dan-sau-54-nam-304995.html
+nguon: Wikipedia: Kim Đồng | https://en.wikipedia.org/wiki/Kim_%C4%90%E1%BB%93ng
+vai dong = Kim Đồng | tre h:0.94 ao:#2c3f6a vien:#5aa5d6 quan:#2c3352 dat toc:ngan
+vai me = Mẹ Dền | nu dai ao:#2c3352 vien:#5aa5d6 mu:van
+vai anh = Anh cán bộ | ao:#5a6a7a vien:#e8d9b0 mu:khan
+vai ong = Ông Ké | gia dai ao:#2c3352 vien:#5aa5d6 mu:khan mau:#2b2f4a raubac cam:gay
+vai cao = Bạn Cao Sơn | be ao:#4f6d7a dat toc:ngan
+vai thuy = Bạn Thủy Tiên | be nu ao:#7a5ba6 dat toc:bim
+vai linh = Lính gác | ao:#c9b78a quan:#b5a272 mu:coi mau:#e9dcb4 rau
+vai be = Bé quàng khăn đỏ | be nu ao:#fffdf6 quan:#2c3f6a khan:#d8262a toc:bim
+
+== nui som
+@ dong -0.5 0.2 vui; me 0.7 0 vui
++ nha-san 0.2 -2 0 0.9; trau -2.2 -0.7 40 0.9
+Ở bản Nà Mạ, Cao Bằng, gần biên giới, có cậu bé người Nùng tên là Nông Văn Dền. Nhà nghèo, cha mất sớm, cậu chăn trâu, kiếm củi giúp mẹ.
+dong> Mẹ ơi, con thả trâu lên đồi đây!
+? Tên thật của Kim Đồng là gì? | Nông Văn Dền | Nguyễn Hiền | Lê Thận | Đinh Bộ Lĩnh | Kim Đồng là bí danh của Nông Văn Dền.
+
+== lang am
+@ linh 0.6 0 gian chi; me -0.6 0.1 buon; dong -1.4 0.3 gian
++ bao-gao 1.7 0.4
+* linh-tay 3 1 -1.3 2
+Khi ấy nước ta bị Pháp rồi Nhật chiếm đóng. Dân bản đói khổ, lính đến vơ vét từng bao ngô.
+dong> Sao họ lại lấy hết ngô của nhà mình hả mẹ?
+? Dân bản lúc ấy sống thế nào? | Đói khổ, bị vơ vét | Giàu có | Ở nhà lầu | Đi du lịch | Giặc chiếm đóng, dân thiếu cả ngô khoai.
+
+== rung
+@ anh -0.65 0 vui dua; dong 0.55 0.1 vui
+Có anh cán bộ Việt Minh về bản. Anh dạy cậu học chữ, kể cho cậu nghe chuyện nước nhà rồi hỏi cậu có muốn giúp cách mạng không.
+anh> Việc này khó và phải giữ bí mật. Em làm được không?
+dong(quyet)> Em làm được!
+? Anh cán bộ dạy cậu điều gì? | Học chữ và lòng yêu nước | Đánh cờ | Nấu ăn | Lái xe | Từ đó cậu đi theo cách mạng.
+
+== hang
+@ dong -0.1 0 vui gio; cao -1.05 0.2 vui gio; thuy 0.9 0.2 vui gio
++ den-dem 0 0.8 0 1.2
+Ngày 15 tháng 5 năm 1941, năm bạn nhỏ họp lại, lập ra Đội Nhi đồng Cứu quốc. Ai cũng có bí danh. Dền là Kim Đồng, được bầu làm đội trưởng. Ngày ấy nay là ngày thành lập Đội Thiếu niên Tiền phong.
+dong> Từ nay chúng mình là một đội!
+? Đội được thành lập ngày nào? | 15 tháng 5 năm 1941 | 2 tháng 9 năm 1945 | 30 tháng 4 năm 1975 | 1 tháng 6 năm 1990 | Kim Đồng là đội trưởng đầu tiên.
+
+== nui
+@ dong 0 0.1 vui
++ trau -1.6 -0.4 50; da 1.6 0.2; dan-chim 0 -1.6
+Nhiệm vụ của Kim Đồng là chuyển thư và canh gác. Thư giấu trong gấu áo, trong túi thóc. Gặp lính, cậu giả vờ đi thả trâu, huýt sáo như không.
+dong> Trâu ơi, ta đi chơi nào! Thư ở trong gấu áo rồi, không ai biết đâu.
+? Kim Đồng làm nhiệm vụ gì? | Chuyển thư, canh gác | Đánh trống trường | Nấu cơm | Đóng thuyền | Cậu làm giao liên cho cán bộ cách mạng.
+
+== nui
+@ ong 0.4 0 vui; dong -0.6 0.2 vui chi; linh 1.7 -0.3 nghi
++ da -1.8 0.2 0 1
+Có lần Kim Đồng dẫn đường cho cán bộ cải trang làm ông Ké đi cào cỏ lúa. Đang đi thì gặp lính. Cậu bình tĩnh, nói năng tự nhiên như đi với thầy cúng.
+linh> Bé con đi đâu sớm thế?
+dong> Cháu đón thầy mo về cúng cho mẹ ạ. Già ơi, ta đi thôi!
+? Gặp lính, Kim Đồng nói mình đi đâu? | Đón thầy mo về cúng | Đi học | Đi chợ | Đi câu cá | Cậu nhanh trí nói dối giặc để bảo vệ cán bộ.
+
+== hang dem
+@ anh -0.7 0 vui chap; dong 0.5 0.1 vui
++ lua-trai 0 0.8 0 0.7; ban 1.7 -0.4 0 0.7
+Gần đó là hang Pác Bó, nơi Bác Hồ trở về nước năm 1941 và sống giữa núi rừng để lãnh đạo cách mạng. Những bạn nhỏ như Kim Đồng ngày ngày canh cho các cuộc họp được an toàn.
+anh> Có các em canh gác, các bác yên tâm lắm.
+? Bác Hồ về nước năm 1941 ở nơi nào? | Pác Bó, Cao Bằng | Huế | Hội An | Cần Thơ | Hang Pác Bó nằm ở xã Trường Hà, quê của Kim Đồng.
+
+== nui som
+@ dong 0 0.1 ngac nghi
++ da 1.2 0.4; cay -1.6 -0.6
+* linh-tay 5 1.6 -2 2.6
+Sáng sớm ngày 15 tháng 2 năm 1943, cán bộ đang họp trong bản. Kim Đồng đi ra suối thì phát hiện lính đang bí mật kéo tới bao vây.
+dong> Không được rồi! Phải báo cho các anh ngay!
+? Kim Đồng phát hiện ra điều gì? | Lính kéo đến vây cuộc họp | Trời sắp mưa | Trâu đi lạc | Có hội làng | Giặc định bất ngờ bắt các cán bộ.
+
+== song am
+@ dong 0 0.1 quyet chay q:70
++ da -1.5 0.3; dan-chim 0 -1.4
+Cậu chạy vụt qua suối để giặc nổ súng. Nghe tiếng súng, cán bộ kịp rút lên núi an toàn. Còn Kim Đồng ngã xuống bên suối Lê-nin, khi mới mười bốn tuổi.
+dong> Các anh ơi, có giặc!
+? Vì sao Kim Đồng chạy qua suối? | Để giặc nổ súng, báo động cho cán bộ | Để đi tắm | Để đuổi cá | Vì sợ quá | Cậu hy sinh để cứu các cán bộ.
+
+== lop vang
+@ be -0.4 0.2 vui gio; cao 0.7 0.2 vui
++ co-sao 1.9 -0.8 0 0.9; hoa-dao -1.8 -0.4 0 0.8
+Năm 1997, Kim Đồng được truy tặng danh hiệu Anh hùng Lực lượng vũ trang nhân dân. Tên cậu được đặt cho nhà xuất bản sách thiếu nhi, cho trường học, công viên khắp cả nước.
+be> Sách truyện của em có in tên anh Kim Đồng đấy!
+? Tên Kim Đồng được đặt cho nơi nào? | Nhà xuất bản sách thiếu nhi | Một hãng tàu | Một con sông | Một loại bánh | Nhà xuất bản Kim Đồng chuyên làm sách cho các bé.

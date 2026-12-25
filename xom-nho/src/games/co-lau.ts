@@ -1,5 +1,5 @@
 // Cờ lau tập trận: vẽ đường cho ba bạn đi cướp cờ, ai bị chạm thì ngồi chờ đồng đội cứu.
-import { sfx } from '../audio.ts';
+import { chanChay, phat, sfx } from '../audio.ts';
 import { INK, kid, type Ctx, type KidLook } from '../art/figures.ts';
 import { paintCourt, reed, shade } from '../art/props.ts';
 import { seeded } from '../art/scenery.ts';
@@ -18,8 +18,9 @@ export function create(s: Stage): Game {
   const mates: Mate[] = OURS.map((_, i) => ({ x: s.w * (0.22 + i * 0.28), y: s.h * 0.92, path: [], sat: false, stride: 0, moving: false, up: false }));
   let guards: Guard[] = [], bushes: (P & { r: number })[] = [];
   let flags = 0, lives = 3, round = [0, 0, 0, 1][s.level] ?? 0, left = 45, carrier = -1, picked = -1, over = false, wait = 0, clock = 0, drew = false, score = 0;
-  const edge = [0, 0, 3, 1.15][s.level] ?? 0; // đội xanh nhanh chân, tinh mắt hơn ngần này trận
+  const edge = [-1, -0.5, 2, 1.15][s.level] ?? 0; // đội xanh nhanh chân, tinh mắt hơn ngần này trận
   let bushArt: HTMLCanvasElement;
+  const chan = chanChay(0.2);
 
   const setup = (fresh: boolean) => {
     if (fresh) {
@@ -58,9 +59,10 @@ export function create(s: Stage): Game {
       m.moving = false;
       if (m.sat) { m.path.length = 0; return; }
       if (m.path.length && go(m, m.path[0], (i === carrier ? 104 : 118) * u, dt)) m.path.shift();
-      for (const o of mates) if (o.sat && dist(o, m) < 27 * u) { o.sat = false; score += 5; sfx.clap(); s.float('Cứu bạn!', o.x, o.y - 50 * u, '#b9f07c', 24); }
-      if (carrier < 0 && dist(m, flagHome) < 27 * u) { carrier = i; sfx.pickup(); sfx.drum(0.8); s.float('Lấy được cờ! Về thôi!', s.w / 2, s.h * 0.5, '#ffd23f', 25, 1.4); }
+      for (const o of mates) if (o.sat && dist(o, m) < 27 * u) { o.sat = false; score += 5; sfx.reo(); s.float('Cứu bạn!', o.x, o.y - 50 * u, '#b9f07c', 24); }
+      if (carrier < 0 && dist(m, flagHome) < 27 * u) { carrier = i; sfx.pickup(); sfx.drum(0.8); phat('co', { to: 0.7 }); s.float('Lấy được cờ! Về thôi!', s.w / 2, s.h * 0.5, '#ffd23f', 25, 1.4); }
     });
+    chan(dt, mates.some((m) => m.moving));
     const speed = Math.min(126, 72 + (round + edge) * 5) * u, sight = Math.min(116, 62 + (round + edge) * 6) * u;
     for (const g of guards) {
       g.t += dt;
@@ -88,7 +90,7 @@ export function create(s: Stage): Game {
     if (carrier >= 0 && mates[carrier].y > base) {
       const safe = mates.filter((m) => !m.sat).length;
       flags++; score += 50 + safe * 10; carrier = 9; wait = 1.7; // 9: thắng trận, sang trận mới
-      sfx.close(); sfx.clap(); s.float(safe === 3 ? 'Thắng! Về đủ cả đội' : 'Thắng trận!', s.w / 2, s.h * 0.5, '#ffd23f', 30, 1.6);
+      sfx.close(); sfx.clap(); sfx.reo(); s.float(safe === 3 ? 'Thắng! Về đủ cả đội' : 'Thắng trận!', s.w / 2, s.h * 0.5, '#ffd23f', 30, 1.6);
     } else if (mates.every((m) => m.sat)) lose('Cả đội bị bắt!');
     else if (left <= 0) lose('Hết giờ!');
     s.stat(0, flags); s.stat(1, Math.max(0, Math.ceil(left)));
@@ -153,7 +155,8 @@ export function create(s: Stage): Game {
 
 export const info: Info = {
   id: 'co-lau', stats: ['cờ', 'giây'], lives: 3, lead: 'Đội tui cướp được', unit: 'lá cờ',
-  goals: [2, 3, 3, 3], goalText: (n, l) => `Cướp ${n} lá cờ${['', '', ', đội xanh nhanh chân', ', đội xanh vừa đông vừa nhanh'][l]}`,
+  luotGiay: 90,
+  goals: [2, 2, 3, 3], thu: 1, goalText: (n, l) => `Cướp ${n} lá cờ${['', '', ', đội xanh nhanh chân', ', đội xanh vừa đông vừa nhanh'][l]}`,
   titles: ['Quân còn non', 'Cướp được cờ rồi', 'Chỉ huy có mưu', 'Tướng nhí Hoa Lư', 'Thủ lĩnh cờ lau'],
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

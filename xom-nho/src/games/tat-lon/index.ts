@@ -50,7 +50,7 @@ export function create(s: Stage): Game {
       case 'run': if (game.runner.on) view.float('Coi chừng gà!', 0, 2.4, game.runner.z, '#ffb0a0', 20, 1.4); break;
       case 'pickup': sfx.pickup(); view.float('Về lẹ!', bi.x, 2.6, bi.z, '#fff', 24, 0.8); break;
       case 'home':
-        if (e.close) { sfx.close(); view.float(`Hú hồn! +${e.points}`, 0, 1.9, 0.6, '#ffd23f', 30, 1.2); } else sfx.home();
+        if (e.close) { sfx.close(); sfx.reo(); view.float(`Hú hồn! +${e.points}`, 0, 1.9, 0.6, '#ffd23f', 30, 1.2); } else sfx.home();
         view.say(pick(LINES.home), 1.3);
         break;
       case 'miss':
@@ -128,7 +128,8 @@ export function create(s: Stage): Game {
 
 export const info: Info = {
   id: 'tat-lon', stats: ['lon', 'điểm'], lives: 3, lead: 'Tui tạt trúng', unit: 'lon',
-  goals: [8, 12, 12, 14], goalText: (n, l) => `Tạt trúng ${n} lon${['', '', ', tay rung hơn, Tèo đuổi gấp', ', tay rung mạnh, Tèo đuổi sát'][l]}`,
+  luotGiay: 90,
+  goals: [5, 9, 10, 14], thu: 2, goalText: (n, l) => `Tạt trúng ${n} lon${['', '', ', tay rung hơn, Tèo đuổi gấp', ', tay rung mạnh, Tèo đuổi sát'][l]}`,
   titles: ['Lính mới xóm Tèo', 'Dân tạt lon', 'Tay ném có nghề', 'Cao thủ sân đình', 'Vua tạt lon của xóm'],
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

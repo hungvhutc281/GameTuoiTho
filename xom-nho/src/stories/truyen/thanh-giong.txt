@@ -1,0 +1,82 @@
+loai: Truyền thuyết
+nguon: Wikipedia tiếng Việt: Hội Gióng | https://vi.wikipedia.org/wiki/H%E1%BB%99i_Gi%C3%B3ng
+vai giong = Gióng | be ao:#e8a530 quan:#6b4a34 dat
+vai lon = Thánh Gióng | giap ao:#c8922e vien:#8d979d mu:giap mau:#8d979d h:1.12
+vai roi = Thánh Gióng | giap ao:#c8922e vien:#8d979d mu:giap mau:#8d979d cam:roi h:1.12
+vai me = Mẹ Gióng | nu dai ao:#8a5a4a vien:#c98f4a mu:van
+vai su = Sứ giả | dai ao:#2f6fa8 vien:#f2c14a mu:quan
+vai tho = Bác thợ rèn | ao:#6b4a3a quan:#3a2f2a cam:bua rau
+vai ong = Ông lão trong làng | gia dai ao:#7a6a4a raubac cam:gay
+vai be = Bé trong làng | be nu ao:#e0567a dat toc:bim
+
+== lang som
+@ me 0 0.1 ngac cui
+* dan 3 -2.2 -1.6 1.6
+Đời Hùng Vương thứ sáu, ở làng Phù Đổng có hai vợ chồng già hiền lành mà chưa có con. Một sáng ra đồng, bà thấy một dấu chân to lạ thường, bèn ướm thử bàn chân mình vào.
+me> Ôi, chân ai mà to thế này? Bằng mấy bàn chân mình cộng lại!
+? Mẹ Gióng đã ướm chân vào đâu? | Dấu chân to lạ thường | Chiếc giày vàng | Phiến đá thần | Dòng suối | Bà ướm thử dấu chân khổng lồ ngoài đồng, về sau sinh ra Gióng.
+
+== nha
+@ me 0.75 0.1 lo dua; giong -0.35 0.1 binh ngoi
++ noi-tre -1.5 -0.9 0 1.1; ban 1.9 -0.9 0 0.8
+Bà sinh được một cậu bé kháu khỉnh, đặt tên là Gióng. Lạ thay, lên ba tuổi rồi mà Gióng vẫn không nói, không cười, đặt đâu ngồi đấy.
+me> Gióng ơi, con gọi mẹ một tiếng cho mẹ vui nào.
+? Lên ba tuổi, Gióng có điều gì lạ? | Không nói, không cười | Biết cưỡi ngựa | Biết bơi | Biết đọc sách | Cậu bé ba tuổi vẫn chưa nói chưa cười, đặt đâu ngồi đấy.
+
+== lang am
+@ su 0 0.1 lo gio
++ ngua -1.5 -0.4 40; chieng 1.5 -0.3
+* dan 6 0 -1.4 4.6
+Bấy giờ giặc Ân kéo sang xâm lược, thế giặc rất mạnh. Vua Hùng lo lắng, sai sứ giả đi khắp nơi rao tìm người tài giỏi cứu nước.
+su> Loa loa loa! Ai có tài đánh giặc, xin ra giúp nước!
+? Sứ giả đi rao để làm gì? | Tìm người tài đánh giặc | Bán ngựa | Mở hội làng | Tìm trẻ lạc | Vua cần người tài giỏi đứng ra cứu nước.
+
+== nha
+@ giong -0.2 0.2 quyet chong; me -1.2 0 ngac; su 1.1 0 ngac
+Nghe tiếng rao, Gióng bỗng cất tiếng nói đầu tiên, nhờ mẹ mời sứ giả vào nhà.
+giong> Ông về tâu vua sắm cho ta ngựa sắt, roi sắt, áo giáp sắt. Ta sẽ phá tan lũ giặc này!
+su(vui)> Ta sẽ về tâu ngay với đức vua!
+? Câu nói đầu tiên của Gióng là để làm gì? | Xin đi đánh giặc | Xin ăn cơm | Đòi đi chơi | Gọi bạn | Tiếng nói đầu tiên của Gióng là xin đi đánh giặc cứu nước.
+
+== san
+@ giong 0 0.2 cuoi dua; ong -1.05 0 vui; be 0.95 0.3 vui om
++ gao -0.5 0.85 0 0.9; noi 1.75 -0.2 0 1
+* dan 5 0 -1.2 4
+Từ hôm ấy, Gióng lớn nhanh như thổi. Cơm ăn mấy cũng không no, áo vừa mặc xong đã chật. Bà con cả làng vui lòng góp gạo nuôi cậu.
+giong> Con ăn hết nồi này rồi, còn cơm nữa không ạ?
+ong> Còn! Cả làng góp gạo cho con đây!
+? Ai góp gạo nuôi Gióng? | Bà con cả làng | Chỉ mẹ Gióng | Giặc Ân | Lái buôn | Sức mạnh của Gióng là do cả làng góp lại.
+
+== lo
+@ tho -0.4 0.1 quyet danh; su 0.95 0 vui
++ ngua-sat 1.9 -0.9 -40
+Ở kinh đô, các bác thợ rèn làm việc ngày đêm. Lò lửa đỏ rực, tiếng búa vang rền, đúc nên ngựa sắt, roi sắt và áo giáp sắt.
+tho> Thêm than vào! Ngựa này phải chạy được qua lửa!
+? Ngựa của Gióng làm bằng gì? | Sắt | Gỗ | Đất nung | Vàng | Vua cho thợ rèn đúc ngựa sắt theo lời Gióng.
+
+== lang
+@ lon 0.2 0 quyet reo; me -1.05 0.1 ngac; be 1.2 0.3 cuoi reo
++ ngua-sat 2 -1 -30 1.15
+Giặc đã đến chân núi Trâu. Vừa lúc ngựa sắt tới, Gióng vươn vai một cái, bỗng biến thành tráng sĩ cao lớn, oai phong lẫm liệt.
+be> Ôi! Anh Gióng cao bằng cái cổng làng rồi!
+lon> Con đi đánh giặc đây, mẹ ở nhà giữ sức khỏe!
+? Gióng vươn vai thì biến thành gì? | Tráng sĩ | Con rồng | Cây tre | Ông tiên | Cậu bé ba tuổi vươn vai hóa thành tráng sĩ.
+
+== tran
+@ roi -0.3 0.2 quyet danh cuoi:ngua mau:#7a8590
+* giac 6 1.4 -1.6 3 180
++ lua 0.95 1 0 0.6 y:1.2; khoi 2.2 -1 0 1
+Tráng sĩ nhảy lên mình ngựa. Ngựa sắt hí vang, phun lửa, phi thẳng ra trận. Roi sắt vung lên, giặc chạy tan tác.
+roi> Phi lên, ngựa sắt ơi!
+? Ngựa sắt có gì đặc biệt? | Biết phun lửa | Biết bơi | Biết nói | Có cánh chim | Ngựa sắt phun lửa vào quân giặc.
+
+== sa 1
+Đang đánh thì roi sắt gãy. Gióng liền nhổ những cụm tre bên đường quật vào giặc. Giặc tan. Người ta kể tre đằng ngà có màu vàng óng là vì bị ngựa phun lửa táp phải.
+? Khi roi sắt gãy, Gióng dùng gì đánh giặc? | Tre bên đường | Cây cau | Hòn đá | Mái chèo | Gióng nhổ tre bên đường làm vũ khí.
+
+== dinhnui vang
+@ lon 0 0 vui gio cuoi:ngua mau:#7a8590 y:0.55
++ dan-chim 0 -2
+Đuổi giặc đến chân núi Sóc, Gióng lên đỉnh núi, cởi áo giáp để lại rồi cả người lẫn ngựa từ từ bay về trời. Dân lập đền thờ ở quê nhà, hằng năm mở hội Gióng, năm 2010 được UNESCO ghi danh.
+lon> Đất nước yên rồi, ta về trời đây!
+? Đánh giặc xong, Gióng làm gì? | Bay về trời | Lên làm vua | Về quê đi cày | Đi buôn | Gióng không nhận thưởng, cởi giáp để lại rồi bay về trời.

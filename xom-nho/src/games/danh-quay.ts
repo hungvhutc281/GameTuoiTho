@@ -1,5 +1,5 @@
 // Đánh quay: giật dây cho quay đứng, lái trong vòng, nhặt roi để quay thêm sức.
-import { sfx } from '../audio.ts';
+import { ngan, phat, sfx } from '../audio.ts';
 import { INK } from '../art/figures.ts';
 import { TOP_COLORS, paintCourt, shade, top, whip } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
@@ -11,9 +11,10 @@ export function create(s: Stage): Game {
   const make = (): Spin => ({ on: false, x: 0, y: 0, vx: 0, vy: 0, e: 0, a: 0, col: 0, out: 0, think: 0, tx: 0, ty: 0 });
   const me = make(), foes = [make(), make(), make()];
   const joy = new Joy();
-  const late = [0, 10, 25, 30][s.level] ?? 0; // mức khó: vào ván như đã quay được một lúc
+  const late = [0, 5, 25, 30][s.level] ?? 0; // mức khó: vào ván như đã quay được một lúc
   const whips = [{ on: false, x: 0, y: 0, t: 0 }, { on: false, x: 0, y: 0, t: 0 }];
-  let time = 0, downed = 0, over = false, ready = false, clock = 0, swipeX = 0, swipeY = 0, swipeT = 0, nextWhip = 3, nextFoe = 7, safe = 0, hum = 0;
+  let time = 0, downed = 0, over = false, ready = false, clock = 0, swipeX = 0, swipeY = 0, swipeT = 0, nextWhip = 3, nextFoe = 7, safe = 0;
+  const ren = ngan('quay');
   const C = () => ({ x: s.w / 2, y: s.h * 0.56, r: Math.min(s.w * 0.45, s.h * 0.3) });
   const K = 0.62; // vòng tròn trên đất nhìn nghiêng nên dẹt lại
   const size = () => s.w * 0.15;
@@ -21,7 +22,7 @@ export function create(s: Stage): Game {
 
   const start = (power: number) => {
     ready = true; me.on = true; me.e = 62 + power * 38; me.x = C().x; me.y = C().y;
-    sfx.whoosh(); sfx.home();
+    if (!phat('vut')) sfx.whoosh(); phat('got', { to: 0.5, tre: 0.16 });
     s.float(power > 0.75 ? 'Giật cực mạnh!' : power > 0.4 ? 'Quay đẹp!' : 'Hơi nhẹ tay', me.x, me.y - 90, '#ffd23f', 28);
   };
 
@@ -47,7 +48,7 @@ export function create(s: Stage): Game {
     a.vx -= dx * kick * (1 - wa) * 1.25; a.vy -= dy * kick * (1 - wa) * 1.25;
     b.vx += dx * kick * wa * 1.25; b.vy += dy * kick * wa * 1.25;
     a.e -= 3; b.e -= 5;
-    sfx.clack(clamp(rel / 400, 0.2, 1)); s.puff((a.x + b.x) / 2, (a.y + b.y) / 2, 4, 4, '#ffe9a8');
+    if (!phat('khep', { to: clamp(rel / 420, 0.2, 0.9), cao: 3 })) sfx.clack(clamp(rel / 400, 0.2, 1)); s.puff((a.x + b.x) / 2, (a.y + b.y) / 2, 4, 4, '#ffe9a8');
   };
 
   const slide = (t: Spin, ax: number, ay: number, dt: number) => {
@@ -78,7 +79,7 @@ export function create(s: Stage): Game {
       if (!p.on) continue;
       p.t -= dt;
       if (p.t <= 0) p.on = false;
-      else if (Math.hypot(p.x - me.x, (p.y - me.y) / K) < size() * 0.72) { p.on = false; me.e = Math.min(100, me.e + 17); sfx.pickup(); sfx.whoosh(); s.float('Vụt!', me.x, me.y - 60, '#b9f07c', 26, 0.7); }
+      else if (Math.hypot(p.x - me.x, (p.y - me.y) / K) < size() * 0.72) { p.on = false; me.e = Math.min(100, me.e + 17); if (!phat('vut', { cao: 2 })) sfx.whoosh(); phat('dut', { to: 0.35, cao: 6, tre: 0.08, dai: 0.12 }); s.float('Vụt!', me.x, me.y - 60, '#b9f07c', 26, 0.7); }
     }
     for (const f of foes) {
       if (!f.on) continue;
@@ -90,7 +91,7 @@ export function create(s: Stage): Game {
       if (off(f) > 1.06 || f.e <= 0) {
         const kicked = f.e > 0;
         f.on = false; f.out = 0.8;
-        if (kicked) { downed++; me.e = Math.min(100, me.e + 11); sfx.keng(0.4); s.float('Hạ một con!', f.x, f.y - 40, '#ffd23f', 26); } else sfx.slap(0.4);
+        if (kicked) { downed++; me.e = Math.min(100, me.e + 11); sfx.reo(); phat('roi', { to: 0.8, cao: 4 }); s.float('Hạ một con!', f.x, f.y - 40, '#ffd23f', 26); } else if (!phat('roi', { to: 0.5, cao: 4 })) sfx.slap(0.4);
       }
     }
     for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) if (foes[i].on && foes[j].on) bump(foes[i], foes[j]);
@@ -98,10 +99,10 @@ export function create(s: Stage): Game {
       me.e -= 16; safe = 1.5; me.x = C().x; me.y = C().y; me.vx = me.vy = 0;
       sfx.miss(); s.shake(0.2); s.float('Văng khỏi vòng!', me.x, me.y - 80, '#ffb0a0', 28);
     }
-    if ((hum -= dt) < 0) { hum = 0.32; sfx.hum(me.e / 260); }
+    ren.chinh(0.1 + me.e * 0.0022, me.e / 14 - 6);
     s.stat(0, Math.floor(time)); s.stat(1, downed);
     if (me.e <= 0) {
-      me.e = 0; over = true; sfx.slap(0.7); sfx.over();
+      me.e = 0; over = true; ren.tat(); if (!phat('roi', { cao: 3 })) sfx.slap(0.7); sfx.over();
       const v = Math.floor(time);
       s.finish(v, `hạ ${downed} con quay`, 1.2);
     }
@@ -154,7 +155,8 @@ export function create(s: Stage): Game {
 
 export const info: Info = {
   id: 'danh-quay', stats: ['giây', 'hạ'], lead: 'Quay của tui đứng', unit: 'giây',
-  goals: [18, 29, 43, 48], goalText: (n) => `Giữ quay đứng ${n} giây`,
+  luotGiay: 90,
+  goals: [14, 20, 41, 48], thu: 8, goalText: (n) => `Giữ quay đứng ${n} giây`,
   titles: ['Quay còn lảo đảo', 'Quay đã êm', 'Quay tít mù', 'Chúa tể vòng quay', 'Quay thần không đổ'],
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

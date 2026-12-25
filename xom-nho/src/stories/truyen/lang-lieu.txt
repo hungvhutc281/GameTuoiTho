@@ -1,0 +1,79 @@
+loai: Truyền thuyết
+vai vua = Vua Hùng | gia dai ao:#d99a2e vien:#c23a24 mu:long raubac choang:#c23a24
+vai lieu = Lang Liêu | ao:#8a6a48 vien:#e8c98a quan:#5e4632 mu:khan mau:#5e4632 dat
+vai vo = Vợ Lang Liêu | nu dai ao:#a06a4a vien:#e8c98a
+vai anh = Hoàng tử cả | dai ao:#2f6fa8 vien:#f2c14a mu:long
+vai hai = Hoàng tử hai | dai ao:#a8432e vien:#f2c14a mu:long rau
+vai than = Vị thần | gia dai ao:#fdf6e0 vien:#f2c14a raubac choang:#fbe3a0 cam:gay
+vai be = Bé Nếp | be nu ao:#e0567a dat toc:bim
+
+== cung
+@ vua 0 -0.4 vui dua; anh -1.15 0.2 binh; hai 1.15 0.2 binh
+Vua Hùng thứ sáu tuổi đã cao, muốn chọn người nối ngôi trong số các con trai. Vua họp tất cả lại vào dịp cuối năm.
+vua> Ngày lễ Tiên vương, con nào dâng lễ vật vừa ý ta nhất, ta truyền ngôi cho.
+? Vua Hùng họp các con lại để làm gì? | Chọn người nối ngôi | Đi săn voi | Chia ruộng | Xây thành | Vua muốn chọn người nối ngôi bằng lễ vật dâng tổ tiên.
+
+== ben
+@ anh -0.8 0 vui chi; hai 0.8 0 cuoi
++ chau-bau 0 0.6; mam-le 1.7 0.5
+* dan 4 0 -1.1 3.4
+Các hoàng tử thi nhau sai người lên rừng, xuống biển tìm của ngon vật lạ: nem công, chả phượng, ngọc trai, tổ yến.
+anh> Ta phải có món đắt nhất thiên hạ!
+hai> Của ta mới là đắt nhất!
+? Các hoàng tử khác tìm lễ vật thế nào? | Tìm của ngon vật lạ đắt tiền | Tự trồng lúa | Tự gói bánh | Không tìm gì | Họ sai người lên rừng xuống biển tìm đồ quý hiếm.
+
+== dong chieu
+@ lieu -0.6 0 lo nghi; vo 0.7 0 binh
++ kho-lua 0 -1
+Lang Liêu là người con thứ mười tám. Mẹ mất sớm, chàng sống giản dị ngoài đồng, quanh năm chỉ có lúa với khoai.
+lieu> Nhà mình chỉ có lúa gạo, biết lấy gì dâng vua cha đây?
+vo> Mình đừng buồn, cứ dâng thứ mình có.
+? Nhà Lang Liêu có gì nhiều nhất? | Lúa gạo | Vàng bạc | Ngọc trai | Ngựa quý | Chàng sống bằng nghề ruộng, trong nhà chỉ có lúa khoai.
+
+== nha dem
+@ lieu -0.75 0.2 ngu ngoi; than 0.8 -0.1 vui chi
++ den-dem -1.6 -1 0 1.3 y:0.4; ban -1.6 -1 0 0.6
+Đêm ấy, đang mệt thì chàng thiếp đi. Trong mơ có vị thần hiện ra mách bảo.
+than> Trong trời đất, không gì quý bằng hạt gạo. Hãy lấy gạo nếp làm bánh mà lễ Tiên vương.
+? Vị thần nói thứ gì quý nhất? | Hạt gạo | Hạt ngọc | Vàng | Thịt rừng | Hạt gạo nuôi sống con người, không ăn thứ gì mãi mà không chán như gạo.
+
+== san som
+@ lieu -0.85 0 vui; vo 0.85 0 vui; be 0 0.4 vui om
++ gao -0.4 0.9 0 0.8; la-dong 0.55 0.95 30 0.9
+Tỉnh dậy, chàng mừng rỡ. Vợ chồng con cái chọn gạo nếp thơm, đậu xanh, thịt lợn, ra vườn hái lá dong về rửa sạch.
+be> Cha ơi, con vo gạo nhé!
+lieu> Ừ, vo thật sạch, nhặt hết sạn nghe con.
+? Lá gì được dùng để gói bánh? | Lá dong | Lá bàng | Lá khoai | Lá tre khô | Lá dong xanh hái ngoài vườn, gói bánh vừa thơm vừa đẹp.
+
+== nha
+@ lieu -0.7 0.1 quyet viet; vo 0.75 0.1 vui viet
++ banh-chung 0 0.65 0 1.15
+Chàng lấy lá dong gói thành bánh vuông, bên trong có gạo nếp, đậu xanh, thịt. Bánh vuông tượng trưng cho Đất, có cỏ cây, muông thú.
+lieu> Bánh vuông là đất, ta đặt tên bánh chưng.
+? Bánh chưng tượng trưng cho gì? | Đất | Trời | Biển | Mặt trăng | Người xưa nghĩ đất hình vuông nên làm bánh vuông.
+
+== san
+@ lieu -0.6 0 quyet danh; vo 0.8 0.1 cuoi
++ coi -0.05 0.4 0 1.2; banh-giay 1.5 0.7
+Gạo nếp còn lại, chàng đồ xôi, giã thật nhuyễn rồi nặn thành bánh tròn trắng mịn. Bánh tròn tượng trưng cho Trời.
+vo> Trắng tinh và dẻo quẹo! Gọi là bánh giầy nhé.
+? Bánh giầy có hình gì? | Tròn | Vuông | Tam giác | Hình sao | Bánh giầy tròn như vòm trời.
+
+== nha dem
+@ lieu -0.8 0 vui ngoi; vo 0.85 0 ngu ngoi; be 1.5 0.3 ngu ngoi
++ noi 0 0.2 0 1.25; khoi 0 0.1 0 0.8 y:0.7
+Bánh chưng phải luộc suốt một ngày một đêm mới rền. Cả nhà ngồi quanh nồi bánh, vừa canh lửa vừa kể chuyện.
+lieu> Con ngủ đi, sáng ra là có bánh.
+? Luộc bánh chưng mất bao lâu? | Cả ngày cả đêm | Năm phút | Một giờ | Một tháng | Bánh phải luộc thật lâu mới chín rền. Vì thế nhà mình hay thức canh nồi bánh.
+
+== sa 1
+Đến ngày lễ, vua Hùng đi qua các mâm sơn hào hải vị mà không dừng. Tới chồng bánh của Lang Liêu, vua nếm thử, ngẫm nghĩ rất lâu rồi gật đầu.
+? Vua Hùng dừng lại trước lễ vật nào? | Bánh của Lang Liêu | Nem công chả phượng | Ngọc trai | Tổ yến | Vua thấy bánh giản dị mà có ý nghĩa sâu xa.
+
+== cung hoa
+@ vua -0.6 0 cuoi dua; lieu 0.7 0.05 vui quy
++ banh-chung 0.05 0.8 0 0.9
+* dan-reo 6 0 -1.4 4
+Vua nói bánh hình vuông là Đất, bánh hình tròn là Trời, lá xanh bọc ngoài là tình thương yêu đùm bọc nhau. Lang Liêu được truyền ngôi, và Tết nào nhà mình cũng gói bánh chưng.
+vua> Con đã hiểu lòng ta nhất!
+? Lá xanh bọc ngoài bánh nhắc ta điều gì? | Thương yêu đùm bọc nhau | Phải đi săn | Phải làm giàu | Phải ngủ sớm | Lá bọc lấy gạo, đậu, thịt như người trong nhà đùm bọc nhau.

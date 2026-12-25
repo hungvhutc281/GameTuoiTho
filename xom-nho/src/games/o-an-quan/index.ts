@@ -2,15 +2,16 @@
 import { sfx } from '../../audio.ts';
 import { BI, DOCTOR, HOA, INK, TEO, FRIENDS, kid, type Ctx, type KidLook } from '../../art/figures.ts';
 import { paintCourt, shade } from '../../art/props.ts';
+import { NGUOI } from '../../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../../engine/shell.ts';
 import { TAU, clamp, lerp } from '../../engine/util.ts';
 import { apply, copy, isOver, isQuan, legal, start, think, type Dir, type Ev, type State } from './logic.ts';
 
 /** `depth`: tính trước mấy nước. `slip`: tỉ lệ đi đại. Chỉnh hai số này để đổi độ khó. */
 export const FOES: { ten: string; note: string; look: KidLook; depth: number; slip: number }[] = [
-  { ten: 'Tí', note: 'mới tập chơi', look: FRIENDS[0], depth: 1, slip: 0.85 },
-  { ten: 'Tèo', note: 'thấy ăn được là ăn', look: TEO, depth: 1, slip: 0.45 },
-  { ten: 'Hoa', note: 'biết tính trước', look: HOA, depth: 1, slip: 0.12 },
+  { ten: 'Tí', note: 'mới tập chơi', look: FRIENDS[0], depth: 1, slip: 1 },
+  { ten: 'Tèo', note: 'thấy ăn được là ăn', look: TEO, depth: 1, slip: 0.65 },
+  { ten: 'Hoa', note: 'biết tính trước', look: HOA, depth: 1, slip: 0.25 },
   { ten: 'Ông Ba', note: 'trạng ô ăn quan của làng', look: DOCTOR, depth: 2, slip: 0.1 },
 ];
 const STONES = ['#8f8a80', '#b9a98c', '#6f7b80', '#a5745a', '#d2c6ae'];
@@ -18,7 +19,7 @@ interface Box { x: number; y: number; w: number; h: number }
 
 export function create(s: Stage): Game {
   let real: State = start(0), show = copy(real); // `show` là bàn cờ đang diễn trên màn hình
-  const foe = FOES[s.level]; // chế độ hai người một máy thì không có
+  const foe = s.nguoi > 1 ? undefined : FOES[s.level]; // hai người một máy thì không có bạn máy
   let queue: Ev[] = [], wait = 0, think0 = 0, clock = 0, over = false, played = 0;
   let mover: 0 | 1 = 0, hand = 0, hx = 0, hy = 0, picked = -1, sx = 0, dragging = false, flash = -1, flashT = 0;
   let boxes: Box[] = [], u = 1;
@@ -36,8 +37,11 @@ export function create(s: Stage): Game {
     over = true;
     const [a, b] = real.score, win = a > b;
     if (foe) s.finish(Math.max(0, a), `${win ? 'Thắng' : a === b ? 'Hòa' : 'Thua'} ${foe.ten} ${a} : ${b}`, 1.5, win);
-    else s.finish(Math.max(a, b), `${a === b ? 'Hòa cả làng' : a > b ? 'Bên dưới thắng' : 'Bên trên thắng'} ${a} : ${b}`, 1.5, true);
+    else s.tongKet([a, b], undefined, 1.5);
   };
+
+  /** Chơi thử thì ăn được mười điểm là xong, không cần đi hết ván. */
+  const duThu = () => { if (s.practice && !over && show.score[0] >= 10) { over = true; s.finish(show.score[0], undefined, 1.2, true); } };
 
   const stepEvent = () => {
     const e = queue.shift()!;
@@ -46,7 +50,7 @@ export function create(s: Stage): Game {
     else if (e.t === 'an') {
       const p = centre(e.cell), big = show.quan[e.cell];
       show.dan[e.cell] = 0; show.quan[e.cell] = false; show.score[mover] += e.diem; hx = p.x; hy = p.y; flash = e.cell; flashT = 0.5;
-      sfx.scoop(); if (big) { sfx.close(); s.shake(0.2); } else sfx.pickup();
+      sfx.scoop(); if (big) { sfx.close(); sfx.reo(); s.shake(0.2); } else sfx.pickup();
       s.float(big ? `Ăn quan! +${e.diem}` : `+${e.diem}`, p.x, p.y - 10, mover === 0 ? '#ffd23f' : '#ffb0a0', big ? 34 : 28, 1.2); wait = 0.62;
     } else if (e.t === 'vay') {
       const side = real.turn; for (const c of side === 0 ? [0, 1, 2, 3, 4] : [6, 7, 8, 9, 10]) show.dan[c] = 1;
@@ -54,7 +58,7 @@ export function create(s: Stage): Game {
     } else {
       show = copy(real); s.float('Hết quan, tàn dân, thu quân, kéo về!', s.w / 2, s.h * 0.5, '#ffd23f', 18, 1.8); sfx.scoop(); wait = 1.4;
     }
-    if (!queue.length) { hand = 0; think0 = 0.55; }
+    if (!queue.length) { hand = 0; think0 = 0.55; duThu(); }
   };
 
   const arrows = (): { d: -1 | 1; x: number; y: number }[] => {
@@ -107,10 +111,10 @@ export function create(s: Stage): Game {
         if (wait > 0) wait -= dt;
         else if (queue.length) stepEvent();
         else if (isOver(real) || !legal(real).length || real.moves >= 120) end();
-        else if (!human(real.turn) && (think0 -= dt) <= 0) { const m = think(real, foe.depth, foe.slip); go(m.cell, m.dir); }
+        else if (!human(real.turn) && (think0 -= dt) <= 0) { const m = think(real, foe!.depth, foe!.slip); go(m.cell, m.dir); }
       }
       const mine = !busy() && human(real.turn);
-      player(c, 1, foe?.look ?? HOA, foe?.ten ?? 'Bên trên'); player(c, 0, BI, foe ? 'Bạn' : 'Bên dưới');
+      player(c, 1, foe?.look ?? HOA, foe?.ten ?? 'Hoa'); player(c, 0, BI, foe ? 'Bạn' : 'Tôm');
       for (let i = 0; i < 12; i++) {
         const b = boxes[i], p = centre(i), can = mine && !isQuan(i) && (i < 5) === (real.turn === 0) && show.dan[i] > 0;
         if (i === picked || (i === flash && flashT > 0)) { c.fillStyle = i === picked ? 'rgba(255,210,63,.55)' : `rgba(255,243,196,${flashT})`; c.beginPath(); if (isQuan(i)) c.ellipse(p.x, p.y, b.w * 0.42, b.h * 0.36, 0, 0, TAU); else c.rect(b.x + 2, b.y + 2, b.w - 4, b.h - 4); c.fill(); }
@@ -133,8 +137,9 @@ export function create(s: Stage): Game {
         c.fillStyle = '#ffd23f'; c.strokeStyle = INK; c.lineWidth = 3.4; c.lineJoin = 'round'; c.beginPath(); c.roundRect(a.x - 36, a.y - 26, 72, 52, 16); c.fill(); c.stroke();
         c.fillStyle = INK; c.beginPath(); c.moveTo(a.x + a.d * 17 + p, a.y); c.lineTo(a.x - a.d * 9 + p, a.y - 15); c.lineTo(a.x - a.d * 9 + p, a.y + 15); c.closePath(); c.fill();
       }
-      if (!over) s.prompt(mine && picked >= 0 ? 'Chọn chiều rải quân' : mine && played < 2 ? 'Chạm một ô sáng bên bạn' : '');
-      s.stat(0, show.score[0]);
+      if (!over) s.prompt(mine && picked >= 0 ? 'Chọn chiều rải quân' : mine && played < 2 ? (foe ? 'Chạm một ô sáng bên bạn' : `${NGUOI[real.turn].ten} chạm một ô sáng`) : '');
+      if (foe) s.stat(0, show.score[0]);
+      else s.bang([0, 1].map((i) => ({ ten: NGUOI[i].ten, mau: NGUOI[i].mau, diem: show.score[i] })), busy() ? mover : real.turn);
     },
     down(x, y) {
       if (busy() || !human(real.turn)) return;
@@ -152,6 +157,7 @@ export const info: Info = {
   id: 'o-an-quan', stats: ['điểm'], auto: false, lead: 'Chơi ô ăn quan tui được', unit: 'điểm',
   goals: [1, 1, 1, 1], goalText: (_n, l) => `Thắng ${FOES[l].ten}, ${FOES[l].note}`,
   titles: ['Thua keo này bày keo khác', 'Thắng ván đầu tay', 'Tay rải sỏi cừ', 'Kỳ thủ sân gạch', 'Trạng ô ăn quan'],
-  extra: [{ label: 'Hai người một máy', note: 'Mỗi người giữ một bên bàn' }],
+  nguoi: [1, 2], chung: [2], chungMotMuc: true, luatMot: 'Đấu với bạn trong xóm. Mức càng cao, bạn máy càng biết tính trước.',
+  luatChung: () => 'Ngồi đối mặt nhau, mỗi người giữ năm ô bên mình. Tôm giữ bên dưới, Hoa giữ bên trên.',
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

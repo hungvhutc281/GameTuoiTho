@@ -1,0 +1,113 @@
+ÂM THANH CỦA XÓM NHỎ
+
+Nhạc nền (16 bản) do Xóm Nhỏ tự soạn, chơi bằng mẫu nhạc cụ thật.
+Tiếng động và tiếng nền được cắt, ghép, chỉnh từ các bản thu dưới đây. Tất cả đều thuộc phạm vi công cộng (CC0 1.0).
+
+NHẠC CỤ (đàn tranh, đàn nhị, sáo, trống, chiêng, cồng, phách, mõ, dàn dây, kèn đồng...)
+  VCSL và VSCO 2 Community Edition, Versilian Studios  |  https://github.com/sgossner  |  CC0 1.0
+
+TIẾNG ĐỘNG
+  Bộ sưu tập CC0 do lavenderdotpet tập hợp  |  https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds  |  CC0 1.0
+    100 CC0 SFX
+    100 CC0 wood metal SFX
+    100 cc0 sfx 2
+    25 CC0 mud sfx
+    40 cc0 water splash slime sfx
+    80 CC0 RPG SFX
+    Micro Pack Organic Wooshes
+    Micro Pack Paper Cutter
+    Micro Pack Small Can
+    bb Books Paper Writing Jan 2021
+    bb Slide Whistle Aug 2021
+    kenney impactsounds
+    kenney rpgaudio
+
+TIẾNG THU NGOÀI TRỜI (Freesound, CC0 1.0), lấy qua bộ dữ liệu FSD50K
+  FSD50K: Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font, Xavier Serra (Đại học Pompeu Fabra), CC BY 4.0, https://zenodo.org/record/4060432
+  Walk on a gravel.wav  |  14FPanskaSilovsky_Petr  |  https://freesound.org/s/419931/
+  Steps sand beach.wav  |  epsilon24  |  https://freesound.org/s/74924/
+  Birds_flapping 3.wav  |  Adam_N  |  https://freesound.org/s/164475/
+  VoegelgezwitscherAmseln.wav  |  ScaraFrancisca  |  https://freesound.org/s/346302/
+  Forest Birds singing  |  Maxyspb  |  https://freesound.org/s/427085/
+  bird_4.wav  |  0b111  |  https://freesound.org/s/431746/
+  bird_5.wav  |  0b111  |  https://freesound.org/s/431751/
+  Crickets.wav  |  michaeljblake  |  https://freesound.org/s/220281/
+  evening cicadas.MP3  |  Phinster  |  https://freesound.org/s/243044/
+  Door creak 2.wav  |  Ryding  |  https://freesound.org/s/125956/
+  Moaning Chair.aif  |  Housed1J  |  https://freesound.org/s/175410/
+  Handsawing Wood.mp3  |  larryblag  |  https://freesound.org/s/333288/
+  Wood - Chopping 1  |  ldezem  |  https://freesound.org/s/386223/
+  Wood - Chopping 1 snappy  |  ldezem  |  https://freesound.org/s/386224/
+  Chopping wood.wav  |  14FPanskaSilovsky_Petr  |  https://freesound.org/s/419928/
+  Women and Girls Cheering.flac  |  qubodup  |  https://freesound.org/s/184416/
+  Woo 3.wav  |  jayfrosting  |  https://freesound.org/s/333420/
+  Crowd Cheer.wav  |  Adam_N  |  https://freesound.org/s/346685/
+  Crowd cheer 2.wav  |  Adam_N  |  https://freesound.org/s/346689/
+  short cheering burst.aif  |  payattention  |  https://freesound.org/s/82800/
+  Bell at Daitokuji temple,kyoto.wav  |  kaonaya  |  https://freesound.org/s/131348/
+  coin-spin-fall-01.wav  |  Vehicle  |  https://freesound.org/s/319631/
+  Paper tear.wav  |  xenognosis  |  https://freesound.org/s/137256/
+  Paper Rip.mp3  |  MrOmNomNom3  |  https://freesound.org/s/211001/
+  Tijeras.wav  |  nmarciniegasm  |  https://freesound.org/s/237317/
+  prei_snijden_hakken.wav  |  dutchlady  |  https://freesound.org/s/360786/
+  Scissors cutting paper 2  |  swordofkings128  |  https://freesound.org/s/397609/
+  Pincel en lienzo  |  Pipe98x  |  https://freesound.org/s/409608/
+  04 Tehoste_paperinrepiminen.m4a  |  ssalo  |  https://freesound.org/s/418903/
+  Longbow Release 1.wav  |  saturdaysoundguy  |  https://freesound.org/s/394178/
+  Arrow Loose and Flyby  |  saturdaysoundguy  |  https://freesound.org/s/394180/
+  swosh-07.flac  |  qubodup  |  https://freesound.org/s/59994/
+  Air Cutting 14  |  qubodup  |  https://freesound.org/s/60001/
+  Fast Sword Swing Sound  |  qubodup  |  https://freesound.org/s/60004/
+  Swipe Whoosh  |  qubodup  |  https://freesound.org/s/60007/
+  swosh-22.flac  |  qubodup  |  https://freesound.org/s/60009/
+  F8_wind leaves.mp3  |  Iamgiorgio  |  https://freesound.org/s/371719/
+  Fabric Flap.wav  |  akennedybrewer  |  https://freesound.org/s/389170/
+  Ext-amb_Leaves-Rustle-in-tree.aif  |  nmscher  |  https://freesound.org/s/85570/
+  Body fall_04.wav  |  Adam_N  |  https://freesound.org/s/346692/
+  Body fall_03.wav  |  Adam_N  |  https://freesound.org/s/346693/
+  Body fall_01.wav  |  Adam_N  |  https://freesound.org/s/346695/
+  Thump 6.wav  |  jameswrowles  |  https://freesound.org/s/380642/
+  Thump 5.wav  |  jameswrowles  |  https://freesound.org/s/380643/
+  Thump; close.wav  |  TylerAM  |  https://freesound.org/s/389665/
+  Slow Snapping Sound.wav  |  Yin_Yang_Jake007  |  https://freesound.org/s/406093/
+  hit - wooden 08.wav  |  Anthousai  |  https://freesound.org/s/406274/
+  fuse2.wav  |  j1987  |  https://freesound.org/s/140715/
+  burning_wood.flac  |  Zbylut  |  https://freesound.org/s/150359/
+  G10_fireplace.mp3  |  Iamgiorgio  |  https://freesound.org/s/371781/
+  Gasp 2 with wonder.wav  |  jayfrosting  |  https://freesound.org/s/333398/
+  Gasp 3 with worry.wav  |  jayfrosting  |  https://freesound.org/s/333399/
+  Water_Paddle_med_019.wav  |  EpicWizard  |  https://freesound.org/s/316585/
+  Cley_beach_waves_160124_0096S12.wav  |  norfolksoundman9  |  https://freesound.org/s/333923/
+  Waves 002  |  FractalStudios  |  https://freesound.org/s/363117/
+  Rainy Woods Ambience.wav  |  morganpurkis  |  https://freesound.org/s/387225/
+  creek.MP3  |  imagiatv  |  https://freesound.org/s/412748/
+  Distant fireworks on a beach  |  zaem  |  https://freesound.org/s/232285/
+  Explosion with Debris.wav  |  FxKid2  |  https://freesound.org/s/367622/
+  This_is_explosive.WAV  |  Snipperbes  |  https://freesound.org/s/73538/
+  Horse_Whinny.wav  |  foxen10  |  https://freesound.org/s/149024/
+  Frogs  |  lepolainyann  |  https://freesound.org/s/149092/
+  Horse Galloping.wav  |  Max_Headroom  |  https://freesound.org/s/175356/
+  Chicken chatter  |  jsbarrett  |  https://freesound.org/s/200330/
+  Baby goat bleating  |  jsbarrett  |  https://freesound.org/s/200333/
+  Chicken - Buck 4 - 96kHz.wav  |  JarredGibb  |  https://freesound.org/s/233095/
+  Chicken - Buck 2 - 96kHz.wav  |  JarredGibb  |  https://freesound.org/s/233097/
+  Cow - Moo 3 - 96kHz.wav  |  JarredGibb  |  https://freesound.org/s/233128/
+  Cow - Moo 6 - 96kHz.wav  |  JarredGibb  |  https://freesound.org/s/233133/
+  crowing_cock.wav  |  alice_d25  |  https://freesound.org/s/245830/
+  Rhinoceros Trumpet Expressive 1  |  benjaminharveydesign  |  https://freesound.org/s/350417/
+  Cock a doodle doo.wav  |  Mrthenoronha  |  https://freesound.org/s/371216/
+  ConChóSúa.wav  |  SieuAmThanh  |  https://freesound.org/s/400576/
+  7 Yr Old Laughing Echo  |  thenudo  |  https://freesound.org/s/178419/
+  children1.mp3  |  yacou  |  https://freesound.org/s/190894/
+  GIRL'S LAUGH.wav  |  tubbers  |  https://freesound.org/s/244184/
+  Children cheering at parade  |  SoundsAreGr8  |  https://freesound.org/s/340962/
+  ahaha.wav  |  yacou  |  https://freesound.org/s/36938/
+  D2_kidslaughing.mp3  |  Iamgiorgio  |  https://freesound.org/s/371342/
+  kids_WOAH.wav  |  DesignDean  |  https://freesound.org/s/397317/
+  playground 1.wav  |  cognito perceptu  |  https://freesound.org/s/61503/
+  BreakingVase03.wav  |  kingsrow  |  https://freesound.org/s/194683/
+  BreakingVase02.wav  |  kingsrow  |  https://freesound.org/s/194684/
+  BreakingVase01.wav  |  kingsrow  |  https://freesound.org/s/194685/
+  Small Crowd Clapping 2  |  snakebarney  |  https://freesound.org/s/138114/
+  Applause 1.WAV  |  Sandermotions  |  https://freesound.org/s/277022/
+  Applause 2.wav  |  jayfrosting  |  https://freesound.org/s/333386/

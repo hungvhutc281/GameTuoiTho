@@ -1,9 +1,10 @@
 // Khung đố dùng chung cho đố sử và học toán: cảnh vẽ ở trên, câu hỏi và bốn đáp án ở dưới.
 import type { Ctx } from '../art/figures.ts';
-import { sfx, toggleMute, unlockAudio } from '../audio.ts';
+import { moAmLuong, veNutAm } from '../am-luong.ts';
+import { sfx, unlockAudio } from '../audio.ts';
 import { KHU, type Part } from '../content.ts';
-import { ease, save } from '../store.ts';
-import { backIcon, soundIcon } from '../ui.ts';
+import { ease } from '../store.ts';
+import { backIcon } from '../ui.ts';
 import { levelMenu, showEnding } from './ending.ts';
 import { createLoop } from './loop.ts';
 
@@ -42,7 +43,7 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
           <a class="round" href="${typeof back === 'string' ? back : '#'}" aria-label="Quay lại">${backIcon}</a>
           <div class="tally"><b data-n>0</b><span data-of></span></div>
           <div class="lives slips" data-lives role="img"></div>
-          <button class="round" data-mute></button>
+          <button class="round" data-am="rieng"></button>
         </div>
       </div>
       <div class="clock" data-clock><i></i></div>
@@ -57,8 +58,7 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
   const look: Look = { t: 0, done: 0, count: 1, mood: 'hoi', since: 0 };
 
   if (typeof back !== 'string') $<HTMLAnchorElement>('.hud a').onclick = (e) => { e.preventDefault(); back(); };
-  const mute = $('[data-mute]'), setMute = () => { mute.innerHTML = soundIcon(save.muted); mute.setAttribute('aria-label', save.muted ? 'Bật tiếng' : 'Tắt tiếng'); };
-  mute.onclick = () => { unlockAudio(); toggleMute(); setMute(); }; setMute();
+  $('[data-am]').onclick = () => { loop.stop(); moAmLuong(seen); }; veNutAm(); // chỉnh âm lượng thì đồng hồ đứng lại
 
   const resize = () => {
     w = scene.clientWidth; h = scene.clientHeight;

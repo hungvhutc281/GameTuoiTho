@@ -2,7 +2,7 @@
 // (cắt theo nét, kéo gấp, quấn dây đều tay, canh đúng lúc).
 import { porch } from '../art/banners.ts';
 import { INK, type Ctx } from '../art/figures.ts';
-import { sfx } from '../audio.ts';
+import { phat, sfx } from '../audio.ts';
 import type { Game, Info, Stage } from '../engine/shell.ts';
 import { TAU, clamp } from '../engine/util.ts';
 import { ease } from '../store.ts';
@@ -25,8 +25,8 @@ export interface Toy {
 
 /** Tay phải khéo dần theo mức. Độ rộng tính theo cỡ bàn làm, thời gian tính bằng giây cho mỗi bước. */
 const FEEL = {
-  line: [0.115, 0.086, 0.067, 0.052], drop: [0.12, 0.078, 0.057, 0.042], time: [0, 14, 11, 8.5],
-  band: [7, 3.2, 2.3, 1.7], green: [0.48, 0.34, 0.29, 0.255], swing: [2.4, 1.9, 1.5, 1.3], ahead: [1, 1, 0.45, 0.24],
+  line: [0.165, 0.102, 0.067, 0.052], drop: [0.16, 0.096, 0.057, 0.042], time: [0, 18, 11, 8.5],
+  band: [7, 3.2, 2.3, 1.7], green: [0.58, 0.4, 0.29, 0.255], swing: [2.4, 1.9, 1.5, 1.3], ahead: [1, 1, 0.45, 0.24],
 };
 const SPIN = 7; // tốc độ quấn dây đẹp nhất, radian mỗi giây
 const LIVES = 3;
@@ -83,7 +83,7 @@ export function craft(toy: Toy) {
       let best = -1, bd = 9;
       for (let i = Math.max(0, idx - 6); i <= Math.min(path.length - 1, idx + ahead); i++) { const d = Math.hypot(path[i][0] - to[0], path[i][1] - to[1]); if (d < bd) { bd = d; best = i; } }
       if (bd > tol) { idx = Math.max(0, idx - 12); k = idx / (path.length - 1); slip('Lệch nét rồi!'); return; }
-      if (best > idx) { idx = best; k = idx / (path.length - 1); if ((tick += 1) % 7 === 0) sfx.tick(); }
+      if (best > idx) { idx = best; k = idx / (path.length - 1); if ((tick += 1) % 7 === 0 && !phat(({ keo: 'cat', but: 'but', day: 'day', tay: 'ho' } as const)[q.tool], { to: 0.6 })) sfx.tick(); }
       if (idx >= path.length - 2) done();
     };
 
@@ -162,7 +162,7 @@ export function craft(toy: Toy) {
           speed += (clamp(d / dt, 0, 30) - speed) * Math.min(1, dt * 7);
           if (d < 1.4) spin += d;
           k = clamp(spin / (q.turns * TAU), 0, 1);
-          if (Math.floor(spin / 1.6) !== Math.floor((spin - d) / 1.6)) sfx.creak();
+          if (Math.floor(spin / 1.6) !== Math.floor((spin - d) / 1.6) && !phat('day', { to: 0.8 })) sfx.creak();
           if (k >= 1) done();
         }
       },
@@ -180,7 +180,7 @@ export function craft(toy: Toy) {
 
     function tap() {
       const q = toy.steps[n]; if (q.kind !== 'canh' || bad > 0) return;
-      if (Math.abs(Math.sin(beat)) <= green) { hits++; k = hits / q.times; sfx.clack(0.8); const [x, y] = mid(); s.float(q.hit, x, y - unit() * 0.5, '#b9f07c', 26, 0.6); if (hits >= q.times) done(); } else slip('Trượt nhịp!');
+      if (Math.abs(Math.sin(beat)) <= green) { hits++; k = hits / q.times; if (!phat(/Tùng/.test(q.hit) ? 'trong' : /Tâng/.test(q.hit) ? 'cau' : /BỤP/.test(q.hit) ? 'no' : /Cộc/.test(q.hit) ? 'bua' : 'dung', { to: 0.8 })) sfx.clack(0.8); const [x, y] = mid(); s.float(q.hit, x, y - unit() * 0.5, '#b9f07c', 26, 0.6); if (hits >= q.times) done(); } else slip('Trượt nhịp!');
     }
   };
 }
@@ -215,7 +215,7 @@ function gauge(c: Ctx, x: number, y: number, w: number, v: number, mid: number, 
 
 export function infoOf(toy: Toy): Info {
   const n = toy.steps.length;
-  const how = ['tay thoải mái, không tính giờ', 'mỗi bước 14 giây', 'nét hẹp hơn, mỗi bước 11 giây', 'nét rất hẹp, mỗi bước khoảng 8 giây'];
+  const how = ['tay thoải mái, không tính giờ', 'mỗi bước 18 giây', 'nét hẹp hơn, mỗi bước 11 giây', 'nét rất hẹp, mỗi bước khoảng 8 giây'];
   return {
     part: 'lam', id: toy.id, stats: ['bước'], lives: LIVES, lead: toy.lead, unit: 'bước', cheer: 2.4,
     goals: [n, n, n, n], goalText: (_g, l) => `${n} bước, ${how[l]}`,

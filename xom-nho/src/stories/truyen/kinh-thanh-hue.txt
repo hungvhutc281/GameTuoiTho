@@ -1,0 +1,76 @@
+loai: Chính sử
+nguon: UNESCO: Complex of Huế Monuments | https://whc.unesco.org/en/list/678
+vai vua = Vua Gia Long | dai ao:#e0a93a vien:#c23a24 mu:khan mau:#e0a93a rau
+vai quan = Quan trông coi | dai ao:#6a4f8a vien:#f2c14a mu:quan
+vai tho = Bác thợ xây | ao:#7a5a48 mu:non dat
+vai con = Cu Bon | be ao:#5aa5d6 dat
+vai nhac = Nhạc công | dai ao:#c23a24 vien:#f2c14a mu:khan mau:#c23a24 cam:trong
+vai me = Mẹ | nu dai ao:#7a5ba6 vien:#f3a9bd mu:non
+vai be = Bé Hương | be nu dai ao:#7a5ba6 vien:#f3a9bd toc:bim
+
+== cung vang
+@ vua 0 -0.2 vui dua; quan 1.05 0.1 vui
++ cuon-to 0 0.75 0 1.3
+Năm 1802, Nguyễn Ánh lên ngôi vua, hiệu là Gia Long, mở đầu triều Nguyễn. Đất nước nối liền một dải từ Bắc vào Nam, vua muốn chọn một cái tên mới.
+vua> Nước đã liền một dải, phải có một tên thật đẹp.
+? Triều đại vua Gia Long mở đầu là gì? | Triều Nguyễn | Nhà Trần | Nhà Lý | Nhà Đinh | Triều Nguyễn là triều đại quân chủ cuối cùng của nước ta.
+
+== sa 0
+Năm 1804, nước ta chính thức mang tên Việt Nam. Hai tiếng thân thương ấy theo ta đến tận bây giờ.
+vua> Từ nay, tên nước là Việt Nam!
+? Tên nước Việt Nam được đặt chính thức năm nào? | Năm 1804 | Năm 938 | Năm 1010 | Năm 1945 | Vua Gia Long đặt tên nước là Việt Nam năm 1804.
+
+== song som
+@ vua -0.6 0 nghi; quan 0.65 0 vui chi
++ thuyen-rong 1 -3 80 0.8
+Vua chọn Huế làm kinh đô. Phía trước có núi Ngự Bình như bức bình phong, sông Hương uốn quanh như dải lụa.
+quan> Tâu bệ hạ, núi che phía trước, sông chảy mềm như lụa ạ.
+? Kinh thành Huế nằm bên dòng sông nào? | Sông Hương | Sông Hồng | Sông Cửu Long | Sông Bạch Đằng | Sông Hương chảy ngay trước Kinh thành.
+
+== lang
+@ tho -0.6 0.1 quyet danh; con 0.6 0.3 vui om
++ gach 0 0.8 0 1.2; gach 1.9 -0.2 40 1.2; tuong-dat 0 -1.1 0 1.2
+* dan-cong 6 0 -1.8 4.4
+Kinh thành khởi công năm 1805. Hàng vạn dân phu và lính đào hào, đắp lũy, nung gạch, xẻ gỗ, tới năm 1832 mới xong, ròng rã hơn hai mươi năm.
+con> Cha ơi, tường dày thế này thì voi húc cũng không đổ!
+? Xây Kinh thành Huế mất khoảng bao lâu? | Hơn hai mươi năm | Một tháng | Một năm | Một trăm năm | Từ năm 1805 đến năm 1832.
+
+== sa 1
+Vào thành phải qua Ngọ Môn, cánh cổng lớn nhìn về phía nam. Trên cổng là lầu Ngũ Phụng, trước mặt là Kỳ Đài cao với lá cờ bay phần phật.
+? Cổng chính của Hoàng thành Huế tên là gì? | Ngọ Môn | Khuê Văn Các | Bến Nhà Rồng | Ô Quan Chưởng | Ngọ Môn nhìn về hướng nam.
+
+== cung
+@ quan -0.75 0 vui; vua 0.65 -0.2 binh
+* quan 6 0 -1.4 4
+Trong điện Thái Hòa, những hàng cột sơn son vẽ rồng vàng cuốn mây. Đây là nơi vua ngồi họp triều và làm những lễ lớn nhất.
+quan> Rồng trên cột trông như đang bay!
+? Vua họp triều ở điện nào? | Điện Thái Hòa | Điện Diên Hồng | Chùa Một Cột | Loa Thành | Điện Thái Hòa là nơi đặt ngai vàng.
+
+== cung hoa
+@ nhac -0.6 0 vui; be 0.6 0.3 cuoi
++ trong 1.8 -0.3; chieng -1.9 -0.3
+Tiếng Nhã nhạc cung đình vang lên khi có lễ hội, trống phách rộn ràng, đàn sáo dìu dặt. Năm 2003, Nhã nhạc được UNESCO ghi danh.
+nhac> Phách gõ trước, đàn theo sau, nghe cho kỹ nhé.
+? Âm nhạc trong cung vua Huế gọi là gì? | Nhã nhạc | Quan họ | Nhạc rap | Hát ru | Nhã nhạc cung đình Huế là di sản của nhân loại.
+
+== trai
+@ vua 0 0 vui dua; tho -1.1 0.2 vui; quan 1.1 0.1 binh
++ phao -2.2 -1 30 0.9; ngua 2.2 -0.9 -40
+Triều Nguyễn cho đào kênh, làm đường, lập làng ở vùng đất mới phía nam, vẽ bản đồ, chép nhiều bộ sử lớn. Nhờ sách sử ấy, hôm nay ta biết rõ chuyện ngày xưa.
+vua> Việc hôm nay phải chép lại cho con cháu mai sau.
+? Nhờ đâu ta biết chuyện ngày xưa? | Sách sử được chép lại | Đoán mò | Xem phim hoạt hình | Hỏi chim | Triều Nguyễn để lại nhiều bộ sử, bản đồ quý.
+
+== kinh chieu
+@ me -0.5 0 buon; be 0.6 0.3 lo
++ gach 1.7 0.4 20
+Chiến tranh và bão lũ từng làm nhiều cung điện đổ nát. Người Huế nhặt nhạnh từng viên gạch, từng mảnh sành để sửa lại cho giống xưa.
+be> Mẹ ơi, viên gạch này mấy trăm tuổi rồi ạ?
+? Vì sao nhiều cung điện Huế phải sửa lại? | Vì chiến tranh và bão lũ | Vì xấu quá | Vì chật | Vì hết sơn | Việc sửa chữa vẫn được làm cẩn thận tới hôm nay.
+
+== kinh vang
+@ me -0.5 0 vui; be 0.55 0.3 cuoi vay
++ dan-chim 0 -1.5
+* tre 5 0 -1 4
+Năm 1993, Quần thể di tích Cố đô Huế trở thành Di sản Thế giới đầu tiên của Việt Nam. Bé có thể mặc áo dài, đội nón bài thơ, bước qua Ngọ Môn như ngày xưa.
+be> Cháu chào Huế! Cháu tới thăm Kinh thành đây!
+? Di sản Thế giới đầu tiên của Việt Nam là nơi nào? | Quần thể di tích Cố đô Huế | Vịnh Hạ Long | Phố cổ Hội An | Thánh địa Mỹ Sơn | UNESCO ghi danh Huế năm 1993.

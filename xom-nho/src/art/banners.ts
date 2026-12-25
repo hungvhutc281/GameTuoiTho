@@ -1,5 +1,6 @@
 // Bốn góc tuổi thơ, mỗi danh mục một cảnh: sân đình, hiên nhà nhìn ra đồng, gốc đa đêm trăng, giếng nước ao sen.
 import type { Part } from '../content.ts';
+import { anh } from './anh.ts';
 import { BI, FRIENDS, HOA, TEO, chicken, kid, type Ctx, type KidPose } from './figures.ts';
 import { MARBLES, kite, marble, paintCourt } from './props.ts';
 import { bed, buffalo, bucket, bunting, duck, elder, haystack, hills, lantern, lotusPond, mat, moon, paddies, starsky, well } from './que.ts';
@@ -126,7 +127,7 @@ export function congLang(c: Ctx, w: number, h: number) {
   poly(c, [w * 0.245, h * 0.085, w * 0.245, h * 0.05, w * 0.755, h * 0.05, w * 0.755, h * 0.085], '#e0a942', 2.2);
 }
 
-export const BANNER: Record<Part, (c: Ctx, w: number, h: number) => void> = { choi: sanDinh, lam: hienNha, chuyen: gocDa, toan: (c, w, h) => giengNuoc(c, w, h) };
+export const BANNER: Record<Part, (c: Ctx, w: number, h: number) => void> = { choi: sanDinh, tho: anh('banner', 0.62), lam: hienNha, chuyen: gocDa, toan: (c, w, h) => giengNuoc(c, w, h) };
 
 /** Nền làm đồ chơi: hiên nhà nhìn ra đồng ở trên, chiếu cói ở dưới. */
 export function porch(c: Ctx, w: number, h: number, top: number) {

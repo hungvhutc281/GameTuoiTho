@@ -3,7 +3,7 @@ import type { Object3D } from 'three';
 import type { Clay, V3 } from './clay.ts';
 import * as M from './models.ts';
 import { DAN, LINH, SON, VANG, person, type Who } from './models.ts';
-import type { Cam, Kit } from './view.ts';
+import type { Cam, Kit } from './kit.ts';
 
 const { PI, sin, cos, abs, max, min, hypot } = Math, TAU = PI * 2;
 type XZ = [number, number];

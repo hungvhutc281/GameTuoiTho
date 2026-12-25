@@ -1,5 +1,5 @@
 // Thả diều: giữ để kéo dây cho diều lên, thả tay cho dây chùng lại.
-import { sfx } from '../audio.ts';
+import { can, phat, sfx } from '../audio.ts';
 import { BI, INK, kid, type Ctx } from '../art/figures.ts';
 import { bird, kite, stormCloud } from '../art/props.ts';
 import { areca, bamboo, cloud, communalHouse, grass, house, seeded, sky } from '../art/scenery.ts';
@@ -10,7 +10,8 @@ interface Thing { on: boolean; kind: 'chim' | 'giong' | 'may'; x: number; alt: n
 
 export function create(s: Stage): Game {
   let alt = 6, best = 6, vy = 0, x = s.w / 2, tilt = 0, aimX = s.w / 2, hold = false, started = false;
-  let tension = 0, lives = 3, safe = 0, over = false, snapped = 0, clock = 0, nextAlt = 40, creak = 0, song = 0, note = 0;
+  let tension = 0, lives = 3, safe = 0, over = false, snapped = 0, clock = 0, nextAlt = 40, creak = 0, song = 0;
+  void can('thu');
   let gust = 0, gustDir = 1, nextGust = 14, rings = 0;
   let ground: HTMLCanvasElement, gh = 0;
   const things: Thing[] = Array.from({ length: 14 }, () => ({ on: false, kind: 'chim', x: 0, alt: 0, vx: 0, got: false }));
@@ -44,7 +45,7 @@ export function create(s: Stage): Game {
     nextGust -= dt;
     if (nextGust <= 0 && alt > 50) {
       gust = 2.4; gustDir = Math.random() < 0.5 ? -1 : 1; nextGust = rand(9, 14);
-      sfx.whoosh(); s.float('Gió giật!', s.w / 2, s.h * 0.3, '#ffb0a0', 28, 1.3);
+      if (!phat('vut', { cao: -7 })) sfx.whoosh(); phat('co', { to: 0.8, tre: 0.1 }); s.float('Gió giật!', s.w / 2, s.h * 0.3, '#ffb0a0', 28, 1.3);
     }
     gust = Math.max(0, gust - dt);
     vy += clamp((hold ? 11 : -3.2) - vy, -40 * dt, 34 * dt);
@@ -58,8 +59,8 @@ export function create(s: Stage): Game {
 
     if (tension > 72 && (creak -= dt) < 0) { creak = 0.24 - (tension - 72) * 0.005; sfx.creak(); }
     if (tension >= 100) { snapped = 0.01; sfx.snap(); s.shake(0.2); s.float('Đứt dây rồi!', s.w / 2, s.h * 0.4, '#ffb0a0', 34, 1.3); end('căng quá đứt dây'); return; }
-    if (alt > 80 && (song -= dt) < 0) { // lên đủ cao thì sáo diều cất tiếng
-      song = 0.5; sfx.flute([392, 440, 523, 587, 523, 440, 392, 330][note++ % 8], 0.55, 0.035);
+    if (alt > 80 && (song -= dt) < 0) { // lên cao thì nghe diều phần phật, dây càng căng tiếng càng gắt
+      song = 1.3; phat('co', { to: 0.16 + Math.min(0.3, tension * 0.004), cao: tension / 25 });
     }
 
     spawn();
@@ -75,7 +76,7 @@ export function create(s: Stage): Game {
         if (!t.got && d < R + 28) { t.got = true; rings++; tension = Math.max(0, tension - 35); sfx.pickup(); s.float('Gió êm!', t.x, y - 26, '#b9f07c', 21, 0.9); }
       } else if (safe <= 0 && d < R + (t.kind === 'chim' ? 11 : 26)) {
         lives--; safe = 1.6; vy = -7; tension = Math.min(92, tension + 8);
-        if (t.kind === 'chim') sfx.cluck(); else sfx.drum(1);
+        if (t.kind === 'chim') { if (!phat('chimbay')) sfx.cluck(); } else if (!phat('sam')) sfx.drum(1);
         s.shake(0.2); s.lives(lives); s.float(t.kind === 'chim' ? 'Đụng cò!' : 'Mây giông!', x, ky() - 50, '#ffb0a0', 26);
         if (lives <= 0) { end('va chạm ba lần'); return; }
       }
@@ -148,7 +149,7 @@ export function create(s: Stage): Game {
 
 export const info: Info = {
   id: 'tha-dieu', stats: ['mét'], lives: 3, lead: 'Diều của tui lên cao', unit: 'mét',
-  goals: [200, 310, 450, 540], goalText: (n) => `Đưa diều lên cao ${n} mét`,
+  goals: [150, 230, 350, 540], thu: 50, goalText: (n) => `Đưa diều lên cao ${n} mét`,
   titles: ['Mới rời bờ đê', 'Diều đã no gió', 'Sáo diều vang xa', 'Diều chạm mây', 'Trạng nguyên thả diều'],
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

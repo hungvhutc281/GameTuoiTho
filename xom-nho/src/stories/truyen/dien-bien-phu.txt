@@ -1,0 +1,82 @@
+loai: Tư liệu
+nguon: Báo Nhân Dân: Vận tải thô sơ ở Điện Biên Phủ | https://special.nhandan.vn/van-tai-tho-so-net-doc-dao-trong-chien-dich-DBP/index.html
+vai tho = Chú Thồ | ao:#7a6a4a quan:#4c4a36 mu:non
+vai linh = Chú bộ đội | ao:#5f7348 quan:#4c5c3a mu:coi
+vai na = Cô dân công | tre nu ao:#7a4a5a quan:#2b2522 mu:non toc:xoa
+vai phao = Anh pháo thủ | tre ao:#5f7348 quan:#4c5c3a mu:coi
+vai tg = Đại tướng Võ Nguyên Giáp | ao:#6b7d56 quan:#56663f mu:coi
+vai be = Bé Mường | be nu ao:#e8a530 dat toc:bim
+vai tay = Lính Pháp | ao:#c9b78a quan:#b5a272 mu:coi mau:#8d979d da:#f2cda8
+
+== doi
+@ tay 0.4 0 cuoi chong
++ phao -1.4 -0.2 30; ham-coc 1.6 -1.1 -10 0.8
+* linh-tay 5 0 -0.9 3.6
+Cuối năm 1953, quân Pháp chiếm thung lũng Điện Biên Phủ, xây 49 cứ điểm với hầm hào, dây thép gai, xe tăng, máy bay. Chúng khoe đây là pháo đài không ai phá nổi.
+tay> Ở đây thì không ai lên tới được đâu!
+? Quân Pháp gọi Điện Biên Phủ là gì? | Pháo đài không ai phá nổi | Khu nghỉ mát | Chợ lớn | Vườn hoa | Tập đoàn cứ điểm có 49 vị trí phòng thủ.
+
+== lang som
+@ tho 0 0 vui gio; be -1.1 0.3 vui om; na 1.05 0.1 vui
++ xe-dap 2 -0.5 -40; bao-gao -2 0.5
+* dan-cong 5 0 -1.4 4.2
+Bộ đội ta ở trên núi cần gạo, cần muối. Đường xa hàng trăm cây số. Khắp các làng, hàng chục vạn người đi dân công gánh gạo ra tiền tuyến.
+be> Chú ơi, cho cháu góp ống gạo này!
+? Dân công làm nhiệm vụ gì? | Chở gạo, đạn ra mặt trận | Bán hàng | Xây chùa | Trồng hoa | Cả nước cùng góp sức cho chiến dịch.
+
+== lang
+@ tho -0.2 0.1 quyet danh; na 0.95 0.1 vui
++ xe-tho -1.6 0 50 1.1; tre 2.2 -0.8 0 0.8
+Chú Thồ có chiếc xe đạp cũ. Chú buộc thêm đoạn tre vào tay lái, thêm cọc tre sau yên, thế là chiếc xe chở được hai, ba tạ gạo.
+tho> Buộc thêm khúc tre này là đẩy qua đèo được!
+? Chú Thồ dùng gì để cải tiến xe đạp? | Đoạn tre | Động cơ | Bánh xe tăng | Dây chun | Tay lái nối thêm tre giúp giữ thăng bằng khi đẩy.
+
+== nui dem
+@ tho -0.75 0.35 quyet keo q:60; na 0.8 0.3 quyet keo q:50
++ xe-tho 0.05 -0.55 65 1; xe-tho -1.9 -0.8 65 0.9; xe-tho 1.9 -1 65 0.9
+Ban ngày máy bay giặc bắn phá, đoàn xe đi ban đêm. Hơn hai vạn chiếc xe thồ nối nhau vượt đèo dốc dựng đứng.
+na> Hò dô ta nào! Kéo xe qua đèo!
+? Có khoảng bao nhiêu xe đạp thồ? | Hơn hai vạn chiếc | Mười chiếc | Một trăm chiếc | Hai chiếc | Hơn 20.000 xe đạp thồ đã tham gia chiến dịch.
+
+== nui
+@ phao -0.8 0.1 quyet keo q:60; linh 1.1 0.3 quyet keo q:60
++ phao 0.15 -0.6 60 1.1
+* bo-doi 6 0 -1.6 4.4
+Những khẩu pháo nặng hơn hai tấn được kéo bằng tay qua núi cao, vực sâu. Anh Tô Vĩnh Diện đã lấy thân mình chèn pháo để pháo không lao xuống vực.
+phao> Hò dô ta nào! Thà hy sinh, quyết bảo vệ pháo!
+? Pháo được đưa lên núi bằng cách nào? | Kéo bằng tay | Máy bay chở | Thả bè | Tự chạy | Hàng trăm người kéo một khẩu pháo bằng dây tời.
+
+== rung dem
+@ tg -0.2 0 nghi binh; linh 1 0.1 binh
++ ban 0 0.7 0 0.9; cuon-to 0 0.7 0 0.8 y:0.4; den-dem 0.5 0.7 0 0.8 y:0.44
+Kế hoạch ban đầu là đánh nhanh. Đại tướng Võ Nguyên Giáp suy nghĩ suốt đêm rồi quyết định đổi: đánh chắc, tiến chắc, kéo pháo ra chuẩn bị lại thật kỹ.
+tg> Chưa chắc thắng thì chưa đánh. Phải giữ gìn từng người lính.
+? Đại tướng đổi cách đánh thế nào? | Từ đánh nhanh sang đánh chắc | Từ đánh sang bỏ về | Từ núi xuống biển | Không đổi gì | Ông gọi đó là quyết định khó khăn nhất đời mình.
+
+== ham
+@ linh -0.5 0.1 quyet danh; phao 0.7 0 quyet danh
+Bộ đội đào hàng trăm cây số hào sâu, mỗi ngày lấn thêm một chút, vây chặt quân địch. Đêm đào hào, tay phồng rộp mà vẫn hát.
+linh> Đào thêm mười mét nữa rồi nghỉ nhé!
+? Bộ đội đào hào để làm gì? | Tiến gần và vây chặt quân địch | Trồng rau | Tìm vàng | Nuôi cá | Hệ thống hào siết dần quanh các cứ điểm.
+
+== doi dem
+@ linh -0.5 0.1 quyet gio; phao 0.7 0 quyet danh
++ phao -1.9 -0.4 40; lua 1.9 -1.4 0 1.2; khoi 1.9 -1.4; khoi -1 -2.4 0 1.2
+* bo-doi 6 0.2 -1.2 4.2
+Ngày 13 tháng 3 năm 1954, trận đánh mở màn. Suốt 56 ngày đêm, mưa dầm, cơm vắt, bộ đội ta giành từng ngọn đồi.
+phao> Pháo đã sẵn sàng! Bắn!
+? Trận Điện Biên Phủ kéo dài bao lâu? | 56 ngày đêm | Một ngày | Mười năm | Một giờ | Từ ngày 13 tháng 3 đến 7 tháng 5 năm 1954.
+
+== sa 2
+Chiều 7 tháng 5 năm 1954, lá cờ Quyết chiến Quyết thắng tung bay trên nóc hầm tướng Đờ Cát. Cả thung lũng rền vang tiếng reo.
+linh> Thắng rồi! Điện Biên Phủ thắng rồi!
+? Chiến thắng Điện Biên Phủ là ngày nào? | 7 tháng 5 năm 1954 | 2 tháng 9 năm 1945 | 30 tháng 4 năm 1975 | 19 tháng 8 năm 1945 | Lá cờ thắng trận bay trên nóc hầm chỉ huy của địch.
+
+== lang vang
+@ tho -0.5 0 vui; be 0.5 0.3 cuoi reo; na 1.3 0 cuoi
++ xe-dap -1.7 -0.2 40; hoa-dao 2.2 0
+* dan-reo 6 0 -1.5 4.4
+Chiến thắng ấy chấm dứt chín năm chống Pháp, vang danh khắp năm châu. Chú Thồ trở về làng, chiếc xe đạp lại chở lúa, chở trẻ con đi học.
+be> Xe này đã lên tận Điện Biên hả chú?
+tho> Ừ, nó cũng là một chiến sĩ đấy!
+? Chiến thắng Điện Biên Phủ chấm dứt điều gì? | Chín năm kháng chiến chống Pháp | Nạn đói | Bão lụt | Mùa đông | Sau chiến thắng, Pháp phải ký hiệp định Giơ-ne-vơ.
