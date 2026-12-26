@@ -20,7 +20,7 @@ export function createLoop(frame: (dt: number) => void, onSlow?: () => void): Lo
 
   const tick = (now: number) => {
     id = requestAnimationFrame(tick);
-    const raw = (now - last) / 1000;
+    const raw = Math.max(0, now - last) / 1000;   // máy nghẽn thì `now` có thể sớm hơn lúc start(), không cho thời gian chạy lùi
     last = now;
     frame(Math.min(raw, 0.05));
 

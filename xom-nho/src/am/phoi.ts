@@ -47,7 +47,14 @@ const TRO: Record<string, Phoi> = {
   'danh-du': { nhac: 'hoi-lang', nen: 'hoi' },
   'day-gay': { nhac: 'thi-dau', nen: 'hoi' },
 };
-const TOAN: Record<string, TenNen> = { 'keo-gau': 'lang', 'dem-dan': 'dong', 'di-cho': 'hoi', 'cau-tre': 'suoi', 'chia-banh': 'lua', 'ga-gay': 'lang' };
+const TOAN: Record<string, TenNen> = { 'keo-gau': 'lang', 'dem-dan': 'dong', 'di-cho': 'hoi', 'cau-tre': 'suoi', 'chia-banh': 'lua', 'ga-gay': 'lang',
+  'nghe-dem': 'gio', 'cho-lon': 'lang', 'meo-ca': 've', 'chim-se': 'lang', 'nhat-trung': 'lang', 'de-qua-cau': 'suoi', 'ech-nhay': 'suoi', 'ong-hoa': 'dong', 'tau-hoa': 'dong', 'xe-khach': 'hoi',
+  'cho-xuong': 'lang', 'dieu-hinh': 'gio', 'lat-san': 'san', 'can-dua': 'hoi', 'voi-tam': 'suoi', 'ngua-dua': 'gio', 'cu-dem': 'dem', 'boc-lich': 'hoi', 'ruoc-den': 'dem', 'boc-bi': 'san' };
+/** Bài toán nào chưa có bài riêng thì mượn một bài quen, không bài nào trùng bài nào. */
+const NHAC_TOAN: Record<string, TenNhac> = {
+  'nghe-dem': 'ru-em', 'cho-lon': 'dung-dang', 'meo-ca': 'hien-nha', 'chim-se': 'dong-que', 'nhat-trung': 'san-choi', 'de-qua-cau': 'bac-kim-thang', 'ech-nhay': 'lo-co', 'ong-hoa': 'da-cau', 'tau-hoa': 'thi-dau', 'xe-khach': 'xom-nho',
+  'cho-xuong': 'bat-de', 'dieu-hinh': 'tha-dieu', 'lat-san': 'hoi-lang', 'can-dua': 'dap-nieu', 'voi-tam': 'bao-bo', 'ngua-dua': 'co-lau', 'cu-dem': 'dem-trang', 'boc-lich': 'danh-du', 'ruoc-den': 'den-ong-sao', 'boc-bi': 'ban-bi',
+};
 const LAM: Record<string, TenNen> = { 'dieu-giay': 'gio', 'thuyen-giay': 'suoi', 'trong-lon': 'hoi', 'den-ong-sao': 'dem' };
 /** Bài riêng của từng món: trùng tên với món đó, xem cong-cu/am-thanh/dongdao.py. */
 const rieng = (id: string, thay: TenNhac): TenNhac => (id in NHAC ? (id as TenNhac) : thay);
@@ -62,7 +69,7 @@ const MAC: Phoi = { nhac: 'san-choi', nen: 'san' };
 export function khiMon(part: Part, id: string, choi: boolean, nen?: TenNen) {
   hatMon(id, choi, part === 'tho' || !!TRO[id]?.im || !!TRO[id]?.khe);
   void can('chung', ...(part === 'choi' ? ['san', 'not'] as const : part === 'tho' ? ['san', 'not', 'thu', ...(id === 'phao-giay' ? ['nghe' as const] : [])] as const : part === 'lam' ? ['nghe', 'san', 'not'] as const : ['san', 'not'] as const));
-  if (part === 'toan') return khongKhi(rieng(id, 'gieng-nuoc'), TOAN[id] ?? 'lang', 0.32, 0.35);
+  if (part === 'toan') { const nghe = id === 'nghe-dem'; return khongKhi(NHAC_TOAN[id] ?? rieng(id, 'gieng-nuoc'), TOAN[id] ?? 'lang', nghe ? 0.09 : 0.3, nghe ? 0.1 : 0.35); } // trò nghe tiếng thì nhạc chỉ thoảng qua
   if (part === 'lam') return khongKhi(rieng(id, 'hien-nha'), LAM[id] ?? 've', 0.36, 0.16);
   dang = [part, id, choi, nen]; const chay = choi ? doan : null, p = chay || (TRO[id] ?? MAC), to = p.toNen ?? 0.4;
   khongKhi(choi && p.im ? null : chay ? DUOI[id] ?? p.nhac : rieng(id, p.nhac), nen ?? p.nen, choi ? (p.khe ? 0.13 : 0.3) : 0.44, to);

@@ -1,0 +1,31 @@
+// Bảng này do cong-cu/am-thanh/vat.py sinh ra, đừng sửa tay.
+export const BAN_VAT = 'cccdf58f';
+/** Tiếng thật ngoài đời: mỗi tên có vài bản thu, số là độ dài tính bằng giây. */
+export const VAT = {
+  gagay: [1.83, 2.01, 1.89, 2.38],
+  gamai: [0.75, 0.62, 1.45],
+  vit: [0.19, 0.2, 0.48, 1.3],
+  lon: [0.95, 1.08, 0.73],
+  meo: [0.52, 0.79, 0.52, 1.07],
+  cho: [0.52, 0.28, 0.27],
+  de: [0.81, 0.8, 0.7, 1.05],
+  trau: [1.63, 1.29, 2.08],
+  ech: [0.74, 0.5, 0.5],
+  ong: [1.75, 2.0, 2.0],
+  cu: [2.8, 3.0],
+  se: [1.71, 2.0],
+  canh: [1.42],
+  ngua: [1.75],
+  phi: [2.6, 2.4],
+  voi: [1.31],
+  tau: [2.7],
+  tauchay: [3.0],
+  coi: [0.36, 0.49],
+  chuongxe: [0.92, 0.67],
+  dongho: [1.06],
+  nhai: [1.6],
+  rot: [1.8, 1.8],
+  xu: [0.88, 0.94],
+  cuoibe: [1.7, 2.0],
+  hoanho: [2.4, 2.4, 2.6],
+} as const;

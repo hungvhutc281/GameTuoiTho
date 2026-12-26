@@ -8,7 +8,7 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | Game 9x, 2k | Đường làng | 6 trò 3D: Trêu chó quanh làng, Ăn trộm ổi, Bẻ ngô trộm, Tắm sông ao hồ, Pháo giấy ngày hội, Ném đất ném bùn. Trò nào cũng có một màn riêng rồi tới đoạn chạy trốn về nhà. Kịch bản ở `../KICH_BAN_9X_2K.md` |
 | Làm đồ chơi | Hiên nhà ông | 14 món. Bé tự chọn giấy, cắt, gấp, phết hồ, dán, tô màu trên Bàn thủ công, rồi mang món vừa làm ra chơi trong cảnh 3D |
 | Kể chuyện | Gốc đa | 34 chuyện từ thuở Lạc Long Quân tới hôm nay, mỗi chuyện 10 trang có cảnh 3D, lời kể và lời thoại thu sẵn, nhạc riêng cho từng thời, cuối chuyện có câu hỏi cho bé |
-| Học toán cùng bé | Giếng nước | 6 bài |
+| Học toán cùng bé | Giếng nước | 26 bài chia bảy nhóm: tập đếm; so sánh, tìm quy luật; cộng và trừ; nhân, chia, đoán bi; hình và đường đi; cân, đong, đo, tính tiền; giờ và ngày. Con vật, tàu xe, đám đông trong bài đều kêu bằng tiếng thu ngoài đời; bé chạm vào con vật thì nó kêu và mang số để đếm |
 
 ## Chạy
 
@@ -35,7 +35,7 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | `src/stories/` | `truyen/*.txt`: lời kể, lời thoại, cảnh, câu hỏi, nguồn của từng chuyện. `kich-ban.ts`: đọc tệp chuyện. `san-khau.ts`: dựng cảnh. `dien-vien.ts`: nhân vật. `canh.ts`: bối cảnh. `do-vat.ts`, `models.ts`: đồ vật, nhà, thuyền, voi |
 | `src/stories/giong-ke.ts`, `nhac.ts`, `bai-hat.ts` | Phát lời kể thu sẵn, nhạc từng trang, bài hát YouTube hợp với từng chuyện |
 | `src/man-hinh.ts` | Tự mở toàn màn hình trên điện thoại, chặn phóng to thu nhỏ, giữ màn hình sáng lúc kể chuyện |
-| `src/math/` | `topics.ts`: sinh đề. `scenes.ts`: hình minh họa |
+| `src/math/` | Sáu bài đầu: `topics.ts` sinh đề, `scenes.ts` vẽ cảnh. Hai mươi bài sau: `de-moi.ts`, `de-moi-2.ts` sinh đề, `canh-1.ts`, `canh-2.ts` vẽ cảnh, `ve-vat.ts` con vật và đồ vật, `khung.ts` khung vẽ chung. `tieng.ts`: bài nào kêu tiếng gì, lúc nào. `cham.ts`: chạm vào hình để nghe và đếm |
 | `src/art/` | Nhân vật, phong cảnh, bốn cảnh tuổi thơ (`banners.ts`), hình nhỏ (`icons.ts`) |
 | `src/pages/` | Trang đầu, danh sách, làm đồ chơi, kể chuyện, hộp thiếc |
 | `src/audio.ts` | Phát nhạc, tiếng nền, tiếng động. `src/am/phoi.ts`: trang nào, trò nào dùng nhạc gì. `src/stories/nhac.ts`: nhạc và tiếng động của từng chuyện. `src/am/bang.ts` là tệp tự sinh, đừng sửa tay |
@@ -43,7 +43,7 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | `src/ung-ho.ts` | Bong bóng "Ủng hộ tôi" ở cổng làng, mở mã QR chuyển khoản. Đổi tài khoản thì thay `public/img/ung-ho.png` |
 | `src/giong.ts`, `src/am/loi.ts` | Đọc chữ bằng giọng nữ thu sẵn; lời chào, lời khen, lời động viên |
 | `src/am/hieu.ts` | Tiếng hiệu riêng của từng khu: lúc bước vào, lúc thắng, lúc chưa qua |
-| `public/am/` | `nhac/`: 70 bản nhạc nền, mỗi trò, mỗi món đồ chơi, mỗi bài toán một bản trùng tên. `giong/`: giọng đọc. `nen/`: gió, mưa, chim, dế, chợ. `tieng/`: tiếng động. `NGUON.txt`: nguồn và giấy phép từng tiếng |
+| `public/am/` | `nhac/`: 70 bản nhạc nền, mỗi trò, mỗi món đồ chơi, mỗi bài toán một bản trùng tên. `giong/`: giọng đọc. `nen/`: gió, mưa, chim, dế, chợ. `tieng/`: tiếng động. `vat/`: 60 tiếng thật của con vật, tàu xe, con người trong phần toán, có `NGUON.txt` riêng. `NGUON.txt`: nguồn và giấy phép từng tiếng |
 | `cong-cu/am-thanh/` | Mã soạn nhạc và cắt ghép tiếng động |
 | `cong-cu/giong/` | Gom chữ trong app, đọc thành tiếng, tự nghe lại để chấm |
 | `src/games/duong-lang/nut-bam.ts` | Vị trí và hình các nút trên màn hình của game 9x |
@@ -60,7 +60,7 @@ Mục tiêu tỷ lệ thắng của trò dân gian: Dễ trên 85%, Trung bình 
 - **Nới tay:** thua hai ván liền ở Dễ hoặc Trung bình thì đích ván sau ngắn lại 20%, thua ba ván thì 40%. Xem `goalOf` trong `src/engine/shell.ts`.
 - **Ô ăn quan:** đối thủ ở từng mức nằm trong `FOES` (số nước tính trước, tỷ lệ đi nhầm).
 - **Làm đồ chơi:** bảng `FEEL` trong `src/crafts/game.ts`.
-- **Đố sử:** `RULES` trong `src/stories/quiz.ts`. **Toán:** `rules` của từng bài trong `src/math/topics.ts`.
+- **Đố sử:** `RULES` trong `src/stories/quiz.ts`. **Toán:** `rules` của từng bài trong `src/math/topics.ts`, `de-moi.ts`, `de-moi-2.ts`.
 - **Siêu khó tự chỉnh:** ở làm đồ chơi, đố sử và toán, thắng thì ván sau gắt hơn 12%, thua thì nới 2,28%, nên chơi nhiều ván thì tỷ lệ thắng về quanh 15%. Xem `ease` trong `src/store.ts`. Muốn đổi 15% thành số khác thì đổi hai hệ số sao cho `a^p × b^(1-p) = 1`, với `p` là tỷ lệ thắng mong muốn.
 
 ## Số người chơi
@@ -86,6 +86,7 @@ Khai báo trong `info` của từng trò: `nguoi` là các số người cho ch�
 - **Nhạc từng món:** soạn ở `cong-cu/am-thanh/dongdao.py`. Bài dựa trên dân ca: Trống cơm (đập niêu, trống lon), Lý ngựa ô (cờ lau), Lý kéo chài (kéo co, thuyền giấy), Inh lả ơi (nhảy sạp), Cò lả (thả diều, diều giấy), Đi cấy (đánh khăng), Qua cầu gió bay (đánh đu), Xòe hoa (đẩy gậy), Lý cây bông (đá cầu), Lý lu là (trộm ổi), Bắc kim thang. Các bài còn lại phổ từ lời đồng dao theo dấu giọng từng chữ. Đèn ông sao dùng điệu rước đèn tự soạn: bài "Chiếc đèn ông sao" của nhạc sĩ Phạm Tuyên còn bản quyền, muốn dùng thì phải xin phép trước, có tệp hợp lệ rồi thì đặt tên `den-ong-sao.mp3`.
 - **Giọng đọc ngoài phần chuyện:** bộ đọc VieNeu-TTS v3 Turbo, giọng nữ Ngọc Linh, đọc chậm và làm ấm. Tên tệp tính từ chính câu chữ, nên **sửa chữ thì phải thu lại câu đó**, chưa thu thì app im chứ không đọc sai. Cách thu: `node cong-cu/giong/gom-chu.mjs` (gom chữ), `python cong-cu/giong/doc-may.py <thư mục máy nghe> 0 1` (chỉ thu câu chưa có), rồi `python cong-cu/giong/dua-vao.py` (chép vào app).
 - **Tiếng động:** cắt từ bản thu thật, phạm vi công cộng (CC0). Mạng yếu chưa tải kịp thì máy tự tạo tiếng thay thế.
+- **Tiếng thật trong phần toán:** cắt bằng `cong-cu/am-thanh/vat.py` từ các bản thu CC0 ghi trong `vat_nguon.json`, ra `public/am/vat/` và bảng tự sinh `src/am/bang-vat.ts`; phát bằng `keu()` trong `src/am/vat.ts`. Bài "Nghe tiếng đoán số" chỉ dùng những tệp có đúng một tiếng kêu, liệt kê ở `MOT` trong `src/math/tieng.ts`; thêm tệp vào đó thì phải nghe kỹ xem có đúng một tiếng không, kẻo bé đếm đúng mà app chấm sai.
 - **Vào là có tiếng:** vừa mở link là app thử phát ngay. Trình duyệt nào bắt phải chạm trước thì hiện màn mở cổng "Chạm để vào chơi" (`src/mo-cong.ts`), chạm chỗ nào cũng vào và có nhạc luôn. Không có cách nào vượt lệnh chặn này của trình duyệt. Người chơi đã tự tắt tiếng thì lần sau vẫn tắt.
 - **Âm lượng:** nút hình loa ở mọi trang mở bảng có bốn thanh kéo, trong ván thì bấm nút tạm dừng rồi chọn Âm lượng. Mức lúc mới vào nằm ở `AM_GOC` trong `src/store.ts`.
 - **Đổi nhạc của một trò:** sửa `src/am/phoi.ts`. Của một chuyện: sửa `src/stories/nhac.ts`.
@@ -102,4 +103,5 @@ Khai báo trong `info` của từng trò: `nguoi` là các số người cho ch�
 
 - **Một chuyện mới:** thêm dòng vào `CHUYEN` trong `content.ts`, viết `src/stories/truyen/<id>.txt` theo mẫu các tệp có sẵn, đặt ảnh vào `public/img/chuyen/<id>.webp`.
 - **Một sân trốn tìm mới:** thêm một mục vào `BAN_DO` trong `src/games/tron-tim-xom/ban-do.ts`. Đồ vật có sẵn ở `LOAI`.
+- **Một bài toán mới:** thêm đề vào `src/math/de-moi-2.ts`, cảnh vào `canh-2.ts`, tiếng vào `T` trong `tieng.ts`, tên bài vào `TOAN` và `NHOM_TOAN` trong `content.ts`, hình nhỏ vào `src/art/icons-toan.ts`, nhạc vào `NHAC_TOAN` trong `src/am/phoi.ts`, rồi thu giọng câu hỏi.
 - **Một trò mới:** viết `src/games/<id>.ts` theo mẫu `dap-nieu.ts`, thêm vào `TRO` trong `content.ts`, `GAMES` trong `main.ts`, hình vào `ICON` trong `icons.ts` các bước hướng dẫn vào `CACH` trong `cach-choi.ts`, nhạc và tiếng nền vào `src/am/phoi.ts`.

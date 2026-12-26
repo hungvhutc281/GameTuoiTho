@@ -267,6 +267,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .asked { min-height: 2.7em; display: grid; place-items: center; font-size: 1.14rem; font-weight: 700; line-height: 1.35; text-align: center; text-wrap: balance; }
 .answers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-top: 12px; }
 .answers.long { grid-template-columns: 1fr; }
+.answers i { display: inline-block; width: 1.15em; height: 1.15em; margin-right: .55em; vertical-align: -.2em; border: 2px solid var(--ink); border-radius: 50%; }
 .answers button { min-height: 58px; padding: 8px 12px; font-size: 1.2rem; font-weight: 700; line-height: 1.25; background: var(--trang); border: 2.5px solid var(--ink); border-radius: 13px; box-shadow: 0 3px 0 var(--ink); }
 .answers.long button { min-height: 48px; font-size: 1rem; }
 .answers button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
@@ -508,7 +509,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .khay { flex: 1 1 36%; min-width: 0; overflow-y: auto; padding-inline: 18px; }
   .quiz, .tale { flex-direction: row; flex-wrap: wrap; }
   .quiz .scene, .diorama { flex: 1 1 58%; height: 100%; border-right: 3px solid var(--ink); border-bottom: 0; }
-  .quiz .clock { position: absolute; z-index: 1; inset: auto 0 0; }
+  .quiz .clock { position: absolute; z-index: 1; inset: auto 0 0 60%; border-bottom: 0; } /* nằm dưới cột câu hỏi, không che hình */
   .quiz .sheet, .tale .sheet { flex: 1 1 38%; min-width: 0; height: 100%; max-height: none; overflow-y: auto; padding-inline: 22px max(22px, env(safe-area-inset-right)); }
   .quiz .sheet { display: flex; flex-direction: column; justify-content: center; }
   .tale .sheet { padding-top: 20px; }

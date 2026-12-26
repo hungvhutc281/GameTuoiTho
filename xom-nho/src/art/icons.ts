@@ -3,6 +3,7 @@ import { THO } from '../content.ts';
 import { TOYS } from '../crafts/toys.ts';
 import { anh } from './anh.ts';
 import { cake } from '../math/scenes.ts';
+import { ICON_TOAN } from './icons-toan.ts';
 import { BI, FRIENDS, HOA, INK, TEO, can, chicken, dep, kid, type Ctx, type KidPose } from './figures.ts';
 import { MARBLES, TOP_COLORS, drum, kite, marble, pot, reed, top, warship, whip } from './props.ts';
 import { bambooBridge, buffalo, bucket, duck, goat, haystack, well } from './que.ts';
@@ -24,6 +25,7 @@ const dot = (c: Ctx, x: number, y: number, r: number, col: string, line = 1.8) =
 
 export const ICON: Record<string, Paint> = {
   ...Object.fromEntries(THO.map((m) => [m.id, anh(m.id)])),
+  ...ICON_TOAN,
   'tat-lon': (c, w, h) => { bg(c, w, h, '#f8dda6', '#cf9257'); can(c, w * 0.36, h * 0.88, h * 0.56, 0); dep(c, w * 0.7, h * 0.52, h * 0.62, 0.7, 0.62); },
   'nhay-day': (c, w, h) => { bg(c, w, h, '#a9d3c4', '#cf8463'); c.strokeStyle = '#c23a24'; c.lineWidth = 3.4; c.beginPath(); c.moveTo(w * 0.2, h * 0.66); c.bezierCurveTo(w * 0.22, -h * 0.3, w * 0.78, -h * 0.3, w * 0.8, h * 0.66); c.stroke(); kid(c, w * 0.2, h * 0.95, h * 0.5, HOA, pose({ arm: 0.4 })); kid(c, w * 0.8, h * 0.95, h * 0.5, FRIENDS[4], pose({ arm: 0.4 })); kid(c, w * 0.5, h * 0.8, h * 0.54, BI, pose({ arm: 1 })); },
   'dap-nieu': (c, w, h) => { bg(c, w, h, '#bfe0cc', '#cf9257'); c.strokeStyle = '#8b4a2f'; c.lineWidth = 6; c.beginPath(); c.moveTo(0, 5); c.lineTo(w, 5); c.stroke(); [0.2, 0.5, 0.8].forEach((x, i) => pot(c, w * x, h * 0.6, h * 0.36, '', (i - 1) * 0.12)); c.strokeStyle = INK; c.lineCap = 'round'; c.lineWidth = 8; c.beginPath(); c.moveTo(w * 0.94, h * 0.98); c.lineTo(w * 0.62, h * 0.72); c.stroke(); c.strokeStyle = '#d9b061'; c.lineWidth = 4.6; c.stroke(); },

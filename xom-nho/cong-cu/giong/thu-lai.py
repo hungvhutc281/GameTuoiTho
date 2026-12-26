@@ -19,14 +19,14 @@ tts = Vieneu(precision='int8', threads=int(os.environ.get('LUONG', 2))); chu = {
 for i, k in enumerate(x for x in json.load(open(DS, encoding='utf8')) if x in chu):
     if i % tong != phan: continue
     if time.time() - t0 > han: print('hết giờ ở câu', i); break
-    c = dm.thanh_loi(chu[k][2]); g = dm.chu(c); p = os.path.join(dm.RA, k + '.mp3'); (cu, sai), hay = cham(giai(p), g), None; tot, quen = cu, [sai]
+    c = dm.thanh_loi(chu[k][2]); g = dm.chu(c); ai = chu[k][4]; p = dm.tep(k, ai); (cu, sai), hay = cham(giai(p), g), None; tot, quen = cu, [sai]
     # phần lớn câu hỏng là mất phụ âm của chữ đầu, nên cho đọc câu mồi phía trước rồi cắt đi
     for lan in range(5):
         if tot == 0: break
         moi = ['Này nhé. ', 'Bé ơi! ', '', 'Nghe này. ', 'Này nhé. '][lan]
-        a = np.asarray(tts.infer(moi + c, voice=dm.GIONG, temperature=[.7, .8, .6, .85, .75][lan])).astype(np.float64).ravel(); a = dm.bo_moi(a) if moi else a
+        a = np.asarray(tts.infer(moi + c, voice=ai, temperature=[.7, .8, .6, .85, .75][lan])).astype(np.float64).ravel(); a = dm.bo_moi(a) if moi else a
         if a is None or not moi and dm.vao_gap(a): continue
-        y = dm.lam_am(a); giay = len(y) / dm.HZ
+        y = dm.lam_am(a, dm.CHAM_RIENG.get(ai, dm.CHAM)); giay = len(y) / dm.HZ
         if len(c) / giay < 6.5 and len(c) > 25 or len(c) / giay > 27 or giay > 3 + len(c) / 8: continue
         q, sai = cham(signal.resample_poly(y, 2, 3), g); quen.append(sai)
         if q < tot: tot, hay, giu = q, y, sai

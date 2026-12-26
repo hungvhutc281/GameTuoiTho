@@ -1,14 +1,14 @@
 // Câu hỏi toán, sinh ngẫu nhiên theo mức. Chỉ có số và chữ nên chạy thử được bằng Node.
 import { mix, shuffle, type Question, type Rule } from '../engine/quiz.ts';
 
-const int = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
-const one = <T,>(a: readonly T[]) => a[int(0, a.length - 1)];
+export const int = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
+export const one = <T,>(a: readonly T[]) => a[int(0, a.length - 1)];
 /** Đáp án nhiễu: những chỗ trẻ hay nhầm trước, rồi mới tới số gần đúng. */
-const near = (n: number, slips: number[] = [], min = 0) => {
+export const near = (n: number, slips: number[] = [], min = 0) => {
   const base = n >= 30 ? [10, -10, 1, -1, 2, -2, 20, 5, -5] : [1, -1, 2, -2, 3, -3, 4, 5];
   return [...shuffle(slips.filter((x) => Number.isInteger(x) && x >= min && x !== n)).slice(0, 2), ...shuffle(base.slice(0, 4)).map((d) => n + d).filter((x) => x >= min), ...base.map((d) => n + d).filter((x) => x >= min)];
 };
-const num = (ask: string, n: number, why: string, pic?: unknown, slips: number[] = [], unit = '', min = 0) =>
+export const num = (ask: string, n: number, why: string, pic?: unknown, slips: number[] = [], unit = '', min = 0) =>
   mix(ask, `${n}${unit}`, near(n, slips, min).map((x) => `${x}${unit}`), why, pic);
 
 export type Beast = 'vit' | 'ga' | 'trau' | 'cho';
@@ -27,7 +27,7 @@ export interface Topic {
   one(level: number): Question;
 }
 /** Luật chung; mỗi chủ đề chỉ khác số giây vì có bài cần nghĩ lâu hơn. */
-const rules = (tb: number, hk: number, sk: number): Topic['rules'] => [
+export const rules = (tb: number, hk: number, sk: number): Topic['rules'] => [
   { count: 6, seconds: 0, slips: 2 }, { count: 8, seconds: tb, slips: 2 }, { count: 10, seconds: hk, slips: 2 }, { count: 10, seconds: sk, slips: 1 },
 ];
 
@@ -152,7 +152,7 @@ const BANH: Topic = {
   },
 };
 
-const gio = (h: number, m: number) => { const H = ((h + Math.floor(m / 60) - 1 + 120) % 12) + 1, M = ((m % 60) + 60) % 60; return M ? `${H} giờ ${M}` : `${H} giờ`; };
+export const gio = (h: number, m: number) => { const H = ((h + Math.floor(m / 60) - 1 + 120) % 12) + 1, M = ((m % 60) + 60) % 60; return M ? `${H} giờ ${M}` : `${H} giờ`; };
 const GIO: Topic = {
   id: 'ga-gay', lead: 'Tui xem giờ gà gáy đúng', rules: rules(18, 14, 15),
   titles: ['Dậy trễ mất rồi', 'Biết xem giờ chẵn', 'Đúng giờ tới lớp', 'Xem từng phút', 'Đồng hồ sống của xóm'],

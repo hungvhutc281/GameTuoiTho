@@ -1,7 +1,7 @@
 import { BANNER } from '../art/banners.ts';
 import { ICON, KEEP, toyIcon } from '../art/icons.ts';
 import { tinBox } from '../art/scenery.ts';
-import { CHUYEN, DANH_MUC, DO, KHU, KY_VAT, MUC, linkOf, monOf, type Mon, type Part } from '../content.ts';
+import { CHUYEN, DANH_MUC, DO, KHU, KY_VAT, MUC, NHOM_TOAN, linkOf, monOf, type Mon, type Part } from '../content.ts';
 import { tuDo } from '../crafts/tu.ts';
 import { hasKeep, save, tally, wonAny } from '../store.ts';
 import { backIcon, nutTieng, paintInto, pips, topbar } from '../ui.ts';
@@ -10,6 +10,8 @@ import { backIcon, nutTieng, paintInto, pips, topbar } from '../ui.ts';
 const CHANG: [ten: string, den: number][] = [['Thuở dựng nước', 0], ['Nghìn năm giành lại nước', 937], ['Dựng nước Đại Việt', 1300], ['Từ nhà Lê tới nhà Nguyễn', 1900], ['Thời ông bà, cha mẹ', 1999], ['Bây giờ', 9999]];
 
 const card = (part: Part, m: Mon) => `<li><a class="mon" href="${linkOf(part, m.id)}"><canvas data-icon="${m.id}" aria-hidden="true"></canvas><b>${m.ten}</b><small>${m.note}</small>${pips(part, m.id)}</a></li>`;
+const moMon = (part: Part, ds: Mon[]) => `<ul class="mons">${ds.map((m) => card(part, m)).join('')}</ul>`;
+const toan = () => NHOM_TOAN.map(([ten, ds]) => `<h2>${ten}</h2>${moMon('toan', ds.map((id) => monOf('toan', id)!))}`).join('');
 
 function timeline() {
   let from = -9999;
@@ -28,7 +30,7 @@ export function list(root: HTMLElement, part: Part) {
     <main class="page">
       <header class="banner"><canvas data-banner aria-hidden="true"></canvas><a class="round" href="#/" aria-label="Về xóm">${backIcon}</a><div><h1>${k.loai}</h1><p>${k.ten}</p></div>${nutTieng()}</header>
       <p class="lead">${k.loi}</p>
-      ${part === 'chuyen' ? timeline() : `${part === 'lam' ? ke() : ''}<ul class="mons">${DANH_MUC[part].map((m) => card(part, m)).join('')}</ul>`}
+      ${part === 'chuyen' ? timeline() : part === 'toan' ? toan() : (part === 'lam' ? ke() : '') + moMon(part, DANH_MUC[part])}
     </main>`;
   const offs = [paintInto(root.querySelector('[data-banner]')!, BANNER[part])];
   root.querySelectorAll<HTMLCanvasElement>('[data-icon]').forEach((el) => offs.push(paintInto(el, part === 'lam' ? toyIcon(el.dataset.icon!) : ICON[el.dataset.icon!])));

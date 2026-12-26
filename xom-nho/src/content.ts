@@ -9,7 +9,7 @@ export const KHU: Record<Part, Khu> = {
   tho: { ten: 'Đường làng', loai: 'Game 9x, 2k', loi: 'Sáu trò nghịch của tuổi thơ 9x, 2k, dựng 3D. Trò nào cũng có một màn riêng rồi tới đoạn chạy bán sống bán chết về nhà.', link: '#/duong-lang' },
   lam: { ten: 'Hiên nhà ông', loai: 'Làm đồ chơi', loi: 'Tự chọn giấy, cắt, bôi hồ, dán, tô màu. Làm xong thì mang ra sân chơi luôn, rồi làm thật ở nhà.', link: '#/hien-nha' },
   chuyen: { ten: 'Gốc đa', loai: 'Kể chuyện', loi: '34 cuốn chuyện 3D từ thuở Lạc Long Quân, Âu Cơ tới hôm nay. Mỗi chuyện mười trang, đọc xong có câu hỏi cho bé.', link: '#/goc-da' },
-  toan: { ten: 'Giếng nước', loai: 'Học toán cùng bé', loi: 'Đếm vịt, đi chợ, kéo gàu. Ba mẹ ngồi cạnh thì vui hơn.', link: '#/gieng-nuoc' },
+  toan: { ten: 'Giếng nước', loai: 'Học toán cùng bé', loi: 'Hai mươi sáu bài vừa chơi vừa đếm. Chạm vào con vật để nghe nó kêu thật, trả lời đúng là cả đàn kêu theo.', link: '#/gieng-nuoc' },
 };
 
 /** `cau` là câu chuyện ngắn hiện sau mỗi ván. */
@@ -119,6 +119,36 @@ export const TOAN: Mon[] = [
   { id: 'cau-tre', ten: 'Qua cầu tre', note: 'So sánh, dãy số' },
   { id: 'chia-banh', ten: 'Chia bánh ngày Tết', note: 'Nhân, chia, phân số' },
   { id: 'ga-gay', ten: 'Gà gáy mấy giờ', note: 'Xem đồng hồ' },
+  { id: 'nghe-dem', ten: 'Nghe tiếng đoán số', note: 'Đếm bằng tai' },
+  { id: 'nhat-trung', ten: 'Nhặt trứng gà', note: 'Chục và đơn vị' },
+  { id: 'tau-hoa', ten: 'Tàu hỏa qua làng', note: 'Thứ nhất, thứ hai' },
+  { id: 'meo-ca', ten: 'Mèo chia cá', note: 'Chẵn và lẻ' },
+  { id: 'de-qua-cau', ten: 'Dê đen, dê trắng', note: 'Lớn hơn, bé hơn' },
+  { id: 'ech-nhay', ten: 'Ếch nhảy lá sen', note: 'Đếm tới, đếm lùi' },
+  { id: 'ruoc-den', ten: 'Rước đèn Trung thu', note: 'Tìm quy luật' },
+  { id: 'cho-lon', ten: 'Cho lợn ăn', note: 'Tách và gộp số' },
+  { id: 'chim-se', ten: 'Chim sẻ sân đình', note: 'Thêm và bớt' },
+  { id: 'xe-khach', ten: 'Xe khách về quê', note: 'Người lên, người xuống' },
+  { id: 'ong-hoa', ten: 'Ong đi lấy mật', note: 'Bảng nhân' },
+  { id: 'boc-bi', ten: 'Bốc bi trong túi', note: 'Khả năng, biểu đồ' },
+  { id: 'dieu-hinh', ten: 'Thả diều đủ hình', note: 'Hình tròn, vuông, tam giác' },
+  { id: 'lat-san', ten: 'Lát gạch sân đình', note: 'Chu vi, diện tích' },
+  { id: 'cho-xuong', ten: 'Chó con tìm xương', note: 'Trái, phải, tìm đường' },
+  { id: 'can-dua', ten: 'Cân dưa ngoài chợ', note: 'Nặng, nhẹ, ki-lô-gam' },
+  { id: 'voi-tam', ten: 'Voi con tắm sông', note: 'Đong nước, lít' },
+  { id: 'ngua-dua', ten: 'Đua ngựa đường làng', note: 'Quãng đường, ki-lô-mét' },
+  { id: 'cu-dem', ten: 'Cú mèo canh đêm', note: 'Từ giờ này tới giờ kia' },
+  { id: 'boc-lich', ten: 'Bóc lịch chờ Tết', note: 'Ngày, tuần, tháng' },
+];
+/** Hai mươi sáu bài toán chia theo điều bé đang học, xếp từ dễ tới khó. */
+export const NHOM_TOAN: [ten: string, id: string[]][] = [
+  ['Tập đếm', ['nghe-dem', 'dem-dan', 'tau-hoa', 'nhat-trung', 'meo-ca']],
+  ['So sánh, tìm quy luật', ['de-qua-cau', 'ech-nhay', 'cau-tre', 'ruoc-den']],
+  ['Cộng và trừ', ['keo-gau', 'chim-se', 'xe-khach', 'cho-lon']],
+  ['Nhân, chia, đoán bi', ['ong-hoa', 'chia-banh', 'boc-bi']],
+  ['Hình và đường đi', ['dieu-hinh', 'cho-xuong', 'lat-san']],
+  ['Cân, đong, đo, tính tiền', ['can-dua', 'voi-tam', 'ngua-dua', 'di-cho']],
+  ['Giờ và ngày', ['ga-gay', 'cu-dem', 'boc-lich']],
 ];
 
 export const DANH_MUC: Record<Part, Mon[]> = { choi: TRO, tho: THO, lam: DO, chuyen: CHUYEN, toan: TOAN };

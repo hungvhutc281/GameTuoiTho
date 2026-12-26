@@ -3,7 +3,9 @@ import { giengNuoc, sanDinh } from '../art/banners.ts';
 import { BI, FRIENDS, HOA, INK, TEO, chicken, kid, type Ctx, type KidPose } from '../art/figures.ts';
 import { bambooBridge, bed, bucket, buffalo, dog, duck, haystack, hills, paddies, starsky, well } from '../art/que.ts';
 import { areca, bamboo, cloud, grass, house, jar, poly, seeded, sky } from '../art/scenery.ts';
+import { keu } from '../am/vat.ts';
 import type { Look } from '../engine/quiz.ts';
+import { cho, huyHieu, nay } from './cham.ts';
 import type { BanhPic, Beast, CauPic, ChoPic, DanPic, GauPic, GioPic } from './topics.ts';
 
 const TAU = Math.PI * 2;
@@ -63,9 +65,10 @@ const demDan: Scene = {
     const all: Beast[] = pic.herd.flatMap(([b, n]) => Array.from({ length: n }, () => b)), big = all.some((b) => b === 'trau' || b === 'cho');
     const per = big ? 4 : 5, rows = Math.ceil(all.length / per), sx = w / (per + 0.7), sy = Math.min(h * 0.2, (h * 0.5) / rows), j = hop(k, h * 0.04);
     all.forEach((b, i) => {
-      const r = Math.floor(i / per), x = sx * ((i % per) + 0.78 + (r % 2) * 0.12), y = h * (rows > 2 ? 0.6 : 0.68) + r * sy * 1.02 - j * ((i % 2) + 1) * 0.5, hh = Math.min(sy * 1.05, sx * 0.82);
+      const id = `v${i}`, r = Math.floor(i / per), x = sx * ((i % per) + 0.78 + (r % 2) * 0.12), y0 = h * (rows > 2 ? 0.6 : 0.68) + r * sy * 1.02, hh = Math.min(sy * 1.05, sx * 0.82), y = y0 - j * ((i % 2) + 1) * 0.5 - nay(id, hh * 0.2);
       c.fillStyle = 'rgba(40,60,20,.22)'; c.beginPath(); c.ellipse(x, y + 1, hh * 0.45, hh * 0.1, 0, 0, TAU); c.fill();
       if (b === 'vit') duck(c, x, y, hh * 0.84, 1, k.t + i, '#fffaf0', false); else if (b === 'ga') chicken(c, x, y, hh, 1, Math.floor(k.t * 2 + i) * 0.13, false); else if (b === 'trau') buffalo(c, x, y, hh * 0.86, 1, k.t + i); else dog(c, x, y, hh * 0.9, 1, k.t + i, i % 2 ? '#d99b52' : '#8a6a4c');
+      cho(c, id, x, y0 - hh * 0.4, Math.min(hh * 0.55, sx * 0.5), { dem: true, keu: () => keu(b === 'ga' ? 'gamai' : b, { to: 0.8, dai: 1.2 }) }); huyHieu(c, id, x, y - hh * 0.95, hh * 0.17);
     });
   },
 };
@@ -192,6 +195,7 @@ const gaGay: Scene = {
     const crow = k.mood === 'dung' || k.t % 5 < 0.9;
     chicken(c, w * 0.2, h * 0.52 - (crow ? Math.abs(Math.sin(k.t * 9)) * 4 : 0), h * 0.32, 1, crow ? k.t : 0, k.mood === 'dung');
     if (crow) label(c, 'Ò ó o!', w * 0.25, h * 0.24, h * 0.06, '#c23a24');
+    cho(c, 'ga', w * 0.2, h * 0.4, h * 0.17, { keu: () => keu('gagay', { to: 0.85 }) });
   },
 };
 

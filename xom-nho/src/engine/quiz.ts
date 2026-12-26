@@ -25,6 +25,21 @@ export interface Rule { count: number; seconds: number; slips: number }
 
 export interface Look { t: number; done: number; count: number; mood: 'hoi' | 'dung' | 'sai'; since: number }
 
+/** Tiếng thật và chỗ chạm trong cảnh, mỗi bài tự lo. Hàm nào trả về số thì đó là số giây tới lúc kêu xong. */
+export interface TiengRieng {
+  /** Vừa mở bài ra. */
+  vao?(): unknown;
+  /** Sang câu mới, chưa đọc câu hỏi. */
+  moi?(): void;
+  /** Đọc xong câu hỏi. Còn kêu thì đồng hồ chưa chạy. */
+  hoi?(q: Question): number;
+  dung?(q: Question): number;
+  sai?(q: Question): void;
+  /** Bé chạm vào cảnh, toạ độ theo điểm ảnh của canvas. Trả về số thứ tự đáp án nếu chạm trúng một đáp án. */
+  cham?(x: number, y: number): number | undefined;
+  thoi?(): void;
+}
+
 export interface Quiz {
   part: Part; id: string; lead: string;
   rules: [Rule, Rule, Rule, Rule];
@@ -33,6 +48,9 @@ export interface Quiz {
   /** Vẽ nền một lần, rồi vẽ phần động mỗi khung hình. */
   back(c: Ctx, w: number, h: number): void;
   draw(c: Ctx, w: number, h: number, q: Question, look: Look): void;
+  tieng?: TiengRieng;
+  /** Đáp án gọi tên một màu thì có thêm chấm màu đó, cho bé chưa biết đọc. */
+  mau?(dap: string): string | undefined;
 }
 
 export const ruleText = (r: Rule) => `${r.count} câu, ${r.seconds ? `mỗi câu ${r.seconds} giây, ` : 'không tính giờ, '}được sai ${r.slips}`;
@@ -85,15 +103,19 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
 
   const ask = () => {
     const q = list[at];
-    look.mood = 'hoi'; look.since = 0; left = rule.seconds; lastTick = 0;
+    z.tieng?.moi?.(); look.mood = 'hoi'; look.since = 0; left = rule.seconds; lastTick = 0;
     $('[data-ask]').textContent = q.ask; $('[data-why]').textContent = '';
     const wrap = $('[data-answers]');
     wrap.className = `answers ${q.options.some((o) => o.length > 13) ? 'long' : ''}`;
     wrap.innerHTML = q.options.map((_, i) => `<button data-a="${i}"></button>`).join('');
-    wrap.querySelectorAll<HTMLButtonElement>('button').forEach((el, i) => { el.textContent = q.options[i]; el.onclick = () => { unlockAudio(); answer(i); }; });
+    wrap.querySelectorAll<HTMLButtonElement>('button').forEach((el, i) => { el.textContent = q.options[i]; const m = z.mau?.(q.options[i]); if (m) { const o = document.createElement('i'); o.style.background = m; el.prepend(o); } el.onclick = () => { unlockAudio(); answer(i); }; });
   };
   /** Hai mức đầu thì đọc câu hỏi cho bé chưa biết chữ. Đang đọc thì đồng hồ chưa chạy. */
-  const docCau = () => { nghe = 0; if (menu || level > 1) return; const c = list[at].ask; if (coGiong(c)) { nghe = 7; doc(c, { tre: 0.15, xong: () => { nghe = 0; } }); } };
+  const docCau = () => {
+    nghe = 0; if (menu) return;
+    const q = list[at], keu = () => { nghe = z.tieng?.hoi?.(q) ?? 0; };
+    if (level < 2 && coGiong(q.ask)) { nghe = 7; doc(q.ask, { tre: 0.15, xong: keu }); } else keu();
+  };
   /** `i` là -1 khi hết giờ. */
   const answer = (i: number) => {
     if (look.mood !== 'hoi' || menu) return;
@@ -103,16 +125,18 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
     els.forEach((el) => { el.disabled = true; });
     if (ok) { right++; look.done = right; sfx.right(); } else { wrong++; slips(); sfx.wrong(); $('[data-why]').textContent = `${i < 0 ? 'Hết giờ. ' : ''}${q.why}`; }
     $('[data-n]').textContent = String(right);
-    wait = ok ? 0.75 : 2.6; nghe = 0; thoiDoc();
+    nghe = 0; thoiDoc(); z.tieng?.thoi?.(); if (!ok) z.tieng?.sai?.(q);
+    const keu = ok ? z.tieng?.dung?.(q) ?? 0 : 0; // con vật trong hình kêu xong cô mới khen
+    wait = ok ? Math.max(0.75, Math.min(1.5, keu)) : 2.6;
     if (level > 1) return;
-    if (ok) { wait = 1.15; doc(DUNG[Math.floor(Math.random() * DUNG.length)], { tre: 0.3 }); } else if (coGiong(q.why)) { nghe = 14; doc(q.why, { tre: 0.6, xong: () => { nghe = 0; } }); }
+    if (ok) { const tre = Math.max(0.3, Math.min(2.1, keu)); wait = tre + 0.95; doc(DUNG[Math.floor(Math.random() * DUNG.length)], { tre }); } else if (coGiong(q.why)) { nghe = 14; doc(q.why, { tre: 0.6, xong: () => { nghe = 0; } }); }
   };
   const next = () => {
     if (wrong > rule.slips || at + 1 >= list.length) return end();
     at++; ask(); docCau();
   };
   const end = () => {
-    loop.stop(); render(0);
+    loop.stop(); render(0); z.tieng?.thoi?.();
     const won = wrong <= rule.slips;
     showEnding(over, { part: z.part, id: z.id, level, won, value: right, unit: 'câu đúng', lead: z.lead, title: z.titles[won ? level + 1 : 0], goal: ruleText(rule), sub: wrong ? `Sai ${wrong} câu` : 'Không sai câu nào' }, bg, start, choose);
   };
@@ -142,7 +166,7 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
     slips(); ask(); thoiDoc(); docCau(); loop.start();
   }
   function choose() {
-    start(0); thoiDoc(); nghe = 0; menu = true; box.classList.add('choosing');
+    start(0); thoiDoc(); z.tieng?.thoi?.(); nghe = 0; menu = true; box.classList.add('choosing');
     levelMenu(over, z.part, z.id, (l) => ruleText({ ...z.rules[l], seconds: Math.round(z.rules[l].seconds * (l === 3 ? ease(z.part) : 1)) }), start);
   }
 
@@ -151,11 +175,12 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
   addEventListener('keydown', key); document.addEventListener('visibilitychange', seen);
   w = scene.clientWidth; h = scene.clientHeight;
   choose(); resize();
-  if (z.part === 'toan') doc(loiMoi('toan', monOf('toan', z.id)!), { tre: 0.3 });
+  if (z.part === 'toan') doc(loiMoi('toan', monOf('toan', z.id)!), { tre: 0.3 }); z.tieng?.vao?.();
+  fg.addEventListener('pointerdown', (e) => { if (look.mood !== 'hoi' || menu || !over.hidden) return; const i = z.tieng?.cham?.(e.offsetX * quality, e.offsetY * quality); if (i !== undefined) answer(i); });
   box.addEventListener('click', (e) => { if (look.mood !== 'hoi' && look.since > 0.6 && !(e.target as Element).closest('a, .round')) { nghe = 0; wait = 0; thoiDoc(); } }); // hiểu rồi thì chạm để qua câu mới
   const ro = new ResizeObserver(() => { if (scene.clientWidth !== w || scene.clientHeight !== h) resize(); });
   ro.observe(scene);
-  return () => { loop.stop(); ro.disconnect(); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', seen); };
+  return () => { loop.stop(); z.tieng?.thoi?.(); ro.disconnect(); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', seen); };
 }
 
 /** Trộn một mảng, trả về mảng mới. */
