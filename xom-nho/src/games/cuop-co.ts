@@ -3,12 +3,12 @@ import { chanChay, phat, sfx } from '../audio.ts';
 import { BI, FRIENDS, INK, kid, type Ctx, type KidLook } from '../art/figures.ts';
 import { chuVien, dayHoi, laCo } from '../art/hoi.ts';
 import { paintCourt, shade } from '../art/props.ts';
-import { docTo } from '../giong.ts';
+import { SO } from '../am/loi.ts';
+import { doc } from '../giong.ts';
 import { NGUOI } from '../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
 import { Joy, TAU, clamp, dist, lerp, pick, rand } from '../engine/util.ts';
 
-const CHU = ['không', 'một', 'hai', 'ba', 'bốn', 'năm'];
 interface Quan { x: number; y: number; hx: number; hy: number; so: number; look: KidLook; mau: string; ten: string; buoc: number; co: boolean; nhat: number; cham: number; di: boolean }
 
 export function create(s: Stage): Game {
@@ -33,7 +33,7 @@ export function create(s: Stage): Game {
     if (pha === 'nghi') { if ((cho -= dt) <= 0) { vaoHang(); xep(); } return; }
     if (pha === 'goi') {
       if (!phatSom && q.some((_p, i) => (doi || !i) && Math.hypot(joy[i].x, joy[i].y) > 0.55) && cho <= 0) { phatSom = 1; const i = Math.hypot(joy[0].x, joy[0].y) > 0.55 ? 0 : 1; q[i].cham = 0.75; phat('truot', { to: 0.4 }); s.float('Chưa gọi số bạn!', s.w / 2, i ? s.h * 0.35 : s.h * 0.7, '#ffb0a0', 23, 0.9); }
-      if (cho > 0) { cho -= dt; return; } if ((goiT -= dt) <= 0) { const so = goi[dang]; dang++; goiT = 0.95; sfx.drum(0.6); docTo(`Số ${CHU[so]}`); if (dang >= goi.length) { pha = 'chay'; dem = 0; phat('coi', { to: 0.35, tre: 0.05 }); } } return;
+      if (cho > 0) { cho -= dt; return; } if ((goiT -= dt) <= 0) { const so = goi[dang]; dang++; goiT = 0.95; sfx.drum(0.6); doc(SO[so - 1]); if (dang >= goi.length) { pha = 'chay'; dem = 0; phat('coi', { to: 0.35, tre: 0.05 }); } } return;
     }
     dem += dt; const v = V(), f = co, cam = q.findIndex((p) => p.co);
     q.forEach((p, i) => {

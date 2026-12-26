@@ -1,0 +1,6 @@
+/* Câu đang được đọc thì sáng lên cho bé dõi theo. */
+[data-loi] { transition: background .2s; }
+.dang-doc { background: #ffe58a; border-radius: 8px; box-shadow: 0 0 0 4px #ffe58a; }
+.nut-doc { float: right; margin: 0 4px 6px 10px; width: 44px; height: 44px; }
+.nghe-doc { display: flex; margin-bottom: 14px; align-items: center; justify-content: center; gap: 10px; }
+.nghe-doc svg { width: 24px; height: 24px; }

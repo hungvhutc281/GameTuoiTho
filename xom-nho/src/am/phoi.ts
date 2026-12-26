@@ -1,12 +1,16 @@
 // Chỗ nào nghe nhạc gì, tiếng nền gì.
-import { can, khongKhi, type TenNen, type TenNhac } from '../audio.ts';
-import type { Part } from '../content.ts';
+import { can, khiMoTieng, khongKhi, type TenNen, type TenNhac } from '../audio.ts';
+import { monOf, type Part } from '../content.ts';
+import { doc, thoiDoc } from '../giong.ts';
+import { NHAC } from './bang.ts';
+import { hieuVao } from './hieu.ts';
+import { CHAO, loiMoi } from './loi.ts';
 
-/** `im`: trò phải lắng nghe nhịp trống, tiếng gọi hay câu hát, nên vào ván thì tắt nhạc, chỉ còn tiếng nền. */
-interface Phoi { nhac: TenNhac; nen: TenNen; im?: boolean; toNen?: number }
+/** `nhac` chỉ dùng khi món đó chưa có bài riêng. `im`: trò phải lắng nghe nhịp trống, tiếng gọi hay câu hát, nên vào ván thì tắt nhạc, chỉ còn tiếng nền. `khe`: trò rình, trốn thì nhạc chỉ thoảng qua cho nghe được tiếng động. */
+interface Phoi { nhac: TenNhac; nen: TenNen; im?: boolean; khe?: boolean; toNen?: number }
 
 const TRO: Record<string, Phoi> = {
-  'tron-tim-xom': { nhac: 'san-choi', nen: 'lang', im: true },
+  'tron-tim-xom': { nhac: 'san-choi', nen: 'lang', khe: true },
   'tat-lon': { nhac: 'san-choi', nen: 'san' },
   'nhay-day': { nhac: 'hoi-lang', nen: 'san', im: true },
   'dap-nieu': { nhac: 'hoi-lang', nen: 'hoi', im: true, toNen: 0.3 },
@@ -15,11 +19,11 @@ const TRO: Record<string, Phoi> = {
   'rong-ran': { nhac: 'san-choi', nen: 'san' },
   'danh-quay': { nhac: 'san-choi', nen: 'san' },
   'co-lau': { nhac: 'xuat-quan', nen: 'gio' },
-  'tron-tim': { nhac: 'dem-trang', nen: 'dem', im: true },
+  'tron-tim': { nhac: 'dem-trang', nen: 'dem', khe: true },
   'keo-co': { nhac: 'thi-dau', nen: 'hoi', im: true, toNen: 0.6 },
   'lo-co': { nhac: 'san-choi', nen: 'lang' },
   'bat-de': { nhac: 'hoi-lang', nen: 'san', im: true, toNen: 0.22 },
-  'chuyen': { nhac: 'hien-nha', nen: 've', im: true },
+  'chuyen': { nhac: 'hien-nha', nen: 've', khe: true },
   'bach-dang': { nhac: 'hung-trang', nen: 'bien' },
   'o-an-quan': { nhac: 'hien-nha', nen: 've' },
   'danh-khang': { nhac: 'san-choi', nen: 'dong' },
@@ -27,8 +31,8 @@ const TRO: Record<string, Phoi> = {
   'phao-giay': { nhac: 'hoi-lang', nen: 'hoi', im: true, toNen: 0.35 },
   'nem-bun': { nhac: 'san-choi', nen: 'dong' },
   'tam-song': { nhac: 'gieng-nuoc', nen: 'suoi', toNen: 0.55 },
-  'be-ngo': { nhac: 'dong-que', nen: 'dong', im: true, toNen: 0.55 },
-  'trom-oi': { nhac: 'dong-que', nen: 'lang', im: true, toNen: 0.5 },
+  'be-ngo': { nhac: 'dong-que', nen: 'dong', khe: true, toNen: 0.55 },
+  'trom-oi': { nhac: 'dong-que', nen: 'lang', khe: true, toNen: 0.5 },
   'da-cau': { nhac: 'san-choi', nen: 'san' },
   'ca-kheo': { nhac: 'hoi-lang', nen: 'hoi' },
   'bao-bo': { nhac: 'thi-dau', nen: 'hoi' },
@@ -43,6 +47,11 @@ const TRO: Record<string, Phoi> = {
   'day-gay': { nhac: 'thi-dau', nen: 'hoi' },
 };
 const TOAN: Record<string, TenNen> = { 'keo-gau': 'lang', 'dem-dan': 'dong', 'di-cho': 'hoi', 'cau-tre': 'suoi', 'chia-banh': 'lua', 'ga-gay': 'lang' };
+const LAM: Record<string, TenNen> = { 'dieu-giay': 'gio', 'thuyen-giay': 'suoi', 'trong-lon': 'hoi', 'den-ong-sao': 'dem' };
+/** Bài riêng của từng món: trùng tên với món đó, xem cong-cu/am-thanh/dongdao.py. */
+const rieng = (id: string, thay: TenNhac): TenNhac => (id in NHAC ? (id as TenNhac) : thay);
+/** Nhạc lúc bị rượt trong game 9x: mỗi trò một bài chạy khác nhau. */
+const DUOI: Record<string, TenNhac> = { 'treu-cho': 'cuop-co', 'trom-oi': 'thi-dau', 'be-ngo': 'danh-phet', 'tam-song': 'bao-bo', 'nem-bun': 'bat-de', 'phao-giay': 'dau-vat' };
 /** Trò có nhiều đoạn thì tự chọn nhạc cho từng đoạn. Rời trò là trả về như cũ. */
 let doan: Phoi | null = null, dang: [Part, string, boolean, TenNen?] | null = null;
 export function nhacDoan(p: Phoi | null) { doan = p; if (dang) khiMon(...dang); }
@@ -50,16 +59,25 @@ const MAC: Phoi = { nhac: 'san-choi', nen: 'san' };
 
 /** Không khí của một trò, một món đồ chơi hay một bài toán. `choi` là đang trong ván, khác với lúc đang chọn mức. */
 export function khiMon(part: Part, id: string, choi: boolean, nen?: TenNen) {
-  void can('chung', ...(part === 'choi' ? ['san', 'not'] as const : part === 'tho' ? ['san', 'not', 'thu', ...(id === 'phao-giay' ? ['nghe' as const] : [])] as const : part === 'lam' ? ['nghe', 'san'] as const : []));
-  if (part === 'toan') return khongKhi('gieng-nuoc', TOAN[id] ?? 'lang', 0.32, 0.35);
-  if (part === 'lam') return khongKhi('hien-nha', 've', 0.34, 0.16);
-  dang = [part, id, choi, nen]; const p = (choi && doan) || (TRO[id] ?? MAC), to = p.toNen ?? 0.4;
-  khongKhi(choi && p.im ? null : p.nhac, nen ?? p.nen, choi ? 0.3 : 0.44, to);
+  void can('chung', ...(part === 'choi' ? ['san', 'not'] as const : part === 'tho' ? ['san', 'not', 'thu', ...(id === 'phao-giay' ? ['nghe' as const] : [])] as const : part === 'lam' ? ['nghe', 'san', 'not'] as const : ['san', 'not'] as const));
+  if (part === 'toan') return khongKhi(rieng(id, 'gieng-nuoc'), TOAN[id] ?? 'lang', 0.32, 0.35);
+  if (part === 'lam') return khongKhi(rieng(id, 'hien-nha'), LAM[id] ?? 've', 0.36, 0.16);
+  dang = [part, id, choi, nen]; const chay = choi ? doan : null, p = chay || (TRO[id] ?? MAC), to = p.toNen ?? 0.4;
+  khongKhi(choi && p.im ? null : chay ? DUOI[id] ?? p.nhac : rieng(id, p.nhac), nen ?? p.nen, choi ? (p.khe ? 0.13 : 0.3) : 0.44, to);
+}
+
+const daChao = new Set<string>();
+/** Khu nào vào lần đầu trong buổi chơi thì nghe tiếng của khu đó rồi nghe lời chào; trang của một món thì nghe tên món. */
+function chao(path: string) {
+  const [, a, id, them] = path.split('/'), con = () => (location.hash.slice(1) || '/') === path;
+  if (id) { const m = a === 'lam' && !them ? monOf('lam', id) : undefined; if (m) doc(loiMoi('lam', m), { tre: 0.3 }); return; }
+  if (!CHAO[a] || daChao.has(a)) return;
+  khiMoTieng(() => setTimeout(() => { if (!con() || daChao.has(a)) return; daChao.add(a); hieuVao(a, con); doc(CHAO[a], { tre: a === 'san-dinh' ? 1.5 : 1.9 }); }, 200));
 }
 
 /** Trang ngoài cùng và các trang danh sách. */
 export function khiTrang(path: string) {
-  const [, a, id] = path.split('/'); doan = null; dang = null;
+  const [, a, id] = path.split('/'); doan = null; dang = null; thoiDoc(); chao(path);
   if (id && a !== 'chuyen') return khiMon(a as Part, id, false);
   if (a === 'chuyen') return; // trang chuyện tự chọn nhạc theo từng trang
   if (a === 'goc-da') return khongKhi('dong-que', 'lang', 0.5, 0.42);
@@ -67,5 +85,6 @@ export function khiTrang(path: string) {
   if (a === 'duong-lang') return khongKhi('san-choi', 'lang', 0.5, 0.42);
   if (a === 'gieng-nuoc') return khongKhi('gieng-nuoc', 'suoi', 0.48, 0.3);
   if (a === 'hop') return khongKhi('ru-em', 'dem', 0.5, 0.2);
-  khongKhi('xom-nho', a === 'san-dinh' ? 'san' : 'lang', 0.5, 0.42);
+  if (a === 'san-dinh') return khongKhi('hoi-lang', 'san', 0.44, 0.42);
+  khongKhi('xom-nho', 'lang', 0.5, 0.42);
 }

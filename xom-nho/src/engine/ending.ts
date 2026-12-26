@@ -1,7 +1,10 @@
 // Bảng chọn mức và bảng kết quả, dùng chung cho trò chơi, làm đồ chơi, đố sử và toán.
 import type { Ctx } from '../art/figures.ts';
+import { hieuThang, hieuThua } from '../am/hieu.ts';
+import { DONG_VIEN, KHEN } from '../am/loi.ts';
 import { sfx, unlockAudio } from '../audio.ts';
 import { DANH_MUC, KHU, KY_VAT, MUC, linkOf, monOf, type Part } from '../content.ts';
+import { doc } from '../giong.ts';
 import { shareResult } from '../share.ts';
 import { record, save, persist, wonAt } from '../store.ts';
 import { paintInto } from '../ui.ts';
@@ -66,6 +69,7 @@ export interface Ending {
 /** Bảng sau ván chơi thử: không ghi thắng thua, chỉ khen và mời vào chơi. */
 export function showPractice(el: HTMLElement, ten: string, won: boolean, lam: { vao: () => void; lai: () => void; cach: () => void }) {
   if (won) { sfx.close(); sfx.clap(); } else sfx.home();
+  doc(won ? KHEN[3] : DONG_VIEN[1], { tre: won ? 1.7 : 1 });
   el.hidden = false;
   el.innerHTML = `
     <div class="panel ${won ? 'win' : ''}" role="dialog" aria-label="Xong ván chơi thử">
@@ -87,9 +91,10 @@ export function showEnding(el: HTMLElement, e: Ending, bg: HTMLCanvasElement, pl
   if (e.value > old) save.bests[key] = e.value;
   if (won && e.kieu !== undefined) save.kieu[`${key}/${e.kieu}/${level}`] = true;
   if (ranked) record(part, id, level, won); else persist();
-  if (won) { sfx.close(); sfx.clap(); if (level > 0) sfx.reo(); } else sfx.over();
+  if (won) hieuThang(part, level); else hieuThua(part);
   const mon = monOf(part, id)!, set = part === 'toan' || part === 'tho' ? undefined : KY_VAT.find((k) => k[part] === id);
   const next = won && level < 3;
+  { const ds = won ? (next ? KHEN : KHEN.filter((_, i) => i !== 2)) : DONG_VIEN; doc(ds[Math.floor(Math.random() * ds.length)], { tre: won ? 2.1 : 1.7 }); }
   // Món đi cùng bộ kỷ vật, hoặc món kế tiếp cùng thể loại
   const more = set
     ? (['choi', 'lam', 'chuyen'] as const).filter((p) => p !== part).map((p) => ({ link: linkOf(p, set[p]), ten: monOf(p, set[p])!.ten }))

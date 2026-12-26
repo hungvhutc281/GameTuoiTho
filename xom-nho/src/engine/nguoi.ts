@@ -1,7 +1,10 @@
 // Chơi nhiều người trên một máy: các vai, bảng chuyền máy và bục xếp hạng.
+import { hieuThang } from '../am/hieu.ts';
+import { KHEN, LUOT } from '../am/loi.ts';
 import { sfx, unlockAudio } from '../audio.ts';
 import { BI, FRIENDS, HOA, INK, TEO, kid, type KidLook } from '../art/figures.ts';
 import { KHU, linkOf, monOf, type Part } from '../content.ts';
+import { doc } from '../giong.ts';
 import { shareResult } from '../share.ts';
 import { paintInto } from '../ui.ts';
 import { reo } from './reo.ts';
@@ -40,6 +43,7 @@ export function moiLuot(el: HTMLElement, o: { mon: string; n: number; luot: numb
     NGUOI.slice(0, o.n).forEach((p, i) => { const ta = i === o.luot, x = w * ((i + 0.5) / o.n); c.globalAlpha = ta ? 1 : 0.45; if (ta) { c.fillStyle = p.mau; c.beginPath(); c.ellipse(x, h * 0.95, h * 0.33, h * 0.045, 0, 0, Math.PI * 2); c.fill(); } kid(c, x, h * 0.95, h * (ta ? 0.86 : 0.62), p.look, { view: 'front', stride: 0, running: false, arm: ta ? 0.9 : 0.1, mood: ta ? 'cuoi' : 'vui' }); });
     c.globalAlpha = 1;
   });
+  doc(LUOT(v.ten, !o.luot), { tre: 0.25 });
   bam(el, '[data-a]', () => { sfx.close(); choi(); }); bam(el, '[data-b]', () => { sfx.tap(); doi(); });
 }
 
@@ -50,7 +54,7 @@ export interface ThemXep { tua?: string; chu?: string[]; loi?: string }
 export function bangXep(el: HTMLElement, o: { part: Part; id: string; diem: number[]; don: string; muc: string } & ThemXep, bg: HTMLCanvasElement, lai: () => void, doi: () => void) {
   const h = hang(o.diem), thu = o.diem.map((_, i) => i).sort((a, b) => o.diem[b] - o.diem[a]), nhat = thu.filter((i) => h[i] === 1), mon = monOf(o.part, o.id)!;
   const hoa = nhat.length === o.diem.length && !o.tua, dongNguoi = o.diem.length > 4, buc = dongNguoi ? thu.slice(0, 3) : thu, ten = nhat.map((i) => NGUOI[i].ten).join(' và ');
-  sfx.close(); sfx.clap(); sfx.reo();
+  hieuThang(o.part, 1); doc(KHEN[1], { tre: 2.1 });
   el.hidden = false;
   el.innerHTML = `
     <div class="panel win xep" role="dialog" aria-label="Xếp hạng">

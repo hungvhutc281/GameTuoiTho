@@ -1,8 +1,10 @@
 // Khung đố dùng chung cho đố sử và học toán: cảnh vẽ ở trên, câu hỏi và bốn đáp án ở dưới.
 import type { Ctx } from '../art/figures.ts';
+import { DUNG, loiMoi } from '../am/loi.ts';
 import { moAmLuong, veNutAm } from '../am-luong.ts';
 import { sfx, unlockAudio } from '../audio.ts';
-import { KHU, type Part } from '../content.ts';
+import { KHU, monOf, type Part } from '../content.ts';
+import { coGiong, doc, thoiDoc } from '../giong.ts';
 import { ease } from '../store.ts';
 import { backIcon } from '../ui.ts';
 import { levelMenu, showEnding } from './ending.ts';
@@ -54,6 +56,8 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
   const box = $('.quiz'), scene = $('.scene'), over = $('[data-over]'), bar = $('[data-clock] i');
   const bg = $<HTMLCanvasElement>('.bg'), fg = $<HTMLCanvasElement>('.fg'), b = bg.getContext('2d', { alpha: false })!, c = fg.getContext('2d')!;
   let w = 0, h = 0, quality = Math.min(devicePixelRatio || 1, 2);
+  /** `nghe`: còn chờ cô đọc cho xong, tối đa mấy giây. */
+  let nghe = 0;
   let level = 0, rule = z.rules[0], list: Question[] = [], at = 0, right = 0, wrong = 0, left = 0, wait = 0, menu = false, lastTick = 0;
   const look: Look = { t: 0, done: 0, count: 1, mood: 'hoi', since: 0 };
 
@@ -87,6 +91,8 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
     wrap.innerHTML = q.options.map((_, i) => `<button data-a="${i}"></button>`).join('');
     wrap.querySelectorAll<HTMLButtonElement>('button').forEach((el, i) => { el.textContent = q.options[i]; el.onclick = () => { unlockAudio(); answer(i); }; });
   };
+  /** Hai mức đầu thì đọc câu hỏi cho bé chưa biết chữ. Đang đọc thì đồng hồ chưa chạy. */
+  const docCau = () => { nghe = 0; if (menu || level > 1) return; const c = list[at].ask; if (coGiong(c)) { nghe = 7; doc(c, { tre: 0.15, xong: () => { nghe = 0; } }); } };
   /** `i` là -1 khi hết giờ. */
   const answer = (i: number) => {
     if (look.mood !== 'hoi' || menu) return;
@@ -96,11 +102,13 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
     els.forEach((el) => { el.disabled = true; });
     if (ok) { right++; look.done = right; sfx.right(); } else { wrong++; slips(); sfx.wrong(); $('[data-why]').textContent = `${i < 0 ? 'Hết giờ. ' : ''}${q.why}`; }
     $('[data-n]').textContent = String(right);
-    wait = ok ? 0.75 : 2.6;
+    wait = ok ? 0.75 : 2.6; nghe = 0; thoiDoc();
+    if (level > 1) return;
+    if (ok) { wait = 1.15; doc(DUNG[Math.floor(Math.random() * DUNG.length)], { tre: 0.3 }); } else if (coGiong(q.why)) { nghe = 14; doc(q.why, { tre: 0.6, xong: () => { nghe = 0; } }); }
   };
   const next = () => {
     if (wrong > rule.slips || at + 1 >= list.length) return end();
-    at++; ask();
+    at++; ask(); docCau();
   };
   const end = () => {
     loop.stop(); render(0);
@@ -111,8 +119,9 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
   const loop = createLoop((dt) => {
     if (menu) { render(dt); return; }
     render(dt);
-    if (look.mood !== 'hoi') { if ((wait -= dt) <= 0) next(); return; }
-    if (!rule.seconds) return;
+    if (nghe > 0) nghe -= dt;
+    if (look.mood !== 'hoi') { if ((wait -= dt) <= 0 && nghe <= 0) next(); return; }
+    if (!rule.seconds || nghe > 0) return;
     left -= dt;
     bar.style.transform = `scaleX(${Math.max(0, left / rule.seconds)})`;
     bar.classList.toggle('hot', left < rule.seconds * 0.35);
@@ -129,10 +138,10 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
     over.hidden = true; over.innerHTML = ''; box.classList.remove('choosing');
     $('[data-n]').textContent = '0'; $('[data-of]').textContent = `/${r.count} câu`; $('[data-clock]').classList.toggle('off', !r.seconds);
     bar.style.transform = 'scaleX(1)'; bar.classList.remove('hot');
-    slips(); ask(); loop.start();
+    slips(); ask(); thoiDoc(); docCau(); loop.start();
   }
   function choose() {
-    start(0); menu = true; box.classList.add('choosing');
+    start(0); thoiDoc(); nghe = 0; menu = true; box.classList.add('choosing');
     levelMenu(over, z.part, z.id, (l) => ruleText({ ...z.rules[l], seconds: Math.round(z.rules[l].seconds * (l === 3 ? ease(z.part) : 1)) }), start);
   }
 
@@ -141,6 +150,8 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
   addEventListener('keydown', key); document.addEventListener('visibilitychange', seen);
   w = scene.clientWidth; h = scene.clientHeight;
   choose(); resize();
+  if (z.part === 'toan') doc(loiMoi('toan', monOf('toan', z.id)!), { tre: 0.3 });
+  box.addEventListener('click', (e) => { if (look.mood !== 'hoi' && look.since > 0.6 && !(e.target as Element).closest('a, .round')) { nghe = 0; wait = 0; thoiDoc(); } }); // hiểu rồi thì chạm để qua câu mới
   const ro = new ResizeObserver(() => { if (scene.clientWidth !== w || scene.clientHeight !== h) resize(); });
   ro.observe(scene);
   return () => { loop.stop(); ro.disconnect(); removeEventListener('keydown', key); document.removeEventListener('visibilitychange', seen); };

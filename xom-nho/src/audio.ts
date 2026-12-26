@@ -3,7 +3,8 @@
 import { BAN, DAU, NEN, NHAC, TIENG, type Bo } from './am/bang.ts';
 import { AM_GOC, persist, save, type Thanh } from './store.ts';
 
-export type TenNhac = keyof typeof NHAC;
+/** Nhạc riêng của chuyện sử khai thêm bằng `themNhac`, tên nào cũng bắt đầu bằng su-. */
+export type TenNhac = keyof typeof NHAC | `su-${string}`;
 export type TenNen = keyof typeof NEN;
 type CuaBo<B> = B extends Bo ? keyof (typeof TIENG)[B] : never;
 export type Ten = CuaBo<Bo>;
@@ -11,10 +12,13 @@ export type Ten = CuaBo<Bo>;
 export interface Kieu { to?: number; cao?: number; ben?: number; tre?: number; dai?: number; ban?: number }
 
 let ctx: AudioContext | null = null;
-/** Tiếng động vào `out`. Nhạc và tiếng nền qua `duong` (nhún xuống khi có lời đọc) rồi `nenNhac`. Tất cả ra `tong`. */
-let tong: GainNode, out: GainNode, nenNhac: GainNode, duong: Record<'nhac' | 'nen', GainNode>;
+/** Tiếng động vào `out`, giọng đọc vào `loi`. Nhạc và tiếng nền qua `duong` (nhún xuống khi có lời đọc) rồi `nenNhac`. Tất cả ra `tong`. */
+let tong: GainNode, out: GainNode, loi: GainNode, nenNhac: GainNode, duong: Record<'nhac' | 'nen', GainNode>;
 let noise: AudioBuffer;
 
+const choMo: (() => void)[] = [];
+/** Làm ngay nếu đã mở được tiếng, chưa thì chờ tới lúc bé chạm màn hình lần đầu. */
+export function khiMoTieng(f: () => void) { if (ctx) f(); else choMo.push(f); }
 /** Trình duyệt chỉ cho phát tiếng sau khi người dùng chạm màn hình. */
 export function unlockAudio() {
   if (!ctx) {
@@ -22,13 +26,13 @@ export function unlockAudio() {
     const ghim = ctx.createDynamicsCompressor(); // nhiều tiếng chồng nhau cũng không vỡ
     ghim.threshold.value = -9; ghim.ratio.value = 10; ghim.knee.value = 6; ghim.attack.value = 0.002; ghim.release.value = 0.14;
     const nhanh = (v: number, ra: AudioNode) => { const g = ctx!.createGain(); g.gain.value = v; g.connect(ra); return g; };
-    tong = nhanh(doTo('tong'), ctx.destination); ghim.connect(tong);
-    out = nhanh(0.85 * doTo('dong'), ghim); nenNhac = nhanh(doTo('nhac'), ghim); duong = { nhac: nhanh(1, nenNhac), nen: nhanh(1, nenNhac) };
+    tong = nhanh(doTo('tong'), ctx.destination); ghim.connect(nhanh(0.7, tong)); // bộ nén của trình duyệt tự cộng thêm chừng 5 dB, không hạ xuống thì loa rè
+    out = nhanh(0.85 * doTo('dong'), ghim); loi = nhanh(doTo('giong'), ghim); nenNhac = nhanh(doTo('nhac'), ghim); duong = { nhac: nhanh(1, nenNhac), nen: nhanh(1, nenNhac) };
     noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const data = noise.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
     for (const b of can_) void giai(b);
-    void can('chung'); chinh();
+    void can('chung'); chinh(); for (const f of choMo.splice(0)) f();
   }
   if (ctx.state !== 'running' && !document.hidden) void ctx.resume().catch(() => {});
 }
@@ -39,14 +43,14 @@ document.addEventListener('visibilitychange', () => { if (!ctx) return; if (docu
 /* ---- Âm lượng ---- */
 /** Độ to thật của một thanh. Tai nghe theo bậc nhân nên lấy bình phương thì kéo mới đều tay; ở mức gốc là 1. */
 const doTo = (k: Thanh) => (save.tat[k] ? 0 : (save.am[k] / AM_GOC[k]) ** 2);
-/** Giọng đọc do máy phát thẳng, không đi qua các đường ở trên, nên phải tự nhân. */
+/** Giọng đọc nghe được cỡ nào, 0 là đang tắt. */
 export const toGiong = () => doTo('tong') * doTo('giong');
 /** Đặt một thanh từ 0 đến 100; 0 là tắt, khi đó `nho` là mức sẽ dùng lúc bật lại. Tăng một loại tiếng thì bật luôn tiếng cả app. */
 export function datAm(k: Thanh, v: number, nho = v) {
   if (nho > 0) save.am[k] = nho;
   save.tat[k] = v <= 0; if (v > 0) save.tat.tong = false;
   persist(); unlockAudio();
-  if (ctx) for (const [g, to] of [[tong, doTo('tong')], [out, 0.85 * doTo('dong')], [nenNhac, doTo('nhac')]] as const) g.gain.setTargetAtTime(to, ctx.currentTime, 0.03);
+  if (ctx) for (const [g, to] of [[tong, doTo('tong')], [out, 0.85 * doTo('dong')], [loi, doTo('giong')], [nenNhac, doTo('nhac')]] as const) g.gain.setTargetAtTime(to, ctx.currentTime, 0.03);
   chinh();
 }
 /** Bấm nghe đọc trong lúc đang tắt tiếng thì bật lên, không thì bé bấm mà chẳng nghe gì. */
@@ -54,7 +58,7 @@ export function batGiong() { if (!toGiong()) datAm('giong', save.am.giong); }
 const imDong = () => save.tat.tong || save.tat.dong;
 
 /* ---- Tiếng động ---- */
-const tep = (loai: string, ten: string) => fetch(`./am/${loai}/${ten}.mp3?v=${BAN}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); });
+const tep = (loai: string, ten: string) => fetch(ten in nhacThem ? `./am/su/${ten}.mp3?v=${nhacThem[ten].ban}` : `./am/${loai}/${ten}.mp3?v=${BAN}`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); });
 const kho = new Map<Bo, { dem: AudioBuffer; lech: number }>(), tho = new Map<Bo, Promise<ArrayBuffer>>(), dangGiai = new Map<Bo, Promise<boolean>>(), can_ = new Set<Bo>();
 const oBo = new Map<string, Bo>(); for (const b in TIENG) for (const t in TIENG[b as Bo]) oBo.set(t, b as Bo);
 
@@ -134,6 +138,9 @@ export function not(dan: keyof typeof NOT, midi: number, k: Kieu = {}) {
 }
 
 /* ---- Nhạc nền và tiếng nền ---- */
+const nhacThem: Record<string, { dai: number; ban: string }> = {};
+/** Khai thêm nhạc nằm trong public/am/su: tên bản và độ dài đúng một vòng. Đổi tệp nhạc thì đổi `ban` để máy người chơi tải bản mới. */
+export function themNhac(bang: Readonly<Record<string, number>>, ban = BAN) { for (const t in bang) nhacThem[t] = { dai: bang[t], ban }; }
 interface Vong { ten: string; g: GainNode; s?: AudioBufferSourceNode }
 const lop: Record<'nhac' | 'nen', Vong | null> = { nhac: null, nen: null };
 let muon: { nhac: TenNhac | null; nen: TenNen | null; toNhac: number; toNen: number } = { nhac: null, nen: null, toNhac: 0, toNen: 0 };
@@ -150,7 +157,9 @@ function banLap(loai: 'nhac' | 'nen', ten: string) {
 /** Đặt không khí cho trang đang mở: bản nhạc nào, tiếng nền nào, to bao nhiêu. Đang phát đúng bản đó thì chỉ chỉnh độ to. */
 export function khongKhi(nhac: TenNhac | null, nen: TenNen | null = null, toNhac = 0.3, toNen = 0.4) { muon = { nhac, nen, toNhac, toNen }; chinh(); }
 
-let thuNhac = false;
+let thuNhac = false, ngung = false;
+/** Im hẳn nhạc, tiếng nền và giọng đọc trong lúc mở trình phát khác; tắt đi thì chơi lại như cũ. */
+export function ngungNhac(on: boolean) { if (on) loiDang?.(); if (ngung !== on) { ngung = on; chinh(); } }
 /** Trong ván phải nghe nhịp thì không có nhạc; đang chỉnh âm lượng thì phát tạm một bản để nghe thử. */
 export function ngheNhac(on: boolean) { if (thuNhac !== on) { thuNhac = on; chinh(); } }
 
@@ -158,14 +167,14 @@ function chinh() {
   if (!ctx) return;
   const c = ctx;
   for (const loai of ['nhac', 'nen'] as const) {
-    const ten = save.tat.tong || save.tat.nhac ? null : muon[loai] ?? (thuNhac && loai === 'nhac' ? 'xom-nho' : null), to = loai === 'nhac' ? muon.toNhac : muon.toNen, cu = lop[loai];
+    const ten = ngung || save.tat.tong || save.tat.nhac ? null : muon[loai] ?? (thuNhac && loai === 'nhac' ? 'xom-nho' : null), to = loai === 'nhac' ? muon.toNhac : muon.toNen, cu = lop[loai];
     if (cu && cu.ten === ten) { cu.g.gain.cancelScheduledValues(c.currentTime); cu.g.gain.setTargetAtTime(to, c.currentTime, 0.5); continue; }
     if (cu) { cu.g.gain.cancelScheduledValues(c.currentTime); cu.g.gain.setTargetAtTime(0, c.currentTime, 0.4); cu.s?.stop(c.currentTime + 2); lop[loai] = null; }
     if (!ten) continue;
     const v: Vong = { ten, g: c.createGain() }; lop[loai] = v; v.g.gain.value = 0; v.g.connect(duong[loai]);
     banLap(loai, ten).then((dem) => {
       if (lop[loai] !== v) return;
-      const s = v.s = c.createBufferSource(), L = loai === 'nhac' ? NHAC[ten as TenNhac] : NEN[ten as TenNen]; // tệp dài hơn một vòng nửa giây ở mỗi đầu, nên nối vòng không nghe mối
+      const s = v.s = c.createBufferSource(), L = loai === 'nhac' ? nhacThem[ten]?.dai ?? NHAC[ten as keyof typeof NHAC] : NEN[ten as TenNen]; // tệp dài hơn một vòng nửa giây ở mỗi đầu, nên nối vòng không nghe mối
       s.buffer = dem; s.loop = true; s.loopStart = 0.3; s.loopEnd = 0.3 + L; s.connect(v.g); s.onended = () => v.g.disconnect(); s.start(0, loai === 'nhac' ? 0.5 : 0.5 + Math.random() * (L - 1));
       v.g.gain.setTargetAtTime(loai === 'nhac' ? muon.toNhac : muon.toNen, c.currentTime, loai === 'nhac' ? 0.15 : 0.6);
     }).catch(() => { if (lop[loai] === v) lop[loai] = null; }); // mất mạng thì thôi nhạc, trò vẫn chạy
@@ -175,9 +184,31 @@ function chinh() {
 let doc = false, het = 0;
 const nhun = (nhac: number, nen: number) => { if (ctx) { duong.nhac.gain.setTargetAtTime(nhac, ctx.currentTime, 0.18); duong.nen.gain.setTargetAtTime(nen, ctx.currentTime, 0.18); } };
 /** Đang có giọng đọc thì nhạc nhỏ lại cho bé nghe rõ lời. */
-export function nhuongLoi(on: boolean) { doc = on; nhun(on ? 0.32 : 1, on ? 0.45 : 1); }
+export function nhuongLoi(on: boolean) { doc = on; const n = on || loiDang; nhun(n ? 0.32 : 1, n ? 0.45 : 1); }
 /** Nhạc nhún xuống một lúc để tiếng khen, tiếng trống hiệu nổi lên. */
-function nhunMotLuc(giay: number) { if (doc || !ctx) return; nhun(0.3, 0.6); clearTimeout(het); het = window.setTimeout(() => { if (!doc) nhun(1, 1); }, giay * 1000); }
+export function nhunMotLuc(giay: number) { if (doc || loiDang || !ctx) return; nhun(0.3, 0.6); clearTimeout(het); het = window.setTimeout(() => { if (!doc && !loiDang) nhun(1, 1); }, giay * 1000); }
+
+/* ---- Giọng đọc thu sẵn ---- */
+const loiTep = new Map<string, Promise<ArrayBuffer>>();
+let loiDang: (() => void) | null = null, loiHen = 0;
+function layLoi(url: string) {
+  let p = loiTep.get(url); if (p) loiTep.delete(url); else { p = fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }); p.catch(() => loiTep.delete(url)); }
+  loiTep.set(url, p); for (const cu of [...loiTep.keys()].slice(0, Math.max(0, loiTep.size - 24))) loiTep.delete(cu); return p;
+}
+/** Tải sẵn một câu sắp đọc, chưa giải mã. */
+export function taiTruoc(url: string) { void layLoi(url).catch(() => { /* tới lúc đọc sẽ thử lại */ }); }
+/** Phát một câu đã thu, nhạc tự nhỏ xuống. Mỗi lúc chỉ một giọng: câu mới thì câu cũ dừng. Đọc hết hay không có tệp thì gọi `xong`; bị dừng giữa chừng thì không gọi. */
+export function phatLoi(url: string, xong?: (ok: boolean) => void): () => void {
+  loiDang?.(); clearTimeout(loiHen); let s: AudioBufferSourceNode | null = null, g: GainNode | null = null, het_ = false;
+  const nghi = () => { if (loiDang !== dung) return; loiDang = null; loiHen = window.setTimeout(() => { if (!loiDang && !doc) nhun(1, 1); }, 420); };
+  const dung = () => { if (het_) return; het_ = true; if (ctx && s && g) { g.gain.setTargetAtTime(0, ctx.currentTime, 0.02); s.stop(ctx.currentTime + 0.12); } nghi(); };
+  const ket = (ok: boolean) => { if (het_) return; het_ = true; nghi(); xong?.(ok); };
+  loiDang = dung; if (!ctx) { setTimeout(() => ket(false)); return dung; }
+  const c = ctx; layLoi(url).then((a) => c.decodeAudioData(a.slice(0))).then((dem) => { if (het_) return; s = c.createBufferSource(); g = c.createGain(); s.buffer = dem; s.connect(g).connect(loi); s.onended = () => { g?.disconnect(); ket(true); }; s.start(); nhun(0.32, 0.45); }).catch(() => ket(false));
+  return dung;
+}
+/** Có giọng nào đang đọc không. */
+export const dangDoc = () => !!loiDang;
 
 /* ---- Tiếng tổng hợp, dùng khi chưa có tiếng thật ---- */
 function tone(freq: number, dur: number, vol: number, type: OscillatorType = 'sine', delay = 0, to = freq) {

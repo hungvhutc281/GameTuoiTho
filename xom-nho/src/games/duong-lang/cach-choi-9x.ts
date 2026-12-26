@@ -1,7 +1,8 @@
 // Cách chơi sáu trò 9x, 2k: mỗi bước là một đoạn phim ngắn quay từ chính trò chơi, thêm ngón tay chỉ và mũi tên.
 import type { Ctx } from '../../art/figures.ts';
 import { layAnh } from '../../art/anh.ts';
-import { chu, doan, lap, mui, tay, type CachChoi, type Ve } from '../cach-choi-net.ts';
+import { chu, lap, tay, type CachChoi, type Ve } from '../cach-choi-net.ts';
+import { veNutTron, type Hinh, type Lenh, type Nut } from './nut-bam.ts';
 
 /** Mỗi tấm phim xếp 3 cột 4 hàng, mười hai hình nối nhau. */
 const COT = 3, HANG = 4;
@@ -9,20 +10,26 @@ function phim(c: Ctx, w: number, h: number, t: number, ten: string, dai = 1.5) {
   const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#a9dcf0'); g.addColorStop(0.5, '#f8ecc4'); g.addColorStop(1, '#cf9f6a'); c.fillStyle = g; c.fillRect(0, 0, w, h); const a = layAnh(ten); if (!a.complete || !a.naturalWidth) return;
   const i = Math.floor(lap(t, dai) * COT * HANG), fw = a.naturalWidth / COT, fh = a.naturalHeight / HANG, s = Math.max(w / fw, h / fh), sw = w / s, sh = h / s; c.imageSmoothingQuality = 'high'; c.drawImage(a, (i % COT) * fw + (fw - sw) / 2, Math.floor(i / COT) * fh + (fh - sh) / 2, sw, sh, 0, 0, w, h);
 }
-const vuot = (c: Ctx, w: number, h: number, t: number, T: number, tu: [number, number], den: [number, number]) => { const k = lap(t, T), e = doan(k, 0.2, 0.6), x = w * (tu[0] + (den[0] - tu[0]) * e), y = h * (tu[1] + (den[1] - tu[1]) * e); if (k > 0.24 && k < 0.8) mui(c, w * tu[0], h * tu[1], x, y, '#ffd23f'); tay(c, x, y, k > 0.12 && k < 0.7 ? 1 : 0); };
-/** Bốn động tác chạy lần lượt: né, nhảy, cúi. */
-const NE: Ve = (c, w, h, t) => { phim(c, w, h, t, 'chay-ne', 1.6); const i = Math.floor(t / 1.8) % 3; vuot(c, w, h, t, 1.8, i ? [0.74, i === 1 ? 0.72 : 0.34] : [0.6, 0.55], i ? [0.74, i === 1 ? 0.34 : 0.72] : [0.86, 0.55]); chu(c, ['Né', 'Nhảy', 'Cúi'][i], w * 0.2, h * 0.16, 24); };
-const NHANH = (ten = 'chay-nhanh'): Ve => (c, w, h, t) => { phim(c, w, h, t, ten, 1.4); const k = lap(t, 2.4), on = k > 0.2 && k < 0.85; c.fillStyle = on ? '#ffd23f' : '#fffdf6'; c.strokeStyle = '#2b1d15'; c.lineWidth = 3; c.beginPath(); c.arc(w * 0.84, h * 0.74, 25, 0, Math.PI * 2); c.fill(); c.stroke(); c.lineWidth = 5; c.strokeStyle = '#4d9a3c'; c.beginPath(); c.arc(w * 0.84, h * 0.74, 19, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (on ? 1 - (k - 0.2) * 1.4 : 1)); c.stroke(); chu(c, 'Nhanh', w * 0.84, h * 0.74 - 38, 14); tay(c, w * 0.84, h * 0.76, on ? 1 : 0); };
+/** Hàng nút vẽ y như trong trò, thu nhỏ cho vừa đoạn phim. `bam` là nút ngón tay đang đè. */
+const KIEU: Record<Lenh, { hinh: Hinh; chu?: string }> = { trai: { hinh: 'trai' }, phai: { hinh: 'phai' }, nhay: { hinh: 'len', chu: 'Nhảy' }, cui: { hinh: 'xuong', chu: 'Cúi' }, nhanh: { hinh: 'set', chu: 'Nhanh' } };
+const hangNut = (c: Ctx, w: number, h: number, t: number, bam: Lenh | null, vong = 1) => { const r = Math.min(24, h * 0.13), y = h - r - 9, b = r * 2 + 7, n: Record<Lenh, Nut> = { trai: { x: 10 + r, y, r }, phai: { x: 10 + r + b, y, r }, nhay: { x: w - 10 - r, y: y - b, r }, cui: { x: w - 10 - r, y, r }, nhanh: { x: w - 10 - r - b, y, r } }; for (const k in n) veNutTron(c, n[k as Lenh], { ...KIEU[k as Lenh], bam: bam === k, ...(k === 'nhanh' ? { vong } : {}) }, t); return n; };
+/** Bốn động tác chạy lần lượt: né hai bên, nhảy, cúi. */
+const NE: Ve = (c, w, h, t) => { phim(c, w, h, t, 'chay-ne', 1.6); const k = (['trai', 'phai', 'nhay', 'cui'] as const)[Math.floor(t / 1.5) % 4], q = lap(t, 1.5), on = q > 0.3 && q < 0.75, n = hangNut(c, w, h, t, on ? k : null)[k]; chu(c, { trai: 'Né trái', phai: 'Né phải', nhay: 'Nhảy', cui: 'Cúi' }[k], w * 0.5, h * 0.15, 24); tay(c, n.x, n.y + 3, on ? 1 : 0); };
+const NHANH = (ten = 'chay-nhanh'): Ve => (c, w, h, t) => { phim(c, w, h, t, ten, 1.4); const k = lap(t, 2.4), on = k > 0.2 && k < 0.85, n = hangNut(c, w, h, t, on ? 'nhanh' : null, on ? 1 - (k - 0.2) * 1.4 : 1).nhanh; tay(c, n.x, n.y + 3, on ? 1 : 0); };
+/** Một nút tròn lớn ở góc phải, như nút Lặn, nút Cúi. */
+const motNut = (c: Ctx, w: number, h: number, t: number, hinh: Hinh, ten: string, on: boolean, ben = 1) => { const r = Math.min(30, h * 0.17), n = { x: ben > 0 ? w - r - 12 : r + 12, y: h - r - 12, r }; veNutTron(c, n, { hinh, chu: ten, bam: on }, t); tay(c, n.x, n.y + 3, on ? 1 : 0); };
+/** Cần tròn ở góc trái, ngón tay kéo núm vàng đi vòng vòng. */
+const canKeo = (c: Ctx, h: number, t: number) => { const r = Math.min(36, h * 0.2), x = r + 14, y = h - r - 14, a = t * 1.5, dx = Math.cos(a) * r * 0.6, dy = Math.sin(a) * r * 0.6; c.globalAlpha = 0.75; c.fillStyle = '#fffdf6'; c.strokeStyle = '#2b1d15'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.stroke(); c.globalAlpha = 1; c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x + dx, y + dy, r * 0.42, 0, Math.PI * 2); c.fill(); c.stroke(); tay(c, x + dx, y + dy + 3, 1); };
 const cham = (ten: string, dai: number, x: number, y: number, T = 1.4): Ve => (c, w, h, t) => { phim(c, w, h, t, ten, dai); const k = lap(t, T); tay(c, w * x, h * y, k > 0.35 && k < 0.6 ? 1 : 0); };
 const BUOC_CHAY = (ai: string): CachChoi['buoc'] => [
-  { chu: 'Vuốt ngang để né sang làn khác. Vuốt lên để nhảy qua rào, qua mương. Vuốt xuống để cúi dưới cành cây.', ve: NE },
-  { chu: `Thanh ở trên cho biết ${ai} còn cách bao xa. Sắp bị bắt thì giữ nút Nhanh, nhưng coi chừng hết hơi.`, ve: NHANH() },
+  { chu: 'Hai nút mũi tên bên trái để né sang làn khác. Nút Nhảy để qua rào, qua mương. Nút Cúi để chui dưới cành cây. Vuốt tay trên màn hình cũng được.', ve: NE },
+  { chu: `Thanh ở trên cho biết ${ai} còn cách bao xa. Sắp bị bắt thì giữ nút Nhanh có hình tia chớp, nhưng coi chừng hết hơi.`, ve: NHANH() },
 ];
 
 export const CACH9X: Record<string, CachChoi> = {
   'treu-cho': {
     buoc: [
-      { chu: 'Giữ tay để rón rén lại gần con chó đang ngủ. Tai nó vểnh lên thì buông tay ra, đứng im!', ve: (c, w, h, t) => { const k = lap(t, 3), giu = k < 0.62; phim(c, w, h, t, 'treu-cho-1', 2); tay(c, w * 0.74, h * 0.66, giu ? 1 : 0); chu(c, giu ? 'Giữ' : 'Buông!', w * 0.74, h * 0.24, 22, giu ? '#ffd23f' : '#ff8a70'); } },
+      { chu: 'Giữ nút bàn chân để rón rén lại gần con chó đang ngủ. Tai nó vểnh lên thì buông tay ra, đứng im!', ve: (c, w, h, t) => { const k = lap(t, 3), giu = k < 0.62; phim(c, w, h, t, 'treu-cho-1', 2); motNut(c, w, h, t, 'chan', giu ? 'Giữ để đi' : 'Đứng im', giu); chu(c, giu ? 'Giữ' : 'Buông!', w * 0.74, h * 0.2, 22, giu ? '#ffd23f' : '#ff8a70'); } },
       { chu: 'Lại càng gần, độ gan càng cao, điểm càng nhiều. Chọn một cách chọc cho nó dậy rồi quay đầu chạy.', ve: cham('treu-cho-2', 2.2, 0.76, 0.72, 2.2) }, ...BUOC_CHAY('chó'),
     ],
     that: { can: 'một khoảng sân rộng và viên phấn. Trò này một bạn đóng vai chó, tuyệt đối không trêu chó thật.', nguoi: 'từ 4 tới 10 bạn.', luat: ['Vẽ một vòng tròn làm ổ chó, cách đó 15 bước vẽ một vạch làm sân nhà.', 'Oẳn tù tì chọn một bạn làm chó, nằm ngủ trong ổ, nhắm mắt.', 'Cả nhóm rón rén lại gần, ai cũng phải chạm được một chân vào vòng tròn.', 'Khi bạn làm chó sủa "Gâu! Gâu!" và bật dậy thì tất cả chạy về sân nhà.', 'Ai bị chạm vào người trước khi qua vạch thì ván sau làm chó.'], nho: 'Chó thật có thể cắn và lây bệnh dại. Gặp chó lạ thì đứng yên, không nhìn thẳng vào mắt nó, không chạy, và gọi người lớn. Lỡ bị cắn hay cào thì rửa vết thương bằng xà phòng dưới vòi nước 15 phút rồi đi tiêm ngay.' },
@@ -37,7 +44,7 @@ export const CACH9X: Record<string, CachChoi> = {
   },
   'be-ngo': {
     buoc: [
-      { chu: 'Kéo ngón tay để đi trong ruộng ngô. Vệt sáng là chỗ chú Ba đang nhìn, đừng chạy vào đó.', ve: (c, w, h, t) => { phim(c, w, h, t, 'be-ngo-1', 2.4); const a = t * 1.6; tay(c, w * (0.74 + Math.cos(a) * 0.06), h * (0.62 + Math.sin(a) * 0.1), 1); } },
+      { chu: 'Kéo cần tròn ở góc trái để đi trong ruộng ngô. Vệt sáng là chỗ chú Ba đang nhìn, đừng chạy vào đó.', ve: (c, w, h, t) => { phim(c, w, h, t, 'be-ngo-1', 2.4); canKeo(c, h, t); } },
       { chu: 'Lỡ bị rọi trúng thì đứng im trong ngô, chú tưởng là gió. Cử động là lộ liền.', ve: (c, w, h, t) => { phim(c, w, h, t, 'be-ngo-2', 2.4); chu(c, 'Đứng im!', w * 0.74, h * 0.18, 22, '#ff8a70'); } },
       { chu: 'Đứng cạnh bắp ngô vàng một chút là bẻ được. Bẻ lúc gió thổi thì không ai nghe tiếng rắc.', ve: (c, w, h, t) => { phim(c, w, h, t, 'be-ngo-3', 2); chu(c, lap(t, 2) > 0.5 ? 'Rắc!' : 'Gió lên!', w * 0.28, h * 0.18, 22); } }, ...BUOC_CHAY('chú Ba'),
     ],
@@ -45,15 +52,15 @@ export const CACH9X: Record<string, CachChoi> = {
   },
   'tam-song': {
     buoc: [
-      { chu: 'Kéo ngón tay để bơi, chạm vào bạn nào là bắt được bạn đó. Đừng bơi qua dây phao đỏ.', ve: (c, w, h, t) => { phim(c, w, h, t, 'tam-song-1', 2.2); const k = doan(lap(t, 2.2), 0.1, 0.8); tay(c, w * (0.64 + k * 0.14), h * (0.7 - k * 0.16), 1); } },
-      { chu: 'Bấm Lặn để chui xuống nước, bơi nhanh hơn mà bạn không thấy mình tới.', ve: cham('tam-song-2', 2, 0.84, 0.72, 2) },
+      { chu: 'Kéo cần tròn ở góc trái để bơi, chạm vào bạn nào là bắt được bạn đó. Đừng bơi qua dây phao đỏ.', ve: (c, w, h, t) => { phim(c, w, h, t, 'tam-song-1', 2.2); canKeo(c, h, t); } },
+      { chu: 'Bấm nút Lặn để chui xuống nước, bơi nhanh hơn mà bạn không thấy mình tới.', ve: (c, w, h, t) => { phim(c, w, h, t, 'tam-song-2', 2); const k = lap(t, 2); motNut(c, w, h, t, 'xuong', 'Lặn', k > 0.35 && k < 0.6); } },
       { chu: 'Mẹ gọi về ăn cơm thì bơi lẹ vô bờ, nhặt đủ đôi dép, cái nón, cái khăn rồi chạy!', ve: (c, w, h, t) => { phim(c, w, h, t, 'tam-song-3', 2.2); chu(c, 'Mẹ gọi!', w * 0.72, h * 0.18, 22, '#ff8a70'); } }, ...BUOC_CHAY('mẹ'),
     ],
     that: { can: 'hồ bơi hoặc bãi tắm có người cứu hộ, áo phao vừa người, và người lớn biết bơi xuống nước cùng.', nguoi: 'từ 3 bạn trở lên, cộng ít nhất một người lớn đứng canh suốt buổi.', luat: ['Khởi động tay chân 5 phút, vỗ nước lên ngực và gáy cho quen lạnh.', 'Người lớn chăng dây phao, chỉ chơi ở chỗ nước tới ngực.', 'Một bạn đi bắt, các bạn khác bơi né. Bị chạm vào vai thì đổi vai.', 'Nghe còi thì tất cả lên bờ ngay, lau khô và uống nước ấm.'], nho: 'Không bao giờ tắm sông, ao, hồ khi không có người lớn. Thấy bạn đuối nước thì đừng nhảy xuống: hô to gọi người lớn, ném phao, can nhựa hoặc đưa sào cho bạn bám. Gọi 115.' },
   },
   'phao-giay': {
     buoc: [
-      { chu: 'Ba cái pháo giấy, ba tiếng trống. Vòng sáng khép lại vừa khít cái nào thì chạm ngay cái đó.', ve: (c, w, h, t) => { phim(c, w, h, t, 'phao-giay-1', 1.8); const k = lap(t, 1.2), x = w * 0.5, y = h * 0.5; c.strokeStyle = k > 0.8 ? '#ffd23f' : '#fffdf6'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, 18 + (1 - k) * 42, 0, Math.PI * 2); c.stroke(); tay(c, x, y + 4, k > 0.86 || k < 0.1 ? 1 : 0); } },
+      { chu: 'Ba cái pháo giấy, ba nút tròn cùng màu ở dưới. Vòng sáng khép lại vừa khít pháo nào thì bấm ngay nút màu đó.', ve: (c, w, h, t) => { phim(c, w, h, t, 'phao-giay-1', 1.8); const k = lap(t, 1.2), x = w * 0.5, y = h * 0.5; c.strokeStyle = k > 0.8 ? '#ffd23f' : '#fffdf6'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, 18 + (1 - k) * 42, 0, Math.PI * 2); c.stroke(); tay(c, x, y + 4, k > 0.86 || k < 0.1 ? 1 : 0); } },
       { chu: 'Bấm trúng nhịp liền nhau thì giấy màu bay càng cao, khán giả càng vỗ tay to.', ve: cham('phao-giay-2', 1.8, 0.24, 0.6, 1.2) },
       { chu: 'Diễn xong phải dọn! Chạy dọc đường hội, nhặt hết giấy màu trước khi bác trưởng ban đi kiểm tra tới.', ve: (c, w, h, t) => { phim(c, w, h, t, 'phao-giay-3', 1.6); chu(c, 'Nhặt giấy!', w * 0.26, h * 0.16, 20); } }, ...BUOC_CHAY('bác trưởng ban'),
     ],
@@ -61,8 +68,8 @@ export const CACH9X: Record<string, CachChoi> = {
   },
   'nem-bun': {
     buoc: [
-      { chu: 'Chạm vào mục tiêu để ném bùn. Trúng bù nhìn, trúng cái mẹt, trúng xô là có điểm.', ve: cham('nem-bun-1', 2, 0.55, 0.36, 1.1) },
-      { chu: 'Bên kia ném lại thì bấm Cúi cho kịp. Trúng một cục là bùn che hết mắt!', ve: (c, w, h, t) => { phim(c, w, h, t, 'nem-bun-2', 2); const k = lap(t, 2); chu(c, 'Cúi!', w * 0.82, h * 0.3, 22, '#ff8a70'); tay(c, w * 0.82, h * 0.66, k > 0.4 && k < 0.7 ? 1 : 0); } },
+      { chu: 'Chạm thẳng vào mục tiêu, hoặc bấm nút Ném cho tự nhắm. Trúng bù nhìn, trúng cái mẹt, trúng xô là có điểm.', ve: cham('nem-bun-1', 2, 0.55, 0.36, 1.1) },
+      { chu: 'Bên kia ném lại thì bấm nút Cúi cho kịp. Trúng một cục là bùn che hết mắt!', ve: (c, w, h, t) => { phim(c, w, h, t, 'nem-bun-2', 2); const k = lap(t, 2); motNut(c, w, h, t, 'xuong', 'Cúi', k > 0.4 && k < 0.7); chu(c, 'Cúi!', w * 0.24, h * 0.16, 22, '#ff8a70'); } },
       { chu: 'Hết giờ thì chạy đua về nhà. Đội bên kia tay đầy bùn đuổi sát sau lưng!', ve: (c, w, h, t) => { phim(c, w, h, t, 'nem-bun-3', 1.6); chu(c, 'Chạy!', w * 0.24, h * 0.16, 22); } }, ...BUOC_CHAY('đội bên kia'),
     ],
     that: { can: 'một bãi đất trống, đất mềm đã nhặt hết sỏi, mảnh sành, và một chậu nước. Quần áo cũ, kính bơi càng tốt.', nguoi: 'từ 4 bạn, chia hai đội.', luat: ['Trộn đất với nước cho dẻo, vo thành viên nhỏ bằng quả chanh, để mềm chứ đừng phơi khô.', 'Dựng vài tấm mẹt, thùng giấy làm mục tiêu cho mỗi bên.', 'Đứng sau vạch, cách nhau 6 bước. Mỗi lượt mỗi bạn ném một viên.', 'Trúng mục tiêu của đội kia được 1 điểm. Đội nào tới 10 điểm trước là thắng.', 'Chơi xong cả hai đội cùng dọn sân rồi đi tắm.'], nho: 'Chỉ ném vào mục tiêu hoặc từ vai trở xuống, không bao giờ ném vào mặt. Không ném đất khô, đất có sỏi đá. Bùn vào mắt thì rửa bằng nước sạch, đừng dụi.' },

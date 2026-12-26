@@ -41,8 +41,14 @@ for p in sorted(dung):
 lav=sorted({os.path.basename(p).split('__')[0].replace('_',' ') for p in dung if p.startswith('lav/')})
 open(os.path.join(AM,'NGUON.txt'),'w',encoding='utf-8',newline='\n').write(f"""ÂM THANH CỦA XÓM NHỎ
 
-Nhạc nền ({len(dai('nhac'))} bản) do Xóm Nhỏ tự soạn, chơi bằng mẫu nhạc cụ thật.
+Nhạc nền ({len(dai('nhac'))+len(glob.glob(os.path.join(AM,'su','*.mp3')))} bản) do Xóm Nhỏ tự soạn và tự phối, chơi bằng mẫu nhạc cụ thật.
+Mỗi trò chơi, mỗi món đồ chơi, mỗi bài toán một bài riêng. Một số bài dựa trên dân ca, là vốn chung của mọi người: Trống cơm, Lý ngựa ô, Lý kéo chài,
+Inh lả ơi, Cò lả, Đi cấy, Qua cầu gió bay, Xòe hoa, Lý cây bông, Lý lu là, Bắc kim thang, và các câu đồng dao đọc theo dấu giọng.
+Bài của đèn ông sao là bài rước đèn tự soạn, không phải bài hát thiếu nhi đang còn bản quyền.
 Tiếng động và tiếng nền được cắt, ghép, chỉnh từ các bản thu dưới đây. Tất cả đều thuộc phạm vi công cộng (CC0 1.0).
+
+GIỌNG ĐỌC
+  VieNeu-TTS v3 Turbo, giọng Ngọc Linh và các giọng miền Bắc đi kèm  |  https://github.com/pnnbao97/VieNeu-TTS  |  Apache 2.0
 
 NHẠC CỤ (đàn tranh, đàn nhị, sáo, trống, chiêng, cồng, phách, mõ, dàn dây, kèn đồng...)
   VCSL và VSCO 2 Community Edition, Versilian Studios  |  https://github.com/sgossner  |  CC0 1.0

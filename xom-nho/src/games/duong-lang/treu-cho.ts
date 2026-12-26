@@ -5,6 +5,7 @@ import { clamp, lerp, pick, rand } from '../../engine/util.ts';
 import { type De } from './luat-chay.ts';
 import { CHO_XOM, Cho, Nguoi } from './nguoi3d.ts';
 import { moTro, thongTin, type Canh, type KichBan, type Man1, type Xong } from './tro.ts';
+import { le, trong, veNutTron } from './nut-bam.ts';
 import { bongNoi, chuTo, chuVua, hop, matCho, vua } from './ve-tren.ts';
 
 const { PI, sin, cos, min, max, abs } = Math;
@@ -37,6 +38,8 @@ function man1(C: Canh): Man1 {
   const viTri = (): [number, number] => [lerp(0.5, -1.35, p * p * (3 - 2 * p)), lerp(3.2, CZ - 1.75, p)];
   const gan = () => (p < 0.4 ? 0 : p < 0.7 ? 1 : p < 0.94 ? 2 : 3);
   const nut = (i: number) => { const w = min(118, (s.w - 40) / 3), x = s.w / 2 + (i - 1) * (w + 8) - w / 2; return { x, y: s.h - 92, w, h: 62 }; };
+  /** Nút giữ để rón rén, nằm trên ba nút chọc, bên tay phải. */
+  const nutDi = () => { const r = s.w < 350 || s.h < 480 ? 38 : 46; return { x: s.w - le(s.w) - r, y: nut(0).y - r - 16, r }; };
   const choc = (i: number) => { if (pha !== 'ren') return; chon = i; pha = 'choc'; t = 0; giu = false; noiLoi(me, CHOC[i].loi, 1.1); if (!i) { [79, 84, 79].forEach((m, k) => sfx.flute(440 * 2 ** ((m - 69) / 12), 0.2 + k * 0.05, 0.12)); phat('sao81', { tre: 0.35 }); } else if (i === 1) { phat('bupbe', { to: 0.25, cao: 5, dai: 0.5 }); phat('sao76', { cao: 3, tre: 0.1 }); phat('sao69', { cao: -2, tre: 0.45 }); } else [0, 0.22, 0.44].forEach((d) => phat('lon', { tre: d, to: 0.9 })); };
   const tinh = (lo: boolean) => { bi = lo; pha = 'sua'; t = 0; giu = false; phat('cho', { to: 1 }); phat('cho', { to: 0.9, tre: 0.42, cao: -1 }); sfx.drum(1); navigator.vibrate?.(90); if (lo) noiLoi(me, 'Chết, nó thấy rồi!', 1.2); };
   const datCho = (dt: number, th: number) => { chinh.dat(CX, 0, CZ, G, 1, 99); chinh.nam(dt, th, nghe, cho_ === 'bao' && pha === 'ren' ? 1 : 0); phu.forEach((d, i) => { if (muc < 2) return; d.dat(CX + [1.7, 0.1, 2.5][i], 0, CZ + [1.5, 2.1, 2.7][i], G + [0.5, -0.3, 0.8][i], 1, 99); d.nam(dt, th + i * 2, nghe * 0.4); }); };
@@ -48,6 +51,7 @@ function man1(C: Canh): Man1 {
       const W = min(s.w - 24, 340), x = (s.w - W) / 2; hop(c, x, y0, W, 40, 12, 'rgba(255,253,246,.95)'); chuVua(c, 'Độ gan', x + 14, y0 + 20, 13, '#2b1d15', 'left'); const bx = x + 72, bw = W - 130; c.fillStyle = '#e4d6b8'; c.strokeStyle = '#2b1d15'; c.lineWidth = 2.2; c.beginPath(); c.roundRect(bx, y0 + 13, bw, 14, 7); c.fill(); c.stroke(); c.fillStyle = '#e8a530'; c.beginPath(); c.roundRect(bx, y0 + 13, max(8, bw * p), 14, 7); c.fill(); c.stroke(); for (const [q, i] of [[0.4, 1], [0.7, 2], [0.94, 3]] as const) chuTo(c, '★', bx + bw * q, y0 + 20, gan() >= i ? 19 : 14, gan() >= i ? '#ffd23f' : '#b9ab8c'); chuTo(c, `x${1 + gan() * 0.5}`, x + W - 30, y0 + 21, 16, '#ffd23f');
       const [hx, hy] = K.chieu(CX, chinh.cao * (0.8 + nghe * 0.2) + 0.25, CZ - 0.5); if (cho_ === 'ngu') { zz += dt; for (let i = 0; i < 3; i++) { const k = (zz * 0.5 + i / 3) % 1; c.globalAlpha = sin(k * PI); chuTo(c, 'z', hx + 8 + k * 26 + sin(k * 9) * 4, hy - k * 44, 11 + k * 13, '#fffdf6'); } c.globalAlpha = 1; } else chuTo(c, cho_ === 'bao' ? '?' : '!', hx, hy - 14 - abs(sin(T * 10)) * 5, cho_ === 'bao' ? 34 : 44, cho_ === 'bao' ? '#ffd23f' : '#ff6a4a');
       if (nghi > 0.02) { const r = 19; c.strokeStyle = '#2b1d15'; c.lineWidth = 9; c.beginPath(); c.arc(hx, hy - 16, r + 8, 0, PI * 2); c.stroke(); c.strokeStyle = '#ff6a4a'; c.lineWidth = 5.5; c.beginPath(); c.arc(hx, hy - 16, r + 8, -PI / 2, -PI / 2 + PI * 2 * min(1, nghi)); c.stroke(); }
+      if (pha === 'ren' && p < 1) { const im = cho_ !== 'ngu'; veNutTron(c, nutDi(), { hinh: 'chan', chu: im ? (giu || phimGiu ? 'Buông!' : 'Đứng im') : 'Giữ để đi', bam: giu || phimGiu, mau: im ? '#ff8a70' : undefined, sang: !im && !giu && !phimGiu && p < 0.5, mo: im && !giu && !phimGiu }, T); }
       if (pha === 'ren') CHOC.forEach((o, i) => { const b = nut(i), nhay = p > 0.9 ? sin(T * 8 + i) * 2 : 0; hop(c, b.x, b.y + nhay, b.w, b.h, 14, phimGiuChon === i ? '#ffd23f' : '#fffdf6', 3); chuTo(c, o.ten, b.x + b.w / 2, b.y + 22 + nhay, vua(c, o.ten, 16, b.w - 14), '#ffd23f'); chuVua(c, `+${Math.round(o.diem * (1 + gan() * 0.5))} điểm`, b.x + b.w / 2, b.y + 45 + nhay, 12.5); });
     }
     if (pha === 'sua' && t < 1.5) { const k = min(1, t * 6); c.save(); c.translate(s.w / 2 + sin(t * 50) * 4, s.h * 0.27); c.scale(2 - k, 2 - k); chuTo(c, 'GÂU! GÂU!', 0, 0, vua(c, 'GÂU! GÂU!', 50, s.w * 0.86), '#ff6a4a'); c.restore(); }
@@ -68,7 +72,7 @@ function man1(C: Canh): Man1 {
         nghe += ((cho_ === 'mo' ? 0.75 : cho_ === 'bao' ? 0.34 : 0) - nghe) * min(1, dt * 12); if (cho_ === 'mo' && di && dem > 0.22) { nghi += dt * n.dc; if (Math.random() < dt * 6) phat('tick', { to: 0.5 }); } else nghi = max(0, nghi - dt * 0.2);
         const [x, z] = viTri(); me.dat(x, 0, z, -0.16, dt); if (di) { me.chay(dt, 1.5); me.than.rotation.x = 0.42; if ((buoc += dt) > 0.4) { buoc = 0; phat('buoc', { to: 0.09 }); } } else me.dung(dt, T, cho_ === 'mo' ? 'yen' : 'chum'); me.net(cho_ === 'mo' ? 'lo' : 'vui');
         ban.forEach((b, i) => { b.ng.dat([1.5, 2.35, 1.9][i], 0, [5.3, 4.9, 4.1][i], -0.3, dt); b.ng.dung(dt, T + i, i === 1 ? 'mat' : 'chum'); b.ng.net(cho_ === 'mo' ? 'lo' : 'cuoi'); }); if ((loiBan -= dt) < 0) { loiBan = rand(3, 5); noiLoi(ban[Math.floor(Math.random() * 3)].ng, cho_ === 'mo' ? 'Đứng im!' : pick(['Khẽ thôi…', 'Gần nữa đi!', 'Coi chừng cái tai nó!', 'Ê, nó cựa quậy kìa', 'Gan quá trời!']), 1.3); }
-        datCho(dt, T); may(dt, 6); K.ve(-z, dt, true); s.prompt(cho_ !== 'ngu' && s.fresh ? 'Tai vểnh lên rồi, buông tay ra!' : p >= 1 ? 'Sát bên rồi, chọn một cách chọc đi!' : p < 0.08 || s.fresh ? (phimGiuChon >= 0 ? 'Giữ ↑ để rón rén, Space để chọc' : 'Giữ tay để rón rén lại gần') : '', cho_ !== 'ngu'); if (nghi >= 1) tinh(true);
+        datCho(dt, T); may(dt, 6); K.ve(-z, dt, true); s.prompt(cho_ !== 'ngu' && s.fresh ? 'Tai vểnh lên rồi, buông tay ra!' : p >= 1 ? 'Sát bên rồi, chọn một cách chọc đi!' : p < 0.08 || s.fresh ? (phimGiuChon >= 0 ? 'Giữ ↑ để rón rén, Space để chọc' : 'Giữ nút bàn chân để rón rén lại gần') : '', cho_ !== 'ngu'); if (nghi >= 1) tinh(true);
       } else if (pha === 'choc') {
         const [x, z] = viTri(); me.dat(x, 0, z, -0.3, dt); me.dung(dt, T, chon === 2 ? 'lac' : 'huyt'); me.net('cuoi'); nghe = min(1, nghe + dt * 1.3); datCho(dt, T); ban.forEach((b, i) => b.ng.dung(dt, T + i, 'mat')); may(dt, 6); K.ve(-z, dt, true); s.prompt(''); if (t > 0.95) tinh(false);
       } else {
@@ -82,7 +86,7 @@ function man1(C: Canh): Man1 {
       }
       veLen(c, dt);
     },
-    down(x, y) { if (pha === 'dao') { t = max(t, tongDao); return; } if (pha !== 'ren') return; for (let i = 0; i < 3; i++) { const b = nut(i); if (x > b.x && x < b.x + b.w && y > b.y - 6 && y < b.y + b.h + 10) { choc(i); return; } } giu = true; },
+    down(x, y) { if (pha === 'dao') { t = max(t, tongDao); return; } if (pha !== 'ren') return; if (trong(nutDi(), x, y, 6)) { giu = true; return; } for (let i = 0; i < 3; i++) { const b = nut(i); if (x > b.x && x < b.x + b.w && y > b.y - 6 && y < b.y + b.h + 10) { choc(i); return; } } giu = true; },
     up() { giu = false; },
     phim(x, y) { if (pha === 'dao') { t = max(t, tongDao); return; } phimGiu = y < 0; if (phimGiuChon < 0) phimGiuChon = 0; if (x) phimGiuChon = clamp(phimGiuChon + x, 0, 2); },
     space(d) { if (!d) return; if (pha === 'dao') t = max(t, tongDao); else choc(max(0, phimGiuChon)); },

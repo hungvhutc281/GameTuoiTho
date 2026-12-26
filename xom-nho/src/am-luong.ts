@@ -1,6 +1,7 @@
 // Bảng Âm lượng: bốn thanh kéo, mở được từ trang nào cũng được. Kéo tới đâu nghe tới đó, và nhớ cho lần sau.
-import { datAm, ngheNhac, phat, sfx, unlockAudio } from './audio.ts';
-import { docTo, giong } from './giong.ts';
+import { THU_GIONG } from './am/loi.ts';
+import { dangDoc, datAm, ngheNhac, phat, sfx, unlockAudio } from './audio.ts';
+import { doc } from './giong.ts';
 import { AM_GOC, save, type Thanh } from './store.ts';
 import { hinhNet, nhacIcon, soundIcon } from './ui.ts';
 
@@ -36,7 +37,7 @@ export function moAmLuong(khiDong?: () => void) {
   let nghe = 0;
   /** Cho nghe thử ngay loại tiếng đang chỉnh. */
   const thu = (k: Thanh, xong: boolean) => {
-    if (k === 'giong') { if (xong && !speechSynthesis.speaking) docTo('Bé nghe rõ chưa nào?'); return; }
+    if (k === 'giong') { if (xong && !dangDoc()) doc(THU_GIONG); return; }
     if (k !== 'dong') ngheNhac(true);
     if ((k === 'dong' || save.tat.nhac) && performance.now() - nghe > 140) { nghe = performance.now(); phat('trong', { to: 0.8 }); }
   };
@@ -46,13 +47,11 @@ export function moAmLuong(khiDong?: () => void) {
     x.thanh.onchange = () => { if (save.tat[x.k] && dau !== null) datAm(x.k, 0, dau); dau = null; thu(x.k, true); };
     x.nut.onclick = () => { datAm(x.k, save.tat[x.k] ? save.am[x.k] || AM_GOC[x.k] : 0); ve(); thu(x.k, true); };
   }
-  const coGiong = () => { hang[3].el.hidden = !giong(); }; coGiong(); // máy không có giọng Việt thì khỏi hiện
-  if ('speechSynthesis' in window) speechSynthesis.addEventListener?.('voiceschanged', coGiong);
   const dong = () => d.close();
   d.querySelector<HTMLButtonElement>('[data-xong]')!.onclick = () => { sfx.tap(); dong(); };
   let ngoai = false; d.onpointerdown = (e) => { ngoai = e.target === d; }; d.onclick = (e) => { if (ngoai && e.target === d) dong(); }; // kéo quá tay ra ngoài bảng thì không bị đóng
   d.onkeydown = (e) => e.stopPropagation(); // phím mũi tên chỉnh thanh kéo, không điều khiển trò phía sau
   addEventListener('hashchange', dong);
-  d.onclose = () => { removeEventListener('hashchange', dong); if ('speechSynthesis' in window) speechSynthesis.removeEventListener?.('voiceschanged', coGiong); ngheNhac(false); d.remove(); veNutAm(); khiDong?.(); };
+  d.onclose = () => { removeEventListener('hashchange', dong); ngheNhac(false); d.remove(); veNutAm(); khiDong?.(); };
   ve(); d.showModal();
 }

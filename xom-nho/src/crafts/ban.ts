@@ -3,8 +3,10 @@
 import { porch } from '../art/banners.ts';
 import { INK, type Ctx } from '../art/figures.ts';
 import { veNutAm } from '../am-luong.ts';
+import { hieuThang } from '../am/hieu.ts';
 import { phat, sfx, unlockAudio } from '../audio.ts';
 import { linkOf, monOf } from '../content.ts';
+import { coGiong, doc, thoiDoc } from '../giong.ts';
 import { createLoop } from '../engine/loop.ts';
 import { clamp } from '../engine/util.ts';
 import { record } from '../store.ts';
@@ -79,7 +81,7 @@ export async function banThuCong(root: HTMLElement, id: string) {
     if (cu.k === 'chon') b.o[cu.o] ??= cu.tu[0];
     if (cu.k === 'to') { but(b, cu.lop); doTo = cu.do?.[0] ?? 'sap'; mau = (cu.mau ?? MAU)[0]; }
     if (cu.k === 'nan') { mau = cu.mau[0]; boi = 0.12; }
-    veKhay();
+    veKhay(); doc(n && n % 3 === 0 ? ['Đẹp rồi!', s.loi] : s.loi, { tre: 0.15 });
   };
   const xong = () => {
     if (nghi > 0) return; nghi = 0.55; k = 1; giu = false; sfx.home(); sao(); loi.textContent = 'Đẹp rồi!';
@@ -221,11 +223,11 @@ export async function banThuCong(root: HTMLElement, id: string) {
 
   /* ---- Mang ra chơi ---- */
   const ketThuc = async () => {
-    bar.innerHTML = mon.buoc.map(() => '<i class="done"></i>').join(''); loi.textContent = 'Đang mang ra sân…'; khay.innerHTML = '';
-    const ba = $<HTMLCanvasElement>('.ba'); ba.hidden = false; viec.hidden = true; loop.stop(); sfx.close(); sfx.clap(); sfx.reo(); record('lam', id, 0, true);
+    bar.innerHTML = mon.buoc.map(() => '<i class="done"></i>').join(''); loi.textContent = 'Đang mang ra sân…'; khay.innerHTML = ''; thoiDoc();
+    const ba = $<HTMLCanvasElement>('.ba'); ba.hidden = false; viec.hidden = true; loop.stop(); hieuThang('lam', 1); record('lam', id, 0, true);
     let anh = '';
-    try { const { choi3d } = await import('./choi.ts'); if (gone) return; const v = choi3d(ba, id, b, (s) => { loi.textContent = s; }); choi = v; loi.textContent = mon.xong; setTimeout(() => { if (gone) return; anh = v.chup(480, 480); catTu(id, anh); }, 700);
-      const nhan = () => { unlockAudio(); const s = v.nhan(); if (s) loi.textContent = s; }; let d: XY | null = null; ba.onpointerdown = (e) => { d = [e.clientX, e.clientY]; }; ba.onpointerup = (e) => { if (d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) < 10) nhan(); d = null; };
+    try { const { choi3d } = await import('./choi.ts'); if (gone) return; const v = choi3d(ba, id, b, (s) => { loi.textContent = s; if (coGiong(s)) doc(s); }); choi = v; loi.textContent = mon.xong; doc(mon.xong, { tre: 1.3 }); setTimeout(() => { if (gone) return; anh = v.chup(480, 480); catTu(id, anh); }, 700);
+      const nhan = () => { unlockAudio(); const s = v.nhan(); if (s) { loi.textContent = s; if (coGiong(s)) doc(s); } }; let d: XY | null = null; ba.onpointerdown = (e) => { d = [e.clientX, e.clientY]; }; ba.onpointerup = (e) => { if (d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) < 10) nhan(); d = null; };
       khay.innerHTML = `<div class="ban-nut"><button class="btn main big" data-dong>${mon.dong}</button></div><div class="ban-nut"><button class="btn" data-anh>Lưu ảnh</button><button class="btn" data-lai>Làm lại</button><a class="btn" href="#/hien-nha">Món khác</a></div>`;
       khay.querySelector<HTMLButtonElement>('[data-dong]')!.onclick = nhan;
       khay.querySelector<HTMLButtonElement>('[data-anh]')!.onclick = () => { const a = document.createElement('a'); a.href = v.chup(1080, 1080); a.download = `${id}-cua-be.webp`; a.click(); };

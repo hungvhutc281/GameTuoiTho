@@ -38,7 +38,7 @@ const KEO: Topic = {
     const plus = Math.random() < 0.5;
     if (l === 0) {
       if (plus) { const a = int(1, 6), b = int(1, 10 - a); return num(`Sáng kéo ${a} gàu nước, chiều kéo ${b} gàu. Cả ngày mấy gàu?`, a + b, `${a} + ${b} = ${a + b}`, { dots: [a, b, '+'] }, [Math.abs(a - b)], '', 1); }
-      const a = int(4, 10), b = int(1, a - 1); return num(`Chum có ${a} gáo nước, tưới rau hết ${b} gáo. Còn mấy gáo?`, a - b, `${a} − ${b} = ${a - b}`, { dots: [a, b, '−'] }, [a + b], '', 0);
+      const a = int(4, 10), b = int(1, a - 1); return num(`Trong chum có ${a} gáo nước, tưới rau hết ${b} gáo. Còn mấy gáo?`, a - b, `${a} − ${b} = ${a - b}`, { dots: [a, b, '−'] }, [a + b], '', 0);
     }
     if (l === 1) {
       if (plus) { const a = int(6, 38), b = int(4, 12); return num(`${a} + ${b} = ?`, a + b, `${a} + ${b} = ${a + b}`, {}, [a + b - 10, a + b + 10]); }

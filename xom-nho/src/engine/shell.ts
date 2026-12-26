@@ -1,9 +1,11 @@
 // Khung chung cho mọi trò: canvas, vòng lặp, điểm, mạng, tạm dừng, bảng kết quả.
 import { INK, type Ctx } from '../art/figures.ts';
+import { loiMoi } from '../am/loi.ts';
 import { khiMon } from '../am/phoi.ts';
 import { moAmLuong } from '../am-luong.ts';
-import { sfx, unlockAudio, type TenNen } from '../audio.ts';
+import { dangDoc, sfx, unlockAudio, type TenNen } from '../audio.ts';
 import { KHU, MUC, monOf, type Part } from '../content.ts';
+import { coGiong, doc, thoiDoc } from '../giong.ts';
 import { persist, save } from '../store.ts';
 import { backIcon, pauseIcon, soundIcon } from '../ui.ts';
 import { levelMenu, showEnding, showPractice } from './ending.ts';
@@ -176,7 +178,8 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
 
   let w = 0, h = 0, quality = Math.min(devicePixelRatio || 1, 2);
   const ngon = new Set<number>();
-  let hen = 0;
+  let hen = 0, daMoi = false;
+  const daNhac = new Set<string>();
   let pointer = -1, paused = false, shake = 0, menuOpen = false;
   interface Ket { value: number; sub?: string; won: boolean; diem?: number[]; them?: ThemXep }
   let done: Ket | null = null, wait = 0, level = 0, practice = false, so0 = 0, bangCu = '';
@@ -214,6 +217,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
       if (text === promptText) return;
       promptText = text;
       if (text) promptEl.textContent = text; // khi ẩn thì giữ chữ cũ cho mờ dần
+      if (text && practice && !dangDoc() && !daNhac.has(text) && coGiong(text)) { daNhac.add(text); doc(text); } // ván chơi thử thì cô đọc lời nhắc, mỗi câu một lần
       promptEl.classList.toggle('strong', strong);
       promptEl.classList.toggle('show', text !== '');
     },
@@ -389,7 +393,8 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     if (!menuOpen) { menuOpen = true; loop.start(); }
     stageEl.classList.add('choosing'); setNut();
     save.xem[info.id] = true; persist();
-    void import('./chi-dan.ts').then((m) => { if (root.isConnected && menuOpen) m.moChiDan(over, info.kieu && kieu ? `${info.id}/${kieu}` : info.id, K() && part === 'choi' ? `${ten}: ${K()!.ten.toLowerCase()}` : ten, { thu: choiThu, choi: ve, nut, nhom: loiNhom() }); }, () => ve());
+    const mo = daMoi ? '' : loiMoi(part, monOf(part, info.id)!); daMoi = true;
+    void import('./chi-dan.ts').then((m) => { if (root.isConnected && menuOpen) m.moChiDan(over, mo, info.kieu && kieu ? `${info.id}/${kieu}` : info.id, K() && part === 'choi' ? `${ten}: ${K()!.ten.toLowerCase()}` : ten, { thu: choiThu, choi: ve, nut, nhom: loiNhom() }); }, () => ve());
   }
 
   /** Luật cho một người, hai người và nhiều người, hiện trong bảng Cách chơi. */
@@ -422,7 +427,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   }
 
   function restart() {
-    done = null; pointer = -1; ngon.clear(); shake = 0; menuOpen = false;
+    thoiDoc(); daNhac.clear(); done = null; pointer = -1; ngon.clear(); shake = 0; menuOpen = false;
     over.hidden = true; over.innerHTML = '';
     stageEl.classList.remove('choosing'); setNut();
     if (info.kieu) { const st = K()?.stats ?? info.stats, o1 = $('[data-t1]'); $('[data-t0]')!.textContent = st[0]; if (o1) { o1.textContent = st[1] ?? ''; o1.parentElement!.hidden = !st[1]; } livesEl.classList.toggle('khong', !!K()?.khongMang); }
@@ -505,6 +510,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   w = box.width; h = box.height;
   choose();
   if (folk && !save.xem[info.id] && !save.tries[`${part}/${info.id}`]) chiDan(); // lần đầu thì chỉ cách chơi trước
+  else { daMoi = true; doc(loiMoi(part, monOf(part, info.id)!), { tre: 0.3 }); }
   const ro = new ResizeObserver(() => { const r = stageEl.getBoundingClientRect(); if (r.width !== w || r.height !== h) resize(); });
   ro.observe(stageEl);
 
