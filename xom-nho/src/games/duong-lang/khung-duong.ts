@@ -1,5 +1,6 @@
 // Khung vẽ của đường làng: máy quay, trời, nắng, bóng đổ, từng khúc đường nối nhau, chướng ngại, đồ nhặt và bụi bay.
 import { BackSide, CanvasTexture, Color, DirectionalLight, DoubleSide, Fog, Group, HemisphereLight, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MirroredRepeatWrapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Scene, SphereGeometry, SRGBColorSpace, Vector3, WebGLRenderer, Euler, type Object3D } from 'three';
+import { netVe } from '../../engine/loop.ts';
 import { clamp } from '../../engine/util.ts';
 import { Clay, dungChung, ink, type V3 } from '../../stories/clay.ts';
 import * as M from '../../stories/models.ts';
@@ -56,7 +57,7 @@ export class KhungDuong {
   readonly canvas = document.createElement('canvas'); readonly scene = new Scene(); readonly cam = new PerspectiveCamera(60, 1, 0.4, 170); private gl: WebGLRenderer; private fog = new Fog('#fff', 30, 78); private sun = new DirectionalLight('#fff', 2); private bau = new HemisphereLight('#fff', '#ccc', 1.7);
   private vom: Mesh; private troi = -1; private khucs = new Map<string, Mesh>(); private dangHien = new Set<Mesh>(); private vungO: (i: number) => Vung = () => 'lang'; private choXay: [string, Vung, number][] = [];
   private hinh = new Map<string, Mesh>(); private kho = new Map<string, Object3D[]>(); private hien: Hien[] = []; private doHien = new Map<Do, Object3D>(); private phu: Hien[] = []; duong: Duong | null = null; private dan: Dan = { nho: 'bi', moi: 'xuong' }; private cuaDich: Mesh | null = null; private khoNguoi: Nguoi[] = [];
-  readonly tron = new DamHat(120, false); readonly det = new DamHat(110, true); private net = min(devicePixelRatio || 1, 2); private w = 1; private h = 1; private p = new Vector3(); private uonV = new Vector3(); private boNguoi = new Set<Nguoi>(); private boCho = new Set<Cho>(); private quay = { p: new Vector3(0, 4, 8), t: new Vector3(), fov: 60 }; private lac = 0; tam = 0; private congDich = 0; private nhom = new Group();
+  readonly tron = new DamHat(120, false); readonly det = new DamHat(110, true); private lanCham = 0; private w = 1; private h = 1; private p = new Vector3(); private uonV = new Vector3(); private boNguoi = new Set<Nguoi>(); private boCho = new Set<Cho>(); private quay = { p: new Vector3(0, 4, 8), t: new Vector3(), fov: 60 }; private lac = 0; tam = 0; private congDich = 0; private nhom = new Group();
   constructor(khung: HTMLElement) {
     this.gl = new WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'high-performance' }); khung.insertBefore(this.canvas, khung.lastElementChild); this.gl.outputColorSpace = SRGBColorSpace; this.gl.shadowMap.enabled = true; this.gl.shadowMap.type = PCFShadowMap;
     const s = this.sun; s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0008; s.shadow.normalBias = 0.05; Object.assign(s.shadow.camera, { left: -13, right: 13, top: 24, bottom: -14, near: 1, far: 60 }); this.scene.add(s, s.target, this.bau, this.tron.m, this.det.m, this.nhom); this.scene.fog = this.fog;
@@ -122,8 +123,12 @@ export class KhungDuong {
   /** Đưa máy quay tới chỗ mới; `em` càng lớn càng nhanh, 0 là nhảy thẳng tới. */
   nhin(p: V3, t: V3, fov: number, dt: number, em: number) { const q = this.quay, k = em ? 1 - Math.exp(-dt * em) : 1; q.p.lerp(this.p.set(...p), k); q.t.lerp(this.p.set(...t), k); q.fov += (fov - q.fov) * k; }
   rung(s: number) { this.lac = max(this.lac, s); }
-  cham() { if (this.gl.shadowMap.enabled && this.net <= 1.25) { this.gl.shadowMap.enabled = false; this.scene.traverse((m) => { if (m instanceof Mesh) for (const x of [m.material].flat()) x.needsUpdate = true; }); } else if (this.net > 0.8) { this.net = max(0.8, this.net - 0.4); this.co(this.w, this.h); } }
-  co(w: number, h: number) { this.w = w; this.h = h; this.gl.setPixelRatio(this.net); this.gl.setSize(w, h, false); this.cam.aspect = w / h; }
+  /** Vẽ không kịp: vòng lặp đã tự hạ độ nét, chậm thêm lần nữa thì bỏ bóng đổ. */
+  cham() {
+    if (netVe(this.w, this.h, 2.2e6) !== this.gl.getPixelRatio()) this.co(this.w, this.h);
+    if (++this.lanCham > 1 && this.gl.shadowMap.enabled) { this.gl.shadowMap.enabled = false; this.scene.traverse((m) => { if (m instanceof Mesh) for (const x of [m.material].flat()) x.needsUpdate = true; }); }
+  }
+  co(w: number, h: number) { this.w = w; this.h = h; this.gl.setPixelRatio(netVe(w, h, 2.2e6)); this.gl.setSize(w, h, false); this.cam.aspect = w / h; }
   /** Màn hình dọc thì mở góc nhìn rộng hơn để thấy đủ ba làn. */
   gocNhin(rong: number, xa: number) { return clamp(MathUtils.radToDeg(2 * Math.atan(rong / 2 / xa / (this.w / this.h))), 46, 76); }
   /** `s` là chỗ người chơi đang đứng, để biết bày khúc đường nào. */

@@ -5,6 +5,7 @@ import { DONG_VIEN, KHEN } from '../am/loi.ts';
 import { sfx, unlockAudio } from '../audio.ts';
 import { DANH_MUC, KHU, KY_VAT, MUC, linkOf, monOf, type Part } from '../content.ts';
 import { doc } from '../giong.ts';
+import { nutHatMon } from '../khung-hat.ts';
 import { shareResult } from '../share.ts';
 import { record, save, persist, wonAt } from '../store.ts';
 import { paintInto } from '../ui.ts';
@@ -32,6 +33,7 @@ export function levelMenu(el: HTMLElement, part: Part, id: string, goal: (level:
     <div class="panel ${tap?.yen ? 'yen' : ''} ${k ? 'co-kieu' : ''}" role="dialog" aria-label="${title}: chọn mức">
       <h3>${title}</h3>
       ${tap ? '<div class="pair"><button class="btn" data-cach>Cách chơi</button><button class="btn" data-thu>Chơi thử</button></div>' : ''}
+      ${part === 'choi' || part === 'tho' ? nutHatMon(id) : ''}
       ${k ? `<div class="kieu" role="group" aria-label="Kiểu chơi">${k.ds.map((x, i) => `<button data-kieu="${i}" aria-pressed="${i === k.dang}"><canvas aria-hidden="true"></canvas><b>${x.ten}</b></button>`).join('')}</div><p class="kieu-loi">${k.ds[k.dang].loi}</p>` : ''}
       ${ca ? `<div class="may canh" role="group" aria-label="Chơi ở đâu">${ca.ds.map((x, i) => `<button data-canh="${i}" aria-pressed="${i === ca.dang}">${x}</button>`).join('')}</div>` : ''}
       ${sb ? `<div class="so-ban" role="group" aria-label="Cả xóm mấy bạn"><button data-bot aria-label="Bớt một bạn" ${sb.dang <= sb.tu ? 'disabled' : ''}>−</button><b aria-live="polite">${sb.dang} bạn</b><button data-them aria-label="Thêm một bạn" ${sb.dang >= sb.den ? 'disabled' : ''}>+</button></div><p class="may-loi">${sb.loi}</p>` : ''}

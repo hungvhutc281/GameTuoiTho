@@ -1,5 +1,6 @@
 // Đồ vật đặt trong cảnh, gọi bằng tên ở dòng `+` của kịch bản.
 import type { Clay, V3 } from './clay.ts';
+import { DONG_MOI, DO_MOI, HANG_MOI } from './do-moi.ts';
 import { animal, tiger } from './dien-vien.ts';
 import type { Mesh } from 'three';
 import type { Kit } from './kit.ts';
@@ -45,6 +46,7 @@ export const DO_VAT: Record<string, (c: Clay) => void> = {
   // Công trình, biển hiệu
   'dinh-nho': (c) => M.hall(c, 2.2, 1.4), 'nha-la': (c) => M.house(c, 1.8, { la: true }), 'nha-san': (c) => M.stilt(c, 2), 'cong': (c) => M.gate(c, 1.7, 1.2), 'bia': (c) => { c.at(0, 0, 0, 0, 0.5, () => M.turtle(c, 1)); c.box('#a9a294', 0.62, 1.15, 0.16, 0, 0.28, -0.04); c.ball('#a9a294', 0, 1.43, -0.04, 0.31, 0.16, 0.08, 2); for (let i = 0; i < 5; i++) c.box('#7a736a', 0.02, 0.7, 0.02, -0.2 + i * 0.1, 0.5, 0.05); }, 'co': (c) => M.flag(c, 2.3), 'co-sao': (c) => M.flag(c, 2.6, SON, true, 1.05), 'co-lau': (c) => { c.bar(TRE, [0, 0, 0], [0, 1.7, 0], 0.025); for (let i = 0; i < 6; i++) c.ball('#fbf4e0', 0.1 + i * 0.09, 1.6 + sin(i) * 0.05, 0, 0.05, 0.2 - i * 0.02, 0.05); }, 'co-theu': (c) => { M.flag(c, 2.5, SON, false, 1.3); for (let i = 0; i < 6; i++) c.box(VANG, 0.09, 0.2, 0.05, 0.22 + (i % 3) * 0.36, 1.84 + (i < 3 ? 0.32 : 0), 0.02); }, 'micro': (c) => { c.bar('#59616a', [0, 0, 0], [0, 0.95, 0], 0.022); c.ball('#2b2522', 0, 1.02, 0.02, 0.055, 0.075, 0.055); c.cyl('#59616a', 0.14, 0.18, 0.04, 0, 0, 0, 14); }, 'le-dai': (c) => { c.box('#f1dfb4', 2.8, 0.95, 1.1); c.box(SON, 2.82, 0.4, 1.12, 0, 0.3); }, 'cong-dinh': (c) => { c.box('#4a5a4a', 0.12, 2.0, 0.12, -1.7); c.box('#4a5a4a', 0.12, 2.0, 0.12, 1.7); for (let i = 0; i < 12; i++) if (abs(i - 5.5) > 2.6) c.bar('#4a5a4a', [-1.6 + i * 0.29, 0, 0], [-1.6 + i * 0.29, 1.6, 0], 0.03); c.bar('#4a5a4a', [-1.7, 1.5, 0], [-0.75, 1.5, 0], 0.03); c.bar('#4a5a4a', [0.75, 1.5, 0], [1.7, 1.5, 0], 0.03); }, 'dinh-doc-lap': (c) => { c.box('#efe6cf', 5.6, 1.7, 1.2); for (let f = 0; f < 3; f++) { c.box('#d9ceb0', 5.8, 0.08, 1.4, 0, 0.5 + f * 0.56); for (let i = 0; i < 14; i++) c.box('#7a8f94', 0.14, 0.38, 0.03, -2.5 + i * 0.385, 0.08 + f * 0.56, 0.61); } c.box('#efe6cf', 1.6, 0.4, 0.9, 0, 1.7); c.at(0, 2.1, 0, 0, 0.5, () => M.flag(c, 2.2, SON, true, 1.1)); }, 'ham-coc': (c) => { c.box('#8f6238', 2.8, 0.7, 0.9); c.box('#3a2418', 0.8, 0.5, 0.05, 0, 0, 0.46); for (let i = 0; i < 6; i++) c.ball('#c9b083', -1.1 + i * 0.44, 0.78, 0.1, 0.26, 0.13, 0.2); }, 'tuong-dat': (c) => M.wall(c, 3, 0.8, 0.4, '#b5895a', false), 'gach': (c) => { for (let i = 0; i < 9; i++) c.box('#c9785a', 0.3, 0.13, 0.18, -0.34 + (i % 3) * 0.32, Math.floor(i / 3) * 0.135, 0, 0); }, 'moc': (c) => { c.box('#a9a294', 0.42, 0.9, 0.2); c.ball('#a9a294', 0, 0.9, 0, 0.21, 0.12, 0.1, 2); }, 'thanh-loa': (c) => { for (let r = 0; r < 3; r++) for (let i = 0; i < 26; i++) { const a = (i / 26) * TAU, b = ((i + 1) / 26) * TAU, R1 = 0.4 + r * 0.42 + (i / 26) * 0.4, R2 = 0.4 + r * 0.42 + ((i + 1) / 26) * 0.4; c.bar('#b5895a', [cos(a) * R1, 0.1, sin(a) * R1], [cos(b) * R2, 0.1, sin(b) * R2], 0.11, 0.11, 6); } c.at(0, 0.05, 0, 0, 0.18, () => M.hall(c, 2)); },
 };
+Object.assign(DO_VAT, DO_MOI);
 const DA_ = (_c: Clay) => '#a9a294';
 const muRomAt = (c: Clay, x: number) => c.at(x, 0, 0, 0, 0.6, () => muRom(c));
 void dem; void hypot;
@@ -56,6 +58,7 @@ const HANG: Record<string, (i: number) => Who> = {
   'bo-doi': (i) => ({ ao: '#5f7348', quan: '#4c5c3a', mu: 'coi', tay: [0.1, i % 2 ? 0.9 : 0.15] }), nu: (i) => ({ ao: ['#e8a530', '#f3a9bd', '#c98f4a', '#a06a4a'][i % 4], dai: true, mu: 'bui' }), lac: (i) => ({ ao: ['#a8432e', '#8a6a2e', '#4f7f6a'][i % 3], mu: 'long', tay: i % 2 ? [0.7, 0.98] : [0.4, 0.2] }), 'dan-reo': (i) => ({ ...DAN[i % DAN.length], tay: [0.2, 0.98] }), 'dan-co': (i) => ({ ao: ['#fffdf6', '#7a5a48', '#4f6d7a', '#e8d9b0', '#8b5f3c'][i % 5], mu: (['non', undefined, 'coi', 'non', 'bui'] as const)[i % 5], tay: [0.1, 0.9], cam: i % 2 ? 'co-do' : undefined }),
   'hoc-tro': (i) => ({ ao: '#fffdf6', quan: '#2c3f6a', h: 0.72, mu: i % 2 ? 'bui' : undefined, tay: [0.1, i % 3 ? 0.2 : 0.95] }), 'tre-rom': () => ({ ao: '#fffdf6', quan: '#4a3a34', h: 0.72, mu: 'rom' }), 'linh-tay': () => ({ ao: '#c9b78a', quan: '#b5a272', mu: 'coi', mauMu: '#e9dcb4', cam: undefined }), 'dan-cong': (i) => ({ ao: ['#7a5a48', '#5d6b4a', '#4f6d7a'][i % 3], mu: i % 2 ? 'non' : 'khan', tay: [0.3, 0.3] }),
 };
+Object.assign(HANG, HANG_MOI);
 export const DAM = Object.keys(HANG);
 export function damDong(k: Kit, kieu: string, n: number, x: number, z: number, rong: number, quay: number) {
   const hang = Math.max(1, Math.round(n / Math.max(3, Math.min(9, rong / 0.55)))), cot2 = Math.ceil(n / hang);
@@ -76,4 +79,5 @@ export const DONG: Record<string, (k: Kit, x: number, z: number, quay: number, s
   'song-dang'(k, x, z, _q, s, y) { for (let i = 0; i < 3; i++) k.move(x, z - i * 0.9, 0, s, (c) => { for (let j = 0; j < 9; j++) { c.at(-3.2 + j * 0.8, 0, sin(j) * 0.1, 0, 1, () => { c.ball(i % 2 ? '#3f8fb0' : '#57adc4', 0, 0.2, 0, 0.56, 0.62 + (j % 3) * 0.14, 0.4, 2); c.ball('#eefafa', 0.1, 0.74 + (j % 3) * 0.14, 0.12, 0.26, 0.12, 0.2, 1); }); } }, (o, t) => { o.position.y = y - 0.3 + sin(t * 1.5 + i * 1.6) * 0.2; o.position.x = x + sin(t * 0.8 + i) * 0.3; }, y); },
 };
 for (const ten of ['thuyen', 'thuyen-mui', 'thuyen-buom', 'thuyen-rong', 'thuyen-giac', 'thuyen-nho', 'thuyen-cau', 'tau']) { const ve = DO_VAT[ten]; DONG[ten] = (k, x, z, q, s, y) => { k.move(x, z, q, s, ve, (o, t) => { o.position.y = y - 0.04 + sin(t * 1.4 + x) * 0.02; o.rotation.z = sin(t * 1.1 + z) * 0.018; }, y); }; }
+Object.assign(DONG, DONG_MOI);
 export const CO_DO = (ten: string) => ten in DONG || ten in DO_VAT;

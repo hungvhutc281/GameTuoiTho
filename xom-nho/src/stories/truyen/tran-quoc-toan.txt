@@ -46,7 +46,7 @@ Vua ban cho chàng một quả cam rồi bảo về. Quốc Toản tạ ơn mà 
 @ toan 0.4 0.1 ngac dua; ban -0.7 0.1 ngac
 + cam 1.5 0.5
 Lên bờ, bạn bè xúm lại đòi xem cam vua ban. Chàng xòe tay ra thì quả cam đã nát bét từ lúc nào.
-ban> Ôi, cam vua ban sao nát thế này?
+ban> Ôi, quả cam vua ban sao lại nát thế này?
 toan(quyet)> Ta bóp nát nó mà không biết. Ta sẽ tự đi đánh giặc!
 ? Vì sao quả cam bị nát? | Chàng bóp nát vì căm giặc | Chàng giẫm phải | Bạn cắn mất | Cam chín quá | Nghĩ đến giặc, chàng nghiến răng bóp chặt tay.
 
@@ -70,7 +70,7 @@ giap> Tập thêm một lượt nữa! Giặc không chờ mình giỏi đâu!
 + co-theu -1.7 -1 0 0.9
 * linh 5 -1.3 -1.6 2.4; giac 4 1.8 -1.6 2 -140
 Năm 1285 giặc Nguyên tràn sang. Lá cờ sáu chữ vàng xông pha trước nhất. Trong các trận Tây Kết, Hàm Tử, giặc thấy cờ ấy là phải lùi.
-giac> Lá cờ sáu chữ kìa! Lùi, lùi mau!
+giac> Lá cờ sáu chữ kìa! Mau rút lui thôi!
 ? Giặc sợ gì khi thấy đội quân trẻ? | Lá cờ sáu chữ và khí thế của họ | Tiếng trống trường | Mùi cam | Con trâu | Sử chép giặc trông thấy phải tránh, không dám đối địch.
 
 == dinh chieu

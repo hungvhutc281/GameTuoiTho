@@ -8,7 +8,7 @@ import { coGiong, doc, thoiDoc } from '../giong.ts';
 import { ease } from '../store.ts';
 import { backIcon } from '../ui.ts';
 import { levelMenu, showEnding } from './ending.ts';
-import { createLoop } from './loop.ts';
+import { createLoop, netVe } from './loop.ts';
 
 export interface Question {
   ask: string;
@@ -55,7 +55,7 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const box = $('.quiz'), scene = $('.scene'), over = $('[data-over]'), bar = $('[data-clock] i');
   const bg = $<HTMLCanvasElement>('.bg'), fg = $<HTMLCanvasElement>('.fg'), b = bg.getContext('2d', { alpha: false })!, c = fg.getContext('2d')!;
-  let w = 0, h = 0, quality = Math.min(devicePixelRatio || 1, 2);
+  let w = 0, h = 0, quality = 1;
   /** `nghe`: còn chờ cô đọc cho xong, tối đa mấy giây. */
   let nghe = 0;
   let level = 0, rule = z.rules[0], list: Question[] = [], at = 0, right = 0, wrong = 0, left = 0, wait = 0, menu = false, lastTick = 0;
@@ -67,6 +67,7 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
   const resize = () => {
     w = scene.clientWidth; h = scene.clientHeight;
     if (!w || !h) return;
+    quality = netVe(w, h);
     for (const el of [bg, fg]) { el.width = Math.round(w * quality); el.height = Math.round(h * quality); }
     b.setTransform(quality, 0, 0, quality, 0, 0); z.back(b, w, h);
     if (!loop.running) render(0);
@@ -127,7 +128,7 @@ export function playQuiz(root: HTMLElement, z: Quiz, back: string | (() => void)
     bar.classList.toggle('hot', left < rule.seconds * 0.35);
     if (left < 4 && Math.ceil(left) !== lastTick) { lastTick = Math.ceil(left); sfx.tick(); }
     if (left <= 0) answer(-1);
-  }, () => { if (quality > 1) { quality = Math.max(1, quality - 0.5); resize(); } });
+  }, () => { if (netVe(w, h) !== quality) resize(); });
 
   function start(l: number) {
     level = l; menu = false;

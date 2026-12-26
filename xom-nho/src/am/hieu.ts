@@ -16,6 +16,8 @@ const VAO: Record<string, { bo: Parameters<typeof can>; keu: () => void }> = {
   'gieng-nuoc': { bo: ['san', 'not'], keu: () => { phat('nuoc', { to: 0.6 }); cau('trung', [[72, 0.5], [74, 0.66], [76, 0.82], [79, 0.98], [81, 1.14]], 0.5, 0.4); } },
   hop: { bo: ['not'], keu: () => cau('chuong', [[79, 0], [76, 0.3], [79, 0.6], [84, 0.9], [81, 1.3], [79, 1.6]], 0.4, 1) },
 };
+/** Tải sẵn tiếng hiệu của một khu. */
+export const sanHieu = (khu: string) => { const v = VAO[khu]; if (v) void can(...v.bo); };
 /** Bước vào một khu. */
 export const hieuVao = (khu: string, con: () => boolean) => { const v = VAO[khu]; if (v) void can(...v.bo).then((ok) => { if (ok && con()) v.keu(); }); };
 

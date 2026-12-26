@@ -15,6 +15,8 @@ export interface Save {
   /** Mức của từng thanh âm lượng, từ 0 đến 100, và thanh nào đang tắt. */
   am: Record<Thanh, number>;
   tat: Partial<Record<Thanh, boolean>>;
+  /** Người chơi đã tự đóng khung bài hát: từ đó về sau không tự mở nữa, chỉ mở khi bấm nút Bài hát. */
+  dongHat: boolean;
   madeForReal: Record<string, boolean>;
   /** Độ nới tay ở mức Siêu khó, xem ease(). */
   ease: Record<string, number>;
@@ -27,7 +29,7 @@ export interface Save {
 }
 
 const KEY = 'xom-nho-v2';
-const empty = (): Save => ({ bests: {}, tries: {}, wins: {}, am: { ...AM_GOC }, tat: {}, madeForReal: {}, ease: {}, doc: {}, xem: {}, kieu: {} });
+const empty = (): Save => ({ bests: {}, tries: {}, wins: {}, am: { ...AM_GOC }, tat: {}, dongHat: false, madeForReal: {}, ease: {}, doc: {}, xem: {}, kieu: {} });
 
 function read(): Save {
   try {

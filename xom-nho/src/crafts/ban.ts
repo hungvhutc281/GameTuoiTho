@@ -7,7 +7,7 @@ import { hieuThang } from '../am/hieu.ts';
 import { phat, sfx, unlockAudio } from '../audio.ts';
 import { linkOf, monOf } from '../content.ts';
 import { coGiong, doc, thoiDoc } from '../giong.ts';
-import { createLoop } from '../engine/loop.ts';
+import { createLoop, netVe } from '../engine/loop.ts';
 import { clamp } from '../engine/util.ts';
 import { record } from '../store.ts';
 import { backIcon } from '../ui.ts';
@@ -56,7 +56,7 @@ export async function banThuCong(root: HTMLElement, id: string) {
     </main>`;
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const mat = $('[data-mat]'), nen = $<HTMLCanvasElement>('.nen'), viec = $<HTMLCanvasElement>('.viec'), khay = $('[data-khay]'), loi = $('[data-loi]'), bar = $('[data-bar]');
-  const c = viec.getContext('2d')!; let w = 0, h = 0, q = Math.min(devicePixelRatio || 1, 2);
+  const c = viec.getContext('2d')!; let w = 0, h = 0, q = 1;
   let b: Bai = baiMoi(), n = 0, k = 0, t = 0, tay: XY | null = null, giu = false, nghi = 0, choi: { stop(): void } | null = null, gone = false;
   // Trạng thái riêng của từng việc
   let vung: Vung = { p: new Path2D() }, net: XY[][] = [], lan = 0, idx = 0, diem: XY[] = [], phu = new Set<number>(), goc = 0, xoay = 0, manh: { x: number; y: number; o: boolean }[] = [], cam = -1, truoc: XY | null = null, nhip = 0;
@@ -66,7 +66,7 @@ export async function banThuCong(root: HTMLElement, id: string) {
   const u = () => Math.min(w * 0.435, (h - 96) * 0.44), giua = (): XY => [w / 2, 74 + (h - 74) / 2];
   const ve = (x: number, y: number): XY => { const [gx, gy] = giua(); return [(x - gx) / u(), (y - gy) / u()]; };
   const px = (p: XY): XY => { const [gx, gy] = giua(); return [gx + p[0] * u(), gy + p[1] * u()]; };
-  const size = () => { w = mat.clientWidth; h = mat.clientHeight; if (!w || !h) return; for (const el of [nen, viec]) { el.width = Math.round(w * q); el.height = Math.round(h * q); } const g = nen.getContext('2d')!; g.setTransform(q, 0, 0, q, 0, 0); porch(g, w, h, 58); if (!loop.running) khung(0); };
+  const size = () => { w = mat.clientWidth; h = mat.clientHeight; if (!w || !h) return; q = netVe(w, h); for (const el of [nen, viec]) { el.width = Math.round(w * q); el.height = Math.round(h * q); } const g = nen.getContext('2d')!; g.setTransform(q, 0, 0, q, 0, 0); porch(g, w, h, 58); if (!loop.running) khung(0); };
 
   /* ---- Bước ---- */
   const buoc = () => mon.buoc[n];
@@ -235,7 +235,7 @@ export async function banThuCong(root: HTMLElement, id: string) {
     } catch (err) { console.warn('Không dựng được cảnh 3D', err); ba.hidden = true; viec.hidden = false; n = mon.buoc.length - 1; k = 1; loop.stop(); khung(0); loi.textContent = 'Xong rồi, đẹp quá!'; khay.innerHTML = '<div class="ban-nut"><a class="btn main" href="#/hien-nha">Làm món khác</a></div>'; }
   };
 
-  const loop = createLoop(khung, () => { if (q > 1) { q = Math.max(1, q - 0.5); size(); } });
+  const loop = createLoop(khung, () => { if (netVe(w, h) !== q) size(); });
   let ngon = -1; const at = (e: PointerEvent): XY => { const r = viec.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   viec.addEventListener('pointerdown', (e) => { if (ngon >= 0) return; ngon = e.pointerId; try { viec.setPointerCapture(ngon); } catch { /* con trỏ đã nhả */ } xuong(...at(e)); });
   viec.addEventListener('pointermove', (e) => { if (e.pointerId !== ngon || !giu) return; const ds = e.getCoalescedEvents?.() ?? []; for (const x of ds.length ? ds : [e]) keoToi(ve(...at(x))); });

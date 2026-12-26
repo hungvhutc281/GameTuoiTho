@@ -1,6 +1,7 @@
 // Dựng hình 3D cho trốn tìm cả xóm: sân chơi, mười lăm đứa trẻ, cô Bống khổng lồ và vệt sáng ánh mắt.
 // Mỗi bản đồ gom thành vài mảng lưới, bóng đổ chỉ tính một lần, nên điện thoại yếu vẫn kịp.
 import { BufferAttribute, BufferGeometry, CircleGeometry, Color, DirectionalLight, DoubleSide, Fog, GreaterDepth, Group, HemisphereLight, Mesh, MeshBasicMaterial, PCFShadowMap, PerspectiveCamera, Quaternion, Scene, SRGBColorSpace, Vector3, WebGLRenderer, type MeshToonMaterial, type Object3D } from 'three';
+import { netVe } from '../../engine/loop.ts';
 import { NGUOI } from '../../engine/nguoi.ts';
 import { clamp } from '../../engine/util.ts';
 import { Clay, dungChung, ink, toon, type V3 } from '../../stories/clay.ts';
@@ -109,7 +110,7 @@ export class Khung {
   readonly canvas = document.createElement('canvas');
   private gl: WebGLRenderer; private scene = new Scene(); private cam = new PerspectiveCamera(42, 1, 1, 150); private fog = new Fog('#fff', 30, 60);
   private sun = new DirectionalLight('#fff0d4', 2.35); private san: Group | null = null; private so = -1; private tre: Tre[] = []; private co: CoBong; private toi = xuyen('#7fe3dc'); private bongMau = xuyen('#ff8a70');
-  private quat: Mesh; private quatP: Float32Array; private quatM: Float32Array; private now: Nhin | null = null; private net = Math.min(devicePixelRatio || 1, 2); private w = 1; private h = 1; private p = new Vector3();
+  private quat: Mesh; private quatP: Float32Array; private quatM: Float32Array; private now: Nhin | null = null; private w = 1; private h = 1; private p = new Vector3();
 
   constructor(khung: HTMLElement) {
     this.gl = new WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'low-power' }); khung.insertBefore(this.canvas, khung.lastElementChild);
@@ -135,8 +136,8 @@ export class Khung {
     for (const t of this.tre) { this.scene.remove(t.root, t.bong); t.root.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); t.don(); }
     this.tre = ai.map((a, i) => { const t = new Tre(a, coBanToi && i === 0 ? this.toi : undefined); this.scene.add(t.root, t.bong); return t; });
   }
-  cham() { if (this.net > 0.8) { this.net = max(0.8, this.net - 0.35); this.co_(this.w, this.h); } }
-  co_(w: number, h: number) { this.w = w; this.h = h; this.gl.setPixelRatio(this.net); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+  cham() { if (netVe(this.w, this.h, 2.2e6) !== this.gl.getPixelRatio()) this.co_(this.w, this.h); }
+  co_(w: number, h: number) { this.w = w; this.h = h; this.gl.setPixelRatio(netVe(w, h, 2.2e6)); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
   /** Vẽ một khung hình. `hien(b)` cho biết bạn nào nhìn thấy được. */
   ve(V: Van, n: Nhin, t: number, dt: number, hien: (b: Be) => boolean, mat = true) {
     const a = this.now ?? (this.now = { ...n }), k = n.em ? 1 - Math.exp(-dt * n.em) : 1; a.x += (n.x - a.x) * k; a.z += (n.z - a.z) * k; a.xa += (n.xa - a.xa) * k; a.nghieng += (n.nghieng - a.nghieng) * k; a.y = (a.y ?? 0) + ((n.y ?? 0) - (a.y ?? 0)) * k; const x = n.xoay ?? 0;

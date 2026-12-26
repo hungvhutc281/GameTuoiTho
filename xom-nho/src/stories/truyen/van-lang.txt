@@ -30,7 +30,7 @@ me> Hạt lúa nặng tay, năm nay no rồi con!
 @ me -0.7 0 vui danh; chim 0.65 0.2 vui danh
 + coi 0 0.35 0 1.2; gao 1.5 0.6
 Muốn có cơm, phải giã gạo bằng chày tay. Hai người đứng đối nhau, một chày lên một chày xuống, thình thịch đều như nhịp trống.
-chim> Thùm, thụp! Thùm, thụp! Con giã giỏi chưa cô?
+chim> Thình thịch, thình thịch! Con giã gạo có giỏi không hả cô?
 ? Trên trống đồng có khắc cảnh hai người cầm chày làm gì? | Giã gạo | Đánh trống | Câu cá | Chèo thuyền | Cảnh giã gạo đôi được khắc trên mặt trống đồng.
 
 == song

@@ -9,7 +9,7 @@ import { coGiong, doc, thoiDoc } from '../giong.ts';
 import { persist, save } from '../store.ts';
 import { backIcon, pauseIcon, soundIcon } from '../ui.ts';
 import { levelMenu, showEnding, showPractice } from './ending.ts';
-import { createLoop } from './loop.ts';
+import { createLoop, netVe } from './loop.ts';
 import { NGUOI, bangXep, moiLuot, type ThemXep } from './nguoi.ts';
 import { TAU } from './util.ts';
 
@@ -176,7 +176,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const b = bg.getContext('2d', { alpha: false })!, c = fg.getContext('2d')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let w = 0, h = 0, quality = Math.min(devicePixelRatio || 1, 2);
+  let w = 0, h = 0, quality = 1;
   const ngon = new Set<number>();
   let hen = 0, daMoi = false;
   const daNhac = new Set<string>();
@@ -271,6 +271,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     const r = stageEl.getBoundingClientRect();
     if (!r.width || !r.height) return;
     w = r.width; h = r.height;
+    quality = netVe(w, h);
     for (const el of [bg, fg]) { el.width = Math.round(w * quality); el.height = Math.round(h * quality); }
     game.layout?.();
     b.setTransform(quality, 0, 0, quality, 0, 0);
@@ -321,7 +322,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
 
   const loop = createLoop(frame, () => {
     game.cham?.();
-    if (quality > 1) { quality = Math.max(1, quality - 0.5); resize(); }
+    if (netVe(w, h) !== quality) resize();
   });
 
   /** Ô nhỏ góc dưới: ai đang chơi, còn mấy giây. */

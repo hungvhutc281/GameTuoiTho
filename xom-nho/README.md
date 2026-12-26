@@ -7,7 +7,7 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | Trò chơi dân gian | Sân đình | 29 trò, trò nào cũng có hướng dẫn hình động, ván chơi thử và luật chơi thật ngoài sân. Đánh khăng có năm kiểu, bắn bi bốn kiểu, đá cầu ba kiểu. Trốn tìm cả xóm là trò 3D, có bốn sân chơi, từ 2 đến 15 bạn. Trò nào cũng chọn được số người chơi trên cùng một máy |
 | Game 9x, 2k | Đường làng | 6 trò 3D: Trêu chó quanh làng, Ăn trộm ổi, Bẻ ngô trộm, Tắm sông ao hồ, Pháo giấy ngày hội, Ném đất ném bùn. Trò nào cũng có một màn riêng rồi tới đoạn chạy trốn về nhà. Kịch bản ở `../KICH_BAN_9X_2K.md` |
 | Làm đồ chơi | Hiên nhà ông | 14 món. Bé tự chọn giấy, cắt, gấp, phết hồ, dán, tô màu trên Bàn thủ công, rồi mang món vừa làm ra chơi trong cảnh 3D |
-| Kể chuyện | Gốc đa | 34 chuyện từ thuở Lạc Long Quân tới hôm nay, mỗi chuyện 10 trang có cảnh 3D và lời thoại, cuối chuyện có câu hỏi cho bé |
+| Kể chuyện | Gốc đa | 34 chuyện từ thuở Lạc Long Quân tới hôm nay, mỗi chuyện 10 trang có cảnh 3D, lời kể và lời thoại thu sẵn, nhạc riêng cho từng thời, cuối chuyện có câu hỏi cho bé |
 | Học toán cùng bé | Giếng nước | 6 bài |
 
 ## Chạy
@@ -33,11 +33,14 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | `src/games/duong-lang/` | Sáu trò Game 9x, 2k. Mỗi trò một tệp: `treu-cho.ts`, `trom-oi.ts`, `be-ngo.ts`, `tam-song.ts`, `phao-giay.ts`, `nem-bun.ts` (số mức khó ở `DE` và `MUC` đầu tệp, lời thoại ở `THOAI` và `kb`). Dùng chung: `luat-chay.ts` luật đoạn chạy, `cuoc-chay.ts` màn chạy, `khung-duong.ts` khung 3D và máy quay, `canh.ts` cảnh hai bên đường, `nguoi3d.ts` người và chó, `man-chung.ts` đồ nghề màn đầu, `ve-tren.ts` chữ và thanh đo, `cach-choi-9x.ts` hướng dẫn. Ảnh bìa và phim hướng dẫn chụp từ trò, để ở `public/img/9x/` |
 | `src/crafts/` | `mon.ts`: các bước tự làm của 14 món. `ban.ts`: Bàn thủ công. `do-nghe.ts`: kéo, hồ, bút, nhũ, hình dán. `choi.ts`: cảnh 3D chơi với món vừa làm. `toys.ts`, `toys-moi.ts`: cách làm thật ở nhà. `bien-tau.ts`: gợi ý làm khác đi. `game.ts`: phần Thử tài khéo tay |
 | `src/stories/` | `truyen/*.txt`: lời kể, lời thoại, cảnh, câu hỏi, nguồn của từng chuyện. `kich-ban.ts`: đọc tệp chuyện. `san-khau.ts`: dựng cảnh. `dien-vien.ts`: nhân vật. `canh.ts`: bối cảnh. `do-vat.ts`, `models.ts`: đồ vật, nhà, thuyền, voi |
+| `src/stories/giong-ke.ts`, `nhac.ts`, `bai-hat.ts` | Phát lời kể thu sẵn, nhạc từng trang, bài hát YouTube hợp với từng chuyện |
+| `src/man-hinh.ts` | Tự mở toàn màn hình trên điện thoại, chặn phóng to thu nhỏ, giữ màn hình sáng lúc kể chuyện |
 | `src/math/` | `topics.ts`: sinh đề. `scenes.ts`: hình minh họa |
 | `src/art/` | Nhân vật, phong cảnh, bốn cảnh tuổi thơ (`banners.ts`), hình nhỏ (`icons.ts`) |
 | `src/pages/` | Trang đầu, danh sách, làm đồ chơi, kể chuyện, hộp thiếc |
 | `src/audio.ts` | Phát nhạc, tiếng nền, tiếng động. `src/am/phoi.ts`: trang nào, trò nào dùng nhạc gì. `src/stories/nhac.ts`: nhạc và tiếng động của từng chuyện. `src/am/bang.ts` là tệp tự sinh, đừng sửa tay |
 | `src/am-luong.ts` | Bảng Âm lượng: bốn thanh kéo Cả app, Trò chơi, Nhạc nền, Giọng đọc |
+| `src/ung-ho.ts` | Bong bóng "Ủng hộ tôi" ở cổng làng, mở mã QR chuyển khoản. Đổi tài khoản thì thay `public/img/ung-ho.png` |
 | `src/giong.ts`, `src/am/loi.ts` | Đọc chữ bằng giọng nữ thu sẵn; lời chào, lời khen, lời động viên |
 | `src/am/hieu.ts` | Tiếng hiệu riêng của từng khu: lúc bước vào, lúc thắng, lúc chưa qua |
 | `public/am/` | `nhac/`: 70 bản nhạc nền, mỗi trò, mỗi món đồ chơi, mỗi bài toán một bản trùng tên. `giong/`: giọng đọc. `nen/`: gió, mưa, chim, dế, chợ. `tieng/`: tiếng động. `NGUON.txt`: nguồn và giấy phép từng tiếng |
@@ -76,14 +79,24 @@ Khai báo trong `info` của từng trò: `nguoi` là các số người cho ch�
 
 ## Âm thanh
 
-- **Nhạc:** chuyện lịch sử dùng các bản hào hùng (`hung-trang`, `xuat-quan`, `khai-hoan`, `tu-hao`, `trang-nghiem`), chuyện tuổi thơ dùng các bản nhẹ (`ru-em`, `dong-que`, `hien-nha`, `dem-trang`...). Nhạc tự soạn, dựng từ mẫu thu đàn tranh, đàn nhị, sáo, trống thật.
+- **Nhạc chuyện sử:** mười bản hào hùng, mỗi thời một bản, để ở `public/am/su/`: `su-lac-hong` (Hùng Vương, Thánh Gióng, An Dương Vương), `su-me-linh` (Hai Bà Trưng, Bà Triệu), `su-bach-dang` (Ngô Quyền, Lê Hoàn, Trần Hưng Đạo), `su-nam-quoc` (dời đô, sông Như Nguyệt, kinh thành Huế), `su-dong-a` (Trần Quốc Toản, Diên Hồng), `su-lam-son` (Vạn Xuân, Phùng Hưng, Đinh Bộ Lĩnh, Lê Lợi), `su-tay-son` (Quang Trung), `su-can-vuong` (Hàm Nghi, Kim Đồng), `su-viet-nam` (từ 1945 tới nay), `su-bien-dao` (Hoàng Sa). Trang nào dùng bản nào ghi ở `src/stories/nhac.ts`, chữ hoa là nhạc riêng. Soạn ở `cong-cu/am-thanh/su.py`, độ dài một vòng ghi ở `src/am/nhac-su.ts`.
+- **Nhạc nền khác:** chuyện tuổi thơ dùng các bản nhẹ (`ru-em`, `dong-que`, `hien-nha`, `dem-trang`...). Nhạc tự soạn, dựng từ mẫu thu đàn tranh, đàn nhị, sáo, trống thật.
+- **Lời kể chuyện:** thu bằng `cong-cu/giong-doc/doc.py`, để ở `public/am/chuyen/<id chuyện>/<trang>-<câu>.mp3` (câu 0 là lời kể, từ câu 1 là lời thoại). Người kể ở mọi chuyện là một giọng nữ Bắc trầm ấm; nhân vật nam có sáu giọng nam trầm hùng, trẻ con, phụ nữ, người già có giọng riêng. Đổi người kể ở `KE`, giọng nam ở `HUNG` trong tệp đó. **Sửa chữ trong `truyen/*.txt` thì phải thu lại:** chạy lại lệnh ở đầu `doc.py` (chỉ câu nào đổi mới thu), chép tệp mới vào `public/am/chuyen/`, rồi tăng `BAN_THU` trong `src/stories/giong-ke.ts`. Nghe thấy câu nào đọc sai thì thu lại riêng câu đó bằng `CHI`, xem đầu tệp `doc.py`.
+- **Bài hát YouTube:** mỗi trò chơi, mỗi món đồ chơi có bài hát đúng tên nó, danh sách ở `src/bai-hat-mon.ts` (đèn ông sao thì "Chiếc đèn ông sao", kéo co thì "Kéo co"). `src/khung-hat.ts` mở trình phát YouTube chính thức ở góc màn hình, nhạc của app tự nghỉ khi bài hát chạy và nhỏ lại khi có giọng đọc. Bài hát của chuyện ở `src/stories/bai-hat.ts` hoặc dòng `hat:` trong tệp chuyện. Không tải nhạc về để ghép, vì YouTube cấm và nhạc có bản quyền; khung hình phải luôn nhìn thấy và không nhỏ hơn 200x200.
 - **Nhạc từng món:** soạn ở `cong-cu/am-thanh/dongdao.py`. Bài dựa trên dân ca: Trống cơm (đập niêu, trống lon), Lý ngựa ô (cờ lau), Lý kéo chài (kéo co, thuyền giấy), Inh lả ơi (nhảy sạp), Cò lả (thả diều, diều giấy), Đi cấy (đánh khăng), Qua cầu gió bay (đánh đu), Xòe hoa (đẩy gậy), Lý cây bông (đá cầu), Lý lu là (trộm ổi), Bắc kim thang. Các bài còn lại phổ từ lời đồng dao theo dấu giọng từng chữ. Đèn ông sao dùng điệu rước đèn tự soạn: bài "Chiếc đèn ông sao" của nhạc sĩ Phạm Tuyên còn bản quyền, muốn dùng thì phải xin phép trước, có tệp hợp lệ rồi thì đặt tên `den-ong-sao.mp3`.
 - **Giọng đọc ngoài phần chuyện:** bộ đọc VieNeu-TTS v3 Turbo, giọng nữ Ngọc Linh, đọc chậm và làm ấm. Tên tệp tính từ chính câu chữ, nên **sửa chữ thì phải thu lại câu đó**, chưa thu thì app im chứ không đọc sai. Cách thu: `node cong-cu/giong/gom-chu.mjs` (gom chữ), `python cong-cu/giong/doc-may.py <thư mục máy nghe> 0 1` (chỉ thu câu chưa có), rồi `python cong-cu/giong/dua-vao.py` (chép vào app).
 - **Tiếng động:** cắt từ bản thu thật, phạm vi công cộng (CC0). Mạng yếu chưa tải kịp thì máy tự tạo tiếng thay thế.
+- **Vào là có tiếng:** vừa mở link là app thử phát ngay. Trình duyệt nào bắt phải chạm trước thì hiện màn mở cổng "Chạm để vào chơi" (`src/mo-cong.ts`), chạm chỗ nào cũng vào và có nhạc luôn. Không có cách nào vượt lệnh chặn này của trình duyệt. Người chơi đã tự tắt tiếng thì lần sau vẫn tắt.
 - **Âm lượng:** nút hình loa ở mọi trang mở bảng có bốn thanh kéo, trong ván thì bấm nút tạm dừng rồi chọn Âm lượng. Mức lúc mới vào nằm ở `AM_GOC` trong `src/store.ts`.
 - **Đổi nhạc của một trò:** sửa `src/am/phoi.ts`. Của một chuyện: sửa `src/stories/nhac.ts`.
 - **Sửa hay soạn thêm nhạc:** sửa `cong-cu/am-thanh/bai.py`. Cần Python có numpy và ffmpeg. Trong thư mục đó, chạy lần lượt `bash tai.sh` (tải 1,2 GB mẫu thu), `python bai.py`, `python dongdao.py`, `python hieu.py`, `python vong.py`, `python duavao.py ../ra ../..`. Phải dựng đủ cả bộ rồi mới chạy lệnh cuối, vì lệnh đó gỡ khỏi app những tệp không có trong `cong-cu/ra`.
 - iPhone đang gạt nút im lặng thì trình duyệt không phát tiếng.
+
+## Màn hình
+
+- Bố cục nằm ở cuối `src/styles.css`, phần "Mọi cỡ màn hình": máy dọc thì hình trên chữ dưới, máy ngang thì hình trái chữ phải, màn rộng thì thêm cột.
+- Điện thoại Android tự mở toàn màn hình ở lần chạm đầu và giữ nguyên tới khi người chơi tự thoát. Safari trên iPhone không cho trang web làm vậy: muốn đầy màn hình thì bấm Chia sẻ, chọn "Thêm vào MH chính".
+- Máy yếu thì app tự giảm độ nét cho êm, nhớ chung cho mọi trò. Xem `netVe` trong `src/engine/loop.ts`.
 
 ## Thêm nội dung
 

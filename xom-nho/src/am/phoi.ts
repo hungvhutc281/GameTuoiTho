@@ -1,9 +1,10 @@
 // Chỗ nào nghe nhạc gì, tiếng nền gì.
-import { can, khiMoTieng, khongKhi, type TenNen, type TenNhac } from '../audio.ts';
+import { can, khiMoTieng, khongKhi, taiSan, type TenNen, type TenNhac } from '../audio.ts';
 import { monOf, type Part } from '../content.ts';
-import { doc, thoiDoc } from '../giong.ts';
+import { doc, sanDoc, thoiDoc } from '../giong.ts';
+import { hatMon, thoiHat } from '../khung-hat.ts';
 import { NHAC } from './bang.ts';
-import { hieuVao } from './hieu.ts';
+import { hieuVao, sanHieu } from './hieu.ts';
 import { CHAO, loiMoi } from './loi.ts';
 
 /** `nhac` chỉ dùng khi món đó chưa có bài riêng. `im`: trò phải lắng nghe nhịp trống, tiếng gọi hay câu hát, nên vào ván thì tắt nhạc, chỉ còn tiếng nền. `khe`: trò rình, trốn thì nhạc chỉ thoảng qua cho nghe được tiếng động. */
@@ -59,6 +60,7 @@ const MAC: Phoi = { nhac: 'san-choi', nen: 'san' };
 
 /** Không khí của một trò, một món đồ chơi hay một bài toán. `choi` là đang trong ván, khác với lúc đang chọn mức. */
 export function khiMon(part: Part, id: string, choi: boolean, nen?: TenNen) {
+  hatMon(id, choi, part === 'tho' || !!TRO[id]?.im || !!TRO[id]?.khe);
   void can('chung', ...(part === 'choi' ? ['san', 'not'] as const : part === 'tho' ? ['san', 'not', 'thu', ...(id === 'phao-giay' ? ['nghe' as const] : [])] as const : part === 'lam' ? ['nghe', 'san', 'not'] as const : ['san', 'not'] as const));
   if (part === 'toan') return khongKhi(rieng(id, 'gieng-nuoc'), TOAN[id] ?? 'lang', 0.32, 0.35);
   if (part === 'lam') return khongKhi(rieng(id, 'hien-nha'), LAM[id] ?? 've', 0.36, 0.16);
@@ -72,6 +74,7 @@ function chao(path: string) {
   const [, a, id, them] = path.split('/'), con = () => (location.hash.slice(1) || '/') === path;
   if (id) { const m = a === 'lam' && !them ? monOf('lam', id) : undefined; if (m) doc(loiMoi('lam', m), { tre: 0.3 }); return; }
   if (!CHAO[a] || daChao.has(a)) return;
+  if (taiSan()) setTimeout(() => { sanHieu(a); sanDoc(CHAO[a]); }); // nhường nhạc nền tải trước
   khiMoTieng(() => setTimeout(() => { if (!con() || daChao.has(a)) return; daChao.add(a); hieuVao(a, con); doc(CHAO[a], { tre: a === 'san-dinh' ? 1.5 : 1.9 }); }, 200));
 }
 
@@ -79,6 +82,7 @@ function chao(path: string) {
 export function khiTrang(path: string) {
   const [, a, id] = path.split('/'); doan = null; dang = null; thoiDoc(); chao(path);
   if (id && a !== 'chuyen') return khiMon(a as Part, id, false);
+  thoiHat();
   if (a === 'chuyen') return; // trang chuyện tự chọn nhạc theo từng trang
   if (a === 'goc-da') return khongKhi('dong-que', 'lang', 0.5, 0.42);
   if (a === 'hien-nha') return khongKhi('hien-nha', 've', 0.48, 0.16);

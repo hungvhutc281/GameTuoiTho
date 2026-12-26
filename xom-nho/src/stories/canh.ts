@@ -1,4 +1,5 @@
 // Phông cảnh dùng chung cho các trang chuyện. Diễn viên đứng quanh gốc tọa độ, máy quay ở phía +z.
+import { CANH_MOI } from './canh-moi.ts';
 import type { Clay, V3 } from './clay.ts';
 import type { Kit } from './kit.ts';
 import * as M from './models.ts';
@@ -6,20 +7,20 @@ import { GO, RA, SON, TRE, VANG, person, type Who } from './models.ts';
 
 const { PI, sin, cos, abs, max, min, hypot } = Math, TAU = PI * 2;
 const CO = '#93b85a', DAT = '#d3a068', CAT = '#eed69c', GACH = '#cf7f60', DA = '#c6bdab';
-const ring = (n: number, r0: number, r1: number, a0: number, a1: number, fn: (x: number, z: number, i: number, q: number) => void) => { let s = 7 + n; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let i = 0; i < n; i++) { const a = a0 + ((i + 0.5) / n) * (a1 - a0) + (rnd() - 0.5) * 0.2, r = r0 + rnd() * (r1 - r0); fn(sin(a) * r, -cos(a) * r, i, rnd()); } };
+export const ring = (n: number, r0: number, r1: number, a0: number, a1: number, fn: (x: number, z: number, i: number, q: number) => void) => { let s = 7 + n; const rnd = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; for (let i = 0; i < n; i++) { const a = a0 + ((i + 0.5) / n) * (a1 - a0) + (rnd() - 0.5) * 0.2, r = r0 + rnd() * (r1 - r0); fn(sin(a) * r, -cos(a) * r, i, rnd()); } };
 /** Rặng núi xa mờ ở chân trời. */
-const xa = (k: Kit, col = '#7fae95', h = 3, z = -13) => { k.clay.soft(() => { for (let i = 0; i < 9; i++) k.put(-14 + i * 3.6, z - (i % 3) * 1.4, 0, 1, (c) => c.ball(col, 0, 0, 0, 2.8, h * (0.6 + ((i * 37) % 10) / 16), 1.4, 1), -0.1); }); };
-const karsts = (k: Kit, z = -10, n = 7, col = '#8fa898') => { for (let i = 0; i < n; i++) k.put(-9.6 + i * (19 / n) + sin(i * 9), z - (i % 3) * 1.3, i, 1, (c) => M.karst(c, 1.1 + (i % 2) * 0.4, 2.4 + ((i * 7) % 5) * 0.5, col), -0.15); };
-const may = (k: Kit, n = 4, y = 4.3) => { for (let i = 0; i < n; i++) k.move(-6 + i * (12 / n) + sin(i * 5), -11, 0, 1 + (i % 2) * 0.4, (c) => M.cloud(c, 1), (o, t) => { o.position.x += sin(t * 0.1 + i) * 0.0012; }, y + sin(i * 4) * 0.7); };
-const bui = (k: Kit, n = 16, r0 = 2.4, r1 = 7) => k.clay.soft(() => ring(n, r0, r1, -1.7, 1.7, (x, z, i) => k.put(x, z, i, 1, (c) => { c.cone('#7fab4c', 0.09, 0.24, 0, 0, 0, 4); c.cone('#a3c863', 0.07, 0.2, 0.09, 0, 0.04, 4); })));
-const cay = (k: Kit, n: number, r0: number, r1: number, h = 1.9, a0 = -1.25, a1 = 1.25) => ring(n, r0, r1, a0, a1, (x, z, i, q) => k.put(x, z, q * 6, 0.85 + q * 0.4, (c) => M.tree(c, h, i % 2 ? RA : '#5d9a50', i)));
-const tuong = (c: Clay, w: number, h: number, col: string, z: number, soc = '') => { c.box(col, w, h, 0.1, 0, 0, z); if (soc) for (let x = -w / 2 + 0.2; x < w / 2; x += 0.4) c.box(soc, 0.035, h, 0.02, x, 0, z + 0.06); };
-const phong = (k: Kit, san: string, vach: string, soc: string, w = 6.4, h = 2.7) => { k.indoor = true; k.land(san); k.put(0, 0, 0, 1, (c) => { tuong(c, w, h, vach, -1.9, soc); for (const s of [-1, 1]) c.at(s * (w / 2 + 0.75), 0, -0.9, -s * 1.05, 1, () => tuong(c, 2.6, h, vach, 0, soc)); for (const s of [-1, 1]) { c.cyl(GO, 0.07, 0.08, h, s * 1.75, 0, -1.72, 10); c.cyl(GO, 0.07, 0.08, h, s * (w / 2), 0, -1.8, 10); } c.box(GO, w + 0.3, 0.12, 0.14, 0, h - 0.1, -1.8); }); };
-const cuaSo = (c: Clay, x: number, y: number, col = '#bfe6ee') => { c.box(GO, 0.78, 0.72, 0.05, x, y - 0.04, -1.84); c.box(col, 0.66, 0.6, 0.06, x, y + 0.02, -1.83); for (const d of [-0.16, 0, 0.16]) c.box(GO, 0.025, 0.6, 0.07, x + d, y + 0.02, -1.82); };
+export const xa = (k: Kit, col = '#7fae95', h = 3, z = -13) => { k.clay.soft(() => { for (let i = 0; i < 9; i++) k.put(-14 + i * 3.6, z - (i % 3) * 1.4, 0, 1, (c) => c.ball(col, 0, 0, 0, 2.8, h * (0.6 + ((i * 37) % 10) / 16), 1.4, 1), -0.1); }); };
+export const karsts = (k: Kit, z = -10, n = 7, col = '#8fa898') => { for (let i = 0; i < n; i++) k.put(-9.6 + i * (19 / n) + sin(i * 9), z - (i % 3) * 1.3, i, 1, (c) => M.karst(c, 1.1 + (i % 2) * 0.4, 2.4 + ((i * 7) % 5) * 0.5, col), -0.15); };
+export const may = (k: Kit, n = 4, y = 4.3) => { for (let i = 0; i < n; i++) k.move(-6 + i * (12 / n) + sin(i * 5), -11, 0, 1 + (i % 2) * 0.4, (c) => M.cloud(c, 1), (o, t) => { o.position.x += sin(t * 0.1 + i) * 0.0012; }, y + sin(i * 4) * 0.7); };
+export const bui = (k: Kit, n = 16, r0 = 2.4, r1 = 7) => k.clay.soft(() => ring(n, r0, r1, -1.7, 1.7, (x, z, i) => k.put(x, z, i, 1, (c) => { c.cone('#7fab4c', 0.09, 0.24, 0, 0, 0, 4); c.cone('#a3c863', 0.07, 0.2, 0.09, 0, 0.04, 4); })));
+export const cay = (k: Kit, n: number, r0: number, r1: number, h = 1.9, a0 = -1.25, a1 = 1.25) => ring(n, r0, r1, a0, a1, (x, z, i, q) => k.put(x, z, q * 6, 0.85 + q * 0.4, (c) => M.tree(c, h, i % 2 ? RA : '#5d9a50', i)));
+export const tuong = (c: Clay, w: number, h: number, col: string, z: number, soc = '') => { c.box(col, w, h, 0.1, 0, 0, z); if (soc) for (let x = -w / 2 + 0.2; x < w / 2; x += 0.4) c.box(soc, 0.035, h, 0.02, x, 0, z + 0.06); };
+export const phong = (k: Kit, san: string, vach: string, soc: string, w = 6.4, h = 2.7) => { k.indoor = true; k.land(san); k.put(0, 0, 0, 1, (c) => { tuong(c, w, h, vach, -1.9, soc); for (const s of [-1, 1]) c.at(s * (w / 2 + 0.75), 0, -0.9, -s * 1.05, 1, () => tuong(c, 2.6, h, vach, 0, soc)); for (const s of [-1, 1]) { c.cyl(GO, 0.07, 0.08, h, s * 1.75, 0, -1.72, 10); c.cyl(GO, 0.07, 0.08, h, s * (w / 2), 0, -1.8, 10); } c.box(GO, w + 0.3, 0.12, 0.14, 0, h - 0.1, -1.8); }); };
+export const cuaSo = (c: Clay, x: number, y: number, col = '#bfe6ee') => { c.box(GO, 0.78, 0.72, 0.05, x, y - 0.04, -1.84); c.box(col, 0.66, 0.6, 0.06, x, y + 0.02, -1.83); for (const d of [-0.16, 0, 0.16]) c.box(GO, 0.025, 0.6, 0.07, x + d, y + 0.02, -1.82); };
 const troi = (k: Kit) => (k.night ? '#ffd873' : '#c9ecf0');
-const san = (k: Kit, col: string | ((x: number, z: number) => string)) => k.land(col);
-const co = (k: Kit, x: number, z: number, col = SON, star = false, h = 2.3, w = 0.8) => k.move(x, z, 0, 1, (c) => M.flag(c, h, col, star, w), (o, t) => { o.rotation.y = sin(t * 1.3 + x) * 0.14; });
-const nguoi = (k: Kit, pts: [number, number][], ry: number, who: (i: number) => Who, s = 0.85) => pts.forEach(([x, z], i) => k.put(x, z, ry + sin(i * 7) * 0.2, s, (c) => person(c, who(i))));
+export const san = (k: Kit, col: string | ((x: number, z: number) => string)) => k.land(col);
+export const co = (k: Kit, x: number, z: number, col = SON, star = false, h = 2.3, w = 0.8) => k.move(x, z, 0, 1, (c) => M.flag(c, h, col, star, w), (o, t) => { o.rotation.y = sin(t * 1.3 + x) * 0.14; });
+export const nguoi = (k: Kit, pts: [number, number][], ry: number, who: (i: number) => Who, s = 0.85) => pts.forEach(([x, z], i) => k.put(x, z, ry + sin(i * 7) * 0.2, s, (c) => person(c, who(i))));
 
 export const CANH: Record<string, (k: Kit) => void> = {
   lang(k) {
@@ -143,3 +144,4 @@ export const CANH: Record<string, (k: Kit) => void> = {
 };
 CANH.phu = (k) => { phong(k, '#a8694a', '#c98a52', '#8a4a2c'); k.put(0, 0, 0, 1, (c) => { for (const x of [-0.9, 0.9]) { c.box('#5a2a1a', 0.94, 1.7, 0.05, x, 0.35, -1.83); c.box('#e8c46a', 0.78, 1.5, 0.06, x, 0.45, -1.82); for (let i = 0; i < 5; i++) c.box('#5a2a1a', 0.78, 0.03, 0.07, x, 0.62 + i * 0.28, -1.81); } c.at(2.2, 0, -1.1, -0.3, 1, () => { M.table(c, 0.8, 0.5, 0.55, '#7a3a20'); c.cyl('#2f6fa8', 0.12, 0.09, 0.3, 0, 0.6, 0, 14); c.at(0, 0.88, 0, 0, 0.4, () => M.peach(c, 1.2)); }); }); };
 void max; void TAU;
+Object.assign(CANH, CANH_MOI);

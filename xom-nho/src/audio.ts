@@ -12,17 +12,19 @@ export type Ten = CuaBo<Bo>;
 export interface Kieu { to?: number; cao?: number; ben?: number; tre?: number; dai?: number; ban?: number }
 
 let ctx: AudioContext | null = null;
+/** Bộ phát tạo sẵn lúc mở trang, dùng để giải mã trước. Được phép kêu rồi thì nó thành `ctx`. */
+let cho: AudioContext | null = null;
 /** Tiếng động vào `out`, giọng đọc vào `loi`. Nhạc và tiếng nền qua `duong` (nhún xuống khi có lời đọc) rồi `nenNhac`. Tất cả ra `tong`. */
 let tong: GainNode, out: GainNode, loi: GainNode, nenNhac: GainNode, duong: Record<'nhac' | 'nen', GainNode>;
 let noise: AudioBuffer;
 
 const choMo: (() => void)[] = [];
-/** Làm ngay nếu đã mở được tiếng, chưa thì chờ tới lúc bé chạm màn hình lần đầu. */
+/** Làm ngay nếu đã mở được tiếng, chưa thì chờ tới lúc trình duyệt cho phát hoặc bé chạm màn hình lần đầu. */
 export function khiMoTieng(f: () => void) { if (ctx) f(); else choMo.push(f); }
-/** Trình duyệt chỉ cho phát tiếng sau khi người dùng chạm màn hình. */
+/** Nhiều trình duyệt chỉ cho phát tiếng sau khi người dùng chạm màn hình, nên cú chạm nào cũng gọi hàm này. */
 export function unlockAudio() {
   if (!ctx) {
-    try { ctx = new AudioContext(); } catch { return; }
+    try { ctx = cho ?? new AudioContext(); } catch { return; }
     const ghim = ctx.createDynamicsCompressor(); // nhiều tiếng chồng nhau cũng không vỡ
     ghim.threshold.value = -9; ghim.ratio.value = 10; ghim.knee.value = 6; ghim.attack.value = 0.002; ghim.release.value = 0.14;
     const nhanh = (v: number, ra: AudioNode) => { const g = ctx!.createGain(); g.gain.value = v; g.connect(ra); return g; };
@@ -37,7 +39,19 @@ export function unlockAudio() {
   if (ctx.state !== 'running' && !document.hidden) void ctx.resume().catch(() => {});
 }
 
-for (const k of ['pointerup', 'keydown'] as const) addEventListener(k, unlockAudio, true); // chạm đâu cũng mở được tiếng
+for (const k of ['pointerup', 'touchend', 'click', 'keydown'] as const) addEventListener(k, unlockAudio, true); // chạm đâu cũng mở được tiếng
+/** Vừa mở trang là thử phát luôn, không chờ ai bấm. Trả về false khi trình duyệt bắt phải chạm trước; lỡ trả lời muộn thì tiếng vẫn tự lên. */
+export function tuMoTieng(): Promise<boolean> {
+  if (save.tat.tong) return Promise.resolve(true); // người chơi đã tự tắt tiếng thì thôi
+  try { cho = new AudioContext(); } catch { return Promise.resolve(true); }
+  const c = cho;
+  return new Promise((xong) => {
+    const xem = () => { if (c.state !== 'running') return; unlockAudio(); if (document.hidden) void c.suspend(); xong(true); };
+    c.addEventListener('statechange', xem); void c.resume().catch(() => {}); xem(); setTimeout(() => xong(false), 300);
+  });
+}
+/** Có nên tải tiếng trước khi được phép phát không: máy đang tiết kiệm dữ liệu hay đang tắt tiếng thì không. */
+export const taiSan = () => !(navigator as { connection?: { saveData?: boolean } }).connection?.saveData && !save.tat.tong;
 document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) void ctx.suspend(); else void ctx.resume().catch(() => {}); });
 
 /* ---- Âm lượng ---- */
@@ -62,14 +76,14 @@ const tep = (loai: string, ten: string) => fetch(ten in nhacThem ? `./am/su/${te
 const kho = new Map<Bo, { dem: AudioBuffer; lech: number }>(), tho = new Map<Bo, Promise<ArrayBuffer>>(), dangGiai = new Map<Bo, Promise<boolean>>(), can_ = new Set<Bo>();
 const oBo = new Map<string, Bo>(); for (const b in TIENG) for (const t in TIENG[b as Bo]) oBo.set(t, b as Bo);
 
-/** Tải sẵn các bộ tiếng sắp dùng. Chưa chạm màn hình thì mới tải về, chạm rồi mới giải mã. */
+/** Tải sẵn và giải mã sẵn các bộ tiếng sắp dùng. */
 export async function can(...bo: Bo[]) {
   for (const b of bo) { can_.add(b); if (!tho.has(b) && !kho.has(b)) { const p = tep('tieng', b); tho.set(b, p); p.catch(() => tho.delete(b)); } }
   return (await Promise.all(bo.map(giai))).every(Boolean);
 }
 function giai(b: Bo): Promise<boolean> {
   if (kho.has(b)) return Promise.resolve(true);
-  const c = ctx, p = tho.get(b); if (!c || !p) return Promise.resolve(false);
+  const c = ctx ?? cho, p = tho.get(b); if (!c || !p) return Promise.resolve(false);
   let x = dangGiai.get(b);
   if (!x) {
     x = p.then((a) => c.decodeAudioData(a)).then((dem) => {
@@ -103,6 +117,31 @@ export function phat(ten: Ten, k: Kieu = {}): boolean {
 }
 /** Chờ tải xong rồi mới phát, cho tiếng minh họa không cần đúng từng chớp mắt. `con` trả false là thôi. */
 export async function phatSau(ten: Ten, k: Kieu = {}, con: () => boolean = () => true) { if (await can(oBo.get(ten)!) && con()) phat(ten, k); }
+
+/** Tiếng rời, mỗi tiếng một tệp, xem am/vat.ts. */
+const roi = new Map<string, Promise<AudioBuffer>>();
+export function taiTep(url: string): Promise<AudioBuffer> | null {
+  const c = ctx ?? cho; if (!c) return null;
+  let p = roi.get(url); if (!p) { p = fetch(url).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }).then((a) => c.decodeAudioData(a)); roi.set(url, p); p.catch(() => roi.delete(url)); }
+  return p;
+}
+/** Phát một tệp rời, trả về hàm tắt. Tải lâu quá một giây rưỡi thì bỏ, vì kêu trễ là sai chuyện. */
+export function phatTep(url: string, k: Kieu = {}): () => void {
+  let s: AudioBufferSourceNode | null = null, g: GainNode | null = null, thoi = false;
+  const tat = () => { if (thoi) return; thoi = true; if (ctx && s && g) { g.gain.cancelScheduledValues(ctx.currentTime); g.gain.setTargetAtTime(0, ctx.currentTime, 0.03); s.stop(ctx.currentTime + 0.2); } };
+  if (!ctx || imDong()) return tat;
+  const c = ctx, luc = c.currentTime + (k.tre ?? 0);
+  taiTep(url)?.then((dem) => {
+    if (thoi || imDong() || c.currentTime > luc + 1.5) return;
+    const t = Math.max(luc, c.currentTime), v = k.to ?? 1, d = Math.min(dem.duration, k.dai ?? 99); s = c.createBufferSource(); g = c.createGain(); s.buffer = dem; s.playbackRate.value = 2 ** ((k.cao ?? 0) / 12);
+    g.gain.setValueAtTime(v, t); if (d < dem.duration) { g.gain.setValueAtTime(v, t + d * 0.75); g.gain.linearRampToValueAtTime(0, t + d); }
+    let cuoi: AudioNode = g; if (k.ben && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, k.ben)); g.connect(p); cuoi = p; }
+    s.connect(g); cuoi.connect(out); s.onended = () => { thoi = true; cuoi.disconnect(); }; s.start(t, 0, d);
+  }).catch(() => { /* mất mạng thì thôi */ });
+  return tat;
+}
+/** Tiếng động đang tắt: bài nào phải nghe mới trả lời được thì hiện chữ thay. */
+export const dangIm = () => !ctx || !!imDong();
 
 /** Tiếng ngân liên tục như con quay rền: `chinh` đổi độ to và cao độ, `tat` khi xong. */
 export function ngan(ten: Ten) {
@@ -149,7 +188,7 @@ const GIU = { nhac: ((navigator as { deviceMemory?: number }).deviceMemory ?? 4)
 
 function banLap(loai: 'nhac' | 'nen', ten: string) {
   const m = daGiai[loai]; let p = m.get(ten);
-  if (p) m.delete(ten); else { p = tep(loai, ten).then((a) => ctx!.decodeAudioData(a)); p.catch(() => m.delete(ten)); }
+  if (p) m.delete(ten); else { p = tep(loai, ten).then((a) => (ctx ?? cho)!.decodeAudioData(a)); p.catch(() => m.delete(ten)); }
   m.set(ten, p); for (const cu of [...m.keys()].slice(0, Math.max(0, m.size - GIU[loai]))) m.delete(cu);
   return p;
 }
@@ -158,13 +197,16 @@ function banLap(loai: 'nhac' | 'nen', ten: string) {
 export function khongKhi(nhac: TenNhac | null, nen: TenNen | null = null, toNhac = 0.3, toNen = 0.4) { muon = { nhac, nen, toNhac, toNen }; chinh(); }
 
 let thuNhac = false, ngung = false;
-/** Im hẳn nhạc, tiếng nền và giọng đọc trong lúc mở trình phát khác; tắt đi thì chơi lại như cũ. */
-export function ngungNhac(on: boolean) { if (on) loiDang?.(); if (ngung !== on) { ngung = on; chinh(); } }
+/** Im hẳn nhạc, tiếng nền và giọng đọc trong lúc mở trình phát khác; tắt đi thì chơi lại như cũ. `giuLoi` thì giọng đang đọc vẫn đọc nốt. */
+export function ngungNhac(on: boolean, giuLoi = false) { if (on && !giuLoi) loiDang?.(); if (ngung !== on) { ngung = on; chinh(); } }
 /** Trong ván phải nghe nhịp thì không có nhạc; đang chỉnh âm lượng thì phát tạm một bản để nghe thử. */
 export function ngheNhac(on: boolean) { if (thuNhac !== on) { thuNhac = on; chinh(); } }
 
 function chinh() {
-  if (!ctx) return;
+  if (!ctx) { // chưa được phép kêu thì tải và giải mã sẵn, chạm một cái là có nhạc ngay
+    if (cho && taiSan() && !save.tat.nhac) for (const loai of ['nhac', 'nen'] as const) { const ten = muon[loai]; if (ten) void banLap(loai, ten).catch(() => { /* lúc phát sẽ thử lại */ }); }
+    return;
+  }
   const c = ctx;
   for (const loai of ['nhac', 'nen'] as const) {
     const ten = ngung || save.tat.tong || save.tat.nhac ? null : muon[loai] ?? (thuNhac && loai === 'nhac' ? 'xom-nho' : null), to = loai === 'nhac' ? muon.toNhac : muon.toNen, cu = lop[loai];

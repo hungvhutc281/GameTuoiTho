@@ -1,21 +1,25 @@
-// Nhạc và tiếng động cho từng trang chuyện. Chuyện sử thì hào hùng, trang trọng; chuyện tuổi thơ thì êm như lời ru.
-import { khongKhi, phatSau, type Ten, type TenNen, type TenNhac } from '../audio.ts';
-import type { Trang } from './kich-ban.ts';
+// Nhạc và tiếng động cho từng trang chuyện. Chuyện sử nào cũng có bản hào hùng riêng của thời đó; chuyện tuổi thơ thì êm như lời ru.
+import { NHAC_SU } from '../am/nhac-su.ts';
+import { khongKhi, phatSau, themNhac, type Ten, type TenNen, type TenNhac } from '../audio.ts';
+import { chuyenDaTai, type Trang } from './kich-ban.ts';
 
 const BAN: Record<string, TenNhac> = {
   h: 'hung-trang', x: 'xuat-quan', k: 'khai-hoan', t: 'tu-hao', n: 'trang-nghiem', l: 'lo-au', b: 'thuong-nho',
   d: 'dong-que', r: 'ru-em', o: 'hoi-lang', v: 'san-choi', e: 'dem-trang',
+  // Chữ hoa là nhạc riêng của từng thời: Lạc Hồng, Mê Linh, Bạch Đằng, Nam quốc sơn hà, hào khí Đông A, Lam Sơn, Tây Sơn, Cần Vương, Việt Nam, biển Đảo
+  L: 'su-lac-hong', M: 'su-me-linh', B: 'su-bach-dang', Q: 'su-nam-quoc', A: 'su-dong-a', S: 'su-lam-son', T: 'su-tay-son', C: 'su-can-vuong', V: 'su-viet-nam', D: 'su-bien-dao',
 };
+themNhac(NHAC_SU);
 
 /** Mười chữ cho mười trang, mỗi chữ là một bản nhạc ở bảng trên. */
 const NHAC: Record<string, string> = {
-  'con-rong-chau-tien': 'nnhddonkbt', 'son-tinh-thuy-tinh': 'nonlnxhhhd', 'an-tiem': 'ndlbdddodk', 'lang-lieu': 'nodedddrnk', 'thanh-giong': 'drlnxxhhhn',
-  'van-lang': 'ndddoxnort', 'co-loa': 'xlntnxhlbb', 'hai-ba-trung': 'nlnbxxhhkb', 'ba-trieu': 'nlxlnxhhbr', 'van-xuan': 'nblnhkonlx',
-  'phung-hung': 'nxlxhlxhkt', 'ngo-quyen': 'nlxnxxhhkt', 'dinh-bo-linh': 'dxoovnlhko', 'le-hoan': 'llxnxlhtdo', 'doi-do': 'dennnxkont',
-  'nhu-nguyet': 'nhxlhnthkt', 'nguyen-hien': 'dddedndvvr', 'tran-quoc-toan': 'xllnnnxxhb', 'dien-hong': 'lnxnxnkhxt', 'tran-hung-dao': 'nxxhnxhhkt',
-  'le-loi': 'lnxbbnhknt', 'luong-the-vinh': 'dvvdorndod', 'hoang-sa': 'nnbxnltbnt', 'quang-trung': 'nlxxohhhkd', 'kinh-thanh-hue': 'tknxtnoxbt',
-  'ham-nghi': 'lnhbxbnlbt', 'kim-dong': 'dlnxxlnlbt', 'ba-dinh': 'blnxttnktk', 'dien-bien-phu': 'lxxxhlxhkt', 'mu-rom': 'bddvddldrd',
-  'thong-nhat': 'bbxhxhkkdt', 'so-gao': 'drddrdveor', 'xom-nho': 'dvvdvrdred', 'hom-nay': 'dtotdtndtk',
+  'con-rong-chau-tien': 'LnLddonkbL', 'son-tinh-thuy-tinh': 'nonlnLLLLd', 'an-tiem': 'ndlbdddodk', 'lang-lieu': 'nodedddrnL', 'thanh-giong': 'drlnLLLLLn',
+  'van-lang': 'LdddoLnorL', 'co-loa': 'LlnLnLLlbb', 'hai-ba-trung': 'MlnbMMMMkb', 'ba-trieu': 'MlMlnMMMbr', 'van-xuan': 'SblnSkonlS',
+  'phung-hung': 'SxlSSlSSkS', 'ngo-quyen': 'BlBnBBBBkB', 'dinh-bo-linh': 'dSoovnlSko', 'le-hoan': 'llBnBlBBdo', 'doi-do': 'QennnQkonQ',
+  'nhu-nguyet': 'QQQlQnQQkQ', 'nguyen-hien': 'dddedndvvr', 'tran-quoc-toan': 'AllnnnAAAb', 'dien-hong': 'lnAnAnAAAA', 'tran-hung-dao': 'nAAAnBBBkB',
+  'le-loi': 'lnSbbnSknS', 'luong-the-vinh': 'dvvdorndod', 'hoang-sa': 'DnbDnlDbnD', 'quang-trung': 'TlTToTTTkd', 'kinh-thanh-hue': 'QknQQnoxbV',
+  'ham-nghi': 'lnCbCbnlbC', 'kim-dong': 'dlnCClnlbC', 'ba-dinh': 'blnVVVnkVV', 'dien-bien-phu': 'lVVVVlVVkV', 'mu-rom': 'bddvddldrd',
+  'thong-nhat': 'bbVVVVkkdV', 'so-gao': 'drddrdveor', 'xom-nho': 'dvvdvrdred', 'hom-nay': 'dVoVdVndVk',
 };
 
 /** Tiếng động khi mở trang, tính từ trang 0. Hai tiếng thì tiếng sau nối theo tiếng trước. */
@@ -64,13 +68,25 @@ const CANH: Record<string, TenNen> = {
 };
 const TRONG_NHA = new Set(['cung', 'phu', 'nha', 'dinh', 'thuycung', 'ham']);
 
+/** Chuyện viết sau thì mang sẵn dòng nhac: và tieng: trong tệp chuyện. */
+const nhacCua = (id: string) => NHAC[id] ?? chuyenDaTai(id)?.nhac ?? '';
+const tiengCua = (id: string, i: number) => (DONG[id] ?? chuyenDaTai(id)?.tieng)?.[i]?.split(' ') ?? [];
+
+/** Trang này có đang phát nhạc riêng hào hùng không. */
+export const hungTrang = (id: string, i: number) => /[A-Z]/.test(nhacCua(id)[i] ?? '');
+/** Nhạc riêng của chuyện, nếu có. */
+const RIENG = (id: string) => { const m = nhacCua(id).match(/[A-Z]/); return m ? BAN[m[0]] : null; };
+const TO = 1; // nhạc hào hùng vang hơn hẳn nhạc nền khác; lúc có lời kể thì tự nhỏ lại
+
 /** Đặt nhạc cho một trang rồi điểm vài tiếng động. `con` trả false khi người đọc đã sang trang khác. */
 export function nhacTrang(id: string, i: number, t: Trang, con: () => boolean) {
-  const sa = t.canh === 'sa', nen: TenNen | null = t.the.includes('mua') ? 'mua' : t.the.includes('dem') && t.canh !== 'tran' ? 'dem' : sa ? null : CANH[t.canh] ?? 'lang';
-  khongKhi(BAN[NHAC[id]?.[i] ?? 'n'], nen, 0.5, TRONG_NHA.has(t.canh) ? 0.18 : 0.42);
+  const sa = t.canh === 'sa', hung = hungTrang(id, i), nen: TenNen | null = t.the.includes('mua') ? 'mua' : t.the.includes('dem') && t.canh !== 'tran' ? 'dem' : sa ? null : CANH[t.canh] ?? 'lang';
+  khongKhi(BAN[nhacCua(id)[i] ?? 'n'], nen, hung ? TO : 0.52, TRONG_NHA.has(t.canh) ? 0.18 : hung ? 0.3 : 0.42);
   let tre = 0.45;
-  for (const s of DONG[id]?.[i]?.split(' ') ?? []) { void phatSau(LAM[s] ?? (s as Ten), { to: 0.55, tre }, con); tre += 1.1; }
+  for (const s of tiengCua(id, i)) { void phatSau(LAM[s] ?? (s as Ten), { to: hung ? 0.68 : 0.55, tre }, con); tre += 1.1; }
 }
-/** Nhạc của bìa sách và lúc trả lời câu hỏi. */
-export const nhacBia = (id: string) => khongKhi(BAN[NHAC[id]?.[0] ?? 'n'], 'lang', 0.42, 0.25);
-export const nhacDo = (id: string) => khongKhi(BAN[/[dv]/.test(NHAC[id]?.[0] ?? '') || /^(an-tiem|lang-lieu|mu-rom|xom-nho|hom-nay)$/.test(id) ? 'd' : 't'], null, 0.26);
+/** Nhạc của bìa sách: chuyện sử thì nghe ngay bản của thời đó. */
+export const nhacBia = (id: string) => { const r = RIENG(id); khongKhi(r ?? BAN[nhacCua(id)[0] ?? 'n'], 'lang', r ? 0.75 : 0.45, 0.2); };
+export const nhacDo = (id: string) => khongKhi(RIENG(id) ?? BAN[/[dv]/.test(nhacCua(id)[0] ?? '') || /^(an-tiem|lang-lieu|mu-rom|xom-nho|hom-nay)$/.test(id) ? 'd' : 't'], null, 0.26);
+/** Nghe xong chuyện: nhạc vang lên lần cuối. */
+export const nhacKet = (id: string) => khongKhi(RIENG(id) ?? 'dong-que', null, RIENG(id) ? TO : 0.5);

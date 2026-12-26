@@ -19,7 +19,7 @@ ty> Vinh ơi, ra bãi cỏ chơi bóng đi!
 @ ty -0.6 0.2 cuoi chay; vinh 0.5 0.1 vui chay; sen 1.35 -0.1 cuoi reo
 + rom 2.4 -0.8 0 0.8
 Ngày ấy làm gì có bóng da. Lũ trẻ hái quả bưởi non làm bóng, đá tới đá lui, cười vang cả bãi.
-sen> Sút đi! Sút đi!
+sen> Các cậu ơi, chuyền bóng cho tớ sút nào!
 ? Lũ trẻ lấy quả gì làm bóng? | Quả bưởi | Quả cam | Quả dưa hấu | Quả mít | Bưởi tròn, nhẹ, trẻ con hay lấy làm bóng.
 
 == dong am

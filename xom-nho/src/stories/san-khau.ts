@@ -1,6 +1,6 @@
 // Sân khấu 3D: một bộ vẽ duy nhất, mỗi trang dựng cảnh mới, máy quay tự canh theo diễn viên.
 import { Color, DirectionalLight, Fog, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
-import { createLoop } from '../engine/loop.ts';
+import { createLoop, netVe } from '../engine/loop.ts';
 import { clamp } from '../engine/util.ts';
 import { CANH } from './canh.ts';
 import { dungChung, ink } from './clay.ts';
@@ -13,11 +13,11 @@ import { Kit, type Cam } from './kit.ts';
 type Sky = [string, string];
 const GIO: Record<string, Sky> = { sang: ['#6fc4de', '#fdf0cc'], trua: ['#58b4de', '#e6f6ee'], chieu: ['#e8855a', '#ffdca0'], som: ['#efa39c', '#ffe6ba'], dem: ['#18264d', '#51639a'], am: ['#6d818d', '#bccad0'], vang: ['#f0b24f', '#fff0c0'] };
 const CAO: Record<string, number> = { ngua: 0.84, voi: 1.48, trau: 0.74, ho: 0.52, rong: 0.06, rua: 0.4, chim: 0.1, ca: 0.1 };
-const TIN: Partial<Record<string, Sky>> = { nha: ['#6b4a34', '#8a6040'], phu: ['#5a3020', '#7a4630'], cung: ['#4a1f18', '#6a2f22'], hang: ['#3a3632', '#57524c'], lop: ['#a98a58', '#d8c48c'], ham: ['#4a3422', '#6d4c30'], lo: ['#3a2a20', '#5f4230'], thuycung: ['#1f6f9a', '#6fc4d0'], troi: ['#6fb8e8', '#ffeed2'] };
+const TIN: Partial<Record<string, Sky>> = { nha: ['#6b4a34', '#8a6040'], phu: ['#5a3020', '#7a4630'], cung: ['#4a1f18', '#6a2f22'], hang: ['#3a3632', '#57524c'], lop: ['#a98a58', '#d8c48c'], ham: ['#4a3422', '#6d4c30'], xuong: ['#4a4038', '#6f6252'], hoinghi: ['#5a2f26', '#8a5a48'], phongthi: ['#6f8a88', '#b9d0cc'], nguc: ['#2f2c2a', '#4a4642'], diadao: ['#3a2216', '#5f3a26'], vutru: ['#0b1230', '#1c2a5a'], lo: ['#3a2a20', '#5f4230'], thuycung: ['#1f6f9a', '#6fc4d0'], troi: ['#6fb8e8', '#ffeed2'] };
 
 /** Gắn thêm đồ vào cảnh trước khi gom lưới; trả về khung nhìn nếu cần rộng hơn mức tự canh. */
 export type Them = (k: Kit, ai: DienVien[]) => { rong?: number; cao?: number; x?: number; y?: number; z?: number } | void;
-export interface SanKhau { mo(c: Chuyen, trang: number, sa?: (k: Kit) => Cam[], them?: Them): void; noi(id: string | null, net?: Net): void; /** Vị trí đầu người nói trên màn hình, tính từ góc trên trái khung. */ cho(id: string): [number, number] | null; stop(): void; chup(w: number, h: number): string; readonly tam: number; onFrame: () => void }
+export interface SanKhau { mo(c: Chuyen, trang: number, sa?: (k: Kit) => Cam[], them?: Them): void; noi(id: string | null, net?: Net): void; /** Có gì che kín cảnh thì ngừng vẽ cho máy đỡ nóng. */ nghi(on: boolean): void; /** Vị trí đầu người nói trên màn hình, tính từ góc trên trái khung. */ cho(id: string): [number, number] | null; stop(): void; chup(w: number, h: number): string; readonly tam: number; onFrame: () => void }
 
 export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,9 +27,9 @@ export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
   const sun = new DirectionalLight('#fff', 2), air = new HemisphereLight('#fff', '#ccc', 1.6);
   sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.025; scene.add(sun, air, sun.target); scene.fog = fog;
   let kit: Kit | null = null, ai: DienVien[] = [], sky: Sky = GIO.sang, beat = 0, dio = false;
-  let quality = Math.min(devicePixelRatio || 1, 2), base: Cam = [0, 9, 7, 0, 0.8, 0], now: Cam = [...base], turn = 0, tilt = 0, zoom = 1, t = 0, n = 0, idle = 0, who: DienVien | null = null, rong = 3, caoNhat = 1.2, dirty = true, W = 1, H = 1;
+  let base: Cam = [0, 9, 7, 0, 0.8, 0], now: Cam = [...base], turn = 0, tilt = 0, zoom = 1, t = 0, n = 0, idle = 0, who: DienVien | null = null, rong = 3, caoNhat = 1.2, dirty = true, W = 1, H = 1;
 
-  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; W = w; H = h; gl.setPixelRatio(quality); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; W = w; H = h; gl.setPixelRatio(netVe(w, h, 2.2e6)); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   const xa = (w: number, a: number) => { const tan = Math.tan((cam.fov * Math.PI) / 360); return Math.max(w / 2 / (tan * a), Math.max(1.95, caoNhat * 1.5) / 2 / tan); };
   const aim = (dt: number) => {
     const to = [...base] as Cam; if (!dio) { to[2] = xa(rong, cam.aspect); if (who) { to[3] += clamp(who.root.position.x - base[3], -1.2, 1.2) * 0.16; to[2] *= 0.965; } } else to[2] *= Math.max(1, 1.12 / cam.aspect);
@@ -41,7 +41,7 @@ export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
   };
   const tick = (dt: number) => { t += dt; idle += dt; if (!kit) return; for (const { o, f } of kit.ticks) f(o, t, beat, dt); for (const a of ai) a.tick(t, dt); };
   const draw = (dt: number) => { tick(dt); if (dirty || n++ % 3 === 0) { gl.shadowMap.needsUpdate = true; dirty = false; } aim(dt); gl.render(scene, cam); api.onFrame(); };
-  const loop = createLoop((dt) => draw(dt), () => { if (quality > 0.8) { quality = Math.max(0.8, quality - 0.4); size(); } });
+  const loop = createLoop((dt) => draw(dt), () => { if (netVe(W, H, 2.2e6) !== gl.getPixelRatio()) size(); });
 
   function mo(c: Chuyen, i: number, sa?: (k: Kit) => Cam[], them?: Them) {
     const g: Trang = c.trang[i], k = new Kit(), the = g.the, dem = the.includes('dem'); if (kit) { scene.remove(kit.root); kit.drop(); }
@@ -86,15 +86,15 @@ export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
   const wheel = (e: WheelEvent) => { e.preventDefault(); zoom = clamp(zoom * (1 + e.deltaY * 0.001), 0.5, 1.5); };
   canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move); canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('wheel', wheel, { passive: false });
 
-  let seen = true;
-  const wake = () => { if (seen && !document.hidden && !still) loop.start(); else loop.stop(); };
+  let seen = true, che = false;
+  const wake = () => { if (seen && !che && !document.hidden && !still) loop.start(); else loop.stop(); };
   const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }); if (!still) io.observe(canvas);
   const ro = new ResizeObserver(() => { size(); if (!loop.running && kit) draw(0); }); ro.observe(canvas);
   document.addEventListener('visibilitychange', wake); size(); wake();
 
   const api: SanKhau = {
     onFrame() { /* trang chuyện gắn bong bóng lời thoại vào đây */ },
-    mo, noi(id, net) { for (const a of ai) { a.noi = a.id === id; if (a.noi && net) a.net = net; } who = ai.find((a) => a.id === id) ?? null; },
+    mo, noi(id, net) { for (const a of ai) { a.noi = a.id === id; if (a.noi && net) a.net = net; } who = ai.find((a) => a.id === id) ?? null; }, nghi(on) { che = on; wake(); },
     cho(id) { const a = ai.find((x) => x.id === id); if (!a) return null; p.copy(a.dau).project(cam); return [((p.x + 1) / 2) * W, ((1 - p.y) / 2) * H]; },
     stop() { loop.stop(); io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', wake); kit?.drop(); sun.dispose(); for (const x of dungChung) x.dispose(); gl.dispose(); gl.forceContextLoss(); },
     chup(w, h) {

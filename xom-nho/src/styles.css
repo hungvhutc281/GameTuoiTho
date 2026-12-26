@@ -7,16 +7,28 @@
   --trang: #fffdf6;
   --bien: 400 1rem/1 Bungee, "Be Vietnam Pro", sans-serif;
   color-scheme: light;
+  --hat: 0px;          /* bề ngang khung bài hát khi nó nằm bên phải */
+  --le: 18px;          /* lề hai bên trang; màn hình rộng thì tự nới */
 }
 * { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; }
+/* Trang đứng yên một chỗ: thanh địa chỉ không co giãn, chạm nhanh hai lần không phóng to */
+html, body { position: fixed; inset: 0; width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
 body {
   background: #17423d; color: var(--ink);
   font: 500 1rem/1.55 "Be Vietnam Pro", system-ui, sans-serif;
   -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 }
-#app { height: 100vh; height: 100dvh; max-width: 480px; margin: 0 auto; background: var(--voi-nhat); overflow: hidden; }
+#app { height: 100%; margin: 0 auto; background: var(--voi-nhat); overflow: hidden; }
 .view { height: 100%; }
+/* Màn mở cổng, xem mo-cong.ts. Nối liền với màn chờ trong index.html nên trông như một */
+.mo-cua.cong { position: fixed; inset: 0; z-index: 9; width: 100%; padding: 0; border: 0; cursor: pointer; touch-action: none; transition: opacity .35s; }
+.cong b { font: var(--bien); font-size: 2.1rem; }
+.cong .btn { margin-top: 10px; }
+.cong.mo { opacity: 0; }
+/* Mạng chậm thì báo đang mở; mở nhanh thì không kịp hiện nên không nháy */
+.view:empty { display: grid; place-items: center; }
+.view:empty::after { content: 'Chờ chút nhé…'; font-weight: 700; font-size: 1.1rem; animation: cho .3s .35s both; }
+@keyframes cho { from { opacity: 0; } }
 h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 a { color: var(--ve); }
@@ -44,9 +56,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Trang nội dung */
-.page { height: 100%; overflow-y: auto; padding: 0 18px max(32px, env(safe-area-inset-bottom)); }
+.page { height: 100%; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 0 var(--le) max(32px, env(safe-area-inset-bottom)); }
 .page canvas { display: block; }
-.topbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 13px; margin: 0 -18px 16px; padding: max(12px, env(safe-area-inset-top)) 18px 12px; background: var(--ve); color: #fff; border-bottom: 3px solid var(--ink); }
+.topbar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 13px; margin: 0 calc(var(--le) * -1) 16px; padding: max(12px, env(safe-area-inset-top)) var(--le) 12px; background: var(--ve); color: #fff; border-bottom: 3px solid var(--ink); }
 .nut-tieng { margin-left: auto; }
 .gate .nut-tieng, .banner .nut-tieng { position: absolute; right: 12px; top: max(10px, env(safe-area-inset-top)); }
 .topbar h1 { font: var(--bien); font-size: 1.15rem; line-height: 1.25; }
@@ -58,13 +70,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pips .on { background: var(--muc); opacity: 1; }
 
 /* Trang đầu */
-.gate { position: relative; margin: 0 -18px; }
+.gate { position: relative; margin: 0 calc(var(--le) * -1) 14px; }
+.nut-man { position: absolute; left: 12px; top: max(10px, env(safe-area-inset-top)); }
 .gate canvas { width: 100%; height: clamp(150px, 25vh, 215px); border-bottom: 3px solid var(--ink); }
 .gate div { position: absolute; inset: 26.5% 0 auto; text-align: center; }
 .gate h1 { font: var(--bien); font-size: clamp(1.7rem, min(9.6vw, 5.2vh), 2.5rem); color: var(--son); }
 .gate p { margin-top: 2px; font-size: .88rem; font-weight: 700; }
-.mucs { display: flex; justify-content: space-between; gap: 6px; margin: 12px 0; }
-.mucs span, .book span { padding: 4px 9px; font-size: .84rem; font-weight: 700; line-height: 1.4; white-space: nowrap; background: var(--muc); border-radius: 99px; }
+/* Bong bóng "Ủng hộ tôi" nằm góc phải cổng làng, xem ung-ho.ts */
+.bong-bong { position: absolute; right: 8px; bottom: 17px; max-width: 5.4em; padding: 5px 8px 6px; font-size: .8rem; font-weight: 700; line-height: 1.15; text-align: center; background: var(--trang); border: 2.5px solid var(--ink); border-radius: 14px; transition: transform .08s; }
+.bong-bong::before { content: ''; position: absolute; inset: -9px; }
+.bong-bong::after { content: ''; position: absolute; right: 13px; bottom: -8px; width: 11px; height: 11px; background: inherit; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: skewX(18deg) rotate(45deg); }
+.bong-bong:active { transform: scale(.94); }
+/* Mã QR to bằng hai phần ba cạnh ngắn của màn hình, nằm chính giữa */
+.ung-ho { --qr: min(66.7vw, 66.7dvh); width: max-content; max-width: none; max-height: none; padding: 0; color: var(--ink); background: none; border: 0; overflow: visible; }
+.ung-ho::backdrop { background: rgba(35, 18, 10, .55); }
+.ung-ho .panel { position: relative; width: auto; max-width: none; padding: 16px 16px 13px; }
+.ung-ho img { display: block; width: var(--qr); height: var(--qr); border: 2.5px solid var(--ink); border-radius: 10px; }
+.ung-ho p { width: var(--qr); margin-top: 10px; font-size: clamp(1rem, calc(var(--qr) * .05), 1.6rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.ung-ho .round { position: absolute; right: -17px; top: -17px; }
+.book span { padding: 4px 9px; font-size: .84rem; font-weight: 700; line-height: 1.4; white-space: nowrap; background: var(--muc); border-radius: 99px; }
 .khus, .mons { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .khu, .mon { display: flex; flex-direction: column; height: 100%; overflow: hidden; padding-bottom: 10px; color: var(--ink); text-decoration: none; line-height: 1.3; background: var(--trang); border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); transition: transform .08s, box-shadow .08s; }
 .khu:active, .mon:active, .tinrow:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
@@ -79,10 +103,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tinrow small { font-size: .88rem; }
 
 /* Trang của một thể loại */
-.banner { position: relative; margin: 0 -18px 14px; }
+.banner { position: relative; margin: 0 calc(var(--le) * -1) 14px; }
 .banner canvas { width: 100%; height: clamp(150px, 27vh, 230px); }
 .banner .round:not(.nut-tieng) { position: absolute; left: 12px; top: max(10px, env(safe-area-inset-top)); }
-.banner div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 11px 18px 9px; color: #fff; background: var(--ve); border-block: 3px solid var(--ink); }
+.banner div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 11px var(--le) 9px; color: #fff; background: var(--ve); border-block: 3px solid var(--ink); }
 .banner p { white-space: nowrap; }
 .banner h1 { font: var(--bien); font-size: 1.28rem; line-height: 1.25; color: var(--voi); }
 .mon canvas { width: 100%; aspect-ratio: 172 / 100; border-bottom: 2.5px solid var(--ink); }
@@ -119,7 +143,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Làm đồ chơi */
 .craft .topbar { margin-bottom: 0; }
-.toy { width: calc(100% + 36px); height: clamp(170px, 30vh, 250px); margin: 0 -18px; border-bottom: 3px solid var(--ink); }
+.toy { width: calc(100% + var(--le) * 2); height: clamp(170px, 30vh, 250px); margin: 0 calc(var(--le) * -1); border-bottom: 3px solid var(--ink); }
 .strip { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 7px; margin: 12px 0 14px; }
 .strip canvas { width: 100%; aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 9px; }
 .under { margin: 13px 0 0; text-align: center; font-size: .94rem; }
@@ -167,7 +191,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .bien { display: grid; gap: 8px; margin-bottom: 18px; }
 .bien li { padding: 10px 14px; line-height: 1.45; background: var(--trang); border: 2px dashed var(--ink); border-radius: 12px; }
 .need + .btn, .under + .btn { margin-block: 14px; }
-.ke-do { display: flex; gap: 10px; margin: 0 -18px 18px; padding: 4px 18px 8px; overflow-x: auto; }
+.ke-do { display: flex; gap: 10px; margin: 0 calc(var(--le) * -1) 18px; padding: 4px var(--le) 8px; overflow-x: auto; }
 .ke-do img { display: block; width: 110px; height: 110px; object-fit: cover; border: 2.5px solid var(--ink); border-radius: 13px; }
 
 /* Kể chuyện: sa bàn ở trên, lời kể ở dưới */
@@ -186,7 +210,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .told h1 { margin: 1px 0 7px; font: var(--bien); font-size: 1.35rem; line-height: 1.3; }
 .ended .sheet { max-height: 76%; }
 .cover .told, .told.end { height: auto; margin-bottom: 13px; }
-.cover .btn + .btn, .told.end ~ .pair { margin-top: 12px; }
+.cover .btn + .pair, .told.end ~ .pair, .nut-hat { margin-top: 12px; }
+.cover .pair { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+.cover .pair .btn { padding-inline: 6px; }
+.nut-hat { font-size: .98rem; line-height: 1.3; }
+.nut-hat i { font-style: normal; color: var(--son); }
+/* Trình phát bài hát trên YouTube */
+.hat { width: min(100vw - 20px, 860px, (100dvh - 130px) * 16 / 9); max-width: none; max-height: none; padding: 0; overflow: hidden; color: var(--ink); background: var(--giay, #fff6e0); border: 3px solid var(--ink); border-radius: 18px; }
+.hat::backdrop { background: rgba(35, 18, 10, .78); }
+.hat-khung { position: relative; min-height: 200px; aspect-ratio: 16 / 9; background: #000; }
+.hat-khung iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; outline: 0; }
+.hat-duoi { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 14px; }
+.hat-duoi p { line-height: 1.35; }
+.hat-duoi small { display: block; font-size: .86rem; }
+.hat-duoi .btn { flex: none; width: auto; padding: 10px 18px; font-size: 1rem; }
 .src { margin-top: 9px; font-size: .84rem; }
 .bar { display: grid; grid-auto-flow: column; gap: 4px; padding: 9px 0 11px; }
 .bar i { height: 9px; background: var(--trang); border: 2px solid var(--ink); border-radius: 5px; }
@@ -270,6 +307,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pick { padding: 10px 18px 11px; line-height: 1.3; background: var(--muc, var(--trang)); }
 .won { font-style: normal; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pick small { text-wrap: balance; }
 .pick small { display: block; font-size: .88rem; font-weight: 500; }
 /* Chọn kiểu chơi và số người */
 .panel.yen { animation: none; }
@@ -368,6 +406,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @media (max-width: 420px) { .hud { gap: 6px; } .tally { gap: 4px; padding-inline: 9px; } .tally span { font-size: .74rem; } }
 @media (max-width: 359px) {
   .gate p { font-size: .74rem; }
+  .bong-bong { right: 4px; padding-inline: 5px; font-size: .72rem; }
   .banner div h1 { font-size: 1.08rem; }
   .pick small, .co-kieu .pick small { font-size: .8rem; }
   .may button { font-size: .84rem; }
@@ -424,22 +463,137 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .answers.long button { min-height: 42px; padding: 5px 10px; font-size: .94rem; }
   .quiz .sheet { padding-top: 10px; }
 }
-/* Trò 9x, 2k trên máy tính thì mở rộng ra cho thấy cả con đường */
-@media (min-width: 900px) and (min-height: 560px) { #app:has([data-tho]) { max-width: min(100vw, 178vh); } }
-/* Xoay ngang: đố vui và sa bàn chia đôi màn hình, trò chơi thì nhờ xoay dọc */
-@media (max-height: 479px) {
-  #app:has(.quiz, .tale, .ban) { max-width: none; }
+/* ---- Mọi cỡ màn hình ----
+   Dọc: hình trên, chữ dưới. Ngang từ 640px (điện thoại xoay ngang, máy tính bảng, máy tính): hình trái, chữ phải.
+   Trang danh sách thì nới lề và thêm cột. Trò chơi phủ kín màn hình, chỉ chừa hai bên khi màn quá dài. */
+@media (min-width: 700px) {
+  :root { --le: max(26px, calc((100vw - var(--hat) - 1120px) / 2)); }
+  .page.craft, .page:has(.keeps) { --le: max(26px, calc((100vw - var(--hat) - 760px) / 2)); }
+  .gate canvas { height: clamp(190px, 34vh, 340px); }
+  .gate h1 { font-size: clamp(2.2rem, min(6vw, 7.4vh), 4rem); }
+  .gate p { font-size: 1.05rem; }
+  .gate { margin-bottom: 20px; }
+  .bong-bong { right: 2.2vw; bottom: 22px; max-width: none; padding: 8px 14px 9px; font-size: 1rem; }
+  .khus { grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .khu, .khu.rong { grid-column: span 2; }
+  .khu:nth-child(-n + 2) { grid-column: span 3; }
+  .khu canvas { height: clamp(130px, 21vh, 210px); }
+  .khu b { padding: 12px 14px 0; font-size: 1.15rem; }
+  .khu small { padding: 2px 14px 2px; font-size: .95rem; }
+  .mons { grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 16px; }
+  .banner canvas { height: clamp(190px, 32vh, 340px); }
+  .lead { font-size: 1.06rem; }
+  .timeline { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; padding-left: 0; }
+  .timeline::before, .timeline li::before { display: none; }
+  .timeline .row { height: 100%; }
+  .keeps { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .toy { height: clamp(220px, 38vh, 360px); }
+}
+@media (min-width: 700px) and (min-height: 620px) {
+  .panel { max-width: 440px; }
+  .tale .sheet, .quiz .sheet, .khay { padding-inline: max(26px, calc((100% - 640px) / 2)); }
+  .ke { font-size: 1.24rem; }
+  .da { font-size: 1.06rem; }
+  .say { max-width: min(60%, 430px); font-size: 1.2rem; }
+  .told { height: 190px; }
+}
+@media (hover: hover) { .khu:hover, .mon:hover, .tinrow:hover { transform: translateY(-3px); box-shadow: 0 7px 0 var(--ink); } .row:hover { background: #fff6d8; } }
+/* Màn hình siêu rộng: trò chơi không kéo dài quá, kẻo hai bên trống */
+#app:has(.stage) { max-width: 230vh; }
+@media (min-height: 620px) { #app:has(.stage) { max-width: 185vh; } }
+@media (min-width: 640px) and (min-aspect-ratio: 1/1) {
   .ban { flex-flow: row wrap; }
   .ban-top { flex: 1 0 100%; }
-  .ban .mat { flex: 1 1 54%; height: calc(100% - 66px); }
-  .khay { flex: 1 1 40%; min-width: 0; overflow-y: auto; }
+  .ban .mat { flex: 1 1 60%; height: calc(100% - 66px); border-right: 3px solid var(--ink); border-bottom: 0; }
+  .khay { flex: 1 1 36%; min-width: 0; overflow-y: auto; padding-inline: 18px; }
   .quiz, .tale { flex-direction: row; flex-wrap: wrap; }
-  .quiz .scene, .diorama { flex: 1 1 46%; height: 100%; }
+  .quiz .scene, .diorama { flex: 1 1 58%; height: 100%; border-right: 3px solid var(--ink); border-bottom: 0; }
   .quiz .clock { position: absolute; z-index: 1; inset: auto 0 0; }
-  .quiz .sheet, .tale .sheet { flex: 1 1 46%; height: 100%; max-height: none; overflow-y: auto; }
-  .told { flex: 1; height: auto; }
-  .stage::after {
-    content: 'Xoay dọc máy để chơi nhé!'; position: absolute; inset: 0; z-index: 3; display: grid; place-items: center;
-    font-weight: 700; font-size: 1.2rem; background: var(--voi);
-  }
+  .quiz .sheet, .tale .sheet { flex: 1 1 38%; min-width: 0; height: 100%; max-height: none; overflow-y: auto; padding-inline: 22px max(22px, env(safe-area-inset-right)); }
+  .quiz .sheet { display: flex; flex-direction: column; justify-content: center; }
+  .tale .sheet { padding-top: 20px; }
+  .told { flex: 1; height: auto; min-height: 0; }
+  .cover .sheet, .ended .sheet { justify-content: center; max-height: none; }
+  .cover .told, .told.end { flex: 0 1 auto; margin-bottom: 20px; }
 }
+/* Màn hình lớn: phóng cả chữ lẫn bảng cho vừa mắt khi ngồi xa */
+@media (min-width: 1500px) and (min-height: 800px) {
+  :root { font-size: 20px; --le: max(26px, calc((100vw - var(--hat) - 1400px) / 2)); }
+  .page.craft, .page:has(.keeps) { --le: max(26px, calc((100vw - var(--hat) - 960px) / 2)); }
+  .panel { max-width: 540px; }
+  .am-luong { width: 480px; }
+  .round { width: 56px; height: 56px; }
+  .timeline { grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); }
+  .row img { width: 140px; }
+}
+/* Máy tính, máy tính bảng nằm ngang: chữ to theo màn, nằm giữa cột cho đỡ trống */
+@media (min-width: 1000px) and (min-height: 620px) and (min-aspect-ratio: 1/1) {
+  .tale .sheet, .quiz .sheet { padding-inline: clamp(24px, 2.6vw, 56px); padding-bottom: 26px; }
+  .told { display: flex; flex-direction: column; justify-content: safe center; }
+  .cover .told, .told.end { justify-content: flex-start; }
+  .ke { font-size: clamp(1.3rem, 1.7vw, 2rem); }
+  .da { font-size: clamp(1.1rem, 1.3vw, 1.5rem); }
+  .told h1 { font-size: clamp(1.6rem, 2.2vw, 2.6rem); }
+  .cover .told p, .told.end p { font-size: clamp(1rem, 1.15vw, 1.3rem); }
+  .say { font-size: clamp(1.2rem, 1.35vw, 1.6rem); max-width: min(56%, 560px); }
+  .asked { font-size: clamp(1.3rem, 1.6vw, 1.9rem); }
+  .answers button { min-height: 74px; font-size: clamp(1.25rem, 1.5vw, 1.8rem); }
+  .answers.long button { min-height: 60px; font-size: clamp(1.05rem, 1.2vw, 1.4rem); }
+}
+/* Điện thoại xoay ngang: hàng trên cùng chứa luôn lời nhắc, bảng chọn mức xếp hai cột */
+@media (max-height: 479px) and (min-aspect-ratio: 1/1) {
+  .hud { inset-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+  .prompt { top: max(12px, env(safe-area-inset-top)); max-width: 42%; padding: 8px 15px; font-size: .94rem; }
+  .choosing :is(.bang, .tally, .lives) { visibility: hidden; }
+  .over { padding: 12px 64px; }
+  .panel { max-width: 560px; }
+  .panel .cac-muc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+  .panel h3 { margin-bottom: 8px; }
+  /* Trò có nhiều kiểu: bên trái chọn kiểu và số người, bên phải chọn mức */
+  .panel.co-kieu { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-auto-rows: auto; column-gap: 14px; align-content: start; max-width: min(100vw - var(--hat) - 126px, 760px); padding: 10px 14px 4px; }
+  .co-kieu > h3 { grid-column: 1 / -1; margin-bottom: 5px; font-size: 1.15rem; }
+  .co-kieu > * { grid-column: 1; min-width: 0; }
+  .co-kieu > .cac-muc { grid-column: 2; grid-row: 2 / span 9; grid-template-columns: 1fr; align-content: space-between; }
+  .co-kieu .cac-muc .btn { padding: 6px 8px 7px; margin-bottom: 8px; }
+  .co-kieu > .pair .btn { padding-block: 7px; }
+  .co-kieu .kieu canvas { height: clamp(22px, 9vh, 36px); margin-bottom: 3px; }
+  .co-kieu .kieu button { padding-bottom: 4px; font-size: clamp(.6rem, 1.55vw, .84rem); }
+  .co-kieu .may button { padding-block: 5px; font-size: clamp(.66rem, 1.7vw, .92rem); }
+  .co-kieu .kieu-loi { min-height: 2.8em; margin: 5px 0 6px; font-size: .8rem; }
+  .over:has(.co-kieu) { padding-block: 6px; }
+  .chi-hinh canvas { height: clamp(76px, 25vh, 128px); }
+  .panel.chi { padding-block: 8px 0; }
+  .gate canvas { height: 44vh; }
+  .banner canvas { height: 38vh; }
+  .khus { grid-template-columns: repeat(3, 1fr); }
+  .khu, .khu.rong, .khu:nth-child(-n + 2) { grid-column: auto; }
+  .khu canvas { height: 92px; }
+  .khu b { font-size: 1rem; }
+  .tale .sheet { padding-top: 10px; }
+}
+
+/* Khung bài hát của YouTube, xem khung-hat.ts: dọc máy thì nằm trên cùng, ngang máy thì nằm bên phải, trang thu lại nhường chỗ.
+   YouTube đòi hình luôn nhìn thấy được và không nhỏ hơn 200 x 200. */
+.khung-hat { position: fixed; inset: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 12px; height: calc(212px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 6px 0; background: #17423d; color: #fff; border-bottom: 3px solid var(--ink); }
+.khung-hat[hidden] { display: none; }
+.co-hat { padding-top: calc(212px + env(safe-area-inset-top)); }
+.hat-man { flex: 0 1 356px; min-width: 200px; height: 200px; overflow: hidden; background: #000; border: 0 solid var(--ink); border-radius: 10px; }
+.hat-man iframe { display: block; width: 100%; height: 100%; border: 0; }
+.hat-chu { display: none; min-width: 0; line-height: 1.3; }
+.hat-chu small { display: block; margin-top: 4px; font-size: .9rem; opacity: .85; }
+.hat-chu .hat-cho { visibility: hidden; font-weight: 700; color: #ffd873; opacity: 1; }
+.cho-cham .hat-cho { visibility: visible; }
+.khung-hat .round { flex: none; color: var(--ink); }
+.co-hat .nut-hat-mon { display: none; }
+.panel > .nut-hat-mon { margin: 0 0 12px; }
+.co-hat .choosing :is(.bang, .tally, .lives) { visibility: hidden; }
+@media (min-width: 560px) { .hat-chu { display: block; max-width: 240px; } }
+@media (orientation: landscape) {
+  :root:has(.co-hat) { --hat: clamp(212px, 100vw - 150vh, 360px); }
+  .khung-hat { inset: 0 0 0 auto; flex-direction: column; width: var(--hat); height: auto; padding: 8px max(6px, env(safe-area-inset-right)) 8px 6px; border-bottom: 0; border-left: 3px solid var(--ink); text-align: center; }
+  .co-hat { padding: 0 var(--hat) 0 0; }
+  .hat-man { flex: none; width: 100%; height: auto; min-height: 200px; aspect-ratio: 16 / 9; }
+  .hat-chu { display: block; }
+}
+@media (orientation: landscape) and (min-width: 1000px) { :root:has(.co-hat) { --hat: clamp(260px, 100vw - 140vh, 380px); } }
+@media print { .khung-hat { display: none; } .co-hat { padding: 0; } }

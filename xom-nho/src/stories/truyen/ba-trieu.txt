@@ -60,7 +60,7 @@ Ra trận, bà mặc áo giáp vàng, chít khăn, cài trâm, cưỡi voi trắ
 @ giac 0.75 0.1 lo che; lon -0.75 0 quyet danh cuoi:voi mau:#e6e2dc q:40
 * giac 5 1.4 -1.5 2.8 180
 Quân Ngô nhiều phen thua trận. Lính giặc truyền nhau rằng cầm giáo đánh hổ còn dễ, đối mặt với bà mới khó.
-giac> Bà ấy tới rồi! Lui mau, lui mau!
+giac> Bà Triệu tới kìa! Mau rút lui thôi!
 ? Quân Ngô cảm thấy thế nào trước Bà Triệu? | Rất sợ | Coi thường | Vui mừng | Buồn ngủ | Chúng nói cầm giáo đánh hổ dễ, đối mặt với bà mới khó.
 
 == dinhnui chieu

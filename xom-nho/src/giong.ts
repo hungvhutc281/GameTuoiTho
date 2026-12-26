@@ -11,6 +11,9 @@ const tepGiong = (chu: string) => `./am/giong/${maGiong(chu)}.mp3?v=${BAN_GIONG}
 /** Câu này đã thu chưa. Danh sách chưa tải xong thì coi như chưa. */
 export const coGiong = (chu: string) => { void taiDanhSach(); return !!co?.has(maGiong(chu)); };
 
+/** Tải sẵn một câu sắp đọc. */
+export const sanDoc = (chu: string) => void taiDanhSach().then(() => { if (coGiong(chu)) taiTruoc(tepGiong(chu)); });
+
 let phien = 0, hen = 0, dangTat: (() => void) | null = null;
 /** Ngừng câu đang đọc và mọi câu đang chờ. */
 export function thoiDoc() { phien++; clearTimeout(hen); dangTat?.(); dangTat = null; }
@@ -35,6 +38,3 @@ export function doc(chu: string | readonly string[], k: KieuDoc = {}) {
     hen = window.setTimeout(() => toi(0), (k.tre ?? 0) * 1000);
   }));
 }
-
-/** Giọng Việt có sẵn trên máy, trang chuyện còn dùng. */
-export const giong = () => ('speechSynthesis' in window ? speechSynthesis.getVoices().find((v) => /^vi/i.test(v.lang)) : undefined);

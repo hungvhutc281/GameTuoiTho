@@ -5,11 +5,13 @@ import '@fontsource/be-vietnam-pro/latin-500.css';
 import '@fontsource/be-vietnam-pro/vietnamese-700.css';
 import '@fontsource/be-vietnam-pro/latin-700.css';
 import './styles.css';
+import './man-hinh.ts';
 import { khiTrang } from './am/phoi.ts';
 import { can, nhuongLoi, sfx } from './audio.ts';
 import { KHU, PARTS, monOf, type Part } from './content.ts';
 import { home } from './pages/home.ts';
 import { veNutAm } from './am-luong.ts';
+import { moCong } from './mo-cong.ts';
 
 type Cleanup = void | (() => void);
 type Page = (root: HTMLElement) => Cleanup | Promise<Cleanup>;
@@ -102,6 +104,15 @@ addEventListener('hashchange', () => void show());
 addEventListener('click', (e) => { if ((e.target as Element).closest?.('a[href^="#"]')) sfx.tap(); }, true);
 // Chữ trên canvas cần phông sẵn sàng; chờ tối đa 1,2 giây rồi vẫn chạy.
 const fonts = Promise.all([document.fonts.load('400 20px Bungee', 'Đ'), document.fonts.load('700 16px "Be Vietnam Pro"', 'Đ')]);
-void Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).catch(() => {}).then(show);
-// Trang đầu hiện xong mới tải tiếng, để không giành mạng với chữ và hình.
-if (!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData) setTimeout(() => void can('chung'), 2500);
+// Cùng lúc đó thử phát tiếng, để trang đầu hiện ra là đã có nhạc.
+void Promise.all([Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).catch(() => {}), moCong()]).then(show);
+// Trang đầu hiện xong mới tải tiếng và phần mã hay dùng, để không giành mạng với chữ và hình.
+const tietKiem = !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+if (!tietKiem) setTimeout(() => { void can('chung'); void import('./pages/lists.ts').catch(() => {}); }, 2500);
+// Ngón tay vừa đặt xuống thẻ nào thì tải trước mã của trang đó, tới lúc nhấc lên là mở được ngay.
+const nong = new Set<string>();
+addEventListener('pointerdown', (e) => {
+  const a = (e.target as Element).closest?.('a[href^="#/"]')?.getAttribute('href')?.split('/'); if (!a || nong.has(a.join())) return; nong.add(a.join());
+  const [, part, id] = a, tai = part === 'chuyen' ? [() => import('./pages/story.ts'), () => import('./stories/san-khau.ts'), () => import('./stories/scenes.ts')] : part === 'choi' || part === 'tho' ? [GAMES[id]] : part === 'lam' ? [() => import('./pages/craft.ts')] : part === 'toan' ? [() => import('./math/index.ts')] : [() => import('./pages/lists.ts')];
+  for (const f of tai) void f?.().catch(() => { /* tải lại khi mở trang */ });
+}, { capture: true, passive: true });

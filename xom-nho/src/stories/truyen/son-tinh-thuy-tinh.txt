@@ -70,7 +70,7 @@ dan> Mau lên đồi cao, cháu!
 + da -1.5 0.3 0 1.1; da 1.7 0.4 40 0.9; tuong-dat 0 -1.2
 Sơn Tinh không hề nao núng. Nước dâng cao bao nhiêu, chàng cho đồi núi cao lên bấy nhiêu, cùng dân đắp lũy ngăn dòng nước.
 son> Nước lên một thước, núi lên một trượng!
-dan> Cả làng cùng đắp đê nào!
+dan> Bà con ơi, cả làng mình cùng đắp đê nào!
 ? Khi nước dâng, Sơn Tinh làm gì? | Nâng đồi núi cao lên, đắp lũy ngăn nước | Lên thuyền bỏ đi | Xin hàng | Uống cạn nước | Nước cao bao nhiêu, núi cao bấy nhiêu.
 
 == dong chieu
