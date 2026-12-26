@@ -1,0 +1,87 @@
+loai: Đời sống
+nguon: Wikipedia tiếng Việt: Nguyễn Ngọc Ký | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Ng%E1%BB%8Dc_K%C3%BD
+luu: Thầy Nguyễn Ngọc Ký, cô giáo Cương và chuyện tập viết bằng chân là có thật, từng được kể trong sách Tiếng Việt lớp 4. Bạn Tý là nhân vật thêm vào; lời nói được viết lại cho bé dễ hiểu.
+nhac: dbdbnvtvtd
+hat: anf2tZOCAHo | Bụi phấn | Kênh Thiếu Nhi
+tieng: 0 chimhot; 1 chai; 2 buoc; 3 but; 4 dut; 5 cuoi; 6 votay; 7 but; 8 trong; 9 votay
+vai ky = Ký | be ao:#5a9ad8 quan:#33475c
+vai kylon = Thầy Ký | ao:#e8e4d8 quan:#33475c toc:ngan
+vai co = Cô giáo Cương | nu tre ao:#d8c8e0 quan:#26222a
+vai me = Mẹ Ký | nu ao:#7a5a48 quan:#26222a mu:van
+vai ty = Bạn Tý | be ao:#d85a3a quan:#33302f
+
+== lang som
+@ ky 0 0.1 vui; me 0.95 0 vui
++ ga 1.8 0.3; rom -1.9 -0.8; ga -1.6 0.4
+Ở một làng quê Hải Hậu, tỉnh Nam Định, có cậu bé tên Ký. Cậu nhanh nhẹn, thích chạy theo đàn gà và leo lên đống rơm sau nhà.
+ky> Mẹ ơi, con bắt được cả con gà trống này!
+? Quê của Ký ở tỉnh nào? | Nam Định | Lào Cai | Cà Mau | Kon Tum | Ký sinh năm 1947.
+
+== nha am
+@ me 0 0 khoc; ky 0.9 0.3 buon
++ giuong 1.7 -1; den-dau -1.6 0.3
+Năm lên bốn, Ký bị một trận ốm nặng. Khỏi bệnh rồi, hai cánh tay cứ buông thõng, không nhấc lên được nữa. Mẹ thương con, đêm nào cũng khóc.
+ky> Tay con ngủ quên rồi hả mẹ?
+? Chuyện gì xảy ra sau trận ốm? | Hai tay Ký không cử động được | Ký cao vọt lên | Ký biết bay | Ký quên tên | Ngày ấy chưa có vắc-xin bại liệt như bây giờ.
+
+== lop
+@ ky -0.9 0.3 nghi; co 0.6 0 ngac
++ sach 1.8 0.3
+* hoc-tro 5 0.2 -1.5 4
+Thấy các bạn đi học, Ký thèm lắm. Cậu đứng nép ngoài cửa lớp, nghe cô giảng bài. Cô Cương dịu dàng bước ra.
+ky> Thưa cô, cô cho em vào học với ạ!
+? Ký xin cô giáo điều gì? | Cho vào học | Cho kẹo | Cho về nhà | Cho đi chơi | Cô nhìn đôi tay em mà lòng rất thương.
+
+== san chieu
+@ ky 0 0.1 quyet ngoi; co 1.1 0 ngac
++ sach -1.8 0.2
+Cô thương Ký nhưng còn ngại, đành khuyên em về. Mấy hôm sau cô ghé thăm, thấy Ký ngồi giữa sân, kẹp mẩu gạch vào ngón chân, hí hoáy vẽ chữ.
+co> Trời ơi, em viết bằng chân ư? Mai em tới lớp nhé!
+? Ký tập viết bằng gì? | Bằng ngón chân | Bằng miệng | Bằng khuỷu tay | Bằng cành cây dài | Không có tay thì cậu nghĩ ra cách khác.
+
+== lop
+@ ky 0 0.1 buon ngoi; ty 0.95 0.2 lo
++ sach -1.7 0.3
+* hoc-tro 4 0 -1.5 3.8
+Tập viết bằng chân khó vô cùng. Bút tuột, giấy rách, mực lem nhem. Có hôm bàn chân co quắp, đau điếng. Ký giận quá, đá văng cả bút.
+ky> Thôi, em không học nữa đâu!
+? Tập viết bằng chân khó thế nào? | Bút tuột, chân đau và co cứng | Rất dễ | Chỉ hơi buồn ngủ | Không khó gì | Ai tập điều khó cũng có lúc muốn bỏ cuộc.
+
+== lop chieu
+@ co 0.5 0 vui om; ky -0.5 0.2 nghi ngoi; ty -1.4 0.2 vui gio
++ sach 1.8 0.3
+Cô Cương ngồi xuống xoa bàn chân cho Ký. Bạn Tý nhặt bút, thổi sạch bụi rồi đưa lại cho bạn. Ký quệt nước mắt, kẹp bút vào ngón chân.
+ty> Cậu viết đi, tớ giữ giấy cho khỏi chạy!
+? Ai đã giúp Ký khỏi nản lòng? | Cô giáo và bạn bè | Ông bụt | Người máy | Con mèo | Một lời động viên có thể giúp ta đứng dậy.
+
+== lop sang
+@ ky 0 0.1 cuoi ngoi; co 1.1 0 cuoi; ty -0.95 0.2 cuoi reo
++ hoa-sen 1.8 0.4
+* hoc-tro 5 0 -1.5 4
+Ngày này qua tháng khác, chữ Ký thẳng dần, đều dần, rồi đẹp như chữ các bạn. Có bài được hẳn điểm mười!
+ty> Chữ chân của cậu còn đẹp hơn chữ tay của tớ!
+? Vì sao chữ của Ký ngày càng đẹp? | Vì cậu kiên trì luyện tập | Vì có bút thần | Vì nhờ bạn viết hộ | Vì dùng máy in | Có công mài sắt, có ngày nên kim.
+
+== hoinghi
+@ ky 0 0.1 cuoi; co 0.95 0 khoc
++ huy-chuong -1.6 0.4; co-sao 1.9 -0.8; hoa-sen -1.9 0
+* hoc-tro 4 0 -1.8 3.8
+Năm 1963, Ký đi thi học sinh giỏi toán toàn quốc và được giải. Bác Hồ gửi tặng cậu huy hiệu của Người. Cả làng vui như hội.
+co> Em xem này, Bác Hồ khen em đấy!
+? Ký được Bác Hồ tặng gì? | Huy hiệu | Chiếc xe | Con ngựa | Ngôi nhà | Ký dùng chân cầm cả thước kẻ và com-pa để vẽ hình.
+
+== lop vang
+@ kylon 0 0 vui ngoi
++ sach -1.7 0.3; den-dien 1.8 0
+* hoc-tro 6 0.1 -1.5 4.2
+Ký học hết đại học, rồi trở về quê làm thầy giáo. Thầy viết sách, soạn câu đố cho trẻ em, tất cả đều bằng đôi bàn chân.
+kylon> Các em ơi, hôm nay ta học bài: không đầu hàng!
+? Lớn lên, thầy Ký làm nghề gì? | Thầy giáo và nhà văn | Lái tàu | Đánh cá | Thợ xây | Thầy được phong danh hiệu Nhà giáo ưu tú.
+
+== san hoa
+@ ty 0 0.2 vui chi; co 0.95 0 vui
++ sach -1.6 0.3; hoa-sen 1.8 0.3
+* hoc-tro 5 0 -1.8 4.2
+Thầy Ký đã đi xa, nhưng cuốn sách "Tôi đi học" thầy viết vẫn được bao bạn nhỏ chuyền tay. Mỗi khi thấy khó, hãy nhớ tới bàn chân kì diệu ấy.
+ty> Bài khó à? Để tớ thử thêm lần nữa!
+? Cuốn sách thầy Ký viết về mình tên là gì? | Tôi đi học | Dế Mèn | Truyện Kiều | Đất rừng | Ai cũng có một "bàn chân kì diệu" của riêng mình.

@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 12: Khởi nghĩa Lam Sơn và Triều Hậu Lê | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-12-khoi-nghia-lam-son-va-trieu-hau-le.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 7, Bài 17: Đại Việt thời Lê sơ (1428 - 1527) | https://vietjack.com/lich-su-7-kn/bai-17-dai-viet-thoi-le-so-1428-1527.jsp
+nguon: Wikipedia tiếng Việt: Lê Thánh Tông | https://vi.wikipedia.org/wiki/L%C3%AA_Th%C3%A1nh_T%C3%B4ng
+luu: Bà cụ kiện đất và cậu lính Bờm là nhân vật kể chuyện. Bộ luật Hồng Đức, bản đồ Hồng Đức, hội Tao Đàn là có thật.
+nhac: dnQnodnetV
+tieng: 1 trong; 3 but; 4 trau; 5 bua; 6 mo; 8 tranh62 tranh66; 9 trong
+vai vua = Vua Lê Thánh Tông | dai ao:#e8b84a vien:#a8432e mu:vua
+vai tu = Hoàng tử Tư Thành | be dai ao:#5a7aa8 vien:#e8d9b0 mu:khan
+vai me = Mẹ Tư Thành | nu dai ao:#7a4a6a vien:#e8c98a mu:van
+vai ba = Bà cụ | gia nu ao:#8a5a4a mu:khan
+vai bom = Cậu lính Bờm | tre ao:#5a6a4a quan:#3a3a2f mu:non
+vai quan = Quan huyện | dai ao:#3a4a7a vien:#d9c89a mu:quan rau
+
+== nha chieu
+@ tu -0.3 0.2 vui viet; me 0.8 0 vui
++ den-dau 0 0.9; sach 1.8 -0.3
+Hoàng tử Lê Tư Thành sinh ra và lớn lên ở ngoài cung, trong ngôi nhà giản dị cùng mẹ. Cậu sống gần dân, biết hạt gạo làm ra vất vả thế nào, và cậu mê sách vô cùng.
+me> Khuya rồi, con nghỉ thôi.
+tu> Mẹ cho con đọc nốt trang này, chỉ một trang thôi ạ!
+? Lúc nhỏ, hoàng tử Tư Thành sống ở đâu? | Ngoài cung, gần dân | Trên núi tuyết | Dưới thủy cung | Ở nước ngoài | Nhờ sống gần dân, cậu hiểu nỗi khổ của người dân.
+
+== cung
+@ vua 0 0 vui; quan 1.1 0 vui chap
++ co-theu -1.9 -0.6; co-theu 1.9 -0.6
+* quan 5 0 -1.7 4
+Năm 1460, triều đình đón chàng trai mười tám tuổi ấy lên làm vua. Đó là Lê Thánh Tông. Ông trị vì suốt ba mươi bảy năm, nước Đại Việt hùng mạnh chưa từng thấy.
+vua> Ta làm vua là để lo cho dân, không phải để ngồi ngai cho oai.
+? Lê Thánh Tông lên ngôi năm bao nhiêu tuổi? | Mười tám tuổi | Năm tuổi | Sáu mươi tuổi | Tám mươi tuổi | Ông lên ngôi năm 1460.
+
+== san am
+@ ba -0.4 0 khoc; quan 0.8 0 gian
++ rom -1.9 -0.7 0 0.8
+Hồi ấy có bà cụ góa bị nhà giàu lấn mất mảnh ruộng. Bà lên huyện kêu, nhưng nhà giàu đã biếu quà cho quan. Bà lủi thủi ra về, không biết kêu ai.
+ba> Ruộng nhà tôi, sao nó cắm cọc lên được hả trời?
+? Bà cụ gặp chuyện gì oan ức? | Bị lấn mất ruộng | Bị mất dép | Bị lạc đường | Bị ong đốt | Không có luật rõ ràng thì người yếu dễ bị bắt nạt.
+
+== cung dem
+@ vua 0 0 nghi viet
++ den-dau 0 0.9; sach 1.7 -0.3; cuon-to -1.7 -0.3
+Vua nghe kể nhiều chuyện oan như thế, liền sai các quan soạn bộ luật thật rõ ràng. Điều nào bênh được người nghèo, người già, trẻ mồ côi, vua đều dặn phải ghi vào.
+vua> Luật phải như ngọn đèn, soi cho cả nhà giàu lẫn nhà nghèo.
+? Vua cho soạn gì để xử việc công bằng? | Bộ luật | Bài hát | Cuốn truyện tranh | Tấm thiệp | Đó là Quốc triều hình luật, quen gọi là Luật Hồng Đức.
+
+== dong
+@ ba -0.4 0 vui; bom 0.6 0 vui chi; quan 1.4 0 lo cui
++ trau -2 -0.8 40 0.9; coc-tieu 0.1 -0.8
+Luật mới cấm lấn ruộng, cấm giết trâu cày bừa bãi, cấm bắt nạt trẻ con, người già. Con gái cũng được chia của cải như con trai. Bà cụ lấy lại được ruộng.
+bom> Bà ơi, luật bảo đây là ruộng của bà, không ai lấy được nữa!
+? Luật Hồng Đức có điều gì tiến bộ? | Bảo vệ phụ nữ, trẻ em, người già | Cho phép bắt nạt | Cấm đi học | Bắt dân nhịn ăn | Vì thế người đời sau vẫn khen bộ luật này.
+
+== dong som
+@ bom -0.5 0 vui; ba 0.6 0 vui
++ ho-nuoc 1.9 -0.7; cuoc-xeng -1.6 -0.4
+* dan-cong 5 0 -1.6 4
+Vua còn cho đắp đê ngăn nước mặn, khai hoang, cho lính thay nhau về làm ruộng khi yên giặc. Kho đầy thóc, trẻ con được ăn no. Dân gian hát: thóc lúa đầy đồng, trâu chẳng buồn ăn.
+bom> Hết phiên lính rồi, cháu về cày giúp bà đây!
+? Khi yên giặc, lính được làm gì? | Thay nhau về làm ruộng | Ngủ cả ngày | Đi săn | Đá bóng | Cách này vừa có lính giữ nước, vừa có người cấy cày.
+
+== vanmieu
+@ vua -0.5 0 vui chi; quan 0.7 0 vui
++ bia 1.8 -0.6; bia -1.8 -0.6
+* hoc-tro 5 0 -1.8 4
+Ông rất trọng người học giỏi. Ba năm mở một khoa thi lớn, ai đỗ được khắc tên lên bia đá. Thời ông có nhiều người đỗ đạt nhất trong lịch sử thi cử xưa.
+vua> Tên người giỏi phải khắc vào đá, để con cháu noi theo.
+? Vua cho khắc tên người đỗ lên đâu? | Bia đá | Quả bí | Cánh diều | Mảnh vải | Những tấm bia ấy vẫn còn ở Văn Miếu.
+
+== cung
+@ vua 0 0 vui nghi; quan 1 0 vui chi
++ cuon-to 0 0.9 0 1.1
+Vua sai vẽ bản đồ cả nước, gọi là Hồng Đức bản đồ. Có quan muốn nhường vài tấc đất cho yên chuyện, vua nghiêm mặt nói ngay.
+vua> Một thước núi, một tấc sông của ta, lẽ nào lại nên vứt bỏ?
+? Vua Lê Thánh Tông dặn phải giữ gìn điều gì? | Từng tấc đất của nước | Cái mũ của vua | Con ngựa quý | Vườn hoa | Lời dặn của vua được chép trong Đại Việt sử ký toàn thư.
+
+== ho dem
+@ vua 0 0 vui; quan 1 0 vui
++ den-long -1.8 -0.5; dan-bau 1.8 -0.2 0 0.8; sen 2 -0.9
+Những đêm trăng, vua ngồi làm thơ cùng các bạn văn trong hội Tao Đàn. Hội có hai mươi tám người, gọi là hai mươi tám vì sao.
+vua> Trăng đẹp thế này, ai chưa có thơ thì phải hát thay!
+? Hội thơ của vua tên là gì? | Tao Đàn | Đom Đóm | Sen Hồng | Măng Non | Vua là chủ soái của hội Tao Đàn.
+
+== vanmieu hoa
+@ bom -0.5 0 vui; ba 0.6 0 cuoi
++ den-sao 1.8 -0.4; hoa-dao -1.9 -0.6
+* dan 6 0 -1.7 4.4
+Lê Thánh Tông mất năm 1497. Người đời nhớ ông là vị vua vừa giỏi việc nước, vừa giỏi văn thơ, thương dân và công bằng.
+ba> Có luật rồi, già này ngủ ngon lắm!
+? Vì sao người đời quý vua Lê Thánh Tông? | Ông công bằng và thương dân | Ông rất cao | Ông thích ngủ | Ông có nhiều vàng | Thời của ông gọi là Hồng Đức thịnh trị.

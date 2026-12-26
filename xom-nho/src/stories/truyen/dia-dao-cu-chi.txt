@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 26: Địa đạo Củ Chi | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-26-mot-so-net-van-hoa-va-truyen-thong-yeu-nuoc-cach-mang-cua-dong-bao-nam-bo.jsp
+nguon: Wikipedia tiếng Việt: Địa đạo Củ Chi | https://vi.wikipedia.org/wiki/%C4%90%E1%BB%8Ba_%C4%91%E1%BA%A1o_C%E1%BB%A7_Chi
+luu: Bé Hột, bác Tám và chị Út là nhân vật kể chuyện. Địa đạo Củ Chi, bếp Hoàng Cầm và cách giấu gạo trong búi tóc là có thật, kể theo sách Lịch sử và Địa lí 4.
+nhac: dxlvlhdkbt
+hat: VKnh4n9269c | Tiếng hát người nữ du kích Củ Chi | Trung Hậu
+tieng: 0 chimhot; 1 dap; 2 buoc; 3 lua; 4 go2; 5 no; 6 cuoi; 7 trong; 8 songbien; 9 cuoi
+vai tam = Bác Tám | ao:#26222a quan:#26222a khan:#e8e4d8 mu:khan rau
+vai ut = Chị Út | nu tre ao:#3a3a40 quan:#26222a khan:#e8e4d8
+vai hot = Bé Hột | be ao:#e08a3a quan:#26222a
+vai ma = Má Bảy | nu gia ao:#4a3a5a quan:#26222a mu:van
+vai my = Lính Mỹ | ao:#7a8a5a quan:#5a6a42 da:#f2cda8 mu:coi mau:#6a7a4a
+
+== dong som
+@ hot 0 0.2 vui chi; ma 0.95 0 vui
++ tre -1.9 -1.2; trau 1.9 -0.9 -40; rom -1.5 -0.3
+Củ Chi là vùng đất phía tây bắc Sài Gòn. Đất ở đây chắc như gạch nung, đào hầm không sợ sập. Nhà nào cũng có một căn hầm nhỏ.
+hot> Má Bảy ơi, sao nhà mình có cái lỗ dưới gầm giường?
+? Đất Củ Chi có gì đặc biệt? | Chắc, đào hầm không sập | Toàn cát | Toàn nước | Toàn đá quý | Thời chống Pháp, bà con đã đào hầm để cất giấu tài liệu.
+
+== diadao
+@ tam 0 0 quyet; ut 0.95 0 quyet keo
++ cuoc-xeng -1.6 0.2; den-dau 1.7 0.3
+Quân Mỹ tới, bom rải ngày đêm. Bà con bảo nhau: trên mặt đất không ở được thì xuống lòng đất! Người đào, người kéo đất, nối hầm nhà này sang nhà kia.
+tam> Một tấc không đi, một li không rời!
+? Bà con Củ Chi đào địa đạo bằng gì? | Cuốc, xẻng và đôi tay | Máy xúc lớn | Phép thuật | Thìa bạc | Đất đào lên phải đem giấu đi để địch không biết.
+
+== diadao dem
+@ hot -0.5 0.2 ngac; ut 0.6 0 vui chi
++ den-pin 1.6 0.4; bang-ca -1.8 -0.2; tui-thuoc -1.4 0.5
+Hầm nối hầm, dài tới khoảng hai trăm năm mươi cây số! Dưới ấy có phòng họp, có trạm cứu thương, giếng nước, kho gạo, cả xưởng làm vũ khí.
+hot> Y như một thành phố của kiến, chị Út ha!
+? Địa đạo Củ Chi dài khoảng bao nhiêu? | 250 cây số | 2 cây số | 25 mét | 1 cây số | Có chỗ sâu tới mười hai mét dưới mặt đất.
+
+== diadao
+@ ma 0 0 vui; hot 0.95 0.3 cuoi
++ noi -1.6 0.3; bao-gao 1.8 0
+Nấu cơm dưới đất mà khói bay lên thì lộ hết. Đã có bếp Hoàng Cầm! Khói đi qua nhiều rãnh dài, tan loãng dần như làn sương sớm.
+ma> Máy bay bay ngay trên đầu mà có thấy khói đâu!
+? Bếp Hoàng Cầm có gì hay? | Khói tan loãng, địch không thấy | Nấu không cần lửa | Biết tự nấu | Bằng vàng | Bếp mang tên anh nuôi quân Hoàng Cầm, người nghĩ ra nó.
+
+== lang chieu
+@ ut 0 0 binh; my 1.1 0 nghi chi; ma -0.95 0 binh
++ cuoc-xeng -1.8 0.2; khoi 1.9 -1.6
+Địch canh gác, không cho mang gạo vào căn cứ. Các chị độn nửa lon gạo vào búi tóc, các má khoét rỗng cán cuốc rồi đổ gạo vào trong.
+ut> Dạ, tui đi làm đồng thôi mà!
+? Các chị giấu gạo ở đâu? | Trong búi tóc | Trong giày | Dưới sông | Trên mây | Mỗi nắm gạo nhỏ là cả tấm lòng của dân.
+
+== rung chieu
+@ my 0 0 lo; tam 1.2 0.2 quyet
++ la-dong -1.5 0.5; xe-tang -1.9 -1.3 30 0.8
+* linh-tay 4 0 -1.9 3.6
+Năm 1967, quân Mỹ mở trận càn lớn, xe tăng, máy bay rầm rộ. Họ tìm mãi không ra người, mà súng cứ nổ, lúc bên trái, lúc sau lưng.
+my> Họ ở đâu? Trên trời, hay dưới chân chúng ta?
+? Vì sao quân Mỹ tìm mãi không thấy người? | Vì du kích ở dưới địa đạo | Vì họ ở trên mây | Vì họ ngủ | Vì trời quá sáng | Nắp hầm phủ lá khô, bước ngang qua cũng không biết.
+
+== diadao
+@ hot 0 0.2 cuoi ngoi; ut 0.95 0 cuoi; tam -0.95 0 cuoi
++ sach -1.7 0.4; den-dau 0.5 0.9; dan-kim 1.8 0.2
+* hoc-tro 3 0 -1.8 2.8
+Dưới lòng đất vẫn có tiếng hát, tiếng ê a học bài. Khoai mì chấm muối mà ai cũng khen ngon. Có cả đám cưới nhỏ giữa đường hầm.
+hot> Con học thuộc bảng nhân bảy rồi nè, bác Tám!
+? Dưới địa đạo trẻ em vẫn làm gì? | Học bài | Trượt tuyết | Tắm biển | Lái xe | Khổ mấy cũng không để các em quên chữ.
+
+== diadao dem
+@ tam 0 0 quyet chi; ut 0.95 0 quyet
++ cuon-to -1.7 0.3; den-pin 0.4 0.8
+* giai-phong 4 0 -1.8 3.6
+Từ những căn hầm này, quân giải phóng đã bất ngờ tiến vào Sài Gòn dịp Tết Mậu Thân 1968. Người ta gọi Củ Chi là "đất thép thành đồng".
+tam> Lòng đất che chở mình, lòng dân cũng vậy!
+? Củ Chi được gọi là gì? | Đất thép thành đồng | Đất vàng | Đất ngọt | Đất tím | "Thép" là ý chí của con người nơi đây.
+
+== nha am
+@ ma 0 0 buon; hot 0.95 0.3 buon om
++ hoa-sen -1.6 0.4; den-dau 1.7 0.3
+Bom cày đi xới lại, nhiều người Củ Chi đã nằm lại dưới những hàng cây. Có má mất cả chồng, cả con, vẫn nhường hầm tốt cho bộ đội.
+ma> Tụi nhỏ còn sống là má vui rồi.
+? Má Bảy nhường gì cho bộ đội? | Căn hầm tốt | Con trâu | Chiếc xe | Cái ao | Nước ta có hàng vạn Bà mẹ Việt Nam anh hùng.
+
+== rung hoa
+@ hot 0 0.2 vui chi; ut 0.95 0 vui
++ bia -1.8 -0.7; la-dong 1.6 0.4; hoa-sen -1.4 0.4
+* hoc-tro 5 0 -1.8 4.2
+Ngày nay, hàng triệu du khách tới chui thử địa đạo. Chui có vài chục mét mà ai cũng mồ hôi nhễ nhại, rồi lặng im khâm phục.
+hot> Chui một đoạn đã mệt, vậy mà các bác sống ở đây bao năm!
+? Đến Củ Chi, du khách được thử điều gì? | Chui địa đạo | Trượt băng | Lặn biển | Leo núi tuyết | Củ Chi là Di tích quốc gia đặc biệt.

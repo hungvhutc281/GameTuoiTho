@@ -73,9 +73,11 @@ export class KhungDuong {
   xayDan() { const x = this.choXay.shift(); if (x && !this.khucs.has(x[0])) this.xay(...x); return !this.choXay.length; }
   /** Màn đầu có cảnh riêng thì cất con đường đi. */
   anDuong = false;
+  /** Màn đầu là cái sân nằm ngay sau vạch xuất phát: chỉ cất mấy khúc đường phía sau. */
+  anSau = false;
   private datKhuc(s: number, nguoc: boolean) {
     if (this.anDuong) { for (const m of this.dangHien) m.visible = false; this.dangHien.clear(); return; }
-    const i0 = floor(s / KHUC), dung = new Set<Mesh>(), dai = this.duong ? this.duong.dai : 1e9; for (let i = i0 - (nguoc ? 3 : 1); i <= i0 + (nguoc ? 1 : 3); i++) { if (i * KHUC >= dai - 0.5) continue; const [k, v, so] = this.khoa(i); const m = this.khucs.get(k) ?? this.xay(k, v, so); m.position.z = -i * KHUC; m.visible = true; m.castShadow = i <= i0 + 1 && i >= i0 - 1; dung.add(m); } for (const m of this.dangHien) if (!dung.has(m)) m.visible = false; this.dangHien = dung;
+    const i0 = floor(s / KHUC), dung = new Set<Mesh>(), dai = this.duong ? this.duong.dai : 1e9; for (let i = i0 - (nguoc ? 3 : 1); i <= i0 + (nguoc ? 1 : 3); i++) { if (i * KHUC >= dai - 0.5 || (this.anSau && i < 0)) continue; const [k, v, so] = this.khoa(i); const m = this.khucs.get(k) ?? this.xay(k, v, so); m.position.z = -i * KHUC; m.visible = true; m.castShadow = i <= i0 + 1 && i >= i0 - 1; dung.add(m); } for (const m of this.dangHien) if (!dung.has(m)) m.visible = false; this.dangHien = dung;
   }
   private hinhCua(key: string, ve: (c: Clay) => void) { let m = this.hinh.get(key); if (!m) { const c = new Clay(); ve(c); m = luoi(c); this.hinh.set(key, m); } return m; }
   private muon(key: string, ve: (c: Clay) => void) { const o = this.kho.get(key)?.pop() ?? this.hinhCua(key, ve).clone(); o.visible = true; this.nhom.add(o); return o; }
@@ -116,6 +118,9 @@ export class KhungDuong {
   }
   /** Cất mấy vật chắn quanh chỗ này cho máy quay nhìn rõ. */
   donCho(s: number) { for (const h of this.hien) if (abs(h.v.s - s) < 7) { h.o.visible = false; h.ng?.hien(false); if (h.ga) for (const g of h.ga) g.o.visible = false; } for (const [o, m] of this.doHien) if (abs(o.s - s) < 7) m.visible = false; }
+  private cat: Object3D[] = [];
+  /** Cất tạm chướng ngại ngay phía trước khi máy quay đứng ở đó nhìn ngược lại; gọi không có `s` thì bày ra như cũ. */
+  catTruoc(s?: number) { for (const o of this.cat) o.visible = true; this.cat = []; if (s === undefined) return; const an = (o: Object3D) => { if (o.visible) { o.visible = false; this.cat.push(o); } }; for (const h of this.hien) if (h.v.s > s - 0.4 && h.v.s < s + 8) { an(h.o); if (h.ng) an(h.ng.root); if (h.ga) for (const g of h.ga) an(g.o); } for (const [o, m] of this.doHien) if (o.s > s && o.s < s + 6) an(m); for (const h of this.phu) if (h.v.s > s - 1 && h.v.s < s + 8) an(h.o); }
   /** Độ lượn của đường, đổi từ từ. */
   uonDuong(x: number, dt: number) { this.congDich = x; cong.value.x += (this.congDich - cong.value.x) * min(1, dt * 2.2); }
 
@@ -142,6 +147,8 @@ export class KhungDuong {
   chieu(x: number, y: number, z: number): [number, number, boolean] { const p = this.p.set(x, y, z).applyMatrix4(this.cam.matrixWorldInverse), truoc = p.z < -0.4, u = max(0, -p.z - 7); p.addScaledVector(this.uonV, u * u).applyMatrix4(this.cam.projectionMatrix); return [((p.x + 1) / 2) * this.w, ((1 - p.y) / 2) * this.h, truoc]; }
   /** Chỗ ngón tay chạm nằm ở đâu trên mặt phẳng đứng cách `z`. */
   toi(px: number, py: number, z: number): V3 { const o = this.cam.position, v = new Vector3((px / this.w) * 2 - 1, 1 - (py / this.h) * 2, 0.5).unproject(this.cam).sub(o), t = (z - o.z) / v.z; return [o.x + v.x * t, o.y + v.y * t, z]; }
+  /** Chỗ ngón tay chạm nằm ở đâu trên mặt đất cao `y`; chỉ lên trời thì không có. */
+  toiDat(px: number, py: number, y = 0): V3 | null { const o = this.cam.position, v = new Vector3((px / this.w) * 2 - 1, 1 - (py / this.h) * 2, 0.5).unproject(this.cam).sub(o); if (v.y > -0.01) return null; const t = (y - o.y) / v.y; return [o.x + v.x * t, y, o.z + v.z * t]; }
   chup(c: CanvasRenderingContext2D, w: number, h: number) { this.gl.render(this.scene, this.cam); c.drawImage(this.canvas, 0, 0, w, h); }
   stop() { this.datDuong(null); for (const n of [...this.boNguoi, ...this.boCho]) this.duoi(n); for (const m of this.khucs.values()) this.bo(m); for (const m of this.hinh.values()) this.bo(m); if (this.cuaDich) this.bo(this.cuaDich); this.tron.don(); this.det.don(); this.vom.geometry.dispose(); (this.vom.material as MeshBasicMaterial).map?.dispose(); (this.vom.material as MeshBasicMaterial).dispose(); this.scene.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); this.sun.dispose(); for (const x of dungChung) x.dispose(); this.gl.dispose(); this.gl.forceContextLoss(); this.canvas.remove(); }
 }

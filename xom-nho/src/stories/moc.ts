@@ -1,4 +1,5 @@
 // Mốc năm và nhân vật của các chuyện, dùng để hỏi xâu chuỗi ở mức Siêu khó.
+import { AI_SU, VIEC_SU } from './moc-su.ts';
 /** Chỉ ghi những sự việc có năm chắc chắn. */
 export const VIEC: Record<string, [viec: string, nam: number]> = {
   'hai-ba-trung': ['Hai Bà Trưng dấy binh khởi nghĩa', 40],
@@ -27,6 +28,7 @@ export const VIEC: Record<string, [viec: string, nam: number]> = {
   'so-gao': ['Đất nước bắt đầu Đổi Mới', 1986],
   'xom-nho': ['Việt Nam gia nhập ASEAN', 1995],
   'hom-nay': ['Cả nước sắp xếp lại còn 34 tỉnh, thành phố', 2025],
+  ...VIEC_SU,
 };
 export const AI: [hoi: string, ten: string][] = [
   ['Trong truyền thuyết, ai sinh ra bọc trăm trứng?', 'Âu Cơ'], ['Trong truyền thuyết, ai cưới được nàng Mị Nương?', 'Sơn Tinh'], ['Trong truyện xưa, ai trồng được dưa hấu trên đảo hoang?', 'Mai An Tiêm'],
@@ -37,4 +39,7 @@ export const AI: [hoi: string, ten: string][] = [
   ['Ai chỉ huy đánh tan quân Nguyên trên sông Bạch Đằng?', 'Trần Hưng Đạo'], ['Ai trả gươm cho Rùa Vàng trong truyền thuyết?', 'Lê Lợi'], ['Ai được gọi là Trạng Lường?', 'Lương Thế Vinh'], ['Ai viết sách Phủ biên tạp lục?', 'Lê Quý Đôn'],
   ['Ai cho quân ăn Tết trước rồi tiến ra Thăng Long?', 'Quang Trung'], ['Vị vua nào đặt tên nước là Việt Nam năm 1804?', 'Gia Long'], ['Vị vua trẻ nào xuống chiếu Cần Vương?', 'Hàm Nghi'], ['Ai là đội trưởng đầu tiên của Đội Nhi đồng Cứu quốc?', 'Kim Đồng'],
   ['Ai đọc bản Tuyên ngôn Độc lập ngày 2 tháng 9 năm 1945?', 'Chủ tịch Hồ Chí Minh'], ['Ai là Tổng tư lệnh trong chiến dịch Điện Biên Phủ?', 'Võ Nguyên Giáp'],
+  ...AI_SU,
 ];
+/** Những tên gọi khác nhau của cùng một người, không được đứng chung trong một câu hỏi. */
+export const MOT_NGUOI = ['Chủ tịch Hồ Chí Minh', 'Nguyễn Tất Thành', 'Nguyễn Ái Quốc'];

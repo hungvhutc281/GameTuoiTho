@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Wikipedia tiếng Việt: Sự kiện Vịnh Bắc Bộ | https://vi.wikipedia.org/wiki/S%E1%BB%B1_ki%E1%BB%87n_V%E1%BB%8Bnh_B%E1%BA%AFc_B%E1%BB%99
+nguon: Wikipedia tiếng Việt: Nguyễn Viết Xuân | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Vi%E1%BA%BFt_Xu%C3%A2n
+luu: Bé Than và cô dân quân Thắm là nhân vật kể chuyện. Trận đánh ngày 5 tháng 8 năm 1964 và anh hùng Nguyễn Viết Xuân cùng câu nói nổi tiếng là có thật.
+nhac: dlnhkxhbht
+tieng: 0 songbien; 1 songbien; 2 trong; 3 no; 4 reo; 5 xe; 6 no; 7 troi; 8 no; 9 votay
+vai than = Bé Than | be ao:#e8e4d8 quan:#33475c
+vai bo = Bố thợ mỏ | ao:#3a5a8a quan:#2c3e58 mu:coi mau:#c8a83a
+vai tham = Cô dân quân Thắm | nu tre ao:#5a6a4a quan:#26222a mu:beo
+vai hq = Chú hải quân | ao:#e8ecf0 quan:#2c4a78 toc:ngan
+vai xuan = Chính trị viên Nguyễn Viết Xuân | ao:#5f7348 quan:#4c5c3a mu:coi
+vai phao = Anh pháo thủ | tre ao:#6b7d56 quan:#56663f mu:beo
+
+== bien som
+@ than 0 0.2 cuoi chi; bo 0.95 0 vui
++ thuyen-buom -1.8 -1.8 40 0.8; gio-ca 1.7 0.4
+Mùa hè năm 1964, bé Than theo bố ra biển Hòn Gai. Vịnh Hạ Long xanh ngắt, thuyền buồm nâu đi giữa những hòn đảo đá.
+than> Bố ơi, hòn kia giống hệt con gà!
+? Hòn Gai nằm bên vịnh nào? | Vịnh Hạ Long | Vịnh Cam Ranh | Hồ Tây | Hồ Ba Bể | Hòn Gai là đất mỏ, nhiều than đá của Quảng Ninh.
+
+== thuyen am
+@ hq -0.7 0 quyet y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05; tau-thuy 1.5 -3 90 0.6
+Ngày 2 tháng 8, tàu chiến Mỹ vào vùng biển nước ta. Ba con tàu nhỏ của hải quân ta lao ra đuổi. Rồi Mỹ lấy cớ bị đánh lần nữa để ném bom miền Bắc.
+hq> Tàu mình bé, nhưng biển này là biển của mình!
+? Tàu chiến nước nào vào vùng biển nước ta? | Mỹ | Lào | Ấn Độ | Cu-ba | Sau này chính người Mỹ thừa nhận trận đánh thứ hai không hề có.
+
+== lang chieu
+@ tham 0 0 quyet chi; bo -0.95 0 quyet; than 0.9 0.4 lo
++ loa -1.8 -0.4; cot-dien 1.9 -1.2
+* dan 4 0 -1.8 3.8
+Trưa ngày 5 tháng 8 năm 1964, tiếng kẻng báo động vang lên. Máy bay từ biển bay vào, lao xuống bốn nơi: Hòn Gai, Lạch Trường, Vinh, sông Gianh.
+tham> Các cháu xuống hầm! Dân quân, vào vị trí!
+? Khi nghe báo động, các em nhỏ phải làm gì? | Xuống hầm trú ẩn | Ra sân đá bóng | Leo cây | Đi bơi | Giữ an toàn cho mình cũng là giúp mọi người.
+
+== doi chieu
+@ phao 0 0 quyet chi; tham 0.95 0 quyet
++ phao-cao-xa -1.7 -1 30 0.9; mig-bay 0 -2.8 90 0.5; khoi 1.9 -1.4
+* bo-doi 4 0.2 -1.8 3.6
+Pháo cao xạ trên đồi, súng máy trên tàu, súng trường của dân quân cùng nổ. Khắp nơi, người ta đều ngẩng đầu, không ai chịu cúi.
+phao> Nó sà xuống kìa! Bắn!
+? Những ai cùng bắn máy bay? | Bộ đội, hải quân và dân quân | Chỉ một người | Không có ai | Du khách | Cả miền Bắc thành một trận địa.
+
+== bien vang
+@ hq 0 0 cuoi reo; than 0.9 0.3 cuoi reo; tham -0.95 0 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8; khoi 1.6 -2.6
+* hai-quan 4 0 -1.8 3.8
+Ngay trận đầu, quân dân ta bắn rơi tám máy bay, bắt được một phi công Mỹ. Cả nước reo mừng: đánh thắng trận đầu!
+than> Tám chiếc! Mình thắng rồi chú ơi!
+? Trận đầu, ta bắn rơi mấy máy bay? | Tám chiếc | Không chiếc nào | Một trăm chiếc | Hai chiếc | Hải quân ta lấy ngày này làm ngày truyền thống đánh thắng trận đầu.
+
+== duongrung
+@ xuan 0 0 quyet chi; phao 0.95 0 quyet
++ phao-cao-xa 1.9 -1.1 -30 0.9; xe-tai -1.8 -1.2 30 0.9
+* bo-doi 4 0 -1.8 3.6
+Nhưng máy bay vẫn còn trở lại. Ở miền tây Quảng Bình, chính trị viên Nguyễn Viết Xuân cùng đại đội pháo canh giữ con đường lên biên giới.
+xuan> Còn chúng ta ở đây, đường này không được tắc!
+? Đơn vị anh Xuân làm nhiệm vụ gì? | Bắn máy bay, giữ con đường | Trồng rau | Dạy học | Đánh cá | Anh quê ở Vĩnh Tường, thuở nhỏ rất nghèo.
+
+== doi am
+@ xuan 0 0 quyet chi; phao 0.95 0 quyet
++ phao-cao-xa -1.8 -1 30 0.9; mig-bay 0 -2.8 90 0.5; khoi 1.9 -1.2; khoi -1.9 -1.8
+* bo-doi 4 0.3 -1.8 3.6
+Sáng 18 tháng 11 năm 1964, từng tốp máy bay lao thẳng xuống trận địa. Anh Xuân đứng giữa làn khói, giơ tay hô vang.
+xuan> Nhằm thẳng quân thù, bắn!
+? Anh Xuân đã hô câu gì? | Nhằm thẳng quân thù, bắn! | Chạy đi! | Nghỉ thôi! | Ngủ ngon nhé! | Câu nói ấy sau vang khắp các trận địa.
+
+== doi chieu
+@ xuan 0 0.1 quyet ngoi; phao 0.95 0 khoc
++ tui-thuoc -1.4 0.4; phao-cao-xa 1.9 -1.1 -30 0.9
+Anh Xuân bị thương rất nặng, nhưng không cho ai báo với đồng đội. Anh dựa vào thành công sự, tiếp tục động viên mọi người cho tới lúc kiệt sức.
+xuan> Đừng nói tôi bị thương. Các đồng chí cứ bắn đi!
+? Vì sao anh Xuân không muốn ai biết mình bị thương? | Để đồng đội yên tâm chiến đấu | Vì xấu hổ | Vì quên mất | Vì buồn ngủ | Anh hi sinh năm ba mươi mốt tuổi.
+
+== doi vang
+@ phao 0 0 quyet reo; tham 0.95 0 quyet
++ phao-cao-xa -1.7 -1 30 0.9; co-sao 1.9 -0.8
+* bo-doi 6 0 -1.8 4.4
+Lời hô của anh truyền từ trận địa này sang trận địa khác, thành khẩu hiệu của cả một thế hệ. Đường lên biên giới vẫn thông, xe vẫn chạy.
+phao> Nhằm thẳng quân thù, bắn! Vì anh Xuân!
+? Câu nói của anh Xuân trở thành gì? | Khẩu hiệu của cả thế hệ | Tên một món ăn | Tên con phố ở Pháp | Một câu đố | Anh được truy tặng danh hiệu Anh hùng.
+
+== bien hoa
+@ than 0 0.2 vui chi; hq 0.95 0 vui
++ bia -1.8 -0.7; hoa-sen -1.4 0.3; co-sao 1.9 -0.9
+* hoc-tro 5 0 -1.8 4.2
+Hòn Gai hôm nay thuộc thành phố bên vịnh, đêm về rực rỡ ánh đèn. Trường học, con đường mang tên Nguyễn Viết Xuân có ở khắp cả nước.
+than> Trường em tên Nguyễn Viết Xuân đấy, oai chưa!
+? Người ta nhớ anh Xuân bằng cách nào? | Đặt tên trường học, con đường | Đặt tên món kem | Đặt tên con mèo | Quên đi | Ngẩng cao đầu trước cái khó, như anh Xuân nhé!

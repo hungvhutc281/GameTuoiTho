@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 13: Việt Nam trong năm đầu sau Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-9-kn/bai-13-viet-nam-trong-nam-dau-sau-cach-mang-thang-tam.jsp
+nguon: Wikipedia tiếng Việt: Trịnh Văn Bô | https://vi.wikipedia.org/wiki/Tr%E1%BB%8Bnh_V%C4%83n_B%C3%B4
+luu: Bé Khuy và cụ Mùi là nhân vật kể chuyện. Tuần lễ vàng tháng 9 năm 1945 và gia đình ông Trịnh Văn Bô góp hơn năm nghìn lượng vàng là có thật; lời thoại được viết lại cho dễ hiểu.
+nhac: Vbokovnkov
+tieng: 0 votay; 1 buoc; 2 but; 3 guom; 4 trong; 5 votay; 6 votay; 7 reo; 8 but; 9 votay
+vai khuy = Bé Khuy | be nu ao:#5aa5d6 quan:#33475c toc:bim
+vai mui = Cụ Mùi | gia nu ao:#6a4a3a quan:#33291f mu:khan
+vai bo = Ông Trịnh Văn Bô | dai ao:#3a4a5a vien:#e8d9b0 mu:khan
+vai ho = Bà Hoàng Thị Minh Hồ | nu dai ao:#c9677a vien:#fff2d0 toc:bui
+vai can = Anh cán bộ | tre ao:#f1ece0 quan:#4a4a42 toc:ngan
+
+== quangtruong
+@ khuy 0 0.2 cuoi reo; can 0.95 0 vui
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+Nước nhà độc lập ngày 2 tháng 9 năm 1945. Ai cũng vui. Nhưng khi mở kho bạc nhà nước ra, chỉ thấy hơn một triệu đồng, mà quá nửa là tiền rách nát.
+can> Nước thì của mình rồi, nhưng túi thì rỗng không.
+? Ngày mới độc lập, kho bạc nhà nước thế nào? | Gần như trống rỗng | Đầy vàng | Đầy gạo | Đầy kẹo | Đất nước vừa sinh ra đã phải lo đủ bề.
+
+== pho am
+@ can 0 0 nghi; mui 0.95 0 lo
++ cua-hang -2 -1.2 20 0.9; bao-gao 1.7 0 0 0.7
+* dan 4 0 -1.8 3.8
+Giặc đói, giặc dốt, giặc ngoại xâm cùng một lúc. Phải có tiền mua gạo, mua súng, mở trường. Biết trông vào đâu bây giờ?
+mui> Con nít đẻ ra còn có tã. Nước mới sinh, dân phải lo cho nước chứ!
+? Ba thứ "giặc" lúc ấy là gì? | Giặc đói, giặc dốt, giặc ngoại xâm | Giặc cỏ, giặc sông, giặc núi | Mưa, gió, bão | Hổ, báo, voi | Việc nào cũng gấp, cũng cần cả nước chung tay.
+
+== nha
+@ ho 0 0 nghi; bo 0.95 0 vui
++ ban 0 0.8; den-dau 0.4 0.9; hom-vang -1.7 0.1
+Ở số 48 phố Hàng Ngang có nhà buôn lụa Trịnh Văn Bô. Chính trên gác nhà ông, Bác Hồ đã ngồi viết bản Tuyên ngôn Độc lập.
+bo> Nhà mình có vinh dự lớn, thì mình cũng phải làm việc cho đáng.
+? Bản Tuyên ngôn Độc lập được viết ở đâu? | Nhà số 48 phố Hàng Ngang | Trên tàu | Trong hang | Ở Huế | Ngôi nhà ấy nay là di tích lịch sử.
+
+== pho
+@ can 0 0 vui chi; khuy 0.9 0.3 vui; mui -0.95 0 nghi
++ hom-phieu 1.8 -0.2; co-sao -1.9 -0.8; loa 2 -0.8
+* dan-pho 5 0 -1.8 4.2
+Từ ngày 17 đến 24 tháng 9, chính phủ mở Tuần lễ vàng: ai có vàng góp vàng, có bạc góp bạc. Hòm quyên góp đặt giữa phố, cờ hoa trang trọng.
+can> Một chiếc nhẫn cũng quý, bà con ơi!
+? Tuần lễ vàng diễn ra khi nào? | 17 đến 24 tháng 9 năm 1945 | Tết năm 1975 | Mùa hè năm 2000 | Tháng 5 năm 1954 | Chỉ hai tuần sau ngày độc lập.
+
+== quangtruong
+@ mui 0 0 vui dua; can 0.95 0 ngac
++ hom-phieu -1.7 0; co-sao 1.9 -0.8
+Cụ Mùi run run tháo chiếc nhẫn cưới đã đeo năm mươi năm. Tay cụ hằn một vệt trắng. Anh cán bộ ngần ngừ không dám nhận.
+mui> Ông nhà tôi mất rồi, chắc ông cũng muốn tôi góp cho nước.
+? Cụ Mùi đã góp vật gì? | Chiếc nhẫn cưới | Con gà | Cái chum | Đôi guốc | Chiếc nhẫn nhỏ mà tấm lòng thì rất lớn.
+
+== phu
+@ ho -0.4 0 vui dua; bo 0.6 0 vui
++ hom-vang 0 0.7; hom-vang -1.7 0.1 20; hom-vang 1.7 0.1 -20
+Ông Bô bàn với vợ. Bà Minh Hồ mở hết hòm, đem ra 5.147 lượng vàng, gần như cả gia tài, tặng cho đất nước.
+ho> Có bàn tay thì làm ra vàng. Có độc lập thì mới làm ra tất cả!
+? Gia đình ông Trịnh Văn Bô góp bao nhiêu vàng? | 5.147 lượng | 1 lượng | 10 lượng | 5 lượng | Số vàng ấy gấp đôi tiền trong kho bạc lúc bấy giờ.
+
+== san vang
+@ khuy 0 0.2 vui dua; mui 0.95 0 cuoi
++ hom-phieu -1.7 0; co-sao 1.9 -0.8
+* tre 4 0 -1.7 3.4
+Trẻ con thì đập lợn đất. Bé Khuy không có vàng, em tháo chiếc cúc áo bằng bạc bà ngoại cho, bỏ vào hòm nghe tiếng keng nho nhỏ.
+khuy> Con góp cái cúc này, để nước mình cài áo cho ấm ạ!
+? Bé Khuy đã góp gì? | Chiếc cúc áo bằng bạc | Con búp bê | Quyển vở | Cái kẹo | Của ít lòng nhiều, ai cũng có thể góp phần.
+
+== san vang
+@ can 0 0 cuoi reo; khuy 0.9 0.3 cuoi; mui -0.95 0 cuoi
++ hom-vang 0 0.8; co-sao -1.9 -0.8
+Chỉ trong một tuần, cả nước góp được 370 ki-lô-gam vàng và 20 triệu đồng vào Quỹ Độc lập. Không ai bắt ai cả. Tất cả là tự nguyện.
+can> Ba trăm bảy mươi ký vàng! Nhưng quý hơn vàng là lòng dân.
+? Cả nước góp được khoảng bao nhiêu vàng? | 370 ki-lô-gam | 1 ki-lô-gam | 5 ki-lô-gam | 10 ki-lô-gam | Số tiền ấy giúp chính phủ non trẻ đứng vững.
+
+== chienkhu
+@ bo 0 0 vui; ho 0.95 0 vui
++ co-sao -1.9 -0.8; xe-dap 1.8 -0.3 40 0.9
+* bo-doi 4 0 -1.8 3.6
+Kháng chiến nổ ra, ông bà Bô bỏ lại cửa hàng lớn, theo chính phủ lên chiến khu, sống trong lán tre, ăn cơm độn sắn, mà chưa một lần than tiếc.
+ho> Nhà lầu bỏ được, chứ nước thì không bỏ được.
+? Khi kháng chiến nổ ra, ông bà Bô làm gì? | Theo chính phủ lên chiến khu | Ra nước ngoài | Đòi lại vàng | Ở yên buôn bán | Yêu nước không phân biệt giàu nghèo.
+
+== lop hoa
+@ khuy 0 0.2 vui chi
++ co-sao -1.9 -0.8; hoa-sen 1.8 0; hom-phieu 2 -0.6
+* hoc-tro 5 0 -1.5 4
+Mỗi khi trường em quyên góp sách vở, quần áo cho bạn vùng lũ, đó cũng là một Tuần lễ vàng nho nhỏ. Vàng thật nằm trong tấm lòng.
+khuy> Bạn nào có gì góp nấy nhé, một chiếc bút cũng quý!
+? Bài học từ Tuần lễ vàng là gì? | Ai cũng có thể góp sức cho đất nước | Phải giàu mới giúp được | Nên giữ hết cho mình | Vàng rất nặng | Của cho không bằng cách cho.

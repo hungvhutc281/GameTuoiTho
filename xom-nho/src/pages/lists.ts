@@ -7,17 +7,20 @@ import { hasKeep, save, tally, wonAny } from '../store.ts';
 import { backIcon, nutTieng, paintInto, pips, topbar } from '../ui.ts';
 
 /** Các chặng của dòng lịch sử, `den` là năm cuối của chặng. */
-const CHANG: [ten: string, den: number][] = [['Thuở dựng nước', 0], ['Nghìn năm giành lại nước', 937], ['Dựng nước Đại Việt', 1300], ['Từ nhà Lê tới nhà Nguyễn', 1900], ['Thời ông bà, cha mẹ', 1999], ['Bây giờ', 9999]];
+const CHANG: [ten: string, den: number][] = [['Thuở dựng nước', 0], ['Nghìn năm giành lại nước', 937], ['Dựng nước Đại Việt', 1400], ['Từ nhà Lê tới nhà Nguyễn', 1857], ['Những ngày đầu chống Pháp', 1900], ['Tìm đường cứu nước', 1929.99], ['Tới mùa thu độc lập', 1945.7], ['Chín năm kháng chiến', 1954.99], ['Bắc Nam một lòng', 1975.99], ['Dựng lại quê hương', 1999.99], ['Đất nước hôm nay', 9999]];
 
 const card = (part: Part, m: Mon) => `<li><a class="mon" href="${linkOf(part, m.id)}"><canvas data-icon="${m.id}" aria-hidden="true"></canvas><b>${m.ten}</b><small>${m.note}</small>${pips(part, m.id)}</a></li>`;
 const moMon = (part: Part, ds: Mon[]) => `<ul class="mons">${ds.map((m) => card(part, m)).join('')}</ul>`;
 const toan = () => NHOM_TOAN.map(([ten, ds]) => `<h2>${ten}</h2>${moMon('toan', ds.map((id) => monOf('toan', id)!))}`).join('');
 
+/** Hàng nút nhảy thẳng tới từng chặng, vì danh sách rất dài. */
+const nhayChang = () => `<nav class="nhay" aria-label="Nhảy tới từng thời">${CHANG.map(([ten]) => `<button type="button" data-nhay>${ten}</button>`).join('')}</nav>`;
+
 function timeline() {
   let from = -9999;
   return CHANG.map(([ten, den]) => {
     const list = CHUYEN.filter((m) => m.nam > from && m.nam <= den); from = den;
-    return `<h2>${ten}</h2><ol class="timeline">${list.map((m) => `<li><a class="row" href="${linkOf('chuyen', m.id)}"><img src="./img/chuyen/${m.id}.webp" alt="" width="96" height="66" loading="lazy" decoding="async"><span><b>${m.ten}</b><small>${m.note}</small>${pips('chuyen', m.id)}</span></a></li>`).join('')}</ol>`;
+    return `<h2 data-chang>${ten}</h2><ol class="timeline">${list.map((m) => `<li><a class="row" href="${linkOf('chuyen', m.id)}"><img src="./img/chuyen/${m.id}.webp" alt="" width="96" height="66" loading="lazy" decoding="async"><span><b>${m.ten}</b><small>${m.note}</small>${pips('chuyen', m.id)}</span></a></li>`).join('')}</ol>`;
   }).join('');
 }
 
@@ -30,10 +33,12 @@ export function list(root: HTMLElement, part: Part) {
     <main class="page">
       <header class="banner"><canvas data-banner aria-hidden="true"></canvas><a class="round" href="#/" aria-label="Về xóm">${backIcon}</a><div><h1>${k.loai}</h1><p>${k.ten}</p></div>${nutTieng()}</header>
       <p class="lead">${k.loi}</p>
-      ${part === 'chuyen' ? timeline() : part === 'toan' ? toan() : (part === 'lam' ? ke() : '') + moMon(part, DANH_MUC[part])}
+      ${part === 'chuyen' ? nhayChang() + timeline() : part === 'toan' ? toan() : (part === 'lam' ? ke() : '') + moMon(part, DANH_MUC[part])}
     </main>`;
   const offs = [paintInto(root.querySelector('[data-banner]')!, BANNER[part])];
   root.querySelectorAll<HTMLCanvasElement>('[data-icon]').forEach((el) => offs.push(paintInto(el, part === 'lam' ? toyIcon(el.dataset.icon!) : ICON[el.dataset.icon!])));
+  const chang = root.querySelectorAll<HTMLElement>('[data-chang]');
+  root.querySelectorAll<HTMLElement>('[data-nhay]').forEach((nut, i) => nut.addEventListener('click', () => chang[i]?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' })));
   return () => offs.forEach((f) => f());
 }
 

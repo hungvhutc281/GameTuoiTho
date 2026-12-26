@@ -1,0 +1,92 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 8: Đấu tranh giành độc lập thời kì Bắc thuộc | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-8-dau-tranh-gianh-doc-lap-thoi-ki-bac-thuoc.jsp
+nguon: Wikipedia tiếng Việt: Mai Thúc Loan | https://vi.wikipedia.org/wiki/Mai_H%E1%BA%AFc_%C4%90%E1%BA%BF
+luu: Chuyện gánh vải nộp cho nhà Đường là lời kể lưu truyền trong dân gian. Khởi nghĩa Hoan Châu là việc có thật, được chép trong sử.
+nhac: dllnMMMkbM
+hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
+tieng: 2 dap; 3 trong; 4 bua; 5 trong quanreo; 6 guom quanreo; 7 trong reo; 9 trong
+vai loan = Mai Thúc Loan | ao:#5a4632 quan:#33291f da:#8a5634 mu:khan
+vai giap = Mai Thúc Loan | giap ao:#7a2f2a quan:#33291f da:#8a5634 mu:khan cam:guom
+vai me = Mẹ già | gia nu ao:#7a5a48 toc:bui
+vai ti = Cậu Tí | be ao:#e8a530 quan:#5a4a3a toc:chom
+vai ban = Bác phu gánh | ao:#6a5a44 quan:#3a332c mu:non kho
+vai quan = Quan nhà Đường | dai ao:#3a4a7a vien:#e8c98a mu:quan rau
+
+== rung som
+@ loan -0.4 0 vui om; me 0.7 0 vui
++ bo-cui 0 0.8; gio-ca -1.8 -0.4 0 0.8; cay 1.9 -0.9
+Mai Thúc Loan sinh ra ở vùng Hoan Châu, nay thuộc Nghệ An, Hà Tĩnh. Nhà nghèo, cậu sớm đi kiếm củi, chăn trâu thuê nuôi mẹ. Da cậu đen bóng vì nắng, sức khỏe hơn người.
+me> Con gánh ít thôi kẻo đau vai.
+loan> Con gánh được mà mẹ, mẹ cứ nghỉ tay đi!
+? Lúc nhỏ, Mai Thúc Loan làm việc gì giúp mẹ? | Kiếm củi, chăn trâu | Bán vàng | Đóng tàu lớn | Dạy đàn | Cậu bé nghèo làm lụng từ nhỏ nên rất khỏe.
+
+== lang am
+@ quan -0.6 0 gian chi; ban 0.6 0.1 buon cui; ti 1.4 0.3 lo
++ co-lau 0 -1.4; bao-gao -1.9 -0.4 20 0.9; bao-gao 2.2 -0.5 0 0.8
+Hồi ấy nước ta bị nhà Đường bên phương Bắc đô hộ. Dân phải nộp đủ thứ thuế, lại bắt đi phu, đi gánh hàng quanh năm. Nhà nào cũng kiệt sức.
+quan> Nộp thiếu một đấu cũng không được!
+? Nước ta khi ấy bị ai đô hộ? | Nhà Đường | Nhà Thanh | Quân Pháp | Quân Xiêm | Nhà Đường cai trị nước ta gần ba trăm năm.
+
+== duongrung trua
+@ ban -0.6 0 buon; loan 0.4 0 quyet; ti 1.2 0.3 buon
++ gio-ca -1.6 0.3 0 0.9; gio-ca 2 0 0 0.9
+Dân gian kể rằng, dân phu phải gánh vải quả đi nộp cho nhà Đường. Đường xa, nắng gắt, nhiều người kiệt sức ngã xuống bên đường.
+ban> Tôi không bước nổi nữa rồi, chú Loan ơi.
+loan> Bác vịn vào vai tôi. Không ai bị bỏ lại hết!
+? Theo lời kể dân gian, dân phu phải gánh thứ quả gì? | Quả vải | Quả dừa | Quả mít | Quả sầu riêng | Chuyện gánh vải nói lên nỗi khổ của dân ta thời ấy.
+
+== trai dem
+@ loan 0 0 quyet gio; ban -1 0 quyet; ti 0.95 0.3 ngac
++ lua 0 0.9 0 0.8
+* dan 6 0 -1.5 4
+Đêm ấy bên đống lửa, Mai Thúc Loan đứng lên nói với mọi người. Chịu khổ mãi cũng chết, chi bằng cùng nhau đứng dậy, đuổi giặc giữ lấy quê hương.
+loan> Ai muốn làm chủ quê mình thì theo tôi!
+ban> Chúng tôi theo anh!
+? Mai Thúc Loan kêu gọi mọi người làm gì? | Đứng dậy đuổi giặc | Đi ngủ sớm | Trồng thêm vải | Dọn nhà lên núi | Ông kêu gọi dân phu cùng khởi nghĩa.
+
+== nui
+@ loan -0.5 0 quyet chi; ban 0.6 0 vui cui; ti 1.4 0.3 vui
++ gach -1.8 -0.3 0 0.9; no-than 2.1 -0.8 0 0.9; giao -2.2 0.2
+* dan-cong 5 0 -1.7 4
+Nghĩa quân chọn vùng núi Hùng Sơn hiểm trở để xây thành Vạn An. Người đắp lũy, người rèn giáo, người góp gạo. Tiếng búa vang từ sáng tới khuya.
+ti> Cháu bé nhưng cháu biết đưa nước cho các chú!
+? Nghĩa quân xây thành tên là gì? | Vạn An | Cổ Loa | Tây Đô | Phú Xuân | Thành Vạn An nằm bên sông Lam, thuộc Nghệ An ngày nay.
+
+== trai som
+@ giap 0 0 quyet gio; ban -1 0 quyet; ti 1 0.3 cuoi reo
++ co -1.9 -0.7; trong 1.9 -0.5 0 1
+* linh-co 7 0 -1.6 4.6
+Năm 713, Mai Thúc Loan dựng cờ khởi nghĩa. Nhân dân khắp vùng kéo về theo ông. Người Chăm-pa, người Chân Lạp cũng giúp sức.
+giap> Vì quê hương, tiến lên!
+? Khởi nghĩa của Mai Thúc Loan nổ ra năm nào? | Năm 713 | Năm 40 | Năm 938 | Năm 1418 | Khởi nghĩa Hoan Châu bắt đầu từ năm 713.
+
+== thanh
+@ giap -0.3 0 quyet danh; quan 1 0 lo chay
++ thang -1.7 -0.6; co -1.8 -0.6
+* linh 6 -1 -1.6 3
+Nghĩa quân đánh ra Bắc, tiến thẳng đến thành Tống Bình, là Hà Nội ngày nay. Quan cai trị nhà Đường sợ quá, bỏ thành chạy trốn.
+quan> Chạy mau, quân của Vua Đen tới rồi!
+? Quan nhà Đường làm gì khi nghĩa quân đến? | Bỏ thành chạy trốn | Mở tiệc đón | Đi ngủ | Trồng cây | Thành Tống Bình được giải phóng.
+
+== thanh vang
+@ giap 0 0 vui; me -1 0 khoc om; ti 1 0.3 cuoi reo
++ trong-dong -2 -0.6 0 0.9; co 2 -0.6
+* dan-reo 7 0 -1.6 4.6
+Dân tôn ông làm vua. Vì nước da ngăm đen, ông lấy hiệu là Mai Hắc Đế, nghĩa là Vua Đen họ Mai. Lần đầu sau bao năm, dân không phải nộp cống nữa.
+ti> Vua của mình đen giòn như cột nhà cháy ấy, mẹ nhỉ!
+giap> Đen vì nắng quê mình đấy cháu ạ!
+? "Mai Hắc Đế" nghĩa là gì? | Vua Đen họ Mai | Vua cao nhất | Vua trẻ con | Vua đi biển | "Hắc" nghĩa là đen, "Đế" nghĩa là vua.
+
+== rung am
+@ giap -0.4 0 buon quyet; ban 0.7 0 buon
++ co 1.9 -0.8; khoi -1.9 -1 0 0.8
+Về sau nhà Đường đem mười vạn quân sang. Nghĩa quân chống cự kiên cường nhưng quân ít, phải rút vào rừng. Mai Hắc Đế lâm bệnh rồi mất.
+ban> Ngài yên lòng, con cháu sẽ còn đứng lên nữa.
+? Vì sao nghĩa quân phải rút vào rừng? | Quân nhà Đường quá đông | Trời quá đẹp | Hết trò chơi | Muốn hái nấm | Nhà Đường huy động một đạo quân rất lớn sang đàn áp.
+
+== dinh
+@ ti -0.5 0.3 vui chap; me 0.6 0 vui chap
++ co-theu 0 -1.5; hoa-sen 1.7 -0.3; hoa-sen -1.7 -0.3
+Nhân dân Nghệ An lập đền thờ Vua Mai. Mỗi độ xuân về, trống hội lại vang bên sông Lam, nhắc con cháu nhớ người anh hùng nghèo khó mà chí lớn.
+ti> Lớn lên cháu cũng sẽ không bỏ ai lại phía sau!
+? Đền thờ Vua Mai có ở đâu? | Nghệ An | Cà Mau | Hà Giang | Cần Thơ | Quê hương Nghệ An luôn nhớ ơn ông.

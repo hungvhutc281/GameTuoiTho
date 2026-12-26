@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Đường sắt Bắc Nam | https://vi.wikipedia.org/wiki/%C4%90%C6%B0%E1%BB%9Dng_s%E1%BA%AFt_B%E1%BA%AFc_Nam
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
+luu: Bác lái tàu Hỏa, cô Hiền thợ cầu và bé Ray là nhân vật kể chuyện. Việc nối lại đường sắt và chuyến tàu Thống Nhất đầu tiên ngày 31 tháng 12 năm 1976 là có thật.
+nhac: dbhvhkVvkt
+hat: gVMUcgqs9RY | Tàu anh qua núi | NSND Thanh Hoa
+tieng: 0 xe; 1 no; 2 bua; 3 bua; 4 dap; 5 coi; 6 xe; 7 cuoi; 8 coi; 9 xe
+vai hoa = Bác lái tàu Hỏa | gia ao:#33475c quan:#26334a mu:coi mau:#26334a rau
+vai hien = Cô Hiền thợ cầu | nu tre ao:#5a7a9a quan:#26222a mu:coi mau:#c8a83a
+vai ray = Bé Ray | be ao:#e0803a quan:#33475c
+vai me = Mẹ của Ray | nu ao:#7a5a48 quan:#26222a
+
+== ga chieu
+@ hoa 0 0 nghi; ray 0.95 0.3 ngac chi
++ den-bao -1.6 0.4; cot-moc 1.8 0
+Bác Hỏa lái tàu từ thuở trẻ. Bác kể: năm 1936, đường sắt nối Hà Nội với Sài Gòn làm xong, tàu chạy một mạch suốt chiều dài đất nước.
+ray> Thế sao bây giờ tàu chỉ tới giữa đường thôi ạ?
+? Đường sắt Bắc Nam làm xong lần đầu năm nào? | 1936 | 1010 | 2010 | 1800 | Đường sắt dài hơn một nghìn bảy trăm cây số.
+
+== cau am
+@ hoa 0 0 buon; hien 1 0 buon
++ khoi 1.9 -1.8; gach -1.8 0.2
+Rồi chiến tranh tới, đường bị cắt đôi. Bom phá cầu, phá hầm, phá nhà ga. Đường ray cong queo, cỏ mọc lút cả thanh tà vẹt.
+hoa> Hơn hai mươi năm rồi, còi tàu của bác chưa kêu tới Sài Gòn.
+? Vì sao đường sắt bị gián đoạn nhiều năm? | Vì chiến tranh chia cắt | Vì hết than | Vì trời mưa | Vì tàu ngủ quên | Cầu gãy, hầm sập, ga cháy khắp dọc đường.
+
+== hoinghi
+@ hien 0 0 quyet reo; hoa -1 0 cuoi
++ cuon-to 1.7 0.3; co-sao -1.9 -0.8
+* cong-nhan 4 0 -1.8 3.8
+Thống nhất rồi, việc lớn đầu tiên là nối lại đường tàu. Cả nước cử thợ, bộ đội, thanh niên ra công trường: phải xong trong hơn một năm!
+hien> Nối đường ray là nối lòng người. Em xin đi ngay!
+? Sau thống nhất, mọi người gấp rút làm gì? | Nối lại đường sắt Bắc Nam | Xây tháp | Đào kênh sang Lào | Trồng tuyết tùng | Đường tàu thông thì người hai miền về với nhau.
+
+== cau
+@ hien 0 0 quyet keo; hoa 1 0 vui chi
++ dong-go 1.8 0.2; xe-keo -1.9 -1.2 30 0.8
+* cong-nhan 5 0 -1.8 4.2
+Cô Hiền treo mình trên dây, bắt từng con ốc. Hơn một nghìn cây cầu lớn nhỏ phải dựng lại, sắt cầu cũ gãy được đem nối cho cầu mới.
+hien> Con ốc này là con ốc của Thống Nhất, phải siết thật chặt!
+? Các cô chú công nhân phải dựng lại bao nhiêu cây cầu? | Hơn một nghìn | Hai | Mười | Năm | Hàng vạn người cùng làm suốt ngày đêm.
+
+== duongrung
+@ hien 0 0 cuoi; ray 0.95 0.3 vui om; me -1 0 cuoi
++ cuoc-xeng -1.8 0.2; bao-gao 1.8 0; hu-gao 1.5 0.5
+* dan-cong 4 0 -1.8 3.8
+Dân hai bên đường góp tre, góp đá, nấu nước chè cho thợ. Bé Ray nhặt từng cái đinh rơi, bỏ đầy một ống bơ.
+ray> Cháu nhặt được ba mươi cái đinh rồi cô Hiền ơi!
+? Bé Ray góp sức bằng cách nào? | Nhặt đinh rơi | Lái tàu | Đúc sắt | Vẽ bản đồ | Việc nhỏ của em bé cũng giúp con tàu chạy êm.
+
+== ga dem
+@ hoa 0 0 cuoi reo; hien 1 0 khoc; ray -0.95 0.3 cuoi reo
++ co-sao -1.9 -1; co-sao 1.9 -1; dong-ho 1.7 0.2
+* dan-pho 4 0 -1.6 3.6
+Đêm 31 tháng 12 năm 1976, ga Hà Nội sáng rực. Đoàn tàu Thống Nhất kéo một hồi còi dài. Cùng lúc ấy, một đoàn tàu khác cũng rời ga Sài Gòn.
+hoa> Tu... tu... Mời bà con lên tàu vào Nam!
+? Đoàn tàu Thống Nhất đầu tiên chạy ngày nào? | 31 tháng 12 năm 1976 | 30 tháng 4 năm 1975 | 2 tháng 9 năm 1945 | 1 tháng 6 năm 2020 | Người ta gọi đó là chuyến tàu mơ ước.
+
+== cau sang
+@ hoa 0 0 vui vay; hien 1 0 cuoi vay
++ dau-tau -1.8 -1.6 80 0.7; toa-tau 1.2 -1.7 80 0.7
+* dan-co 4 0 -1.2 4
+Tàu qua cầu Hiền Lương thuở nào còn chia đôi, qua đèo Hải Vân mây phủ. Ga nào cũng đông người ra vẫy, tung hoa lên thân tàu.
+hien> Kia, cây cầu em bắt ốc đấy bác Hỏa ơi!
+? Tàu Thống Nhất đi qua đèo nổi tiếng nào? | Đèo Hải Vân | Đèo Mã Pí Lèng | Đèo Ô Quy Hồ | Đèo Khau Phạ | Đường tàu men theo núi, một bên là biển xanh.
+
+== nha
+@ me 0 0 khoc om; ray 0.95 0.3 cuoi; hoa -1 0 vui
++ vali -1.8 0.3; dua -1.5 0.6 0 0.6; gio-ca 1.8 0.3
+Trên tàu có người mẹ đi tìm con, có chú bộ đội về thăm quê, có bà cụ ôm giỏ cam ra Bắc tặng chị gái hai mươi năm chưa gặp.
+me> Mấy chục năm mới có một chuyến đi, mà đi ba ngày ba đêm vẫn thấy nhanh!
+? Hành khách trên tàu mong điều gì nhất? | Gặp lại người thân | Ngủ thật nhiều | Mua sắm | Câu cá | Mỗi toa tàu chở đầy những cuộc đoàn viên.
+
+== phosaigon sang
+@ ray 0 0.2 cuoi reo; hoa 1 0 khoc; hien -1 0 cuoi vay
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 6 0 -1.8 4.4
+Hai đoàn tàu tới nơi, ga Hà Nội, ga Sài Gòn đều vỡ òa. Người ôm nhau cười, người ôm nhau khóc, tiếng Bắc lẫn tiếng Nam.
+hoa> Còi tàu của tôi tới Sài Gòn rồi!
+? Bác Hỏa vui vì điều gì? | Tàu lại chạy tới Sài Gòn | Được nghỉ việc | Mua xe mới | Trời mưa | Giấc mơ hai mươi năm của người lái tàu đã thành.
+
+== ga hoa
+@ ray 0 0.2 vui chi; hien 1 0 vui
++ den-bao -1.6 0.4; hoa-sen 1.7 0.4
+* hoc-tro 4 0 -1.6 3.8
+Ngày nay tàu Thống Nhất chạy nhanh gấp đôi, có toa giường êm, có cửa sổ ngắm biển. Người ta vẫn gọi nó bằng cái tên từ năm ấy.
+ray> Lớn lên cháu sẽ lái tàu, kéo còi thật to!
+? Vì sao đoàn tàu mang tên Thống Nhất? | Vì nối liền hai miền đất nước | Vì có một toa | Vì sơn một màu | Vì chạy một mình | Từ Hà Nội tới Sài Gòn dài 1726 cây số.

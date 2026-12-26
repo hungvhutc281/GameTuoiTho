@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 17: Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1884 | https://vietjack.com/lich-su-8-kn/bai-17-cuoc-khang-chien-chong-thuc-dan-phap-xam-luoc-tu-nam-1858.jsp
+nguon: Wikipedia tiếng Việt: Nguyễn Đình Chiểu | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_%C4%90%C3%ACnh_Chi%E1%BB%83u
+luu: Bé Tư là nhân vật kể chuyện. Việc ông mù mắt, dạy học, làm thuốc, viết Lục Vân Tiên và không nhận tiền của Pháp là có thật.
+nhac: dbbodnCbCV
+tieng: 1 nguaphi sam; 3 but; 4 mo; 5 reo; 6 no; 8 coi; 9 votay
+vai chieu = Thầy đồ Chiểu | dai ao:#3a3532 vien:#8a8272 mu:khan rau
+vai tre = Chàng Chiểu | tre dai ao:#4a6a8a vien:#e8d9b0 mu:khan
+vai tu = Bé Tư | be nu ao:#e8a530 quan:#3a332f toc:bim
+vai lang = Thầy thuốc già | gia dai ao:#5a7a5a vien:#e8d9b0 raubac mu:khan
+vai tay = Ông quan Pháp | ao:#e9e2d6 quan:#3a3a42 mu:coi mau:#e9e2d6 da:#f2cda8 rau
+
+== lop som
+@ tre 0 0 vui viet
++ sach 1.8 -0.3; bang -1.9 -0.9 20 0.9; ban 0 0.9
+* hoc-tro 4 0 -1.5 3.6
+Nguyễn Đình Chiểu sinh năm 1822 ở Gia Định, chăm học, hiếu thảo. Hai mươi mốt tuổi, chàng đỗ Tú tài, khăn gói ra Huế chờ khoa thi lớn.
+tre> Đỗ rồi, việc đầu tiên là về khoe với mẹ!
+? Nguyễn Đình Chiểu ra Huế để làm gì? | Chờ khoa thi | Đi buôn | Đi chơi hội | Học bơi | Ông đỗ Tú tài năm 1843.
+
+== duongrung am
+@ tre 0 0 khoc
++ ngua -1.8 -0.8 20 0.8
+Chưa kịp thi thì chàng nhận tin mẹ mất. Chàng bỏ thi, đi bộ hàng nghìn dặm về chịu tang. Dọc đường, vì khóc nhiều lại ốm nặng, đôi mắt chàng mờ dần rồi mù hẳn.
+tre> Mẹ ơi, đường về nhà sao tối thế này?
+? Vì sao đôi mắt chàng bị mù? | Khóc thương mẹ và ốm nặng | Nhìn mặt trời | Đọc truyện tranh | Bị cát bay | Khi ấy chàng mới hai mươi sáu tuổi.
+
+== nha
+@ lang -0.4 0 vui; tre 0.7 0 buon ngoi
++ tui-thuoc -1.8 -0.1; noi 1.8 -0.3
+Một thầy thuốc già cưu mang chàng. Mắt không chữa khỏi được, nhưng thầy dạy chàng nghề thuốc: bắt mạch bằng tay, nhận lá thuốc bằng mùi.
+lang> Mắt con tối, nhưng lòng con sáng, thế là đủ để cứu người.
+? Chàng nhận ra lá thuốc bằng cách nào? | Ngửi mùi | Nhìn màu | Hỏi con mèo | Đếm lá | Thầy thuốc mù phải dùng mũi, dùng tay thay cho mắt.
+
+== lop chieu
+@ chieu -0.4 0 vui; tu 0.7 0.2 vui viet
++ ban 0.6 0.9; sach -1.8 -0.2
+* hoc-tro 5 0 -1.5 4
+Về Gia Định, ông mở lớp dạy học. Học trò tới rất đông, gọi ông là đồ Chiểu. Ông không nhìn thấy sách, vì tất cả sách đã nằm trong đầu ông.
+tu> Thầy không nhìn mà biết con viết sai chữ, hay ghê!
+? Bà con gọi ông bằng tên thân mật gì? | Đồ Chiểu | Trạng Lường | Lãn Ông | Vua Đen | "Đồ" là thầy dạy học thời xưa.
+
+== nha dem
+@ chieu -0.3 0 vui chi; tu 0.7 0.2 vui viet
++ den-dau 0 0.9; nghien 0.7 0.9
+Ông đọc cho học trò chép truyện thơ Lục Vân Tiên, kể về chàng trai đánh cướp cứu người mà không cần trả ơn, và cô gái Kiều Nguyệt Nga thủy chung.
+chieu> Làm ơn há dễ trông người trả ơn.
+tu> Con thích Lục Vân Tiên nhất, bẻ cây làm gậy đánh cướp luôn!
+? Lục Vân Tiên là người thế nào? | Dũng cảm, giúp người không cần trả ơn | Ham tiền | Lười học | Hay khóc nhè | Câu chuyện dạy người ta sống tốt, sống có nghĩa.
+
+== cho
+@ tu 0 0.3 cuoi reo; lang -0.95 0 vui
++ bao-gao 1.9 -0.2 0 0.9
+* dan 6 0 -1.7 4.4
+Truyện Lục Vân Tiên lan đi khắp Nam Bộ. Người chèo ghe, người bán chợ, người gánh nước đều thuộc và ngân nga. Điệu ấy gọi là nói thơ Vân Tiên.
+lang> Nghe nói thơ Vân Tiên, chèo ghe suốt đêm chẳng mỏi!
+? Người dân yêu Lục Vân Tiên thế nào? | Thuộc lòng và ngâm nga | Cất vào tủ | Đốt đi | Không ai biết | Ngày xưa ít người biết chữ, thơ truyền nhau bằng miệng.
+
+== lang am
+@ chieu -0.3 0 quyet; tu 0.7 0.3 lo
++ khoi 1.9 -1.2; vali -1.7 0
+Giặc Pháp chiếm Gia Định. Ông đưa gia đình về Ba Tri, Bến Tre. Mắt mù không cầm gươm được, ông cầm bút, viết những bài văn khiến giặc phải sợ.
+chieu> Chở bao nhiêu đạo thuyền không khẳm, đâm mấy thằng gian bút chẳng tà!
+? Ông đánh giặc bằng gì? | Ngòi bút | Cây gươm | Khẩu pháo | Con ngựa | Thơ văn của ông cổ vũ tinh thần nghĩa quân.
+
+== dong chieu
+@ chieu 0 0 buon; tu 0.95 0.3 buon
++ den -1.8 -0.3; co-lau 1.9 -0.7
+* ba-ba 5 0 -1.8 4
+Ông viết Văn tế nghĩa sĩ Cần Giuộc, khóc những người nông dân chân đất dám xông vào đồn giặc. Đọc bài văn ấy, ai cũng rơi nước mắt, ai cũng thấy tự hào.
+chieu> Sống đánh giặc, thác cũng đánh giặc.
+? Bài văn tế ấy viết về ai? | Những nông dân đánh giặc | Nhà vua | Con chim | Lính Pháp | Lần đầu tiên người nông dân nghèo thành anh hùng trong văn chương.
+
+== nha
+@ tay -0.6 0 vui dua; chieu 0.6 0 quyet
++ hom-vang -1.7 0.2; tui-thuoc 1.8 -0.2
+Quan Pháp tìm tới, hứa trả lại đất, cho tiền, xin được in thơ của ông. Ông nói tai mình nghễnh ngãng, rồi từ chối hết.
+tay> Chúng tôi sẽ trả lại đất đai cho ông.
+chieu> Đất nước đã mất, mảnh đất riêng của tôi có đáng gì!
+? Ông làm gì khi quan Pháp cho tiền, cho đất? | Từ chối | Nhận ngay | Xin thêm | Cất đi | Ông giữ trọn lòng yêu nước cho đến cuối đời.
+
+== lang vang
+@ tu 0 0.3 vui chap
++ co-theu -1.9 -0.7; hoa-sen 1.8 -0.3; sach 0 0.9
+* dan-reo 5 0 -1.8 4.2
+Ông mất năm 1888, cả cánh đồng Ba Tri trắng khăn tang của học trò, của người bệnh. Năm 2022, UNESCO cùng Việt Nam kỷ niệm hai trăm năm ngày sinh của ông.
+tu> Thầy ơi, mắt thầy không thấy mà thầy soi đường cho chúng con.
+? Nguyễn Đình Chiểu cùng lúc làm những nghề gì? | Thầy giáo, thầy thuốc, nhà thơ | Thợ rèn, thợ mộc | Lái đò, bán hàng | Ca sĩ, họa sĩ | Khuyết tật không ngăn được ông sống đẹp và có ích.

@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 17: Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1884 | https://vietjack.com/lich-su-8-kn/bai-17-cuoc-khang-chien-chong-thuc-dan-phap-xam-luoc-tu-nam-1858.jsp
+nguon: Wikipedia tiếng Việt: Nguyễn Trung Trực | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Trung_Tr%E1%BB%B1c
+luu: Bé Tí và chú Sáu là nhân vật kể chuyện. Trận Nhật Tảo, trận Kiên Giang và câu nói trước lúc hi sinh được ghi lại trong sử.
+nhac: dlCnCCCbCt
+hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
+tieng: 0 nuoc; 1 no; 3 trong; 4 cheo; 5 lua quanreo; 6 reo; 7 trong quanreo; 9 trong
+vai truc = Nguyễn Trung Trực | ao:#3a3532 quan:#2b2522 khan:#a8432e mu:khan
+vai sau = Chú Sáu | tre ao:#5a4a3a quan:#33291f mu:non
+vai ti = Bé Tí | be ao:#5aa5d6 quan:#33302f toc:ngan
+vai me = Má anh Trực | gia nu ao:#5a3a4a mu:khan
+vai tay = Sĩ quan Pháp | ao:#2f4a7a quan:#e9e2d6 mu:coi mau:#2f4a7a da:#f2cda8 rau
+
+== song som
+@ truc -0.4 0 cuoi; ti 0.6 0.3 vui; me 1.4 0 vui
++ thuyen-mui -1.9 -1 20 0.9; gio-ca 2.2 0.2
+Bên dòng Vàm Cỏ Đông hiền hòa có chàng trai chài lưới tên là Nguyễn Văn Lịch. Chàng khỏe mạnh, giỏi võ, thật thà, nên bà con quen gọi là Quản Chơn, rồi Trung Trực.
+ti> Anh Trực ơi, dạy em quăng chài với!
+? Nguyễn Trung Trực làm nghề gì? | Chài lưới | Thợ vàng | Thầy đồ | Thợ may | Quê ông ở vùng sông nước Tân An, nay thuộc tỉnh Tây Ninh.
+
+== cang am
+@ tay 0.6 0 gian chi; me -0.6 0 lo; ti -1.4 0.3 lo
+* linh-tay 5 0.9 -1.8 3
+Năm 1859, quân Pháp đem tàu sắt, súng lớn đánh chiếm Gia Định. Làng xóm ven sông khói lửa, người dân phải bồng bế nhau chạy giặc.
+me> Tàu nó bằng sắt, súng nó bằng đồng, mình lấy gì mà chống?
+? Quân nào đánh chiếm Gia Định năm 1859? | Quân Pháp | Quân Minh | Quân Nguyên | Quân Tống | Trước đó, năm 1858, chúng nổ súng ở Đà Nẵng.
+
+== lang dem
+@ truc 0 0 quyet gio; sau -0.95 0 quyet; ti 0.95 0.3 ngac
++ lua 0 0.9 0 0.6
+* ba-ba 6 0 -1.7 4.2
+Chàng trai chài lưới đứng lên gọi bà con cùng đánh giặc. Người góp ghe, người góp gạo, người góp mẻ lưới. Vũ khí chỉ là giáo, mác và lòng gan dạ.
+truc> Sông này là của mình. Không cho tàu nó nghênh ngang được!
+? Bà con đánh giặc bằng vũ khí gì? | Giáo, mác thô sơ | Máy bay | Xe tăng | Tên lửa | Vũ khí thô sơ nhưng lòng người thì rất mạnh.
+
+== nha dem
+@ truc -0.4 0 nghi chi; sau 0.6 0 vui
++ den-dau 0 0.8; ban 0 0.4 0 0.8
+Tàu Hi Vọng của Pháp hay đậu ở vàm Nhật Tảo, đe dọa cả vùng. Đánh thẳng thì không được. Trung Trực nghĩ ra một kế: giả làm đám ghe đi ăn cưới.
+sau> Kèn trống linh đình thế này, giặc làm sao mà ngờ!
+? Nghĩa quân giả làm gì để đến gần tàu giặc? | Đám ghe rước dâu | Đàn cá | Đoàn xiếc | Đàn vịt trời | Kế ấy khiến lính trên tàu mất cảnh giác.
+
+== song trua
+@ truc 0 0 vui; sau -0.95 0 cuoi; tay 1.3 -0.4 binh
++ tau-thuy 1.9 -2 -30 0.8; thuyen-mui -1.9 -1 20 0.9
+Trưa ngày 10 tháng 12 năm 1861, năm chiếc ghe thong thả cập vào mạn tàu. Một người bước lên chìa giấy xin đi buôn. Lính Pháp vừa thò đầu ra thì hiệu lệnh vang lên.
+truc> Bà con ơi, lên tàu!
+? Trận Nhật Tảo diễn ra ngày nào? | 10 tháng 12 năm 1861 | 2 tháng 9 năm 1945 | 7 tháng 5 năm 1954 | 30 tháng 4 năm 1975 | Trận đánh diễn ra giữa trưa.
+
+== song chieu
+@ truc 0 0 quyet gio; sau -1 0 cuoi reo
++ tau-thuy 1.7 -1.9 -20 0.8; lua-trai 1.5 -1.4 0 1.2; khoi 1.9 -1.8
+Nghĩa quân nhảy lên tàu, đánh giáp lá cà rồi châm lửa đốt. Lửa bén vào kho thuốc súng, con tàu Hi Vọng nổ tung, chìm xuống đáy sông.
+sau> Cháy rồi! Tàu sắt cũng chìm rồi bà con ơi!
+? Con tàu bị đốt cháy tên là gì? | Hi Vọng | Bình Minh | Sao Mai | Cá Voi | Tiếng Pháp là Espérance, nghĩa là hi vọng.
+
+== lang vang
+@ ti -0.4 0.3 cuoi reo; me 0.6 0 cuoi; sau 1.4 0 cuoi
++ trong -1.9 -0.6
+* dan-reo 6 0 -1.7 4.4
+Tin thắng trận bay đi khắp sáu tỉnh Nam Kỳ. Vua thưởng cho nghĩa quân, thưởng cả làng Nhật Tảo. Nhà thơ Huỳnh Mẫn Đạt viết: hỏa hồng Nhật Tảo oanh thiên địa.
+ti> Lửa hồng Nhật Tảo, trời đất cũng phải giật mình!
+? Tin thắng trận khiến nhân dân thế nào? | Vui mừng, thêm quyết tâm | Buồn ngủ | Sợ hãi | Không quan tâm | Lần đầu nghĩa quân đốt chìm được tàu chiến của Pháp.
+
+== thanh dem
+@ truc 0 0 quyet danh; tay 1.2 0 lo chay
++ co -1.9 -0.8
+* ba-ba 6 -0.8 -1.7 3
+Bảy năm sau, rạng sáng 16 tháng 6 năm 1868, ông lại dẫn quân đánh úp đồn Kiên Giang ở Rạch Giá, làm chủ đồn được mấy ngày. Câu thơ sau viết: kiếm bạc Kiên Giang.
+tay> Lại là ông Trực đó! Không thể nào tin được!
+? Năm 1868 ông đánh đồn nào? | Kiên Giang | Ngọc Hồi | Him Lam | Bạch Đằng | Đây là lần hiếm hoi nghĩa quân chiếm được cả một tỉnh lỵ.
+
+== nguc am
+@ truc 0 0 quyet; tay 1.2 0 nghi
++ xich -1.4 0.2
+Giặc bắt mẹ và dân làng để ép ông. Thương mẹ, thương dân, ông tự ra cho chúng bắt. Giặc dụ hàng, hứa cho làm quan to, ông chỉ cười.
+truc> Bao giờ người Tây nhổ hết cỏ nước Nam thì mới hết người Nam đánh Tây!
+? Câu nói của ông muốn nói điều gì? | Người Việt sẽ mãi đứng lên | Ông thích cỏ | Ông muốn làm vườn | Ông xin tha | Cỏ thì không bao giờ nhổ hết, lòng yêu nước cũng thế.
+
+== dinh
+@ ti -0.4 0.3 vui chap; me 0.6 0 vui chap
++ co-theu 1.9 -0.7; hoa-sen -1.8 -0.4
+* dan-reo 5 0 -1.8 4.2
+Ngày 27 tháng 10 năm 1868, ông ngã xuống, mới ba mươi tuổi. Dân Rạch Giá lập đền thờ, mỗi năm giỗ ông có hàng vạn người về, ăn cơm chung như một nhà.
+ti> Con cũng sẽ giữ con sông quê mình, ông Trực ơi!
+? Đền thờ ông nổi tiếng nhất ở đâu? | Rạch Giá | Hà Giang | Hải Phòng | Điện Biên | Lễ giỗ Nguyễn Trung Trực là di sản văn hóa phi vật thể quốc gia.

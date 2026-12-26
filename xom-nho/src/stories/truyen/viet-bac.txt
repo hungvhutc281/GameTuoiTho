@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 14: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1946 - 1950 | https://vietjack.com/lich-su-9-kn/bai-14-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
+nguon: Wikipedia tiếng Việt: Chiến dịch Việt Bắc | https://vi.wikipedia.org/wiki/Chi%E1%BA%BFn_d%E1%BB%8Bch_Vi%E1%BB%87t_B%E1%BA%AFc
+luu: Bé Mai và anh Lương pháo thủ là nhân vật kể chuyện. Chiến dịch Việt Bắc, trận sông Lô, trận đèo Bông Lau là có thật.
+nhac: hnCVCCVVhV
+hat: uNg2CJzUztM | Trường ca Sông Lô | NSND Quang Thọ, Quang Tú
+tieng: 0 chimhot; 1 no; 2 but; 3 ga; 4 no nuoc; 5 no; 6 reo; 7 buoc; 8 cheo; 9 votay
+vai luong = Anh Lương pháo thủ | tre ao:#6b7d56 quan:#56663f mu:beo
+vai mai = Bé Mai | be nu ao:#33475c quan:#26222a toc:bim
+vai ba = Bà ké Tày | gia nu ao:#2b2a3a quan:#26222a mu:khan
+vai chi = Chú chỉ huy | ao:#5f7348 quan:#4c5c3a mu:coi
+vai tay = Lính dù Pháp | ao:#8a8a5a quan:#7a7a4a mu:beo mau:#8a7a4a da:#f2cda8
+
+== rung som
+@ mai 0 0.2 vui; ba 0.95 0 vui
++ nha-san -1.9 -1.6 20 0.8; cay 1.9 -1
+Việt Bắc là núi rừng sáu tỉnh phía bắc, nơi Bác Hồ và chính phủ ở. Người Tày, Nùng, Dao che chở cán bộ như con. Trẻ em gặp người lạ đều biết trả lời: không biết.
+mai> Ai hỏi cháu cũng nói: không biết, không nghe, không thấy!
+? Vì sao Việt Bắc quan trọng? | Bác Hồ và chính phủ ở đó | Có kho báu | Có biển | Có tuyết | Người ta gọi Việt Bắc là Thủ đô gió ngàn.
+
+== rung am
+@ tay 0.6 0 gian; mai -0.6 0.3 lo chay; ba -1.4 0 lo
++ may-bay-canh-quat 1.9 -1.4 -40 0.8; khoi 2 -1.8
+* linh-tay 4 1 -1.8 2.4
+Tháng 10 năm 1947, khoảng một vạn hai nghìn quân Pháp tấn công Việt Bắc. Lính dù thả trắng trời Bắc Kạn, tàu chiến ngược sông Lô, xe tăng theo đường số 4.
+tay> Phải bắt được chính phủ Việt Minh!
+? Quân Pháp tấn công Việt Bắc bằng mấy đường? | Đường không, đường sông, đường bộ | Chỉ đường biển | Chỉ đường sắt | Đường hầm | Chúng muốn đánh nhanh, thắng nhanh.
+
+== chienkhu
+@ chi -0.4 0 quyet chi; luong 0.6 0 quyet; mai 1.4 0.3 nghi
++ ban 0 0.8; co-sao -1.9 -0.8
+Chỉ huy ta trải bản đồ ra: giặc như hai gọng kìm. Ta không chạy, mà sẽ bẻ gãy từng gọng: gọng đường sông và gọng đường bộ.
+chi> Nhất định phải phá tan cuộc tấn công mùa đông của giặc!
+? Quân Pháp chia thành hai gọng gì? | Gọng kìm | Gọng kính | Gọng ô | Gọng xe | Bẻ gãy hai gọng kìm thì giặc hết đường.
+
+== nha am
+@ ba 0 0 quyet; mai 0.9 0.3 vui keo
++ bao-gao -1.7 0; ga 1.7 0.3; noi 1.9 -0.4
+Dân bản làm vườn không nhà trống: giấu thóc vào hang, lùa trâu lên núi, để giặc tới không tìm thấy một hạt gạo, một con gà.
+ba> Nồi niêu cũng đem giấu. Cho nó đói meo!
+? "Vườn không nhà trống" nghĩa là gì? | Cất hết để giặc không lấy được gì | Bán nhà | Trồng thêm rau | Xây nhà mới | Không có cái ăn, giặc không ở lâu được.
+
+== song am
+@ luong 0 0 quyet danh; chi -0.95 0 quyet gio
++ phao-cao-xa -1.8 -0.6 60 0.8; tau-thuy 1.8 -2 -30 0.8; khoi 2 -1.8
+Ở Khoan Bộ, rồi Đoan Hùng, pháo ta đặt sát bờ sông Lô, chờ tàu giặc tới thật gần mới bắn. Có khẩu đội còn ngắm thẳng qua nòng pháo cho trúng.
+luong> Gần nữa, gần nữa... Bắn!
+? Pháo của ta đặt ở đâu để đánh tàu giặc? | Sát bờ sông Lô | Trên núi cao | Ngoài biển | Trong nhà | Nhiều tàu chiến, ca nô giặc chìm xuống sông.
+
+== duongrung
+@ chi 0 0 quyet gio; tay 1.1 -0.2 lo chay
++ xe-tai 1.9 -1.4 -30 0.8; khoi 2 -1.8; da -1.8 -0.4 0 1.2
+* bo-doi 4 -0.8 -1.8 2.6
+Trên đường số 4, ở đèo Bông Lau, quân ta mai phục, đánh tan cả đoàn xe giặc. Gọng kìm đường bộ gãy nốt.
+tay> Rừng này chỗ nào cũng có người bắn!
+? Trận đèo Bông Lau, quân ta đánh gì của giặc? | Đoàn xe trên đường số 4 | Đàn voi | Tàu ngầm | Khinh khí cầu | Đường số 4 sau này giặc gọi là con đường chết.
+
+== rung vang
+@ luong 0 0 cuoi reo; mai 0.9 0.3 cuoi reo; ba -0.95 0 cuoi
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan 5 0 -1.8 4
+Hơn hai tháng, sáu nghìn tên giặc bị loại, mười sáu máy bay rơi, mười một tàu chiến, ca nô chìm. Quân Pháp phải rút khỏi Việt Bắc.
+mai> Chìm hết rồi! Sông Lô nuốt hết tàu của nó rồi!
+? Kết quả chiến dịch Việt Bắc thế nào? | Quân Pháp thua, phải rút | Quân Pháp thắng | Hòa | Chưa đánh đã xong | Cơ quan đầu não của ta vẫn an toàn.
+
+== duongrung
+@ chi 0 0 vui; mai 0.9 0.3 vui chi
++ ba-lo -1.3 0.2; co-sao 1.9 -0.8
+* bo-doi 5 0 -1.8 4
+Quân đội ta non trẻ mới ba tuổi đã lần đầu thắng một chiến dịch lớn. Kế hoạch đánh nhanh thắng nhanh của giặc phá sản, chúng phải đánh lâu dài.
+chi> Đánh lâu dài thì ta giỏi hơn chúng nhiều!
+? Sau thất bại ở Việt Bắc, giặc phải làm gì? | Chuyển sang đánh lâu dài | Thắng ngay | Về nhà ngay | Xin làm bạn | Đánh lâu dài là điều quân Pháp sợ nhất.
+
+== song chieu
+@ luong 0 0 vui; mai 0.9 0.3 vui
++ thuyen-nho -1.7 -1.2; dan-chim 0 -1.9
+Nhạc sĩ Văn Cao đi dọc sông sau chiến thắng, viết bài Trường ca sông Lô. Dòng sông lại xanh, thuyền lại trôi, tiếng hát then lại vang.
+luong> Nghe sông hát kìa Mai!
+? Ai viết Trường ca sông Lô? | Văn Cao | Nguyễn Du | Lý Tự Trọng | Tô Hiến Thành | Ông cũng là tác giả bài Quốc ca.
+
+== nui vang
+@ mai 0 0.2 vui chi
++ co-sao -1.9 -0.8; hoa-dao 1.9 -0.8; bia 2.1 0
+* hoc-tro 5 0 -1.8 4.2
+Bên ngã ba sông Lô ở Đoan Hùng có tượng đài chiến thắng cao vời vợi. Việt Bắc hôm nay xanh mướt đồi chè, vườn quýt.
+mai> Mời các bạn lên thăm Việt Bắc, uống nước chè xanh!
+? Tượng đài chiến thắng sông Lô ở đâu? | Đoan Hùng | Cà Mau | Hội An | Đà Lạt | Đoan Hùng ở tỉnh Phú Thọ, nơi sông Lô gặp sông Chảy.

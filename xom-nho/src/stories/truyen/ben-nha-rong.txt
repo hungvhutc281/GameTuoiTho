@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 19: Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917 | https://vietjack.com/lich-su-8-kn/bai-19-phong-trao-yeu-nuoc-chong-phap-o-viet-nam-tu-dau-the-ki-xx.jsp
+nguon: Wikipedia tiếng Việt: Bến Nhà Rồng | https://vi.wikipedia.org/wiki/B%E1%BA%BFn_Nh%C3%A0_R%E1%BB%93ng
+luu: Anh Lê là người bạn được nhắc tới trong sách về Bác. Lời thoại viết theo câu chuyện "Hai bàn tay". Con tàu và ngày 5 tháng 6 năm 1911 là có thật.
+nhac: nodbxxeVVV
+hat: 8-BhZhO_N1I | Thăm bến Nhà Rồng | NSND Thái Bảo
+tieng: 0 chimhot; 1 trong; 2 reo; 3 buoc; 4 nuoc; 5 songbien; 6 lua; 7 songbien; 8 xe; 9 votay
+vai thanh = Anh Thành | tre ao:#f1ece0 quan:#33475c toc:ngan
+vai le = Anh Lê | tre ao:#5aa5d6 quan:#33302f toc:ngan
+vai cha = Cụ Phó bảng | gia dai ao:#3a3532 vien:#8a8272 mu:khan raubac
+vai bep = Bác bếp trưởng | ao:#fffdf6 quan:#4a5a6a mu:khan mau:#fffdf6 da:#f2cda8 rau
+vai be = Bé Bến Cảng | be ao:#e8a530 quan:#33302f toc:ngan
+
+== nha som
+@ thanh -0.4 0 vui; cha 0.7 0 binh chi
++ sach -1.8 -0.2; vong 1.7 -0.8 0 0.9
+Nguyễn Tất Thành sinh ở làng Sen, Nghệ An, trong một nhà nho nghèo. Từ bé anh đã nghe cha và các bác bàn chuyện nước mất nhà tan bên chén nước chè xanh.
+cha> Con ơi, học không phải để làm quan, mà để làm người.
+? Quê của Nguyễn Tất Thành ở đâu? | Nghệ An | Cần Thơ | Hà Nội | Đà Nẵng | Làng Sen ở huyện Nam Đàn, tỉnh Nghệ An.
+
+== pho am
+@ thanh 0 0 quyet
++ co -1.9 -0.8; trong 1.7 -0.2
+* dan 7 0 -1.8 4.6
+Mười tám tuổi, đang học ở Huế, anh xin nghỉ học để cùng nông dân đi chống thuế, làm người phiên dịch. Cảnh dân mình bị đánh đập khiến anh không sao quên được.
+thanh> Dân mình khổ thế này, mình ngồi học sao đành!
+? Ở Huế, anh Thành tham gia việc gì? | Phong trào chống thuế | Thi hát | Thi thả diều | Xây cầu | Đó là năm 1908, khi miền Trung sục sôi chống sưu thuế.
+
+== lop
+@ thanh 0 0 vui chi
++ bang -1.9 -0.9 20 0.9; sach 1.8 -0.3
+* hoc-tro 6 0 -1.5 4.4
+Trên đường vào Nam, anh dừng lại dạy học ở trường Dục Thanh, Phan Thiết. Thầy Thành dạy chữ, dạy thể dục, dẫn học trò ra biển ngắm chân trời.
+thanh> Bên kia chân trời ấy, người ta sống thế nào nhỉ?
+? Anh Thành từng dạy học ở trường nào? | Dục Thanh | Quốc Tử Giám | Bắc Lý | Bạch Mai | Trường Dục Thanh ở Phan Thiết nay vẫn còn.
+
+== phosaigon
+@ thanh -0.4 0 quyet; le 0.6 0 vui
++ xe-keo 1.9 -0.9 30 0.9; cua-hang -2 -1.2 20 0.9
+* dan-pho 4 0 -1.9 3.8
+Vào Sài Gòn, anh rủ một người bạn thân tên là Lê đi ra nước ngoài. Anh muốn xem nước Pháp và các nước khác làm thế nào, rồi trở về giúp đồng bào mình.
+le> Nhưng bạn ơi, lấy đâu ra tiền mà đi?
+? Anh Thành muốn ra nước ngoài để làm gì? | Học hỏi rồi trở về giúp đồng bào | Mua quần áo đẹp | Đi chơi | Trốn việc | Anh muốn tìm con đường mới để cứu nước.
+
+== cang chieu
+@ thanh -0.4 0 quyet dua; le 0.6 0 ngac
++ vali -1.6 0.3
+Anh Thành giơ hai bàn tay ra trước mặt bạn. Hai bàn tay gầy, nhưng ánh mắt thì sáng rực. Sau này, chính anh Lê kể lại câu chuyện ấy.
+thanh> Đây, tiền đây! Chúng ta sẽ làm việc. Làm bất cứ việc gì để sống và để đi!
+? Khi bạn hỏi tiền đâu, anh Thành làm gì? | Giơ hai bàn tay ra | Mở túi vàng | Bật khóc | Bỏ về | Anh tin rằng có hai bàn tay lao động thì đi đâu cũng sống được.
+
+== cang som
+@ thanh 0 0 quyet; be 0.95 0.3 vui vay
++ vali -0.7 0.3
+* dan-pho 4 0.4 -1.9 3
+Ngày 5 tháng 6 năm 1911, trên bến Nhà Rồng, chàng trai hai mươi mốt tuổi bước lên con tàu buôn Pháp La-tu-sơ Tơ-rê-vin, lấy tên mới là Văn Ba.
+be> Anh ơi, chừng nào anh về?
+? Anh Thành rời bến Nhà Rồng ngày nào? | 5 tháng 6 năm 1911 | 2 tháng 9 năm 1945 | 7 tháng 5 năm 1954 | 1 tháng 1 năm 2000 | Bến Nhà Rồng ở bên sông Sài Gòn.
+
+== lo
+@ thanh -0.4 0 quyet om; bep 0.7 0 binh chi
++ noi 1.8 -0.3; bao-gao -1.8 0; bo-cui 1.5 0.4 0 0.7
+Trên tàu, anh Ba phụ bếp, làm từ bốn giờ sáng tới chín giờ tối: nhóm lò, khuân than, gọt khoai, rửa nồi to bằng cả người mình. Mệt lả, đêm anh vẫn học tới khuya.
+bep> Cậu Ba, khiêng nốt sọt khoai này lên boong!
+? Trên tàu, anh Ba làm việc gì? | Phụ bếp | Lái tàu | Hát | Bán vé | Vừa làm việc nặng, anh vừa tự học thêm tiếng Pháp.
+
+== bien am
+@ thanh 0 0 lo keo
++ song-dang 0 -2.4; tau-thuy 1.7 -2.6 -40 0.9
+Có hôm sóng to như núi, chồm lên boong. Anh bám chặt dây thừng, suýt bị cuốn xuống biển. Vậy mà hôm sau anh lại dậy sớm nhất, mỉm cười làm việc.
+thanh> Sóng này chưa bằng nỗi khổ của đồng bào mình đâu!
+? Gặp sóng to, anh Ba làm thế nào? | Bám chắc, không bỏ cuộc | Đòi về nhà | Khóc | Nhảy xuống biển | Khó khăn không ngăn được chí lớn.
+
+== photay
+@ thanh 0 0 nghi
++ den-dien -1.8 -0.4; vali 1 0.3
+* nguoi-tay 5 0 -1.8 4.2
+Anh đi qua Pháp, châu Phi, Mỹ, Anh. Anh cào tuyết, đốt lò, làm vườn, rửa bát. Tới đâu anh cũng thấy người nghèo khổ như nhau, và người nghèo thì thương nhau.
+thanh> Thì ra ở đâu cũng có người bị áp bức như dân mình.
+? Anh Ba đã làm những việc gì để sống? | Cào tuyết, đốt lò, rửa bát | Làm vua | Buôn vàng | Đóng phim | Anh sống bằng chính đôi bàn tay của mình.
+
+== cang vang
+@ be 0 0.2 vui chi; le 0.95 0 vui
++ co-sao -1.9 -0.8; hoa-sen 1.9 0.2
+* dan-pho 5 0 -1.9 4.2
+Ba mươi năm sau, người ra đi ấy trở về, đem theo con đường cứu nước. Đó là Chủ tịch Hồ Chí Minh. Bến Nhà Rồng ngày nay là bảo tàng, ngày nào cũng đông khách.
+be> Hai bàn tay mình cũng làm được nhiều việc lắm đó!
+? Người thanh niên năm ấy sau này là ai? | Chủ tịch Hồ Chí Minh | Phan Bội Châu | Vua Duy Tân | Trần Phú | Người ra đi năm 1911 và trở về nước năm 1941.

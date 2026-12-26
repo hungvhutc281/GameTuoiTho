@@ -1,0 +1,83 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 9: Tình hình kinh tế, văn hoá, tôn giáo trong các thế kỉ XVI - XVIII | https://vietjack.com/lich-su-8-kn/bai-9-tinh-hinh-kinh-te-van-hoa-ton-giao-trong-cac-the-ki-xvi-xviii.jsp
+nguon: Wikipedia tiếng Việt: Alexandre de Rhodes | https://vi.wikipedia.org/wiki/Alexandre_de_Rhodes
+luu: Bé Mít và thầy đồ là nhân vật kể chuyện. Chữ Quốc ngữ là công sức của nhiều giáo sĩ và nhiều người Việt cùng làm.
+nhac: DdvnoendtV
+tieng: 0 songbien; 1 cuoi; 2 chimhot; 4 but; 5 songbien; 6 bua; 8 reo; 9 votay
+vai mit = Bé Mít | be ao:#e8a530 quan:#5a4a3a toc:chom
+vai rhodes = Ông Đắc Lộ | dai ao:#2f2a30 vien:#6a6460 rau mu:bui da:#f2cda8
+vai do = Thầy đồ | gia dai ao:#4a5a6a vien:#d9c89a mu:khan raubac
+vai me = Mẹ Mít | nu ao:#8a5a4a mu:non
+vai ky = Ông làm báo | dai ao:#3a4a5a vien:#d9c89a mu:khan
+
+== bien som
+@ rhodes 0.4 0 vui; mit -0.6 0.3 ngac chi; me -1.4 0 vui
++ thuyen-buom 1.9 -1.6 -30 1; vali 1.4 0.2
+Bốn trăm năm trước, có những giáo sĩ từ châu Âu xa xôi đến nước ta giảng đạo. Một người trong số đó là Alexandre de Rhodes, người Việt gọi là ông Đắc Lộ.
+mit> Mẹ ơi, ông kia tóc xoăn, mũi cao ghê!
+? Các giáo sĩ đến từ đâu? | Châu Âu | Châu Phi | Mặt Trăng | Nước Lào | Họ đi thuyền buồm cả năm trời mới tới nước ta.
+
+== lang
+@ rhodes -0.4 0 ngac nghi; me 0.6 0 cuoi; mit 1.3 0.3 cuoi
++ gieng -1.9 -0.8; gio-ca 2.2 0
+Ông mới tới, nghe người Việt nói chuyện mà cứ tưởng chim hót líu lo. Cùng một tiếng, đổi giọng một chút là sang nghĩa khác, khó ơi là khó!
+rhodes> Ma, má, mà, mạ… Trời ơi, tôi vừa gọi ai vậy?
+? Ông Đắc Lộ thấy tiếng Việt giống gì? | Tiếng chim hót | Tiếng sấm | Tiếng trống | Tiếng xe | Tiếng Việt có sáu thanh, nghe trầm bổng như hát.
+
+== san
+@ mit -0.4 0.3 cuoi chi; rhodes 0.6 0 vui viet
++ rom -1.9 -0.8 0 0.9; ga 1.8 0 0 0.9
+Một cậu bé dạy ông nói. Cậu chỉ con gà, ông ghi tiếng gà. Cậu chỉ cây tre, ông ghi tiếng tre. Trong sách, ông kể chỉ ba tuần cậu đã giúp ông phân biệt đủ các thanh.
+mit> Không phải "ca", là "gà"! Ông nói lại đi nào!
+? Ai đã dạy tiếng Việt cho ông Đắc Lộ? | Một cậu bé | Một con vẹt | Ông vua | Một chú lính | Ông viết rằng cậu bé ấy rất thông minh.
+
+== lop
+@ do -0.5 0 nghi; rhodes 0.6 0 vui
++ nghien 0 0.9; sach 1.8 -0.3; bang -1.9 -0.8 20 0.9
+Khi đó người Việt viết chữ Hán, chữ Nôm, rất đẹp nhưng nhiều nét, học cả chục năm mới thạo. Các giáo sĩ nghĩ: hay thử ghi tiếng Việt bằng chữ cái La-tinh xem sao?
+do> Tôi học mười năm mới viết được thư. Ông định học mấy hôm?
+? Trước đó người Việt viết loại chữ nào? | Chữ Hán và chữ Nôm | Chữ hình thú | Chữ nổi | Không có chữ | Chữ Nôm do người Việt sáng tạo từ chữ Hán.
+
+== nha dem
+@ rhodes -0.5 0 nghi viet; do 0.6 0 vui chi
++ den-dau 0 0.9; sach -1.8 -0.3
+Các giáo sĩ người Bồ Đào Nha, người Ý như Francisco de Pina, Gaspar do Amaral cùng nhiều người Việt miệt mài ghi âm, thêm dấu sắc, dấu huyền, dấu hỏi lên đầu chữ.
+do> Dấu huyền đi xuống như xuống dốc, dấu sắc đi lên như leo núi!
+? Chữ Quốc ngữ do ai làm ra? | Nhiều giáo sĩ và nhiều người Việt | Một mình bé Mít | Một ông vua | Một cái máy | Đó là công trình chung của rất nhiều người.
+
+== thuyen am
+@ rhodes 0 0 buon om y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05; song-dang 0 -3.4
+Ông Đắc Lộ nhiều lần bị trục xuất khỏi nước ta. Ông mang theo tập bản thảo ghi hàng nghìn tiếng Việt, lênh đênh trên biển trở về châu Âu.
+rhodes> Người có thể đi xa, nhưng những tiếng này phải ở lại.
+? Ông Đắc Lộ mang theo gì khi rời đi? | Tập bản thảo tiếng Việt | Con voi | Hũ vàng | Cây tre | Bản thảo ấy về sau được in thành sách.
+
+== xuong
+@ rhodes 0 0 vui; ky 1.1 0 vui
++ may-in -1.5 -0.4; sach 0 0.9; bao-giay 1.8 -0.2
+Năm 1651, tại thành Rô-ma, cuốn Từ điển Việt - Bồ - La được in ra. Đây là cuốn từ điển tiếng Việt đầu tiên dùng chữ cái La-tinh.
+rhodes> Từ nay, tiếng nói của xứ ấy đã nằm trên trang giấy.
+? Cuốn từ điển đầu tiên in năm 1651 ở đâu? | Rô-ma | Hà Nội | Bắc Kinh | Pa-ri | Từ điển ghi song song ba thứ tiếng: Việt, Bồ Đào Nha và La-tinh.
+
+== pho
+@ ky 0 0 vui dua; mit -0.9 0.3 vui; me 0.95 0 ngac
++ bao-giay -1.8 0; bao-giay 1.8 0.1
+Hơn hai trăm năm sau, năm 1865, tờ Gia Định báo ra đời ở Sài Gòn, in bằng chữ Quốc ngữ. Người dân lần đầu được đọc báo viết đúng tiếng mình nói hằng ngày.
+ky> Báo đây! Biết hai mươi mấy chữ cái là đọc được liền!
+? Tờ báo chữ Quốc ngữ đầu tiên tên là gì? | Gia Định báo | Báo Thiếu nhi | Báo Mặt Trăng | Báo Thể thao | Ông Trương Vĩnh Ký là người có công lớn với tờ báo này.
+
+== san chieu
+@ do 0 0 vui chi; mit -0.9 0.3 vui viet; me 0.95 0 vui viet
++ bang 1.9 -0.8 -20 0.9
+* dan 5 0 -1.6 4
+Đầu thế kỉ hai mươi, các cụ yêu nước khuyên mọi người học chữ Quốc ngữ cho mau biết đọc, mau mở mang. Từ em bé tới bà cụ đều đánh vần ê a.
+do> Chữ này học ba tháng là đọc được sách. Tôi chịu thua rồi!
+? Vì sao mọi người thích học chữ Quốc ngữ? | Dễ học, mau biết đọc | Vì được cho kẹo | Vì chữ rất to | Vì không cần học | Chữ Quốc ngữ giúp cả nước xóa mù chữ nhanh chóng.
+
+== lop vang
+@ mit 0 0.2 cuoi reo; me 1 0 vui; do -1 0 vui
++ bang -1.9 -0.9 20 0.9; sach 1.9 -0.3
+* hoc-tro 4 0 -1.5 3.6
+Ngày nay, bé nào vào lớp Một cũng làm quen với a, ă, â. Những chữ cái đội mũ, mang râu, đeo dấu ấy chính là chữ Quốc ngữ thân thương của chúng mình.
+mit> Chữ ơ có cái râu, chữ ô đội cái nón, cháu thuộc rồi!
+? Bé đọc chuyện này bằng loại chữ nào? | Chữ Quốc ngữ | Chữ Nôm | Chữ Hán | Chữ tượng hình | Biết chữ rồi thì cả thế giới sách mở ra trước mắt bé.

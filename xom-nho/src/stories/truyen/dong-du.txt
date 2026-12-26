@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 19: Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917 | https://vietjack.com/lich-su-8-kn/bai-19-phong-trao-yeu-nuoc-chong-phap-o-viet-nam-tu-dau-the-ki-xx.jsp
+nguon: Wikipedia tiếng Việt: Phong trào Đông Du | https://vi.wikipedia.org/wiki/Phong_tr%C3%A0o_%C4%90%C3%B4ng_Du
+nguon: Wikipedia tiếng Việt: Phan Bội Châu | https://vi.wikipedia.org/wiki/Phan_B%E1%BB%99i_Ch%C3%A2u
+luu: Trần Tâm là nhân vật kể chuyện. Câu chuyện bác sĩ Asaba Sakitaro giúp du học sinh và tấm bia tạ ơn là có thật.
+nhac: dCnbkbdbVV
+tieng: 0 trong; 1 but; 2 songbien; 3 xe; 5 sam; 6 reo; 7 bua; 8 songbien; 9 votay
+vai chau = Phan Bội Châu | dai ao:#3a3532 vien:#8a8272 mu:khan rau
+vai tam = Trần Tâm | tre ao:#4a6a8a quan:#33475c toc:ngan
+vai asa = Bác sĩ Asaba | dai ao:#e9e2d6 vien:#6b7d8a cam:quat toc:ngan rau
+vai me = Mẹ Tâm | nu ao:#7a4a3a quan:#33291f mu:khan
+vai dan = Bác dân làng Nhật | gia ao:#4a5a7a quan:#2f3a4a mu:rom
+
+== nha dem
+@ chau 0 0 quyet; tam 0.95 0 nghi
++ den-dau 0 0.8; sach -1.7 -0.2
+Phan Bội Châu quê ở Nghệ An, tài văn chương nổi tiếng cả vùng. Đỗ đầu kỳ thi Hương năm 1900 nhưng ông không ra làm quan, chỉ lo một việc: cứu nước.
+chau> Nước mất thì cái mũ quan để làm gì?
+? Phan Bội Châu quê ở đâu? | Nghệ An | Cần Thơ | Lào Cai | Đà Lạt | Quê ông ở Nam Đàn, gần quê Bác Hồ.
+
+== phu
+@ chau 0 0 vui chi; tam 0.95 0 ngac
++ ban 0 0.9; sach 1.8 -0.3
+* nha-nho 5 0 -1.7 4
+Năm 1904, ông cùng bạn bè lập Duy Tân hội, bàn cách giành lại độc lập. Lúc ấy nước Nhật nhờ đổi mới, học khoa học mà trở nên hùng mạnh.
+chau> Cũng là người châu Á, họ làm được thì ta cũng học được!
+? Vì sao ông muốn sang Nhật? | Nhật đã đổi mới và hùng mạnh | Nhật có nhiều kẹo | Để ngắm tuyết | Để chơi cờ | Nhật Bản đã cải cách từ thời Minh Trị.
+
+== cang som
+@ tam -0.4 0 buon vay; me 0.6 0 khoc; chau 1.5 0 quyet
++ vali -1 0.3
+Năm 1905, phong trào Đông Du bắt đầu. Đông Du nghĩa là đi về phía đông. Những chàng trai mười sáu, đôi mươi giấu gia đình, đóng giả người buôn, xuống tàu vượt biển.
+me> Con đi cho ngoan. Bao giờ nước mình tự do thì về với mẹ.
+? Đông Du nghĩa là gì? | Đi về phía đông để học | Đi chơi mùa đông | Đi đông người | Đi chợ Đông Ba | Từ Việt Nam sang Nhật là đi về hướng đông bắc.
+
+== lop
+@ tam 0 0.1 quyet viet
++ bang -1.9 -0.9 20 0.9; sach 1.8 -0.3; ba-lo 1.6 0.3; ban 0 0.9
+* hoc-tro 5 0 -1.5 4
+Có lúc hơn hai trăm học sinh Việt Nam học ở Nhật. Buổi sáng học chữ, học toán, khoa học. Buổi chiều luyện tập quân sự. Ai cũng quyết tâm.
+tam> Bài hôm nay khó, nhưng nhớ mẹ còn khó hơn. Mình phải học!
+? Lúc đông nhất, có khoảng bao nhiêu học sinh Đông Du? | Hơn hai trăm | Hai | Mười | Hai triệu | Họ học ở những ngôi trường tại Tô-ki-ô.
+
+== nha dem
+@ chau 0 0 quyet viet
++ den-dau 0 0.9; sach 1.7 -0.2; cuon-to -1.7 0
+Để gọi thanh niên trong nước, ông viết thơ văn gửi về. Những cuốn sách nhỏ được chép tay, giấu trong gánh hàng, chuyền từ làng này sang làng khác.
+chau> Hỡi các bạn trẻ, đứng dậy đi, trời sắp sáng rồi!
+? Thơ văn của ông được chuyền đi bằng cách nào? | Chép tay, giấu trong gánh hàng | Gửi thư điện tử | Chiếu lên ti vi | Dán lên máy bay | Giặc cấm nên phải chuyền tay bí mật.
+
+== pho am
+@ tam -0.4 0 lo; chau 0.6 0 buon
++ vali -1.6 0.2; to-roi 1.6 0.2
+Năm 1908, Pháp bắt tay với chính phủ Nhật, đòi đuổi học sinh Việt Nam. Trường đóng cửa, tiền hết, anh em phải rửa bát, quét đường để có cái ăn.
+tam> Thầy ơi, chúng con không muốn dở dang!
+? Vì sao học sinh Đông Du gặp khó? | Pháp ép Nhật đuổi họ | Họ lười học | Trời lạnh quá | Hết giấy bút | Kẻ mạnh cấu kết với nhau để chặn đường người yêu nước.
+
+== san
+@ asa 0.5 0 vui dua; chau -0.5 0 ngac chap
++ hom-vang 0 0.7 0 0.8; tui-thuoc 1.8 -0.2
+Giữa lúc khốn cùng, một bác sĩ người Nhật tên là Asaba Sakitaro gửi tới một nghìn bảy trăm yên, tiền rất lớn khi ấy. Ông chỉ viết: có bao nhiêu tôi gửi hết.
+chau> Người dưng nước lã mà lòng như ruột thịt!
+? Ai giúp học sinh Đông Du lúc khó khăn? | Bác sĩ Asaba | Vua Nhật | Lính Pháp | Một ông tiên | Lương hiệu trưởng một trường làng khi ấy chỉ mười tám yên một tháng.
+
+== lang sang
+@ chau -0.4 0 buon chap; dan 0.6 0 vui keo
++ bia 1.7 -0.6 0 1.2; hoa-dao -1.9 -0.8
+* dan-pho 4 0 -1.8 3.6
+Gần mười năm sau ông trở lại thì ân nhân đã mất. Ông muốn dựng bia tạ ơn mà không đủ tiền. Dân làng nghe chuyện, cảm động quá, cùng góp công khuân đá dựng bia.
+dan> Bia này là của chung làng tôi và các ông!
+? Phan Bội Châu dựng bia để làm gì? | Tạ ơn bác sĩ Asaba | Đánh dấu kho báu | Khoe tài viết chữ | Trang trí vườn | Tấm bia dựng năm 1918 đến nay vẫn còn ở Nhật Bản.
+
+== nha chieu
+@ chau 0 0 binh; tam 0.95 0.1 vui
++ sach -1.7 -0.2; cam 1.7 -0.4
+Năm 1925 ông bị Pháp bắt cóc đem về nước. Cả nước biểu tình đòi thả ông. Giặc phải đưa ông về Huế, dân gọi thân thương là Ông già Bến Ngự.
+chau> Ta như con chim gãy cánh, nhưng các con sẽ bay tiếp.
+? Người dân gọi ông thân thương là gì? | Ông già Bến Ngự | Ông Hùm | Ông Trạng | Ông Bụt | Ông sống trong ngôi nhà nhỏ ở dốc Bến Ngự, thành phố Huế.
+
+== pho vang
+@ tam 0 0 vui dua
++ sach 1.7 -0.2; co-sao -1.9 -0.8; hoa-dao 1.9 -0.9
+* hoc-tro 6 0 -1.8 4.4
+Phong trào Đông Du dừng lại, nhưng đã thắp lên một ý nghĩ mới: muốn cứu nước thì phải mở mắt nhìn ra thế giới mà học. Ngày nay bạn trẻ Việt Nam đi học khắp năm châu.
+tam> Học để về xây nước mình, vẫn là Đông Du đó thôi!
+? Phong trào Đông Du dạy ta điều gì? | Học cái hay của thế giới để giúp nước | Đi xa là vui | Không cần học | Chỉ nên ở nhà | Ý chí học tập ấy vẫn còn đến hôm nay.

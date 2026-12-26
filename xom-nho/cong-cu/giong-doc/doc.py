@@ -3,12 +3,19 @@
 # Câu nào đã thu mà lời, giọng không đổi thì bỏ qua. Mỗi câu được máy nhận dạng nghe lại, đọc sai thì thu lại.
 # LAI=0.96 python doc.py ...  chỉ thu lại những câu khớp dưới mức đó, tối đa sáu lượt, giữ lượt đọc rõ nhất.
 # CHI=ds.json python doc.py ...  chỉ thu lại các câu có tên trong danh sách, ví dụ ["le-loi/3-0"]; dùng khi nghe thấy chữ đầu câu bị nuốt. Ghi thêm chữ bị sai, {"le-loi/3-0":["cọc"]}, thì đọc tới khi nghe rõ các chữ ấy, tối đa sáu lượt.
+# CAU=thoai python doc.py ...  chỉ thu lời nhân vật; CAU=ke thì chỉ thu lời người kể.
 import sys,os,re,glob,json,hashlib,subprocess,difflib,time,unicodedata
 import numpy as np, librosa, sherpa_onnx
 sys.stdout.reconfigure(encoding='utf-8')
 DAY=os.path.dirname(os.path.abspath(__file__)); TRUYEN=os.environ.get('TRUYEN') or os.path.join(DAY,'..','..','src','stories','truyen')
-# Người kể ở mọi chuyện là một giọng nữ Bắc trầm ấm; nhân vật nam thì giọng nam Bắc trầm hùng. Số sau tên giọng là tốc độ băng: nhỏ hơn 1 thì vừa trầm vừa chậm lại.
-KE=('Ngọc Linh',0.95)
+# Người kể là nữ Bắc, sáu giọng thay nhau mỗi chuyện một người; nhân vật nam thì giọng nam Bắc trầm hùng. Số sau tên giọng là tốc độ băng: nhỏ hơn 1 thì vừa trầm vừa chậm lại, giọng cao thì hạ nhiều hơn cho ấm.
+NU6={'Ngọc Linh':.95,'Mai Anh':.95,'Ngọc Huyền':.95,'Quỳnh Anh':.93,'Đoan Trang':.92,'Trúc Ly':.93}
+KHO=[(r'cổ tích|dân gian|Truyền thuyết',['Trúc Ly','Quỳnh Anh','Đoan Trang','Ngọc Huyền']),(r'Tư liệu|Đời sống|Khoa học',['Đoan Trang','Quỳnh Anh','Ngọc Huyền','Mai Anh']),(r'',['Ngọc Linh','Mai Anh','Ngọc Huyền'])]
+def nguoiKe(c,loai,vai):
+    """Chuyện sử: ba giọng trầm nhất; truyện cổ: giọng đọc truyện; chuyện đời nay: giọng tự nhiên. Không trùng giọng với vai nào trong chuyện. Chọn theo tên chuyện nên thêm chuyện mới không làm đổi giọng chuyện cũ."""
+    kho=next(k for m,k in KHO if re.search(m,loai)); con=[g for g in kho if g not in vai] or [g for g in NU6 if g not in vai] or ['Ngọc Linh']
+    if len(kho)>3 and {'Trúc Ly','Đoan Trang'}&set(con): con=[next(x for x in ('Trúc Ly','Đoan Trang') if x in con)] # hai giọng này hay đóng vai nên hiếm khi rảnh để kể
+    g=con[int(hashlib.md5(c.encode()).hexdigest(),16)%len(con)]; return g,NU6[g]
 # Chuyện tuổi thơ, truyện cổ: lời nhân vật nam nghe gần gũi, không vang như giữa sân điện; chuyện ghi loai: Đời sống hoặc Khoa học cũng vậy
 EM=set('an-tiem lang-lieu nguyen-hien luong-the-vinh mu-rom so-gao xom-nho hom-nay con-rong-chau-tien'.split())
 # Cả làng cùng hô một tiếng
@@ -47,10 +54,10 @@ def docTep(p):
 def viec():
     """Từng câu phải thu: chuyện, trang, câu, lời, giọng, có vang như giữa sân điện không."""
     for p in sorted(glob.glob(os.path.join(TRUYEN,'*.txt'))):
-        c=os.path.basename(p)[:-4]; vai,trang=docTep(p); g=chiaGiong(vai,trang)
+        c=os.path.basename(p)[:-4]; vai,trang=docTep(p); g=chiaGiong(vai,trang); loai=(re.findall(r'^loai: *(.+)$',open(p,encoding='utf-8').read(),re.M) or [''])[0]; ke=nguoiKe(c,loai,{x[0] for x in g.values()})
         for i,t in enumerate(trang):
-            if t['ke']: yield c,i,0,t['ke'],KE,False
-            for k,(ai,loi) in enumerate(t['noi'],1): yield c,i,k,loi,g[ai],c not in EM and not re.search(r'^loai:.*(Đời sống|Khoa học)',open(p,encoding='utf-8').read(),re.M) and not {'nu','be'}&set(vai[ai].split())
+            if t['ke']: yield c,i,0,t['ke'],ke,False
+            for k,(ai,loi) in enumerate(t['noi'],1): yield c,i,k,loi,g[ai],c not in EM and not re.search('Đời sống|Khoa học',loai) and not {'nu','be'}&set(vai[ai].split())
 def sach(s): return re.sub(r'\s+',' ',re.sub(r'[^\w\s]',' ',unicodedata.normalize('NFC',s).lower())).strip()
 def bac(s):
     """Giọng Bắc đọc tr như ch, r và gi như d, s như x: những chỗ đó máy nghe ra chữ khác cũng không tính là sai."""
@@ -93,11 +100,13 @@ if __name__=='__main__':
     r=sherpa_onnx.OfflineRecognizer.from_transducer(*[os.path.join(asr,f) for f in('encoder-epoch-12-avg-8.int8.onnx','decoder-epoch-12-avg-8.onnx','joiner-epoch-12-avg-8.int8.onnx','tokens.txt')],num_threads=1)
     v=Vieneu(precision='int8',threads=int(os.environ.get('LUONG','2'))); SR=48000
     def nghe(a):
-        s=r.create_stream(); s.accept_waveform(16000,librosa.resample(a,orig_sr=SR,target_sr=16000)); r.decode_stream(s); return sach(s.result.text)
-    LAI=float(os.environ.get('LAI','0')); CHI=json.load(open(os.environ['CHI'],encoding='utf-8')) if os.environ.get('CHI') else []; so=docSo(ra); soTep=open(os.path.join(ra,f'ghi-{phan}.jsonl'),'a',encoding='utf-8')
+        s=r.create_stream(); s.accept_waveform(16000,np.pad(librosa.resample(a,orig_sr=SR,target_sr=16000),(1600,max(4800,16000-len(a)//3)))); r.decode_stream(s); return sach(s.result.text) # thêm lặng, vì tiếng quá ngắn thì bộ nghe báo lỗi
+    CAU=os.environ.get('CAU',''); LAI=float(os.environ.get('LAI','0')); CHI=json.load(open(os.environ['CHI'],encoding='utf-8')) if os.environ.get('CHI') else []; so=docSo(ra); soTep=open(os.path.join(ra,f'ghi-{phan}.jsonl'),'a',encoding='utf-8')
     def luu(khoa,x): soTep.write(json.dumps({'khoa':khoa,'luc':round(time.time()),**x},ensure_ascii=False)+'\n'); soTep.flush()
-    for j,(c,i,k,loi,(ten,toc),hung) in enumerate(viec()):
-        if j%tong!=phan or (chi and c not in chi): continue
+    for c,i,k,loi,(ten,toc),hung in viec():
+        # chia việc theo tên câu, nên còn lại câu nào thì các tiến trình vẫn chia đều câu ấy
+        if int(hashlib.md5(f'{c}/{i}-{k}'.encode()).hexdigest(),16)%tong!=phan or (chi and c not in chi): continue
+        if CAU and (CAU=='ke')!=(k==0): continue
         khoa=f'{c}/{i}-{k}'; ma=hashlib.md5((f'{loi}|{ten}|{toc}'+'|hung'*hung).encode()).hexdigest()[:10]; p=os.path.join(ra,khoa+'.mp3')
         cu=so.get(khoa,{}); con=cu.get('ma')==ma and os.path.exists(p); diem=khop(cu['mau'],cu['nghe']) if con and cu['nghe'][0]!='(' else 1
         ep=khoa in CHI

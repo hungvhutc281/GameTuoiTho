@@ -1,17 +1,17 @@
 # GAME 9X, 2K: kịch bản sáu trò
 
-Sáu trò nghịch của tuổi thơ 9x, 2k, dựng 3D. Trò nào cũng có hai màn: màn một là trò nghịch riêng, màn hai là chạy về nhà với người đuổi (hoặc con chó) sát sau lưng.
+Sáu trò nghịch của tuổi thơ 9x, 2k, dựng 3D. Trò nào cũng có hai màn: màn một là trò nghịch riêng, đi lại tự do, có ngắm, có ném, có chỗ nấp. Màn hai là chạy về nhà với người đuổi (hoặc con chó) sát sau lưng, và vừa chạy vừa ngoái lại ném được.
 
 Con số và lời thoại dưới đây là bản đang chạy trong game. Muốn đổi thì sửa trong thư mục `xom-nho/src/games/duong-lang/`.
 
 | Thứ tự | Trò | Màn một | Ai đuổi | Nhặt dọc đường |
 |---|---|---|---|---|
-| 1 | Trêu chó quanh làng | Rón rén lại gần, chọc chó dậy | Một tới bốn con chó | Viên bi |
-| 2 | Ăn trộm ổi | Leo cây hái ổi lúc ông ngủ | Ông Năm, mức 2 trở lên thêm chó | Trái ổi |
-| 3 | Bẻ ngô trộm | Lẻn trong ruộng, né ánh mắt | Chú Ba | Bắp ngô |
-| 4 | Tắm sông, ao, hồ | Bơi đuổi bắt, nhặt dép | Mẹ cầm chổi lông gà | Con cua |
-| 5 | Pháo giấy ngày hội | Gõ pháo đúng nhịp trống | Bác trưởng ban | Mớ giấy màu |
-| 6 | Ném đất, ném bùn | Ném trúng mục tiêu, cúi né | Hai bạn phe xóm Trên | Cục bùn |
+| 1 | Trêu chó quanh làng | Vô sân ông Sáu, ném dép, ném đất, bắn súng phốc vào con chó đang xích | Một tới bốn con chó | Viên bi |
+| 2 | Ăn trộm ổi | Bò trên cành hái ổi, ném trái xanh đánh lạc hướng, núp trong lá | Ông Năm, mức 2 trở lên thêm chó | Trái ổi |
+| 3 | Bẻ ngô trộm | Bò giữa luống ngô, ném cục đất dụ chú Ba đi chỗ khác | Chú Ba | Bắp ngô |
+| 4 | Tắm sông, ao, hồ | Bơi đuổi bắt, té nước, nhảy ùm, lặn, nhặt dép | Mẹ cầm chổi lông gà | Con cua |
+| 5 | Pháo giấy ngày hội | Bắn bong bóng, ném dép đổ chồng lon, rồi gõ pháo theo nhịp trống | Bác trưởng ban | Mớ giấy màu |
+| 6 | Ném đất, ném bùn | Chạy trên ruộng ném nhau với phe xóm Trên, né và núp | Hai bạn phe xóm Trên | Cục bùn |
 
 ## Bốn nhân vật
 
@@ -24,16 +24,42 @@ Người chơi chọn một bạn, ba bạn còn lại chạy cùng.
 | **Tèo** | Mũ cối, áo ba lỗ | Lì đòn, vấp ngã dậy nhanh |
 | **Na** | Tóc đuôi gà, áo vàng | Với được đồ ở làn bên cạnh |
 
+## Ngắm và ném: luật chung cho cả sáu trò
+
+| Việc | Điện thoại | Máy tính |
+|---|---|---|
+| Đi lại | Kéo cần tròn ở góc trái | Mũi tên hoặc W, A, S, D |
+| Ném nhanh | Bấm nút Ném | Bấm Space |
+| Ngắm rồi ném | Giữ nút Ném, kéo để chỉnh, buông tay | Giữ Space, chỉnh bằng mũi tên, thả ra |
+| Ném thẳng vào một chỗ | Chạm vào chỗ đó | Bấm chuột vào chỗ đó |
+| Đổi đồ ném | Chạm mấy ô nhỏ phía trên nút | Bấm chuột vào ô |
+
+Lúc ngắm có đường chấm bay và vòng tròn ở chỗ sẽ rơi. Vòng chuyển vàng là buông tay sẽ trúng. Ngắm kỹ thì chính xác hơn bấm nhanh.
+
+| Đồ ném | Bay thế nào | Dùng ở |
+|---|---|---|
+| Dép | Chậm, cong, đau nhất, ném xong phải đi nhặt | Trêu chó, Pháo giấy |
+| Cục đất | Vừa, nổ bụi | Trêu chó, Bẻ ngô, Ném bùn |
+| Súng phốc | Nhanh, gần như thẳng, bắn quả xoan | Trêu chó, Pháo giấy, Ném bùn |
+| Khúc xương | Dụ chó chạy tới gặm | Trêu chó, từ mức ba |
+| Ổi xanh | Cong | Trộm ổi |
+| Bùn | Cong, văng rộng | Ném bùn |
+
+Súng phốc là ống tre thụt quả xoan, đồ chơi có thật của thời 9x, không có thuốc nổ. Trò này dùng nó thay cho súng thật.
+
 ## Màn hai: luật chạy chung
 
 **Điều khiển**
 
 | Việc | Điện thoại | Máy tính |
 |---|---|---|
-| Đổi làn | Vuốt ngang | Mũi tên trái, phải hoặc A, D |
-| Nhảy | Vuốt lên | Space hoặc mũi tên lên |
-| Cúi | Vuốt xuống | Ctrl hoặc mũi tên xuống |
+| Đổi làn | Nút mũi tên hoặc vuốt ngang | Mũi tên trái, phải hoặc A, D |
+| Nhảy | Nút Nhảy hoặc vuốt lên | Mũi tên lên hoặc W |
+| Cúi | Nút Cúi hoặc vuốt xuống | Mũi tên xuống, S hoặc Ctrl |
 | Tăng tốc | Giữ nút Nhanh | Giữ Shift |
+| Ngoái lại ném | Giữ nút Ném, tâm ngắm vàng thì buông | Giữ Space rồi thả |
+
+Mỗi lần ngoái lại ném tốn ba món đã nhặt dọc đường. Trúng thì kẻ đuổi khựng lại một đoạn. Mải ngắm quá thì dễ đâm vào đống rơm.
 
 **Trên màn hình:** số mét còn lại, điểm, đồng hồ, thanh khoảng cách tới kẻ đuổi, số món đã nhặt. Khoảng cách còn ngắn thì thanh chuyển đỏ và hiện "Sắp bị tóm!".
 
@@ -58,31 +84,27 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 
 ## 1. Trêu chó quanh làng
 
-**Cảnh:** chiều hè, đường làng trước cổng nhà ông Sáu. Con Vàng nằm ngủ bên đống rơm, ngáy khò khò.
+**Cảnh:** sân gạch nhà ông Sáu. Giữa sân có cái cọc, con chó bị xích đi qua đi lại, có vòng tròn dưới đất là chỗ nó với tới. Quanh sân có chum nước, đống củi, cái giếng để nấp, ụ rơm để leo, đống đất để vốc, gốc xoan rụng quả làm đạn súng phốc.
 
 **Mở màn**
 
-- Tôm: "Chiều mát ghê, đi đâu chơi giờ?"
-- Hoa: "Ra sân đình đá cầu đi!"
-- Tèo: "Suỵt… con Vàng nhà ông Sáu ngủ kìa!"
-- Tôm: "Để tao chọc cho nó dậy, coi nha!"
-- Na: "Thôi đi, nó rượt chết đó!"
+- Mức dễ: "Con Vàng nhà ông Sáu bị xích kìa!", "Đứng ngoài vòng xích là nó không với tới."
+- Mức trung bình: "Con Mực này dữ nhất xóm nè!", "Tuột xích là leo lên ụ rơm liền nha!"
+- Mức hơi khó: "Con Vàng bị xích, mà con Đốm thả rông kìa!"
+- Mức siêu khó: "Một con xích, hai con thả. Dám vô không?"
 
-**Màn một: rón rén**
+**Màn một: phá trong sân**
 
-1. Giữ tay thì bước tới, buông tay thì đứng im.
-2. Tai chó vểnh lên là báo trước. Sau đó nó hé một mắt nhìn quanh.
-3. Còn cử động lúc nó hé mắt thì nó tỉnh ngay, mình mất lợi thế lúc chạy.
-4. Lại càng gần, độ gan càng cao, điểm càng nhiều.
-5. Tới sát thì chọn cách chọc:
+1. Đi vòng quanh con chó, ném dép, ném đất hoặc bắn súng phốc cho thanh "Chó giận" đầy lên.
+2. Đứng càng sát vòng xích thì điểm nhân càng cao, tới ba lần. Bước vô trong vòng là nó ngoạm ống quần, phải bấm liên tục để giằng ra.
+3. Con chó không nằm một chỗ. Nó đi qua đi lại, ngửi đất, gầm gừ, chồm tới căng dây xích, né dép, gãi tai, tha dép đi mất.
+4. Nút Trêu: huýt sáo, giả tiếng mèo, gõ lon, lêu lêu.
+5. Chó giận tới mức nào đó thì tuột xích, rượt mình khắp sân 7 tới 9 giây. Chạy vòng vòng, leo lên ụ rơm, hoặc ném cho nó khựng lại. Hết giờ thì ông Sáu gọi nó về cột lại.
+6. Ồn quá thì ông Sáu bước ra hiên ngó. Đứng sát chum, củi hay giếng để nấp. Bị thấy thì ông thả chó.
+7. Từ mức ba có thêm chó thả rông trong sân. Ném khúc xương cho nó mải gặm.
+8. Thanh giận đầy thì dây xích đứt.
 
-| Cách chọc | Điểm gan | Đổi lại |
-|---|---|---|
-| Huýt sáo | 20 | Chó dậy chậm, mình chạy trước xa hơn |
-| Giả mèo | 45 | Chó chạy nhanh hơn một chút |
-| Gõ lon | 80 | Chó bật dậy liền, đuổi sát và nhanh nhất |
-
-**Chuyển cảnh:** chó bật dậy sủa vang, máy quay lia ra sau lưng, chữ to "ỐI! CHÓ ĐUỔI KÌA!", nhạc dồn.
+**Chuyển cảnh:** "PHỰT! ĐỨT XÍCH RỒI!", cả bọn ùa qua cổng, máy quay lia ra sau lưng, nhạc dồn.
 
 **Lúc chạy**
 
@@ -93,38 +115,40 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 
 | Mức | Tên | Đường chạy | Chó |
 |---|---|---|---|
-| Dễ | Chó nhà hàng xóm | 250 m, trong làng | Con Vàng |
-| Trung bình | Chó dữ đầu ngõ | 340 m, thêm ruộng ngô | Con Mực và con Vàng |
-| Hơi khó | Đại hội chó đuổi | 430 m, thêm cánh đồng, ngã rẽ, cổng làng | Bốn con |
-| Siêu khó | Chạy xuyên làng | 560 m, qua đồng, bờ sông | Bốn con, đường cua gắt |
+| Dễ | Chó nhà hàng xóm | 250 m, trong làng | Con Vàng bị xích, tuột một lần |
+| Trung bình | Chó dữ đầu ngõ | 340 m, thêm ruộng ngô | Con Mực bị xích, tuột hai lần. Lúc chạy có thêm con Vàng |
+| Hơi khó | Đại hội chó đuổi | 430 m, thêm cánh đồng, ngã rẽ, cổng làng | Con Vàng bị xích, con Đốm thả rông. Lúc chạy có thêm một con |
+| Siêu khó | Chạy xuyên làng | 560 m, qua đồng, bờ sông | Con Mực bị xích, tuột ba lần, hai con thả rông. Lúc chạy có bốn con, đường cua gắt |
 
 **Kết**
 
 - *Về tới nhà:* đóng cổng cái rầm. Chó ngồi ngoài vẫy đuôi, hóa ra nó chỉ giữ nhà. "Mai mang cục xương sang xin lỗi nó nha."
 - *Bị tóm:* chó không cắn. Nó liếm cho một mặt nước miếng, hoặc ngoạm ống quần kéo lại đòi chơi tiếp.
 
-**Lời dặn trong game:** không trêu chó thật. Thẻ "Chơi thật" chỉ cách chơi có một bạn đóng vai chó, và cách xử lý khi gặp chó lạ hoặc lỡ bị cắn.
+**Lời dặn trong game:** không trêu, không ném đồ vào chó thật. Thẻ "Chơi thật" chỉ cách chơi có một bạn đóng vai chó, và cách xử lý khi gặp chó lạ hoặc lỡ bị cắn.
 
 ---
 
 ## 2. Ăn trộm ổi nhà hàng xóm
 
-**Cảnh:** trưa hè, vườn ông Năm. Cây ổi sai trĩu, trong nhà vọng ra tiếng ngáy.
+**Cảnh:** trưa hè, vườn ông Năm. Cây ổi sai trĩu, trong nhà vọng ra tiếng ngáy. Dưới gốc có mấy cái chum, con gà, từ mức hai có thêm con chó đang xích.
 
 **Mở màn**
 
 - "Ổi nhà ông Năm chín vàng kìa!"
-- "Ông đang ngủ trưa, nghe ngáy không?"
 - "Tao leo, tụi bây hứng giỏ nha!"
+- "Ông mà ra thì núp vô lá, nghe chưa!"
 
 **Màn một: hái ổi**
 
-1. Chạm vào trái vàng để hái, bạn đứng dưới hứng bằng giỏ.
-2. Trái xanh thì chát, không được tính mà cây vẫn rung. Trái có sâu làm cả bọn la lên, cây rung gấp đôi.
-3. Mỗi lần hái, thanh "Rung cây" tăng lên rồi lặng dần.
-4. Ông Năm trở mình thì cửa sổ kêu cọt kẹt. Dừng tay ngay!
-5. Ông ngó ra mà cây còn rung quá vạch đỏ là lộ.
-6. Đủ ổi thì bấm "Chuồn thôi", hoặc tham thêm vài trái để có thêm điểm.
+1. Bò trên cành tới gần trái vàng rồi bấm Hái, hoặc chạm thẳng vào trái. Bạn đứng dưới hứng bằng giỏ.
+2. Trái xanh chát không tính điểm, nhưng để dành làm đồ ném. Trái có sâu làm cả bọn la lên, cây rung gấp đôi.
+3. Mỗi lần hái, thanh "Rung cây" tăng lên rồi lặng dần. Rung quá là gãy cành, lộ luôn.
+4. Ông Năm trở mình thì cửa sổ kêu cọt kẹt. Ông ngó ra thì nằm im.
+5. Hái được gần nửa số ổi thì ông đi ra tận gốc cây ngước lên nhìn. Giữ nút Núp để chui vô lá. Từ mức ba ông ra hai lần.
+6. Ném trái xanh trúng cái chum hay con gà thì ông ngó chỗ khác, hái được thoải mái mấy giây.
+7. Từ mức hai có con chó nghe động là sủa. Ông ra vườn thì tháo xích cho nó ra canh tận gốc cây, ném trái xanh cho nó chạy.
+8. Đủ ổi thì bấm "Chuồn thôi", hoặc tham thêm vài trái để có thêm điểm.
 
 **Chuyển cảnh:** cửa bật mở, chữ to "ĐỨNG LẠI! TRẢ ỔI ĐÂY!"
 
@@ -152,16 +176,19 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 **Mở màn**
 
 - "Ngô non kìa, nướng lên thơm phải biết!"
-- "Chú Ba đang đi thăm ruộng đó."
-- "Tao vô bẻ, tụi bây canh nha!"
+- "Chú Ba đi thăm ruộng, bò thấp xuống nha!"
+- "Ném cục đất ra xa, chú chạy lại coi liền!"
 
 **Màn một: lẻn trong ruộng**
 
-1. Kéo ngón tay để đi. Vệt sáng trên mặt đất là chỗ chú Ba đang nhìn.
-2. Đứng cạnh bắp ngô vàng một chút là bẻ được, nghe tiếng "rắc".
-3. Tiếng bẻ ngô làm chú quay lại. Gió nổi lên thì lá kêu át mất, nên chờ gió mà bẻ.
-4. Lỡ bị nhìn trúng thì đứng im như cây ngô. Cử động là thanh "Chú Ba nghi" tăng nhanh.
-5. Đủ ngô thì chạy ra bờ ruộng.
+1. Kéo cần tròn để đi. Vệt sáng trên mặt đất là chỗ chú Ba đang nhìn.
+2. Giữ nút Bò để bò giữa luống ngô: đi chậm hơn nhưng chú khó thấy.
+3. Đứng cạnh bắp ngô vàng một chút là bẻ được, nghe tiếng "rắc".
+4. Tiếng bẻ ngô làm chú quay lại. Gió nổi lên thì lá kêu át mất, nên chờ gió mà bẻ.
+5. Ném cục đất ra xa thì chú chạy lại coi, mình rảnh tay bẻ chỗ khác. Chỉ có mấy cục nên phải để dành.
+6. Có quạ đậu trong ruộng, mức càng cao càng nhiều con. Đi thẳng người lại gần là nó bay lên, chú ngó liền. Bò thì nó không hay.
+7. Lỡ bị nhìn trúng thì đứng im như cây ngô. Cử động là thanh "Chú Ba nghi" tăng nhanh.
+8. Đủ ngô thì chạy ra bờ ruộng.
 
 **Chuyển cảnh:** không lộ thì "CHÚ BA RA KÌA! Ôm ngô chạy mau!" và được chạy trước xa hơn. Bị lộ thì "LỘ RỒI!" và chú đuổi sát.
 
@@ -187,14 +214,17 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 
 - "Nóng quá, xuống tắm thôi!"
 - "Có chú Tư ngồi canh rồi, xuống đi!"
-- "Tao bắt, tụi bây bơi trốn nha!"
+- "Té nước cho tụi nó khựng lại rồi bắt!"
 
 **Màn một: đuổi bắt dưới nước**
 
-1. Kéo ngón tay để bơi, chạm bạn nào là bắt được bạn đó.
-2. Bấm "Lặn" để bơi nhanh hơn mà bạn không thấy mình tới.
-3. Bơi ra tới dây phao thì chú Tư thổi còi gọi vô, không ra ngoài được.
-4. Hết giờ, mẹ gọi vọng ra: "Về ăn cơm!" Bơi lẹ vô bờ, nhặt đủ đôi dép, cái nón, cái khăn.
+1. Kéo cần tròn để bơi, chạm bạn nào là bắt được bạn đó.
+2. Bấm "Té nước" thì bạn ở gần choáng nước, khựng lại cho mình bắt.
+3. Các bạn cũng té lại. Thấy bạn giơ tay, hiện dấu "!" thì lặn cho kịp. Bị ướt mặt thì bơi chậm mấy giây.
+4. Bấm "Lặn" để bơi nhanh hơn mà bạn không thấy mình tới.
+5. Lại cầu ao thì nút thành "Nhảy ùm": leo lên nhảy xuống, cả đám quanh đó choáng nước.
+6. Bơi ra tới dây phao thì chú Tư thổi còi gọi vô, không ra ngoài được.
+7. Hết giờ, mẹ gọi vọng ra: "Về ăn cơm!" Bơi lẹ vô bờ, nhặt đủ đôi dép, cái nón, cái khăn.
 
 **Chuyển cảnh:** "ĐỦ ĐỒ RỒI! Chạy về trước mẹ mau!" Nhặt chậm thì mẹ tới tận bờ sông.
 
@@ -203,7 +233,7 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 - Mẹ: "Tắm gì mà tắm cả buổi!", "Cơm canh nguội hết rồi!", "Đếm tới ba nha! Một… hai…"
 - Các bạn: "Quần áo ướt nhẹp luôn!", "Chạy lẹ, còn kịp ăn cơm!"
 
-**Bốn mức:** bắt 4, 5, 6, 7 lượt rồi chạy 210, 290, 370, 470 mét. Từ mức hai các bạn biết lặn, mẹ tới nhanh dần.
+**Bốn mức:** bắt 5, 7, 9, 11 lượt rồi chạy 210, 290, 370, 470 mét. Từ mức hai các bạn biết lặn, mẹ tới nhanh dần.
 
 **Kết**
 
@@ -216,17 +246,23 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 
 ## 5. Pháo giấy ngày hội
 
-**Cảnh:** sân đình ngày hội, cờ phướn, đèn lồng, sân khấu gỗ. Ba bạn cầm ba cái pháo giấy, một bạn đánh trống. Bà con đứng kín trước sân khấu.
+**Cảnh:** sân đình ngày hội, cờ phướn, đèn lồng, sân khấu gỗ. Ba bạn cầm ba cái pháo giấy, một bạn đánh trống. Bà con đứng kín trước sân khấu. Cạnh sân có gian hàng trò chơi: bong bóng treo trên phông và mấy chồng lon.
 
 **Đổi so với yêu cầu:** trò này không có pháo diêm tự chế. Pháo diêm gây bỏng và luật cấm tự làm pháo, mà người chơi là trẻ nhỏ. Thay vào đó là pháo gập bằng giấy vở, kêu "bốp" nhờ hơi, cũng đúng một trò của thời 9x.
 
 **Mở màn**
 
 - "Hội làng mình đông vui ghê!"
-- "Pháo giấy tự gập đó, không có thuốc đâu."
-- "Nghe trống mà bấm cho đúng nhịp nha!"
+- "Bắn bong bóng cái đã rồi lên diễn!"
+- "Súng phốc bắn quả xoan thôi, không có thuốc đâu."
 
-**Màn một: nổ theo nhịp trống**
+**Màn một, phần đầu: gian hàng**
+
+1. Đi dọc quầy, dùng súng phốc bắn bong bóng. Chạm thẳng vào bong bóng là bắn, hoặc giữ nút mà ngắm.
+2. Bong bóng trôi ngang, mức càng cao trôi càng nhanh, phải ngắm đón đầu. Quả có ngôi sao đỏ nhiều điểm nhất.
+3. Đổi sang dép để ném đổ chồng lon.
+
+**Màn một, phần sau: nổ theo nhịp trống**
 
 1. Trống đếm "Một, hai, ba, vô!"
 2. Vòng sáng khép dần vào từng cái pháo. Khép vừa khít thì chạm: "BỐP!", giấy màu bay lên.
@@ -240,7 +276,7 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 - Bác trưởng ban: "Tuýt! Đứng lại kiểm tra!", "Còn miếng giấy kia kìa!", "Sân đình là của chung đó!"
 - Các bạn: "Bên kia còn kìa!", "Giấy bay nữa rồi!", "Bỏ vô giỏ nè!"
 
-**Bốn mức:** trống 88, 98, 108, 118 nhịp một phút, rồi chạy 210, 290, 370, 470 mét.
+**Bốn mức:** gian hàng cần trúng 7, 9, 12, 15 phát. Trống 88, 98, 108, 118 nhịp một phút, rồi chạy 210, 290, 370, 470 mét.
 
 **Kết**
 
@@ -256,22 +292,25 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 **Mở màn**
 
 - "Ruộng ngập bùn rồi, chơi trận nha!"
-- "Ném vô bù nhìn với cái mẹt thôi, đừng ném vô mặt!"
-- "Bên kia ném thì cúi xuống liền nghen!"
+- "Chạy lại gần mà ném, trúng là điểm nhân đôi!"
+- "Thấy tụi nó giơ tay thì né qua một bên nghen!"
 
 **Màn một: trận bùn**
 
-1. Chạm vào mục tiêu để ném.
+1. Kéo cần tròn để chạy trên ruộng. Phe kia cũng chạy từ ụ rơm này qua ụ rơm khác, núp, thò đầu ra ném.
+2. Giữ nút Ném để ngắm, tụi nó đang chạy thì ngắm đón đầu. Có bùn, đất cục và súng phốc để đổi.
+3. Xáp lại càng gần thì điểm nhân càng cao, tới hai lần, mà cũng dễ dính bùn hơn.
 
 | Mục tiêu | Điểm | Đặc điểm |
 |---|---|---|
+| Phe xóm Trên | 8 | Chạy, núp, biết né |
 | Bù nhìn | 5 | Bật lên sau ụ rơm |
-| Cái mẹt | 8 | Bạn phe kia cầm che, ló ra rồi thụt xuống |
 | Cái xô | 15 | Đung đưa trên dây |
 | Gà bà Tư | Trừ 10 | Có từ mức Hơi khó, đi ngang sân |
 
-2. Phe kia ném lại thì hiện dấu "!". Giữ nút "Cúi" cho kịp.
-3. Không cúi kịp thì bùn văng kín màn hình mấy giây.
+4. Phe kia ném thì có vòng đỏ dưới đất chỉ chỗ bùn sắp rơi. Chạy ra khỏi vòng, hoặc giữ nút "Núp" sau bó rơm.
+5. Không né kịp thì bùn văng kín màn hình mấy giây.
+6. Hết bùn thì lại vũng mà vốc.
 
 **Chuyển cảnh:** hết giờ, trống nổi lên, phe kia nhảy qua ụ rơm: "Xông lên! Bắt tụi nó!" Chữ to "HẾT BÙN RỒI! Bên kia xông qua, chạy mau!"
 
@@ -280,7 +319,7 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 - Phe kia vừa chạy vừa ném với theo: "Cho tụi bây tắm bùn luôn!", "Còn một cục nè!"
 - Các bạn: "Nó ném trúng lưng tao!", "Về tới giếng là thắng!", "Ha ha, coi mặt mày kìa!"
 
-**Bốn mức:** trúng 10, 14, 18, 22 cục rồi chạy 210, 290, 370, 470 mét. Trúng đủ thì được chạy trước xa hơn.
+**Bốn mức:** trúng 8, 12, 16, 20 cục rồi chạy 210, 290, 370, 470 mét. Trúng đủ thì được chạy trước xa hơn.
 
 **Kết**
 
@@ -291,7 +330,7 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 
 ## Hình ảnh và âm thanh
 
-- **Máy quay:** màn một nhìn hơi cao cho thấy hết sân. Lúc chạy thì nhìn từ sau lưng, bị đuổi sát thì lùi ra cho thấy kẻ đuổi. Về tới nhà thì cắt sang góc trong sân, cả bọn chạy qua cổng về phía mình.
+- **Máy quay:** màn một đi theo sau lưng, lúc ngắm thì nhích lại gần. Trong ruộng ngô thì nhìn từ trên xuống, bò thì hạ thấp. Lúc chạy thì nhìn từ sau lưng, bị đuổi sát thì lùi ra cho thấy kẻ đuổi. Về tới nhà thì cắt sang góc trong sân, cả bọn chạy qua cổng về phía mình.
 - **Trời:** chiều hè, hoàng hôn, sau mưa, đêm trăng, người chơi tự chọn.
 - **Đường chạy đổi cảnh:** làng, đồng lúa, bờ sông, ruộng ngô, đường hội.
 - **Nhạc:** màn một nhẹ và rình rập, vào đoạn chạy thì chuyển sang nhạc thi đấu.

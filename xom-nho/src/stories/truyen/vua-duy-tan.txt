@@ -1,0 +1,88 @@
+loai: Chính sử và lời kể
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 19: Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917 | https://vietjack.com/lich-su-8-kn/bai-19-phong-trao-yeu-nuoc-chong-phap-o-viet-nam-tu-dau-the-ki-xx.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 13: Triều Nguyễn | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-13-trieu-nguyen.jsp
+luu: Bé Lụa là nhân vật kể chuyện. Các câu nói của vua thời nhỏ được truyền kể trong dân gian; cuộc khởi nghĩa tháng 5 năm 1916 và việc vua bị đày là có thật.
+nhac: dkbCnnCnbV
+hat: BVj-C6HIM_8 | Huế thương | Vân Khánh
+tieng: 0 nguaphi; 1 trong; 2 songbien; 3 nuoc; 4 but; 5 cheo; 6 buoc; 7 co; 8 songbien; 9 votay
+vai vua = Vua Duy Tân | be dai ao:#e8b93a vien:#c23a24 mu:khan mau:#c23a24
+vai lon = Vua Duy Tân | tre dai ao:#e8b93a vien:#c23a24 mu:khan mau:#c23a24
+vai gia = Vua Duy Tân | tre ao:#6b4f35 quan:#33291f mu:khan
+vai quan = Quan đại thần | gia dai ao:#3a4a7a vien:#e8c98a mu:quan raubac
+vai cao = Ông Trần Cao Vân | dai ao:#4a3a32 vien:#8a8272 mu:khan rau
+vai lua = Bé Lụa | be nu ao:#c9677a quan:#3a2f3a toc:bim
+vai tay = Khâm sứ Pháp | ao:#e9e2d6 quan:#3a3a42 mu:coi mau:#e9e2d6 da:#f2cda8 rau
+
+== cung
+@ vua -0.4 0.1 ngac; tay 0.7 0 vui chi
++ co-lau -1.9 -0.8
+* quan 5 0 -1.8 4
+Năm 1907, người Pháp phế vua Thành Thái vì ông chống lại họ. Họ chọn một cậu bé mới bảy tuổi lên ngôi, nghĩ rằng trẻ con thì dễ sai khiến. Đó là vua Duy Tân.
+tay> Cậu bé này nhút nhát, chắc dễ bảo!
+? Vua Duy Tân lên ngôi khi mấy tuổi? | Bảy tuổi | Ba mươi tuổi | Sáu mươi tuổi | Hai tuổi | Tên thật của vua là Nguyễn Phúc Vĩnh San.
+
+== cung som
+@ vua 0 0 quyet; tay 1.1 0 ngac
+* quan 6 0 -1.8 4.2
+Nhưng họ nhầm. Chỉ một ngày sau, cậu bé đã ngồi ngai đĩnh đạc như người lớn. Một nhà báo Pháp viết: một ngày ngồi ngai đã thay đổi hẳn khuôn mặt một đứa trẻ lên tám.
+vua> Trẫm là vua của người Việt.
+? Người Pháp ngạc nhiên vì điều gì? | Cậu bé lên ngôi rất chững chạc | Cậu bé khóc nhè | Cậu bé ngủ gật | Cậu bé bỏ chạy | Tuổi nhỏ nhưng nhà vua có chí khí rất lớn.
+
+== bien chieu
+@ vua 0 0 buon dua; quan 0.95 0 ngac
++ da 1.7 -0.6; thuyen-nho -1.8 -1.6
+Có lần ra bãi biển Cửa Tùng, tay vua dính đầy cát. Người hầu bưng chậu nước đến. Vua nhìn đôi tay rồi hỏi một câu khiến ai cũng lặng người.
+vua> Tay bẩn thì lấy nước mà rửa, nước bẩn thì lấy gì mà rửa?
+? Khi nói "nước bẩn", vua muốn nói đến điều gì? | Đất nước đang bị giặc giày xéo | Nước biển mặn | Chậu nước nhỏ | Trời mưa | Tuổi nhỏ mà vua đã đau đáu chuyện nước mất.
+
+== ho chieu
+@ vua -0.4 0 nghi keo; quan 0.6 0 nghi
++ sen 1.8 -0.8; can -1.6 0.1
+Lại một lần ngồi câu cá, vua ra câu đối: ngồi trên nước, không ngăn được nước, trót buông câu nên lỡ phải lần. Quan đại thần nghe mà sững sờ.
+vua> Khanh thấy câu đối của trẫm thế nào?
+? Câu đối của vua nói về nỗi lòng gì? | Làm vua mà chưa cứu được nước | Câu mãi không được cá | Sợ nước | Muốn đi bơi | Chữ "nước" ở đây vừa là nước hồ, vừa là đất nước.
+
+== phu dem
+@ lon 0 0 quyet viet
++ den-dau 0 0.9; sach -1.7 -0.2; sach 1.7 -0.2
+Lớn lên, vua đọc sách, học tiếng Pháp, luôn tìm hiểu xem dân sống ra sao. Mười sáu tuổi, vua nhận được một lá thư bí mật của những người yêu nước.
+lon> Có người cũng nghĩ như ta! Phải gặp họ ngay!
+? Năm mười sáu tuổi, vua nhận được gì? | Lá thư bí mật của người yêu nước | Một con diều | Một chiếc bánh | Một con ngựa | Thư do ông Trần Cao Vân và Thái Phiên gửi.
+
+== song chieu
+@ lon -0.4 0 quyet; cao 0.6 0 quyet cui
++ thuyen-nho -1.7 -1.2; can 1.6 0
+Họ gặp nhau bên hồ Tịnh Tâm, vờ như đi câu. Giữa mặt nước yên tĩnh, ông Trần Cao Vân và Thái Phiên bàn với vua cuộc khởi nghĩa vào đầu tháng 5 năm 1916.
+cao> Xin bệ hạ bảo trọng, việc này nguy hiểm vô cùng.
+lon> Ta nguyện không ngồi yên trên ngai vàng này.
+? Vua và các chí sĩ giả vờ làm gì để bàn việc? | Đi câu cá | Đi chợ | Xem hát | Đá bóng | Hồ Tịnh Tâm nằm trong kinh thành Huế.
+
+== duongrung dem
+@ gia 0 0 quyet; lua 0.9 0.3 ngac; cao -0.95 0 lo
++ den -1.9 -0.3
+Đêm mồng 3 tháng 5, vua cải trang làm người dân, rời hoàng cung. Nhưng kế hoạch đã bị lộ từ trước. Pháp tước hết khí giới của lính Việt, khởi nghĩa không nổ ra được.
+lua> Anh ơi, sao anh đi đêm mà không cầm đèn?
+? Vì sao khởi nghĩa không thành? | Kế hoạch bị lộ | Trời mưa to | Vua đổi ý | Quên ngày | Bí mật bị lộ thì việc lớn dễ hỏng.
+
+== phu am
+@ tay 0.6 0 gian chi; lon -0.5 0 quyet
++ hom-vang 1.8 0.2 0 0.8
+Mấy hôm sau, vua bị bắt. Người Pháp dỗ dành: chỉ cần xin lỗi thì được quay lại ngai vàng, có cung điện, có vàng bạc. Vua lắc đầu.
+lon> Ta thà làm người dân tự do, không làm ông vua bù nhìn!
+? Khi được hứa trả lại ngai vàng, vua làm gì? | Từ chối | Nhận ngay | Xin thêm vàng | Bỏ chạy | Vua không muốn làm vua dưới tay kẻ khác.
+
+== cang mua
+@ lon 0 0 buon; lua 0.95 0.3 khoc vay
++ vali -0.8 0.3
+* linh-tay 3 -0.8 -1.9 2
+Vua bị đày sang đảo Rê-u-ni-ông, tận châu Phi, xa quê hàng vạn dặm. Các ông Trần Cao Vân, Thái Phiên nhận hết tội về mình để cứu vua và đã hi sinh.
+lua> Anh vua ơi, nhớ về nghe anh!
+? Vua Duy Tân bị đày đi đâu? | Đảo Rê-u-ni-ông ở châu Phi | Côn Đảo | Phú Quốc | Cát Bà | Cha của vua là vua Thành Thái cũng bị đày ở đó.
+
+== thanh vang
+@ lua 0 0.2 vui chap
++ hoa-sen -1.7 -0.2; co-sao 1.9 -0.8
+* dan 5 0 -1.8 4.2
+Năm 1987, hài cốt vua được đưa về an táng ở Huế, bên cạnh vua cha. Hàm Nghi, Thành Thái, Duy Tân: ba ông vua yêu nước được người Việt nhớ mãi.
+lua> Vua nhỏ tuổi mà lòng yêu nước chẳng nhỏ chút nào!
+? Ba ông vua yêu nước cuối thời Nguyễn là ai? | Hàm Nghi, Thành Thái, Duy Tân | Hùng Vương, An Dương Vương, Gia Long | Lê Lợi, Lê Lai, Lê Hoàn | Đinh, Lê, Lý | Nhiều con đường ở Huế, Hà Nội mang tên các vị.

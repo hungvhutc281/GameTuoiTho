@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Tiến quân ca | https://vi.wikipedia.org/wiki/Ti%E1%BA%BFn_qu%C3%A2n_ca
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 14: Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-14-cach-mang-thang-tam-nam-1945.jsp
+luu: Bé Gạo là nhân vật kể chuyện. Việc Văn Cao viết bài hát trên căn gác phố Nguyễn Thượng Hiền, tự tay viết lên bản in đá và lần hát đầu tiên trước Nhà hát Lớn là có thật.
+nhac: kobVdVVVVV
+hat: dLY5TsY0dTY | Tiến quân ca | Trịnh Minh Quân
+tieng: 0 sam; 1 buoc; 2 go2; 3 but; 4 bua; 5 votay; 6 trong reo; 7 votay; 8 trong; 9 trong
+vai cao = Văn Cao | tre ao:#f1ece0 quan:#33475c toc:ngan
+vai ban = Anh cán bộ | tre ao:#6b4f35 quan:#33302f mu:rom
+vai gao = Bé Gạo | be nu ao:#8a6a4a quan:#33302f toc:bim
+vai dan = Chị hàng xén | nu ao:#c9677a quan:#26222a toc:bui
+
+== pho am
+@ cao 0 0 buon; gao 0.95 0.3 buon
++ cua-hang -2 -1.2 20 0.9; den-dien 1.8 -0.5
+* dan 4 0 -1.8 3.8
+Mùa đông năm 1944, Hà Nội đói và rét. Chàng nhạc sĩ hai mươi mốt tuổi Văn Cao lang thang trên phố, không tiền, không việc làm, bụng cũng đói meo.
+gao> Chú ơi, chú có gì ăn được không ạ?
+? Mùa đông năm 1944 ở Hà Nội thế nào? | Đói và rét | Rất vui | Đầy bánh kẹo | Nóng nực | Khi ấy Nhật và Pháp cùng vơ vét thóc gạo của dân ta.
+
+== ga chieu
+@ ban -0.4 0 vui chi; cao 0.6 0 ngac
++ vali 1.8 0.2; bao-giay -1.6 0.2
+Ở gần ga Hàng Cỏ, Văn Cao gặp lại người bạn là cán bộ Việt Minh. Bạn anh nói nhỏ: đội quân cách mạng sắp ra đời trên chiến khu, họ cần một bài hát.
+ban> Cầm súng thì có người rồi. Cậu hãy cầm cây đàn!
+? Người bạn nhờ Văn Cao làm gì? | Viết một bài hát cho đội quân | Nấu cơm | Vẽ tranh | Lái tàu | Bài hát có thể tiếp sức mạnh cho cả đoàn quân.
+
+== nha dem
+@ cao 0 0 nghi
++ den-dau 0.4 0.9; dan-kim 1.7 -0.2; to-roi -1.6 0.2
+Trên căn gác nhỏ ở phố Nguyễn Thượng Hiền, anh chưa từng biết chiến khu, chưa từng gặp một người lính cách mạng. Anh nhớ tới những người đói rét ngoài kia, và những nốt nhạc bật ra.
+cao> Đoàn quân Việt Nam đi, chung lòng cứu quốc.
+? Văn Cao viết bài hát ở đâu? | Trên một căn gác nhỏ | Trong cung điện | Trên tàu thủy | Trong rừng | Lúc ấy anh chưa hề được nhìn thấy đoàn quân nào.
+
+== nha dem
+@ cao 0 0 quyet viet; gao 0.95 0.3 ngac
++ den-dau 0.4 0.9; dan-kim -1.7 -0.2
+Anh vừa viết vừa hát khe khẽ. Bé Gạo, cháu nhà bên cạnh, nằm nghe mà quên cả đói. Hát tới đâu, em thấy như có bước chân rầm rập tới đó.
+gao> Bài này nghe xong cháu muốn đứng dậy đi luôn chú ạ!
+? Nghe bài hát, bé Gạo thấy thế nào? | Muốn đứng dậy bước đi | Buồn ngủ | Muốn khóc nhè | Chẳng thấy gì | Một bài hát hay có thể làm lòng người mạnh mẽ.
+
+== xuong dem
+@ cao 0 0 quyet viet; ban 0.95 0 vui
++ may-in 1.8 -0.8; to-roi -1.6 0.2; den-dau 0.4 0.9
+Bài hát được đặt tên là Tiến quân ca. Văn Cao tự tay viết từng nốt nhạc lên phiến đá in của tờ báo Độc lập bí mật, tháng 11 năm 1944.
+cao> In xong tờ đầu tiên, tay mình đen mực mà lòng sáng trưng!
+? Tiến quân ca nghĩa là gì? | Bài hát tiến quân | Bài hát ru | Bài hát chăn trâu | Bài hát mùa thu | Bài hát được in lần đầu trên báo Độc lập.
+
+== rung
+@ ban 0 0 quyet gio
++ co-sao -1.9 -0.8; ba-lo 1.7 0.1
+* ba-ba 7 0 -1.8 4.4
+Bài hát bay về chiến khu, bay vào nhà tù, bay khắp thôn xóm. Những người chưa từng biết tên tác giả vẫn nắm tay nhau mà hát.
+ban> Mình đi hội họp ở đâu cũng nghe người ta hát bài của cậu!
+? Bài hát lan truyền bằng cách nào? | Người này hát cho người kia nghe | Qua ti vi | Qua điện thoại | Qua máy bay | Ngày ấy bài hát bị cấm, phải hát thầm với nhau.
+
+== nhahat
+@ dan -0.4 0 cuoi reo; gao 0.6 0.3 cuoi reo; cao 1.5 0 ngac
++ co-sao -1.9 -0.8; co-sao 1.9 -0.9
+* dan-co 8 0 -1.8 4.8
+Ngày 17 tháng 8 năm 1945, trước Nhà hát Lớn Hà Nội, một lá cờ đỏ sao vàng lớn thả xuống. Hàng nghìn người cùng cất tiếng hát Tiến quân ca, có người vừa hát vừa khóc.
+gao> Chú ơi, cả thành phố hát bài của chú kìa!
+? Ngày 17 tháng 8 năm 1945, mọi người hát ở đâu? | Trước Nhà hát Lớn Hà Nội | Trên biển | Ở Pa-ri | Trong hang | Văn Cao đứng lẫn trong đám đông, lặng đi vì xúc động.
+
+== quangtruong
+@ dan 0 0 vui chap; gao 0.9 0.3 vui
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 8 0 -1.8 4.8
+Ngày 2 tháng 9 năm 1945, tại Quảng trường Ba Đình, Tiến quân ca vang lên khi lá cờ được kéo cao. Năm 1946, Quốc hội chính thức chọn bài hát làm Quốc ca.
+dan> Đứng thẳng lên con, đây là bài hát của nước mình!
+? Bài hát nào là Quốc ca của Việt Nam? | Tiến quân ca | Lý cây đa | Bèo dạt mây trôi | Trống cơm | Khi hát Quốc ca, ta đứng nghiêm, mắt nhìn lá cờ.
+
+== lop
+@ cao 0 0 vui; gao 0.95 0.2 cuoi
++ dan-piano -1.8 -0.8 20 0.9; sach 1.9 -0.3
+* hoc-tro 5 0 -1.5 4
+Văn Cao còn viết nhiều bài hát, làm thơ, vẽ tranh rất đẹp. Sau này gia đình ông đã tặng bài Tiến quân ca cho nhân dân cả nước, không nhận một đồng nào.
+cao> Bài hát này từ nhân dân mà ra, thì trả về cho nhân dân.
+? Gia đình Văn Cao làm gì với bài Tiến quân ca? | Tặng cho nhân dân | Bán đi | Cất giấu | Đổi tên | Vì thế ai cũng có quyền hát bài hát ấy.
+
+== san hoa
+@ gao 0 0.2 vui chap
++ cot-co -1.8 -0.8; co-sao 1.9 -0.8
+* hoc-tro 7 0 -1.8 4.6
+Sáng thứ Hai nào các bạn cũng chào cờ và hát Quốc ca. Hãy nhớ, bài hát ấy ra đời từ một căn gác lạnh, trong một mùa đông đói khổ, để hôm nay ta được ấm no.
+gao> Nghiêm! Chào cờ, chào!
+? Khi hát Quốc ca, em nên thế nào? | Đứng nghiêm, hát to, nhìn lá cờ | Nói chuyện | Chạy nhảy | Ăn quà | Đó là cách tỏ lòng kính trọng Tổ quốc.

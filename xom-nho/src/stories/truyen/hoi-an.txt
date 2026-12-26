@@ -1,0 +1,84 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 20: Phố cổ Hội An | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-20-thien-nhien-vung-tay-nguyen.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 9: Tình hình kinh tế, văn hoá, tôn giáo trong các thế kỉ XVI - XVIII | https://vietjack.com/lich-su-8-kn/bai-9-tinh-hinh-kinh-te-van-hoa-ton-giao-trong-cac-the-ki-xvi-xviii.jsp
+nguon: Wikipedia tiếng Việt: Hội An | https://vi.wikipedia.org/wiki/Ph%E1%BB%91_c%E1%BB%95_H%E1%BB%99i_An
+luu: Bé Thương, bà ngoại, chú Ya-ma và kiến trúc sư kể chuyện trong truyện là nhân vật dựng lại. Chùa Cầu, các mùa hội chợ và năm UNESCO công nhận là có thật.
+nhac: DdvveodrbV
+tieng: 0 songbien; 1 cheo reo; 2 coi; 4 bua go2; 6 trongcon; 7 nuoc; 8 bua; 9 cuoi
+vai thuong = Bé Thương | be nu ao:#e87a9a quan:#3a4a6a toc:bim
+vai ba = Bà ngoại | gia nu dai ao:#7a5a8a vien:#e8c98a
+vai nhat = Chú Ya-ma | dai ao:#2f4a6a vien:#e9e2d6 toc:cu
+vai hoa = Ông chủ tiệm | gia dai ao:#8a3a2e vien:#e8c24a rau mu:khan
+vai kts = Bác kiến trúc sư | ao:#e9dcc0 quan:#4a4a5a toc:ngan
+
+== song som
+@ thuong -0.4 0.3 vui chi; ba 0.6 0 vui
++ thuyen-buom 1.9 -1.4 -20 1; dua -2 -0.9
+Hơn bốn trăm năm trước, bên cửa sông Thu Bồn có một phố cảng nhộn nhịp tên là Hội An. Bé Thương ở với bà ngoại trong ngôi nhà nhỏ sát bến thuyền.
+thuong> Bà ơi, cánh buồm kìa! Gió mùa về rồi!
+? Hội An nằm bên con sông nào? | Sông Thu Bồn | Sông Hồng | Sông Đà | Sông Lam | Hội An ở Quảng Nam xưa, nay thuộc thành phố Đà Nẵng.
+
+== bien
+@ nhat 0.5 0 vui vay; thuong -0.5 0.3 ngac; ba -1.4 0 vui
++ thuyen-buom 1.9 -1.6 -30 1; vali 1.5 0.2; gom -1.9 -0.4
+Mỗi năm, theo gió mùa, thuyền buôn từ Nhật Bản, Trung Hoa, rồi cả Bồ Đào Nha, Hà Lan ghé về. Họ mở hội chợ dài tới mấy tháng mới dong buồm trở lại quê.
+nhat> Gió bấc đưa chú tới, gió nồm mới đưa chú về được.
+? Thuyền buôn ngày xưa đi biển nhờ gì? | Gió mùa | Xăng dầu | Voi kéo | Cá heo đẩy | Vì đợi gió nên thương nhân ở lại Hội An nhiều tháng.
+
+== cho
+@ thuong -0.5 0.3 vui; hoa 0.6 0 vui dua; nhat 1.4 0 vui
++ bao-gao -1.9 -0.3 20 0.9; gom 2.1 0 0 0.8
+* dan 6 0 -1.7 4.4
+Chợ bày tơ lụa óng ả, gốm sứ, trầm hương, quế thơm, đường phèn. Người mua người bán nói đủ thứ tiếng, không hiểu nhau thì chỉ trỏ, cười, rồi cũng hiểu.
+hoa> Lụa xứ Quảng mềm như mây, xin mời, xin mời!
+? Người ta bán gì nhiều ở Hội An xưa? | Tơ lụa, gốm sứ, trầm hương | Xe máy | Điện thoại | Tuyết | Lụa xứ Quảng rất nổi tiếng với khách nước ngoài.
+
+== pho
+@ ba -0.6 0 vui; thuong 0.3 0.3 vui; nhat 1.1 0 vui chap
++ den-long 1.9 -0.6; den-long -1.9 -0.6
+Chúa Nguyễn cho người Nhật, người Hoa lập khu phố riêng để ở và buôn bán. Phố này nói tiếng Nhật, phố kia nói tiếng Hoa, hàng xóm vẫn sang nhà nhau uống trà.
+nhat> Ở đây lâu, chú ăn mì Quảng còn khéo hơn ăn mì quê chú!
+? Những người nước nào lập phố ở Hội An? | Người Nhật và người Hoa | Người tuyết | Người Ai Cập | Người Mông Cổ | Nhiều nền văn hóa sống hòa thuận bên nhau ở Hội An.
+
+== cau
+@ nhat -0.4 0 vui; thuong 0.6 0.3 ngac chi
++ dong-go 1.8 -0.3 20 0.8; thang -1.8 -0.5
+Đầu thế kỉ mười bảy, các thương nhân Nhật góp tiền xây một cây cầu gỗ có mái cong bắc qua lạch nước. Giữa cầu lại có ngôi miếu nhỏ, nên dân gọi là Chùa Cầu.
+thuong> Cầu mà có mái như nhà! Mưa cũng không ướt chú nhỉ?
+? Cây cầu nổi tiếng của Hội An tên là gì? | Chùa Cầu | Cầu Rồng | Cầu Long Biên | Cầu Mỹ Thuận | Chùa Cầu có in trên tờ tiền hai mươi nghìn đồng đấy.
+
+== phu
+@ hoa -0.5 0 vui chi; thuong 0.6 0.3 ngac
++ chieu-thu 1.8 -0.5; giuong -1.8 -0.6 20 0.8
+Nhà cổ Hội An hẹp ngang mà sâu hun hút. Mặt trước mở ra phố để bán hàng, mặt sau mở ra sông để bốc hàng lên thuyền. Giữa nhà có khoảng sân đón nắng, đón mưa.
+thuong> Nhà ông đi mãi không hết, cháu tưởng đi sang phố khác!
+? Nhà cổ Hội An có mặt sau nhìn ra đâu? | Dòng sông | Ngọn núi | Sa mạc | Sân bóng | Nhờ vậy hàng hóa chuyển thẳng từ nhà xuống thuyền.
+
+== pho dem
+@ thuong -0.4 0.3 cuoi reo; ba 0.6 0 vui; nhat 1.4 0 vui
++ den-long -1.8 -0.5; den-long 1.9 -0.5; den-sao 0 -1
+Đêm rằm, nhà nhà treo đèn lồng trước hiên. Ánh đèn đỏ, vàng, xanh rủ xuống mặt sông. Người ta chơi bài chòi, hô những câu hát vui rộn cả khúc phố.
+ba> Tắt bớt đèn dầu đi con, để nhìn trăng cho rõ.
+? Nhà nhà Hội An treo gì trước hiên? | Đèn lồng | Bánh xe | Mũ rơm | Lưới cá | Đêm rằm ở Hội An bây giờ vẫn thắp đèn lồng như thế.
+
+== song am
+@ thuong -0.3 0.3 buon; ba 0.7 0 buon
++ thuyen-mui 1.9 -1 -20 0.9
+Rồi cát bồi dần cửa sông, thuyền lớn không vào được nữa. Tàu bè chuyển sang Đà Nẵng. Phố Hội vắng khách, lặng lẽ ngủ yên suốt hơn một trăm năm.
+ba> Sông mệt rồi, để sông nghỉ con ạ.
+? Vì sao thuyền lớn không vào Hội An nữa? | Cửa sông bị cát bồi | Hết gió | Hết lụa | Trời quá lạnh | Nhờ vắng khách nên những ngôi nhà cổ lại được giữ nguyên.
+
+== pho sang
+@ kts -0.4 0 vui chi; thuong 0.6 0.3 vui
++ thang 1.8 -0.5; dong-go -1.8 -0.3 20 0.8
+Sau ngày hòa bình, các nhà khoa học giật mình khi thấy cả một phố cổ còn nguyên. Kiến trúc sư người Ba Lan tên Ka-dích đã cùng người Hội An gìn giữ, sửa từng mái ngói.
+kts> Đừng thay mới hết! Hãy để ngôi nhà được già đi thật đẹp.
+? Kiến trúc sư Ka-dích là người nước nào? | Ba Lan | Nhật Bản | Hà Lan | Trung Quốc | Người Hội An dựng tượng nhớ ơn ông Kazimierz Kwiatkowski.
+
+== pho vang
+@ thuong 0 0.3 cuoi reo; ba -0.9 0 vui; nhat 0.95 0 vui vay
++ den-long 1.9 -0.5; den-long -1.9 -0.5
+* dan-pho 5 0 -1.7 4
+Năm 1999, UNESCO công nhận Hội An là Di sản Văn hóa Thế giới. Giờ đây, du khách bốn biển lại về, đi bộ trong phố nhỏ, như những thuyền buôn năm xưa.
+thuong> Mời cô chú ăn cao lầu quê cháu ạ!
+? Hội An trở thành di sản thế giới năm nào? | Năm 1999 | Năm 1600 | Năm 1945 | Năm 2015 | Cùng năm với Thánh địa Mỹ Sơn.

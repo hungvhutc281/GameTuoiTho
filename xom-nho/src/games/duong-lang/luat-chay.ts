@@ -77,19 +77,25 @@ export function taoDuong(d: De, r: () => number, day = false): Duong {
 }
 export const congTai = (d: Duong, s: number) => { const c = d.cong; let i = 0; while (i < c.length - 1 && c[i + 1][0] < s) i++; const a = c[i], b = c[i + 1]; if (!b) return a[1]; const k = clamp((s - a[0]) / max(0.01, b[0] - a[0]), 0, 1); return a[1] + (b[1] - a[1]) * k * k * (3 - 2 * k); };
 
-export type Su = { t: 'nhay' | 'cui' | 'lan' | 'dat' | 'hetsuc' | 'tangtoc' | 'gan' | 'keo' | 'tat' | 'den' | 'bat' | 'truot' } | { t: 'va' | 'giam' | 'vuot'; vat: Vat } | { t: 'nhat'; do: Do } | { t: 'moc'; moc: Moc };
+export type Su = { t: 'nhay' | 'cui' | 'lan' | 'dat' | 'hetsuc' | 'tangtoc' | 'gan' | 'keo' | 'tat' | 'den' | 'bat' | 'truot' | 'nem' | 'trung' | 'hut' } | { t: 'va' | 'giam' | 'vuot'; vat: Vat } | { t: 'nhat'; do: Do } | { t: 'moc'; moc: Moc };
 
 export interface Chay {
   d: De; duong: Duong; tai: Tai; t: number; s: number; v: number; lan: number; x: number; y: number; vy: number; cui: number; vap: number; ngai: number; cham: number;
-  suc: number; nhanh: boolean; cach: number; gan: number; choang: number; mat: 0 | 1; matLuc: number; nho: number; vuot: number; va: number; nang: number; xong: '' | 've' | 'bat'; nhayCho: number; cuiCho: number; truotTai: number[]; canh: number; chuoi: number; diemThuong: number; iv: number; id: number; im: number; ganNhat: number; /** Bạn vừa ngã phía trước, chạy sát qua thì kéo bạn dậy. */ nga: { s: number; lan: number } | null;
+  suc: number; nhanh: boolean; cach: number; gan: number; choang: number; mat: 0 | 1; matLuc: number; nho: number; vuot: number; va: number; nang: number; xong: '' | 've' | 'bat'; nhayCho: number; cuiCho: number; truotTai: number[]; canh: number; chuoi: number; diemThuong: number; /** Ném ngược ra sau: còn bao lâu mới ném tiếp được, món đang bay còn mấy giây thì tới, có trúng không. */ nemCho: number; nemBay: number; nemTrung: boolean; nemDuoc: number; iv: number; id: number; im: number; ganNhat: number; /** Bạn vừa ngã phía trước, chạy sát qua thì kéo bạn dậy. */ nga: { s: number; lan: number } | null;
 }
 export function taoChay(d: De, duong: Duong, tai: Tai, cach = d.cach): Chay {
-  return { d, duong, tai, t: 0, s: 0, v: d.v * 0.7, lan: 0, x: 0, y: 0, vy: 0, cui: 0, vap: 0, ngai: 0, cham: 0, suc: 1, nhanh: false, cach, gan: 0, choang: 0, mat: 0, matLuc: 0, nho: 0, vuot: 0, va: 0, nang: 0, xong: '', nhayCho: 0, cuiCho: 0, truotTai: [], canh: 0, chuoi: 0, diemThuong: 0, iv: 0, id: 0, im: 0, ganNhat: 99, nga: null };
+  return { d, duong, tai, t: 0, s: 0, v: d.v * 0.7, lan: 0, x: 0, y: 0, vy: 0, cui: 0, vap: 0, ngai: 0, cham: 0, suc: 1, nhanh: false, cach, gan: 0, choang: 0, mat: 0, matLuc: 0, nho: 0, vuot: 0, va: 0, nang: 0, xong: '', nhayCho: 0, cuiCho: 0, truotTai: [], canh: 0, chuoi: 0, diemThuong: 0, nemCho: 0, nemBay: 0, nemTrung: false, nemDuoc: 0, iv: 0, id: 0, im: 0, ganNhat: 99, nga: null };
 }
 const G = 23, VY = 7.35;
 export const doi = (c: Chay, h: number, bao: (e: Su) => void) => { if (c.xong || c.vap > 0.55) return; const l = clamp(c.lan + h, -1, 1); if (l !== c.lan) { c.lan = l; c.canh = c.t; bao({ t: 'lan' }); } };
 export const nhay = (c: Chay) => { c.nhayCho = 0.17; c.cuiCho = 0; };
 export const cui = (c: Chay) => { c.cuiCho = 0.2; c.nhayCho = 0; };
+
+/** Mỗi lần ném tốn mấy món đang cầm, nghỉ mấy giây mới ném tiếp, trúng thì kẻ đuổi khựng mấy giây. */
+export const GIA_NEM = 3, NGHI_NEM = 3.4, KHUNG = 0.36;
+export const duocNem = (c: Chay) => !c.xong && c.nho >= GIA_NEM && c.nemCho <= 0 && c.nemBay <= 0 && c.vap <= 0;
+/** Vừa chạy vừa ngoái lại ném vào kẻ đuổi. */
+export const nemLai = (c: Chay, trung: boolean, bao: (e: Su) => void) => { if (!duocNem(c)) return false; c.nho -= GIA_NEM; c.nemCho = NGHI_NEM; c.nemBay = 0.16 + clamp(c.cach, 0, 12) * 0.014; c.nemTrung = trung; bao({ t: 'nem' }); return true; };
 
 /** Cho ván chạy thêm `dt` giây. */
 export function buocChay(c: Chay, dt: number, bao: (e: Su) => void) {
@@ -123,6 +129,7 @@ export function buocChay(c: Chay, dt: number, bao: (e: Su) => void) {
   while (c.im < duong.moc.length && duong.moc[c.im].s < c.s + 14) { const m = duong.moc[c.im++]; m.xong = true; if (m.k === 'dep') { if (!c.mat) { c.mat = 1; c.matLuc = c.t; duong.do.push({ s: c.s + d.v * 2.6, lan: m.lan, y: 0.35, k: 'dep', mat: false }); duong.do.sort((a, b) => a.s - b.s); c.id = 0; } else continue; } if (m.k === 'nga') { if (c.nga) continue; c.nga = { s: m.s, lan: m.lan }; } bao({ t: 'moc', moc: m }); }
   if (c.nga && c.s >= c.nga.s - 0.3) { if (abs(c.x - c.nga.lan * LAN) < 0.95 && c.vap <= 0 && c.s < c.nga.s + 0.8) { c.nga = null; c.diemThuong += 25; c.cach += 0.7; bao({ t: 'keo' }); } else if (c.s > c.nga.s + 0.8) c.nga = null; }
   // Kẻ đuổi
+  c.nemCho = max(0, c.nemCho - dt); if (c.nemBay > 0 && (c.nemBay -= dt) <= 0) { c.nemBay = 0; if (c.nemTrung) { c.choang = max(c.choang, KHUNG); c.nemDuoc++; c.diemThuong += 25; } bao({ t: c.nemTrung ? 'trung' : 'hut' }); }
   c.choang = max(0, c.choang - dt); for (const q of c.truotTai) if (c.s - c.cach >= q) { c.truotTai.splice(c.truotTai.indexOf(q), 1); c.choang = max(c.choang, 0.75); bao({ t: 'truot' }); break; }
   const vd = c.choang > 0 ? d.v * 0.25 : d.v * (d.duoi + (d.them * c.t) / 60) * (c.cach > 13 ? 1 + (c.cach - 13) * 0.035 : c.cach < 2.2 ? 0.965 : 1); c.cach += (c.v - vd) * dt; c.ganNhat = min(c.ganNhat, c.cach);
   if (c.cach < 3.4 && c.gan === 0) { c.gan = 1; bao({ t: 'gan' }); } else if (c.cach > 5 && c.gan) c.gan = 0;

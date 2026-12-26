@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Mẹ Suốt | https://vi.wikipedia.org/wiki/M%E1%BA%B9_Su%E1%BB%91t
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Chú bộ đội Lâm và bé Cát là nhân vật kể chuyện. Mẹ Suốt, bến đò Bảo Ninh và sông Nhật Lệ là có thật; lời nói được viết lại cho bé dễ hiểu.
+nhac: bdlhhdtkbd
+hat: 0HnEt282C44 | Quảng Bình quê ta ơi | Hà Quỳnh Như
+tieng: 0 songbien; 1 cheo; 2 no; 3 cheo; 4 no; 5 cheo; 6 songbien; 7 votay; 8 songbien; 9 cheo
+vai suot = Mẹ Suốt | nu gia ao:#4a3a2a quan:#26222a mu:van
+vai bd = Chú bộ đội Lâm | tre ao:#6b7d56 quan:#56663f mu:beo
+vai cat = Bé Cát | be nu ao:#e0803a quan:#33302f toc:bim
+vai chi = Chú chỉ huy bến | ao:#5f7348 quan:#4c5c3a mu:coi
+
+== bien som
+@ suot 0 0 vui
++ thuyen-nho -1.8 -1.2 60; gio-ca 1.6 0.4; chum 1.9 -0.4
+Bên dòng Nhật Lệ, Quảng Bình, có một người mẹ làng chài tên là Suốt. Thuở nhỏ mẹ phải đi ở cho nhà người ta tới mười tám năm.
+suot> Cách mạng về, mẹ mới có mái nhà, có con thuyền của mình.
+? Mẹ Suốt sống bên dòng sông nào? | Sông Nhật Lệ | Sông Hồng | Sông Tiền | Sông Đà | Sông Nhật Lệ chảy ra biển ở Đồng Hới, Quảng Bình.
+
+== song
+@ suot 0 0 vui cheo; cat 0.9 0.3 cuoi vay
++ thuyen-nho -1.8 -0.8 60; cay-dua 1.9 -1.1
+Mẹ chèo đò ngang nuôi con. Sớm đưa người đi chợ, chiều đưa trò về nhà. Mái chèo của mẹ quen từng con nước lên, nước xuống.
+cat> Mẹ Suốt ơi, cho con qua sông với!
+? Hằng ngày mẹ Suốt làm việc gì? | Chèo đò đưa khách | Bán vải | Dạy hát | Xây nhà | Mẹ thuộc dòng sông như thuộc lòng bàn tay.
+
+== song am
+@ chi 0 0 lo; suot 0.95 0 quyet; cat -0.95 0.3 lo
++ khoi 1.9 -1.6; khoi -1.9 -1.8; mig-bay 0 -2.8 90 0.5
+Từ năm 1964, bom Mỹ rơi xuống Quảng Bình. Bộ đội, đạn dược cần qua sông gấp mà bến không có người chèo. Mẹ Suốt bước lên trước.
+suot> Để tui! Tui chèo được!
+? Vì sao cần người chèo đò gấp? | Để chở bộ đội, đạn dược qua sông | Để đi chơi | Để thả diều | Để câu cá | Khi ấy mẹ đã ngoài năm mươi tuổi rồi.
+
+== song dem
+@ suot 0 0 quyet cheo; bd 0.95 0 ngac
++ hom-dan 1.8 0.2; thuyen-nho -1.8 -0.8 60; den-pin 0.5 0.8
+* bo-doi 3 0.2 -1.8 3
+Người ta lo mẹ tuổi cao. Mẹ chỉ cười, vấn lại khăn, cầm chắc mái chèo. Con đò rời bến, nước vỗ mạn thuyền óc ách.
+bd> Mẹ không sợ ạ?
+suot> Con đi đánh giặc còn không sợ, mẹ sợ chi!
+? Mẹ Suốt trả lời chú bộ đội thế nào? | Mẹ không sợ | Mẹ sợ lắm | Mẹ buồn ngủ | Mẹ muốn về | Lòng thương con làm mẹ thêm can đảm.
+
+== song chieu
+@ suot 0 0 quyet cheo; bd 0.95 0 quyet
++ mig-bay 0 -2.8 90 0.5; khoi 1.9 -1.8; voi-nuoc -1.8 -1.6; thuyen-nho -1.9 -0.6 60
+Có chuyến đang giữa dòng thì máy bay lao tới, nước dựng lên thành cột. Mẹ rạp người, chèo miết, lái con đò lách qua từng đợt sóng.
+suot> Ngồi thấp xuống các con! Sắp tới bờ rồi!
+? Khi máy bay tới, mẹ Suốt làm gì? | Bình tĩnh chèo đò tới bờ | Bỏ đò mà chạy | Ngồi khóc | Hát ru | Mẹ bình tĩnh thì cả con đò cùng bình tĩnh.
+
+== song vang
+@ suot 0 0 vui; bd 0.95 0 vui; chi -0.95 0 cuoi
++ thuyen-nho -1.8 -0.9 60; hom-dan 1.8 0.1
+* bo-doi 4 0 -1.8 3.6
+Ngày nắng, đêm mưa, mẹ cứ đi về giữa hai bờ. Có năm tính ra tới một nghìn bốn trăm chuyến đò. Con đò nhỏ chưa một lần lỡ hẹn.
+chi> Mẹ ơi, một năm một nghìn bốn trăm chuyến rồi đấy!
+? Có năm mẹ Suốt chèo khoảng bao nhiêu chuyến? | 1400 chuyến | 14 chuyến | 4 chuyến | 100 chuyến | Tính ra mỗi ngày gần bốn chuyến đò.
+
+== ben
+@ bd 0 0 vui vay; suot 0.95 0 cuoi; cat -0.95 0.3 vui vay
++ ba-lo -1.7 0.3; thuyen-nho 1.8 -1 60
+* bo-doi 4 0 -1.8 3.6
+Bộ đội qua sông ai cũng gọi một tiếng "Mẹ". Các chú đi rồi, mẹ đứng nhìn theo mãi, tay còn cầm mái chèo ướt.
+bd> Mai thắng trận, con về lại ngồi đò của mẹ!
+? Các chú bộ đội gọi bà Suốt là gì? | Mẹ | Cô giáo | Bà chủ | Bác sĩ | Nghe tiếng "Mẹ", mẹ thấy khỏe hơn cả.
+
+== hoinghi
+@ suot 0 0 cuoi; chi 0.95 0 cuoi
++ huy-chuong -1.6 0.4; co-sao 1.9 -0.8; hoa-sen -1.9 0
+* bo-doi 4 0 -1.8 3.8
+Ngày 1 tháng 1 năm 1967, mẹ Suốt được phong danh hiệu Anh hùng. Nhà thơ Tố Hữu viết hẳn một bài thơ về mẹ.
+suot> Tui chỉ biết chèo đò thôi mà!
+? Mẹ Suốt được phong danh hiệu gì? | Anh hùng | Hoa hậu | Kiện tướng bơi | Vua đầu bếp | Việc bình thường làm giữa lúc hiểm nguy là việc phi thường.
+
+== bien chieu
+@ cat 0 0.2 buon om; bd 0.95 0 buon
++ hoa-sen -1.5 0.4; thuyen-nho 1.8 -1.2 60; hoa-sen 1.4 0.5
+Năm 1968, mẹ Suốt mất trong một trận bom, khi đang ở bến đò. Cả làng chài lặng đi. Dòng Nhật Lệ hôm ấy như cũng ngừng trôi.
+bd> Con chưa kịp về ngồi đò với mẹ...
+? Mẹ Suốt mất vào năm nào? | 1968 | 1945 | 1990 | 2003 | Mẹ được công nhận là liệt sĩ.
+
+== song hoa
+@ cat 0 0.2 vui chi
++ bia -1.8 -0.7; hoa-sen 1.6 0.4; cay-dua 1.9 -1.2
+* hoc-tro 5 0 -1.8 4.2
+Ngày nay, bên bờ Nhật Lệ có tượng mẹ Suốt đang chèo đò, mắt nhìn ra sông. Cầu lớn bắc qua rồi, mà ai qua cũng nhớ con đò cũ.
+cat> Con chào mẹ Suốt! Con qua sông đi học đây!
+? Tượng mẹ Suốt được đặt ở đâu? | Bên bờ sông Nhật Lệ | Trên đỉnh núi | Trong hang | Ngoài sa mạc | Con đường ven sông ấy cũng mang tên Mẹ Suốt.

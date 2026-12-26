@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 6: Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam | https://vietjack.com/lich-su-9-kn/bai-6-hoat-dong-cua-nguyen-ai-quoc-va-su-thanh-lap-dang.jsp
+nguon: Wikipedia tiếng Việt: Yêu sách của nhân dân An Nam | https://vi.wikipedia.org/wiki/Y%C3%AAu_s%C3%A1ch_c%E1%BB%A7a_nh%C3%A2n_d%C3%A2n_An_Nam
+luu: Bà chủ trọ và chú thợ in là nhân vật kể chuyện. Bản Yêu sách, tờ báo Người cùng khổ và viên gạch hồng sưởi ấm là có thật.
+nhac: xodbVnVbVV
+tieng: 0 vut; 1 lua; 2 but; 3 buoc; 4 buoc; 5 votay; 6 buoc; 7 but; 8 reo; 9 votay
+vai quoc = Nguyễn Ái Quốc | tre ao:#2f3a4a quan:#33302f toc:ngan
+vai chau = Cụ Phan Châu Trinh | gia ao:#4a4a52 quan:#33302f toc:ngan rau
+vai ba = Bà chủ trọ | nu ao:#7a5a6a quan:#4a3a42 da:#f2cda8 mau:#b5763a toc:bui
+vai in = Chú thợ in | ao:#4a6a8a quan:#33302f mu:khan da:#f2cda8 mau:#7a5a3a
+vai linh = Lính gác | ao:#2f4a7a quan:#2f3a5a mu:coi mau:#2f4a7a da:#f2cda8 rau
+
+== photay mua
+@ quoc 0 0 binh om
++ den-dien -1.8 -0.4; vali 0.8 0.3
+* nguoi-tay 4 0 -1.8 4
+Pa-ri mùa đông năm 1919, tuyết bay trắng phố. Có một anh thanh niên Việt Nam gầy gò, áo mỏng, xách chiếc va li nhỏ đi tìm phòng trọ rẻ nhất.
+quoc> Lạnh quá! Nhưng ở nhà, đồng bào mình còn khổ hơn.
+? Câu chuyện diễn ra ở thành phố nào? | Pa-ri | Hà Nội | Tô-ki-ô | Mát-xcơ-va | Pa-ri là thủ đô của nước Pháp.
+
+== nha
+@ quoc -0.4 0 vui om; ba 0.7 0 vui dua
++ no-than -1.8 -0.7 0 0.8; giuong 1.7 -0.9 0 0.9
+Phòng trọ không có lò sưởi. Sáng nào đi làm, anh cũng nhờ bà chủ đặt một viên gạch vào bếp lò. Tối về, anh bọc viên gạch nóng trong tờ báo cũ, lót giường cho đỡ rét.
+ba> Gạch nóng rồi đây, cậu kẻo cảm lạnh!
+? Anh dùng gì để sưởi ấm ban đêm? | Viên gạch nóng | Máy sưởi | Lửa trại | Chăn điện | Hình ảnh viên gạch hồng đã đi vào thơ ca.
+
+== nha dem
+@ quoc -0.4 0 quyet viet; chau 0.7 0 vui
++ den-dau 0 0.9; bao-giay 1.7 0.2; ban 0 0.6
+Chiến tranh thế giới vừa hết. Các nước thắng trận họp ở Véc-xai, hứa hẹn tự do cho các dân tộc. Những người Việt yêu nước ở Pa-ri bàn nhau viết một bản Yêu sách.
+chau> Họ nói tự do, thì ta đòi tự do cho dân ta!
+? Hội nghị của các nước thắng trận họp ở đâu? | Véc-xai | Hội An | Huế | Tân Trào | Véc-xai là một cung điện gần Pa-ri.
+
+== xuong
+@ quoc -0.4 0 vui dua; in 0.7 0 vui
++ may-in 1.8 -0.8; to-roi -1.6 0.2; bao-giay 1.5 0.3
+Bản Yêu sách có tám điều: đòi thả tù chính trị, đòi tự do báo chí, tự do hội họp, tự do học tập. Anh dành tiền ăn, tiền làm thuê để in thành sáu nghìn tờ.
+in> Sáu nghìn tờ? Anh định nhịn ăn cả tháng à?
+? Bản Yêu sách gồm mấy điều? | Tám điều | Một điều | Hai điều | Một trăm điều | Điều nào cũng đòi quyền sống cho người Việt Nam.
+
+== photay som
+@ quoc 0 0 quyet dua; linh 1 0 ngac che
++ to-roi -1.6 0.2; co-lau 1.9 -0.8
+Tháng 6 năm 1919, anh đến gửi bản Yêu sách tới hội nghị. Dưới bản Yêu sách là một cái tên chưa ai từng nghe: Nguyễn Ái Quốc.
+linh> Anh là ai? Nguyễn Ái Quốc là ai?
+quoc> Là một người yêu nước Việt Nam!
+? "Ái Quốc" nghĩa là gì? | Yêu nước | Yêu hoa | Đi xa | Quốc lộ | Cái tên ấy nói lên tấm lòng của hàng triệu người Việt.
+
+== hoinghi
+@ linh 0.9 0 binh; quoc -0.5 0 buon
++ ban 0.2 0.7
+* nguoi-tay 5 0 -1.8 4
+Hội nghị không trả lời. Các nước lớn chỉ mải chia phần cho nhau. Anh hiểu ra một điều: muốn được tự do thì phải dựa vào sức của chính mình.
+quoc> Tự do không ai đem cho. Phải tự mình giành lấy!
+? Sau hội nghị, anh hiểu ra điều gì? | Phải dựa vào sức mình | Phải chờ người khác cho | Nên bỏ cuộc | Nên đi ngủ | Bài học ấy theo Người suốt cuộc đời.
+
+== photay
+@ in 0 0 vui dua; ba 0.95 0 ngac
++ bao-giay -1.6 0.2; cua-hang 2 -1.2 -20 0.9
+* nguoi-tay 5 0 -1.8 4.2
+Nhưng bản Yêu sách không hề vô ích. Báo chí đăng tin, người Việt ở Pháp truyền tay nhau. Mật thám cuống cuồng đi tìm xem Nguyễn Ái Quốc là ai.
+ba> Ôi trời, hóa ra là cậu trọ nhà tôi!
+? Mật thám Pháp cuống lên tìm ai? | Nguyễn Ái Quốc | Ông thợ bánh | Bà chủ trọ | Cậu bé bán báo | Từ đó anh luôn bị mật thám theo dõi.
+
+== nha dem
+@ quoc 0 0 quyet viet
++ den-dau 0 0.9; bao-giay -1.7 0.1; sach 1.7 -0.2
+Tháng 7 năm 1920, anh đọc bản luận cương của Lê-nin về các dân tộc thuộc địa. Một mình trong phòng nhỏ, anh mừng đến phát khóc, nói to như trước đông người.
+quoc> Hỡi đồng bào bị đọa đày đau khổ! Đây là cái cần thiết cho chúng ta!
+? Đọc xong bản luận cương, anh thế nào? | Mừng đến phát khóc | Ngủ quên | Xé đi | Tức giận | Anh tin là đã tìm thấy con đường giải phóng dân tộc.
+
+== hoinghi vang
+@ quoc 0 0 quyet gio
++ ban 0 0.8; co -1.9 -0.8
+* nguoi-tay 6 0 -1.8 4.4
+Cuối năm 1920, tại thành phố Tua, anh bỏ phiếu tán thành Quốc tế thứ ba và trở thành một trong những người sáng lập Đảng Cộng sản Pháp.
+quoc> Xin các bạn hãy giúp đỡ nhân dân nước tôi!
+? Đại hội năm 1920 họp ở thành phố nào của Pháp? | Tua | Hà Nội | Sài Gòn | Luân Đôn | Anh là đại biểu người Việt Nam duy nhất ở đó.
+
+== xuong vang
+@ quoc -0.4 0 vui; in 0.7 0 cuoi dua
++ may-in 1.8 -0.8; bao-giay -1.7 0.2; bao-giay 1.4 0.4 30
+Rồi anh cùng bạn bè nhiều nước ra tờ báo Người cùng khổ, vừa viết, vừa vẽ, vừa đi bán báo. Báo bí mật theo tàu biển về tận quê nhà.
+in> Báo này nhỏ mà tiếng to thật!
+? Tờ báo anh lập ra tên là gì? | Người cùng khổ | Nhi đồng | Thể thao | Hoa học trò | Tờ báo lên tiếng cho người dân các nước bị áp bức.

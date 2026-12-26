@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 16: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965 | https://vietjack.com/lich-su-9-kn/bai-16-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Wikipedia tiếng Việt: Đại thủy nông Bắc Hưng Hải | https://vi.wikipedia.org/wiki/H%E1%BB%87_th%E1%BB%91ng_th%E1%BB%A7y_l%E1%BB%A3i_B%E1%BA%AFc_H%C6%B0ng_H%E1%BA%A3i
+luu: Cu Đất, mẹ Tơ và chú kỹ sư là nhân vật kể chuyện. Công trường Bắc Hưng Hải với hàng vạn người đào đất và việc Bác Hồ nhiều lần về thăm là có thật.
+nhac: dkdndkVodk
+tieng: 0 nuoc; 1 dap; 2 trong; 3 dap; 4 cuoi; 5 votay; 6 bua; 7 nuoc; 8 ech; 9 trau
+vai dat = Cu Đất | be ao:#8a6a4a quan:#4a3a2f toc:chom
+vai to = Mẹ Tơ | nu ao:#7a4a3a quan:#26222a mu:non
+vai ky = Chú kỹ sư | tre ao:#5a7a9a quan:#33475c mu:coi
+vai bac = Bác Hồ | ao:#a89a7a quan:#8a7a5a toc:ngan rau
+vai ong = Ông Đồng Trũng | gia ao:#4a3a2f quan:#33291f mu:khan raubac
+
+== dong mua
+@ ong -0.4 0 buon; dat 0.6 0.3 buon; to 1.4 0 buon
++ thuyen-nho -1.9 -1
+Vùng Hưng Yên, Hải Dương, Bắc Ninh xưa nổi tiếng chiêm khê mùa thối. Mùa nắng ruộng nứt nẻ, mùa mưa nước trắng đồng, phải chèo thuyền đi gặt.
+ong> Sống ngâm da, chết ngâm xương, khổ thế đấy cháu ạ!
+? "Chiêm khê mùa thối" nghĩa là gì? | Vụ chiêm khô hạn, vụ mùa ngập úng | Lúa rất thơm | Có nhiều cá | Mùa nào cũng vui | Lúa vụ chiêm cháy khô, lúa vụ mùa bị ngập thối.
+
+== nha
+@ ky 0 0 vui chi; to 0.95 0 ngac; dat -0.95 0.3 ngac
++ ban 0 0.8; cuon-to -1.7 0.1
+Hòa bình rồi, nhà nước quyết định đào một con sông mới, dẫn nước sông Hồng về tưới cho ba tỉnh. Nhiều người lắc đầu: sông là do trời sinh, ai mà đào nổi!
+ky> Trời không sinh thì mình sinh, bác ạ!
+? Nhà nước định làm gì cho vùng đất này? | Đào sông dẫn nước | Xây lâu đài | Chuyển dân đi | Trồng dừa | Công trình mang tên ba tỉnh Bắc Ninh, Hưng Yên, Hải Dương.
+
+== san vang
+@ to -0.4 0 vui gio; dat 0.6 0.3 vui; ong 1.4 0 vui
++ trong -1.9 -0.7; cuoc-xeng 1.9 -0.4; co-sao -2.1 -1
+* dan 6 0 -1.8 4.2
+Ngày 1 tháng 10 năm 1958, công trường mở. Hàng vạn nông dân, bộ đội, học sinh vác cuốc, vác quang gánh tới. Mẹ Tơ cũng đi, gửi Đất cho ông.
+to> Mẹ đi đào sông, hết sông mẹ về!
+? Ai tham gia đào sông Bắc Hưng Hải? | Nông dân, bộ đội, học sinh | Chỉ có kỹ sư | Những con voi | Người máy | Có lúc trên công trường đông tới hàng vạn người.
+
+== dong
+@ to 0 0 quyet cui; ky 0.95 0 quyet; dat -0.95 0.3 vui
++ cuoc-xeng -1.8 -0.4; co-sao 1.9 -0.8
+* dan-cong 7 0 -1.8 4.6
+Không có máy xúc, chỉ có cuốc, xẻng và đôi vai. Đất sét dẻo quánh, mai thép cũng cong. Người người chuyền tay nhau từng hòn đất như chuyền dưa hấu.
+dat> Hòn này nặng bằng con lợn nhà mình!
+? Người ta đào sông bằng gì? | Cuốc, xẻng, đôi vai | Máy xúc khổng lồ | Tên lửa | Thìa | Hàng triệu mét khối đất được đào bằng tay.
+
+== trai dem
+@ to -0.4 0 cuoi; ky 0.6 0 cuoi; dat 1.4 0.3 cuoi reo
++ lua 0.1 0.9 0 0.6; loa -1.8 -0.7; noi 1.9 -0.4
+* thanh-nien-xung-phong 4 0 -1.8 3.6
+Tối tối, công trường sáng đuốc. Các đội thi hát chèo, thi kể chuyện cười. Báo tường viết bằng than trên tấm liếp: hôm nay đội Tơ vượt mức gấp đôi!
+ky> Đội cô Tơ thắng rồi, thưởng một nồi khoai!
+? Buổi tối trên công trường có gì vui? | Thi hát, kể chuyện cười | Bắn pháo hoa | Xem ti vi | Đua ngựa | Việc nặng mà tiếng cười thì không ngớt.
+
+== dong som
+@ bac 0 0 vui keo; to 0.95 0 cuoi; dat -0.95 0.3 cuoi
++ cuoc-xeng -1.8 -0.4; co-sao 1.9 -0.8
+* dan-cong 5 0 -1.8 4
+Một sáng, có ông cụ quần xắn cao, đi chân đất lội bùn tới, cầm xẻng xúc đất. Cả công trường reo ầm: Bác Hồ! Bác đã về thăm nơi đây tới bốn lần.
+bac> Cô chú làm khỏe, Bác cũng phải làm cho kịp chứ!
+? Bác Hồ làm gì khi tới công trường? | Xắn quần xúc đất cùng mọi người | Ngồi trong nhà | Đi xe hơi qua | Bắn pháo | Bác luôn gần gũi với người lao động.
+
+== song
+@ ky 0 0 quyet chi; to 0.95 0 vui; ong -0.95 0 ngac
++ dong-go 1.9 -0.9; da -1.8 -0.5 0 1.2; thang 2 0 0 0.8
+* cong-nhan 5 0 -1.8 4
+Cửa cống Xuân Quan mọc lên bên sông Hồng. Đây là cánh cửa lớn để mời nước sông vào ruộng khi cần, và khép lại khi lũ lên.
+ky> Mở cửa là có nước, đóng cửa là hết úng!
+? Cống Xuân Quan dùng để làm gì? | Điều khiển nước vào ruộng | Để thuyền bán hàng | Để bơi | Để nuôi cá sấu | Từ nay con người làm chủ được dòng nước.
+
+== song vang
+@ bac 0 0 vui gio; dat -0.95 0.3 cuoi reo; to 0.95 0 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8; song-dang 0 -2.4
+* dan-reo 5 0 -1.8 4.2
+Chỉ bảy tháng sau, đầu tháng 5 năm 1959, cống mở. Nước sông Hồng đỏ phù sa ào ào chảy vào con sông mới. Người ta nhảy cả xuống nước mà reo.
+dat> Nước về! Nước về làng rồi mẹ ơi!
+? Đợt đầu công trình làm xong trong bao lâu? | Khoảng bảy tháng | Bảy mươi năm | Bảy ngày | Bảy giờ | Sức người đồng lòng làm nên kỳ tích.
+
+== dong vang
+@ ong 0 0 cuoi; dat 0.9 0.3 cuoi; to -0.95 0 vui
++ rom -1.9 -0.9; trau 1.9 -0.8 -40 0.9
+Hai tỉnh, ba tỉnh lúa trổ kín đồng. Ông Đồng Trũng tám mươi tuổi, lần đầu thấy ruộng nhà mình gặt hai vụ. Ông bốc nắm thóc, cười không thấy mắt.
+ong> Giờ thì sống ấm bụng rồi, cháu ơi!
+? Có nước tưới, ruộng nhà ông Đồng Trũng thế nào? | Gặt được hai vụ lúa | Vẫn bỏ hoang | Thành hồ | Trồng cát | Thóc đầy bồ, trẻ con không còn đói.
+
+== song hoa
+@ dat 0 0.2 vui chi
++ dan-chim 0 -1.9; cay -1.9 -1; hoa-sen 1.8 0
+* hoc-tro 4 0 -1.8 3.8
+Hơn sáu mươi năm rồi, con sông ấy vẫn ngày ngày tưới cho hàng chục vạn héc-ta ruộng. Trên bản đồ có tên nó, và trong lòng nó có mồ hôi của ông bà mình.
+dat> Sông này do mẹ em đào đấy, thật mà!
+? Vì sao cu Đất tự hào về dòng sông? | Vì mẹ và bà con cùng nhau đào nên | Vì sông có vàng | Vì sông có tuyết | Vì sông rất ngắn | Bàn tay ta làm nên tất cả.

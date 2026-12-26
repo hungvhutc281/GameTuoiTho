@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 3: Biển, đảo Việt Nam | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-3-bien-dao-viet-nam.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Anh đặc công Vịnh, thuyền trưởng Khơi và cậu lính trẻ Sóng là nhân vật kể chuyện. Đoàn tàu không số, các đảo Song Tử Tây, Sơn Ca, Nam Yết, Sinh Tồn, Trường Sa và các mốc ngày tháng 4 năm 1975 là có thật.
+nhac: nDDlhkDkDD
+hat: mJasIlXEqUE | Gần lắm Trường Sa | Bùi Thúy, Hải Đăng
+tieng: 0 but; 1 songbien; 2 cheo; 3 sam; 4 songbien; 5 reo; 6 songbien; 7 trong; 8 chimbay; 9 songbien
+vai vinh = Anh đặc công Vịnh | tre ao:#3a4a5a quan:#26222a toc:ngan
+vai khoi = Thuyền trưởng Khơi | ao:#e8ecf0 quan:#2c4a78 toc:ngan rau
+vai song = Cậu lính trẻ Sóng | tre ao:#5a8ab8 quan:#2c4a78
+vai chi = Chú chỉ huy | ao:#5f7348 quan:#4c5c3a mu:coi
+vai bien = Bé Biển | be nu ao:#5ac0d8 quan:#33475c toc:bim
+
+== phu
+@ chi 0 0 quyet chi; khoi 1 0 quyet; vinh -1 0 quyet
++ ban 0 0.8; cuon-to -1.8 0.2
+Tháng 4 năm 1975, cả nước đang tiến về Sài Gòn. Bộ chỉ huy ra thêm một mệnh lệnh: phải giải phóng quần đảo Trường Sa, không được chậm trễ.
+chi> Biển đảo là máu thịt của Tổ quốc. Đi ngay trong đêm nay!
+? Mệnh lệnh mới của bộ chỉ huy là gì? | Giải phóng quần đảo Trường Sa | Đi đánh cá | Về nhà nghỉ | Xây cầu | Từ thế kỉ 17, chúa Nguyễn đã lập đội Hoàng Sa, Bắc Hải ra giữ đảo.
+
+== cang dem
+@ khoi 0 0 quyet; vinh 1 0 quyet; song -1 0 ngac
++ tau-khong-so 1.8 -1.8 -40 0.8; hom-dan -1.8 0.2
+* hai-quan 4 0 -1.8 3.6
+Rạng sáng 11 tháng 4, ba con tàu nhỏ rời cảng Đà Nẵng. Vẫn là những con tàu không số, giả làm tàu đánh cá, chở đầy đặc công nước.
+song> Tàu mình bé tí thế này mà ra tận Trường Sa hả anh?
+? Đoàn quân đi bằng phương tiện gì? | Tàu nhỏ giả tàu đánh cá | Tàu ngầm lớn | Máy bay | Xe lửa | Bao năm chở vũ khí vào Nam, nay tàu lại làm nhiệm vụ mới.
+
+== thuyen
+@ khoi -0.5 0 binh chi y:0.32; song 0.6 0 lo y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05
+Bốn phía chỉ có nước và trời. Sóng nhồi, nhiều anh đất liền say lử lả. Thuyền trưởng cầm lái, mắt không rời la bàn.
+khoi> Nôn xong thì uống nước, rồi ngồi dậy. Biển sẽ quen em!
+? Thuyền trưởng dùng gì để giữ đúng hướng? | La bàn | Chiếc lá | Quả bóng | Cây bút | Từ đất liền tới Trường Sa phải đi mấy trăm cây số.
+
+== bien dem
+@ vinh 0 0 quyet chi; song 1 0 quyet
++ thuyen-nho -1.8 -1 60; ba-lo 1.8 0.3
+* hai-quan 3 0 -1.8 3
+Đêm 13 tháng 4, trước mặt là một vệt đen mờ: đảo Song Tử Tây. Các anh thả xuồng cao su, bơi trong đêm, sóng đánh ù cả tai.
+vinh> Theo sát dây! Đừng để lạc nhau!
+? Hòn đảo đầu tiên các anh tới là đảo nào? | Song Tử Tây | Cát Bà | Phú Quốc | Côn Đảo | Chữ "đặc công" chỉ những chiến sĩ đánh bí mật, bất ngờ.
+
+== dao dem
+@ vinh 0 0 quyet chi; song 1 0 quyet
++ phao-sang 0.5 -2.6; da -1.8 -0.6
+* hai-quan 4 0 -1.8 3.6
+Bốn giờ rưỡi sáng 14 tháng 4, hiệu lệnh vang lên. Bị đánh bất ngờ, quân đồn trú trên đảo nhanh chóng đầu hàng chỉ sau nửa giờ.
+vinh> Bỏ súng xuống! Không ai bị làm hại đâu!
+? Trận đánh ở Song Tử Tây diễn ra trong bao lâu? | Khoảng nửa giờ | Mười ngày | Một năm | Ba tháng | Người đầu hàng được đối xử tử tế và đưa về đất liền.
+
+== truongsa vang
+@ song 0 0 cuoi reo; vinh 1 0 khoc; khoi -1 0 cuoi
++ cot-co 1.9 -0.8
+* hai-quan 5 0 -1.8 4
+Lá cờ được kéo lên giữa đảo san hô, bay phần phật trong gió. Các anh đứng nghiêm, gió mặn cay xè cả mắt.
+song> Cờ bay rồi! Tổ quốc mình ra tới tận đây!
+? Các anh làm gì sau khi giải phóng đảo? | Kéo cờ lên | Đi ngủ | Tắm biển | Bán cá | Lá cờ trên đảo là lời nhắc về chủ quyền của Tổ quốc.
+
+== thuyen vang
+@ khoi -0.5 0 quyet chi y:0.32; vinh 0.6 0 vui y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05; dan-chim 0.8 -2.2
+Tàu lại đi tiếp. Ngày 25 giải phóng đảo Sơn Ca, ngày 27 đảo Nam Yết, ngày 28 đảo Sinh Tồn. Từng hòn đảo nối nhau về với đất mẹ.
+khoi> Sơn Ca, Nam Yết, Sinh Tồn! Nghe tên thôi đã thương!
+? Tên nào sau đây là một đảo ở Trường Sa? | Sơn Ca | Ba Vì | Tam Đảo | Sa Pa | Tam Đảo nghe như đảo, nhưng lại là dãy núi đấy!
+
+== truongsa
+@ vinh 0 0 cuoi vay; song 1 0 cuoi reo; khoi -1 0 cuoi vay
++ bia-chu-quyen 1.9 -0.9; co-sao -1.9 -0.8
+* hai-quan 5 0 -1.8 4.2
+Ngày 29 tháng 4, đảo Trường Sa cũng được giải phóng. Chỉ một ngày sau, tin từ Sài Gòn bay ra: đất nước đã hoàn toàn thống nhất!
+song> Đất liền thắng, biển đảo thắng! Mẹ ơi, con ở Trường Sa!
+? Đảo Trường Sa được giải phóng ngày nào? | 29 tháng 4 năm 1975 | 1 tháng 1 năm 1975 | 2 tháng 9 năm 1969 | 7 tháng 5 năm 1954 | Trước ngày toàn thắng đúng một ngày.
+
+== truongsa chieu
+@ khoi 0 0 nghi; song 1 0 binh
++ hai-dang 1.9 -1.4; bao-gao -1.8 0.1; hu-gao -1.4 0.5
+Các anh ở lại giữ đảo. Không có nước ngọt, không có rau, chỉ có nắng, gió và đàn hải âu. Mỗi cốc nước mưa được chia thành từng ngụm.
+song> Em sẽ trồng một cây ở đây. Rồi nó sẽ có bóng mát!
+? Ở đảo thiếu thứ gì nhất? | Nước ngọt và rau xanh | Cát | Gió | Nắng | Cây bàng vuông, cây phong ba nay đã xanh trên đảo.
+
+== truongsa hoa
+@ bien 0 0.2 vui chi; khoi 0.95 0 cuoi
++ bia-chu-quyen -1.8 -0.8; hoa-sen 1.7 0.4; dan-chim 0.6 -2.4
+* hoc-tro 4 0 -1.8 3.8
+Ngày nay Trường Sa có trường học, có chùa, có ngọn hải đăng. Buổi sáng, tiếng trẻ em đọc bài hòa cùng tiếng sóng.
+bien> Em là công dân nhỏ của đảo Trường Sa!
+? Ngày nay trên đảo Trường Sa có gì? | Trường học, chùa, hải đăng | Núi tuyết | Sở thú lớn | Sân khủng long | Hoàng Sa, Trường Sa là của Việt Nam.

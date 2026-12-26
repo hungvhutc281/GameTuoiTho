@@ -1,0 +1,89 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Chiến dịch Linebacker II | https://vi.wikipedia.org/wiki/Chi%E1%BA%BFn_d%E1%BB%8Bch_Linebacker_II
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Bé Sao, bà nội và anh Tuấn tên lửa là nhân vật kể chuyện. Mười hai ngày đêm cuối năm 1972 và chiếc B-52 rơi xuống hồ Hữu Tiệp là có thật; lời nói được viết lại cho bé.
+nhac: olhkbhkhkt
+hat: dTOqE1fa33A | Vạch nhiễu tìm thù | Đài Hà Nội
+tieng: 0 xe; 1 trong; 2 no; 3 reo; 4 chuong72; 5 troi; 6 no; 7 reo; 8 trong; 9 chimhot
+vai sao = Bé Sao | be nu ao:#d85a7a quan:#33475c toc:bim
+vai noi = Bà nội | nu gia ao:#4a3a2a quan:#26222a mu:van
+vai tuan = Anh Tuấn tên lửa | tre ao:#6b7d56 quan:#56663f mu:coi
+vai chi = Chú tiểu đoàn trưởng | ao:#5f7348 quan:#4c5c3a mu:coi
+vai mai = Cô tự vệ Mai | nu tre ao:#4a6a8a quan:#26222a mu:beo
+
+== pho som
+@ sao 0 0.2 lo; noi 0.95 0 vui
++ ba-lo -1.6 0.3; xe-dap 1.8 -0.5; hoa-dao -1.9 -0.7
+* dan-pho 3 0.2 -1.8 3
+Mùa đông năm 1972, trẻ em Hà Nội được đưa về quê sơ tán. Bé Sao bị ốm, chưa kịp đi, còn ở lại phố với bà nội.
+sao> Bà ơi, ngoài phố sao vắng tanh thế ạ?
+? Vì sao phố Hà Nội vắng trẻ em? | Vì các em đi sơ tán | Vì các em ngủ | Vì trời nóng | Vì có lễ hội | Sơ tán là rời tới nơi an toàn hơn để tránh bom.
+
+== nha dem
+@ noi 0 0 lo om; sao 0.9 0.3 lo om
++ den-dau -1.6 0.4; loa 1.8 -0.4
+Tối 18 tháng 12, loa truyền thanh vang lên: "Đồng bào chú ý! Máy bay địch cách Hà Nội năm mươi cây số!". Còi hú dài trên nóc Nhà hát Lớn.
+noi> Xuống hầm nào cháu! Bà cầm đèn cho!
+? Khi loa báo có máy bay, mọi người làm gì? | Xuống hầm trú ẩn | Ra phố xem | Lên sân thượng | Đi ngủ tiếp | Khắp vỉa hè Hà Nội có những hầm tròn vừa một người ngồi.
+
+== pho dem
+@ mai 0 0 quyet chi
++ b52-bay 0 -2.6 90 0.7; loa -1.8 -0.4; phao-sang 1.6 -2.4
+Đó là B-52, loại máy bay ném bom to nhất của Mỹ. Nó bay cao hơn mười cây số, đi từng tốp ba chiếc. Người ta bảo: không ai bắn rơi nổi nó.
+mai> To đến mấy thì nó cũng phải bay qua đầu mình!
+? B-52 là loại máy bay gì? | Máy bay ném bom khổng lồ | Máy bay chở khách | Trực thăng nhỏ | Diều giấy | Mỹ muốn dùng nó để buộc ta phải chịu thua.
+
+== doi dem
+@ chi 0 0 quyet chi; tuan 0.95 0 quyet
++ ten-lua -1.8 -1 20 0.9; ra-da 1.9 -1.2
+* bo-doi 4 0 -1.8 3.6
+Trên trận địa ngoại thành, màn hình ra-đa trắng xóa vì máy bay thả nhiễu. Các anh chăm chú dò từng chấm sáng, tìm ra đúng nơi B-52 ẩn nấp.
+tuan> Thấy rồi! Nó trốn sau đám nhiễu!
+chi> Phóng!
+? Các anh bộ đội dùng gì để tìm máy bay trong đêm? | Ra-đa | Kính lúp | Đèn lồng | Ống tre | Người ta gọi đó là "vạch nhiễu tìm thù".
+
+== dong dem
+@ mai 0 0 cuoi reo; sao 0.95 0.3 cuoi reo
++ khoi 1.8 -2; co-sao -1.9 -0.8
+* dan 5 0 -1.8 4
+Ngay đêm đầu tiên, một quả cầu lửa sáng rực trời. Chiếc B-52 đầu tiên rơi xuống cánh đồng ngoại thành! Cả Hà Nội ùa ra khỏi hầm, vỡ òa.
+mai> Rơi rồi! B-52 cũng rơi như thường, bà con ơi!
+? Đêm đầu tiên, điều kì diệu gì xảy ra? | Bắn rơi B-52 | Có sao băng | Có tuyết | Có nhật thực | Điều "không thể" đã thành có thể.
+
+== pho am
+@ noi 0 0 khoc; mai 0.95 0 buon; sao -0.95 0.3 buon om
++ gach -1.8 0.2; gach 1.8 0.1; hoa-sen 1.4 0.6; khoi 1.9 -1.8
+Đêm 26 tháng 12, bom rơi trúng phố Khâm Thiên, nhiều người không còn nữa. Cả thành phố lặng đi, rồi lại cùng nhau dọn từng viên gạch.
+noi> Khóc xong rồi thì đứng dậy, cháu ạ.
+? Phố nào ở Hà Nội bị bom tàn phá nặng nề? | Khâm Thiên | Hàng Mã | Hàng Đào | Hàng Bạc | Ngày nay ở Khâm Thiên có đài tưởng niệm những người đã mất.
+
+== doi dem
+@ tuan 0 0 quyet; chi 0.95 0 quyet chi
++ ten-lua -1.8 -1 20 0.9; phao-cao-xa 1.9 -1.2 -30 0.9; phao-sang 0.6 -2.6
+* bo-doi 5 0 -1.8 4
+Cả lưới lửa phòng không cùng vào trận: tên lửa, pháo cao xạ, máy bay MiG, và súng của các cô chú tự vệ trên nóc nhà máy.
+chi> Vì Khâm Thiên, vì Hà Nội! Bắn!
+? Những ai bảo vệ bầu trời Hà Nội? | Bộ đội tên lửa, pháo, không quân và tự vệ | Chỉ một người | Không ai cả | Đội bóng | Mười hai đêm liền không ai chợp mắt.
+
+== ho dem
+@ mai 0 0 cuoi chi; sao 0.95 0.3 ngac chi; noi -0.95 0 cuoi
++ khoi 1.7 -2; b52-bay 0 -3 90 0.5
+* dan-pho 4 0 -1.8 3.8
+Có chiếc B-52 rơi ngay xuống hồ Hữu Tiệp, giữa làng hoa Ngọc Hà. Sáng ra, lũ trẻ chạy tới, tròn mắt nhìn cái bánh xe to bằng cả cái bàn.
+sao> Ôi, "pháo đài bay" nằm trong ao rau muống kìa!
+? Một chiếc B-52 rơi xuống hồ nào? | Hồ Hữu Tiệp | Hồ Ba Bể | Hồ Xuân Hương | Biển Hồ | Xác máy bay vẫn nằm giữa hồ tới tận hôm nay.
+
+== quangtruong
+@ tuan 0 0 cuoi reo; chi 0.95 0 cuoi; sao -0.95 0.3 cuoi reo
++ co-sao -1.9 -0.8; bao-giay 1.7 0.4
+Hết mười hai ngày đêm, Mỹ phải ngừng ném bom. Ta bắn rơi tám mươi mốt máy bay, trong đó có ba mươi tư chiếc B-52. Cả thế giới sửng sốt.
+tuan> Đây là Điện Biên Phủ trên không!
+? Vì sao gọi trận này là "Điện Biên Phủ trên không"? | Vì thắng lớn như Điện Biên Phủ, trên bầu trời | Vì đánh ở Điện Biên | Vì có nhiều mây | Vì bay cao | Sau trận này, Mỹ phải quay lại bàn đàm phán ở Pa-ri.
+
+== ho hoa
+@ sao 0 0.2 vui chi; noi 0.95 0 cuoi
++ hoa-dao -1.8 -0.5; bia 1.8 -0.8; dan-chim 0.6 -2.2
+* hoc-tro 4 0 -1.8 3.8
+Hà Nội được bạn bè gọi là "Thành phố vì hòa bình". Hồ nước năm xưa vẫn lặng im, soi bóng bầu trời xanh không một tiếng bom.
+sao> Bầu trời Hà Nội bây giờ chỉ để thả diều thôi!
+? Hà Nội được gọi là thành phố gì? | Thành phố vì hòa bình | Thành phố băng giá | Thành phố sa mạc | Thành phố bay | UNESCO trao danh hiệu ấy cho Hà Nội năm 1999.

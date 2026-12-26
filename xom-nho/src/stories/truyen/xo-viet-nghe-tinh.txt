@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 7: Phong trào cách mạng Việt Nam thời kì 1930 - 1939 | https://vietjack.com/lich-su-9-kn/bai-7-phong-trao-cach-mang-viet-nam-thoi-ki-1930.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 18: Truyền thống yêu nước, cách mạng của đồng bào Bắc Trung Bộ và Nam Trung Bộ | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-18-co-do-hue.jsp
+nguon: Wikipedia tiếng Việt: Xô viết Nghệ Tĩnh | https://vi.wikipedia.org/wiki/X%C3%B4_Vi%E1%BA%BFt_Ngh%E1%BB%87_T%C4%A9nh
+luu: Bác Cả, bé Na và thầy giáo là nhân vật kể chuyện. Cuộc biểu tình ở Hưng Nguyên, chính quyền Xô viết và lớp học chữ Quốc ngữ là có thật.
+nhac: kCnCbVdbCV
+hat: MK5Pk6yvzug | Cùng nhau đi hồng binh | Âm nhạc cổ điển Việt Nam
+tieng: 0 trau; 1 co; 2 trong; 3 trong reo; 4 no; 5 trong; 6 votay; 7 dap; 8 mo; 9 trong
+vai ca = Bác Cả | ao:#6b4f35 quan:#33291f mu:non
+vai na = Bé Na | be nu ao:#e8a530 quan:#3a2f2a toc:bim
+vai chi = Chị Nhiên | nu ao:#5a3a4a quan:#26222a mu:khan
+vai thay = Thầy giáo làng | dai ao:#4a5a7a vien:#e9e2d6 mu:khan rau
+vai ly = Lý trưởng | dai ao:#2b2a3a vien:#8a8272 mu:khan
+
+== dong chieu
+@ ca -0.4 0 buon om; na 0.7 0.3 buon
++ trau -1.9 -0.8 40 0.9; rom 1.9 -0.9
+Năm 1930, Nghệ An, Hà Tĩnh hết hạn hán lại lụt lội. Lúa cháy khô, vậy mà thuế vẫn phải nộp đủ. Nhà nào không có tiền thì bị bắt trâu, bắt cả nồi đồng.
+na> Cha ơi, hôm nay nhà mình lại ăn cháo ngô ạ?
+? Vì sao người dân Nghệ Tĩnh khổ? | Mất mùa mà thuế vẫn nặng | Quá nhiều gạo | Trời có tuyết | Không có trường | Nghệ Tĩnh là tên gọi chung của Nghệ An và Hà Tĩnh.
+
+== san am
+@ ly 0.5 0 gian chi; ca -0.6 0 gian; na -1.4 0.3 lo
++ noi 1.6 0.2; ban 2 -0.4 0 0.7
+Lý trưởng dẫn lính tới từng nhà. Trống thúc thuế đánh thùng thùng suốt ngày đêm, nghe mà thắt ruột. Trẻ con nghe trống là khóc thét.
+ly> Không có tiền thì dắt trâu đi!
+? Tiếng trống thúc thuế khiến dân làng thế nào? | Lo sợ, đau lòng | Vui như hội | Buồn ngủ | Muốn nhảy múa | Trống ấy do bọn hào lý đánh để đòi thuế.
+
+== cang
+@ chi 0 0 quyet gio; ca 0.95 0 quyet
++ co -1.9 -0.8
+* cong-nhan 6 0 -1.8 4.4
+Ngày 1 tháng 5 năm 1930, công nhân Vinh, Bến Thủy nghỉ việc, cùng nông dân các làng xuống đường. Lần đầu tiên thợ thuyền và dân cày đi chung một hàng.
+chi> Thợ với nông dân là anh em một nhà!
+? Ngày 1 tháng 5 là ngày gì? | Quốc tế Lao động | Tết Trung thu | Ngày Nhà giáo | Tết thiếu nhi | Ngày của những người lao động trên khắp thế giới.
+
+== lang som
+@ ca 0 0 quyet gio; chi -0.95 0 quyet gio; na 1 0.3 quyet
++ co -1.9 -0.8; trong 1.9 -0.7
+* dan 7 0 -1.8 4.6
+Sáng 12 tháng 9 năm 1930, trống lại vang. Nhưng lần này là trống của dân! Khoảng tám nghìn nông dân Hưng Nguyên kéo đi biểu tình, xếp hàng dài cả cây số.
+ca> Đả đảo sưu cao thuế nặng!
+? Ngày 12 tháng 9 năm 1930, nông dân huyện nào biểu tình lớn? | Hưng Nguyên | Từ Liêm | Củ Chi | Điện Biên | Ngày 12 tháng 9 trở thành ngày kỷ niệm Xô viết Nghệ Tĩnh.
+
+== dong am
+@ chi 0 0 buon om; na 0.9 0.3 khoc
++ khoi 1.9 -1.2; hoa-sen -1.7 0
+* dan 4 0 -1.8 3.6
+Giặc Pháp cho máy bay ném bom vào đoàn người tay không. Hơn hai trăm người ngã xuống trên cánh đồng. Đau thương ấy không dập tắt được ngọn lửa.
+chi> Nín đi con. Mình còn sống thì mình còn đi tiếp.
+? Trước đoàn biểu tình tay không, giặc đã làm gì? | Ném bom đàn áp | Phát gạo | Xin lỗi | Giảm thuế | Tội ác ấy khiến cả nước căm phẫn.
+
+== dinh vang
+@ ca 0 0 vui chi; ly 1.2 0 lo cui; chi -0.95 0 cuoi
++ trong -1.9 -0.7; co 1.9 -0.8
+* dan 6 0 -1.8 4.2
+Bọn cai trị ở nhiều làng bỏ trốn. Nông dân họp ở đình, tự bầu người coi việc làng. Họ gọi chính quyền của mình là Xô viết.
+ca> Từ nay việc làng do dân làng quyết!
+? Xô viết ở Nghệ Tĩnh là gì? | Chính quyền do nông dân tự lập | Tên một dòng sông | Một loại bánh | Một điệu múa | Lần đầu tiên người cày ruộng làm chủ làng mình.
+
+== lop dem
+@ thay -0.4 0 vui chi; na 0.6 0.2 cuoi viet; chi 1.4 0 vui viet
++ den-dau 0 0.9; bang -1.9 -0.9 20 0.9
+* dan 4 0 -1.5 3.4
+Xô viết chia ruộng công cho dân nghèo, bỏ thuế thân, đắp đê, mở lớp chữ Quốc ngữ. Tối tối cả làng thắp đèn đi học, già trẻ ngồi chung một chiếu.
+na> Con dạy lại cha chữ o tròn như quả trứng gà!
+? Xô viết đã làm việc gì cho dân? | Chia ruộng, mở lớp học | Thu thêm thuế | Bắt trâu | Đóng cửa trường | Những việc làm vì dân nên dân hết lòng bảo vệ.
+
+== dong som
+@ ca -0.4 0 vui keo; na 0.6 0.3 cuoi; chi 1.4 0 vui
++ trau -1.9 -0.8 40 0.9; cuoc-xeng 2 -0.2
+Bác Cả được chia mảnh ruộng đầu tiên trong đời. Bác bốc nắm đất đưa lên mũi ngửi, mắt đỏ hoe, rồi cười hà hà như trẻ nhỏ.
+ca> Đất này là đất của mình rồi, Na ơi!
+? Vì sao bác Cả vừa khóc vừa cười? | Lần đầu có ruộng của mình | Bị đau chân | Mất trâu | Trời mưa | Cả đời đi cày thuê, nay bác mới có ruộng.
+
+== lang am
+@ thay -0.4 0 quyet; na 0.6 0.3 buon
++ khoi 1.9 -1.2; sach -1.6 0
+* linh-tay 4 1 -1.8 2.4
+Bốn, năm tháng sau, giặc đem quân đàn áp dữ dội, đốt làng, bắt người. Các Xô viết lần lượt tan. Nhưng cái chữ đã học thì không ai lấy lại được.
+thay> Em cất kỹ quyển vở nhé. Rồi sẽ có ngày dùng tới!
+? Các Xô viết tồn tại trong bao lâu? | Khoảng bốn, năm tháng | Một trăm năm | Hai ngày | Mười năm | Ngắn ngủi nhưng là bài học quý cho cách mạng sau này.
+
+== lang vang
+@ na 0 0.2 vui chi
++ trong 1.9 -0.7; co-sao -1.9 -0.8; bia -2 0
+* dan-reo 6 0 -1.8 4.4
+Xô viết Nghệ Tĩnh là cuộc diễn tập đầu tiên cho Cách mạng tháng Tám. Những chiếc trống làng năm ấy nay nằm trong bảo tàng ở thành phố Vinh.
+na> Trống ơi, tiếng trống của dân nghe hay hơn nhiều!
+? Trống Xô viết ngày nay được giữ ở đâu? | Bảo tàng ở thành phố Vinh | Dưới biển | Nước Pháp | Trên núi | Đó là Bảo tàng Xô viết Nghệ Tĩnh.

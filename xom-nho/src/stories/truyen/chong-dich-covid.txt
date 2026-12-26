@@ -1,0 +1,90 @@
+loai: Đời sống
+nguon: Wikipedia tiếng Việt: Đại dịch COVID-19 tại Việt Nam | https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1i_d%E1%BB%8Bch_COVID-19_t%E1%BA%A1i_Vi%E1%BB%87t_Nam
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
+luu: Bé Na, mẹ Na là y tá, chú Gạo và bà Sáu là nhân vật kể chuyện. Các mốc thời gian, việc giãn cách và những cây "ATM gạo" là có thật.
+nhac: vlbvorbnkt
+hat: BtulL3oArQw | Ghen Cô Vy | Min, Erik, Khắc Hưng
+tieng: 0 trong; 1 but; 2 xe; 3 but; 4 cuoi; 5 songbien; 6 xe; 7 chuong72; 8 votay; 9 trong
+vai na = Bé Na | be nu ao:#e8b0c0 quan:#33475c toc:bim
+vai me = Mẹ Na y tá | nu tre ao:#e8f0f4 quan:#a8c8d8
+vai bo = Bố Na | ao:#5a7a9a quan:#33475c toc:ngan
+vai gao = Chú Gạo | ao:#5aa03a quan:#33302f toc:ngan
+vai sau = Bà Sáu | nu gia ao:#5a3a6a quan:#26222a mu:non
+
+== lop sang
+@ na 0 0.2 cuoi; me 1 0 vui
++ sach -1.6 0.4; hoa-dao 1.8 -0.4
+* hoc-tro 4 0 -1.5 3.6
+Tết năm 2020 vừa xong, Na xếp cặp chờ ngày đi học lại. Bỗng ti vi báo có một con vi-rút lạ, nhỏ tới mức mắt không thấy, làm người ta ốm.
+na> Nhỏ hơn con kiến hả mẹ?
+me> Nhỏ hơn cả nghìn lần, con ạ!
+? Vi-rút có thể nhìn thấy bằng mắt thường không? | Không, vì quá nhỏ | Có, to như mèo | Có, màu hồng | Có, biết bay | Ca bệnh đầu tiên ở Việt Nam được xác nhận ngày 23 tháng 1 năm 2020.
+
+== nha
+@ na 0 0.2 buon; bo 1 0 vui chi
++ hop-khau-trang -1.6 0.5; tivi 1.8 0.3; may-tinh 0.4 0.8 0 0.8
+Trường đóng cửa, bạn bè ai ở nhà nấy. Na học bài qua màn hình. Bố dán lên tủ lạnh tờ giấy: đeo khẩu trang, rửa tay, giữ khoảng cách.
+na> Rửa tay đủ hai mươi giây, em hát hết một bài luôn!
+? Để phòng bệnh, bé cần làm gì? | Rửa tay, đeo khẩu trang | Bốc tay ăn | Dùng chung cốc | Ho vào bạn | Rửa tay bằng xà phòng phòng được rất nhiều bệnh.
+
+== phomoi am
+@ me 0 0 quyet vay; na -0.95 0.3 khoc; bo -1.9 0 lo
++ xe-cuu-thuong 1.8 -1 -30 0.9; ba-lo 0.8 0.5
+* bac-si 3 0.6 -1.8 2.6
+Mẹ là y tá. Mẹ xếp vài bộ quần áo, vào bệnh viện ở hẳn trong đó. Hai mẹ con chào nhau qua cửa kính, tay áp vào tay.
+me> Mẹ đi đánh con vi-rút, xong mẹ về ngay nhé!
+? Vì sao mẹ Na không về nhà? | Mẹ ở lại bệnh viện chữa bệnh | Mẹ đi du lịch | Mẹ giận Na | Mẹ quên đường | Người ta gọi các cô chú y bác sĩ là chiến sĩ áo trắng.
+
+== phomoi
+@ bo 0 0 ngac; na 0.95 0.3 ngac
++ coc-tieu -1.8 -0.3; loa 1.8 -0.4
+Đầu tháng 4, cả nước giãn cách xã hội. Phố lớn vắng hoe như sáng mồng Một. Chỉ còn tiếng loa phường và tiếng chim.
+na> Bố ơi, thành phố đang ngủ hả bố?
+? "Giãn cách xã hội" nghĩa là gì? | Hạn chế gặp nhau để bệnh không lây | Đi chơi thật nhiều | Tổ chức hội hè | Chạy đua | Ở yên trong nhà cũng là một cách giúp mọi người.
+
+== phosaigon
+@ gao 0 0 cuoi; sau 1 0 cuoi; na -0.95 0.3 ngac
++ bao-gao -1.8 0.1; hu-gao 1.7 0.4; chum 0.4 -0.6 0 0.8
+* dan-pho 3 0 -1.8 3.4
+Nhiều người mất việc, hết gạo. Ở Sài Gòn, có người chế ra cái máy bấm nút là gạo chảy ra, cho không ai cũng được lấy. Người ta gọi là "ATM gạo".
+sau> Bấm một cái mà ra gạo! Bà tưởng Bụt hiện lên chớ!
+? "ATM gạo" dùng để làm gì? | Phát gạo miễn phí cho người khó khăn | Rút tiền | Bán vé | Nấu cơm | Ai cần thì đến lấy, ai có thì mang đến.
+
+== phu dem
+@ me 0 0 nghi
++ giuong-benh -1.8 -0.8; tui-thuoc 1.7 0.4; hop-khau-trang 1.4 0.7
+* bac-si 3 0 -1.8 3
+Trong bệnh viện, mẹ mặc bộ đồ kín mít, mồ hôi ướt đẫm. Trên lưng áo mẹ, bạn đồng nghiệp vẽ một mặt cười, để người bệnh nhìn thấy cho đỡ sợ.
+me> Bác cố lên nhé, cháu đang cười đấy, tại bác không thấy thôi!
+? Vì sao có mặt cười trên áo mẹ? | Để người bệnh đỡ sợ | Để cho đẹp | Vì áo rách | Để đánh dấu | Một nụ cười cũng là một liều thuốc.
+
+== duongrung
+@ gao 0 0 quyet; bo 1 0 quyet
++ xe-tai -1.9 -1.2 30 0.9; bao-gao 1.8 0.1; xe-cuu-thuong 1.9 -1.4 -30 0.7
+* bo-doi 4 0 -1.8 3.6
+Năm 2021, dịch bùng lên dữ dội ở phía Nam. Bác sĩ từ khắp nơi, bộ đội, xe rau, xe gạo nối nhau vào chi viện. Cả nước lại thành một nhà.
+gao> Rau Đà Lạt, gạo Thái Bình, cá Quảng Trị đây bà con ơi!
+? Khi miền Nam có dịch lớn, cả nước làm gì? | Cử bác sĩ, gửi gạo, rau vào giúp | Đóng cửa lại | Không quan tâm | Đi chơi | Lá lành đùm lá rách.
+
+== ho dem
+@ na 0 0.2 buon; bo 1 0 buon
++ hoa-sen -1.6 0.4; hoa-sen 1.7 0.4; den-long -1.9 -0.6
+Có những người đã không qua khỏi, trong đó có cả ông bà của bạn Na. Một tối tháng 11, cả nước tắt đèn, thắp nến, chuông các chùa, nhà thờ cùng ngân.
+na> Con thắp một ngọn cho ông của bạn Tí ạ.
+? Cả nước thắp nến để làm gì? | Tưởng nhớ người đã mất vì dịch | Vì mất điện | Vì sinh nhật | Vì lễ hội | Buồn thì ta nắm tay nhau cho bớt buồn.
+
+== san vang
+@ me 0 0 cuoi; na -0.95 0.3 cuoi reo; sau 1 0 cuoi
++ tui-thuoc -1.7 0.4; ong-nghiem 1.7 0.4 0 0.7; co-sao 1.9 -0.9
+* dan-pho 4 0 -1.8 3.6
+Rồi vắc-xin về! Từng xóm, từng bản xếp hàng đi tiêm. Mẹ Na đi tiêm cho cả các cụ ở tận trong hẻm nhỏ.
+sau> Đau như kiến cắn thôi à! Mấy đứa nhỏ đừng sợ!
+? Vắc-xin giúp cơ thể làm gì? | Tập nhận mặt và chống lại vi-rút | Cao lên ngay | Bay được | Ngủ cả ngày | Việt Nam là một trong những nước tiêm được rất nhiều vắc-xin.
+
+== lop hoa
+@ na 0 0.2 cuoi reo; me 1 0 cuoi
++ sach -1.6 0.4; hop-khau-trang 1.7 0.4
+* hoc-tro 5 0 -1.5 4
+Trống trường lại vang. Các bạn chạy ào vào sân, nhìn nhau bằng đôi mắt cười trên chiếc khẩu trang. Mẹ về rồi, đứng ngoài cổng vẫy Na.
+na> Tớ nhận ra cậu nhờ đôi mắt cười đấy!
+? Điều gì giúp cả nước vượt qua dịch bệnh? | Mọi người cùng đùm bọc nhau | Ở một mình mãi | Giấu bệnh | May mắn | Lịch sử có khi do chính ông bà, bố mẹ và em viết nên.

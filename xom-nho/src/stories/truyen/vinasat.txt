@@ -1,0 +1,85 @@
+loai: Khoa học
+nguon: Wikipedia tiếng Việt: Vinasat-1 | https://vi.wikipedia.org/wiki/Vinasat-1
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
+luu: Bé Vinh, cô Sao kĩ sư và ông ngoại trên đảo là nhân vật kể chuyện. Ngày phóng, nơi phóng, tên lửa Ariane 5 và vị trí của vệ tinh là có thật.
+nhac: evoleektvt
+tieng: 0 songbien; 1 but; 2 bua; 3 trong; 4 no; 5 sao60; 6 votay; 7 cuoi; 8 songbien; 9 sao64
+vai vinh = Bé Vinh | be ao:#5a8ad8 quan:#33475c
+vai cosao = Cô Sao kĩ sư | nu tre ao:#e8ecec quan:#33475c
+vai ong = Ông ngoại trên đảo | gia raubac ao:#6a4a3a quan:#26222a mu:non
+vai tay = Chú kĩ sư nước bạn | ao:#5a6a7a quan:#33475c toc:ngan da:#f2cda8
+
+== dao dem
+@ ong 0 0 buon; vinh 0.95 0.3 buon
++ tivi -1.6 0.3; antenna 1.8 -0.8; den-dau 0.5 0.8
+Hè, Vinh ra đảo thăm ông ngoại. Ti vi ở đảo toàn muối trắng xóa, điện thoại thì sóng lúc có lúc không, phải leo lên mái nhà mới gọi được.
+vinh> Alô, mẹ ơi! Mẹ có nghe con không? Alô!
+? Vì sao ở đảo khó xem ti vi, gọi điện? | Vì sóng không tới được | Vì ti vi ngủ | Vì không có người | Vì trời xanh | Đảo và núi cao ở quá xa các trạm phát sóng.
+
+== lop
+@ cosao 0 0 vui chi; vinh 0.95 0.3 ngac
++ ve-tinh -1.7 -0.2; cuon-to 1.8 0.4
+* hoc-tro 4 0 -1.5 3.6
+Cô Sao giảng: hãy tưởng tượng treo một cái gương thật cao trên trời. Gửi tín hiệu lên gương, gương hắt xuống khắp nơi. Đó là vệ tinh viễn thông.
+vinh> Cao cỡ nào ạ? Cao hơn cột cờ không cô?
+cosao> Cao gần ba mươi sáu nghìn cây số!
+? Vệ tinh viễn thông giống như vật gì treo trên trời? | Cái gương hắt tín hiệu | Cái nồi | Quả bóng | Con diều | Ở độ cao ấy, vệ tinh quay cùng nhịp với Trái Đất nên như đứng yên.
+
+== xuong
+@ cosao 0 0 quyet; tay 1 0 vui chi
++ ve-tinh -1.8 -0.4; may-tinh 1.8 0.4
+* cong-nhan 3 0 -1.8 3
+Nước ta đặt làm một vệ tinh riêng, đặt tên là Vinasat-1. Các kĩ sư trẻ Việt Nam sang tận nơi học từng nút bấm để tự điều khiển nó.
+tay> Vệ tinh sẽ sống trên trời mười lăm năm. Bạn sẵn sàng chăm nó chưa?
+? Các kĩ sư Việt Nam sang nước bạn để làm gì? | Học cách điều khiển vệ tinh | Mua đồ chơi | Xem bóng đá | Trồng rau | Vệ tinh nặng khoảng hai tấn rưỡi, bằng nửa con voi.
+
+== phu dem
+@ cosao 0 0 lo; vinh -0.95 0.3 lo
++ tivi 1.8 0.3; dong-ho -1.8 -0.4; ban 0.2 0.8
+* dan-pho 3 0 -1.8 3
+Gần sáng 19 tháng 4 năm 2008, bao nhiêu người Việt thức chờ trước màn hình. Bên kia Trái Đất, ở Cu-ru, tên lửa Ariane 5 đã đứng trên bệ phóng.
+vinh> Mười, chín, tám, bảy...
+? Vệ tinh Vinasat-1 được phóng vào năm nào? | 2008 | 1945 | 1980 | 1954 | Cu-ru nằm ở Nam Mỹ, gần đường xích đạo.
+
+== vutru
+@ tay -0.6 0 quyet reo y:0.3
++ ten-lua-vu-tru 1.2 -1 0 1; phao-sang 0.2 -2.6
+Lửa phụt sáng lòa! Tên lửa lao lên, xuyên qua mây, bỏ lại từng tầng đã hết nhiên liệu. Khoảng nửa giờ sau, vệ tinh tách ra, bay một mình.
+tay> Tách rồi! Chúc bay tốt, Vinasat!
+? Thứ gì đưa vệ tinh lên trời? | Tên lửa | Trực thăng | Khinh khí cầu | Tàu hỏa | Tên lửa mang theo cùng lúc cả một vệ tinh của Bra-xin.
+
+== vutru
++ ve-tinh 0 0 20 1.4 y:0.5; ve-tinh-bay 0 -2.8 90 0.4
+Vinasat-1 xòe đôi cánh pin mặt trời ra như con chuồn chuồn, rồi từ từ đi tới đúng chỗ của mình ở 132 độ Đông, phía trên xích đạo.
+? Đôi cánh của vệ tinh dùng để làm gì? | Lấy điện từ Mặt Trời | Vỗ cho nhanh | Che mưa | Quạt mát | Vệ tinh sống nhờ ánh nắng, chẳng cần dây điện.
+
+== phongthi
+@ cosao 0 0 cuoi reo; tay 1 0 cuoi
++ may-tinh -1.5 0.5; ve-tinh 1.8 -0.4 0 0.7
+Ở trạm mặt đất, các kĩ sư Việt Nam gửi lệnh đầu tiên. Vài tích tắc sau, vệ tinh trả lời. Cả phòng ôm chầm lấy nhau.
+cosao> Nó nghe lời mình rồi! Nó nói tiếng Việt đấy!
+? Ai điều khiển Vinasat-1 từ mặt đất? | Các kĩ sư Việt Nam | Con rô-bốt | Người trên sao Hỏa | Không ai | Từ đó, Việt Nam có tên trên bản đồ các nước có vệ tinh riêng.
+
+== dao vang
+@ ong 0 0 cuoi reo; vinh 0.95 0.3 cuoi reo
++ tivi -1.6 0.3; antenna 1.8 -0.8; dien-thoai 0.5 0.8
+* hai-quan 3 0 -1.8 3
+Hè sau Vinh lại ra đảo. Ti vi nét căng, thấy rõ cả giọt mồ hôi của cầu thủ! Các chú hải quân gọi điện về nhà, cười nói rôm rả.
+ong> Sóng từ trời rơi xuống, trúng ngay nhà ông!
+? Nhờ có vệ tinh, đảo xa có gì mới? | Ti vi rõ, gọi điện được | Có tuyết | Có tàu hỏa | Có núi lửa | Không nơi nào của Tổ quốc còn quá xa.
+
+== bien am
+@ ong 0 0 quyet chi; vinh 0.95 0.3 ngac
++ loa -1.7 0; thuyen-nho 1.8 -1 60
+* dan 3 0 -1.8 3
+Một hôm có bão. Tin báo qua vệ tinh tới sớm, thuyền của cả làng kịp vào bờ tránh gió. Ông ngoại ngẩng nhìn trời, gật gù.
+ong> Cảm ơn nghe, ngôi sao Việt Nam!
+? Vệ tinh giúp ngư dân điều gì khi có bão? | Nhận tin sớm để kịp vào bờ | Thổi bão đi | Kéo thuyền | Bắt cá | Khoa học có thể cứu được rất nhiều người.
+
+== doi dem hoa
+@ vinh 0 0.2 vui chi; cosao 1 0 vui
++ ve-tinh-bay 0 -2.8 90 0.6; ten-lua-vu-tru -1.8 -0.8 0 0.8
+* hoc-tro 4 0 -1.8 3.6
+Năm 2012, "em gái" Vinasat-2 cũng bay lên. Rồi những vệ tinh nhỏ do chính người Việt Nam tự làm lần lượt ra đời.
+vinh> Vệ tinh tiếp theo để em đặt tên nhé cô!
+? "Em gái" của Vinasat-1 tên là gì? | Vinasat-2 | Hằng Nga | Sao Kim | Chú Cuội | Tối nay bé thử ngắm sao xem, biết đâu gặp một "ngôi sao" đang bay!

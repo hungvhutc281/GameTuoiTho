@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Wikipedia tiếng Việt: Đường Trường Sơn | https://vi.wikipedia.org/wiki/%C4%90%C6%B0%E1%BB%9Dng_Tr%C6%B0%E1%BB%9Dng_S%C6%A1n
+luu: Anh Tếu, anh Lành và bé A Páo là nhân vật kể chuyện. Những đoàn xe vỡ hết kính trên đường Trường Sơn, bếp Hoàng Cầm và các đội lái xe là có thật, đã được nhà thơ Phạm Tiến Duật đưa vào thơ.
+nhac: hvhvlvhtkv
+hat: SOMFF1RpRGU | Trường Sơn Đông, Trường Sơn Tây | NSND Thanh Hoa, Tôn Thất Lợi
+tieng: 0 xe; 1 no; 2 xe; 3 cuoi; 4 nuoc; 5 lua; 6 no; 7 xe; 8 reo; 9 xe
+vai teu = Anh lái xe Tếu | tre ao:#6b7d56 quan:#56663f toc:ngan
+vai lanh = Anh Lành phụ lái | tre ao:#7a8a5a quan:#4c5c3a mu:beo
+vai pao = Bé A Páo | be ao:#26334a quan:#26334a khan:#c03a3a mu:khan
+vai gai = Chị thanh niên xung phong | nu tre ao:#5a6a4a quan:#26222a mu:beo
+
+== duongrung som
+@ teu 0 0 cuoi; lanh 0.95 0 vui
++ xe-tai -1.9 -1.1 30 1; hom-dan 1.8 0.2
+* bo-doi 3 0.3 -1.8 3
+Anh Tếu nhận chiếc xe tải mới coóng, kính sáng choang, soi được cả mặt. Anh lau xe mỗi ngày, còn đặt cho nó cái tên: "Anh Cả".
+teu> "Anh Cả" ơi, mình vào Nam thôi!
+? Anh Tếu đặt tên gì cho chiếc xe? | Anh Cả | Chị Hai | Gà Trống | Sao Mai | Với người lính lái xe, chiếc xe như một người bạn.
+
+== duongrung am
+@ teu 0 0 ngac; lanh 0.95 0 ngac
++ xe-tai -1.9 -1.1 30 1; khoi 1.9 -1.6; b52-bay 0 -2.8 90 0.5
+Bom nổ gần quá. Loảng xoảng, loảng xoảng! Kính trước vỡ, kính bên rơi. Khói tan, hai anh nhìn nhau, mặt đen như lọ nồi.
+lanh> Xe mình... không có kính nữa rồi!
+teu> Càng mát!
+? Vì sao xe không còn kính? | Bom rung làm vỡ kính | Vì xe cũ | Vì bị trộm | Vì quên lắp | Kính vỡ, nhưng máy xe vẫn nổ giòn.
+
+== duongrung
+@ teu 0 0 cuoi; lanh 0.95 0 cuoi
++ xe-tai -1.9 -1.1 30 1; dan-chim 1.2 -2
+Không có kính, gió lùa thẳng vào mặt. Sao trời, cánh chim như ùa cả vào buồng lái. Đường Trường Sơn hiện ra trước mắt, rõ mồn một.
+teu> Này, có con bướm vừa xin đi nhờ xe đấy!
+? Không có kính, điều gì ùa vào buồng lái? | Gió, sao trời và cánh chim | Cá | Tuyết | Đàn voi | Khó khăn mà nhìn bằng con mắt vui thì nhẹ hẳn đi.
+
+== duongrung chieu
+@ teu 0 0 cuoi; lanh 0.95 0 cuoi; gai -0.95 0 cuoi chi
++ xe-tai 1.9 -1.2 -30 0.9
+* thanh-nien-xung-phong 3 0.2 -1.8 3.2
+Mùa khô, bụi phun trắng xóa. Mới nửa đường mà tóc hai anh đã bạc phơ như ông cụ. Các chị mở đường nhìn thấy, cười nghiêng ngả.
+gai> Hai cụ ơi, năm nay hai cụ thọ bao nhiêu tuổi?
+? Vì sao tóc các anh trắng xóa? | Vì bụi đường | Vì già rồi | Vì tuyết | Vì sơn | Chẳng cần rửa vội, các anh nhìn nhau rồi cười ha ha.
+
+== duongrung mua
+@ teu 0 0 quyet; lanh 0.95 0 vui
++ xe-tai -1.9 -1.1 30 1; la-dong 1.6 0.4
+Mùa mưa, nước xối thẳng vào ghế như ngồi ngoài trời. Áo ướt sũng. Hai anh cứ lái thêm trăm cây số nữa, gió thổi lại khô.
+lanh> Tắm luôn trên xe, đỡ tốn thời gian!
+? Áo ướt, các anh làm gì? | Lái tiếp, gió sẽ thổi khô | Dừng xe khóc | Mua áo mới | Quay về | Xe còn hàng cho miền Nam thì chưa dừng lại.
+
+== rung dem
+@ teu 0 0 vui; lanh 0.95 0 cuoi; pao -0.95 0.3 cuoi
++ noi -1.7 0.3; vong 1.8 -0.8 0 0.9; bo-cui 1.7 0.4 0 0.7
+* bo-doi 4 0 -1.9 3.6
+Gặp nhau giữa rừng, các anh bắt tay qua ô cửa vỡ, khỏi phải mở cửa. Bếp Hoàng Cầm đỏ lửa, thêm bát, thêm đũa là thành một nhà.
+pao> Cháu mang măng rừng cho các chú nấu canh đây!
+? Các anh bắt tay nhau qua đâu? | Ô cửa kính đã vỡ | Mái nhà | Gầm xe | Bức tường | Chung bát chung đũa, họ gọi nhau là gia đình.
+
+== duongrung dem
+@ gai -0.4 0 quyet chi; teu 0.7 0 quyet
++ xe-tai 1.9 -1.2 -30 0.9; den-pin -1.5 0.5; coc-tieu -1.8 -0.4
+Có đêm bom nổ chậm nằm ngay giữa đường. Chị thanh niên xung phong đi trước dò từng bước, giơ chiếc khăn trắng dẫn xe đi vòng.
+gai> Đi sát theo khăn em! Chệch một gang là không được!
+? Ai dẫn đường cho xe trong đêm? | Chị thanh niên xung phong | Con đom đóm | Ông trăng | Chú mèo | Người lái và người mở đường tin nhau tuyệt đối.
+
+== duongrung vang
+@ teu 0 0 cuoi vay; lanh 0.95 0 cuoi vay
++ xe-tai -1.9 -1.1 30 1; xe-tai 1.9 -1.6 -30 0.8; co-sao -1.2 -1.8
+* bo-doi 4 0 -1.8 3.6
+Rồi xe mất cả đèn, mất cả mui, thùng xe đầy vết xước. Vậy mà "Anh Cả" vẫn chạy băng băng cùng cả tiểu đội xe không kính.
+teu> Xe không kính, không đèn, nhưng có trái tim!
+? Theo anh Tếu, chiếc xe còn có gì? | Một trái tim | Cái cánh | Cái đuôi | Chân vịt | Nhà thơ Phạm Tiến Duật có hẳn một bài thơ về tiểu đội xe không kính.
+
+== phosaigon vang
+@ teu 0 0 khoc vay; lanh 0.95 0 cuoi reo
++ xe-tai -1.9 -1.4 30 0.8; co-sao 1.9 -0.8
+* dan-co 6 0 -1.8 4.4
+Mùa xuân năm 1975, "Anh Cả" vào tới Sài Gòn. Bà con chạy ra vẫy, có em bé ngó qua ô cửa, reo lên: chú ơi, xe chú mát quá!
+lanh> Tới nơi rồi, "Anh Cả" ơi!
+? "Anh Cả" đi tới thành phố nào? | Sài Gòn | Pa-ri | Lào Cai | Hải Phòng | Cả chặng đường mấy nghìn cây số đầy bom đạn.
+
+== san hoa
+@ pao 0 0.2 vui chi; teu 0.95 0 vui
++ xe-tai -1.9 -1.2 30 0.9; huy-chuong 1.7 0.4
+* hoc-tro 5 0.2 -1.8 4
+Trong bảo tàng Hà Nội nay vẫn có những chiếc xe Trường Sơn đầy vết bom. Lũ trẻ đứng vây quanh, đứa nào cũng muốn sờ vào tay lái.
+pao> Xe không kính mà nhìn thấy cả Tổ quốc, chú nhỉ!
+? Bài học từ những người lái xe là gì? | Vui vẻ vượt qua gian khó | Bỏ cuộc cho nhanh | Than phiền | Chờ người khác làm | Đang gặp chuyện khó? Cứ cười một cái như anh Tếu đã.

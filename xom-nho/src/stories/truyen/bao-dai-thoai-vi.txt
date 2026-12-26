@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-9-kn/bai-8-cach-mang-thang-tam-nam-1945.jsp
+nguon: Wikipedia tiếng Việt: Bảo Đại | https://vi.wikipedia.org/wiki/B%E1%BA%A3o_%C4%90%E1%BA%A1i
+luu: Bé Hương và bà nội là nhân vật kể chuyện. Câu nói "Trẫm muốn được làm dân một nước tự do" và lễ trao ấn kiếm là có thật.
+nhac: klknVVVVbV
+hat: BVj-C6HIM_8 | Huế thương | Vân Khánh
+tieng: 0 trong; 1 votay; 2 buoc; 3 but; 4 reo; 5 trong; 6 votay; 7 trong; 8 buoc; 9 chimhot
+vai vua = Vua Bảo Đại | dai ao:#e8b93a vien:#c23a24 mu:khan mau:#e8b93a
+vai lieu = Ông Trần Huy Liệu | ao:#e9e2d6 quan:#4a4a52 toc:ngan
+vai huong = Bé Hương | be nu dai ao:#a06a9a vien:#fff2d0 toc:bim
+vai ba = Bà nội | gia nu dai ao:#5a4a7a vien:#e8d9b0 mu:khan
+vai quan = Quan ngự tiền | gia dai ao:#3a4a7a vien:#e8c98a mu:quan raubac
+
+== kinh som
+@ ba -0.4 0 vui; huong 0.6 0.3 ngac chi
++ co-lau 1.9 -0.8; sen -1.8 -0.5
+Kinh thành Huế hơn một trăm bốn mươi năm có vua. Bà nội bé Hương từ nhỏ đã quen nghe trống thành, thấy lọng vàng thì phải cúi đầu, không ai được nhìn lên.
+huong> Bà ơi, vua có ăn cơm hến như mình không?
+? Triều Nguyễn đóng đô ở đâu? | Huế | Hà Nội | Cần Thơ | Hội An | Triều Nguyễn bắt đầu từ năm 1802.
+
+== cung
+@ vua 0 0 nghi; quan 0.95 0 cui
++ den -1.8 -0.4
+* quan 5 0 -1.8 4
+Vua Bảo Đại lên ngôi từ năm mười ba tuổi. Nhưng quyền trong tay người Pháp, rồi tới người Nhật. Vua ngồi trên ngai vàng mà không quyết được việc gì.
+vua> Ta mặc áo vàng, mà ta có được tự do đâu.
+? Vì sao vua Bảo Đại không quyết được việc nước? | Quyền nằm trong tay Pháp, Nhật | Vua bận ngủ | Vua không biết chữ | Vua ở nước ngoài | Ngai vàng lúc ấy chỉ còn là cái bóng.
+
+== quangtruong
+@ huong -0.4 0.3 cuoi reo; ba 0.6 0 ngac
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 7 0 -1.8 4.6
+Ngày 23 tháng 8 năm 1945, hàng vạn người Huế xuống đường giành chính quyền. Cờ đỏ sao vàng tung bay hai bên bờ sông Hương.
+huong> Bà ơi, từ nay mình được ngẩng mặt lên rồi!
+? Huế giành chính quyền ngày nào? | 23 tháng 8 năm 1945 | 19 tháng 5 năm 1890 | 7 tháng 5 năm 1954 | 1 tháng 1 năm 2000 | Chính quyền cách mạng đề nghị nhà vua thoái vị.
+
+== phu dem
+@ vua 0 0 nghi viet; quan 0.95 0 buon
++ den-dau 0.4 0.9; to-roi -1.6 0.2; cuon-to 1.7 0.1
+Trong cung, vua đọc đi đọc lại bức điện của cách mạng. Có người khuyên nhờ quân Nhật bảo vệ. Vua lắc đầu: không thể để người Việt đổ máu vì ngai vàng.
+quan> Bệ hạ, hai mươi vạn người ngoài kia đang chờ câu trả lời.
+? Vì sao vua không nhờ quân Nhật bảo vệ? | Không muốn người Việt đổ máu | Vì Nhật ở xa | Vì hết tiền | Vì trời mưa | Đó là một quyết định đúng vào giờ phút quan trọng.
+
+== kinh
+@ vua 0 0 binh; lieu 0.95 0 vui; quan -0.95 0 buon
++ co-sao 1.9 -0.8; co-lau -1.9 -0.8
+* dan 8 0 -1.8 4.8
+Chiều 30 tháng 8 năm 1945, trước cửa Ngọ Môn, năm vạn người đứng chật kín. Vua Bảo Đại mặc áo vàng, đội khăn vàng, đọc Chiếu thoái vị.
+vua> Trẫm muốn được làm dân một nước tự do, hơn làm vua một nước bị trị.
+? Vua Bảo Đại đọc Chiếu thoái vị ở đâu? | Cửa Ngọ Môn, Huế | Hồ Gươm | Bến Nhà Rồng | Đền Hùng | Thoái vị nghĩa là tự thôi không làm vua nữa.
+
+== kinh chieu
+@ vua -0.4 0 binh dua; lieu 0.6 0 vui dua
++ hom-vang 0.1 0.8 0 0.7; co-sao 1.9 -0.8; co-lau -1.9 -0.8
+* dan 6 0 -1.8 4.4
+Vua trao cho ông Trần Huy Liệu, đại diện chính phủ cách mạng, chiếc ấn vàng nặng hơn mười cân và thanh kiếm dài nạm ngọc. Đó là vật báu của các đời vua.
+lieu> Từ nay, ấn kiếm này thuộc về nhân dân.
+? Vua trao lại hai vật báu nào? | Ấn vàng và thanh kiếm | Diều và trống | Voi và ngựa | Nhà và ruộng | Ấn có khắc bốn chữ Hoàng đế chi bảo.
+
+== kinh vang
+@ huong 0 0.2 cuoi reo; ba 0.95 0 khoc
++ cot-co -1.8 -0.9; co-sao 1.9 -0.8
+* dan-co 7 0 -1.8 4.6
+Trên kỳ đài cao vút, lá cờ vàng của nhà vua từ từ hạ xuống, lá cờ đỏ sao vàng được kéo lên. Tiếng reo như sóng vỗ.
+ba> Bà khóc vì mừng đó con. Cả đời bà mới thấy ngày này.
+? Trên kỳ đài, lá cờ nào được kéo lên? | Cờ đỏ sao vàng | Cờ trắng | Cờ Pháp | Cờ hội | Kỳ đài Huế nằm trước cửa Ngọ Môn.
+
+== san
+@ vua 0 0 vui; lieu 0.95 0 cuoi dua
++ hoa-sen -1.7 0; co-sao 1.9 -0.8
+* dan 5 0 -1.8 4
+Ông Trần Huy Liệu gắn lên ngực nhà vua một huy hiệu cờ đỏ sao vàng, và gọi nhà vua bằng cái tên giản dị: công dân Vĩnh Thụy.
+lieu> Xin chào công dân Vĩnh Thụy!
+? Sau khi thoái vị, vua được gọi là gì? | Công dân Vĩnh Thụy | Thái thượng hoàng | Ông Bụt | Trạng nguyên | Vĩnh Thụy là tên thật của vua Bảo Đại.
+
+== kinh som
+@ ba -0.4 0 binh; huong 0.6 0.3 nghi
++ co-sao 1.9 -0.8; sach -1.7 0
+Ông được mời ra Hà Nội làm cố vấn. Tiếc rằng về sau ông lại rời bỏ kháng chiến, theo Pháp trở về làm Quốc trưởng, rồi sống những năm cuối đời ở nước ngoài.
+huong> Vậy là ông ấy có lúc đúng, có lúc sai hả bà?
+ba> Ừ. Lịch sử nhớ cả hai, con ạ.
+? Lịch sử ghi lại điều gì về một con người? | Cả việc đúng và việc sai | Chỉ việc tốt | Chỉ việc xấu | Không ghi gì | Học sử là học cách nhìn cho công bằng.
+
+== kinh hoa
+@ huong 0 0.2 vui chi
++ co-sao -1.9 -0.8; hoa-dao 1.9 -0.8
+* hoc-tro 5 0 -1.8 4.2
+Chế độ vua chúa kéo dài hàng nghìn năm ở nước ta kết thúc từ hôm ấy. Ba ngày sau, tại Ba Đình, một nước Việt Nam mới của toàn dân ra đời.
+huong> Không còn vua nữa. Giờ ai cũng là chủ đất nước!
+? Sau ngày vua thoái vị, ai làm chủ đất nước? | Nhân dân | Ông vua khác | Quân Nhật | Quân Pháp | Nước Việt Nam Dân chủ Cộng hòa ra đời ngày 2 tháng 9 năm 1945.

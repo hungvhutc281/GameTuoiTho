@@ -1,0 +1,85 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 7, Bài 13: Đại Việt thời Trần (1226 - 1400) | https://vietjack.com/lich-su-7-kn/bai-13-dai-viet-thoi-tran-1226-1400.jsp
+nguon: Wikipedia tiếng Việt: Chu Văn An | https://vi.wikipedia.org/wiki/Chu_V%C4%83n_An
+luu: Cậu Tôm là nhân vật kể chuyện. Việc dạy học ở Huỳnh Cung, dâng Thất trảm sớ và về ở núi Phượng Hoàng được chép trong sử.
+nhac: donQnlberV
+hat: anf2tZOCAHo | Bụi phấn | Kênh Thiếu Nhi
+tieng: 0 chimhot; 1 trong; 3 trong; 5 dap; 6 nguaphi; 8 chimhot; 9 votay
+vai thay = Thầy Chu Văn An | dai ao:#e9dcc0 vien:#5a6a7a mu:khan rau
+vai tom = Cậu Tôm | be ao:#e8a530 quan:#5a4a3a toc:chom
+vai su = Phạm Sư Mạnh | dai ao:#3a5a8a vien:#e8c98a mu:quan
+vai vua = Vua Trần Dụ Tông | tre dai ao:#e8b84a vien:#a8432e mu:vua
+vai gian = Quan gian | dai ao:#6a3a5a vien:#d9c89a mu:quan rau
+
+== lang som
+@ thay -0.4 0 vui; tom 0.7 0.3 vui chap
++ tre 1.9 -0.9; cay -2 -0.9
+Thời Trần, ở ngoại thành Thăng Long có thầy giáo Chu Văn An. Thầy không ra làm quan mà mở trường dạy học bên bờ sông Tô, học trò nghèo thầy cũng nhận.
+tom> Thưa thầy, con không có tiền, con có quả bưởi thôi ạ.
+thay> Con có lòng ham học là quý hơn bạc rồi. Vào đây!
+? Thầy Chu Văn An nhận học trò thế nào? | Nhận cả học trò nghèo | Chỉ nhận con vua | Chỉ nhận người cao | Không nhận ai | Thầy quý học trò ham học, không kể giàu nghèo.
+
+== lop
+@ thay -0.5 0 binh chi; tom 0.6 0.2 vui viet
++ bang -1.9 -0.8 20 0.9; ban 0.6 0.9 0 0.8
+* hoc-tro 5 0.6 -1.5 3.6
+Thầy dạy rất nghiêm. Trò lười thầy phê bình, trò giỏi thầy cũng không cho kiêu. Tiếng lành đồn xa, trường lúc nào cũng đông học trò.
+thay> Học là để làm người tốt trước, rồi mới làm người giỏi.
+? Thầy dạy học để làm gì trước tiên? | Làm người tốt | Làm người giàu | Làm vua | Được đi chơi | Thầy coi trọng đạo đức hơn danh vọng.
+
+== lang chieu
+@ su -0.6 0 vui cui; thay 0.5 0 binh; tom 1.3 0.3 ngac
++ ngua -2 -1 30 0.9
+Có hai học trò cũ là Phạm Sư Mạnh và Lê Quát làm quan rất to. Về thăm thầy, các ông vẫn cúi lạy, đứng khép nép. Ai làm điều gì sai, thầy vẫn mắng như thuở nhỏ.
+su> Thưa thầy, con có làm điều gì chưa phải, xin thầy dạy bảo.
+? Khi làm quan to, học trò cũ đối với thầy ra sao? | Vẫn kính trọng, lễ phép | Quên mất thầy | Bắt thầy cúi chào | Đòi lại quà | Tôn sư trọng đạo là nét đẹp của người Việt.
+
+== cung
+@ vua -0.6 0 vui; thay 0.7 0 binh chap
++ sach 1.8 -0.4
+Nghe tiếng thầy, vua mời vào cung, giao dạy thái tử và trông coi Quốc Tử Giám. Thầy dạy hoàng tử cũng nghiêm như dạy trò nghèo ở quê.
+thay> Thái tử muốn trị nước, trước hết phải thuộc bài đã.
+? Vua mời thầy trông coi trường nào? | Quốc Tử Giám | Trường làng | Trường bơi | Nhà hát | Thầy giữ chức Tư nghiệp Quốc Tử Giám.
+
+== pho am
+@ gian -0.6 0 gian chi; tom 0.5 0.3 buon; su 1.3 0 lo
++ bao-gao -1.9 -0.3 0 0.9
+Đến đời vua Trần Dụ Tông, vua mải ăn chơi, bỏ bê việc nước. Bọn quan gian nịnh tha hồ vơ vét, dân đói khổ, chẳng ai dám nói một lời.
+gian> Vua đang vui, chớ ai làm mất hứng!
+? Vua Trần Dụ Tông mắc lỗi gì? | Ham chơi, bỏ bê việc nước | Đọc sách quá nhiều | Thức dậy sớm | Thương dân quá | Vua ham chơi thì quan gian mới lộng hành.
+
+== cung am
+@ thay -0.5 0 quyet dua; vua 0.6 0 ngac; gian 1.4 0 lo
++ cuon-to 0 0.9 0 0.7
+Thầy Chu Văn An dâng lên vua một lá sớ, xin chém bảy tên quan gian, toàn là kẻ được vua yêu. Lá sớ ấy gọi là Thất trảm sớ, làm rung động cả triều đình.
+thay> Muốn cứu nước thì phải trừ kẻ hại nước, dù chúng ở ngay bên bệ hạ!
+? "Thất trảm sớ" xin vua trị tội mấy người? | Bảy người | Một người | Trăm người | Hai người | "Thất" là bảy. Lá sớ xin chém bảy tên nịnh thần.
+
+== thanh chieu
+@ thay 0 0 buon; su 1 0 buon
++ ngua -1.9 -0.8 20 0.9
+Vua không nghe. Thầy treo mũ áo ở cửa thành, từ quan về quê. Người ta bảo, ai cũng tiếc, nhưng ai cũng phục.
+thay> Lời thẳng đã nói xong. Lòng ta nhẹ rồi.
+? Khi vua không nghe lời ngay, thầy làm gì? | Từ quan ra về | Xin lỗi quan gian | Đòi thêm vàng | Khóc lóc van xin | Thầy thà bỏ chức chứ không chịu im lặng trước điều sai.
+
+== dinhnui
+@ thay -0.3 0 vui; tom 0.7 0.3 vui
++ cay 1.9 -0.9; noi -1.8 -0.2 0 0.8
+Thầy về ở núi Phượng Hoàng, đất Chí Linh, dựng nhà tranh, dạy học, viết sách và tìm cây thuốc chữa bệnh cho dân. Thầy thường ngắm trăng và làm thơ.
+tom> Thầy ơi, lá này chữa ho phải không ạ?
+? Ở núi Phượng Hoàng, thầy làm gì? | Dạy học, viết sách, làm thuốc | Săn hổ | Đào vàng | Đóng tàu | Dù ở đâu thầy cũng sống có ích.
+
+== dinhnui dem
+@ tom -0.3 0.3 buon; su 0.7 0 buon chap
++ den -1.8 -0.3; cay 1.9 -1
+Năm 1370, thầy mất. Vua Trần Nghệ Tông ban tên thụy là Văn Trinh, cho thờ ở Văn Miếu. Đó là vinh dự lớn nhất dành cho một người thầy.
+su> Thầy đi xa, nhưng lời thầy thì ở lại.
+? Sau khi mất, thầy Chu Văn An được thờ ở đâu? | Văn Miếu | Chợ | Bến tàu | Chùa Một Cột | Ông là nhà giáo được thờ ở Văn Miếu.
+
+== vanmieu sang
+@ tom -0.4 0.3 cuoi reo; thay 0.6 0 vui
++ bia 1.9 -0.7; hoa-dao -1.9 -0.6
+* hoc-tro 6 0 -1.7 4.4
+Người đời tôn thầy là Vạn thế sư biểu, người thầy của muôn đời. Năm 2019, UNESCO thông qua việc cùng Việt Nam kỷ niệm ngày sinh, ngày mất của thầy.
+tom> Con chúc tất cả các thầy cô thật nhiều sức khỏe ạ!
+? "Vạn thế sư biểu" nghĩa là gì? | Người thầy của muôn đời | Người giàu nhất nước | Ông vua hiền | Vị tướng giỏi | Tên Chu Văn An được đặt cho nhiều ngôi trường.

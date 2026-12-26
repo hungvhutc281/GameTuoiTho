@@ -1,0 +1,91 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 17: Đất nước Đổi mới | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-17-dat-nuoc-doi-moi.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
+nguon: Wikipedia tiếng Việt: Đổi Mới | https://vi.wikipedia.org/wiki/%C4%90%E1%BB%95i_M%E1%BB%9Bi
+luu: Gia đình bé Mận là nhân vật kể chuyện. Thời tem phiếu, Đại hội Đảng tháng 12 năm 1986, khoán ruộng cho nông dân và việc xuất khẩu gạo năm 1989 là có thật.
+nhac: ddbnovdokt
+tieng: 0 xe; 1 but; 2 mo; 3 votay; 4 trau; 5 chuong72; 6 cuoi; 7 songbien; 8 xe; 9 xe
+vai man = Bé Mận | be nu ao:#d85a7a quan:#33475c toc:bim
+vai me = Mẹ của Mận | nu tre ao:#7a5a48 quan:#26222a
+vai bo = Bố của Mận | ao:#4a6a8a quan:#33302f toc:ngan
+vai ba = Bà nội | nu gia ao:#4a3a2a quan:#26222a mu:van
+vai chu = Chú Hai nông dân | ao:#6a4a3a quan:#33302f mu:non
+
+== pho som
+@ man 0 0.2 ngac; me 1 0 lo
++ xep-hang -1.8 -0.8; so-gao 1.7 0.4; gach -1.5 0.6 0 0.6
+* dan-pho 5 0 -1.8 4.2
+Bốn giờ sáng, mẹ đã dắt Mận đi xếp hàng mua gạo. Mẹ đặt một viên gạch vào hàng, ghi tên lên: viên gạch ấy đứng giữ chỗ cho nhà Mận.
+man> Mẹ ơi, viên gạch nhà mình đứng thứ bao nhiêu?
+? Vì sao người ta đặt viên gạch vào hàng? | Để giữ chỗ xếp hàng | Để xây nhà | Để ném | Để ngồi | Thời ấy gọi là thời bao cấp.
+
+== nha dem
+@ me 0 0 lo; bo 1 0 nghi; man -0.95 0.3 binh
++ so-gao -0.4 0.8; noi 1.7 0.3; den-dau 0.5 0.8
+Mua gì cũng cần tem phiếu: phiếu gạo, phiếu thịt, phiếu vải. Mất cuốn sổ gạo là cả nhà lo cuống. Có tiền cũng chẳng có hàng mà mua.
+bo> Tháng này được nửa cân thịt, để dành cho bà với con nhé!
+? Thời bao cấp muốn mua hàng phải có gì? | Tem phiếu | Vỏ sò | Vé xem phim | Vàng | Người ta có câu "mặt như mất sổ gạo" để chỉ vẻ mặt buồn thiu.
+
+== dong chieu
+@ chu 0 0 buon nghi; bo 1 0 nghi
++ trau -1.9 -1.1 40; chuong 1.9 -1
+* dan 3 0 -1.8 3
+Dưới quê, ruộng là của chung. Kẻng gõ thì ra đồng, kẻng gõ thì về, làm nhiều làm ít cũng chia như nhau. Lúa cứ lơ thơ, bụng cứ đói.
+chu> Ruộng của tất cả, mà hóa ra chẳng của ai!
+? Vì sao ruộng lúa ngày ấy cho ít thóc? | Vì làm nhiều làm ít cũng chia như nhau | Vì không có đất | Vì có voi phá | Vì trời tối | Muốn khác đi thì phải nghĩ khác đi.
+
+== hoinghi
+@ bo 0 0 ngac; me 1 0 vui
++ co-sao -1.9 -0.8; bao-giay 1.7 0.4; loa -1.6 0.2
+* dan-pho 4 0 -1.8 3.8
+Tháng 12 năm 1986, Đại hội Đảng lần thứ sáu họp, thẳng thắn nhìn vào điều chưa đúng và quyết định: phải đổi mới!
+bo> Nhìn thẳng vào sự thật, nói rõ sự thật. Nghe mà mừng!
+? Công cuộc Đổi mới bắt đầu từ năm nào? | 1986 | 1945 | 1802 | 2020 | Dám nhận sai để sửa là việc rất can đảm.
+
+== dong som
+@ chu 0 0 cuoi; ba 1 0 cuoi
++ trau 1.9 -1.2 -40; khay-lua -1.6 0.3
+* dan 4 0 -1.8 3.8
+Ruộng được giao tận tay từng nhà. Làm được nhiều thì hưởng nhiều. Chú Hai dậy từ gà gáy, be bờ, bón phân, nâng niu từng khóm mạ.
+chu> Giờ thì ruộng này đúng là của nhà mình rồi!
+? Đổi mới giúp người nông dân thế nào? | Được giao ruộng, làm nhiều hưởng nhiều | Phải nghỉ làm | Phải bán trâu | Phải ra thành phố | Khi được làm chủ, ai cũng làm hết sức.
+
+== cho
+@ man 0 0.2 cuoi reo; me 1 0 cuoi
++ gio-ca -1.7 0.4; hu-gao 1.8 0.3
+* dan-pho 4 0 -1.8 3.8
+Chợ bỗng đông vui hẳn. Người bán được bày hàng, người mua được chọn. Chẳng ai phải chìa tem phiếu nữa. Cả dãy phố thơm mùi bánh rán.
+man> Mẹ ơi, mình mua được cả bánh mà không cần phiếu!
+? Từ khi đổi mới, đi chợ có gì khác? | Mua bán tự do, không cần tem phiếu | Không có người | Chỉ bán gạch | Phải xếp hàng dài hơn | Năm 1989, chế độ tem phiếu dần được bỏ hẳn.
+
+== san vang
+@ chu 0 0 cuoi; man -0.95 0.3 cuoi reo; ba 1 0 cuoi
++ bao-gao -1.8 0; bao-gao 1.8 0.2; rom 1.9 -1
+* dan 3 0 -1.8 3
+Vụ lúa năm ấy, thóc nhà chú Hai đổ đầy sân, phải mượn thêm bồ của hàng xóm. Bà nội ngồi vốc nắm thóc, nhìn mãi.
+ba> Cả đời bà mới thấy nhà mình nhiều thóc thế này.
+? Vì sao bà nội xúc động? | Vì nhà nhiều thóc chưa từng thấy | Vì mất trâu | Vì trời mưa | Vì hết gạo | Nhà no thì nước mới mạnh.
+
+== cang
+@ bo 0 0 cuoi; chu 1 0 ngac chi
++ bao-gao -1.8 0.1; bao-gao 1.8 0.3
+* cong-nhan 4 0 -1.6 3.6
+Và rồi điều khó tin đã tới: năm 1989, một nước vừa thiếu gạo ăn bỗng chở hơn một triệu tấn gạo đi bán cho thế giới!
+chu> Gạo của làng mình mà cũng được đi tàu biển sao?
+? Năm 1989 có chuyện gì đáng tự hào? | Việt Nam xuất khẩu gạo | Việt Nam hết gạo | Tàu chìm | Bán hết trâu | Việt Nam nằm trong nhóm nước bán nhiều gạo nhất thế giới.
+
+== phomoi sang
+@ man 0 0.2 cuoi vay; bo 1 0 vui
++ xe-may -1.8 -0.4; tivi 1.7 0.3; xe-buyt 1.9 -1.6 -30 0.7
+* dan-pho 5 0 -1.8 4.2
+Nhà máy mọc lên, bạn bè năm châu tới làm ăn. Nhà Mận mua được chiếc ti vi màu đầu tiên của ngõ. Tối nào cũng có cả xóm sang xem.
+man> Cho em ngồi hàng đầu với các bác ơi!
+? Nhà Mận mua được thứ gì đầu tiên trong ngõ? | Ti vi màu | Máy bay | Tàu thủy | Rô-bốt | Đất nước mở cửa, làm bạn với tất cả các nước.
+
+== phomoi hoa
+@ man 0 0.2 vui chi; ba 1 0 cuoi
++ so-gao -1.5 0.5; may-tinh 1.6 0.4
+* hoc-tro 5 0 -1.8 4.2
+Cuốn sổ gạo cũ nay nằm trong tủ kính bảo tàng. Trẻ con đi ngang hỏi: "Cái này để làm gì?". Còn các ông bà thì mỉm cười, mắt rưng rưng.
+man> Hạt cơm nào cũng quý, bà em bảo thế!
+? Ta học được gì từ câu chuyện Đổi mới? | Dám sửa sai, dám làm khác đi | Cứ để như cũ | Bỏ phí thức ăn | Không cần làm việc | Hỏi ông bà nhà mình xem, chắc ai cũng có một chuyện về sổ gạo!

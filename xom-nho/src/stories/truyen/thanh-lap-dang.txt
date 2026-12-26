@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 6: Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam | https://vietjack.com/lich-su-9-kn/bai-6-hoat-dong-cua-nguyen-ai-quoc-va-su-thanh-lap-dang.jsp
+nguon: Wikipedia tiếng Việt: Hội nghị thành lập Đảng Cộng sản Việt Nam | https://vi.wikipedia.org/wiki/H%E1%BB%99i_ngh%E1%BB%8B_th%C3%A0nh_l%E1%BA%ADp_%C4%90%E1%BA%A3ng_C%E1%BB%99ng_s%E1%BA%A3n_Vi%E1%BB%87t_Nam
+luu: Cậu bé A Phúc là nhân vật kể chuyện. Hội nghị hợp nhất đầu năm 1930 ở Hương Cảng là có thật; chuyện các đại biểu giả làm người đi xem bóng đá được kể lại trong nhiều hồi ký.
+nhac: nVoxVVVnVV
+hat: NF51peWEE9M | Đảng đã cho ta một mùa xuân | Dương Đức, Lan Quỳnh
+tieng: 0 co; 1 buoc; 2 songbien; 3 votay; 4 but; 5 votay; 6 cho; 7 cheo; 8 trong; 9 trong
+vai quoc = Nguyễn Ái Quốc | ao:#3a4a5a quan:#33302f toc:ngan
+vai bac = Đại biểu miền Bắc | tre ao:#5a7a8a quan:#33302f toc:ngan
+vai nam = Đại biểu miền Nam | tre ao:#8a6a4a quan:#33302f toc:ngan
+vai phuc = Cậu bé A Phúc | be ao:#e0567a quan:#33302f toc:ngan
+vai tho = Bác thợ mỏ | ao:#3a3a42 quan:#2b2522 mu:coi
+
+== xuong am
+@ tho -0.4 0 buon; bac 0.7 0 nghi
++ no-than -1.8 -0.7 0 0.8; khoi 1.9 -1.4
+* cong-nhan 5 0 -1.8 4
+Cuối những năm 1920, công nhân, nông dân nổi dậy khắp nơi. Nhưng trong nước có tới ba tổ chức cộng sản, mỗi nơi một kiểu, có khi còn cãi nhau.
+tho> Ba ông thuyền trưởng thì con thuyền biết đi hướng nào?
+? Lúc ấy trong nước có mấy tổ chức cộng sản? | Ba | Một | Mười | Không có | Ba tổ chức riêng lẻ khiến sức mạnh bị chia nhỏ.
+
+== cang
+@ quoc 0 0 quyet
++ vali -0.8 0.3
+* dan 5 0 -1.9 4
+Nghe tin ấy, Nguyễn Ái Quốc đang ở Xiêm liền vượt biển sang Hương Cảng. Người viết thư mời đại biểu các tổ chức tới để bàn chuyện gộp ba thành một.
+quoc> Bó đũa rời thì bẻ gãy, bó lại thì không ai bẻ nổi.
+? Nguyễn Ái Quốc muốn làm việc gì? | Hợp ba tổ chức thành một | Lập thêm tổ chức thứ tư | Đi đánh cá | Mở cửa hàng | Đoàn kết thì mới đủ sức giành độc lập.
+
+== cang am
+@ bac -0.4 0 lo; nam 0.6 0 binh
++ vali -1.5 0.3; vali 1.6 0.3
+Các đại biểu đi tàu thủy bí mật, đóng giả lái buôn, giả làm người say sóng nằm lì trong khoang. Tới nơi, họ được đón về một căn nhà nhỏ ở khu Cửu Long.
+nam> Anh ở Bắc hả? Tui ở Nam. Gặp nhau là quý rồi!
+? Các đại biểu đi bằng gì tới Hương Cảng? | Tàu thủy | Máy bay | Xe đạp | Ngựa | Họ phải giữ bí mật tuyệt đối trên đường đi.
+
+== pho
+@ quoc 0 0 cuoi vay; phuc 0.95 0.3 cuoi reo; bac -0.95 0 vui
++ bong 0.5 0.9; co -1.9 -0.8
+* dan-pho 6 0 -1.8 4.4
+Hồi ấy đúng dịp Tết Canh Ngọ. Để che mắt mật thám, có hôm các đại biểu hòa vào đám đông đi xem đá bóng, vừa xem vừa thì thầm bàn việc.
+phuc> Vào rồi! Các chú cổ vũ đội nào thế?
+quoc> Đội nào đoàn kết thì thắng, cháu ạ!
+? Các đại biểu hòa vào đám đông xem gì? | Đá bóng | Xiếc | Múa rối nước | Chọi gà | Chỗ đông người lại là chỗ khó bị để ý nhất.
+
+== phu dem
+@ quoc 0 0 vui chi; bac -0.95 0 nghi; nam 1 0 nghi
++ den-dau 0.4 0.9; ban 0 0.7
+Trong căn phòng nhỏ, Người đề nghị: bỏ hết điều nghi kỵ cũ, thành thật cộng tác. Ai cũng vì dân vì nước, vậy còn điều gì mà không bỏ qua được cho nhau?
+quoc> Chuyện cũ gác lại. Bây giờ ta bàn chuyện lớn!
+? Điều đầu tiên Người đề nghị là gì? | Bỏ qua chuyện cũ, thật thà hợp tác | Bầu người giỏi nhất | Chia đôi tiền | Về nhà ngủ | Muốn đoàn kết thì phải biết tha thứ và tin nhau.
+
+== phu vang
+@ quoc 0 0 cuoi gio; bac -0.95 0 cuoi reo; nam 1 0 cuoi reo
++ co -1.9 -0.8; ban 0 0.9
+Tất cả vui vẻ đồng ý. Ba tổ chức gộp lại, lấy tên chung là Đảng Cộng sản Việt Nam. Các đại biểu ôm chầm lấy nhau, nước mắt cứ thế chảy ra.
+bac> Từ nay không còn Bắc, Trung, Nam, chỉ có một nhà!
+? Tên gọi chung được chọn là gì? | Đảng Cộng sản Việt Nam | Hội Đua thuyền | Hội Lúa vàng | Quân Lam Sơn | Một tổ chức duy nhất để lãnh đạo cách mạng.
+
+== nha
+@ quoc 0 0 quyet viet
++ den-dau 0.4 0.9; to-roi -1.6 0.2; sach 1.7 -0.2
+Người thảo bản Chính cương vắn tắt, ngắn chỉ mấy trang, viết rất dễ hiểu: làm cho nước Việt Nam được hoàn toàn độc lập, người cày có ruộng, trẻ em được đi học.
+quoc> Viết sao cho bác nông dân nghe một lần là nhớ.
+? Mục tiêu lớn nhất trong Chính cương là gì? | Nước Việt Nam hoàn toàn độc lập | Xây nhà to | Mua tàu | Trồng hoa | Đó là mong ước của cả dân tộc.
+
+== cang som
+@ nam -0.4 0 vui vay; bac 0.6 0 vui vay; phuc 1.4 0.3 vui vay
++ vali -1.5 0.3; hoa-dao 1.9 -0.8
+Các đại biểu lên tàu trở về, tờ giấy nhỏ giấu trong đế giày, trong lai áo. Tin vui lan từ nhà máy tới đồng ruộng, từ hầm mỏ tới trường học.
+nam> Hẹn gặp lại anh, giữa một nước Việt Nam tự do!
+? Tài liệu được giấu ở đâu? | Trong đế giày, lai áo | Trên cột cờ | Trong ti vi | Trên cây | Chỉ sơ ý là bị mật thám bắt ngay.
+
+== dong vang
+@ tho 0 0 cuoi gio; bac 0.95 0 vui
++ co -1.9 -0.8; co 1.9 -0.8
+* cong-nhan 6 0 -1.8 4.4
+Từ đó, cách mạng Việt Nam có người dẫn đường. Chỉ mười lăm năm sau, cả nước đứng lên làm cuộc Cách mạng tháng Tám, giành lại độc lập.
+tho> Giờ thì con thuyền có người cầm lái rồi!
+? Sau khi Đảng ra đời bao lâu thì ta giành độc lập? | Mười lăm năm | Một trăm năm | Một tháng | Năm mươi năm | Từ năm 1930 đến năm 1945 là mười lăm năm.
+
+== lop hoa
+@ phuc 0 0.2 vui chi
++ co -1.9 -0.8; co-sao 1.9 -0.8; hoa-dao 2.1 0
+* hoc-tro 5 0 -1.5 4
+Ngày 3 tháng 2 hằng năm được chọn làm ngày kỷ niệm thành lập Đảng, thường trùng với dịp Tết, hoa đào hoa mai nở khắp đất trời.
+phuc> Thì ra hôm đó cháu được xem bóng đá cùng những người làm nên lịch sử!
+? Ngày kỷ niệm thành lập Đảng là ngày nào? | 3 tháng 2 | 1 tháng 6 | 20 tháng 11 | 22 tháng 12 | Ngày 3 tháng 2 năm 1930, các bạn nhớ nhé.

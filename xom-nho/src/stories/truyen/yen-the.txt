@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 18: Phong trào chống Pháp trong những năm 1885 - 1896 | https://vietjack.com/lich-su-8-kn/bai-18-phong-trao-chong-phap-trong-nhung-nam-1885-1896.jsp
+nguon: Wikipedia tiếng Việt: Khởi nghĩa Yên Thế | https://vi.wikipedia.org/wiki/Kh%E1%BB%9Fi_ngh%C4%A9a_Y%C3%AAn_Th%E1%BA%BF
+luu: Bé Mây và bác Ba Cày là nhân vật kể chuyện. Khởi nghĩa Yên Thế, hai lần giảng hòa, đồn Phồn Xương và bà Ba Cẩn là có thật.
+nhac: nCCnCCnCbC
+hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
+tieng: 0 trau; 1 no; 2 trong; 3 no quanreo; 5 ga; 6 nguaphi; 7 no; 8 sam; 9 trong
+vai tham = Đề Thám | ao:#4a3a2f quan:#2b2522 mu:khan rau
+vai can = Bà Ba Cẩn | nu ao:#7a2f3a quan:#26222a mu:khan cam:guom
+vai cay = Bác Ba Cày | ao:#6b4f35 quan:#33291f mu:non
+vai may = Bé Mây | be nu ao:#e8a530 quan:#3a2f2a toc:bim
+vai tay = Quan Pháp | ao:#e9e2d6 quan:#3a3a42 mu:coi mau:#e9e2d6 da:#f2cda8 rau
+
+== lang som
+@ cay -0.4 0 vui; may 0.6 0.3 vui
++ trau -1.9 -0.8 40 0.9; ga 1.8 0.2; cuoc-xeng 1.3 -0.3
+Yên Thế ở Bắc Giang xưa là vùng đồi rậm rịt. Nông dân nghèo khắp nơi tìm đến, vỡ đất, dựng làng. Họ quen tự lo lấy thân, chẳng chịu ai bắt nạt.
+cay> Đất này tay mình vỡ ra, không ai được cướp!
+? Người dân Yên Thế từ đâu đến? | Nông dân nghèo khắp nơi tới khai hoang | Từ kinh đô | Từ nước Pháp | Từ đảo xa | Yên Thế ngày nay thuộc tỉnh Bắc Ninh sau khi hợp với Bắc Giang.
+
+== lang am
+@ tay 0.5 0 gian chi; cay -0.6 0 gian; may -1.4 0.3 lo
++ khoi 1.9 -1.2
+* linh-tay 5 1 -1.9 2.6
+Pháp chiếm xong Bắc Kỳ, đem lính lên Yên Thế cướp đất, bắt phu, thu thuế. Dân làng không chịu, vác giáo mác, súng kíp ra chống lại.
+tay> Từ nay đất này là của chúng tôi!
+? Vì sao nông dân Yên Thế nổi dậy? | Để giữ đất, giữ làng | Để đi buôn | Để lên kinh thi | Để tìm vàng | Cuộc khởi nghĩa bắt đầu từ khoảng năm 1884.
+
+== rung
+@ tham 0 0 quyet gio; cay -0.95 0 quyet; may 1 0.3 vui
++ co -1.9 -0.8; trong 1.9 -0.8
+* ba-ba 6 0 -1.8 4.4
+Thủ lĩnh đầu tiên là Đề Nắm. Khi ông mất, Hoàng Hoa Thám lên thay, người đời gọi là Đề Thám. Ông xuất thân nghèo khổ, thương quân như anh em ruột.
+tham> Rừng che ta, dân nuôi ta. Cứ thế mà đánh!
+? Thủ lĩnh nổi tiếng nhất của Yên Thế là ai? | Đề Thám | Đề Lam | Đốc Ngữ | Nguyễn Huệ | Tên thật của ông hay được gọi là Hoàng Hoa Thám.
+
+== rung chieu
+@ tham -0.4 0 quyet nghi; can 0.6 0 quyet; tay 1.6 -0.6 lo chay
++ cay -2 -1; khoi 1.9 -1.4
+Nghĩa quân đào hào, đắp lũy đất giữa rừng rậm, ẩn hiện như hùm. Giặc vào thì không thấy ai, vừa quay lưng đã nghe súng nổ sau gáy.
+can> Chúng tìm ta như mò kim trong rừng!
+? Nghĩa quân đánh giặc theo cách nào? | Ẩn trong rừng rồi đánh bất ngờ | Đứng giữa đồng | Đi tàu ngầm | Xếp hàng ngang | Người ta gọi lối đánh ấy là đánh du kích.
+
+== doi
+@ tham -0.5 0 quyet chong; tay 0.6 0 lo dua
++ co -1.9 -0.8; cuon-to 0.1 0.8
+Đánh mãi không được, quân Pháp hai lần phải xin giảng hòa với Đề Thám, để ông cai quản bốn tổng ở Yên Thế. Một ông nông dân khiến cả một đế quốc phải nhún mình.
+tay> Chúng tôi muốn giảng hòa với ông.
+tham> Hòa cũng được. Nhưng đất này do dân tôi coi giữ!
+? Quân Pháp đã mấy lần giảng hòa với Đề Thám? | Hai lần | Không lần nào | Mười lần | Một trăm lần | Hai lần ấy là vào năm 1894 và năm 1897.
+
+== trai vang
+@ can -0.4 0 vui chi; may 0.6 0.3 cuoi; cay 1.4 0 vui
++ bao-gao -1.8 0 0 0.9; ga 1.9 0.3; cuoc-xeng -1.2 -0.4
+* ba-ba 5 0 -1.8 4
+Có hơn mười năm yên ổn, nghĩa quân lập đồn Phồn Xương, vừa cày ruộng vừa luyện võ. Bà Ba Cẩn, vợ ông Đề, lo gạo, lo tiền, bàn cả việc quân.
+can> Bụng có no thì tay súng mới vững, các cháu ạ.
+? Lúc hòa hoãn, nghĩa quân làm gì? | Vừa cày ruộng vừa luyện võ | Ngủ cả ngày | Bỏ đi nơi khác | Xây lâu đài | Bà Ba Cẩn tên thật là Đặng Thị Nhu.
+
+== nha dem
+@ tham -0.4 0 quyet; cay 0.6 0 vui
++ den-dau 0 0.8; ban 0 0.4 0 0.8
+Những người yêu nước như Phan Bội Châu, Phan Châu Trinh đều tìm lên Yên Thế gặp ông. Đêm đêm, bên ngọn đèn dầu, họ bàn chuyện nước.
+tham> Anh ở miền xuôi, tôi ở miền ngược, nhưng nước thì chỉ có một.
+? Ai từng tìm lên Yên Thế gặp Đề Thám? | Phan Bội Châu | Nguyễn Trãi | Trần Hưng Đạo | Lê Lợi | Yên Thế trở thành nơi hội tụ của người yêu nước.
+
+== rung am
+@ tay 0.7 0 gian chi; tham -0.5 0 quyet; can -1.3 0 quyet danh
++ khoi 1.9 -1; co -2 -0.9
+* linh-tay 6 1 -1.9 2.6
+Năm 1909, Pháp dốc khoảng một vạn rưỡi quân đánh lên. Nghĩa quân chỉ còn vài trăm người, vừa đánh vừa lui suốt mấy tháng ròng trong rừng.
+can> Còn một viên đạn, còn đánh!
+? Năm 1909 quân Pháp kéo lên Yên Thế đông thế nào? | Khoảng một vạn rưỡi | Mười người | Một trăm người | Hai người | Một vạn là mười nghìn người.
+
+== rung dem
+@ cay -0.3 0 buon; may 0.7 0.3 khoc
++ lua -1.3 0.4 0 0.6
+Bà Ba Cẩn bị bắt, đày đi xa, nhưng không chịu khuất phục. Tháng 2 năm 1913, Đề Thám hi sinh. Cuộc khởi nghĩa kéo dài gần ba mươi năm khép lại.
+may> Bác ơi, con hùm của rừng mình mất rồi ạ?
+? Khởi nghĩa Yên Thế kéo dài bao lâu? | Gần ba mươi năm | Ba tháng | Một năm | Một tuần | Đây là cuộc khởi nghĩa nông dân dài nhất thời chống Pháp.
+
+== dinh
+@ may 0 0.2 vui; cay 0.95 0 vui vay
++ co-theu -1.9 -0.7; trong 1.9 -0.6
+* dan 6 0 -1.8 4.4
+Mỗi độ tháng Ba, Yên Thế lại mở hội, trống giục, cờ bay, trai gái thi võ, thi bắn nỏ. Rừng núi như còn vang bước chân ông Hùm thiêng năm nào.
+may> Con lớn lên cũng giữ quê mình như ông Đề!
+? Hội Yên Thế hằng năm nhắc ta nhớ điều gì? | Những người nông dân giữ đất, giữ làng | Mùa hái dâu | Trận bóng đá | Chuyện con thỏ | Người bình thường khi đoàn kết cũng làm nên việc phi thường.

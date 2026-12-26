@@ -1,0 +1,89 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 19: Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917 | https://vietjack.com/lich-su-8-kn/bai-19-phong-trao-yeu-nuoc-chong-phap-o-viet-nam-tu-dau-the-ki-xx.jsp
+nguon: Wikipedia tiếng Việt: Đông Kinh Nghĩa Thục | https://vi.wikipedia.org/wiki/%C4%90%C3%B4ng_Kinh_Ngh%C4%A9a_Th%E1%BB%A5c
+luu: Bé Sửu và chị Hàng Đào là nhân vật kể chuyện. Ngôi trường, cụ Lương Văn Can và bài ca khuyên học là có thật.
+nhac: doxbbkdnbV
+tieng: 0 xe; 1 trong; 2 but; 3 chuong72; 4 votay; 5 cat; 6 buoc; 7 buoc; 8 co; 9 chuong72
+vai can = Cụ cử Lương Văn Can | gia dai ao:#3a3532 vien:#8a8272 mu:khan raubac
+vai quyen = Thầy Nguyễn Quyền | dai ao:#4a5a7a vien:#e9e2d6 mu:khan rau
+vai suu = Bé Sửu | be ao:#e8a530 quan:#33302f toc:chom
+vai dao = Chị Hàng Đào | nu dai ao:#c9677a vien:#fff2d0 toc:bui
+vai mat = Viên mật thám | ao:#5a5a62 quan:#33302f mu:rom mau:#5a5a62 da:#f2cda8 rau
+
+== pho som
+@ dao -0.4 0 vui; suu 0.7 0.3 buon
++ xe-keo 1.8 -0.8 30 0.9; cua-hang -1.9 -1.2 20 0.9
+Hà Nội đầu thế kỉ hai mươi. Sửu đi đánh giày, bán báo mà không đọc nổi một chữ trên tờ báo. Học phí đắt lắm, nhà Sửu làm gì có tiền.
+suu> Chị ơi, chữ to này đọc là gì hả chị?
+? Vì sao Sửu không được đi học? | Không có tiền đóng học phí | Lười học | Trường xa quá | Thích ngủ | Ngày ấy hơn chín phần mười người Việt không biết chữ.
+
+== phu
+@ can 0 0 vui chi; quyen 0.95 0 quyet
++ ban 0 0.9; sach -1.8 -0.2
+* nha-nho 5 0 -1.7 4
+Tháng 3 năm 1907, cụ cử Lương Văn Can cùng các nhà nho yêu nước mở một ngôi trường ở phố Hàng Đào, đặt tên là Đông Kinh Nghĩa Thục.
+can> Đông Kinh là Hà Nội. Nghĩa thục là trường làm việc nghĩa, không lấy tiền!
+? "Nghĩa thục" là trường như thế nào? | Trường dạy không lấy tiền | Trường của vua | Trường dạy bơi | Trường của người Pháp | Thầy dạy vì việc nghĩa, có khi còn phát giấy bút cho trò.
+
+== lop
+@ quyen -0.5 0 vui chi; suu 0.5 0.2 cuoi viet; dao 1.3 0 vui viet
++ bang -1.9 -0.9 20 0.9; sach 1.9 -0.3
+* hoc-tro 5 0 -1.5 4
+Trường dạy chữ Quốc ngữ, toán, lịch sử, địa lý nước nhà. Người lớn trẻ em, đàn ông đàn bà đều được nhận. Sửu hớn hở ngồi bàn đầu.
+suu> Em đọc được tên em rồi! Sờ ưu sưu, ngã, Sửu!
+quyen> Hỏi chứ không phải ngã, con ạ!
+? Ai được học ở Đông Kinh Nghĩa Thục? | Bất cứ ai muốn học | Chỉ con quan | Chỉ người Pháp | Chỉ người giàu | Lúc đông nhất, trường có tới khoảng một nghìn học trò.
+
+== pho dem
+@ dao -0.4 0 vui chi; suu 0.6 0.3 vui
++ den-long -1.8 -0.4; den-long 1.8 -0.4
+* dan 7 0 -1.8 4.6
+Tối tối có buổi diễn thuyết, ai vào nghe cũng được. Người Hà Nội truyền nhau câu ca: buổi diễn thuyết người đông như hội, kỳ bình văn khách đến như mưa.
+dao> Nhanh chân lên kẻo hết chỗ đứng!
+? Những buổi diễn thuyết đông thế nào? | Đông như hội | Vắng tanh | Chỉ có hai người | Không ai tới | Diễn thuyết là nói chuyện trước đông người.
+
+== san vang
+@ can -0.4 0 vui; quyen 0.6 0 vui chi; suu 1.4 0.3 cuoi reo
++ sach -1.8 0; sach 1.9 0.2 40
+* hoc-tro 5 0 -1.8 4
+Thầy trò tự viết sách, in sách, phát đi khắp nơi. Trong sách dạy yêu nước, thương nòi, dạy bỏ hủ tục, dạy cách làm ăn buôn bán.
+can> Một quyển sách đi xa hơn mười ông thầy.
+? Sách của trường dạy điều gì? | Yêu nước, bỏ hủ tục, học làm ăn | Cách làm quan | Cách ngủ nhiều | Cách đánh bạc | Sách được chép, in rồi chuyền đi khắp Bắc Trung Nam.
+
+== pho
+@ quyen 0 0 cuoi; suu 0.9 0.3 cuoi chi; dao -0.95 0 vui
++ xe-dap -1.9 -0.4 40 0.9
+* dan-pho 4 0 -1.8 3.8
+Thầy trò còn cắt tóc ngắn, mặc áo vải ta, dùng hàng nội. Đi trên phố, ai cũng ngoái nhìn những mái đầu gọn gàng của người trường Nghĩa Thục.
+quyen> Hàng ta tốt thì ta dùng hàng ta!
+? Người trường Nghĩa Thục khuyên nhau dùng hàng gì? | Hàng trong nước | Hàng đắt nhất | Hàng cũ | Hàng Tây | Dùng hàng Việt là giúp thợ Việt, xưa nay đều vậy.
+
+== phu dem
+@ can -0.4 0 vui; dao 0.6 0 quyet dua
++ den-dau 0 0.9; hom-vang 1.7 0.1 0 0.7
+Trường không thu tiền thì lấy gì mà sống? Dân góp: người góp gạo, người góp giấy, bà bán lụa góp cả đôi khuyên tai vàng của mình.
+dao> Con gái Hàng Đào cũng muốn góp một viên gạch.
+? Trường sống nhờ đâu? | Người dân góp giúp | Người Pháp cho | Đào được vàng | Thu học phí cao | Mỗi người góp một chút thì việc lớn cũng thành.
+
+== pho am
+@ mat 0 0 gian chi; quyen -0.95 0 quyet
++ to-roi 1.6 0.2; cua-hang 2 -1.2 -20 0.9
+* linh-tay 3 0.6 -1.8 2
+Thực dân Pháp lo sợ. Một ngôi trường dạy người ta biết nghĩ thì còn nguy hiểm hơn cả súng! Tháng 11 năm 1907, chúng ra lệnh đóng cửa trường.
+mat> Trường này phải dẹp ngay!
+? Vì sao thực dân Pháp sợ ngôi trường? | Trường làm cho dân hiểu biết và yêu nước | Trường ồn ào | Trường quá đẹp | Trường xa phố | Kẻ cai trị luôn sợ người dân hiểu biết.
+
+== nguc am
+@ can 0 0 quyet; quyen 0.95 0 quyet
++ xich -1.5 0.2
+Rồi các thầy bị bắt, bị đày ra Côn Đảo. Cụ Lương Văn Can bị đưa đi biệt xứ mãi tận Nam Vang. Nhưng chẳng ai hối tiếc.
+can> Chúng đóng được cửa trường, chứ sao đóng được lòng người!
+? Các thầy của trường bị đày đi đâu? | Côn Đảo | Hồ Gươm | Pa-ri | Đà Lạt | Côn Đảo khi ấy là nơi giam giữ người yêu nước.
+
+== pho vang
+@ suu 0 0.2 vui dua; dao 0.95 0 vui
++ sach 1.8 -0.2; co-sao -1.9 -0.8
+* hoc-tro 5 0 -1.8 4.2
+Trường chỉ mở chín tháng mà tiếng vang mãi. Những học trò nghèo như Sửu mang cái chữ đi khắp nơi, dạy lại cho người khác. Lửa ấy không ai dập nổi.
+suu> Giờ em biết chữ, em dạy lại cho bọn trẻ xóm bến!
+? Đông Kinh Nghĩa Thục tồn tại bao lâu? | Khoảng chín tháng | Chín trăm năm | Chín ngày | Chín mươi năm | Ngắn ngủi nhưng để lại ảnh hưởng rất lớn.

@@ -113,6 +113,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .mon b { padding: 8px 11px 0; }
 .mon small { flex: 1; padding-bottom: 7px; }
 .mon .pips { padding: 0 11px; }
+/* Hàng nút nhảy tới từng thời ở trang kể chuyện. */
+.nhay { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.nhay button { min-height: 40px; padding: 6px 13px; font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--ink); background: #fff8e6; border: 2.5px solid var(--ink); border-radius: 999px; cursor: pointer; }
+.nhay button:active { background: #ffe08a; }
+@media (max-width: 640px) { .nhay { flex-wrap: nowrap; overflow-x: auto; margin-inline: -18px; padding: 0 18px 6px; scrollbar-width: none; } .nhay button { flex: none; } }
+[data-chang] { scroll-margin-top: 14px; }
 .timeline { position: relative; display: grid; gap: 10px; padding-left: 22px; }
 .timeline::before { content: ''; position: absolute; left: 6px; top: 12px; bottom: 12px; width: 3px; background: var(--ink); }
 .timeline li { position: relative; }

@@ -1,0 +1,85 @@
+loai: Khoa học
+nguon: Wikipedia tiếng Việt: Tôn Thất Tùng | https://vi.wikipedia.org/wiki/T%C3%B4n_Th%E1%BA%A5t_T%C3%B9ng
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 14: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1946 - 1950 | https://vietjack.com/lich-su-9-kn/bai-14-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
+luu: Bé Bông và y tá Hòa là nhân vật kể chuyện. Việc ông phẫu tích gan, mổ cho bộ đội và tìm ra phương pháp cắt gan là có thật.
+nhac: dkbobkxbtV
+tieng: 0 but; 1 but; 2 nuoc; 3 but; 4 reo; 5 buoc; 6 bua; 7 no; 8 votay; 9 votay
+vai tung = Bác sĩ Tùng | ao:#fffdf6 quan:#d9e2e2 toc:ngan
+vai hoa = Y tá Hòa | nu tre ao:#e9f2f2 quan:#d9e2e2 toc:bui
+vai bong = Bé Bông | be nu ao:#e8a530 quan:#33475c toc:bim
+vai thay = Giáo sư người Pháp | gia ao:#fffdf6 quan:#5a5a62 toc:ngan da:#f2cda8 raubac
+vai thuong = Anh thương binh | tre ao:#6b7d56 quan:#56663f toc:ngan
+
+== kinh hoa
+@ tung 0 0 vui
++ sach -1.7 -0.2; vali 1.2 0.3
+Tôn Thất Tùng lớn lên ở Huế, trong một gia đình dòng dõi nhà Nguyễn. Nhưng cậu không thích làm quan, mà mê nghề có thể cứu sống con người.
+tung> Con muốn học nghề thuốc, mẹ ạ. Nghề ấy không phân biệt giàu nghèo.
+? Cậu Tùng chọn nghề gì? | Bác sĩ | Quan | Lái buôn | Ca sĩ | Cậu ra Hà Nội học Trường Y từ khi còn rất trẻ.
+
+== phongthi
+@ tung 0 0 nghi viet; thay 1 0 binh chong
++ kinh-hien-vi 0.4 0.8; ban 0 0.7; ong-nghiem -0.5 0.9
+Hồi ấy sinh viên y khoa người Việt không được thi làm bác sĩ nội trú như người Pháp. Anh Tùng gõ cửa khắp nơi đòi công bằng, và cuối cùng kỳ thi được mở.
+tung> Người Việt cũng có tay, có óc như ai!
+? Anh Tùng đòi điều gì? | Sinh viên Việt được thi nội trú | Được nghỉ học | Được làm vua | Được đi chơi | Anh thi đỗ và là người giỏi nhất.
+
+== phongthi dem
+@ tung 0 0 quyet viet
++ den-dau 0.4 0.9; ban 0 0.7; sach 1.7 -0.2; to-roi -1.6 0.2
+Một lần nghiên cứu lá gan, anh chợt thấy những mạch máu nhỏ hiện lên như cành cây. Anh mê mải vẽ lại từng nhánh, hết lá gan này đến lá gan khác.
+tung> Gan cũng có sông, có suối như bản đồ. Phải vẽ cho bằng hết!
+? Anh Tùng thấy mạch máu trong gan giống gì? | Cành cây, sông suối | Cái bát | Con mèo | Chiếc giày | Hiểu rõ mạch máu thì khi mổ mới không làm chảy nhiều máu.
+
+== phongthi
+@ tung 0 0 vui dua; thay 0.95 0 ngac
++ kinh-hien-vi -0.5 0.9; ban 0 0.7; sach 1.9 -0.3
+Suốt bốn năm, bằng đôi tay và con dao nhỏ, anh phẫu tích hơn hai trăm lá gan. Bản luận án của chàng bác sĩ trẻ được tặng huy chương ở Pa-ri.
+thay> Hai trăm lá gan ư? Tôi chưa từng thấy ai kiên nhẫn như thế!
+? Anh Tùng đã phẫu tích bao nhiêu lá gan? | Hơn hai trăm | Hai | Năm | Mười | Muốn hiểu thật sâu thì phải kiên trì.
+
+== phongthi vang
+@ tung 0 0 quyet; hoa 0.95 0 lo
++ giuong-benh -1 -0.7 90; tui-thuoc 1.8 -0.2
+Năm 1939, anh dám làm điều ít ai trên thế giới dám làm: cắt một phần lá gan bị bệnh để cứu người. Nhiều người lắc đầu không tin.
+hoa> Anh ơi, mổ gan thì máu chảy sao mà cầm?
+tung> Vì tôi đã thuộc từng mạch máu, như thuộc đường về nhà.
+? Vì sao anh Tùng dám mổ gan? | Vì đã hiểu rõ từng mạch máu | Vì đoán bừa | Vì bị ép | Vì thích liều | Dũng cảm phải đi cùng hiểu biết.
+
+== duongrung am
+@ tung 0 0 quyet; hoa 0.95 0 vui
++ ba-lo -1.2 0.2; tui-thuoc 1.7 0; xe-tho -1.9 -0.8 20 0.9
+Kháng chiến chống Pháp bùng nổ. Bác sĩ Tùng bỏ lại nhà cửa, đưa vợ con lên chiến khu Việt Bắc, gánh theo dao kéo, sách vở, cả kính hiển vi.
+tung> Bệnh viện ở đâu có người cần thì ở đó!
+? Khi kháng chiến nổ ra, bác sĩ Tùng đi đâu? | Lên chiến khu Việt Bắc | Sang Pháp | Ở nhà | Ra đảo | Ông cùng các bạn dựng trường y ngay trong rừng.
+
+== chienkhu
+@ tung 0 0 quyet; hoa 0.95 0 vui dua; bong -1 0.3 vui
++ giuong-benh -1.7 -0.9 60 0.9; ban 0 0.8; den-dau 0.5 1
+* bac-si 3 0.6 -1.8 2.6
+Phòng mổ là lán tre lợp lá, bàn mổ làm bằng tre, đèn thì thắp nhờ người đạp xe đạp phát điện. Thiếu thuốc, thiếu bông, nhưng không ai thiếu lòng yêu thương.
+bong> Cháu đạp xe cho đèn sáng nhé, bác sĩ!
+? Đèn mổ trong rừng sáng nhờ đâu? | Người đạp xe đạp phát điện | Mặt trăng | Đom đóm | Pin mặt trời | Cả xe đạp cũng tham gia cứu người.
+
+== ham am
+@ tung 0 0 quyet; thuong 0.95 0 vui; hoa -0.95 0 vui
++ giuong-benh 1.7 -1 90 0.9; tui-thuoc -1.8 0
+Ở Điện Biên Phủ, ông mổ liên tục trong hầm, hết ca này tới ca khác, có khi mấy ngày liền không chợp mắt. Bom nổ rung cả hầm, tay ông vẫn vững.
+thuong> Cảm ơn bác sĩ, em lại đi đánh giặc được rồi!
+? Trong chiến dịch Điện Biên Phủ, ông làm việc ở đâu? | Trong hầm mổ | Trong khách sạn | Trên tàu | Trên máy bay | Nhiều chiến sĩ được cứu sống nhờ đôi tay ông.
+
+== hoinghi
+@ tung 0 0 vui dua; thay 0.95 0 cuoi
++ cup -1.6 0.2; ban 0 0.8
+* nguoi-tay 4 0 -1.8 3.8
+Hòa bình, ông hoàn thiện cách cắt gan: tìm và buộc mạch máu trước rồi mới cắt. Trước kia mổ mất ba tiếng, nay chỉ vài phút. Thế giới gọi là phương pháp Tôn Thất Tùng.
+thay> Cả thế giới phải học anh, bác sĩ Tùng ạ!
+? Cách mổ của ông có gì hay? | Nhanh và ít chảy máu | Rất đắt tiền | Cần nhiều máy | Mất cả ngày | Người ta còn gọi là phương pháp mổ gan khô.
+
+== lop vang
+@ bong 0 0.2 vui dua; hoa 0.95 0 vui
++ tui-thuoc -1.8 0; huy-chuong 1.7 0.1; sach 2 -0.5
+* bac-si 5 0 -1.5 4
+Bác sĩ Tùng mất năm 1982. Bao lớp học trò của ông vẫn ngày ngày cầm dao mổ cứu người. Giải thưởng mang tên ông dành cho những bác sĩ tài năng.
+bong> Cháu sẽ học thật giỏi để có đôi tay như bác!
+? Điều gì làm nên "đôi bàn tay vàng"? | Kiên trì luyện tập và thương người | Đeo nhẫn vàng | May mắn | Ngủ nhiều | Tài năng cộng với tấm lòng làm nên người thầy thuốc giỏi.

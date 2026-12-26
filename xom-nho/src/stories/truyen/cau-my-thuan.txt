@@ -1,0 +1,90 @@
+loai: Tư liệu
+nguon: Wikipedia tiếng Việt: Cầu Mỹ Thuận | https://vi.wikipedia.org/wiki/C%E1%BA%A7u_M%E1%BB%B9_Thu%E1%BA%ADn
+nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 23: Dân cư và hoạt động sản xuất ở vùng Nam Bộ | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-23-le-hoi-cong-chieng-tay-nguyen.jsp
+luu: Bé Bông bán kẹo dừa, bác Tư lái phà và kĩ sư Mai là nhân vật kể chuyện. Ngày khởi công, ngày khánh thành và sự giúp đỡ của nước Úc là có thật.
+nhac: dblnhvokrt
+tieng: 0 cheo; 1 coi; 2 nuoc; 3 but; 4 bua; 5 cuoi; 6 songbien; 7 reo; 8 coi; 9 xe
+vai bong = Bé Bông | be nu ao:#e08a3a quan:#26222a toc:bim
+vai tu = Bác Tư lái phà | ao:#4a6a8a quan:#26222a khan:#e8e4d8 mu:khan rau
+vai mai = Kĩ sư Mai | nu tre ao:#5a7a9a quan:#33302f mu:coi mau:#c8a83a
+vai uc = Chú kĩ sư người Úc | ao:#d8c8a0 quan:#4a5a6a mu:coi mau:#e0863a da:#f2cda8
+vai ma = Má của Bông | nu ao:#5a3a6a quan:#26222a mu:non
+
+== ben som
+@ bong 0 0.2 cuoi; tu 1 0 vui; ma -1 0 vui
++ cay-dua -1.9 -1; gio-ca -1.5 0.5; xe-buyt 1.9 -1.5 -30 0.7
+* ba-ba 3 0 -1.7 3
+Bến phà Mỹ Thuận bên dòng sông Tiền lúc nào cũng nhộn nhịp. Bé Bông theo má bán kẹo dừa, nem Lai Vung cho khách chờ phà.
+bong> Kẹo dừa đây! Mua một phong, phà tới lúc nào không hay!
+? Bé Bông bán gì ở bến phà? | Kẹo dừa và nem | Tuyết | Than đá | Đồng hồ | Muốn từ Sài Gòn về miền Tây, ai cũng phải qua sông Tiền.
+
+== ben dem
+@ tu 0 0 lo; bong 0.95 0.3 lo
++ xe-cuu-thuong -1.8 -1 30 0.8; den-pin 1.6 0.5
+* dan-pho 3 0 -1.8 3
+Nhưng sông rộng, phà chậm. Ngày lễ xe nối đuôi mấy cây số, chờ nửa ngày. Có đêm xe cứu thương bấm còi mãi mà nước xiết, phà chưa cập được.
+tu> Trời ơi, ráng lên! Tui cho phà quay lại liền đây!
+? Qua sông bằng phà có gì bất tiện? | Chờ lâu, chậm khi cấp cứu | Quá nhanh | Quá êm | Quá rẻ | Bác Tư chỉ mong có một cây cầu.
+
+== song chieu
+@ tu 0 0 nghi; mai 1 0 vui chi; bong -0.95 0.3 ngac
++ cuon-to 1.8 0.4; thuyen-nho -1.8 -0.9 60
+Một chiều có cô kĩ sư đội mũ vàng ra bờ sông đo đạc. Cô bảo sẽ xây một cây cầu treo bằng dây, đầu tiên ở Việt Nam.
+bong> Cầu mà treo bằng dây hả cô? Như cái võng hả?
+mai> Gần đúng rồi đó con!
+? Cầu Mỹ Thuận là loại cầu gì? | Cầu dây văng | Cầu tre | Cầu khỉ | Cầu phao | Những sợi cáp thép xòe ra như dây đàn giữ mặt cầu.
+
+== hoinghi
+@ mai 0 0 vui; uc 1 0 vui
++ co-sao -1.9 -0.8; ban 0.4 0.8
+* dan-pho 4 0 -1.8 3.8
+Cây cầu tốn rất nhiều tiền. Nước Úc xa xôi giúp hai phần ba, nước ta góp một phần ba. Ngày 6 tháng 7 năm 1997, công trình bắt đầu.
+uc> Good day! Chúng ta cùng làm nhé!
+? Nước nào giúp ta xây cầu Mỹ Thuận? | Úc | Lào | Ai Cập | Bra-xin | Nước Úc có con chuột túi nổi tiếng.
+
+== cau
+@ uc 0 0 quyet chi; mai 1 0 quyet
++ dong-go -1.8 0.2; xe-keo 1.9 -1.4 -30 0.8
+* cong-nhan 5 0 -1.6 4
+Hai cái tháp khổng lồ mọc dần lên giữa sông, cao hơn trăm mét. Đêm đêm đèn hàn lóe sáng như sao rơi trên mặt nước.
+mai> Chỗ này sông sâu, nước xiết. Phải khoan thật chắc!
+? Phần khó nhất của cây cầu là gì? | Dựng trụ tháp giữa dòng nước sâu | Sơn cầu | Đặt tên | Trồng hoa | Kĩ sư Việt Nam vừa làm vừa học kĩ thuật mới.
+
+== ben
+@ bong 0 0.2 cuoi; uc 1 0 cuoi; ma -1 0 cuoi
++ gio-ca -1.6 0.5; dua-bo 1.7 0.5; cay-dua -1.9 -1.1
+Chú kĩ sư Úc ngày nào cũng ghé mua kẹo dừa. Chú dạy Bông nói tiếng Anh, Bông dạy lại chú nói tiếng miền Tây.
+uc> Ngon... ngon quá trời luôn!
+? Bông dạy chú kĩ sư điều gì? | Nói tiếng miền Tây | Lái phà | Bắt cá | Leo dừa | Có cây cầu nối hai bờ sông, có cây cầu nối hai tấm lòng.
+
+== song am
+@ tu 0 0 buon; bong 0.95 0.3 buon
++ thuyen-nho -1.8 -0.9 60; cay-dua 1.9 -1.1
+Cầu sắp xong, Bông vui mà bác Tư lại đứng lặng bên mạn phà. Ba mươi năm bác đi về trên khúc sông này, thuộc từng con nước.
+bong> Bác Tư ơi, có cầu rồi, bác có buồn không?
+tu> Buồn chút xíu thôi con. Mà mừng nhiều hơn!
+? Vì sao bác Tư vừa buồn vừa mừng? | Sắp xa con phà, nhưng bà con đỡ khổ | Vì mất tiền | Vì sợ cầu | Vì đói | Có những niềm vui phải chào tạm biệt điều đã quen.
+
+== cau vang
+@ bong 0 0.2 cuoi reo; mai 1 0 khoc; uc -1 0 cuoi vay
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 6 0 -1.6 4.4
+Ngày 21 tháng 5 năm 2000, cầu Mỹ Thuận khánh thành. Hàng vạn người đổ về, đi bộ trên cầu, ngắm sông từ trên cao.
+bong> Con đứng giữa trời, giữa sông luôn nè má!
+? Cầu Mỹ Thuận khánh thành năm nào? | 2000 | 1975 | 1945 | 1986 | Người ta gọi đây là cây cầu thế kỉ.
+
+== ben chieu
+@ tu 0 0 khoc vay; bong 0.95 0.3 vay
++ thuyen-nho -1.8 -0.9 60; hoa-sen 1.6 0.4
+* ba-ba 4 0 -1.8 3.8
+Chuyến phà cuối cùng rời bến. Bác Tư kéo một hồi còi thật dài. Khách trên phà đứng hết dậy, vỗ tay cảm ơn người lái phà già.
+tu> Phà ơi, nghỉ thôi. Có người gánh thay mình rồi!
+? Khách đi phà làm gì trong chuyến cuối? | Đứng dậy vỗ tay cảm ơn bác Tư | Ngủ hết | Cãi nhau | Nhảy xuống sông | Hãy nhớ cảm ơn những người thầm lặng quanh ta.
+
+== cau hoa
+@ bong 0 0.2 vui chi; tu 1 0 cuoi
++ gio-ca -1.6 0.5; hoa-sen 1.8 0.4
+* hoc-tro 4 0 -1.6 3.8
+Năm 2023, ngay bên cạnh có thêm cầu Mỹ Thuận 2, lần này do chính kĩ sư và công nhân Việt Nam tự thiết kế, tự xây.
+bong> Ngày xưa mình học nghề, giờ mình làm thợ cả rồi!
+? Cầu Mỹ Thuận 2 do ai thiết kế và xây? | Người Việt Nam | Người ngoài hành tinh | Người Úc | Người Pháp | Học hỏi bạn bè để rồi tự đứng trên đôi chân mình.

@@ -1,0 +1,92 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Trận Thành cổ Quảng Trị | https://vi.wikipedia.org/wiki/Tr%E1%BA%ADn_Th%C3%A0nh_c%E1%BB%95_Qu%E1%BA%A3ng_Tr%E1%BB%8B
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Anh lính sinh viên Bách, anh Quế và bé Thảo là nhân vật kể chuyện. Tám mươi mốt ngày đêm, sông Thạch Hãn, những người lính sinh viên và tấm ảnh nụ cười chiến sĩ Thành cổ là có thật.
+nhac: dxhhdbhbnt
+hat: IdAiKHkfS-s | Cỏ non thành cổ | Anh Thơ
+tieng: 0 trong; 1 cheo; 2 no; 3 no; 4 cuoi; 5 but; 6 cheo; 7 songbien; 8 cheo; 9 chuong72
+vai bach = Anh Bách sinh viên | tre ao:#6b7d56 quan:#56663f mu:beo
+vai que = Anh Quế | tre ao:#7a8a5a quan:#4c5c3a mu:coi
+vai bao = Chú nhà báo | ao:#6a6a52 quan:#4a4a42 toc:ngan
+vai thao = Bé Thảo | be nu ao:#e8e4d8 quan:#33475c toc:bim
+vai me = Mẹ của Bách | nu gia ao:#4a3a5a quan:#26222a
+
+== lop sang
+@ bach 0 0 vui; me 0.95 0 lo
++ sach -1.6 0.3; ba-lo 1.7 0.3
+* thanh-nien-xung-phong 2 0 -1.5 2.6
+Năm 1972, Bách đang là sinh viên ở Hà Nội. Nghe tiếng gọi của Tổ quốc, anh và hàng nghìn bạn gấp sách vở lại, khoác ba lô ra trận.
+bach> Mẹ giữ sách giúp con. Hết giặc, con về học tiếp!
+? Trước khi đi bộ đội, Bách làm gì? | Là sinh viên | Là thợ rèn | Là ca sĩ | Là thuyền trưởng | Nhiều sinh viên Hà Nội đã xung phong ra trận năm ấy.
+
+== song dem
+@ bach 0 0 quyet; que 0.95 0 quyet chi
++ thuyen-nho -1.8 -0.8 60; ba-lo 1.7 0.3
+* bo-doi 4 0.2 -1.8 3.6
+Đêm đến, từng tốp bộ đội vượt sông Thạch Hãn vào Thành cổ Quảng Trị. Tòa thành nhỏ ấy, vuông vức mỗi bề chừng năm trăm mét, đang bị vây kín.
+que> Bám dây mà sang! Giữ súng cho khô nhé!
+? Muốn vào Thành cổ, bộ đội phải vượt sông nào? | Sông Thạch Hãn | Sông Hồng | Sông Hậu | Sông Đà | Con sông là đường tiếp tế duy nhất cho người giữ thành.
+
+== thanh am
+@ que 0 0 quyet chi; bach 0.95 0 quyet
++ khoi -1.9 -1.4; khoi 1.9 -1.2; co-sao -1.7 -0.7; gach 1.7 0.3
+* bo-doi 4 0.2 -1.8 3.6
+Từ ngày 28 tháng 6, bom và pháo dội xuống không ngớt. Tường thành sập, gạch vụn thành bụi. Các anh đào hầm dưới chân tường mà giữ.
+que> Còn người thì còn Thành cổ!
+? Các anh bộ đội trú ở đâu để giữ thành? | Hầm dưới chân tường | Trên cây | Trong nhà lầu | Trên thuyền | Bom đạn trút xuống nơi nhỏ bé này nhiều không kể xiết.
+
+== chienhao chieu
+@ bach 0 0 quyet; que 0.95 0 quyet
++ khoi 1.9 -1.6; khoi -1.9 -1.9; hom-dan -1.7 0.3
+* bo-doi 4 0 -1.8 3.6
+Ngày nào cũng có đợt tấn công. Đêm nào cũng có người mới bơi qua sông vào thay. Có anh vừa kịp hỏi tên nhau đã phải chạy ra vị trí.
+bach> Tớ là Bách, lớp Toán. Còn cậu?
+que> Quế, lái máy cày!
+? Đêm đêm, ai bơi qua sông vào Thành cổ? | Những người lính mới vào thay | Đàn cá heo | Khách du lịch | Người bán hàng | Họ tới từ khắp mọi miền đất nước.
+
+== chienhao
+@ bach 0 0 cuoi ngoi; que 0.95 0 cuoi ngoi; bao -1 0 cuoi
++ noi 1.8 0.2; ba-lo -1.8 0.2
+* bo-doi 3 0.3 -1.8 3
+Giữa hai trận bom, một nhà báo bò vào tận chiến hào. Anh giơ máy ảnh lên, các chiến sĩ ngẩng khuôn mặt lấm lem, cười tươi rói.
+bao> Cười lên nào! Mẹ ở nhà sẽ thấy đấy!
+? Nhà báo đã chụp được điều gì? | Nụ cười của chiến sĩ | Con chim | Ngôi sao | Cầu vồng | Bức ảnh "Nụ cười chiến sĩ Thành cổ" nay ai cũng biết.
+
+== nha dem
+@ bach 0 0 viet nghi
++ den-dau 0.6 0.8; to-roi -1.4 0.5; hom-dan 1.8 0
+Trong hầm, Bách viết thư về nhà. Anh kể chuyện trăng trên sông, kể chuyện đồng đội, và dặn mẹ trồng lại cây hồng trước ngõ.
+bach> Nếu con về muộn, mẹ cứ xem hoa nở là con đang cười.
+? Bách dặn mẹ trồng cây gì? | Cây hồng | Cây xoài | Cây mía | Cây ngô | Nhiều lá thư từ Thành cổ nay được giữ trong bảo tàng.
+
+== song am
+@ que 0 0 quyet keo; bach 0.95 0 quyet keo
++ thuyen-nho -1.8 -0.8 60; bao-gao 1.8 0.1; khoi 1.9 -1.9
+* bo-doi 3 0 -1.8 3
+Tháng 9, mưa lớn, nước sông dâng cuồn cuộn. Hầm ngập tới ngực, gạo ướt, đạn phải giơ lên đầu. Các anh vẫn không rời vị trí.
+que> Nước dâng thì mình đứng cao thêm một chút!
+? Tháng 9, các anh gặp thêm khó khăn gì? | Mưa lớn, nước ngập hầm | Tuyết rơi | Hạn hán | Bão cát | Thiếu thốn đủ bề, lòng người vẫn vững.
+
+== song dem
+@ que 0 0 khoc
++ thuyen-nho -1.8 -0.8 60; hoa-sen 1.6 0.5; ba-lo 0.9 0.4
+* bo-doi 3 0 -1.8 3
+Sau tám mươi mốt ngày đêm, đêm 16 tháng 9, quân ta được lệnh rút ra. Bách và bao đồng đội đã nằm lại bên dòng Thạch Hãn, mãi mãi tuổi đôi mươi.
+que> Bách ơi, tao mang thư về cho mẹ mày đây.
+? Quân ta giữ Thành cổ bao nhiêu ngày đêm? | 81 | 8 | 18 | 365 | Nhờ các anh, kế hoạch của địch bị kéo dài và thất bại trên bàn đàm phán.
+
+== song dem domdom
+@ thao 0 0.2 binh; que 0.95 0 binh
++ hoa-sen -1.5 0.5; hoa-sen 1.6 0.5; hoa-sen -0.6 0.9 0 0.7
+* dan 5 0 -1.8 4.2
+Mỗi dịp 27 tháng 7, người Quảng Trị thả hàng nghìn ngọn đèn hoa xuống sông. Dòng nước lấp lánh như một dải sao trôi.
+thao> Chú lái đò ơi, chèo nhẹ thôi, các chú đang ngủ dưới sông.
+? Ngày 27 tháng 7 là ngày gì? | Ngày Thương binh Liệt sĩ | Ngày Tết | Ngày khai giảng | Ngày Trung thu | Cả nước thắp nến tri ân những người đã hi sinh.
+
+== thanh hoa
+@ thao 0 0.2 vui chi; que 0.95 0 vui
++ bia -1.8 -0.7; hoa-sen 1.7 0.4
+* hoc-tro 5 0 -1.8 4.2
+Thành cổ hôm nay là một thảm cỏ xanh rì. Người ta đi thật khẽ, vì dưới mỗi gốc cỏ là một người lính trẻ.
+thao> Cháu trồng thêm một khóm hồng tặng chú Bách!
+? Vì sao mọi người đi thật khẽ trong Thành cổ? | Vì nơi đây có bao người lính nằm lại | Vì sợ cỏ đau | Vì trời tối | Vì sợ mèo | Hòa bình hôm nay được đổi bằng tuổi trẻ của các anh.

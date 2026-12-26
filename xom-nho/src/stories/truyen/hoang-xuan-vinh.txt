@@ -1,0 +1,83 @@
+loai: Tư liệu
+nguon: Wikipedia tiếng Việt: Hoàng Xuân Vinh | https://vi.wikipedia.org/wiki/Ho%C3%A0ng_Xu%C3%A2n_Vinh
+luu: Bé Bi, bố Bi và bà ngoại là nhân vật kể chuyện, không có thật. Anh Hoàng Xuân Vinh, các điểm số và hai tấm huy chương ở Ri-ô năm 2016 là có thật.
+nhac: vdhlllkVtt
+hat: S5TtIKDrqAo | Việt Nam ơi | Minh Beta
+tieng: 0 cuoi; 1 dap; 2 but; 3 trong; 4 mo; 5 sao60; 6 reo; 7 trong; 8 votay; 9 cuoi
+vai bi = Bé Bi | be ao:#c03a3a quan:#33475c
+vai bo = Bố của Bi | ao:#5a6a7a quan:#33475c toc:ngan
+vai ba = Bà ngoại | nu gia ao:#4a3a5a quan:#26222a
+vai vinh = Vận động viên Hoàng Xuân Vinh | ao:#d83a2a quan:#33302f toc:ngan
+
+== nha dem
+@ bi 0 0.2 lo; bo 1 0 vui; ba -1 0 ngu
++ tivi 1.8 0.3; dong-ho -1.8 -0.4
+Đêm tháng 8 năm 2016, cả nhà Bi dậy từ lúc trời còn tối, ngồi quanh ti vi. Bên kia Trái Đất, ở Ri-ô nước Bra-xin, Thế vận hội vừa bắt đầu.
+bi> Bố ơi, Việt Nam mình đã được huy chương vàng bao giờ chưa?
+bo> Chưa con ạ. Chưa bao giờ.
+? Thế vận hội năm 2016 diễn ra ở đâu? | Ri-ô, Bra-xin | Hà Nội | Pa-ri | Luân Đôn | Thế vận hội còn gọi là Ô-lim-pích, bốn năm mới có một lần.
+
+== san
+@ bo 0 0 vui chi; bi 0.95 0.3 ngac
++ coc-tieu -1.8 -0.4; bong 0.5 0.8
+* bo-doi 3 0 -1.8 3
+Bố kể: anh Hoàng Xuân Vinh là bộ đội. Hồi mới tập, chỗ tập còn thiếu đạn, thiếu bia điện tử. Có những ngày anh chỉ giơ súng không, đứng yên cả giờ.
+bi> Đứng yên thôi mà cũng là tập ạ?
+? Anh Hoàng Xuân Vinh thi đấu môn gì? | Bắn súng | Bóng rổ | Trượt băng | Đua ngựa | Đứng vững như tượng là bài học đầu tiên của người bắn súng.
+
+== sanvan am
+@ bo 0 0 nghi; bi 0.95 0.3 buon
++ cup -1.8 0.3; coc-tieu 1.8 -0.4
+Bốn năm trước, ở Luân Đôn, anh thua sát nút, chỉ thiếu một chút xíu là có huy chương. Anh về, lặng lẽ tập lại từ đầu.
+bo> Buồn một hôm thôi, rồi mai lại ra sân, con ạ.
+? Sau lần thua ở Luân Đôn, anh Vinh làm gì? | Lặng lẽ tập lại từ đầu | Bỏ súng | Trách bạn | Đổi môn | Thua không đáng sợ, đáng sợ là không đứng dậy.
+
+== sanvan
+@ vinh 0 0 quyet gio
++ co-sao -1.9 -0.8; coc-tieu 1.8 -0.4
+* co-dong-vien 4 0 -1.8 3.8
+Trận chung kết mười mét súng ngắn hơi bắt đầu. Người xem hò hét, còn anh Vinh đứng im phăng phắc. Từng đối thủ dừng lại, chỉ còn anh và chủ nhà Bra-xin.
+? Đối thủ cuối cùng của anh Vinh là người nước nào? | Bra-xin | Lào | Nga | Ai Cập | Cả khán đài đang cổ vũ cho vận động viên chủ nhà.
+
+== nha dem
+@ bi 0 0.2 lo om; bo 1 0 lo; ba -1 0 lo chap
++ tivi 1.8 0.3
+Trước phát cuối cùng, anh Vinh bị vượt lên, kém đối thủ một chút xíu. Đối thủ bắn trước: mười phẩy một điểm! Cả nhà Bi nín thở.
+ba> Trời Phật phù hộ cho cháu nó...
+? Trước phát súng cuối, anh Vinh đang thế nào? | Bị dẫn điểm một chút | Dẫn rất xa | Đã bỏ cuộc | Đã thắng | Chỉ còn đúng một viên đạn.
+
+== sanvan chieu
+@ vinh 0 0 quyet gio
++ co-sao -1.9 -0.8; dong-ho 1.8 -0.4
+Anh nâng súng lên, hít thở thật chậm. Một giây, hai giây, rất lâu. Bằng một tiếng "tạch" nhẹ, bảng điểm hiện ra: mười phẩy bảy!
+? Phát súng cuối cùng anh Vinh được mấy điểm? | 10,7 | 1,0 | 5,5 | 0 | Điểm cao nhất của một phát súng là 10,9.
+
+== nha
+@ bi 0 0.2 cuoi reo; bo 1 0 cuoi reo; ba -1 0 cuoi reo
++ tivi 1.8 0.3; co-sao -1.9 -0.8
+Vàng rồi! Tấm huy chương vàng Ô-lim-pích đầu tiên của Việt Nam! Bố bế bổng Bi lên. Ngoài ngõ, nhà nào cũng vọng ra tiếng reo.
+bi> Vô địch! Việt Nam vô địch rồi bà ơi!
+? Tổng điểm 202,5 của anh Vinh là gì? | Kỉ lục Ô-lim-pích | Điểm thấp nhất | Số người xem | Số nhà | Đó là sáng sớm ngày 7 tháng 8 năm 2016 theo giờ Việt Nam.
+
+== sanvan vang
+@ vinh 0 0 vui
++ co-sao -0.9 -0.7; cup 1.7 0.3; huy-chuong -1.8 0.3
+* co-dong-vien 5 0 -1.8 4.2
+Quốc ca Việt Nam lần đầu vang lên trên bục cao nhất của Thế vận hội. Lá cờ đỏ sao vàng từ từ kéo lên. Bao người ở quê nhà vừa hát theo vừa khóc.
+? Điều gì lần đầu vang lên ở Ô-lim-pích hôm ấy? | Quốc ca Việt Nam | Tiếng trống trường | Tiếng còi tàu | Bài chúc mừng sinh nhật | Mấy ngày sau, anh lại giành thêm một huy chương bạc.
+
+== san vang
+@ bi 0 0.2 quyet gio; bo 1 0 vui; ba -1 0 cuoi
++ bong -1.6 0.5; coc-tieu 1.8 -0.4
+* hoc-tro 4 0 -1.8 3.6
+Sáng ra, cả xóm trẻ chơi "Ô-lim-pích" bằng bi, bằng vòng, bằng dép. Bi thử đứng im như anh Vinh. Mới một phút đã ngọ nguậy!
+bi> Đứng im... khó hơn chạy nhiều bố ạ!
+? Bi nhận ra điều gì khi tập đứng yên? | Giữ bình tĩnh rất khó | Rất dễ | Rất chán | Không có ích | Bình tĩnh cũng phải tập, như tập viết chữ vậy.
+
+== lop hoa
+@ bi 0 0.2 vui chi; bo 1 0 vui
++ huy-chuong -1.7 0.4; sach 1.7 0.4
+* hoc-tro 5 0 -1.5 4
+Sau tấm huy chương ấy, bao bạn nhỏ xin đi học bắn súng, học bơi, học võ. Bi viết vào vở: mỗi ngày em sẽ tập một chút, không bỏ ngày nào.
+bi> Muốn có phát súng cuối thật hay, phải tập từ phát đầu tiên!
+? Bi học được gì từ anh Hoàng Xuân Vinh? | Kiên trì và bình tĩnh | Nổi nóng | Bỏ cuộc sớm | Chỉ cần may mắn | Tấm huy chương nào cũng được làm từ rất nhiều ngày tập.

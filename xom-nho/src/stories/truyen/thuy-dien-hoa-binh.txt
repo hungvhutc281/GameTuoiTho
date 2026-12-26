@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Thủy điện Hòa Bình | https://vi.wikipedia.org/wiki/Nh%C3%A0_m%C3%A1y_Th%E1%BB%A7y_%C4%91i%E1%BB%87n_H%C3%B2a_B%C3%ACnh
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
+luu: Bé Mế, bố Tạ và bác Xéc-gây là nhân vật kể chuyện. Các mốc khởi công, khánh thành, số người đã hi sinh và lá thư gửi năm 2100 là có thật.
+nhac: dlhvhbokvt
+hat: -r_eatuUfSI | Tiếng đàn ba-la-lai-ca trên sông Đà | Kiều Hưng
+tieng: 0 songbien; 1 but; 2 trong; 3 cuoi; 4 bua; 5 chuong72; 6 nuoc; 7 votay; 8 but; 9 nuoc
+vai me = Bé Mế | be nu ao:#5a3a8a quan:#26222a khan:#e8e4d8 toc:bim
+vai ta = Bố Tạ thợ đường hầm | ao:#4a6a8a quan:#33302f mu:coi mau:#c8a83a
+vai xec = Bác Xéc-gây | ao:#8a5a3a quan:#33475c mu:coi mau:#e0863a da:#f2cda8 rau
+vai ong = Ông Mường | gia raubac ao:#26334a quan:#26222a khan:#26222a mu:khan
+
+== song am
+@ ong 0 0 lo; me 0.95 0.3 lo
++ thuyen-nho -1.8 -0.8 60; da 1.8 -0.8
+Sông Đà hung dữ nổi tiếng. Mùa mưa, lũ cuồn cuộn tràn về tận Hà Nội. Ông Mường kể: con sông này như con ngựa bất kham.
+ong> Chưa ai thắng yên cương được cho nó đâu cháu!
+? Sông Đà được ví như con gì? | Con ngựa bất kham | Con mèo ngoan | Con ốc sên | Con gà con | Truyện Sơn Tinh, Thủy Tinh cũng kể về lũ ở vùng này.
+
+== lop
+@ ta 0 0 vui chi; xec 1 0 vui; me -0.95 0.3 ngac
++ cuon-to 1.8 0.3; den-dien -1.8 0.2
+Các kĩ sư Việt Nam và Liên Xô mở bản vẽ ra: đắp một con đập khổng lồ chặn sông, cho nước chảy qua tua-bin, làm ra điện.
+me> Nước mà cũng làm ra đèn sáng được hả bố?
+? Nhà máy thủy điện dùng gì để làm ra điện? | Sức nước chảy | Than đá | Củi khô | Sức gió | Nước chảy làm quay tua-bin, tua-bin làm ra điện.
+
+== nui som
+@ xec 0 0 quyet reo; ta 1 0 quyet reo
++ co-sao -1.9 -0.8; xe-tai 1.9 -1.4 -30 0.9; cuoc-xeng -1.7 0.3
+* cong-nhan 5 0 -1.8 4.2
+Ngày 6 tháng 11 năm 1979, công trường nổ mìn khởi công. Hàng vạn người từ khắp nơi kéo về, lều bạt trắng hai bờ sông.
+xec> Các bạn Việt Nam, bắt đầu thôi!
+? Nhà máy khởi công năm nào? | 1979 | 1954 | 2010 | 1930 | Khi ấy đất nước còn rất nghèo mà vẫn dám làm việc lớn.
+
+== chienkhu dem
+@ xec 0 0 cuoi; ta 1 0 cuoi; me -0.95 0.3 cuoi
++ dan-kim -1.7 0.4; bo-cui 0.5 0.9 0 0.7; noi 1.8 0.2
+* cong-nhan 3 0 -1.8 3
+Bác Xéc-gây từ nước Nga xa xôi tới, tập ăn mắm, tập nói tiếng Việt. Chiều chiều, bác kéo đàn, bố Tạ hát, chẳng cần phiên dịch.
+xec> Xin chào! Tôi... ăn cơm... ngon lắm!
+? Bác Xéc-gây từ nước nào tới giúp ta? | Nga, thuộc Liên Xô | Pháp | Nhật Bản | Bra-xin | Tình bạn làm công việc nặng nhọc nhẹ đi nhiều.
+
+== hang
+@ ta 0 0 quyet; xec 1 0 quyet chi
++ den-pin -1.5 0.4; cuoc-xeng 1.8 0.2; da -1.8 -0.3
+* cong-nhan 4 0 -1.6 3.4
+Đường hầm đục xuyên núi đá, nóng hầm hập, bụi mù. Mỗi mét hầm là bao giọt mồ hôi. Ngày sông bị chặn dòng, cả công trường thức trắng.
+ta> Sông Đà ơi, quay đầu đi nào!
+? Bố Tạ làm việc ở đâu? | Trong đường hầm xuyên núi | Trên mây | Dưới biển | Trong rạp hát | Nhà máy nằm sâu trong lòng núi, bên ngoài nhìn không thấy.
+
+== doi chieu
+@ me 0 0.2 buon om; ta 1 0 buon
++ bia -1.8 -0.7; hoa-sen 1.6 0.4; hoa-sen -1.4 0.5
+Suốt mười lăm năm, một trăm sáu mươi tám người đã nằm lại vì công trình, trong đó có mười một chuyên gia Liên Xô. Tên họ khắc trên đài tưởng niệm.
+me> Mỗi bóng đèn sáng là nhờ các bác ấy, bố nhỉ?
+? Bao nhiêu người đã hi sinh vì công trình? | 168 người | 5 người | 10 người | 20 người | Dựng xây đất nước cũng có người phải ngã xuống.
+
+== nhamay
+@ ta 0 0 cuoi; xec 1 0 cuoi reo; me -0.95 0.3 ngac chi
++ den-dien -1.8 0.2; co-sao 1.9 -0.8
+* cong-nhan 4 0 -1.8 3.8
+Tổ máy đầu tiên quay, rồi lần lượt đủ tám tổ. Ngày 20 tháng 12 năm 1994, nhà máy khánh thành, lớn nhất Đông Nam Á lúc bấy giờ!
+xec> Nghe kìa! Con ngựa đã biết hát rồi!
+? Nhà máy có bao nhiêu tổ máy? | Tám tổ | Một tổ | Một trăm tổ | Hai tổ | Dòng điện từ đây đi khắp mọi miền đất nước.
+
+== lang dem
+@ me 0 0.2 cuoi reo; ong 1 0 ngac
++ den-dien -1.8 0.2; tivi 1.7 0.3
+* dan 4 0 -1.8 3.8
+Bản của Mế lần đầu có điện. Ông Mường bật công tắc, rồi lại tắt, rồi lại bật. Cả nhà ngồi cười, ngắm cái bóng đèn sáng trưng.
+ong> Ngày xưa sông Đà cho lũ. Giờ sông Đà cho đèn!
+? Ông Mường ngắm mãi thứ gì? | Bóng đèn điện | Cái gương | Con cá | Quả bí | Nhà máy còn giúp giữ nước lũ và tưới ruộng mùa khô.
+
+== nui vang
+@ ta 0 0 vui viet; xec 1 0 vui; me -0.95 0.3 vui
++ to-roi -1.7 0.4; bia 1.8 -0.2
+* cong-nhan 3 0 -1.8 3
+Những người thợ viết một lá thư gửi con cháu năm 2100, đặt trong khối bê tông gần mười tấn, dặn: tới ngày 1 tháng 1 năm 2100 mới được mở.
+me> Năm 2100 ạ? Lúc đó con thành cụ rồi!
+? Lá thư trong khối bê tông sẽ được mở năm nào? | 2100 | 2000 | 2025 | 1994 | Trong thư viết gì, tới giờ vẫn là một bí mật.
+
+== song hoa
+@ me 0 0.2 vui chi; ong 1 0 cuoi
++ cot-dien 1.9 -1.4; thuyen-nho -1.8 -0.9 60; hoa-sen -1.4 0.4
+* hoc-tro 4 0 -1.8 3.8
+Hồ sông Đà nay trong xanh, có thuyền đi thăm động, có cá lồng, có bản Mường ven núi. Tối đến, cả thung lũng lấp lánh ánh đèn.
+me> Tắt đèn khi không dùng nhé, vì điện quý lắm!
+? Bé có thể làm gì để tiết kiệm điện? | Tắt đèn khi không dùng | Bật đèn cả ngày | Mở tủ lạnh suốt | Để quạt quay không | Mỗi số điện đều có mồ hôi của người thợ.

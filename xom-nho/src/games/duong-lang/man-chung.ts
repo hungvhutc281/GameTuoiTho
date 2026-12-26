@@ -45,12 +45,16 @@ export function nenDat(c: Clay, x0: number, x1: number, z0: number, z1: number, 
   c.soft(() => { for (let x = x0; x < x1 - 0.01; x += o) for (let z = z0; z < z1 - 0.01; z += o) { const m = mau(x + o / 2, z + o / 2); if (m) c.quad(m, [x, y, z + o], [x + o, y, z + o], [x + o, y, z], [x, y, z]); } });
 }
 export const ytren = (s: Stage) => (s.h < 620 || s.w < 360 ? 62 : 70);
+/** Chỗ đặt chữ bay giữa màn hình ở tầm `k` chiều cao. Máy đứng mà thấp thì đẩy xuống dưới bảng nhắc cho khỏi bị che. */
+export const yChu = (s: Stage, k: number) => (s.h < 480 ? s.h * k : Math.max(s.h * k, ytren(s) + 168 + (k - 0.3) * s.h * 0.5));
 /** Bảng nhỏ ở mép trên: tên, thanh đầy dần, chữ bên phải. `vach` là mốc cần để ý trên thanh. */
 export function thanhDo(c: Ctx, s: Stage, ten: string, v: number, mau: string, phai: string, o: { vach?: number; t?: number; nguy?: boolean; y?: number } = {}) {
   const y0 = o.y ?? ytren(s), W = min(s.w - 24, 350), x = (s.w - W) / 2, lac = o.nguy ? sin((o.t ?? 0) * 34) * 1.5 : 0; hop(c, x + lac, y0, W, 40, 12, 'rgba(255,253,246,.95)'); chuVua(c, ten, x + 14 + lac, y0 + 20, 13, o.nguy ? '#b3261a' : INK, 'left'); c.font = '700 13px "Be Vietnam Pro", sans-serif'; const tw = c.measureText(ten).width, bx = x + tw + 24 + lac, bw = W - tw - 24 - 68;
   c.fillStyle = '#e4d6b8'; c.strokeStyle = INK; c.lineWidth = 2.2; c.beginPath(); c.roundRect(bx, y0 + 13, bw, 14, 7); c.fill(); c.stroke(); if (v > 0.01) { c.fillStyle = mau; c.beginPath(); c.roundRect(bx, y0 + 13, max(9, bw * min(1, v)), 14, 7); c.fill(); c.stroke(); }
   if (o.vach) { c.strokeStyle = '#c23a24'; c.lineWidth = 3; c.beginPath(); c.moveTo(bx + bw * o.vach, y0 + 9); c.lineTo(bx + bw * o.vach, y0 + 31); c.stroke(); } chuTo(c, phai, x + W - 32 + lac, y0 + 21, vua(c, phai, 17, 52), '#ffd23f');
 }
+/** Lời nhắc. Điện thoại nằm ngang thì hạ xuống giữa hai cụm nút, khỏi che nhân vật. */
+export function nhacNho(c: Ctx, s: Stage, chu: string, manh = false) { if (s.h >= 480 || s.practice || !chu) { s.prompt(chu, manh); return; } s.prompt(''); const W = max(150, s.w - 2 * le(s.w) - 370), co_ = max(11, vua(c, chu, 17, W, '"Be Vietnam Pro"')); chuTo(c, chu, s.w / 2 - 14, s.h - 20, co_, manh ? '#ffd23f' : '#fffdf6'); }
 /** Nút to ở mép dưới. Trả về khung để dò ngón tay. */
 export const oNut = (s: Stage, i: number, n: number, cao = 60) => { const w = min(n === 1 ? 230 : 150, (s.w - 16 - n * 8) / n), x = s.w / 2 + (i - (n - 1) / 2) * (w + 8) - w / 2; return { x, y: s.h - cao - 26, w, h: cao }; };
 export const trong_ = (b: { x: number; y: number; w: number; h: number }, x: number, y: number, le = 8) => x > b.x - le && x < b.x + b.w + le && y > b.y - le && y < b.y + b.h + le;

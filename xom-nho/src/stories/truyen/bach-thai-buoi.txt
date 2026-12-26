@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 5: Phong trào dân tộc dân chủ trong những năm 1918 - 1930 | https://vietjack.com/lich-su-9-kn/bai-5-phong-trao-dan-toc-dan-chu-trong-nhung-nam-1918-1930.jsp
+nguon: Wikipedia tiếng Việt: Bạch Thái Bưởi | https://vi.wikipedia.org/wiki/B%E1%BA%A1ch_Th%C3%A1i_B%C6%B0%E1%BB%9Fi
+luu: Bé Còi Tàu là nhân vật kể chuyện. Việc ông kinh doanh tàu thủy, chiếc ống tiền trên tàu và con tàu Bình Chuẩn là có thật.
+nhac: txkekntkeV
+tieng: 0 guom; 1 but; 2 bua; 3 song; 4 songbien; 5 ten; 6 reo; 7 bua; 8 songbien; 9 votay
+vai nho = Cậu Bưởi | be ao:#8a6a4a quan:#33302f toc:ngan
+vai buoi = Ông Bưởi | ao:#4a5a7a dai vien:#e8d9b0 mu:khan
+vai coi = Bé Còi Tàu | be ao:#e0567a quan:#33475c toc:ngan
+vai tay = Ông chủ tàu nước ngoài | ao:#e9e2d6 quan:#3a3a42 mu:rom mau:#e9e2d6 da:#f2cda8 rau
+vai khach = Bà khách đi tàu | nu ao:#7a4a5a quan:#26222a mu:khan
+
+== pho som
+@ nho 0 0.2 buon; khach 0.95 0 vui
++ xep-hang -1.8 -0.2; gio-ca 1.6 0.2
+* dan 4 0 -1.8 3.8
+Cậu bé họ Đỗ nhà nghèo, cha mất sớm, theo mẹ quẩy gánh hàng rong khắp Hà Đông. Có nhà họ Bạch thấy cậu sáng dạ thì nhận làm con nuôi, cho ăn học.
+nho> Mẹ nghỉ chân đi, để con rao hàng cho!
+? Hồi nhỏ, Bạch Thái Bưởi làm gì giúp mẹ? | Bán hàng rong | Lái tàu | Dạy học | Đánh trống | Vì được nhà họ Bạch nuôi nên ông mang họ Bạch.
+
+== phu
+@ buoi 0 0 vui viet
++ ban 0 0.8; sach -1.8 -0.2; may-chu 1.7 -0.4
+Lớn lên, ông làm thư ký, học tính toán, học cách người ta điều hành máy móc. Năm 1895, ông được sang Pháp dự một hội chợ, nhìn máy móc mà mê mẩn.
+buoi> Người ta làm được, sao mình cứ đứng nhìn?
+? Sang Pháp, điều gì khiến ông mê mẩn? | Máy móc và cách làm ăn | Kẹo | Tuyết | Bong bóng | Ông vừa làm vừa học, thấy gì hay là ghi nhớ.
+
+== duongrung
+@ buoi 0 0 quyet chi
++ dong-go 1.7 -0.4; bo-cui -1.8 0
+* ba-ba 5 0 -1.8 4
+Về nước, ông nhận cung cấp gỗ làm đường ray khi người Pháp xây cầu Long Biên và đường sắt. Ông lặn lội trong rừng, chọn từng cây gỗ tốt.
+buoi> Đã nhận lời thì phải giao đúng hẹn, đúng hàng!
+? Ông giữ chữ tín bằng cách nào? | Giao đúng hẹn, đúng hàng | Hứa rồi quên | Nói dối | Bỏ trốn | Chữ tín là vốn quý nhất của người làm ăn.
+
+== cang
+@ buoi -0.4 0 quyet; tay 0.7 0 vui chong
++ vali 1.7 0.3
+Năm 1909, ông thuê ba con tàu cũ, mở tuyến chở khách trên sông Bắc Kỳ. Các ông chủ tàu người Hoa, người Pháp cười khẩy: người An Nam thì biết gì về tàu!
+tay> Ba tháng nữa ông sẽ phải bán tàu thôi!
+? Lúc đầu ông Bưởi có mấy con tàu? | Ba con tàu thuê | Ba trăm tàu | Không có tàu | Một đội máy bay | Ông bắt đầu từ những con tàu cũ đi thuê.
+
+== cang am
+@ buoi 0 0 nghi; coi 0.95 0.3 lo
++ to-roi -1.6 0.2; bao-giay 1.7 0.2
+Các hãng lớn đua nhau hạ giá vé, còn tặng khách bánh kẹo, để ông Bưởi phải sập tiệm. Tàu ông vắng dần, tiền cạn dần. Ông nghĩ mãi không ngủ.
+coi> Ông ơi, hôm nay tàu mình có bốn khách thôi ạ.
+? Các hãng tàu lớn làm gì để hại ông? | Hạ giá vé | Tặng ông tàu | Dạy ông lái | Cho ông vay | Cạnh tranh gay gắt nhưng ông không bỏ cuộc.
+
+== song
+@ buoi -0.4 0 quyet gio; khach 0.6 0 vui; coi 1.4 0.3 vui
++ tau-thuy 1.9 -2 -30 0.8; hu-gao -1.6 0
+* dan 4 -0.6 -1.8 3
+Ông treo trên tàu một cái ống tiền, cho người lên diễn thuyết: người ta thì đi tàu ta. Ai thấy việc của ông là đúng thì bỏ vào ống một đồng.
+khach> Tôi đi tàu của người mình, lòng tôi vui!
+? Khẩu hiệu nào giúp ông Bưởi thắng? | Người ta đi tàu ta | Tàu ai cũng được | Đi bộ cho khỏe | Ở nhà cho lành | Người Việt đã ủng hộ người Việt.
+
+== cang vang
+@ buoi 0 0 cuoi; coi 0.95 0.3 cuoi reo; khach -0.95 0 vui
++ den-long -1.8 -0.5
+* dan-pho 4 0 -1.9 4
+Khách đông dần. Ít lâu sau, chính các hãng nước ngoài phải bán lại tàu cho ông. Lúc phát đạt nhất, ông có khoảng ba mươi con tàu, đặt tên Lạc Long, Hồng Bàng, Trưng Trắc.
+coi> Tàu Trưng Trắc cập bến! Tu tu!
+? Ông đặt tên tàu theo gì? | Tên các vị trong sử Việt | Tên các loài hoa | Tên các món ăn | Con số | Mỗi con tàu nhắc người đi về cội nguồn.
+
+== xuong
+@ buoi -0.4 0 vui chi; coi 0.7 0.3 ngac
++ dong-go 1.8 -0.5 0 0.8; no-than -1.8 -0.7 0 0.8
+* cong-nhan 4 0 -1.8 3.6
+Ông mở cả xưởng đóng tàu ở Hải Phòng. Năm 1919, những người thợ Việt Nam tự tay hạ thủy con tàu Bình Chuẩn, chạy từ Bắc vào tận Sài Gòn.
+buoi> Từ con ốc tới cánh buồm, thợ mình làm cả!
+? Con tàu lớn do thợ Việt đóng tên là gì? | Bình Chuẩn | Ti-ta-nic | Hi Vọng | Sao Mai | Tàu Bình Chuẩn dài hơn bốn mươi mét.
+
+== phosaigon
+@ buoi 0 0 vui vay; khach -0.95 0 cuoi
++ den-long -1.8 -0.5; hoa-sen 1.8 0.2
+* dan-pho 6 0 -1.8 4.4
+Tàu Bình Chuẩn cập bến Sài Gòn, đồng bào miền Nam tặng ông tấm biển đồng ghi: cho tàu Bình Chuẩn đầu tiên ở bến Sài Gòn. Bắc Nam vui như một nhà.
+khach> Tàu của người mình đó! Tự hào quá trời!
+? Đồng bào Sài Gòn tặng tàu Bình Chuẩn vật gì? | Tấm biển đồng | Một con cá | Một giỏ xoài | Một cây dừa | Con tàu nối tình cảm hai miền.
+
+== nhamay vang
+@ coi 0 0.2 vui dua
++ sach 1.8 -0.2; co-sao -1.9 -0.8
+* cong-nhan 5 0 -1.8 4.2
+Từ cậu bé hàng rong thành vua tàu thủy, Bạch Thái Bưởi cho thấy người Việt có chí thì làm được việc lớn. Ông còn lo sách vở cho học sinh nghèo.
+coi> Lớn lên em cũng đóng tàu, đặt tên là Âu Cơ!
+? Điều gì giúp Bạch Thái Bưởi thành công? | Có chí, chăm học, giữ chữ tín | May mắn nhặt được vàng | Bắt nạt người khác | Ngủ nhiều | Ông không nản lòng dù nhiều lần gặp khó.

@@ -1,0 +1,91 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-9-kn/bai-8-cach-mang-thang-tam-nam-1945.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 14: Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-14-cach-mang-thang-tam-nam-1945.jsp
+nguon: Wikipedia tiếng Việt: Cách mạng Tháng Tám | https://vi.wikipedia.org/wiki/C%C3%A1ch_m%E1%BA%A1ng_Th%C3%A1ng_T%C3%A1m
+luu: Bé Cốm, anh Hùng và chị Ngân là nhân vật kể chuyện. Cuộc mít tinh trước Nhà hát Lớn và việc chiếm Bắc Bộ phủ ngày 19 tháng 8 năm 1945 là có thật.
+nhac: bnVVVCVVVV
+hat: KcggzufbXCw | Mười chín tháng Tám | Đài Tiếng nói Việt Nam
+tieng: 0 xe; 1 but; 2 reo; 3 buoc; 4 trong; 5 buoc reo; 6 co; 7 votay; 8 reo; 9 trong
+vai com = Bé Cốm | be nu ao:#5aa56a quan:#33475c toc:bim
+vai hung = Anh Hùng | tre ao:#f1ece0 quan:#33475c toc:ngan
+vai ngan = Chị Ngân | nu tre ao:#c9677a quan:#26222a toc:bui
+vai linh = Lính bảo an | ao:#8a7a4a quan:#8a7a4a mu:coi mau:#8a7a4a
+vai me = Mẹ Cốm | nu ao:#6a4a3a quan:#33291f mu:non
+
+== pho chieu
+@ me -0.4 0 lo; com 0.6 0.3 ngac
++ cua-hang -2 -1.2 20 0.9; bao-giay 1.7 0.2
+* dan-pho 4 0 -1.8 3.8
+Giữa tháng 8 năm 1945, Hà Nội như nồi nước sắp sôi. Nhật đã thua trận, lính Nhật nằm im trong trại. Ai cũng thì thầm: sắp có chuyện lớn rồi.
+com> Mẹ ơi, sao hôm nay phố đông thế?
+? Vì sao lính Nhật nằm im trong trại? | Nhật đã thua trận | Trời nóng | Đang ngủ trưa | Bị ốm | Nhật đầu hàng Đồng minh giữa tháng 8 năm 1945.
+
+== nha dem
+@ ngan 0 0 quyet; hung 0.95 0 vui; com -1 0.3 vui
++ den-dau 0.2 0.9; co-sao -1.8 -0.8
+Đêm đêm, nhà chị Ngân đóng kín cửa. Chị và các bạn cắt vải đỏ, may ngôi sao vàng. Kim đâm vào tay cũng không ai kêu.
+ngan> Hết vải thì xé cả vỏ chăn, miễn là có cờ!
+? Chị Ngân và các bạn làm gì ban đêm? | May cờ đỏ sao vàng | Làm bánh | Đan lưới | Ngủ | Cả thành phố bí mật may cờ suốt đêm.
+
+== nhahat
+@ hung 0 0 quyet gio; ngan 0.95 0 cuoi reo
++ co-sao -1.9 -0.8; loa 1.9 -0.6
+* dan-co 8 0 -1.8 4.8
+Chiều 17 tháng 8, chính quyền bù nhìn tổ chức mít tinh ở Nhà hát Lớn. Bỗng cờ đỏ sao vàng thả xuống từ ban công. Cuộc mít tinh thành của Việt Minh!
+hung> Ủng hộ Việt Minh! Việt Nam độc lập!
+? Lá cờ nào thả xuống từ ban công Nhà hát Lớn? | Cờ đỏ sao vàng | Cờ trắng | Cờ Pháp | Cờ Nhật | Hàng vạn người reo vang, đi diễu hành khắp phố.
+
+== lang som
+@ me -0.4 0 vui; com 0.6 0.3 vui; hung 1.4 0 vui chi
++ giao -1.9 -0.4; co-sao 1.9 -0.8
+* dan-reo 6 0 -1.8 4.2
+Sáng 19 tháng 8, trời chưa tỏ, bà con ngoại thành đã nắm cơm, cầm giáo mác, gậy tre, kéo vào nội thành. Đường nào cũng nghìn nghịt người.
+me> Bám chặt tay mẹ nhé, hôm nay cả nhà mình đi làm cách mạng!
+? Người ngoại thành mang theo gì vào thành phố? | Cơm nắm, giáo mác, gậy tre | Diều giấy | Đàn bầu | Lưới cá | Vũ khí thô sơ mà khí thế thì ngút trời.
+
+== nhahat vang
+@ ngan 0 0 quyet chap; com 0.9 0.3 vui; hung -0.95 0 quyet
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 8 0 -1.8 4.8
+Gần trưa, trước Nhà hát Lớn, hàng chục vạn người đứng im phăng phắc mặc niệm những người đã hi sinh. Rồi bài Tiến quân ca vang lên như sấm.
+ngan> Anh chị ơi, hôm nay chúng em làm tiếp phần của các anh chị!
+? Trước khi khởi nghĩa, mọi người đã làm gì? | Mặc niệm người đã hi sinh | Ăn tiệc | Chụp ảnh | Đi bơi | Mặc niệm là đứng im để tưởng nhớ.
+
+== phu
+@ hung 0 0 quyet gio; linh 0.95 0 ngac; ngan -0.95 0 cuoi
++ co-sao -1.9 -0.8
+* dan 5 0 -1.8 3.8
+Cuộc mít tinh biến thành khởi nghĩa. Đoàn người leo qua hàng rào sắt, ùa vào Bắc Bộ phủ. Lính gác nhìn biển người, hạ súng xuống.
+hung> Anh em binh lính ơi, về với nhân dân đi!
+? Nơi đầu tiên người Hà Nội chiếm là đâu? | Bắc Bộ phủ | Hồ Gươm | Chùa Một Cột | Chợ Đồng Xuân | Bắc Bộ phủ là nơi làm việc của chính quyền cũ.
+
+== thanh chieu
+@ hung -0.4 0 quyet chong; linh 0.7 0 vui; com -1.4 0.3 vui
++ xe-tang 1.9 -1.6 -30 0.7; co-sao -1.9 -0.8
+* dan 5 -0.4 -1.8 3.4
+Ở trại Bảo an binh, xe tăng Nhật kéo tới. Người dân nắm tay nhau, không ai lùi. Ta vừa kiên quyết vừa khéo nói chuyện, cuối cùng xe tăng quay đầu.
+com> Xe tăng sợ mẹ con mình rồi mẹ ơi!
+? Khi xe tăng Nhật kéo tới, người dân làm gì? | Nắm tay nhau không lùi | Bỏ chạy hết | Đi ngủ | Trèo cây | Đông người, đồng lòng thì xe tăng cũng phải lùi.
+
+== pho vang
+@ com 0 0.2 cuoi reo; me 0.95 0 cuoi; ngan -0.95 0 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 7 0 -1.8 4.6
+Chiều tối, Hà Nội đã hoàn toàn về tay nhân dân. Nhà nào cũng treo cờ. Người không quen cũng ôm nhau cười, mời nhau bát nước chè xanh.
+me> Từ nay mình là dân một nước độc lập rồi!
+? Hà Nội giành được chính quyền ngày nào? | 19 tháng 8 năm 1945 | 20 tháng 11 năm 1982 | 1 tháng 6 năm 1950 | 8 tháng 3 năm 1910 | Đó là chiến thắng cổ vũ cả nước đứng lên.
+
+== phosaigon
+@ hung 0 0 cuoi vay
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 8 0 -1.8 4.8
+Tin Hà Nội thắng lợi bay đi: ngày 23 Huế khởi nghĩa, ngày 25 Sài Gòn vùng lên. Đến ngày 28 tháng 8, cả nước đã giành được chính quyền.
+hung> Bắc, Trung, Nam, đâu cũng rợp cờ đỏ sao vàng!
+? Sài Gòn giành chính quyền ngày nào? | 25 tháng 8 năm 1945 | 30 tháng 4 năm 1975 | 5 tháng 6 năm 1911 | 1 tháng 1 năm 1930 | Chỉ khoảng nửa tháng, cả nước đã đứng lên thành công.
+
+== quangtruong
+@ com 0 0.2 vui chap; me 0.95 0 vui
++ co-sao -1.9 -0.8; hoa-sen 1.8 0
+Ngày nay Hà Nội có quảng trường Cách mạng tháng Tám trước Nhà hát Lớn. Ngày 19 tháng 8 cũng là ngày truyền thống của các cô chú công an.
+com> Con kể cho cháu con nghe: bà ngày bé đã đi khởi nghĩa đó!
+? Quảng trường trước Nhà hát Lớn nay tên là gì? | Quảng trường Cách mạng tháng Tám | Quảng trường Mùa Xuân | Chợ Bến Thành | Phố Hàng Mã | Tên gọi nhắc ta nhớ ngày hội lớn của dân tộc.

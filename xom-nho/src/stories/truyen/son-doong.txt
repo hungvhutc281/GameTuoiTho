@@ -1,0 +1,84 @@
+loai: Khoa học
+nguon: Wikipedia tiếng Việt: Hang Sơn Đoòng | https://vi.wikipedia.org/wiki/Hang_S%C6%A1n_%C4%90o%C3%B2ng
+luu: Bé Rêu, chú Tí khuân vác và cô Lim nhà khoa học là nhân vật kể chuyện. Ông Hồ Khanh, năm phát hiện, đoàn hang động nước Anh và kích thước của hang là có thật.
+nhac: dlroteovtt
+tieng: 0 chimhot; 1 troi; 2 but; 3 buoc; 4 oa; 5 chimhot; 6 nuoc; 7 cuoi; 8 votay; 9 chimhot
+vai reu = Bé Rêu | be ao:#5aa03a quan:#33475c
+vai ti = Chú Tí khuân vác | ao:#6b7d56 quan:#33302f mu:beo
+vai lim = Cô Lim nhà khoa học | nu tre ao:#d8683a quan:#33475c mu:coi mau:#c8a83a
+vai anh = Bác thám hiểm người Anh | ao:#5a6a7a quan:#4a4a42 mu:coi mau:#e0863a da:#f2cda8
+vai noi = Bà nội | nu gia ao:#4a3a2a quan:#26222a mu:van
+
+== rung som
+@ noi 0 0 vui chi; reu 0.95 0.3 ngac
++ nha-la -1.9 -1.5 30 0.8; cay 1.9 -1
+Bé Rêu ở bên rừng Phong Nha, Quảng Bình. Bà kể trong rừng có những cái hang sâu tới nỗi ném hòn đá xuống, đếm mãi mới nghe tiếng vọng.
+reu> Trong hang có người khổng lồ ở không bà?
+? Bé Rêu sống gần khu rừng nào? | Phong Nha | Cúc Phương | U Minh | Cát Tiên | Phong Nha – Kẻ Bàng là Di sản thiên nhiên thế giới, nay thuộc tỉnh Quảng Trị.
+
+== rung mua
+@ ti 0 0 ngac chi; reu 0.95 0.3 ngac
++ da -1.8 -0.5 0 1.4; da 1.9 -1 0 1.5
+Khoảng năm 1991, ông Hồ Khanh, người trong vùng, đi rừng gặp mưa, nép vào một vách đá. Từ khe tối, gió lạnh phả ra, sương bay mù mịt, nước gầm như sấm.
+ti> Nghe đâu ông ấy sợ quá, không dám vào, rồi quên luôn lối!
+? Ông Hồ Khanh thấy gì ở cửa hang? | Gió lạnh, sương mù và tiếng nước gầm | Vàng bạc | Con rồng | Chiếc ô tô | Rừng rậm mênh mông, tìm lại một cửa hang khó như tìm kim.
+
+== lang
+@ anh 0 0 vui; ti 1 0 cuoi; reu -0.95 0.3 ngac
++ ba-lo -1.8 0.3; cuon-to 1.8 0.4
+* dan 3 0 -1.8 3
+Nhiều năm sau, một đoàn thám hiểm hang động từ nước Anh tới. Họ hỏi thăm cái hang có gió. Ông Hồ Khanh lại lội rừng, hết chuyến này tới chuyến khác.
+anh> Chúng tôi đợi được. Hang đã đợi mấy triệu năm rồi mà!
+? Đoàn thám hiểm tới từ nước nào? | Anh | Lào | Nhật Bản | Mê-xi-cô | Nhà thám hiểm nào cũng cần người địa phương dẫn đường.
+
+== rung
+@ ti 0 0 quyet keo; lim 1 0 vui; anh -1 0 vui
++ ba-lo 1.8 0.3; cay -1.9 -1.2; day-dua 1.6 0.7 0 0.7
+Và rồi ông tìm lại được! Tháng 4 năm 2009, cả đoàn buộc dây, đội đèn, lần xuống vách đá dựng đứng, tối đen như mực.
+lim> Bám chắc nhé! Tôi nghe tiếng sông ngay dưới chân!
+? Đoàn thám hiểm vào hang năm nào? | 2009 | 1945 | 1010 | 1975 | Hang có tên Sơn Đoòng, theo tên một vùng rừng ở đây.
+
+== hang
+@ anh 0 0 ngac; lim 1 0 ngac chi; ti -1 0 ngac
++ den-pin -1.5 0.5; da 1.9 -0.8 0 1.4
+Đèn pin rọi lên mà không thấy trần! Hang cao hơn hai trăm mét, rộng tới một trăm năm mươi mét, dài gần chín cây số. Một tòa nhà bốn mươi tầng đứng lọt!
+anh> Đây là hang động lớn nhất thế giới, các bạn ơi!
+? Hang Sơn Đoòng đặc biệt vì điều gì? | Lớn nhất thế giới | Nhỏ nhất thế giới | Toàn đường | Có tàu hỏa | Có chỗ cột nhũ đá cao tới bảy mươi mét.
+
+== rung vang
+@ lim 0 0 cuoi chi; reu 0.95 0.3 ngac
++ cay -1.9 -1; dan-chim 0.8 -2.2; khoi 1.9 -1.8 0 0.7
+Lạ nhất là hai chỗ trần hang sập, nắng rọi thẳng xuống. Hạt cây theo gió rơi vào, mọc thành cả một khu rừng ở trong lòng hang.
+reu> Rừng ở trong hang, hang ở trong núi, núi ở trong rừng!
+? Vì sao trong hang có cả rừng cây? | Vì trần sập, nắng rọi xuống được | Vì người trồng | Vì có đèn | Vì hang ở trên cao | Người ta gọi nơi ấy là "vườn A-đam".
+
+== hang
+@ lim 0 0 vui viet; anh 1 0 vui
++ da -1.8 -0.7; ho-nuoc 1.8 0.2
+Trong hang có sông ngầm, có mây, có những viên "ngọc trai" bằng đá do nước nhỏ giọt suốt hàng nghìn năm lăn tròn mà thành.
+lim> Nhìn bằng mắt thôi, đừng chạm tay nhé!
+? "Ngọc trai" trong hang được tạo thành từ gì? | Nước nhỏ giọt và đá vôi | Con trai biển | Thủy tinh | Kẹo | Chạm một cái có thể làm hỏng điều thiên nhiên làm nghìn năm.
+
+== lang vang
+@ ti 0 0 cuoi; reu 0.95 0.3 cuoi; noi -1 0 cuoi
++ ba-lo -1.8 0.3; ba-lo 1.7 0.4; noi 1.9 -0.4
+* thanh-nien-xung-phong 2 0 -1.8 2
+Trước kia chú Tí phải vào rừng đốn gỗ kiếm sống. Giờ chú khuân đồ, nấu cơm, dẫn đường cho khách thám hiểm, chẳng phải chặt cây nào nữa.
+ti> Giữ rừng mà có cơm ăn, sướng nhất trên đời!
+? Bây giờ chú Tí làm việc gì? | Dẫn đường, giúp khách thám hiểm | Chặt gỗ | Bẫy thú | Đốt rừng | Khi rừng nuôi được người thì người sẽ giữ rừng.
+
+== hoinghi
+@ lim 0 0 quyet; reu 0.95 0.3 quyet; ti -1 0 vui
++ cuon-to 1.8 0.3
+* dan-pho 4 0 -1.8 3.8
+Có người muốn làm cáp treo để đưa thật nhiều khách vào hang. Nhiều người lo: đông quá thì hang sẽ đau. Vì vậy mỗi năm chỉ khoảng một nghìn người được vào.
+reu> Hang cũng cần được ngủ yên chứ ạ!
+? Vì sao mỗi năm chỉ ít người được vào hang? | Để bảo vệ hang | Vì hang bé | Vì hết vé | Vì hang có cửa sắt | Đẹp mà mong manh thì càng phải nhẹ tay.
+
+== rung hoa
+@ reu 0 0.2 vui chi; ti 1 0 cuoi
++ den-pin -1.5 0.5; hoa-sen 1.6 0.4; cay -1.9 -1.2
+* hoc-tro 4 0 -1.8 3.8
+Người ta tin rằng trong rừng Phong Nha vẫn còn bao cái hang chưa ai đặt chân tới. Mỗi năm các nhà khoa học lại tìm thêm được vài hang mới.
+reu> Biết đâu cái tiếp theo mang tên "hang Bé Rêu"!
+? Bé học được gì từ chuyện tìm hang? | Tò mò, kiên trì và giữ gìn thiên nhiên | Đi một mình vào rừng | Bẻ nhũ đá | Bỏ cuộc sớm | Khám phá phải an toàn: luôn đi cùng người lớn nhé!

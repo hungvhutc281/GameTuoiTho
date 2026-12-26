@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 7: Vương quốc Chăm-pa | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-7-vuong-quoc-cham-pa.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 7, Bài 18: Vương quốc Chăm-pa và vùng đất Nam Bộ từ đầu thế kỉ X đến đầu thế kỉ XVI | https://vietjack.com/lich-su-7-kn/bai-18-vuong-quoc-cham-pa-va-vung-dat-nam-bo-tu-dau-the-ki-x.jsp
+nguon: Wikipedia tiếng Việt: Thánh địa Mỹ Sơn | https://vi.wikipedia.org/wiki/Th%C3%A1nh_%C4%91%E1%BB%8Ba_M%E1%BB%B9_S%C6%A1n
+luu: Hai ông cháu người thợ là nhân vật kể chuyện. Các ngôi tháp, tượng và năm UNESCO công nhận là có thật.
+nhac: DntndDobto
+tieng: 0 songbien; 2 bua; 3 bua bua; 5 trong reo; 6 trong
+vai kra = Bé Rin | be ao:#d9713a quan:#e9dcc0 toc:ngan da:#b97a4e
+vai ong = Ông thợ cả | gia ao:#e9dcc0 quan:#a8432e raubac mu:khan da:#b97a4e
+vai vua = Vua Chăm-pa | dai ao:#e8b84a vien:#a8432e mu:vua rau da:#b97a4e
+vai mua = Cô vũ nữ | tre nu dai ao:#c23a6a vien:#e8c24a mu:hoa da:#c98e62
+vai co = Cô hướng dẫn | nu dai ao:#5aa5a0 vien:#fff2d0 toc:xoa
+
+== bien som
+@ ong -0.5 0 vui chi; kra 0.5 0.3 vui
++ thuyen-buom 1.9 -1.2 -20 1; gio-ca -1.8 -0.2
+Dọc dải đất miền Trung ngày xưa có vương quốc Chăm-pa. Người Chăm giỏi đi biển, giỏi trồng lúa, dệt vải và đặc biệt giỏi xây tháp gạch.
+kra> Ông ơi, hôm nay mình đi vào núi thật ạ?
+ong> Ừ, vào thung lũng thiêng, nơi các vị vua dựng đền tháp.
+? Người Chăm nổi tiếng giỏi việc gì? | Xây tháp gạch | Làm bánh chưng | Nặn tuyết | Đúc xe lửa | Tháp Chăm bằng gạch vẫn đứng vững hàng trăm năm.
+
+== nui
+@ ong -0.5 0 vui; kra 0.5 0.3 ngac chi
++ voi 2 -1 -40 0.9
+Thung lũng Mỹ Sơn nằm giữa núi bao quanh, có con suối chảy qua. Cuối thế kỉ bốn, một vị vua Chăm đã dựng đền thờ đầu tiên bằng gỗ ở đây.
+kra> Núi đứng vòng quanh như đang ôm lấy mình!
+? Ngôi đền đầu tiên ở Mỹ Sơn làm bằng gì? | Gỗ | Sắt | Thủy tinh | Đá quý | Đền gỗ về sau bị cháy, người Chăm dựng lại bằng gạch.
+
+== thapcham
+@ ong -0.5 0 vui nghi; kra 0.6 0.3 vui cui
++ gach -1.8 -0.2; gach 1.8 -0.2
+Đền gỗ bị cháy, đời sau quyết dựng bằng gạch cho bền. Ông thợ cả chọn từng viên, mài cho thật khít rồi mới xếp lên.
+kra> Sao ông mài lâu thế ạ?
+ong> Viên gạch khít thì tháp mới đứng được nghìn năm, cháu ạ.
+? Vì sao người Chăm xây lại đền bằng gạch? | Đền gỗ bị cháy | Hết cây trong rừng | Vua thích màu đỏ | Gạch ăn được | Gạch bền hơn gỗ, không sợ lửa.
+
+== thapcham chieu
+@ kra -0.3 0.3 ngac; ong 0.7 0 vui
++ gach 1.9 -0.2; tuong-dat -1.9 -0.6 0 0.9
+Tháp cao dần, gạch xếp sát nhau tới mức gần như không thấy mạch vữa. Đến nay các nhà khoa học vẫn còn tìm hiểu xem người Chăm đã gắn gạch bằng cách nào.
+kra> Bí mật này ông có kể cho cháu không?
+ong> Phải làm thợ giỏi đã, rồi ông mới kể!
+? Điều gì ở tháp Chăm vẫn làm các nhà khoa học tò mò? | Cách gắn gạch rất khít | Màu của mây | Tiếng chim | Mùi hoa | Kĩ thuật xây tháp Chăm rất tài tình.
+
+== thapcham sang gan
+@ kra -0.4 0.2 vui cui; ong 0.6 0 vui viet
++ tuong-dat 1.8 -0.4
+Xây xong, thợ khắc thẳng lên tường gạch những hình hoa lá, vũ nữ, chim thần. Chỉ một nhát đục lệch là hỏng, nên ai cũng nín thở.
+ong> Tay chắc, lòng yên, hoa sẽ nở trên gạch.
+? Người thợ khắc hình lên đâu? | Thẳng lên tường gạch | Lên lá chuối | Lên cát biển | Lên vải | Hình khắc trên gạch vẫn còn sắc nét đến nay.
+
+== thapcham vang
+@ vua 0 0 vui chap; mua -1 0 cuoi reo; kra 1 0.3 ngac
++ lua 0 -1.2 0 0.7; trong 2 -0.4
+* dan-reo 6 0 -1.7 4.4
+Ngày lễ, vua Chăm mặc áo rực rỡ, làm lễ cầu mưa thuận gió hòa. Trống nổi lên, các vũ nữ múa uyển chuyển như những bức tượng đá biết cử động.
+vua> Cầu cho đồng xanh tốt, thuyền về đầy cá!
+? Vua Chăm làm lễ cầu điều gì? | Mưa thuận gió hòa | Có tuyết rơi | Được ngủ nhiều | Có tàu hỏa | Người Chăm theo đạo Hin-đu và đạo Phật.
+
+== lang
+@ mua -0.6 0 vui; kra 0.4 0.3 vui; ong 1.3 0 vui
++ gieng 2 -0.8; lau -2 -0.8
+Người Chăm còn trồng giống lúa ngắn ngày chịu hạn, đào những giếng nước trong vắt sát bờ biển, dệt thổ cẩm nhiều màu. Nhiều thứ hay ấy về sau cả nước cùng học.
+mua> Tấm vải này em dệt suốt một mùa trăng đó!
+? Người Chăm có giống lúa thế nào? | Ngắn ngày, chịu hạn | Mọc trên cây dừa | Màu xanh biển | Nấu không chín | Lúa Chăm chín nhanh, chịu được khô hạn.
+
+== rung am
+@ co 0 0 buon nghi
++ banyan 1.8 -1 0 1; gach -1.7 -0.3; cay -2 -1
+Rồi năm tháng qua đi, thung lũng vắng người, cây rừng phủ kín tháp. Đến thời chiến tranh, bom đạn làm nhiều ngôi tháp đổ vỡ. Tháp lớn nhất cũng sập mất.
+co> Mỗi viên gạch vỡ là một trang sách bị rách.
+? Vì sao nhiều ngôi tháp ở Mỹ Sơn bị đổ? | Vì bom đạn chiến tranh | Vì trẻ con đẩy | Vì gió nhẹ | Vì voi ngồi lên | Chiến tranh đã phá hỏng nhiều di sản quý.
+
+== thapcham som
+@ co -0.5 0 vui chi; ong 0.7 0 vui cui
++ thang -1.7 -0.6; gach 1.8 -0.3
+Đất nước hòa bình, các nhà khoa học Việt Nam và bạn bè quốc tế cùng về đây, nhặt từng viên gạch, sửa từng bức tường. Năm 1999, UNESCO công nhận Mỹ Sơn là Di sản Văn hóa Thế giới.
+co> Chúng ta sửa thật chậm, để người xưa không giận.
+? Mỹ Sơn được UNESCO công nhận năm nào? | Năm 1999 | Năm 1945 | Năm 1010 | Năm 2020 | Cùng năm 1999, phố cổ Hội An cũng được công nhận.
+
+== thapcham trua
+@ kra -0.4 0.3 cuoi reo; co 0.6 0 cuoi vay
++ co 1.9 -0.7
+Hôm nay, giữa thung lũng xanh, tháp gạch đỏ vẫn đứng đó. Điệu múa Chăm vẫn múa trước sân tháp. Chăm-pa là một phần quý giá của lịch sử Việt Nam.
+kra> Cháu hứa không vẽ bậy lên tháp đâu ạ!
+? Khi thăm di tích, bé nên làm gì? | Giữ gìn, không vẽ bậy | Khắc tên lên gạch | Lấy gạch về nhà | Trèo lên nóc tháp | Giữ di tích để các bạn đời sau còn được xem.

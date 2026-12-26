@@ -1,0 +1,91 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Đường dây 500 kV Bắc - Nam | https://vi.wikipedia.org/wiki/%C4%90%C6%B0%E1%BB%9Dng_d%C3%A2y_500_kV_B%E1%BA%AFc_-_Nam
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
+luu: Cô kĩ sư Điện, anh Sơn thợ kéo dây và bé Nhím là nhân vật kể chuyện. Chiều dài 1487 cây số, 3437 cột, Thủ tướng Võ Văn Kiệt và ngày đóng điện 27 tháng 5 năm 1994 là có thật.
+nhac: bnhxvhvkkt
+tieng: 0 cuoi; 1 but; 2 trong; 3 buoc; 4 cong; 5 cat; 6 bua; 7 votay; 8 reo; 9 chimhot
+vai dien = Cô kĩ sư Điện | nu tre ao:#5a7a9a quan:#33302f mu:coi mau:#c8a83a
+vai son = Anh Sơn thợ kéo dây | tre ao:#4a6a8a quan:#33302f mu:coi mau:#e0863a
+vai nhim = Bé Nhím | be ao:#e0b03a quan:#33475c
+vai ba = Bà ngoại | nu gia ao:#4a3a5a quan:#26222a mu:van
+vai gia = Già Y Blum | gia raubac dat ao:#26222a quan:#2b2530 khan:#7a2f2a mu:khan
+
+== phosaigon dem
+@ nhim 0 0.2 buon; ba 1 0 lo
++ den-dau -1.6 0.4; quat-gio 1.8 -0.2 0 0.7
+* dan-pho 3 0 -1.8 3
+Đầu những năm 1990, Sài Gòn cứ vài hôm lại mất điện. Quạt ngừng quay, máy ngừng chạy. Nhím học bài bên ngọn đèn dầu, mồ hôi ướt áo.
+nhim> Bà ơi, bao giờ mới có điện lại hả bà?
+? Vì sao Nhím phải học bên đèn dầu? | Vì miền Nam thiếu điện | Vì Nhím thích | Vì đèn đẹp | Vì trời sáng | Trong khi đó, miền Bắc có Thủy điện Hòa Bình lại dư điện.
+
+== phu
+@ dien 0 0 quyet chi; son 1 0 ngac
++ ban 0 0.8; cuon-to -1.7 0.3; den-dien 1.8 0
+Thủ tướng Võ Văn Kiệt nêu một ý táo bạo: kéo một đường dây thật dài, đưa điện từ Hòa Bình vào tới Sài Gòn, làm xong trong hai năm!
+son> Hai năm? Nước khác làm gần chục năm đấy chị!
+dien> Thì mình làm nhanh gấp mấy lần!
+? Đường dây đưa điện từ đâu vào Nam? | Từ Hòa Bình | Từ Cà Mau | Từ Phú Quốc | Từ Côn Đảo | Nhiều chuyên gia nước ngoài khi ấy cho là không thể.
+
+== nui som
+@ dien 0 0 quyet reo; son 1 0 quyet reo
++ cot-dien 1.9 -1.4; cuoc-xeng -1.7 0.3; co-sao -1.9 -0.9
+* cong-nhan 5 0 -1.8 4.2
+Ngày 5 tháng 4 năm 1992, lệnh khởi công vang lên. Bốn cung đường cùng làm một lúc: Bắc, Trung, Tây Nguyên, Nam. Rừng núi rộn tiếng người.
+dien> Ba nghìn bốn trăm ba mươi bảy cây cột đang chờ mình!
+? Đường dây có bao nhiêu cột? | 3437 cột | 34 cột | 100 cột | 10 cột | Nối lại dài 1487 cây số.
+
+== rung
+@ son 0 0 quyet om; dien 1 0 quyet keo
++ dong-go -1.8 0.2 0 0.8; ba-lo 1.8 0.3
+* dan-cong 5 0 -1.8 4.2
+Qua Trường Sơn, không có đường cho xe tải. Người ta tháo cột thép ra từng thanh, khiêng, vác, gùi lên núi như thời đi dân công.
+son> Ông nội tớ vác đạn qua đây, giờ tớ vác điện!
+? Lên núi cao, cột điện được chuyển bằng cách nào? | Tháo ra, khiêng vác từng thanh | Bay bằng diều | Lăn xuống | Kéo bằng thuyền | Đường dây đi qua nhiều đoạn của đường Trường Sơn năm xưa.
+
+== taynguyen
+@ gia 0 0 vui chi; son 1 0 cuoi
++ cong-chieng -1.8 -0.7; voi 1.9 -1.4 -30 0.8
+* tay-nguyen 4 0 -1.8 3.8
+Ở Tây Nguyên, bà con dẫn đường, cho mượn voi kéo dây qua suối. Có cây cổ thụ của làng, già làng đứng ra xin phép thần rừng cho hạ xuống.
+gia> Cho con đường của ánh sáng đi qua, thần rừng sẽ ưng!
+? Bà con Tây Nguyên giúp kéo dây bằng con gì? | Voi | Mèo | Vịt | Thỏ | Có dân giúp, việc khó mấy cũng xong.
+
+== dinhnui am
+@ son 0 0 quyet keo; dien 1 0 lo
++ cot-dien -1.9 -1.3; khoi 1.9 -2
+* cong-nhan 3 0 -1.8 3
+Đèo cao gió hú, anh Sơn ngồi trên dây cách mặt đất mấy chục mét, vắt vẻo như chim. Có những người thợ đã ngã xuống trên tuyến đường này.
+dien> Sơn ơi, móc dây an toàn vào!
+? Người thợ trên cao phải nhớ điều gì? | Móc dây an toàn | Hát thật to | Nhắm mắt | Chạy nhanh | An toàn luôn là điều đầu tiên.
+
+== doi vang
+@ son 0 0 cuoi; dien 1 0 cuoi
++ cot-dien -1.9 -1.4; cot-dien 1.9 -1.9 0 0.8; noi 1.6 0.4
+* cong-nhan 4 0 -1.8 3.8
+Bữa cơm công trường có mắm, có măng rừng. Đêm nằm võng nghe dây điện hát u u trong gió. Từng khoảng cột nối dài về phương Nam.
+son> Còn ba khoảng cột nữa là chạm tay tổ bạn rồi!
+? Các tổ thợ cùng làm từ nhiều phía để làm gì? | Để nối nhau cho nhanh | Để thi hát | Để đi lạc | Để nghỉ ngơi | Chia việc hợp lí thì việc lớn cũng xong sớm.
+
+== hoinghi dem
+@ dien 0 0 lo; son 1 0 lo
++ den-dien -1.8 0.2; dong-ho 1.8 -0.4; may-tinh 0.3 0.8 0 0.8
+* cong-nhan 4 0 -1.8 3.8
+Tối 27 tháng 5 năm 1994, mọi người nín thở quanh bàn điều khiển. Mười chín giờ sáu phút, Thủ tướng ra lệnh đóng điện.
+dien> Dòng điện đang chạy... Đã tới... Thành công rồi!
+? Đường dây được đóng điện ngày nào? | 27 tháng 5 năm 1994 | 2 tháng 9 năm 1945 | 10 tháng 10 năm 1954 | 1 tháng 1 năm 1980 | Chỉ sau hơn hai năm thi công.
+
+== phosaigon dem hoa
+@ nhim 0 0.2 cuoi reo; ba 1 0 khoc
++ den-dien -1.8 0.2; den-dien 1.8 0; phao-sang 0.8 -2.6
+* dan-pho 5 0 -1.8 4.2
+Sài Gòn bừng sáng! Quạt quay, máy chạy, ti vi reo. Trẻ con ùa ra ngõ hét vang. Người ta ôm nhau như đêm giao thừa.
+nhim> Điện miền Bắc vô tới nhà mình rồi bà ơi!
+? Bé Nhím vui vì điều gì? | Có điện từ miền Bắc vào | Được nghỉ học | Có bánh | Trời mưa | Điện của sông Đà thắp sáng những con hẻm Sài Gòn.
+
+== doi hoa
+@ nhim 0 0.2 vui chi; son 1 0 vui
++ cot-dien 1.9 -1.5; hoa-sen -1.6 0.4
+* hoc-tro 4 0 -1.8 3.8
+Ngày nay đường dây ấy đã có thêm nhiều "người em" chạy song song. Nhìn những hàng cột vươn qua núi, ai cũng nhớ những đôi vai năm nào.
+nhim> Hóa ra trong bóng đèn cũng có tình Bắc Nam!
+? Đường dây 500 kV nối những miền nào? | Bắc, Trung, Nam | Chỉ Hà Nội | Việt Nam và Pháp | Biển và trời | Việc tưởng không thể, cùng nhau thì thành có thể.

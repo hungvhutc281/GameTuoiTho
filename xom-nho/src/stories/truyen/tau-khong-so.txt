@@ -1,0 +1,89 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 16: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965 | https://vietjack.com/lich-su-9-kn/bai-16-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 3: Biển, đảo Việt Nam | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-3-bien-dao-viet-nam.jsp
+nguon: Wikipedia tiếng Việt: Đường Hồ Chí Minh trên biển | https://vi.wikipedia.org/wiki/%C4%90%C6%B0%E1%BB%9Dng_H%E1%BB%93_Ch%C3%AD_Minh_tr%C3%AAn_bi%E1%BB%83n
+luu: Cậu thủy thủ Hải và bé Đước là nhân vật kể chuyện. Tàu Phương Đông 1, thuyền trưởng Lê Văn Một, chính trị viên Bông Văn Dĩa và bến Vàm Lũng là có thật; lời nói được viết lại.
+nhac: nxllhvkbDD
+tieng: 0 songbien; 1 but; 2 songbien; 3 troi; 4 sam; 5 cheo; 6 votay; 7 no; 8 songbien; 9 reo
+vai mot = Thuyền trưởng Lê Văn Một | ao:#26222a quan:#26222a khan:#8a8a8a mu:khan rau
+vai dia = Chính trị viên Bông Văn Dĩa | ao:#5a4a3a quan:#26222a toc:ngan
+vai hai = Thủy thủ Hải | tre ao:#4a6a8a quan:#26222a
+vai duoc = Bé Đước | be ao:#e0803a quan:#33302f
+vai ma = Má Sáu | nu gia ao:#4a3a5a quan:#26222a mu:van
+
+== cang dem
+@ hai 0 0 ngac chi; mot 0.95 0 binh
++ tau-khong-so -1.7 -1.8 40 0.8; den-pin 0.5 0.8
+* hai-quan 3 0.4 -1.8 3
+Trên bến Đồ Sơn có con tàu gỗ lạ lắm. Không tên, không số, trông y hệt tàu đánh cá. Hỏi ai trên tàu cũng chỉ cười, không nói.
+hai> Chú ơi, tàu này quên sơn số ạ?
+mot> Không quên đâu. Tàu của mình không có số!
+? Con tàu ở bến Đồ Sơn có gì lạ? | Không có số hiệu | Có cánh | Màu hồng | Làm bằng giấy | Vì thế người ta gọi là "đoàn tàu không số".
+
+== phu dem
+@ dia 0 0 quyet chi; mot 0.95 0 nghi
++ ban 0 0.8; cuon-to -1.7 0.2; den-dau 0.4 0.9
+Miền Nam đang cần súng đạn mà đường bộ thì xa và khó. Trên bộ có Đường Trường Sơn rồi, sao không mở thêm một con đường giữa biển?
+dia> Tôi đi thử rồi. Biển rộng thế, giặc canh sao cho xuể!
+? Con đường mới được mở ở đâu? | Trên biển | Trên mây | Dưới lòng đất | Trong rừng | Người ta gọi đó là đường Hồ Chí Minh trên biển.
+
+== cang dem
+@ mot 0 0 quyet; dia 0.95 0 quyet; hai -0.95 0 quyet
++ hom-dan 1.7 0.3; hom-dan -1.8 0.3; tau-khong-so 1.7 -1.8 -40 0.8
+* hai-quan 4 0 -1.8 3.4
+Một đêm tháng 10 năm 1962, tàu Phương Đông 1 rời bến. Hơn ba mươi tấn vũ khí nằm dưới khoang, bên trên phủ đầy lưới và cá.
+mot> Nếu không về, anh em mình sẽ thành sóng biển. Đi thôi!
+? Vũ khí được giấu ở đâu? | Dưới khoang, phủ lưới và cá | Trên cột buồm | Trong túi áo | Trên bờ | Mọi người hiểu chuyến đi rất nguy hiểm mà vẫn xung phong.
+
+== thuyen
+@ hai -0.4 0 ngac chi y:0.32; mot 0.6 0 binh y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05; canh-quat-bay 0 -2.6 90 0.5
+Máy bay lạ sà xuống dòm ngó. Các chú vội cởi trần kéo lưới, phơi cá, vẫy tay như dân chài thật. Nó lượn mấy vòng rồi bỏ đi.
+mot> Cười tươi vào! Dân chài thì có gì mà sợ!
+? Các chú làm gì khi máy bay tới? | Giả làm dân đánh cá | Bơi đi trốn | Bắn pháo hoa | Đi ngủ | Bình tĩnh và mưu trí là vũ khí lợi hại.
+
+== thuyen am
+@ mot -0.4 0 quyet y:0.32; hai 0.6 0 lo y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05
+Rồi gió mùa nổi lên. Sóng cao hơn mái nhà, con tàu gỗ bé như vỏ trấu. Ai cũng say sóng mà không ai rời vị trí.
+mot> Giữ chặt tay lái! Sóng này qua rồi là tới Nam!
+? Con tàu gặp điều gì trên đường đi? | Sóng to gió lớn | Tuyết rơi | Núi lửa | Tắc đường | Con tàu chỉ bằng gỗ mà vượt cả nghìn hải lí.
+
+== ben som
+@ mot 0 0 cuoi; ma 0.95 0 khoc; duoc -0.95 0.3 cuoi reo
++ cay -1.9 -1; tau-khong-so 1.7 -1.8 -40 0.7
+* ba-ba 4 0 -1.8 3.6
+Sau nhiều ngày đêm, tàu lách vào cửa Vàm Lũng giữa rừng đước Cà Mau. Bà con đứng chờ, người cười, người khóc, ôm lấy các chú.
+ma> Trời ơi, người ngoài Bắc vô thiệt rồi bà con ơi!
+? Tàu Phương Đông 1 cập bến ở vùng nào? | Cà Mau | Hạ Long | Huế | Hà Nội | Cà Mau là mảnh đất tận cùng phía Nam Tổ quốc.
+
+== rung
+@ duoc 0 0.2 cuoi gio; hai 0.95 0 cuoi; ma -0.95 0 vui
++ hom-dan 1.8 0; hom-dan -1.8 0.2; tau-khong-so -1.7 -1.9 40 0.6
+* giai-phong 5 0 -1.8 4
+Bà con chặt lá đước phủ kín con tàu, từ trên trời nhìn xuống chỉ thấy rừng xanh. Súng đạn chuyền tay nhau vào sâu trong căn cứ.
+duoc> Tàu biến thành cái cây rồi! Tụi giặc có tìm tới Tết!
+? Bà con giấu con tàu bằng cách nào? | Phủ lá đước lên tàu | Sơn vàng | Đốt đi | Chôn xuống đất | Không có dân che chở thì không con tàu nào tới bến.
+
+== bien am
+@ hai 0 0 buon; mot 0.95 0 buon
++ hoa-sen -1.5 0.4; hoa-sen 1.7 0.4
+Không phải chuyến nào cũng trót lọt. Gặp tàu giặc vây chặt, có những thủy thủ đã cho nổ tàu của mình để giữ bí mật con đường.
+mot> Các anh ở lại với biển, để những chuyến sau được đi.
+? Vì sao có con tàu phải tự nổ? | Để giữ bí mật con đường | Vì hết cá | Vì tàu cũ | Vì trời nóng | Hơn một trăm chiến sĩ đã nằm lại giữa biển khơi.
+
+== bien vang
+@ dia 0 0 vui; hai 0.95 0 quyet reo
++ co-sao -1.9 -0.8; hai-dang 1.9 -1.2
+* hai-quan 5 0 -1.8 4.2
+Suốt mười bốn năm, những con tàu không số vẫn đi. Nhiều chuyến phải vòng thật xa, nhìn sao mà tìm đường, rồi bất ngờ rẽ vào bờ.
+hai> Hết mây, sao Bắc Đẩu kia rồi! Giữ lái cho thẳng!
+? Đi biển ban đêm, thủy thủ nhìn gì để tìm hướng? | Các ngôi sao | Con cá | Hòn đá | Đồng hồ cát | Biển đêm có cả một tấm bản đồ bằng sao trên đầu.
+
+== bien hoa
+@ duoc 0 0.2 vui chi
++ bia -1.8 -0.7; tau-khong-so 1.7 -1.8 -40 0.7; co-sao -1.4 -1.4
+* hoc-tro 5 0 -1.8 4.2
+Ở Vàm Lũng, Đồ Sơn, ngày nay có bia ghi công những con tàu ấy. Tàu không tên, nhưng Tổ quốc ghi tên từng người đi trên tàu.
+duoc> Tàu không số, mà em nhớ hoài luôn!
+? Ta nhớ ơn ai qua câu chuyện này? | Các chiến sĩ đoàn tàu không số | Cướp biển | Người bán cá | Nhà buôn | Ngày 23 tháng 10 là ngày truyền thống của đoàn tàu.

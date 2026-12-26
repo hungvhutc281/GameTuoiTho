@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 6: Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam | https://vietjack.com/lich-su-9-kn/bai-6-hoat-dong-cua-nguyen-ai-quoc-va-su-thanh-lap-dang.jsp
+nguon: Wikipedia tiếng Việt: Hội Việt Nam Cách mạng Thanh niên | https://vi.wikipedia.org/wiki/Vi%E1%BB%87t_Nam_Thanh_ni%C3%AAn_C%C3%A1ch_m%E1%BA%A1ng_%C4%90%E1%BB%93ng_ch%C3%AD_H%E1%BB%99i
+luu: Hai học viên Tư và Lành là nhân vật kể chuyện. Lớp học ở Quảng Châu, báo Thanh niên, sách Đường Kách mệnh và người anh hùng Phạm Hồng Thái là có thật; lời thoại được viết lại cho dễ hiểu.
+nhac: nCVboVVbxV
+hat: Gf3ILbXVrEI | Lên đàng | Đài Tiếng nói Việt Nam
+tieng: 0 buoc; 1 no; 2 buoc; 3 but; 4 votay; 5 but; 6 votay; 7 buoc; 8 cheo; 9 trong
+vai vuong = Thầy Vương | ao:#8a8272 quan:#4a4a42 toc:ngan
+vai tu = Anh Tư | tre ao:#5a7a8a quan:#33302f toc:ngan
+vai lanh = Chị Lành | nu tre ao:#c9677a quan:#26222a toc:bui
+vai thai = Phạm Hồng Thái | tre ao:#4a5a7a quan:#33302f toc:ngan
+vai ba = Bà bán cháo | gia nu ao:#6a5a4a quan:#33302f toc:bui
+
+== pho
+@ tu -0.4 0 lo; lanh 0.6 0 ngac
++ vali -1.2 0.3; vali 1.2 0.3; cua-hang 2 -1.2 -20 0.9
+* dan 4 0 -1.8 3.8
+Những năm 1920, thành phố Quảng Châu bên Trung Quốc là nơi nhiều người Việt yêu nước tìm đến. Họ trốn đi trong đêm, vượt núi, vượt rừng qua biên giới.
+lanh> Người ta nói tới đây sẽ gặp một ông thầy rất đặc biệt.
+? Những người trẻ yêu nước tìm đến thành phố nào? | Quảng Châu | Pa-ri | Đà Lạt | Luân Đôn | Quảng Châu ở miền nam Trung Quốc, gần Việt Nam.
+
+== photay dem
+@ thai 0 0 quyet
++ den-dien -1.8 -0.4; khoi 1.8 -1.2
+Trước đó, tháng 6 năm 1924, chàng trai Phạm Hồng Thái ném tạc đạn vào bữa tiệc của viên toàn quyền Đông Dương để cảnh cáo kẻ cướp nước, rồi nhảy xuống sông Châu Giang hi sinh.
+thai> Vì Tổ quốc, tôi không tiếc thân mình!
+? Phạm Hồng Thái hi sinh ở dòng sông nào? | Châu Giang | Sông Hồng | Sông Hương | Sông Cửu Long | Tiếng tạc đạn ấy như chim én báo hiệu mùa xuân.
+
+== nha
+@ vuong 0 0 vui dua; tu -0.95 0 ngac; lanh 1 0 vui
++ ban 0 0.9; sach 1.9 -0.3
+Cuối năm ấy có một người mảnh khảnh, trán cao, mắt rất sáng tới Quảng Châu, xưng là Lý Thụy. Học viên gọi là đồng chí Vương. Đó chính là Nguyễn Ái Quốc.
+vuong> Các bạn đi đường xa đói rồi, ăn bát cháo đã, rồi mình nói chuyện.
+? Ở Quảng Châu, Nguyễn Ái Quốc lấy tên gì? | Lý Thụy | Văn Ba | Thầu Chín | Già Thu | Người phải đổi tên nhiều lần để tránh mật thám.
+
+== phu vang
+@ vuong 0 0 quyet gio; tu -0.95 0 quyet gio; lanh 1 0 quyet gio
++ co -1.9 -0.8; ban 0 0.9
+Tháng 6 năm 1925, Người lập Hội Việt Nam Cách mạng Thanh niên, tập hợp những người trẻ dám nghĩ, dám làm. Ít lâu sau, tờ báo Thanh niên ra số đầu tiên.
+tu> Em xin hứa đi đến cùng!
+? Hội được lập năm 1925 tên là gì? | Hội Việt Nam Cách mạng Thanh niên | Hội Chọi trâu | Hội Lim | Hội Khai bút | Ngày 21 tháng 6, ngày báo Thanh niên ra đời, nay là Ngày Báo chí cách mạng.
+
+== lop
+@ vuong -0.5 0 vui chi; tu 0.5 0.1 vui viet; lanh 1.3 0.1 vui viet
++ bang -1.9 -0.9 20 0.9
+* hoc-tro 4 0 -1.5 3.8
+Lớp học ở trên căn gác nhỏ, hơn chục người một khóa. Thầy Vương giảng rất dễ hiểu: muốn đổ một bức tường thì một người đẩy không nổi, cả nghìn người đẩy thì nó phải đổ.
+vuong> Cách mạng là việc chung của cả dân chúng, không phải của một hai người.
+? Thầy Vương ví việc cứu nước với gì? | Nhiều người cùng đẩy bức tường | Một người chạy đua | Đi câu | Thổi kèn | Đoàn kết là sức mạnh lớn nhất.
+
+== lop chieu
+@ vuong 0 0 vui dua; lanh 0.95 0.1 vui viet; tu -1 0.1 nghi viet
++ sach 1.9 -0.3; ban 0 0.9
+Thầy dạy học viên tập nói trước đám đông: người giả làm nông dân, người giả làm thợ, hỏi thật khó để bạn trả lời. Thầy sửa từng chữ, từng cử chỉ.
+lanh> Bác nông dân ơi, vì sao mình làm nhiều mà vẫn đói?
+? Học viên luyện tập bằng cách nào? | Đóng vai để tập nói chuyện với dân | Nhảy dây | Chỉ chép phạt | Ngồi im | Nói sao cho người dân hiểu là điều khó nhất.
+
+== nha
+@ vuong 0 0 vui dua; ba 0.95 0 vui
++ noi 1.8 -0.3; bao-gao -1.8 0 0 0.8
+Bữa ăn có khi chỉ là bát cháo trắng, thầy nhường phần cho trò. Áo thầy vá, giày thầy mòn, mà ai ốm là thầy thức canh suốt đêm.
+ba> Ông thầy này, thương trò hơn cả thương mình!
+? Thầy Vương đối với học viên thế nào? | Thương yêu, nhường nhịn | La mắng | Không quan tâm | Bắt nộp tiền | Thầy dạy bằng lời nói và cả bằng cách sống.
+
+== xuong
+@ vuong -0.4 0 vui; tu 0.7 0 vui dua
++ may-in 1.8 -0.8; sach -1.7 0.1; sach 1.3 0.4
+Năm 1927, những bài giảng được in thành sách Đường Kách mệnh. Sách bé bằng bàn tay, dễ giấu, bìa ngoài có khi ghi tên một cuốn truyện để lừa mật thám.
+tu> Nhỏ xíu thế này, nhét gọn trong cái bánh chưng!
+? Các bài giảng in thành cuốn sách nào? | Đường Kách mệnh | Truyện Kiều | Dế Mèn phiêu lưu ký | Toán lớp Năm | Ngày nay cuốn sách ấy là bảo vật quốc gia.
+
+== duongrung dem
+@ tu -0.4 0 quyet; lanh 0.6 0 quyet
++ ba-lo -1.3 0.2; den -1.9 -0.3
+Học xong, học viên bí mật trở về nước. Người vào nhà máy, người xuống hầm mỏ, người về đồn điền, cùng ăn, cùng làm, cùng kể cho đồng bào nghe con đường mới.
+lanh> Em về mỏ than Hòn Gai. Còn anh?
+tu> Anh về đồn điền cao su. Hẹn ngày thắng lợi!
+? Học xong, các học viên đi đâu? | Về nước sống cùng người lao động | Đi du lịch | Ở lại mãi | Đi thi hát | Phong trào ấy gọi là vô sản hóa.
+
+== lop hoa
+@ lanh 0 0 vui chi
++ co-sao -1.9 -0.8; sach 1.8 -0.3; hoa-sen 2 0.3
+* hoc-tro 6 0 -1.5 4.4
+Từ căn gác nhỏ ấy, bảy mươi lăm người đầu tiên rồi hàng trăm người nữa đã thành những hạt giống đỏ. Năm năm sau, hạt giống nảy mầm: Đảng Cộng sản Việt Nam ra đời.
+lanh> Một lớp học nhỏ cũng có thể đổi thay cả đất nước.
+? Những học viên ấy được ví như gì? | Những hạt giống | Những viên đá | Những đám mây | Những con cá | Hạt giống tốt gieo xuống sẽ mọc thành cây lớn.

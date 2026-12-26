@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 16: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965 | https://vietjack.com/lich-su-9-kn/bai-16-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Wikipedia tiếng Việt: Đường Trường Sơn | https://vi.wikipedia.org/wiki/%C4%90%C6%B0%E1%BB%9Dng_Tr%C6%B0%E1%BB%9Dng_S%C6%A1n
+luu: Anh Bẩm giao liên, cô Mây và bé Hồ Vai là nhân vật kể chuyện. Đoàn 559, người gùi hàng Nguyễn Viết Sinh và con đường Trường Sơn là có thật.
+nhac: hnnhCnVbnV
+hat: NMMclMkrcT8 | Cô gái mở đường | NSND Thu Hiền, NSND Thanh Hoa
+tieng: 0 but; 1 buoc; 2 troi; 3 votay; 4 xe; 5 no; 6 cuoi; 7 xe; 8 reo; 9 xe
+vai giao = Anh giao liên | tre ao:#6b7d56 quan:#56663f mu:beo
+vai may = Cô Mây | nu tre ao:#7a5a48 quan:#26222a mu:beo
+vai vai = Bé Hồ Vai | be ao:#7a2f2a quan:#2b2530 mu:khan
+vai chi = Chú đoàn trưởng | ao:#5f7348 quan:#4c5c3a mu:coi
+vai sinh = Anh Nguyễn Viết Sinh | ao:#6b7d56 quan:#56663f toc:ngan
+
+== chienkhu
+@ chi 0 0 quyet chi; giao 0.95 0 quyet
++ ban 0 0.8; cuon-to -1.7 0.1; ba-lo 1.8 0
+Tháng 5 năm 1959, miền Nam đang cần người, cần súng, cần gạo. Một đoàn bộ đội được lập ra để mở đường xuyên dãy Trường Sơn, mang tên Đoàn 559.
+chi> Tháng 5, năm 59. Cứ thế mà gọi: 559!
+? Tên Đoàn 559 bắt nguồn từ đâu? | Tháng 5 năm 1959 | Có 559 người | Dài 559 mét | Nặng 559 cân | Đoàn ra đời ngày 19 tháng 5, đúng sinh nhật Bác Hồ.
+
+== rung am
+@ giao 0 0 binh; vai 0.9 0.3 vui chi
++ ba-lo -1.4 0.2; cay 1.9 -1
+* bo-doi 3 0 -1.8 3
+Phải tuyệt đối bí mật. Đi không dấu, nấu không khói, nói không tiếng. Qua chỗ có đường của giặc, các anh trải tấm vải lên mặt đường rồi mới bước.
+vai> Chú đi theo cháu, cháu biết lối con hoẵng hay đi!
+? "Đi không dấu, nấu không khói, nói không tiếng" để làm gì? | Giữ bí mật con đường | Cho vui | Cho đỡ mệt | Cho sạch rừng | Đồng bào các dân tộc trên núi hết lòng dẫn đường.
+
+== rung mua
+@ sinh 0 0 quyet om; giao 0.95 0 quyet
++ hom-dan -1.7 0; bao-gao 1.8 0
+* bo-doi 4 0 -1.8 3.6
+Ban đầu chỉ gùi trên lưng, chống gậy leo dốc. Mưa rừng, vắt cắn, sốt rét. Mỗi người mang ba, bốn chục cân, ngày này qua ngày khác.
+giao> Cây gậy này đi với tôi trăm chuyến rồi. Nó lên nước bóng loáng!
+? Ban đầu bộ đội chuyển hàng bằng cách nào? | Gùi trên lưng | Xe tải | Tàu hỏa | Máy bay | Chiếc gậy Trường Sơn đã đi vào bài hát.
+
+== rung
+@ sinh 0 0 vui; vai 0.9 0.3 ngac; may -0.95 0 cuoi
++ ba-lo -1.8 0.1; huy-chuong 1.8 0
+Anh Nguyễn Viết Sinh gùi hàng suốt hơn một nghìn ngày. Người ta cộng lại quãng đường anh đi, rồi tròn mắt: bằng một vòng quanh Trái Đất!
+vai> Đi hết một vòng Trái Đất mà vẫn ở trong rừng ạ?
+? Quãng đường anh Sinh đã đi dài bằng gì? | Một vòng Trái Đất | Một vòng hồ | Một con phố | Một sân bóng | Lưng anh khi nào cũng mang nặng hàng cho miền Nam.
+
+== duongrung
+@ may 0 0 vui chi; giao 0.95 0 vui
++ xe-tai 1.9 -1.2 -30 0.9; cuoc-xeng -1.8 -0.4; da -2 -1
+* thanh-nien-xung-phong 5 0 -1.8 4
+Rồi đường mòn thành đường lớn. Hàng vạn thanh niên xung phong phá đá, bắc cầu. Từ một lối mòn, thành cả mạng lưới dọc ngang gần hai vạn cây số.
+may> Đêm nay ba trăm xe phải qua được, chị em ơi!
+? Ai góp sức mở đường cho xe chạy? | Thanh niên xung phong | Khách du lịch | Voi con | Người máy | Phần nhiều là các cô gái mười tám, đôi mươi.
+
+== duongrung am
+@ may 0 0 quyet keo; giao -0.95 0 quyet
++ b52-bay 0 -2.6 90 0.55; khoi 1.9 -1.2; den-pin 0.5 0.9; cuoc-xeng -1.8 -0.3
+* thanh-nien-xung-phong 4 0.2 -1.8 3.4
+Hàng triệu tấn bom Mỹ trút xuống Trường Sơn. Bom đào hố, các cô lấp hố. Bom phá cầu, các anh làm cầu ngầm dưới mặt nước, máy bay không nhìn thấy.
+may> Bom đào thì mình lấp. Xem ai lì hơn ai!
+? Cầu ngầm có gì hay? | Nằm dưới mặt nước nên khó bị phát hiện | Bay trên trời | Làm bằng kính | Rất dài | Có người đã hi sinh để giữ cho đường luôn thông.
+
+== rung
+@ may -0.4 0 cuoi; vai 0.6 0.3 cuoi; giao 1.4 0 cuoi
++ vong -1.8 -0.9 0 0.9; noi 1.9 -0.3; dan-kim -1.4 0.4
+Giữa rừng vẫn có tiếng cười. Võng mắc hai cây, lá làm quạt, măng nấu canh. Đoàn văn công tới, sân khấu là hai thùng xe ghép lại.
+vai> Cô ơi, hát lại bài Trường Sơn Đông Trường Sơn Tây đi!
+? Sân khấu văn công ở Trường Sơn làm bằng gì? | Hai thùng xe ghép lại | Nhà hát lớn | Con thuyền | Tảng băng | Tiếng hát át tiếng bom.
+
+== duongrung dem
+@ giao 0 0 quyet gio; chi 0.95 0 vui
++ xe-tai -1.8 -1.1 30 0.9; xe-tai 1.9 -1.4 -30 0.8; den-pin 0.3 0.9
+* bo-doi 4 0 -1.8 3.6
+Hơn một triệu rưỡi tấn hàng, hai triệu lượt người đi qua con đường này. Có cả đường ống dẫn xăng vượt núi dài hơn nghìn cây số.
+chi> Cả miền Bắc đang chảy về miền Nam theo con đường này!
+? Dọc Trường Sơn còn có đường ống dẫn gì? | Xăng dầu | Nước ngọt có ga | Sữa | Nước mắm | Đường ống ấy khiến quân địch vô cùng kinh ngạc.
+
+== phosaigon vang
+@ giao 0 0 cuoi vay; may 0.95 0 khoc vay
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8; xe-tang-390 -1.9 -1.6 30 0.7
+* dan-co 6 0 -1.8 4.4
+Mùa xuân năm 1975, những đoàn xe rầm rập chạy suốt ngày đêm, thẳng tới Sài Gòn. Con đường bắt đầu bằng đôi chân đã kết thúc bằng ngày toàn thắng.
+may> Hết đường Trường Sơn là tới nhà rồi anh ơi!
+? Con đường Trường Sơn góp phần làm nên điều gì? | Ngày thống nhất đất nước | Lễ hội hoa | Cuộc đua xe | Trận bóng | Người ta gọi đây là con đường huyền thoại.
+
+== rung hoa
+@ vai 0 0.2 vui chi
++ xe-buyt 1.9 -1.2 -30 0.8; bia -1.8 -0.7; hoa-sen -1.4 0.3
+* hoc-tro 4 0 -1.8 3.8
+Ngày nay đường Hồ Chí Minh rộng thênh thang, xe chạy êm ru. Bên đường có nghĩa trang Trường Sơn, nơi hơn mười nghìn anh chị yên nghỉ giữa rừng thông.
+vai> Các bạn đi qua, nhớ bấm một hồi còi chào các anh các chị!
+? Đường Trường Sơn còn có tên là gì? | Đường Hồ Chí Minh | Đường Láng | Đường sắt | Đường Hàng Đào | Con đường bắt đầu từ Pác Bó, Cao Bằng tới tận Cà Mau.

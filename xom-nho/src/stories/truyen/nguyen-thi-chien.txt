@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Nguyễn Thị Chiên | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Th%E1%BB%8B_Chi%C3%AAn
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 15: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954 | https://vietjack.com/lich-su-9-kn/bai-15-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
+luu: Bé Bưởi và bà cụ Tẹo là nhân vật kể chuyện. Việc cô Chiên tay không bắt lính Pháp, được tuyên dương Anh hùng năm 1952 là có thật; lời thoại viết lại cho dễ hiểu.
+nhac: kbnCCCVVoV
+tieng: 0 trau; 1 no; 2 trong; 3 cho; 4 buoc; 5 reo; 6 cuoi; 7 votay; 8 but; 9 trong
+vai chien = Cô Chiên | nu tre ao:#5a3a2f quan:#26222a mu:van
+vai buoi = Bé Bưởi | be ao:#e8a530 quan:#4a3a2f toc:chom
+vai teo = Bà cụ Tẹo | gia nu ao:#6a4a3a quan:#33291f mu:van
+vai tay = Lính Pháp | ao:#8a8a5a quan:#7a7a4a mu:beo mau:#8a7a4a da:#f2cda8
+vai bac = Bác Hồ | ao:#a89a7a quan:#8a7a5a toc:ngan rau
+
+== dong som
+@ chien -0.4 0 vui; buoi 0.6 0.3 cuoi
++ trau 1.9 -0.8 -40 0.9; bo-cui -1.8 0.1
+Nguyễn Thị Chiên quê ở Thái Bình, nay thuộc tỉnh Hưng Yên. Nhà nghèo, cô đi ở cho địa chủ từ bé, khỏe như trâu mộng, gan thì không ai bằng.
+buoi> Chị Chiên ơi, chị nhấc nổi con trâu không?
+? Cô Chiên là người thế nào? | Khỏe mạnh, gan dạ | Yếu ớt | Lười biếng | Nhút nhát | Tuổi thơ vất vả rèn cho cô ý chí thép.
+
+== lang am
+@ chien 0 0 quyet; teo 0.95 0 lo
++ khoi 1.9 -1.2; rom -1.9 -0.9
+* linh-tay 4 1 -1.8 2.4
+Giặc Pháp chiếm đồng bằng, dựng đồn bốt ngay cạnh làng, bắt thanh niên, cướp thóc. Cô Chiên vào du kích, rồi lập hẳn một đội nữ du kích.
+teo> Con gái con đứa, lấy gì mà đánh giặc hả con?
+chien> Dạ, giặc đến nhà, đàn bà cũng đánh!
+? "Giặc đến nhà, đàn bà cũng đánh" nghĩa là gì? | Phụ nữ cũng cầm vũ khí giữ nước | Phụ nữ nên trốn | Chỉ nam giới đánh giặc | Không ai đánh | Đó là truyền thống từ thời Bà Trưng, Bà Triệu.
+
+== san dem
+@ chien 0 0 quyet chi; buoi 0.95 0.3 vui
++ lua -1.7 0.1 0 0.5; trong 1.9 -0.7
+* ba-ba 5 0 -1.8 4
+Đêm đêm, đội nữ du kích tập đào hầm, gài mìn, học cách nấp dưới ruộng nước chỉ hở lỗ mũi. Ban ngày các cô lại đi cấy như thường.
+chien> Ngày cầm mạ, đêm cầm mìn!
+? Ban ngày các cô du kích làm gì? | Đi cấy như thường | Ngủ | Đi chơi | Học hát | Vừa sản xuất, vừa chiến đấu.
+
+== nguc am
+@ tay 0.6 0 gian chi; chien -0.5 0 quyet
++ xich -1.6 0.2
+Một lần cô bị giặc bắt. Chúng tra khảo nhiều tháng, cô chỉ nói mình là cô gái đi cấy. Giặc không moi được gì, phải thả ra.
+chien> Tôi chỉ biết cấy lúa thôi!
+? Bị giặc tra hỏi, cô Chiên làm gì? | Không khai điều gì | Khai hết | Khóc | Xin làm lính cho giặc | Vừa được thả, cô lại về với đội du kích.
+
+== duongrung
+@ chien 0 0 vui; buoi 0.9 0.3 vui chi
++ bao-gao -1.7 0; dong-go 1.9 -0.8; cay -2 -1
+Cuối năm 1951, biết giặc sắp đi qua đường làng, cô cùng đồng đội giả làm người đi chợ, quần áo lấm lem, quang gánh kẽo kẹt, không ai cầm súng.
+buoi> Chị ơi, chúng nó tới kìa, đông lắm!
+? Cô Chiên và đồng đội giả làm ai? | Người đi chợ | Lính Pháp | Cô dâu | Thầy bói | Không ai ngờ mấy cô gánh hàng lại là du kích.
+
+== duongrung
+@ chien 0 0 quyet danh; tay 0.9 0 ngac reo; buoi -1 0.3 cuoi
++ bao-gao -1.7 0; giao 1.9 -0.5
+Khi toán lính lọt vào giữa, cô quẳng quang gánh, ôm chặt lấy một tên, giật súng rồi hô vang. Bọn giặc cuống cuồng giơ tay hàng. Bắt sống cả toán!
+chien> Giơ tay lên! Chúng mày bị bao vây rồi!
+? Cô Chiên bắt giặc bằng gì? | Tay không | Xe tăng | Máy bay | Đại bác | Từ đó người ta gọi cô là người tay không bắt giặc.
+
+== lang vang
+@ teo -0.4 0 cuoi; buoi 0.6 0.3 cuoi reo; chien 1.4 0 cuoi
++ giao -1.9 -0.4; co-sao 1.9 -0.8
+* dan-reo 5 0 -1.8 4
+Đội nữ du kích thu được mấy khẩu súng tốt, bắt sống cả quan ba Pháp. Dân làng luộc nồi khoai thật to ăn mừng, cười suốt một đêm.
+teo> Thằng Tây to như cái cột đình mà thua con bé nhà tôi!
+? Dân làng ăn mừng bằng món gì? | Khoai luộc | Bánh kem | Cá hồi | Bít tết | Bữa tiệc đơn sơ mà vui nhất trên đời.
+
+== hoinghi
+@ bac -0.4 0 vui dua; chien 0.6 0 vui
++ huy-chuong -1.7 0; co-sao 1.9 -0.8; ban 0 0.9
+* bo-doi 4 0 -1.8 3.8
+Năm 1952, trên chiến khu Việt Bắc, cô được phong Anh hùng, là nữ anh hùng quân đội đầu tiên. Bác Hồ tặng cô chiếc huy hiệu và một khẩu súng ngắn.
+bac> Cháu xứng đáng là con cháu Bà Trưng, Bà Triệu!
+? Cô Chiên là người đầu tiên thế nào? | Nữ anh hùng quân đội đầu tiên | Nữ phi công đầu tiên | Cô giáo đầu tiên | Ca sĩ đầu tiên | Khi ấy cô mới hai mươi hai tuổi.
+
+== lop dem
+@ chien 0 0.1 vui viet; buoi 0.95 0.2 vui
++ den-dau 0.2 0.9; sach 1.8 -0.2; bang -1.9 -0.9 20 0.9
+Hồi bé không được đi học, giờ cô thắp đèn học chữ, học tới lúc đọc thông viết thạo. Cô ở quân đội cho đến ngày nghỉ hưu, sống rất giản dị.
+chien> Bắt giặc còn được, lẽ nào thua mấy con chữ!
+? Sau khi thành anh hùng, cô Chiên làm gì? | Vẫn chăm chỉ học chữ | Không học nữa | Đi du lịch | Mở cửa hàng | Người giỏi luôn không ngừng học.
+
+== lang hoa
+@ buoi 0 0.2 vui chi; teo 0.95 0 vui
++ co-sao -1.9 -0.8; bao-gao 1.8 0; hoa-dao -2.1 -0.4
+* hoc-tro 5 0 -1.8 4
+Bà Chiên mất năm 2016. Quê lúa vẫn kể mãi chuyện cô gái quang gánh trên vai, tay không mà bắt được cả toán giặc.
+buoi> Chị em con gái xóm mình giỏi thật là giỏi!
+? Câu chuyện cho thấy điều gì về phụ nữ Việt Nam? | Anh hùng, đảm đang | Yếu đuối | Chỉ ở nhà | Sợ giặc | Bất khuất, trung hậu, đảm đang là lời khen dành cho phụ nữ Việt Nam.

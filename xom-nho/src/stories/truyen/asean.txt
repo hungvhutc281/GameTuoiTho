@@ -1,0 +1,90 @@
+loai: Tư liệu
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 21: Hiệp hội các quốc gia Đông Nam Á | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-21-hiep-hoi-cac-quoc-gia-dong-nam-a.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 19: Châu Á từ năm 1991 đến nay | https://vietjack.com/lich-su-9-kn/bai-19-trat-tu-the-gioi-moi-tu-nam-1991-den-nay.jsp
+luu: Bé Lúa, bác phiên dịch và các bạn nhỏ Đông Nam Á là nhân vật kể chuyện. Ngày thành lập ASEAN, ngày Việt Nam gia nhập và lá cờ bó lúa là có thật.
+nhac: vntnkvovtt
+hat: S5TtIKDrqAo | Việt Nam ơi | Minh Beta
+tieng: 0 cuoi; 1 but; 2 troi; 3 songbien; 4 votay; 5 cong; 6 cho; 7 reo; 8 reo; 9 cuoi
+vai lua = Bé Lúa | be nu ao:#e8b0c0 quan:#33475c toc:bim
+vai bac = Bác phiên dịch | ao:#3a4a5a quan:#33475c toc:ngan
+vai sari = Bạn Sa-ri nước In-đô-nê-xi-a | be nu ao:#c03a3a quan:#e8e4d8
+vai som = Bạn Xổm-chai nước Thái Lan | be ao:#3a5ac0 quan:#33302f
+vai keo = Bạn Kẹo nước Lào | be nu ao:#7a3a8a quan:#4a2a5a
+
+== lop
+@ lua 0 0.2 ngac chi; bac 1 0 vui
++ cuon-to -1.7 0.4; sach 1.7 0.4
+* hoc-tro 4 0 -1.5 3.6
+Trên bản đồ, quanh nước ta có rất nhiều hàng xóm: Lào, Cam-pu-chia, Thái Lan, In-đô-nê-xi-a... Lúa hỏi: các nước có chơi với nhau không?
+lua> Hàng xóm thì phải sang nhà nhau chứ bác!
+? Nước nào là hàng xóm của Việt Nam? | Lào | Pháp | Bra-xin | Ai Cập | Vùng đất này gọi là Đông Nam Á.
+
+== hoinghi
+@ bac 0 0 vui chi
++ ban 0 0.8; dong-ho 1.8 -0.4
+* dan-pho 5 0 -1.8 4.2
+Ngày 8 tháng 8 năm 1967, năm nước họp ở Băng Cốc, Thái Lan, lập ra một hội láng giềng, gọi tắt là ASEAN, để giúp nhau giữ hòa bình và làm ăn.
+bac> Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao!
+? ASEAN được thành lập năm nào? | 1967 | 1010 | 1945 | 2020 | Năm nước đầu tiên là In-đô-nê-xi-a, Ma-lai-xi-a, Phi-líp-pin, Xin-ga-po, Thái Lan.
+
+== doi am
+@ bac 0 0 nghi; lua -0.95 0.3 nghi
++ bao-giay 1.7 0.4; dan-chim 0.8 -2.4
+Khi ấy nước ta còn chiến tranh, rồi nhiều năm bạn bè còn nghi ngại nhau. Mãi tới khi hòa bình, các bên mới ngồi lại, bắt tay thân thiện.
+bac> Muốn làm bạn thì phải hiểu nhau trước đã.
+? Muốn làm bạn, trước hết cần điều gì? | Hiểu nhau | Đánh nhau | Giấu nhau | Bỏ đi | Nước ta muốn làm bạn với tất cả các nước.
+
+== cang sang
+@ bac 0 0 vui vay; lua -0.95 0.3 cuoi vay
++ vali 1.6 0.4; co-sao -1.9 -0.8
+* dan-pho 3 0 -1.6 3
+Tháng 7 năm 1995, đoàn Việt Nam lên đường sang Bru-nây, một đất nước nhỏ xinh bên bờ biển, để dự một buổi lễ đặc biệt.
+lua> Bác nhớ kể cho cháu nghe hết nhé!
+? Buổi lễ kết nạp Việt Nam diễn ra ở nước nào? | Bru-nây | Anh | Nga | Cu-ba | Bru-nây cũng là một nước Đông Nam Á.
+
+== hoinghi vang
+@ bac 0 0 cuoi reo
++ co-sao -0.9 -0.7; co-sao 1.9 -0.8; hoa-sen -1.7 0.4
+* dan-pho 5 0 -1.8 4.2
+Ngày 28 tháng 7 năm 1995, lá cờ đỏ sao vàng từ từ kéo lên giữa cờ của các nước bạn. Việt Nam thành thành viên thứ bảy của ASEAN!
+bac> Hai mươi tám tháng Bảy, cờ mình bay giữa cờ bạn!
+? Việt Nam gia nhập ASEAN ngày nào? | 28 tháng 7 năm 1995 | 2 tháng 9 năm 1945 | 30 tháng 4 năm 1975 | 1 tháng 1 năm 2010 | Ta là thành viên thứ bảy.
+
+== san vang
+@ lua 0 0.2 vui; sari 0.95 0.2 cuoi vay; som -0.95 0.2 cuoi
++ cong-chieng -1.8 -0.8; dieu-bay 1.4 -1.8
+Mùa hè, Lúa được đi trại hè thiếu nhi. Bạn Sa-ri chỉ Lúa múa quạt, bạn Xổm-chai mời ăn xôi xoài. Hóa ra nước nào cũng thích ăn cơm!
+sari> Xê-la-mát! Đó là lời chào của nước tớ!
+? Các bạn Đông Nam Á có điểm gì giống nhau? | Đều ăn cơm từ cây lúa | Đều có tuyết | Đều đi xe trượt | Đều ở sa mạc | Cây lúa là người bạn chung của cả vùng.
+
+== cho
+@ som 0 0.2 cuoi; keo 0.95 0.2 cuoi; lua -0.95 0.2 cuoi
++ gio-ca -1.7 0.4; dua-bo 1.7 0.4
+* dan-pho 3 0 -1.8 3.2
+Chợ quê Lúa giờ có dừa Thái, cà phê Việt sang tận Phi-líp-pin. Người các nước qua lại thăm nhau không cần xin giấy phép phiền phức.
+keo> Sang nước tớ chơi hội té nước đi!
+? Vào ASEAN có lợi gì? | Dễ thăm nhau, buôn bán với nhau | Phải đóng cửa | Không được chơi | Phải nói một thứ tiếng | Tết té nước có ở cả Lào, Thái Lan và Cam-pu-chia.
+
+== sanvan
+@ lua 0 0.2 cuoi reo; som 0.95 0.2 cuoi reo; sari -0.95 0.2 cuoi reo
++ bong 0.4 0.8; cup 1.8 0.3; co-sao -1.9 -0.8
+* co-dong-vien 5 0 -1.8 4.2
+Tháng 12 năm 2003, nước ta lần đầu làm chủ nhà SEA Games, đại hội thể thao Đông Nam Á. Linh vật là chú Trâu Vàng mặc quần đùi rất ngộ.
+som> Trâu Vàng ơi, chạy nhanh lên!
+? Linh vật SEA Games 22 ở Việt Nam là con gì? | Trâu Vàng | Mèo Đen | Voi Trắng | Cá Heo | Thi đấu hết mình rồi lại ôm nhau, đó mới là thể thao.
+
+== hoinghi sang
+@ bac 0 0 cuoi; lua -0.95 0.3 vui chi
++ lua 1.7 0.3; co-sao -1.9 -0.8
+* nguoi-tay 2 -0.8 -1.8 2; dan-pho 2 1 -1.8 2
+Lá cờ ASEAN vẽ một bó lúa vàng mười nhánh buộc chặt vào nhau, cho mười nước. Tới năm 2025, thêm bạn Ti-mo Lét-xtê, nhà lại càng đông.
+lua> Bó lúa buộc chặt thì gió to cũng không gãy!
+? Trên lá cờ ASEAN có hình gì? | Bó lúa mười nhánh | Con rồng | Mặt trăng | Ngọn núi | Bó lúa là hình ảnh của sự đoàn kết.
+
+== san hoa
+@ lua 0 0.2 vui chi; keo 0.95 0.2 cuoi vay; sari -0.95 0.2 cuoi vay
++ hoa-sen -1.7 0.4; dan-chim 0.6 -2.3
+* hoc-tro 5 0 -1.8 4.2
+Tối chia tay trại hè, các bạn đổi nhau từng hạt thóc của nước mình, hẹn mang về gieo chung một chậu.
+lua> Tới mùa, mình gửi ảnh bông lúa cho nhau nhé!
+? Các bạn nhỏ đổi cho nhau thứ gì? | Hạt thóc | Đồng hồ | Giày dép | Xe đạp | Láng giềng thân thiện là món quà cho cả hai bên.

@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 17: Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1884 | https://vietjack.com/lich-su-8-kn/bai-17-cuoc-khang-chien-chong-thuc-dan-phap-xam-luoc-tu-nam-1858.jsp
+nguon: Wikipedia tiếng Việt: Trương Định | https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_%C4%90%E1%BB%8Bnh
+luu: Lời nói trong truyện được viết lại cho dễ hiểu. Việc ông không theo lệnh vua, ở lại cùng dân đánh Pháp là có thật, có trong sách Tiếng Việt lớp 5.
+nhac: dlCnlCCCbt
+hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
+tieng: 0 trau; 1 no; 2 trong; 5 trong reo; 6 cheo; 7 no quanreo; 9 votay
+vai dinh = Trương Định | ao:#4a3a2f quan:#2b2522 mu:khan rau cam:guom
+vai quan = Sứ giả của vua | dai ao:#3a4a7a vien:#e8c98a mu:quan
+vai ba = Bác Ba nông dân | ao:#5a4a3a quan:#33291f mu:non
+vai be = Bé Mận | be nu ao:#e0567a quan:#3a2f2a toc:bim
+vai tay = Chỉ huy Pháp | ao:#2f4a7a quan:#e9e2d6 mu:coi mau:#2f4a7a da:#f2cda8 rau
+
+== dong som
+@ dinh -0.4 0 vui; ba 0.7 0 vui; be 1.4 0.3 vui
++ trau -2 -0.8 40 0.9; bo-cui 2.1 0.1
+Trương Định quê ở Quảng Ngãi, theo cha vào Nam. Ông bỏ tiền của nhà, chiêu mộ dân nghèo khai hoang, lập đồn điền ở vùng Gò Công. Dân quý ông như người trong nhà.
+ba> Nhờ ông Định mà nhà tôi có ruộng, có cơm ăn đó!
+? Trương Định giúp dân nghèo việc gì? | Khai hoang, lập đồn điền | Đi buôn vàng | Xây lâu đài | Đi săn cọp | Vì thế dân rất tin yêu ông.
+
+== thanh am
+@ dinh -0.4 0 quyet chi; ba 0.6 0 quyet
++ khoi 1.9 -1.2; co -1.9 -0.8
+* linh-tay 5 1 -1.9 2.6
+Tháng 2 năm 1859, quân Pháp chiếm thành Gia Định. Trương Định đem quân đồn điền lên đánh giặc. Nông dân bỏ cày, cầm giáo đi theo ông.
+dinh> Ruộng mình khai, mồ mả ông bà mình đây, không thể để mất!
+? Khi giặc đến, Trương Định làm gì? | Đem quân đi đánh giặc | Bỏ chạy | Đi ngủ | Bán ruộng | Quân của ông phần lớn là nông dân.
+
+== trai
+@ dinh 0 0 quyet gio; ba -0.95 0 quyet; be 1 0.3 cuoi
++ trong 1.9 -0.6; co -1.9 -0.8
+* ba-ba 6 0 -1.8 4.4
+Nghĩa quân đánh đâu thắng đó, có lúc đông tới sáu nghìn người. Giặc Pháp vô cùng lo sợ. Bà con giấu gạo, đan lưới, làm chông để giúp nghĩa quân.
+be> Con vót được mười cây chông rồi nè bác!
+? Người dân giúp nghĩa quân bằng cách nào? | Giấu gạo, làm chông | Đóng cửa | Báo cho giặc | Không làm gì | Cả làng cùng đánh giặc thì giặc phải sợ.
+
+== cung am
+@ quan 0 0 buon om
++ cuon-to 0 0.9; den -1.8 -0.4
+Giữa lúc ấy, tháng 6 năm 1862, triều đình ký hòa ước, cắt ba tỉnh miền Đông Nam Kỳ cho Pháp. Vua ra lệnh cho Trương Định phải bãi binh, đi nhận chức nơi khác.
+quan> Lệnh vua đã xuống, biết nói sao với dân đây?
+? Triều đình ra lệnh cho Trương Định làm gì? | Bãi binh | Đánh tiếp | Xây thành | Trồng lúa | Triều đình nhà Nguyễn khi ấy muốn giảng hòa với Pháp.
+
+== phu dem
+@ dinh 0 0 buon
++ den-dau 0 0.9; sach 1.7 -0.3
+Trương Định trằn trọc suốt đêm. Làm quan thì phải theo lệnh vua. Nhưng bỏ dân mà đi thì ai che chở cho dân? Nghĩa vua hay nghĩa dân, chọn bên nào?
+dinh> Ta đi, thì nay mai giặc tới, bà con biết trông cậy vào ai?
+? Trương Định băn khoăn điều gì? | Theo lệnh vua hay ở lại với dân | Ăn cơm hay ăn cháo | Mặc áo nào | Đi ngựa hay đi thuyền | Đó là quyết định khó nhất đời ông.
+
+== san vang
+@ dinh 0 0 quyet; ba -0.95 0 quyet dua; be 1 0.3 cuoi reo
++ co-theu 1.9 -0.7; co -1.9 -0.8; trong 2.1 0
+* ba-ba 7 0 -1.8 4.6
+Sáng ra, dân chúng kéo tới chật sân, dâng lên ông lá cờ thêu dòng chữ Bình Tây Đại nguyên soái. Ông nhận cờ, thề ở lại cùng nhân dân đánh giặc.
+ba> Bà con tôn ông làm Đại nguyên soái!
+dinh> Dân đã tin thì Định này xin ở lại!
+? Nhân dân tôn Trương Định làm gì? | Bình Tây Đại nguyên soái | Vua | Trạng nguyên | Thầy thuốc | "Bình Tây" nghĩa là dẹp yên giặc Tây.
+
+== song chieu
+@ dinh -0.4 0 quyet chi; ba 0.6 0 quyet cheo
++ thuyen-nho 0.6 -0.6; cay-dua 1.7 -1.1; cay-dua -2.1 -1.3 180
+Nghĩa quân lập căn cứ ở Tân Hòa, Gò Công. Nơi này sông rạch chằng chịt, rừng dừa nước um tùm, tàu giặc vào là mắc cạn, bộ binh vào là lạc lối.
+dinh> Lá dừa nước che ta, con rạch nhỏ nuôi ta.
+? Vì sao giặc khó đánh vào căn cứ? | Sông rạch chằng chịt | Có tường thành cao | Có tuyết dày | Có nhiều voi | Nghĩa quân thuộc từng con rạch của quê mình.
+
+== rung am
+@ tay -0.6 0 gian chi; dinh 0.8 0 quyet danh
++ khoi -1.9 -1; cay-dua 1.5 -1.4
+* linh-tay 5 -1 -1.8 2.8
+Tháng 8 năm 1864, giặc mua chuộc một kẻ phản bội dẫn đường, bất ngờ bao vây ông. Ông bị thương nặng, không để giặc bắt sống mình.
+tay> Bắt sống ông ta cho bằng được!
+? Vì sao giặc bao vây được Trương Định? | Có kẻ phản bội dẫn đường | Có bản đồ kho báu | Vì trời mưa | Vì ông ngủ quên | Ông hi sinh khi mới bốn mươi tư tuổi.
+
+== song dem
+@ be -0.4 0.3 khoc; ba 0.6 0 buon
++ den -1.8 -0.3; cay-dua 1.7 -1
+Dân Gò Công khóc thương, lập đền thờ ông ở nhiều nơi. Con trai ông là Trương Quyền lại tiếp tục cầm quân đánh giặc.
+ba> Ông mất rồi, nhưng con ông, cháu ông vẫn còn. Dân mình vẫn còn.
+? Ai nối tiếp Trương Định đánh giặc? | Con trai Trương Quyền | Sứ giả | Quân Pháp | Nhà vua | Cha ngã xuống thì con đứng lên.
+
+== lop
+@ be 0 0.2 vui dua; ba 1 0 vui
++ sach 1.8 -0.3; bang -1.9 -0.9 20 0.9; co-sao 2.1 -0.9
+* hoc-tro 5 0 -1.5 4
+Ngày nay các bạn lớp Năm đều được đọc chuyện Bình Tây Đại nguyên soái trong sách. Trương Định dạy ta rằng, làm điều gì cũng phải nghĩ đến nhân dân.
+be> Khi khó chọn, em sẽ hỏi: việc nào giúp được nhiều người hơn?
+? Trương Định đã chọn đứng về phía ai? | Nhân dân | Giặc Pháp | Kẻ giàu | Không ai cả | Vì chọn nhân dân nên nhân dân nhớ ông mãi.

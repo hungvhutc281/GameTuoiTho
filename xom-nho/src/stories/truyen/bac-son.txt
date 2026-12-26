@@ -1,0 +1,89 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-9-kn/bai-8-cach-mang-thang-tam-nam-1945.jsp
+nguon: Wikipedia tiếng Việt: Khởi nghĩa Bắc Sơn | https://vi.wikipedia.org/wiki/Kh%E1%BB%9Fi_ngh%C4%A9a_B%E1%BA%AFc_S%C6%A1n
+luu: Bé Nọng và bác Dền là nhân vật kể chuyện. Khởi nghĩa Bắc Sơn tháng 9 năm 1940 và đội du kích Bắc Sơn là có thật.
+nhac: hnCCCVbnCV
+tieng: 0 chimhot; 1 no; 2 buoc; 3 trong; 4 no quanreo; 5 reo; 6 lua; 7 buoc; 8 nuoc; 9 votay
+vai den = Bác Dền | ao:#2f3a5a quan:#26222a mu:khan
+vai nong = Bé Nọng | be nu ao:#33475c quan:#26222a toc:bim
+vai can = Anh cán bộ | tre ao:#6b4f35 quan:#33302f mu:khan
+vai me = Mẹ Nọng | nu ao:#2b2a3a quan:#26222a mu:khan
+vai tay = Lính Pháp | ao:#c9b88a quan:#c9b88a mu:coi mau:#e9e2d6 da:#f2cda8
+
+== nui som
+@ den -0.4 0 vui; nong 0.6 0.3 vui chi
++ nha-san -1.9 -1.6 20 0.8; trau 1.9 -0.7 -40 0.9
+Bắc Sơn ở Lạng Sơn là vùng thung lũng xanh giữa núi đá, nơi người Tày, Nùng, Dao, Kinh sống bên nhau. Ruộng đẹp thế mà quanh năm bị quan Tây bắt phu, thu thuế.
+nong> Bác Dền ơi, sao lúa nhà mình lại phải nộp cho quan Tây ạ?
+? Bắc Sơn thuộc tỉnh nào? | Lạng Sơn | Cà Mau | Phú Yên | Hà Nam | Người dân ở đây có nhiều dân tộc cùng chung sống.
+
+== rung am
+@ tay -0.4 0 lo chay; den 1 0 ngac
++ khoi -1.9 -1.2; ba-lo -1.3 0.4
+* linh-tay 4 -0.7 -1.8 2.6
+Tháng 9 năm 1940, quân Nhật từ biên giới tràn vào Lạng Sơn. Quân Pháp thua chạy tán loạn, vứt cả súng đạn dọc đường qua Bắc Sơn.
+tay> Chạy mau! Quân Nhật đến rồi!
+? Tháng 9 năm 1940, quân nào tràn vào Lạng Sơn? | Quân Nhật | Quân Minh | Quân Xiêm | Quân Tống | Từ đó dân ta chịu cảnh một cổ hai tròng.
+
+== nha
+@ can -0.3 0 quyet chi; den 0.7 0 quyet; me 1.5 0 lo
++ den-dau 0.2 0.8; lua -1.7 0.1 0 0.5
+Đêm hôm ấy, trên nhà sàn, cán bộ và bà con bàn bạc sôi nổi. Kẻ cướp nước đang hoảng loạn, đây chính là lúc giành lấy súng của nó.
+can> Súng nó vứt ở đường, sao ta không nhặt?
+? Bà con bàn nhau làm việc gì? | Lấy súng của giặc để khởi nghĩa | Đi chợ phiên | Trốn vào hang | Nấu rượu | Thời cơ đến thì phải nắm lấy ngay.
+
+== nui chieu
+@ den 0 0 quyet gio; can -0.95 0 quyet; nong 1 0.3 quyet
++ co -1.9 -0.8; trong 1.9 -0.8
+* dan 6 0 -1.8 4.2
+Tối 27 tháng 9 năm 1940, tù và rúc vang núi. Hơn sáu trăm bà con cầm súng kíp, giáo mác, mã tấu, chia nhiều ngả tiến về đồn Mỏ Nhài.
+den> Bà con ơi, đánh lấy đồn, lấy lại quê mình!
+? Nghĩa quân tiến đánh đồn nào? | Mỏ Nhài | Him Lam | Ngọc Hồi | Kiên Giang | Đồn Mỏ Nhài là nơi quan châu Bắc Sơn đóng.
+
+== thanh dem
+@ den 0 0 quyet danh; can -0.95 0 quyet; tay 1.4 -0.3 lo chay
++ khoi 1.9 -1.2; lua -1.8 -0.5 0 0.6
+* dan 5 -0.6 -1.8 3
+Bị đánh bất ngờ, tên tri châu và bọn lính bỏ chạy vào rừng. Chỉ trong một đêm, nghĩa quân chiếm được đồn. Ngọn cờ đỏ tung bay trên núi rừng Bắc Sơn.
+can> Đồn là của dân rồi!
+? Nghĩa quân chiếm đồn trong bao lâu? | Một đêm | Một năm | Mười năm | Một tháng | Đánh nhanh, bất ngờ thì giặc không kịp trở tay.
+
+== san vang
+@ den -0.4 0 vui; nong 0.6 0.3 cuoi reo; me 1.4 0 cuoi
++ lua -1.6 0.2 0 0.6; co 1.9 -0.8; to-roi 0.2 0.7
+* dan-reo 6 0 -1.8 4.2
+Bà con đốt sổ thuế, đốt bằng sắc, con dấu của bọn quan lại. Ngọn lửa cháy đỏ rực. Có người cả đời chưa bao giờ được cười to như thế.
+nong> Cháy hết sổ thuế rồi! Lúa nhà mình là của mình rồi!
+? Bà con đốt những gì? | Sổ thuế, con dấu của quan lại | Nhà sàn | Ruộng lúa | Quần áo | Đốt đi những thứ trói buộc mình bao năm.
+
+== lang am
+@ me 0 0 lo om; nong 0.8 0.3 lo
++ khoi 1.9 -1.2; nha-san -1.9 -1.6 20 0.8
+* linh-tay 4 1 -1.8 2.4
+Nhưng rồi Nhật bắt tay với Pháp. Quân Pháp quay lại, đốt nhà, dồn dân, bắt người. Chưa có kinh nghiệm, cuộc khởi nghĩa bị đàn áp.
+me> Vào rừng thôi con. Còn rừng là còn mình!
+? Vì sao Pháp quay lại được Bắc Sơn? | Nhật bắt tay với Pháp | Trời hết mưa | Dân mời về | Hết gạo | Hai kẻ cướp thỏa hiệp với nhau để đàn áp dân ta.
+
+== rung
+@ can 0 0 quyet chi; den -0.95 0 quyet; nong 1 0.3 vui
++ lua -1.8 0.1 0 0.5; ba-lo 1.8 0
+* ba-ba 5 0 -1.8 4
+Lần này lửa không tắt. Những người còn lại rút vào rừng, lập đội du kích Bắc Sơn. Ngày tập bắn, đêm về bản giúp dân gặt lúa.
+den> Đội mình ít người, nhưng cả rừng này là bạn mình.
+? Sau khởi nghĩa, đội quân nào ra đời? | Đội du kích Bắc Sơn | Đội bóng Bắc Sơn | Quân Lam Sơn | Đội múa lân | Đây là một trong những đội vũ trang đầu tiên của cách mạng.
+
+== nui
+@ den 0 0 quyet chong; can 0.95 0 vui
++ co -1.9 -0.8; hoa-dao 1.9 -0.8
+* ba-ba 6 0 -1.8 4.2
+Đội du kích lớn dần, về sau thành Cứu quốc quân, rồi hợp với đội quân của anh Văn Võ Nguyên Giáp, trở thành một phần của Quân đội nhân dân Việt Nam.
+can> Suối nhỏ chảy mãi rồi cũng thành sông lớn.
+? Đội du kích Bắc Sơn về sau phát triển thành gì? | Cứu quốc quân | Đoàn xiếc | Đội thợ xây | Quân Tây Sơn | Từ vài chục người đã lớn thành đội quân hùng mạnh.
+
+== nha vang
+@ nong 0 0.2 vui chi; me 0.95 0 vui
++ co-sao -1.9 -0.8; hoa-dao 1.9 -0.8
+* dan 5 0 -1.8 4
+Người ta gọi Bắc Sơn là tiếng súng báo hiệu cho cuộc khởi nghĩa toàn quốc. Mỗi mùa lúa chín, thung lũng vàng rực, nhà sàn đỏ cờ, tiếng hát then lại vang lên.
+nong> Lúa Bắc Sơn bây giờ là lúa của chúng cháu!
+? Khởi nghĩa Bắc Sơn được ví như gì? | Tiếng súng báo hiệu | Cơn gió lạnh | Con thuyền | Ngôi sao băng | Từ đó phong trào lan rộng khắp nơi.

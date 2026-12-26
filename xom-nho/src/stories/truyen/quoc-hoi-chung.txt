@@ -1,0 +1,92 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Bà Nội ở Nam Định, ông Ngoại ở Sài Gòn và bé Hòa là nhân vật kể chuyện. Ngày bầu cử 25 tháng 4 năm 1976 và những quyết định của Quốc hội là có thật.
+nhac: tdvtnkVnVt
+hat: T2G4LTzgC2A | Như có Bác trong ngày đại thắng | Thanh Hoa
+tieng: 0 xe; 1 but; 2 trong; 3 but; 4 xe; 5 votay; 6 trong; 7 votay; 8 reo; 9 cuoi
+vai hoa = Bé Hòa | be nu ao:#e8b0c0 quan:#33475c toc:bim
+vai noi = Bà nội | nu gia ao:#4a3a2a quan:#26222a mu:van
+vai ngoai = Ông ngoại | gia raubac ao:#e8e4d8 quan:#33302f
+vai can = Cô cán bộ bầu cử | nu tre ao:#5a8ad8 quan:#26222a
+vai dai = Bác đại biểu | ao:#3a4a5a quan:#33475c toc:ngan
+
+== ga som
+@ hoa 0 0.2 cuoi; noi 0.95 0 vui
++ co-sao -1.9 -1; vali 1.7 0.3
+* dan-pho 3 0 -1.6 3
+Bé Hòa sinh ra đúng năm đất nước hết chiến tranh. Bà nội ở Nam Định, ông ngoại ở Sài Gòn. Hai mươi năm rồi hai ông bà mới được gặp nhau.
+hoa> Bà ơi, sao ngày xưa ông với bà không đi thăm nhau?
+? Vì sao ông bà của Hòa lâu năm không gặp nhau? | Vì đất nước bị chia đôi | Vì giận nhau | Vì lười đi | Vì không có dép | Sông Bến Hải từng là ranh giới tạm thời chia hai miền.
+
+== nha dem
+@ ngoai 0 0 nghi; hoa -0.95 0.3 ngac
++ ban 0 0.8; bao-giay 1.7 0.4
+Đất liền một dải rồi, nhưng miền Bắc và miền Nam vẫn còn hai chính quyền. Ai cũng mong có một Quốc hội chung, một chính phủ chung.
+ngoai> Một nhà thì chỉ nên có một mái, cháu ạ!
+? Sau năm 1975, ai cũng mong điều gì? | Có một Quốc hội chung cho cả nước | Chia làm ba miền | Xây tường | Đổi tiếng nói | Thống nhất đất rồi, còn phải thống nhất nhà nước.
+
+== dinh som
+@ can 0 0 vui; noi 1 0 cuoi; hoa -0.95 0.3 cuoi reo
++ hom-phieu 0.5 0.7; co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 5 0 -1.8 4.2
+Sáng 25 tháng 4 năm 1976, trống mở hội vang khắp nước. Bà nội dậy từ bốn giờ, mặc áo mới, vấn khăn đẹp, đi bỏ phiếu đầu tiên.
+can> Mời bà! Bà là người đầu tiên của xã đấy ạ!
+? Cả nước đi bầu Quốc hội chung ngày nào? | 25 tháng 4 năm 1976 | 2 tháng 9 năm 1945 | 6 tháng 1 năm 1946 | 1 tháng 1 năm 2000 | Chỉ một năm sau ngày đất nước thống nhất.
+
+== phosaigon som
+@ ngoai 0 0 khoc viet; can 1 0 vui
++ hom-phieu 0.5 0.7; co-sao -1.9 -0.8
+* dan-co 5 0 -1.8 4.2
+Cùng giờ ấy ở Sài Gòn, ông ngoại cầm lá phiếu mà tay run run. Bảy mươi tuổi, đây là lần đầu ông bầu cho cả nước Việt Nam.
+ngoai> Lá phiếu này nhẹ, mà tôi chờ lâu quá!
+? Vì sao ông ngoại xúc động? | Vì được bầu cho cả nước thống nhất | Vì phiếu đẹp | Vì trời nắng | Vì mệt | Hơn hai mươi ba triệu người đi bầu, đạt gần như trọn vẹn.
+
+== dao vang
+@ can 0 0 vui vay
++ hom-phieu 0.8 0.5; thuyen-nho -1.8 -1 60; co-sao 1.9 -0.8
+* dan-co 4 0 -1.8 3.6
+Ở núi cao, thùng phiếu được đưa tới tận bản. Ngoài đảo xa, thùng phiếu đi thuyền tới từng làng chài. Không ai bị bỏ quên.
+can> Còn mấy bác đang đi biển, ta chèo ra đón nhé!
+? Thùng phiếu tới đảo xa bằng gì? | Thuyền | Xe bò | Tàu ngầm | Khinh khí cầu | Mỗi lá phiếu đều quý như nhau.
+
+== hoinghi
+@ dai 0 0 vui; can 1 0 cuoi
++ co-sao -1.9 -0.8; hoa-sen 1.8 0.4
+* dan-pho 4 0 -1.8 3.8
+Cả nước chọn được bốn trăm chín mươi hai đại biểu. Có người là công nhân, nông dân, bộ đội, thầy giáo, có cả người của nhiều dân tộc anh em.
+dai> Tôi từ Cà Mau ra, còn bác?
+can> Bác ấy từ Hà Giang xuống đấy ạ!
+? Đại biểu Quốc hội là những ai? | Người đủ mọi nghề, mọi miền | Chỉ có vua | Chỉ có trẻ em | Chỉ có người giàu | Đại biểu Quốc hội là người thay mặt nhân dân.
+
+== hoinghi sang
+@ dai 0 0 quyet
++ ban 0 0.8; co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-pho 5 0 -1.8 4.2
+Ngày 24 tháng 6 năm 1976, Quốc hội chung họp phiên đầu tiên ở Hà Nội. Người miền Nam ngồi cạnh người miền Bắc, giọng nói khác nhau mà chung một lòng.
+dai> Hôm nay, Nam Bắc đã ngồi chung một bàn!
+? Quốc hội chung họp lần đầu ở đâu? | Hà Nội | Đà Lạt | Huế | Cần Thơ | Đó là kì họp đầu tiên của Quốc hội khóa Sáu.
+
+== hoinghi vang
+@ dai 0 0 cuoi; can 1 0 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8; cuon-to -1.6 0.4
+* dan-pho 5 0 -1.8 4.2
+Ngày 2 tháng 7, cả hội trường đứng dậy vỗ tay: nước ta mang tên Cộng hòa xã hội chủ nghĩa Việt Nam, thủ đô là Hà Nội, lá cờ là cờ đỏ sao vàng.
+can> Tên nước mình đây rồi, đẹp quá!
+? Tên nước ta từ năm 1976 là gì? | Cộng hòa xã hội chủ nghĩa Việt Nam | Đại Cồ Việt | Văn Lang | Âu Lạc | Quốc ca là bài "Tiến quân ca" của nhạc sĩ Văn Cao.
+
+== phosaigon vang
+@ ngoai 0 0 cuoi reo; hoa -0.95 0.3 cuoi vay
++ co-sao -1.9 -0.8; hoa-sen 1.7 0.4
+* dan-co 6 0 -1.8 4.4
+Cũng hôm ấy, Sài Gòn chính thức mang tên mới: Thành phố Hồ Chí Minh. Ước mong được vào thăm miền Nam của Bác đã thành tên của cả thành phố.
+hoa> Ông ơi, vậy là Bác vào tới nhà mình rồi!
+? Sài Gòn được mang tên mới là gì? | Thành phố Hồ Chí Minh | Thăng Long | Phú Xuân | Hội An | Ngày nay người ta vẫn gọi thân thương cả hai tên.
+
+== ho hoa
+@ hoa 0 0.2 vui chi; noi 1 0 cuoi; ngoai -1 0 cuoi
++ hoa-dao 1.9 -0.6; hoa-sen -1.8 0.4
+* hoc-tro 4 0 -1.8 3.6
+Ông ngoại ra Bắc, ngồi uống trà với bà nội bên hồ. Hai mái đầu bạc nói chuyện mãi không hết, bù cho hai mươi năm xa cách.
+hoa> Từ nay nhà mình chỉ có một, rộng từ Bắc vào Nam!
+? Điều gì làm ông bà của Hòa hạnh phúc nhất? | Cả nhà, cả nước được đoàn tụ | Có nhiều trà | Hồ có rùa | Trời mát | Non sông liền một dải.

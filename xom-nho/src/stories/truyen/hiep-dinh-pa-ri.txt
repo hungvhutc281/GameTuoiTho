@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Wikipedia tiếng Việt: Hiệp định Paris 1973 | https://vi.wikipedia.org/wiki/Hi%E1%BB%87p_%C4%91%E1%BB%8Bnh_Paris_1973
+luu: Bé Su-di người Pháp, bác Việt kiều Hai và chú đánh máy Long là nhân vật kể chuyện. Hội nghị, ông Lê Đức Thọ, ông Xuân Thủy, bà Nguyễn Thị Bình và ngày ký hiệp định là có thật.
+nhac: onnoxhnkvt
+tieng: 0 xe; 1 buoc; 2 dong; 3 cuoi; 4 votay; 5 no; 6 but; 7 but; 8 reo; 9 chimhot
+vai long = Chú Long đánh máy | tre ao:#4a5a6a quan:#33475c toc:ngan
+vai hai = Bác Hai Việt kiều | ao:#6a4a3a quan:#33302f mu:beo mau:#3a3a42
+vai su = Bé Su-di | be nu ao:#5a9ad8 quan:#33475c toc:bim da:#f2cda8
+vai tho = Ông Lê Đức Thọ | gia ao:#3a3a42 quan:#33302f toc:ngan
+vai tay = Trưởng đoàn Mỹ | ao:#33475c quan:#26334a toc:ngan da:#f2cda8
+
+== photay som
+@ long 0 0 ngac; hai 0.95 0 vui chi
++ vali -1.7 0.3; vali -1.5 0.7 0 0.8
+* nguoi-tay 4 0 -1.8 3.8
+Tháng 5 năm 1968, đoàn Việt Nam tới Pa-ri, thủ đô nước Pháp, để đàm phán với Mỹ. Chú Long đi theo để đánh máy giấy tờ, va li đầy giấy than.
+hai> Chú định ở Pa-ri mấy hôm?
+long> Chắc vài tuần thôi ạ!
+? Hội nghị về Việt Nam họp ở thành phố nào? | Pa-ri | Tô-ky-ô | Luân Đôn | Viêng Chăn | Chẳng ai ngờ "vài tuần" sẽ thành gần năm năm.
+
+== hoinghi
+@ tho -0.5 0 quyet; tay 0.8 0 nghi
++ ban 0 0.8; cuon-to -1.8 0
+* nguoi-tay 4 0 -1.8 4
+Ngay chuyện bàn tròn hay bàn vuông cũng cãi nhau mấy tháng! Cuối cùng người ta làm một cái bàn tròn thật to, ai ngồi cũng ngang nhau.
+tay> Bàn tròn, thưa các vị?
+tho> Tròn hay vuông, cũng phải nói chuyện rút quân!
+? Cuối cùng hội nghị dùng bàn hình gì? | Hình tròn | Hình tam giác | Hình ngôi sao | Hình trái tim | Bàn tròn để không bên nào ngồi trên, bên nào ngồi dưới.
+
+== hoinghi
+@ long 0 0 ngac; hai 0.95 0 cuoi
++ co-sao -1.9 -0.8; hoa-sen 1.7 0.4; bao-giay -1.5 0.5
+* nguoi-tay 5 0 -1.8 4.2
+Đoàn miền Nam có bà Nguyễn Thị Bình, mặc áo dài thướt tha. Bà nói nhỏ nhẹ mà lý lẽ sắc bén, nhà báo gọi bà là "Madame Bình".
+hai> Cả Pa-ri đang nói về bà trưởng đoàn của mình!
+? Ai là nữ trưởng đoàn nổi tiếng ở hội nghị? | Bà Nguyễn Thị Bình | Bà Trưng Trắc | Bà Huyện Thanh Quan | Bà Triệu | Bà là người phụ nữ duy nhất ký vào Hiệp định Pa-ri.
+
+== phu
+@ hai 0 0 cuoi; su 0.9 0.3 cuoi; long -0.95 0 cuoi
++ mam-le 0 0.8; hoa-sen -1.7 0.3; noi 1.8 0.2
+Những người Pháp tốt bụng cho đoàn ta mượn nhà ở ngoại ô. Bà con Việt kiều mang rau, mang nước mắm tới. Bé Su-di ngày nào cũng sang ăn nem.
+su> Cháu thích nem lắm! Bao giờ chú về nước, cháu buồn đấy!
+? Bà con Việt kiều giúp đoàn ta thế nào? | Mang rau, nước mắm, nấu ăn giúp | Bán xe | Dạy trượt tuyết | Xây tháp | Nhiều người nước ngoài cũng yêu quý và giúp đỡ Việt Nam.
+
+== photay
+@ su 0 0.2 quyet reo; hai 0.95 0 quyet
++ bao-giay -1.6 0.4; dan-chim 0.8 -2.4; co-sao -1.9 -0.9
+* nguoi-tay 6 0 -1.8 4.4
+Ở Pa-ri, ở Niu Oóc, khắp thế giới, người ta xuống đường đòi chấm dứt chiến tranh ở Việt Nam. Có cả những người mẹ Mỹ, những người lính Mỹ trở về.
+su> Hòa bình cho Việt Nam! Hòa bình!
+? Người dân thế giới xuống đường đòi điều gì? | Hòa bình cho Việt Nam | Kẹo miễn phí | Nghỉ học | Mưa rơi | Lẽ phải có bạn bè ở khắp mọi nơi.
+
+== hoinghi dem
+@ tay -0.8 0 gian chi; tho 0.6 0 quyet
++ ban 0 0.8; dong-ho 1.8 -0.4
+Cuối năm 1972, bản hiệp định sắp xong thì phía Mỹ đổi ý, đem B-52 đánh Hà Nội mười hai ngày đêm. Họ thua đau, đành trở lại bàn họp.
+tho> Các ông ném bom, rồi lại phải ngồi vào đây. Vậy ném để làm gì?
+? Điều gì khiến Mỹ phải quay lại bàn họp? | Thua trận trên bầu trời Hà Nội | Hết cà phê | Trời lạnh | Hết giấy | Thắng trên trời Hà Nội mở đường cho chữ ký ở Pa-ri.
+
+== phu dem
+@ long 0 0 viet; hai 1 0 nghi
++ to-roi -1.6 0.4; den-dien 1.8 0; sach -1.4 0.7
+Hơn hai trăm phiên họp chung, bốn mươi lăm cuộc gặp riêng. Chú Long gõ mòn cả bàn phím. Tóc chú bắt đầu có sợi bạc.
+long> Vài tuần của cháu là bốn năm tám tháng rồi đấy, bác ạ!
+? Hội nghị Pa-ri kéo dài gần bao lâu? | Gần năm năm | Năm ngày | Một tháng | Một trăm năm | Đây là một trong những cuộc đàm phán dài nhất thế kỉ hai mươi.
+
+== hoinghi vang
+@ tho 0 0 vui viet; tay 1 0 binh viet
++ ban 0 0.8; co-sao -1.9 -0.8; to-roi 1.8 0.3
+* nguoi-tay 5 0 -1.8 4.2
+Ngày 27 tháng 1 năm 1973, Hiệp định Pa-ri được ký. Mỹ phải tôn trọng độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ của Việt Nam và rút hết quân về.
+tho> Chúng tôi chỉ mong có vậy từ ngày đầu tiên.
+? Theo Hiệp định Pa-ri, quân Mỹ phải làm gì? | Rút hết về nước | Ở lại mãi | Đưa thêm quân | Chuyển ra đảo | Ngày 29 tháng 3 năm 1973, toán lính Mỹ cuối cùng rời Việt Nam.
+
+== photay sang
+@ hai 0 0 khoc reo; su 0.95 0.3 cuoi vay; long -0.95 0 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* nguoi-tay 6 0 -1.8 4.4
+Bà con Việt kiều đứng chật vỉa hè, cờ đỏ sao vàng tung bay giữa Pa-ri. Năm ấy, ông Lê Đức Thọ được trao giải Nô-ben Hòa bình nhưng từ chối.
+long> Ông bảo: đất nước chưa thật có hòa bình, chưa thể nhận.
+? Vì sao ông Lê Đức Thọ không nhận giải Nô-ben? | Vì Việt Nam chưa thật có hòa bình | Vì giải nhỏ | Vì bận | Vì quên | Hai năm sau, đất nước mới thật sự trọn niềm vui.
+
+== san hoa
+@ long 0 0 cuoi; su -0.95 0.3 vui chi
++ may-in -1.7 0.2; hoa-dao 1.8 -0.4; dan-chim 0.6 -2.2
+* hoc-tro 4 0 -1.8 3.8
+Chú Long về nước, mang theo tấm ảnh chụp chung với Su-di. Sau này đất nước thống nhất, cô bé người Pháp năm xưa đã sang Việt Nam ăn nem.
+su> Nem Hà Nội còn ngon hơn cả nem ở Pa-ri!
+? Câu chuyện cho ta thấy điều gì? | Kiên trì nói lẽ phải sẽ được lắng nghe | Cãi nhau cho vui | Đừng nói chuyện | Ai to tiếng là thắng | Đấu tranh bằng lời nói cũng cần can đảm và bền bỉ.

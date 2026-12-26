@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 12: Khởi nghĩa Lam Sơn và Triều Hậu Lê | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-12-khoi-nghia-lam-son-va-trieu-hau-le.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 7, Bài 16: Khởi nghĩa Lam Sơn (1418 - 1427) | https://vietjack.com/lich-su-7-kn/bai-16-khoi-nghia-lam-son-1418-1427.jsp
+nguon: Wikipedia tiếng Việt: Nguyễn Trãi | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Tr%C3%A3i
+luu: Lời dặn của cha ở biên ải là câu chuyện lưu truyền từ xưa. Lời thư gửi giặc trong truyện được viết lại cho dễ hiểu.
+nhac: dbnSnSnkbV
+hat: 1EMjke7-0kM | Truyền thuyết Hồ Gươm | Đăng Dương
+tieng: 1 nguaphi; 3 nuoc; 5 trong; 6 cong; 7 trong reo; 8 dap; 9 votay
+vai trai = Nguyễn Trãi | dai ao:#4a6a8a vien:#e8d9b0 mu:khan
+vai cha = Cụ Nguyễn Phi Khanh | gia ao:#8a8272 quan:#4a4038 raubac
+vai loi = Lê Lợi | giap ao:#8a3a2e quan:#3a2f2a mu:giap rau
+vai na = Bé Na | be nu ao:#e8a530 quan:#7a4a3a toc:bim
+vai giac = Tướng giặc | giap ao:#5a5a4a quan:#33302a mu:long rau
+
+== nha chieu
+@ trai -0.4 0 vui viet; cha 0.7 0 vui
++ sach 1.8 -0.3; den-dau 0 0.8
+Nguyễn Trãi sinh năm 1380, từ nhỏ đã nổi tiếng thông minh. Ông đọc sách cùng cha, cùng ông ngoại, rồi thi đỗ, ra giúp nước khi còn rất trẻ.
+cha> Con học rộng để làm gì?
+trai> Thưa cha, để giúp dân bớt khổ ạ.
+? Nguyễn Trãi muốn học để làm gì? | Giúp dân bớt khổ | Khoe với bạn | Được ăn ngon | Đi chơi xa | Suốt đời ông chỉ lo cho dân.
+
+== biengioi am
+@ cha -0.6 0 buon; trai 0.5 0 khoc
++ cot-moc 1.9 -0.7
+Năm 1407, giặc Minh chiếm nước ta, bắt cha ông giải về Bắc. Nguyễn Trãi khóc, đi theo cha tới tận cửa ải. Cha ông dừng lại, dặn con quay về.
+cha> Đừng khóc theo cha. Con hãy về lo rửa nhục cho nước, trả thù cho nhà.
+? Cha dặn Nguyễn Trãi điều gì? | Về lo cứu nước | Đi theo cha mãi | Đi buôn | Bỏ học | Cứu nước mới là chữ hiếu lớn nhất.
+
+== thanh am
+@ trai 0 0 nghi viet; giac 1.2 0 vui
++ sach -1.8 -0.4; den-dau -0.2 0.8
+Giặc giam lỏng ông ở thành Đông Quan, dụ ông ra làm quan. Ông từ chối, ngày ngày đọc sách, ngẫm kế sách đánh giặc rồi viết thành Bình Ngô sách.
+giac> Theo ta thì giàu sang!
+trai> Giàu sang mà mất nước thì có gì vui?
+? Nguyễn Trãi làm gì khi giặc dụ dỗ? | Từ chối | Đồng ý ngay | Xin thêm vàng | Bỏ đi chơi | Ông âm thầm viết kế sách đánh giặc.
+
+== nui dem
+@ trai -0.5 0 quyet dua; loi 0.6 0 vui
++ lua 0 0.9 0 0.7
+Nghe tin Lê Lợi dựng cờ ở Lam Sơn, ông trốn khỏi thành, băng rừng tìm đến, dâng Bình Ngô sách. Trong sách, ông khuyên đánh vào lòng người.
+trai> Đánh thành là hạ sách, đánh vào lòng người mới là thượng sách.
+loi> Ta tìm người như ông đã lâu lắm rồi!
+? Nguyễn Trãi dâng sách cho ai? | Lê Lợi | Tướng giặc | Vua nhà Minh | Quang Trung | Ông trở thành người giúp việc quan trọng của Lê Lợi.
+
+== rung
+@ trai -0.4 0 vui viet; na 0.7 0.3 ngac chi
++ kien 1.7 0 0 0.8; cay 1.9 -1
+Chuyện kể rằng ông lấy mỡ viết lên lá cây tám chữ: Lê Lợi làm vua, Nguyễn Trãi làm tôi. Kiến ăn mỡ, lá thủng thành chữ, trôi theo suối về khắp nơi. Ai cũng cho là ý trời.
+na> Bà ơi, lá biết viết chữ này!
+? Trong truyện kể, con gì đã "viết" chữ trên lá? | Con kiến | Con chim | Con voi | Con cá | Đó là truyện dân gian. Nó cho thấy dân rất tin nghĩa quân.
+
+== trai
+@ trai -0.5 0 quyet viet; loi 0.6 0 quyet
++ co -1.9 -0.8; nghien -0.5 0.9; trong 1.9 -0.6
+* linh 5 0.6 -1.7 3.6
+Suốt mấy năm đánh giặc, ông viết hàng chục bức thư gửi tướng Minh. Lời thư lúc mềm lúc cứng, khiến nhiều thành giặc mở cửa hàng mà không cần đánh.
+loi> Ngòi bút của ông mạnh bằng mười vạn quân!
+? Ông dùng gì để khiến giặc ra hàng? | Những bức thư | Tiếng sáo | Bánh ngọt | Pháo hoa | Thư của ông được gom lại trong tập Quân trung từ mệnh.
+
+== thanh vang
+@ loi -0.6 0 vui; giac 0.7 0 lo cui; trai -1.5 0 vui
++ co 2 -0.8; ngua 1.9 -1 -30 0.8
+Cuối năm 1427, giặc xin hàng. Có người muốn giết cho hả giận. Nguyễn Trãi khuyên nên cho chúng về, cấp cả thuyền, ngựa, để hai nước được yên lâu dài.
+giac> Đa tạ các ngài đã mở đường cho chúng tôi về.
+? Nguyễn Trãi khuyên đối xử với giặc hàng ra sao? | Cho về nước an toàn | Bắt làm việc | Nhốt lại | Đuổi vào rừng | Đó là tấm lòng nhân nghĩa của cha ông ta.
+
+== cung vang
+@ trai 0 0 quyet gio; loi 1.1 0 vui
++ cuon-to 0 0.8 0 1; co-theu -1.9 -0.6
+* dan-reo 6 0 -1.7 4.4
+Ông thay lời Lê Lợi viết Bình Ngô đại cáo, tuyên bố nước ta đã độc lập. Bài cáo hùng hồn như một bản Tuyên ngôn Độc lập của người Việt.
+trai> Việc nhân nghĩa cốt ở yên dân, quân điếu phạt trước lo trừ bạo!
+? Bài văn tuyên bố độc lập năm 1428 tên là gì? | Bình Ngô đại cáo | Truyện Kiều | Hịch tướng sĩ | Chiếu dời đô | "Bình Ngô" là dẹp yên giặc Minh.
+
+== nui chieu
+@ trai -0.2 0 buon; na 0.8 0.3 buon
++ tre 1.9 -0.9; cuoc-xeng -1.7 -0.3
+Về già, ông lui về Côn Sơn, bạn với suối, với thông. Năm 1442, ông bị kẻ xấu vu oan trong vụ án Lệ Chi Viên, cả nhà chịu tội chết. Ai cũng xót thương.
+trai> Côn Sơn suối chảy rì rầm, ta nghe như tiếng đàn cầm bên tai.
+? Chuyện gì đáng buồn đã xảy ra với Nguyễn Trãi? | Bị vu oan | Bị lạc đường | Bị mất sách | Bị ngã ngựa | Hơn hai mươi năm sau, vua Lê Thánh Tông minh oan cho ông.
+
+== lop
+@ na -0.4 0.3 cuoi reo; trai 0.6 0 vui
++ sach 1.8 -0.4; hoa-dao -1.9 -0.6
+Vua Lê Thánh Tông viết về ông: tấm lòng Ức Trai sáng như sao Khuê. Năm 1980, UNESCO tôn vinh ông là danh nhân văn hóa của thế giới.
+na> Chú sao Khuê ơi, cháu thấy chú trong sách Tiếng Việt đấy!
+? Lòng Nguyễn Trãi được ví sáng như gì? | Sao Khuê | Đèn pin | Ngọn nến | Đom đóm | Ức Trai là tên hiệu của Nguyễn Trãi.

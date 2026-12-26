@@ -1,0 +1,85 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 19: Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917 | https://vietjack.com/lich-su-8-kn/bai-19-phong-trao-yeu-nuoc-chong-phap-o-viet-nam-tu-dau-the-ki-xx.jsp
+nguon: Wikipedia tiếng Việt: Phan Châu Trinh | https://vi.wikipedia.org/wiki/Phan_Ch%C3%A2u_Trinh
+luu: Bé Thơm và bác Hai là nhân vật kể chuyện. Phong trào Duy tân, vụ chống thuế năm 1908 và đám tang năm 1926 là có thật.
+nhac: dnbbokCdbV
+tieng: 1 but; 2 trong; 3 cat; 4 chuong72; 5 trong; 6 songbien; 7 but; 8 sam; 9 votay
+vai trinh = Phan Châu Trinh | ao:#f1ece0 quan:#e9e2d6 toc:ngan rau
+vai hai = Bác Hai | ao:#6b4f35 quan:#33291f mu:khan
+vai thom = Bé Thơm | be nu ao:#5aa56a quan:#33475c toc:bim
+vai lai = Ông lý trưởng | dai ao:#2b2a3a vien:#8a8272 mu:khan rau
+
+== lang som
+@ trinh -0.4 0 nghi; hai 0.7 0 buon
++ rom -1.9 -0.9; gieng 1.8 -0.8
+Phan Châu Trinh quê ở Quảng Nam. Cha mẹ mất sớm, cậu nương nhờ anh, học rất giỏi, đỗ Phó bảng rồi ra làm quan. Nhưng càng nhìn dân mình khổ, ông càng day dứt.
+trinh> Dân mình khổ vì không biết chữ, không biết quyền của mình.
+? Phan Châu Trinh quê ở đâu? | Quảng Nam | Hà Giang | Cà Mau | Hải Phòng | Quảng Nam nổi tiếng là đất học.
+
+== phu
+@ trinh 0 0 quyet
++ so-gao 1.7 0.1; ban 0 0.8; sach -1.7 -0.2
+Năm 1905, ông trả mũ áo, từ quan. Ông cùng Trần Quý Cáp, Huỳnh Thúc Kháng đi khắp miền Trung, tới đâu cũng nói chuyện đổi mới với dân.
+trinh> Trong tay áo quan chẳng cứu được ai. Ta về với dân thôi!
+? Vì sao ông từ quan? | Để đi giúp dân đổi mới | Để đi chơi | Vì mệt | Vì hết tiền | Ông tin rằng dân có giỏi lên thì nước mới mạnh.
+
+== dinh
+@ trinh 0 0 vui chi; hai 0.95 0 ngac; thom -1 0.3 vui
++ bang 1.9 -0.9 -20 0.9
+* dan 6 0 -1.8 4.2
+Ông nêu ba điều. Khai dân trí là mở mang hiểu biết. Chấn dân khí là làm cho người dân mạnh mẽ. Hậu dân sinh là làm cho đời sống ấm no.
+trinh> Biết nhiều, gan lớn, bụng no: đủ ba điều ấy là nước mạnh!
+? "Khai dân trí" nghĩa là gì? | Mở mang hiểu biết cho dân | Khai hoang | Mở cửa hàng | Khai tên | Muốn làm chủ đất nước, người dân phải hiểu biết.
+
+== san vang
+@ hai -0.4 0 lo cui; trinh 0.5 0 cuoi dua; thom 1.3 0.3 cuoi
++ ban -1.8 -0.4 0 0.8
+Hồi ấy đàn ông còn búi tóc dài. Phong trào Duy tân rủ nhau cắt tóc ngắn cho gọn, mặc áo vải nội, vừa cắt vừa hát bài ca cắt tóc rất vui.
+hai> Nhẹ cả đầu! Chạy nhảy sướng ghê!
+? Phong trào rủ đàn ông làm gì cho gọn gàng? | Cắt tóc ngắn | Để râu dài | Đội mũ vàng | Đi guốc cao | Cắt tóc ngắn cũng là cắt bỏ cái cũ lạc hậu.
+
+== lop
+@ thom -0.4 0.2 vui viet; trinh 0.7 0 vui chi
++ bang -1.9 -0.9 20 0.9; sach 1.8 -0.3; xe-dap 2.2 0.1 60 0.8
+* hoc-tro 4 0 -1.5 3.8
+Hàng chục ngôi trường mới mọc lên, dạy chữ Quốc ngữ, toán, địa lý, dạy cả thể dục. Con gái cũng được đến trường. Rồi mở hội buôn, trồng quế, dệt vải.
+thom> Lần đầu tiên con gái như con được cầm phấn!
+? Trường mới có điều gì khác trường xưa? | Dạy chữ Quốc ngữ, con gái cũng được học | Chỉ dạy bơi | Không có thầy | Chỉ học ban đêm | Ngày trước con gái hầu như không được đi học.
+
+== pho am
+@ hai 0 0 quyet gio; lai 0.95 0 lo; thom -1 0.3 quyet
++ trong -1.8 -0.2
+* dan 7 0 -1.8 4.6
+Năm 1908, sưu thuế nặng quá, dân Quảng Nam kéo nhau đi xin giảm thuế, đi hàng nghìn người, tay không, rất trật tự. Phong trào lan khắp miền Trung.
+hai> Dân đói lắm rồi, xin quan giảm thuế!
+? Năm 1908, dân miền Trung đấu tranh đòi gì? | Giảm sưu thuế | Thêm ngày lễ | Xây cầu | Nuôi voi | Họ đi tay không nhưng rất đông và rất kiên quyết.
+
+== dao
+@ trinh 0 0 quyet danh
++ da -1.6 -0.2 0 1.2; da 1.7 -0.4; dan-chim 0 -1.8
+Pháp thẳng tay đàn áp, đày ông ra Côn Đảo. Ở đó, tù nhân phải đập đá dưới nắng cháy. Ông làm thơ: xách búa đánh tan năm bảy đống, ra tay đập bể mấy trăm hòn.
+trinh> Những kẻ vá trời khi lỡ bước, gian nan chi kể việc con con!
+? Ở Côn Đảo, ông phải làm việc gì? | Đập đá | Câu cá | Hái dừa | Trồng hoa | Bài thơ Đập đá ở Côn Lôn được học trong sách Ngữ văn.
+
+== photay
+@ trinh 0 0 quyet viet
++ ban 0 0.9; den-dien -1.8 -0.4; bao-giay 1.6 0.2
+Ra tù, ông sang Pháp hơn mười năm, làm nghề sửa ảnh để sống. Ông viết báo, diễn thuyết đòi quyền cho dân Việt, và quen thân anh thanh niên Nguyễn Tất Thành.
+trinh> Tôi già rồi, trông cả vào lớp trẻ các anh.
+? Ở Pháp ông sống bằng nghề gì? | Sửa ảnh | Lái tàu | Đánh cá | Làm vua | Ở Pa-ri, ông và Nguyễn Tất Thành cùng lo việc nước.
+
+== phosaigon mua
+@ hai -0.4 0 khoc; thom 0.6 0.3 khoc
++ hoa-sen -1.8 -0.2; den 1.8 -0.4
+* dan-pho 7 0 -1.8 4.8
+Năm 1925 ông về nước, chưa được bao lâu thì mất ở Sài Gòn, ngày 24 tháng 3 năm 1926. Hơn sáu vạn người đưa tang ông, dài kín các con phố.
+thom> Đông người quá bác ơi, ai cũng đeo băng tang.
+? Đám tang của ông có khoảng bao nhiêu người? | Hơn sáu vạn | Sáu người | Sáu mươi | Không ai | Đám tang trở thành cuộc biểu dương lòng yêu nước.
+
+== lop sang
+@ thom 0 0.2 vui dua
++ sach 1.8 -0.3; co-sao -1.9 -0.8; hoa-sen 2 0.2
+* hoc-tro 6 0 -1.5 4.4
+Khắp cả nước có trường học, con đường mang tên Phan Châu Trinh. Mỗi khi mở một trang sách, ta đang tiếp nối điều ông mong: người dân hiểu biết.
+thom> Hôm nay con học thêm một chữ, là giúp ông một viên gạch!
+? Cách tốt nhất để nhớ ơn Phan Châu Trinh là gì? | Chăm học, mở mang hiểu biết | Ngủ nhiều | Xé sách | Không làm gì | Dân hiểu biết là mong ước cả đời ông.

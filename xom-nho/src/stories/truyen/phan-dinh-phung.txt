@@ -1,0 +1,85 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 18: Phong trào chống Pháp trong những năm 1885 - 1896 | https://vietjack.com/lich-su-8-kn/bai-18-phong-trao-chong-phap-trong-nhung-nam-1885-1896.jsp
+nguon: Wikipedia tiếng Việt: Phan Đình Phùng | https://vi.wikipedia.org/wiki/Phan_%C4%90%C3%ACnh_Ph%C3%B9ng
+luu: Bé Sung là nhân vật kể chuyện. Khởi nghĩa Hương Khê, việc Cao Thắng đúc súng kiểu Pháp và trận Vụ Quang là có thật.
+nhac: nlCnCCCbbC
+hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
+tieng: 0 trong; 2 trong; 3 dap; 4 bua bua; 5 no reo; 6 nuoc no; 8 sam; 9 trong
+vai phan = Phan Đình Phùng | dai ao:#3a4a5a vien:#d9c89a mu:khan rau
+vai thang = Cao Thắng | tre ao:#5a4a3a quan:#33291f mu:khan
+vai sung = Bé Sung | be ao:#e8a530 quan:#4a3a2f toc:chom
+vai ren = Bác thợ rèn | ao:#4a3a32 quan:#33291f kho mu:khan
+vai tay = Quan Pháp | ao:#2f4a7a quan:#e9e2d6 mu:coi mau:#e9e2d6 da:#f2cda8 rau
+
+== cung
+@ phan 0 0 quyet
++ co-theu -1.9 -0.6
+* quan 6 0 -1.7 4
+Phan Đình Phùng đỗ đầu kỳ thi Đình năm 1877, làm quan Ngự sử, chuyên nói thẳng những điều sai trái. Vì cương trực, ông bị cách chức, đuổi về quê ở Hà Tĩnh.
+phan> Điều phải thì tôi nói, dù có mất mũ mất áo cũng nói.
+? Vì sao ông bị mất chức quan? | Vì dám nói thẳng | Vì ngủ gật | Vì đến muộn | Vì hát hay | Ngự sử là chức quan can ngăn vua và các quan.
+
+== lang am
+@ phan -0.4 0 lo; sung 0.7 0.3 lo
++ khoi 1.9 -1.2; cong -2 -1.2 0 0.7
+Kinh thành Huế thất thủ, vua Hàm Nghi ra Hà Tĩnh, xuống chiếu Cần Vương kêu gọi người tài giúp nước. Phan Đình Phùng lập tức hưởng ứng.
+phan> Nước nguy, chuyện cũ bỏ qua hết. Ta lên đường!
+? Chiếu Cần Vương kêu gọi điều gì? | Giúp vua cứu nước | Đi xem hội | Nộp thêm thuế | Học chữ mới | Phong trào Cần Vương bắt đầu từ năm 1885.
+
+== nui
+@ phan 0 0 quyet gio; thang 0.95 0 quyet
++ co -1.9 -0.8; trong 1.9 -0.7
+* ba-ba 6 0 -1.8 4.4
+Ông dựng căn cứ ở vùng núi Hương Khê, chia quân thành mười lăm thứ, mỗi thứ giữ một vùng. Nghĩa quân mặc áo nâu, chân quấn xà cạp, kỷ luật rất nghiêm.
+thang> Bẩm cụ, trai tráng bốn tỉnh đều xin theo cờ nghĩa!
+? Căn cứ của nghĩa quân đặt ở đâu? | Núi rừng Hương Khê | Giữa kinh thành | Trên đảo | Trong chợ | Bốn tỉnh là Thanh Hóa, Nghệ An, Hà Tĩnh, Quảng Bình.
+
+== rung am
+@ thang -0.4 0 nghi; ren 0.6 0 nghi; sung 1.4 0.3 lo
++ giao -1.9 -0.4; bo-cui 1.9 0
+Giặc có súng bắn nhanh, nghĩa quân chỉ có giáo mác và súng cũ, bắn một phát phải nhồi thuốc rất lâu. Đánh mãi thế này thì thiệt quá.
+sung> Súng mình bắn một phát, súng nó bắn năm phát rồi chú ơi!
+? Nghĩa quân gặp khó khăn gì? | Vũ khí thua kém giặc | Thiếu nhạc | Thiếu diều | Thiếu hoa | Cao Thắng quyết tìm cách làm ra súng tốt như của giặc.
+
+== lo
+@ thang -0.4 0 vui chi; ren 0.6 0 vui danh; sung 1.4 0.3 ngac
++ gom -1.8 -0.2; no-than 1.9 -0.6 0 0.8
+Cao Thắng đem khẩu súng lấy được của Pháp tháo tung ra, xem từng con ốc. Ông cùng thợ rèn thu gom nồi đồng, mâm đồng, sắt vụn, tự tay làm ra súng giống hệt.
+ren> Ruột gà bật lửa làm lò xo, được rồi, được rồi!
+thang> Người ta làm được thì mình cũng làm được!
+? Cao Thắng học làm súng bằng cách nào? | Tháo súng của giặc ra xem | Hỏi quan Pháp | Nằm mơ | Mua sách | Nghĩa quân đã chế tạo được hàng trăm khẩu súng.
+
+== nui som
+@ thang 0 0 cuoi gio; phan -0.95 0 vui; sung 1 0.3 cuoi reo
++ co -1.9 -0.8
+* ba-ba 5 0 -1.8 4
+Bắn thử, đoàng! Đạn trúng đích. Cả núi rừng reo vang. Sau này, người Pháp cầm khẩu súng của nghĩa quân cũng phải kinh ngạc, khen là khéo lạ thường.
+phan> Có trí này, có gan này, lo gì không giữ được nước!
+? Người Pháp nghĩ gì về súng của nghĩa quân? | Kinh ngạc vì quá khéo | Chê xấu | Không để ý | Cười nhạo | Khẩu súng cho thấy trí sáng tạo của người Việt.
+
+== song
+@ phan -0.4 0 quyet chi; sung 0.6 0.3 cuoi; tay 1.5 -0.3 lo chay
++ dong-go 1.9 -1 20 0.9; song-dang 0 -1.8
+Năm 1894, ở Vụ Quang, ông cho đắp chặn thượng nguồn suối. Khi giặc lội qua lòng suối cạn, nghĩa quân phá đập. Nước cùng gỗ ào ào lao xuống, giặc trở tay không kịp.
+sung> Con suối quê mình cũng biết đánh giặc!
+? Trận Vụ Quang, nghĩa quân dùng gì đánh giặc? | Nước suối và gỗ | Tuyết | Pháo hoa | Đàn kiến | Mưu kế ấy giống trận sông Bạch Đằng thuở trước.
+
+== nha
+@ phan 0 0 quyet; tay 1.1 0 gian chi
+Giặc đào mồ mả tổ tiên, bắt người thân của ông để ép ông hàng. Có người viết thư dụ dỗ. Ông đau lòng lắm, nhưng vẫn lắc đầu.
+phan> Nay ta chỉ có một ngôi mộ to phải giữ, là nước Việt Nam.
+? "Ngôi mộ to" mà ông nói tới là gì? | Đất nước Việt Nam | Ngọn núi | Kho vàng | Ngôi nhà của ông | Ông đặt nước lên trên nhà.
+
+== rung am
+@ phan -0.3 0 buon ngoi; sung 0.7 0.3 khoc
++ lua -1.4 0.4 0 0.6; co 1.9 -0.9
+Cao Thắng hi sinh khi mới hai mươi chín tuổi. Rồi cuối năm 1895, cụ Phan bị thương, lâm bệnh, qua đời giữa rừng sâu. Khởi nghĩa Hương Khê kéo dài mười năm thì dừng lại.
+sung> Cụ ơi, con vẫn giữ khẩu súng của chú Thắng đây.
+? Khởi nghĩa Hương Khê kéo dài khoảng bao lâu? | Mười năm | Mười ngày | Một trăm năm | Một tháng | Đây là cuộc khởi nghĩa lớn nhất của phong trào Cần Vương.
+
+== dinhnui vang
+@ sung 0 0.2 quyet chap
++ co-theu 1.9 -0.8; cay -1.9 -1
+Lửa Hương Khê không tắt. Mười năm sau, những người trẻ xứ Nghệ như Phan Bội Châu lại lên đường tìm lối đi mới cho đất nước.
+sung> Đường này chưa tới thì mình đi đường khác, nhất định sẽ tới!
+? Sau Hương Khê, những người yêu nước làm gì? | Tìm con đường cứu nước mới | Bỏ cuộc | Theo giặc | Đi ngủ | Thế kỉ hai mươi mở ra với nhiều con đường mới.

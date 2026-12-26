@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-9-kn/bai-8-cach-mang-thang-tam-nam-1945.jsp
+nguon: Wikipedia tiếng Việt: Hang Pác Bó | https://vi.wikipedia.org/wiki/Khu_di_t%C3%ADch_P%C3%A1c_B%C3%B3
+luu: Bé Slao là nhân vật kể chuyện. Hang Cốc Bó, suối Lê-nin, chiếc vòng bạc và bài thơ "Tức cảnh Pác Bó" là có thật.
+nhac: vVdhobnVVV
+hat: PMN4F-Iam-A | Tiếng hát giữa rừng Pác Bó | NSƯT Phương Nga
+tieng: 0 buoc; 1 vut; 2 nuoc; 3 but; 4 nuoc; 5 votay; 6 reo; 7 lua; 8 trong; 9 chimhot
+vai ke = Ông Ké | ao:#2f3a5a quan:#26222a mu:khan rau
+vai slao = Bé Slao | be nu ao:#33475c quan:#26222a toc:bim
+vai vai = Chú cán bộ | tre ao:#6b4f35 quan:#33302f mu:khan
+vai me = Mẹ Slao | nu ao:#2b2a3a quan:#26222a mu:khan
+
+== nui som
+@ ke 0 0 vui; vai 0.95 0 vui; slao -1 0.3 ngac
++ cot-moc 1.8 -0.6; hoa-dao -1.9 -0.9; ba-lo 1.4 0.4
+Ngày 28 tháng 1 năm 1941, mùa xuân biên giới se lạnh, hoa mơ nở trắng. Một người mảnh khảnh, mặc áo chàm, dừng lại bên cột mốc 108 rồi cúi xuống nâng nắm đất quê hương.
+slao> Ông ơi, sao ông ôm nắm đất mà mắt ông ướt?
+? Bác Hồ về nước ngày nào? | 28 tháng 1 năm 1941 | 5 tháng 6 năm 1911 | 2 tháng 9 năm 1945 | 7 tháng 5 năm 1954 | Bác trở về sau đúng ba mươi năm xa Tổ quốc.
+
+== hang
+@ ke -0.4 0 vui; vai 0.6 0 lo
++ giuong -1.7 -0.9 20 0.8; ba-lo 1.5 0.2
+Người dân gọi bác là ông Ké, nghĩa là ông già đáng kính. Ông ở trong hang Cốc Bó lạnh buốt, giường là mấy tấm ván kê lên đá, lót lá khô.
+vai> Hang lạnh lắm, mời ông về bản ở cho ấm.
+ke> Ở đây kín đáo, lại có suối, thế là sang rồi!
+? Ông Ké ngủ ở đâu? | Trong hang đá, trên ván gỗ | Trong khách sạn | Trên nhà lầu | Dưới thuyền | Ở hang để giữ bí mật, khỏi liên lụy dân bản.
+
+== song
+@ ke 0 0 vui chi; slao 0.9 0.3 vui
++ da -1.7 -0.4 0 1.2; dan-chim 0 -1.9
+Trước hang có dòng suối xanh như ngọc, ông đặt tên là suối Lê-nin, còn ngọn núi là núi Các Mác. Sáng nào ông cũng tập thể dục, tắm suối giữa trời rét.
+ke> Rèn cho người khỏe thì mới làm được việc lớn, cháu ạ!
+? Ông Ké đặt tên dòng suối là gì? | Suối Lê-nin | Suối Tiên | Suối Cá | Suối Bạc | Nước suối trong vắt, đứng trên bờ nhìn thấy cá bơi.
+
+== nui
+@ ke 0 0 vui viet
++ da -1.7 -0.4 0 1.2; sach 1.7 -0.1; ban 0 0.9
+Bên bờ suối có phiến đá chông chênh, ông dùng làm bàn dịch sách, viết báo. Ông làm thơ vui: sáng ra bờ suối, tối vào hang, cháo bẹ rau măng vẫn sẵn sàng.
+ke> Bàn đá chông chênh dịch sử Đảng, cuộc đời cách mạng thật là sang!
+? Bàn làm việc của ông Ké làm bằng gì? | Phiến đá | Vàng | Gỗ lim | Kính | Bài thơ tên là Tức cảnh Pác Bó.
+
+== lop
+@ ke -0.5 0 vui chi; slao 0.5 0.2 cuoi viet; me 1.4 0 vui viet
++ bang -1.9 -0.9 20 0.9
+* dan 4 0 -1.5 3.4
+Ông mở lớp dạy chữ cho bà con. Ai bận nương rẫy thì ông viết chữ to lên cổng làng, đi ngang đọc được chữ mới thì được qua.
+slao> A là cái nêm, e là cái móc! Cháu đọc được rồi, cho cháu qua nhé!
+? Ông Ké dạy bà con điều gì? | Học chữ | Lái xe | Bơi lội | Nấu bánh | Biết chữ thì mới hiểu được việc nước.
+
+== chienkhu
+@ ke 0 0 quyet; vai -0.95 0 quyet
++ den-dau 0.4 0.9; co -1.8 -0.8
+* dan 4 0 -1.7 3.4
+Tháng 5 năm 1941, trong lán nhỏ Khuổi Nặm, ông chủ trì một cuộc họp lớn, lập ra Mặt trận Việt Minh: mọi người yêu nước, dù giàu nghèo, già trẻ, đều đoàn kết lại.
+ke> Bây giờ, việc cứu nước là cao hơn hết thảy!
+? Mặt trận được lập ra tháng 5 năm 1941 tên là gì? | Việt Minh | Lam Sơn | Tây Sơn | Cần Vương | Việt Minh tập hợp tất cả những người yêu nước.
+
+== nha
+@ ke 0 0 vui dua; slao 0.9 0.3 cuoi reo
++ vong -1.7 -0.8 0 0.9; bao-gao 1.8 0 0 0.8
+Có lần đi công tác xa, bé Slao nhờ ông mua cho chiếc vòng bạc. Hơn hai năm sau ông trở lại, tay mở gói vải nhỏ: chiếc vòng bạc mới tinh.
+slao> Ôi, ông vẫn nhớ lời cháu ạ!
+ke> Cháu nhờ là chuyện nhỏ, nhưng ông đã hứa thì phải làm cho được.
+? Chuyện chiếc vòng bạc dạy ta điều gì? | Đã hứa thì phải giữ lời | Phải đeo vòng | Phải đi xa | Phải mua quà đắt | Giữ lời hứa dù với một em bé.
+
+== rung
+@ ke -0.4 0 vui; vai 0.6 0 vui
++ lua 1.6 0.1 0 0.5; noi -1.8 -0.3
+Thức ăn hằng ngày là cháo ngô, măng rừng, ốc suối. Có bát cháo gà bà con biếu, ông đem cho người ốm. Ông bảo: mọi người ăn sao, tôi ăn vậy.
+vai> Ông gầy quá, ông ăn thêm đi ạ!
+? Có bát cháo gà, ông Ké làm gì? | Đem cho người ốm | Ăn hết một mình | Đổ đi | Bán lấy tiền | Bác luôn nghĩ đến người khác trước mình.
+
+== nui vang
+@ ke 0 0 vui vay; slao 0.9 0.3 cuoi vay; vai -0.95 0 vui
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan 6 0 -1.8 4.2
+Từ Pác Bó, phong trào Việt Minh như nước suối tràn khắp Cao Bằng, rồi cả nước. Bốn năm sau, ông Ké ấy đọc Tuyên ngôn Độc lập ở Hà Nội.
+vai> Từ hang đá nhỏ này mà ra cả một mùa thu độc lập!
+? Bốn năm sau, ông Ké làm việc trọng đại gì? | Đọc Tuyên ngôn Độc lập | Đi thi chạy | Xây lâu đài | Trồng dưa | Đó là ngày 2 tháng 9 năm 1945.
+
+== song hoa
+@ slao 0 0.2 vui chi; me 0.95 0 vui
++ hoa-dao -1.9 -0.8; hoa-sen 1.8 0
+* hoc-tro 5 0 -1.8 4
+Pác Bó nghĩa là đầu nguồn. Ngày nay, ai lên Cao Bằng cũng ghé thăm hang nhỏ, nhúng tay vào dòng suối trong, và nhớ ông Ké áo chàm.
+slao> Nước ở đây mát lắm. Các bạn nhớ lên chơi nhé!
+? "Pác Bó" nghĩa là gì? | Đầu nguồn | Núi cao | Con cá | Mùa xuân | Đầu nguồn của suối, và cũng là đầu nguồn của cách mạng.

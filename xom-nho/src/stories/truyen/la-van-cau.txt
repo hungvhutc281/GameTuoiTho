@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 14: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1946 - 1950 | https://vietjack.com/lich-su-9-kn/bai-14-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
+nguon: Wikipedia tiếng Việt: La Văn Cầu | https://vi.wikipedia.org/wiki/La_V%C4%83n_C%E1%BA%A7u
+nguon: Wikipedia tiếng Việt: Chiến dịch Biên giới | https://vi.wikipedia.org/wiki/Chi%E1%BA%BFn_d%E1%BB%8Bch_Bi%C3%AAn_gi%E1%BB%9Bi
+luu: Bé Vân và mẹ La Văn Cầu được viết thêm lời thoại cho dễ hiểu. Trận Đông Khê và việc La Văn Cầu bị thương vẫn đánh bộc phá là có thật.
+nhac: hbVnCCCVVV
+tieng: 0 chimhot; 1 buoc; 2 votay; 3 buoc; 4 no; 5 no; 6 quanreo no; 7 reo; 8 votay; 9 trong
+vai cau = La Văn Cầu | tre ao:#6b7d56 quan:#56663f mu:beo
+vai me = Mẹ Cầu | nu ao:#2b2a3a quan:#26222a mu:van
+vai ban = Đồng đội | tre ao:#7a8a5a quan:#56663f mu:beo
+vai van = Bé Vân | be nu ao:#33475c quan:#26222a toc:bim
+vai bac = Bác Hồ | ao:#a89a7a quan:#8a7a5a toc:ngan rau
+
+== nui som
+@ cau -0.4 0 vui; me 0.6 0 buon om
++ nha-san -1.9 -1.6 20 0.8; trau 1.9 -0.8 -40 0.9
+La Văn Cầu là người Tày, quê ở Trùng Khánh, Cao Bằng. Giặc Pháp chiếm quê, cha anh bị bắt đi phu rồi mất. Mười sáu tuổi, anh khai thêm tuổi để được đi bộ đội.
+me> Con ăn no đã rồi hãy đi, Cầu ơi.
+? La Văn Cầu là người dân tộc nào? | Tày | Chăm | Khơ-me | Ê-đê | Tên thật của anh là Sầm Phúc Hướng.
+
+== duongrung
+@ cau 0 0 vui; ban 0.95 0 vui
++ ba-lo -1.3 0.2; bao-gao 1.8 0
+* bo-doi 5 0 -1.8 4
+Mùa thu năm 1950, ta mở chiến dịch Biên giới để phá vòng vây của giặc. Trận mở đầu là đồn Đông Khê, nằm giữa con đường số 4.
+ban> Đông Khê là cái chốt cửa. Gãy chốt là cửa mở!
+? Trận mở đầu chiến dịch Biên giới là trận nào? | Đông Khê | Him Lam | Ngọc Hồi | Vạn Tường | Chiến dịch diễn ra từ tháng 9 đến tháng 10 năm 1950.
+
+== nui
+@ bac 0 0 quyet chi; ban 0.95 0 vui; cau -0.95 0 vui
++ da -1.8 -0.5 0 1.2; co-sao 1.9 -0.8
+Chính Bác Hồ cũng ra mặt trận. Bác leo lên một ngọn núi cao, cầm ống nhòm nhìn xuống đồn giặc, vui vẻ động viên bộ đội.
+bac> Các chú quyết thắng thì Bác cháu ta cùng thắng!
+? Ai đã ra tận mặt trận động viên bộ đội? | Bác Hồ | Vua Bảo Đại | Phan Bội Châu | Tướng Pháp | Có một bức ảnh rất đẹp ghi lại Bác trên đài quan sát.
+
+== rung dem
+@ cau 0 0 quyet; ban 0.95 0 lo
++ hom-dan -1.7 0; khoi 1.9 -1.3
+* bo-doi 4 0 -1.8 3.6
+Đêm 16 tháng 9, La Văn Cầu chỉ huy tổ bộc phá: ôm gói thuốc nổ tới sát lô cốt, phá tung để mở đường cho đồng đội xông lên.
+cau> Tôi đi trước. Tôi ngã thì anh lên tiếp!
+? Tổ của anh Cầu có nhiệm vụ gì? | Phá lô cốt mở đường | Nấu cơm | Thổi kèn | Lái xe | Bộc phá là gói thuốc nổ lớn.
+
+== chienhao dem
+@ cau 0 0 quyet cui; ban 1 0 lo
++ hom-dan -1.6 0.2; khoi 1.8 -1.2; khoi -1.9 -1.4
+Đạn giặc bay như mưa. Anh bị thương vào tay phải và má, ngất đi. Tỉnh dậy, việc đầu tiên anh hỏi là lô cốt đã phá được chưa.
+ban> Chưa! Nhưng cậu bị thương nặng lắm, lui về đi!
+? Tỉnh dậy, anh Cầu hỏi điều gì đầu tiên? | Lô cốt đã phá được chưa | Có gì ăn không | Mấy giờ rồi | Mũ của tôi đâu | Anh nghĩ đến nhiệm vụ trước bản thân mình.
+
+== chienhao dem
+@ cau 0 0 quyet; ban 0.95 0 khoc
++ tui-thuoc -1.7 0; khoi 1.8 -1.3
+Cánh tay phải gãy nát, vướng quá không tiến lên được. Anh cắn răng nhờ đồng đội bỏ hẳn cánh tay ấy đi, để tay trái còn ôm được bộc phá.
+cau> Nhanh lên cậu ơi, đồng đội đang chờ mình mở đường!
+? Vì sao anh Cầu vẫn tiến lên dù bị thương? | Để mở đường cho đồng đội | Vì không đau | Vì lạc đường | Vì muốn về nhà | Lòng quyết tâm của anh khiến ai cũng cảm phục.
+
+== chienhao am
+@ cau 0 0 quyet danh; ban -0.95 0 quyet gio
++ khoi 1.7 -1.2; lua 1.8 -1 0 0.7; co-sao -1.9 -0.8
+* bo-doi 5 0 -1.8 4
+Một tay ôm bộc phá, anh lao tới chân lô cốt. Một tiếng nổ long trời. Lô cốt sập! Đồng đội ào lên như nước vỡ bờ. Đông Khê được giải phóng.
+ban> Xung phong! Vì Cầu, vì Tổ quốc!
+? Chuyện gì xảy ra sau tiếng nổ? | Lô cốt sập, quân ta xông lên | Quân ta rút lui | Trời đổ tuyết | Giặc thắng | Trận Đông Khê thắng lợi ngày 18 tháng 9 năm 1950.
+
+== duongrung vang
+@ ban 0 0 cuoi reo; van 0.9 0.3 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan 6 0 -1.8 4.2
+Mất Đông Khê, quân Pháp trên đường số 4 hoảng loạn tháo chạy. Cả một dải biên giới dài bảy trăm rưỡi cây số được giải phóng. Đường sang các nước bạn đã mở.
+van> Các anh ơi, đường về bản em thông rồi!
+? Chiến dịch Biên giới mang lại điều gì? | Giải phóng biên giới, mở đường ra thế giới | Mất thêm đất | Đóng cửa biên giới | Không thay đổi gì | Từ đây ta giành thế chủ động trên chiến trường.
+
+== hoinghi
+@ bac -0.4 0 vui dua; cau 0.6 0 vui
++ huy-chuong -1.7 0; co-sao 1.9 -0.8
+* bo-doi 4 0 -1.8 3.8
+Năm 1952, La Văn Cầu là một trong bảy anh hùng đầu tiên của nước ta. Anh tập viết bằng tay trái, tập làm mọi việc, tiếp tục ở lại quân đội.
+bac> Chú Cầu một tay mà làm được việc của nhiều người!
+? Mất tay phải, anh Cầu làm gì? | Tập viết bằng tay trái | Không làm gì nữa | Buồn mãi | Bỏ quân đội | Anh vẫn học, vẫn làm việc cho đến ngày nghỉ hưu.
+
+== lop
+@ van 0 0.2 vui chi; me 0.95 0 vui
++ co-sao -1.9 -0.8; hoa-sen 1.8 0; huy-chuong -1.7 0
+* hoc-tro 5 0 -1.5 4
+Ông La Văn Cầu sống giản dị giữa Hà Nội, thường đến trường kể chuyện cho học sinh. Ông mất năm 2026, thọ chín mươi lăm tuổi, để lại một tấm gương sáng.
+van> Khi thấy khó, em nhớ tới ông Cầu là em làm tiếp!
+? Khi gặp khó, em học được gì từ ông La Văn Cầu? | Quyết tâm, không bỏ cuộc | Đợi người khác làm | Khóc | Trốn đi | Ý chí giúp ta vượt qua cả những điều tưởng không thể.

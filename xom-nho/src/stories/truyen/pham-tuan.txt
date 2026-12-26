@@ -1,0 +1,84 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Phạm Tuân | https://vi.wikipedia.org/wiki/Ph%E1%BA%A1m_Tu%C3%A2n
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
+luu: Bé Sao Mai, anh Vĩnh và bà cụ Thìn là nhân vật kể chuyện, không có thật. Chuyến bay của ông Phạm Tuân cùng nhà du hành Go-rơ-bát-cô, thời gian, số vòng bay và thí nghiệm bèo hoa dâu là có thật.
+nhac: dtokeeVktt
+tieng: 0 trau; 1 troi; 2 but; 3 no; 4 sao60; 5 nuoc; 6 sao64; 7 reo; 8 votay; 9 sao60
+vai mai = Bé Sao Mai | be nu ao:#5a8ad8 quan:#33475c toc:bim
+vai vinh = Anh Vĩnh ham đọc báo | tre ao:#e8e4d8 quan:#33475c
+vai thin = Bà cụ Thìn | nu gia ao:#4a3a2a quan:#26222a mu:van
+vai tuan = Phi hành gia Phạm Tuân | ao:#e8ecf0 quan:#d8dce4 toc:ngan
+vai gor = Nhà du hành Go-rơ-bát-cô | ao:#e8ecf0 quan:#d8dce4 toc:ngan da:#f2cda8
+
+== dong som
+@ thin 0 0 cuoi; mai -0.95 0.3 ngac chi; vinh 1 0 vui
++ trau 1.9 -1.2 -40; rom -1.9 -0.9; bao-giay 1.5 0.5
+Ở một làng quê Thái Bình, có cậu bé Phạm Tuân lớn lên bên ruộng lúa. Ai ngờ mai này cậu bay cao hơn mọi cánh chim.
+thin> Hồi bé nó chăn trâu ở cánh đồng này này!
+? Ông Phạm Tuân quê ở đâu? | Thái Bình | Cà Mau | Lâm Đồng | Lai Châu | Quê ông nay thuộc tỉnh Hưng Yên.
+
+== doi
+@ vinh 0 0 vui chi; mai -0.95 0.3 ngac
++ may-bay-mig 1.7 -1.5 -30 0.8; mig-bay 0 -2.8 90 0.5
+* bo-doi 3 0.2 -1.8 3
+Lớn lên, ông thành phi công lái máy bay MiG, giữ bầu trời Hà Nội trong những ngày đêm bom đạn năm 1972, và được phong Anh hùng.
+vinh> Ông từng lái chiếc máy bay giống thế này đây!
+? Trước khi bay vào vũ trụ, ông Phạm Tuân làm gì? | Phi công lái máy bay MiG | Thợ mộc | Ca sĩ | Bác sĩ | Ông được phong Anh hùng Lực lượng vũ trang năm 1973.
+
+== lop
+@ vinh 0 0 vui chi; mai -0.95 0.3 cuoi
++ sach -1.7 0.4; ten-lua-vu-tru 1.8 -0.6 0 0.7
+* hoc-tro 4 0 -1.5 3.6
+Liên Xô mời các nước bạn cùng bay vào vũ trụ. Ông Phạm Tuân sang luyện tập hơn một năm: học quay ghế tít mù, học ăn, học ngủ khi người cứ lơ lửng.
+mai> Ngủ mà bay lơ lửng thì có rơi khỏi giường không anh?
+? Phi hành gia phải tập điều gì? | Ăn, ngủ khi người lơ lửng | Bơi chó | Leo cây | Đấu vật | Trong tàu vũ trụ, mọi thứ như không có trọng lượng.
+
+== lang dem
+@ thin 0 0 ngac; mai -0.95 0.3 cuoi reo; vinh 1 0 cuoi reo
++ loa -1.8 -0.4; tivi 1.7 0.3
+* dan 4 0 -1.8 3.8
+Đêm 23 tháng 7 năm 1980, cả làng túm tụm quanh chiếc đài. Từ sân bay vũ trụ Bai-cô-nua, tàu Liên hợp 37 phụt lửa, lao vút lên trời.
+vinh> Bay rồi! Người Việt mình bay vào vũ trụ rồi!
+? Tàu vũ trụ được phóng lên ngày nào? | 23 tháng 7 năm 1980 | 2 tháng 9 năm 1945 | 1 tháng 1 năm 2000 | 30 tháng 4 năm 1975 | Ông là người Việt Nam đầu tiên và người châu Á đầu tiên bay vào vũ trụ.
+
+== vutru
+@ tuan -0.5 0 cuoi y:0.4; gor 0.6 0 vui y:0.6
++ tram-vu-tru 1.7 -1.4 0 0.8; ve-tinh-bay 0 -2.6 90 0.5
+Cùng bay với ông là nhà du hành Liên Xô Go-rơ-bát-cô. Hai người lên trạm Chào mừng 6. Nhìn qua cửa sổ, Trái Đất xanh biếc như hòn bi ve.
+gor> Kìa, đất nước hình chữ S của anh kia kìa!
+? Từ vũ trụ nhìn về, Trái Đất trông thế nào? | Xanh biếc như hòn bi | Vuông như hộp | Đen như than | Đỏ như lửa | Ông Phạm Tuân đã chụp ảnh đất nước Việt Nam từ trên cao.
+
+== vutru
+@ tuan 0 0 vui y:0.4
++ ong-nghiem -1.4 0.4 0 0.8; khay-lua 1.4 0.4 0 0.7; tram-vu-tru -1.8 -1.6 0 0.7
+Trong hành lí có một thứ rất Việt Nam: bèo hoa dâu! Ông nuôi thử cánh bèo trong vũ trụ, xem nó có nhả khí thở cho con người không.
+? Ông Phạm Tuân mang cây gì lên vũ trụ để thí nghiệm? | Bèo hoa dâu | Cây tre | Cây chuối | Hoa hồng | Bèo hoa dâu vốn được bà con quê ông thả ruộng làm phân xanh.
+
+== san dem domdom
+@ thin 0 0 vui chi; mai -0.95 0.3 ngac chi; vinh 1 0 cuoi
++ den-dau 0.5 0.8
+Dưới quê, tối nào cả xóm cũng trải chiếu ra sân, ngẩng cổ tìm một chấm sáng trôi qua. Mỗi ngày con tàu bay hơn mười tám vòng quanh Trái Đất.
+thin> Tuân ơi, nhớ mặc ấm nghe con!
+? Mỗi tối, cả xóm ngẩng lên trời tìm gì? | Chấm sáng của con tàu vũ trụ | Con diều | Đàn vịt | Cầu vồng | Trên ấy, một ngày có tới mười mấy lần Mặt Trời mọc.
+
+== dong vang
+@ vinh 0 0 cuoi reo; mai -0.95 0.3 cuoi reo; thin 1 0 khoc
++ loa -1.8 -0.4; co-sao 1.9 -0.8
+* dan 5 0 -1.8 4.2
+Ngày 31 tháng 7, con tàu trở về Trái Đất an toàn. Gần tám ngày, một trăm bốn mươi hai vòng quanh địa cầu! Cả làng gõ trống ăn mừng.
+mai> Về rồi! Bà ơi, chú ấy về tới đất rồi!
+? Chuyến bay kéo dài khoảng bao lâu? | Gần tám ngày | Một giờ | Một năm | Hai tháng | Ông bay quanh Trái Đất 142 vòng.
+
+== quangtruong
+@ mai 0 0.2 cuoi reo; vinh 1 0 cuoi vay
++ co-sao -1.9 -0.8; huy-chuong 1.8 0.4
+Đất nước khi ấy còn nghèo, bữa cơm còn độn khoai. Vậy mà người Việt Nam đã có mặt giữa các vì sao. Ai nấy ngẩng cao đầu.
+vinh> Nhà mình ăn khoai, mà mơ thì mơ tới sao!
+? Vì sao cả nước tự hào về chuyến bay? | Người Việt đã bay được vào vũ trụ | Vì có nhiều khoai | Vì trời đẹp | Vì được nghỉ học | Ông được phong Anh hùng Lao động và Anh hùng Liên Xô.
+
+== nha dem hoa
+@ mai 0 0.2 vui chi
++ ten-lua-vu-tru 1.6 -0.4 0 0.8; ve-tinh -1.7 -0.4; sach 1.2 0.6 0 0.8
+Bộ quần áo phi hành gia và khoang tàu trở về nay ở bảo tàng Hà Nội, bé có thể tới tận nơi ngắm nhìn. Bầu trời vẫn đang chờ người tiếp theo.
+mai> Người tiếp theo có thể là em, hoặc là bạn đấy!
+? Muốn xem đồ dùng của chuyến bay ấy, ta tới đâu? | Bảo tàng ở Hà Nội | Mặt Trăng | Đáy biển | Rừng già | Học giỏi, rèn khỏe, và cứ mơ thật cao!

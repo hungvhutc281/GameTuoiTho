@@ -1,0 +1,86 @@
+loai: Khoa học
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 14: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1946 - 1950 | https://vietjack.com/lich-su-9-kn/bai-14-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
+nguon: Wikipedia tiếng Việt: Trần Đại Nghĩa | https://vi.wikipedia.org/wiki/Tr%E1%BA%A7n_%C4%90%E1%BA%A1i_Ngh%C4%A9a
+luu: Bé Đinh Ốc và bác thợ Cả là nhân vật kể chuyện. Việc ông Phạm Quang Lễ theo Bác Hồ về nước, được đặt tên Trần Đại Nghĩa và chế tạo bazooka là có thật.
+nhac: dtboxtCCtV
+tieng: 0 cheo; 1 but; 2 songbien; 3 votay; 4 bua; 5 no; 6 no; 7 no; 8 but; 9 votay
+vai nho = Cậu Lễ | be ao:#8a6a4a quan:#33302f toc:ngan
+vai nghia = Trần Đại Nghĩa | ao:#8a8272 quan:#4a4a42 toc:ngan
+vai bac = Bác Hồ | ao:#a89a7a quan:#8a7a5a toc:ngan rau
+vai oc = Bé Đinh Ốc | be ao:#5aa5d6 quan:#33302f toc:ngan
+vai ca = Bác thợ Cả | ao:#4a5a6a quan:#33302f mu:khan
+
+== song chieu
+@ nho 0 0.2 nghi
++ thuyen-nho -1.7 -1.2; cay-dua 1.7 -1.1; sach 1.2 0.3
+Phạm Quang Lễ sinh ở Vĩnh Long, mồ côi cha từ năm sáu tuổi. Cậu thấy người dân mình đánh giặc bằng gậy tầm vông, trong khi giặc có súng lớn.
+nho> Lớn lên mình sẽ làm ra súng thật tốt cho nước mình!
+? Hồi nhỏ, cậu Lễ ước điều gì? | Làm ra vũ khí tốt cho đất nước | Làm vua | Có thật nhiều kẹo | Đi tàu vũ trụ | Vĩnh Long là quê ở miền sông nước Cửu Long.
+
+== photay
+@ nghia 0 0 vui
++ sach -1.8 0; vali 1 0.3
+* nguoi-tay 4 0 -1.8 4
+Được học bổng sang Pháp, anh Lễ thi đỗ liền mấy trường đại học danh tiếng, trở thành kỹ sư giỏi. Anh có nhà đẹp, lương cao, đi làm bằng xe hơi.
+nghia> Có tất cả rồi, mà sao đêm nào cũng nhớ tiếng ru của mẹ?
+? Ở Pháp, anh Lễ trở thành người thế nào? | Kỹ sư giỏi | Đầu bếp | Họa sĩ | Lính gác | Anh học nhiều ngành cùng một lúc.
+
+== nha dem
+@ nghia 0 0 quyet viet
++ den-dau 0.4 0.9; sach -1.7 -0.2; sach 1.7 -0.2; to-roi 1.2 0.4
+Nhưng anh có một bí mật. Suốt mười một năm, anh âm thầm tìm đọc hàng vạn trang sách về vũ khí, vì không ai cho người Việt học ngành này. Anh giấu kỹ, chờ ngày dùng tới.
+nghia> Ba mươi nghìn trang tài liệu. Tất cả nằm trong đầu mình rồi.
+? Bí mật của anh Lễ là gì? | Tự học chế tạo vũ khí | Giấu vàng | Biết hát | Trốn học | Anh biết sẽ có ngày Tổ quốc cần tới.
+
+== cang
+@ bac -0.4 0 vui dua; nghia 0.6 0 quyet
++ vali 1.4 0.3
+Tháng 9 năm 1946, Bác Hồ sang Pháp, gặp anh và hỏi: ở nhà khổ lắm, chú chịu nổi không? Anh bỏ hết, theo Bác về nước, mang theo hàng tạ sách.
+bac> Bây giờ Bác về, chú có về với Bác không?
+nghia> Thưa Bác, cháu đã sẵn sàng!
+? Anh Lễ theo ai về nước năm 1946? | Bác Hồ | Vua Bảo Đại | Một thuyền trưởng | Cha anh | Anh bỏ lại cuộc sống sung sướng để về giúp nước.
+
+== lo
+@ nghia 0 0 quyet chi; ca 0.95 0 vui danh; oc -1 0.3 ngac
++ dong-go -1.9 -0.5 0 0.7; no-than 1.9 -0.6 0 0.8
+Bác đặt cho anh tên mới là Trần Đại Nghĩa. Giữa rừng Thái Nguyên, không có máy móc, anh cùng thợ dùng đường ray xe lửa, vỏ bom, chảo gang để rèn súng.
+oc> Chú ơi, đường ray mà cũng thành súng được ạ?
+? Ông Nghĩa dùng gì làm nguyên liệu? | Đường ray, vỏ bom, chảo gang | Vàng bạc | Thủy tinh | Gỗ mít | Thiếu thốn nhưng cái đầu thì không thiếu.
+
+== doi
+@ nghia 0 0 nghi; ca 0.95 0 buon
++ khoi 1.9 -1.2
+Bazooka là súng bắn được xe tăng. Lần thử đầu, đạn không nổ. Lần thứ hai, lần thứ ba cũng không. Ông tính lại, vẽ lại, thức trắng nhiều đêm.
+nghia> Sai ở đâu thì tìm ở đó. Làm lại!
+? Khi thử súng bị hỏng, ông làm gì? | Tìm chỗ sai rồi làm lại | Bỏ cuộc | Đổ lỗi cho thợ | Đi ngủ | Nhà khoa học nào cũng phải thử đi thử lại.
+
+== pho am
+@ ca -0.4 0 quyet; nghia 0.7 0 lo
++ xe-tang 1.9 -1.3 -30 0.8; khoi 2 -1.7; co-sao -1.9 -0.8
+* bo-doi 3 -0.8 -1.8 2.2
+Tháng 3 năm 1947, ở chùa Trầm, ngoại thành Hà Nội, xe tăng giặc ầm ầm tiến tới. Khẩu bazooka đầu tiên của ta nhả đạn. Hai chiếc xe tăng bốc cháy!
+ca> Trúng rồi! Cháy rồi! Súng của mình làm đấy!
+? Khẩu bazooka đầu tiên lập công bằng cách nào? | Bắn cháy xe tăng giặc | Bắn pháo hoa | Hạ máy bay | Đục tường | Giặc Pháp vô cùng sửng sốt.
+
+== xuong
+@ nghia 0 0 vui chi; oc 0.9 0.3 cuoi; ca -0.95 0 vui
++ ten-lua 1.8 -0.8 -30 0.8; ban 0 0.9
+* cong-nhan 3 0 -1.8 3
+Ông còn làm ra súng không giật, nặng chừng hơn hai mươi ki-lô-gam mà xuyên thủng lô cốt bê tông dày. Khi bắn, súng không giật lùi, một người vác được.
+oc> Súng nhẹ bằng em! Vậy là em cũng vác nổi nhỉ!
+? Súng không giật có gì hay? | Nhẹ mà bắn thủng lô cốt | Rất nặng | Chỉ để trang trí | Phun nước | Quân ta gọi súng ấy là SKZ.
+
+== hoinghi
+@ bac -0.4 0 vui dua; nghia 0.6 0 vui
++ huy-chuong -1.7 0; ban 0 0.8; co-sao 1.9 -0.8
+Ông được phong Thiếu tướng năm 1948 và là một trong những Anh hùng Lao động đầu tiên. Hòa bình, ông làm hiệu trưởng Trường Đại học Bách khoa Hà Nội đầu tiên.
+bac> Đại Nghĩa là nghĩa lớn. Chú đã làm đúng như cái tên!
+? Tên "Đại Nghĩa" có ý gì? | Nghĩa lớn với đất nước | Nhà to | Đi xa | Giàu có | Cái tên ấy do Bác Hồ đặt cho ông.
+
+== lop vang
+@ oc 0 0.2 vui chi
++ sach 1.8 -0.3; ten-lua-vu-tru -1.8 -0.7 0 0.8; co-sao 2.1 -0.9
+* hoc-tro 5 0 -1.5 4
+Học một điều tử tế, có khi mười năm sau mới dùng tới, nhưng khi cần thì mình đã sẵn sàng. Đó là bài học của nhà bác học Trần Đại Nghĩa.
+oc> Em sẽ chế tạo rô-bốt giúp bà nhổ cỏ!
+? Câu chuyện của ông Trần Đại Nghĩa dạy ta điều gì? | Kiên trì học để giúp đất nước | Học cho xong | Không cần thử lại | Sống ở nước ngoài mới tốt | Kiến thức là món quà quý nhất tặng Tổ quốc.

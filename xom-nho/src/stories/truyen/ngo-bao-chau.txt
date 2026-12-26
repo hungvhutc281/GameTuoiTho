@@ -1,0 +1,85 @@
+loai: Tư liệu
+nguon: Wikipedia tiếng Việt: Ngô Bảo Châu | https://vi.wikipedia.org/wiki/Ng%C3%B4_B%E1%BA%A3o_Ch%C3%A2u
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
+luu: Bé Số, chị Hình và ông Đồ là nhân vật kể chuyện, không có thật. Thành tích, "Bổ đề cơ bản" và giải thưởng Fields (đọc là Phiu) của giáo sư Ngô Bảo Châu là có thật.
+nhac: vdvnenrkkt
+tieng: 0 but; 1 gagay; 2 votay; 3 but; 4 but; 5 troi; 6 sao60; 7 reo; 8 votay; 9 but
+vai so = Bé Số | be ao:#e0803a quan:#33475c
+vai hinh = Chị Hình | nu tre ao:#5a8ad8 quan:#33475c
+vai do = Ông Đồ | gia raubac ao:#4a3a2a quan:#33302f khan:#26222a mu:khan
+
+== lop
+@ so 0 0.2 buon; hinh 1 0 vui
++ sach -1.7 0.4; cuon-to 1.8 0.3
+* hoc-tro 3 0 -1.5 3
+Bé Số vò đầu: bài toán này khó quá, làm mười phút chưa ra! Chị Hình cười, kể cho em nghe chuyện một người làm một bài toán suốt nhiều năm trời.
+so> Nhiều năm ạ? Thế chú ấy không ngủ à chị?
+? Bé Số làm bài toán bao lâu mà chưa ra? | Mười phút | Mười năm | Một tháng | Một thế kỉ | Khó một chút thôi, đừng vội nản nhé.
+
+== pho som
+@ hinh 0 0 vui chi; so 0.95 0.3 vui
++ xe-dap -1.8 -0.4; sach 1.7 0.4
+* hoc-tro 4 0 -1.8 3.8
+Năm 1972, cậu bé Ngô Bảo Châu chào đời ở Hà Nội. Thuở nhỏ cậu cũng chạy chơi như bao bạn, và thích đọc sách, thích hỏi "tại sao".
+hinh> Em cũng hay hỏi "tại sao" đấy còn gì!
+? Giáo sư Ngô Bảo Châu sinh ra ở đâu? | Hà Nội | Cà Mau | Pa-ri | Tô-ky-ô | Câu hỏi "tại sao" là cánh cửa đầu tiên của khoa học.
+
+== hoinghi
+@ so 0 0.2 cuoi reo; hinh 1 0 cuoi
++ huy-chuong -1.7 0.4; huy-chuong 1.7 0.4; co-sao 1.9 -0.9
+* hoc-tro 4 0 -1.8 3.8
+Năm 1988, cậu học trò ấy sang tận nước Úc thi Toán quốc tế và đạt điểm tuyệt đối: bốn mươi hai trên bốn mươi hai! Năm sau lại thêm một huy chương vàng nữa.
+so> Bốn mươi hai trên bốn mươi hai! Không sai câu nào!
+? Ở kì thi Toán năm 1988, Ngô Bảo Châu được mấy điểm? | 42 trên 42 | 0 trên 42 | 10 trên 42 | 20 trên 42 | Ông là người Việt đầu tiên hai lần được huy chương vàng Toán quốc tế.
+
+== lop dem
+@ hinh 0 0 vui viet; so 0.95 0.3 nghi
++ den-dau 0.5 0.8; cuon-to -1.8 0.3
+Lớn lên ông thành nhà toán học. Có một câu đố tên là "Bổ đề cơ bản", được nêu ra từ khoảng năm 1980. Tên thì hiền, mà bao người giỏi nhất thế giới đành bó tay.
+so> "Cơ bản" mà khó vậy ạ?
+? "Bổ đề cơ bản" là gì? | Một bài toán rất khó | Một món ăn | Một bài hát | Một trò chơi | Có những điều nghe đơn giản mà phải mất ba mươi năm mới giải được.
+
+== nha dem
+@ so 0 0.2 viet ngoi; hinh 1 0 vui
++ sach -1.6 0.4; to-roi 1.6 0.4; to-roi -1.2 0.8
+Làm toán không phải lúc nào cũng tính nhanh. Có khi nghĩ cả năm rồi nhận ra mình đi sai đường, phải quay lại từ đầu. Giấy nháp chất cao như núi.
+hinh> Nhà toán học vứt đi nhiều giấy nháp hơn em tưởng đấy!
+? Khi nhận ra mình sai, nhà toán học làm gì? | Quay lại, thử cách khác | Bỏ luôn | Giấu đi | Đổ lỗi cho giấy | Sai cũng là một cách để tìm ra điều đúng.
+
+== doi dem domdom
+@ hinh 0 0 vui chi; so 0.95 0.3 ngac chi
++ sach -1.6 0.4
+Năm 2008, sau nhiều năm bền bỉ, giáo sư Ngô Bảo Châu tìm ra lời giải. Tạp chí Time của Mỹ xếp đó là một trong mười khám phá lớn của năm 2009.
+hinh> Giống như leo mãi trong đêm, rồi bỗng thấy cả bầu trời sao!
+? Giáo sư Ngô Bảo Châu giải xong bài toán khó nhờ điều gì? | Bền bỉ nhiều năm | May mắn | Phép thuật | Chép bài bạn | Chìa khóa của những cánh cửa lớn là lòng kiên trì.
+
+== san chieu
+@ do 0 0 vui chi; so 0.95 0.3 nghi; hinh -1 0 vui
++ coc 1.8 -0.8; sach -1.6 0.4; bong 0.5 0.8 0 0.7
+Ông Đồ hàng xóm góp chuyện: đẽo một cái cột đình phải mấy tháng, đục một pho tượng phải mấy năm. Việc gì đáng quý cũng cần thời gian.
+do> Nghĩ chậm mà chắc, còn hơn trả lời nhanh mà sai, cháu ạ!
+? Ông Đồ khuyên bé Số điều gì? | Nghĩ chậm mà chắc | Làm thật nhanh | Bỏ bài khó | Chép của bạn | Bài hay thì đáng để mình nghĩ lâu.
+
+== hoinghi vang
+@ so 0 0.2 cuoi reo; hinh 1 0 cuoi reo; do -1 0 cuoi
++ co-sao -1.9 -0.8; huy-chuong 1.8 0.4
+* nguoi-tay 4 0 -1.8 3.8
+Ngày 19 tháng 8 năm 2010, tại Ấn Độ, giáo sư Ngô Bảo Châu nhận Huy chương Fields, giải thưởng toán học danh giá nhất, bốn năm mới trao một lần.
+do> Người Việt Nam đầu tiên, các cháu ạ!
+? Huy chương Fields là giải thưởng về môn gì? | Toán học | Bơi lội | Nấu ăn | Âm nhạc | Người nhận giải này phải dưới bốn mươi tuổi.
+
+== vanmieu
+@ do 0 0 cuoi; so 0.95 0.3 cuoi; hinh -1 0 cuoi
++ hoa-sen 1.7 0.4; sach -1.7 0.4
+* hoc-tro 5 0 -1.8 4.2
+Nghìn năm trước, ông cha ta lập Văn Miếu để tôn người hiền tài. Ngày nay, bao bạn trẻ lại mang huy chương toán, lí, hóa từ khắp thế giới về.
+do> Bia đá thì có hạn, mà người tài thì cứ nối nhau mãi!
+? Ông cha ta lập nơi nào để tôn người hiền tài? | Văn Miếu | Chợ Đồng Xuân | Cầu Long Biên | Hồ Tây | Hiền tài là nguyên khí của quốc gia.
+
+== lop hoa
+@ so 0 0.2 cuoi reo; hinh 1 0 cuoi
++ sach -1.6 0.4; hoa-sen 1.7 0.4
+* hoc-tro 5 0 -1.5 4
+Bé Số quay lại với bài toán ban sáng. Em vẽ hình, thử cách khác, sai, rồi thử nữa. Và... ra rồi! Em nhảy cẫng lên giữa lớp.
+so> Em nghĩ có ba mươi phút thôi, còn kém ba mươi năm!
+? Bé Số giải được bài toán nhờ đâu? | Thử lại nhiều lần | Hỏi đáp án | Đoán bừa | Bỏ qua | Bài khó nào rồi cũng có lúc phải mỉm cười với bé.

@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 15: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954 | https://vietjack.com/lich-su-9-kn/bai-15-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 15: Chiến dịch Điện Biên Phủ năm 1954 | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-15-chien-dich-dien-bien-phu-nam-1954.jsp
+luu: Bé Đỗ, bố Thồ và cô Gánh là nhân vật kể chuyện. Hơn hai mươi vạn dân công và khoảng hai mươi nghìn xe đạp thồ phục vụ chiến dịch Điện Biên Phủ là có thật.
+nhac: dnbonCbVVV
+hat: ua_sG57bDdY | Qua miền Tây Bắc | tốp ca nam nữ
+tieng: 0 trong; 1 bua; 2 vut; 3 cuoi; 4 buoc; 5 no; 6 cheo; 7 buoc; 8 reo; 9 votay
+vai tho = Bố Thồ | ao:#6b4f35 quan:#33291f mu:beo
+vai do = Bé Đỗ | be ao:#5aa5d6 quan:#33302f toc:ngan
+vai ganh = Cô Gánh | nu tre ao:#c9677a quan:#26222a mu:non
+vai anh = Chú bộ đội | tre ao:#6b7d56 quan:#56663f mu:beo
+vai ong = Cụ Đẩy | gia ao:#4a3a2f quan:#33291f mu:khan raubac
+
+== dinh som
+@ tho -0.4 0 vui gio; do 0.6 0.3 vui; ong 1.4 0 vui
++ xe-dap -1.8 -0.2 40 0.9; co-sao 1.9 -0.8; loa -2 -0.9
+* dan 5 0 -1.8 4
+Đầu năm 1954, trống làng giục vang: tất cả cho tiền tuyến, tất cả để chiến thắng! Điện Biên Phủ xa năm trăm cây số, bộ đội cần gạo, cần đạn.
+tho> Nhà tôi có cái xe đạp, tôi xin đi!
+? Khẩu hiệu lúc ấy là gì? | Tất cả cho tiền tuyến, tất cả để chiến thắng | Ở nhà cho lành | Nghỉ ngơi thôi | Ăn Tết to | Cả nước dồn sức cho trận đánh lớn.
+
+== san
+@ tho 0 0 vui chi; do 0.9 0.3 ngac; ong -0.95 0 vui dua
++ xe-tho -1.8 -0.5 40 1; bo-cui 1.8 0
+Bố Thồ buộc thêm đoạn tre vào ghi đông làm tay lái, đóng cọc sau yên để đẩy, cuốn vải quanh săm cho khỏi thủng. Chiếc xe đạp nhỏ thành con ngựa sắt.
+ong> Cây tre này tôi trồng ba năm. Cho nó đi đánh giặc!
+? Bố Thồ buộc gì vào ghi đông xe? | Đoạn tre | Sợi dây thép gai | Cành hoa | Cái nồi | Nhờ vậy xe chở nặng mà vẫn lái được.
+
+== duongrung chieu
+@ tho 0 0 quyet keo; ganh 0.95 0 quyet
++ xe-tho -1.7 -0.4 30 1; da 1.8 -0.5
+* dan-cong 5 0 -1.8 4
+Đường lên Tây Bắc toàn dốc đứng, mây bay dưới chân. Lên dốc thì hai người đẩy, một người kéo. Xuống dốc còn khó hơn, phải ghì xe lại, mồ hôi ướt đầm.
+ganh> Dô ta! Lên nào! Hết dốc này là tới trời rồi!
+? Khi lên dốc, xe thồ đi bằng cách nào? | Người đẩy, người kéo | Tự chạy | Trâu kéo | Máy bay chở | Đèo Pha Đin cao vút, đầy mây mù.
+
+== rung dem
+@ tho -0.4 0 vui; ganh 0.6 0 cuoi; anh 1.5 0 vui
++ lua 0.1 0.9 0 0.5; noi -1.8 -0.2; xe-tho 1.9 -0.9 -30 0.9
+Dân công đi ban đêm để tránh máy bay. Đuốc cháy dài như con rồng lửa giữa rừng. Mệt thì ngồi nghỉ, thi nhau hát, rồi cười vang.
+ganh> Anh nào thua thì phải hát cho chúng em nghe!
+? Vì sao dân công đi vào ban đêm? | Để tránh máy bay giặc | Vì thích trăng | Vì ngày nóng | Vì ngủ ngày | Hàng nghìn ngọn đuốc nối nhau suốt mấy trăm cây số.
+
+== duongrung
+@ tho 0 0 cuoi; anh 0.95 0 ngac
++ xe-tho -1.7 -0.4 30 1.1; bao-gao 1.8 0
+* dan-cong 5 0 -1.8 4
+Lúc đầu mỗi xe chở tám mươi, một trăm ki-lô-gam. Rồi thi đua, có người chở được hơn ba trăm ki-lô-gam, nặng bằng ba con lợn to!
+anh> Ba trăm năm mươi hai ký một xe? Bác khỏe hơn cả ô tô!
+? Có xe đạp thồ chở được nhiều nhất bao nhiêu? | Hơn ba trăm ki-lô-gam | Hai ki-lô-gam | Mười ki-lô-gam | Năm ki-lô-gam | Kỷ lục là chuyến xe hơn 350 ki-lô-gam của ông Ma Văn Thắng ở Phú Thọ.
+
+== duongrung am
+@ ganh 0 0 quyet om; tho -0.95 0 quyet che
++ may-bay-canh-quat 1.9 -1.4 -40 0.7; khoi 2 -1.7; bao-gao -1.8 0
+Máy bay địch ném bom xuống đèo, xuống bến. Bom vừa ngớt, dân công lại san đường, gánh gạo đi tiếp. Có cô lấy thân mình che bao gạo khỏi mưa.
+ganh> Người ướt chứ gạo không được ướt!
+? Trời mưa, cô dân công che chở cho thứ gì? | Bao gạo | Cái nón | Đôi dép | Quyển vở | Từng hạt gạo là sức mạnh cho bộ đội đánh giặc.
+
+== song
+@ ong 0 0 quyet cheo; do 0.9 0.3 vui
++ thuyen-nho -1.7 -1.2; bao-gao 1.8 0; song-dang 0 -2.2
+Đường bộ có xe thồ, đường sông có mảng tre. Hàng nghìn chiếc mảng chở gạo vượt thác ghềnh sông Mã, sông Nậm Na.
+ong> Thác dữ thì dữ, gạo vẫn phải tới Điện Biên!
+? Trên sông, gạo được chở bằng gì? | Mảng tre | Tàu ngầm | Tàu hỏa | Xe buýt | Mỗi người góp một cách, tất cả cùng tới Điện Biên.
+
+== trai vang
+@ anh -0.4 0 cuoi; tho 0.6 0 vui dua; ganh 1.4 0 vui
++ xe-tho -1.8 -0.6 30 0.9; bao-gao 1.9 0
+* bo-doi 5 0 -1.8 4
+Từ quê tới mặt trận, đi mất gần một tháng trời. Bố Thồ trao tận tay chú bộ đội bao gạo còn thơm mùi quê. Ai cũng rưng rưng.
+tho> Gạo làng tôi đấy. Các chú ăn no, đánh thắng nhé!
+? Bố Thồ trao gì cho chú bộ đội? | Bao gạo quê mình | Cây súng | Con gà | Chiếc áo | Gạo là tấm lòng của hậu phương.
+
+== doi vang
+@ anh 0 0 cuoi reo; ganh 0.95 0 cuoi reo; tho -0.95 0 cuoi gio
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* bo-doi 5 0 -1.8 4
+Ngày 7 tháng 5 năm 1954, Điện Biên Phủ toàn thắng. Tướng Pháp thú nhận: họ đã thua những chiếc xe đạp chở hai, ba trăm ki-lô-gam do người đẩy.
+anh> Thắng rồi các bác dân công ơi!
+? Người Pháp nói họ đã thua thứ gì? | Những chiếc xe đạp thồ | Những con voi | Tên lửa | Mưa gió | Sức dân là sức mạnh không gì thắng nổi.
+
+== san hoa
+@ do 0 0.2 vui chi; tho 0.95 0 vui
++ xe-tho -1.8 -0.5 40 1; co-sao 1.9 -0.8
+* hoc-tro 5 0 -1.8 4
+Những chiếc xe thồ nay nằm trong bảo tàng, ghi đông buộc đoạn tre đã lên nước bóng. Bé nào đi học bằng xe đạp, nhớ kể cho bạn nghe chuyện con ngựa sắt nhé.
+do> Xe đạp nhà mình từng đánh giặc đấy các bạn ạ!
+? Hiện nay những chiếc xe thồ được giữ ở đâu? | Trong bảo tàng | Dưới sông | Trên núi | Ở nước ngoài hết | Bảo tàng Điện Biên Phủ có trưng bày xe thồ.

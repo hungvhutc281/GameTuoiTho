@@ -1,0 +1,85 @@
+loai: Tư liệu
+nguon: Wikipedia tiếng Việt: Vịnh Hạ Long | https://vi.wikipedia.org/wiki/V%E1%BB%8Bnh_H%E1%BA%A1_Long
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 3: Biển, đảo Việt Nam | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-3-bien-dao-viet-nam.jsp
+luu: Bé Ngọc, ông Vạn chài và cô Liên là nhân vật kể chuyện. Sự tích rồng mẹ là truyện dân gian; năm UNESCO công nhận và số đảo là có thật.
+nhac: rDeDotvtDD
+hat: wKNKnfFC8Y0 | Hạ Long biển nhớ | Anh Thơ
+tieng: 0 songbien; 1 songbien; 2 cheo; 3 songbien; 4 but; 5 votay; 6 nuoc; 7 songbien; 8 cheo; 9 songbien
+vai ngoc = Bé Ngọc | be nu ao:#5ac0d8 quan:#33475c toc:bim
+vai van = Ông Vạn chài | gia raubac ao:#6a4a3a quan:#26222a mu:non
+vai lien = Cô Liên | nu tre ao:#e8e4d8 quan:#33475c
+vai khach = Bác khảo sát UNESCO | ao:#c8b89a quan:#4a5a6a toc:ngan da:#f2cda8
+
+== thuyen som
+@ van -0.5 0 vui cheo y:0.32; ngoc 0.6 0.1 cuoi y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05; dan-chim 0.8 -2.4
+Bé Ngọc sinh ra trên thuyền, giữa vịnh Hạ Long. Sáng mở mắt đã thấy biển xanh và những hòn đảo đá nhấp nhô như bầy thú khổng lồ.
+ngoc> Ông ơi, hôm nay mình qua nhà bác Gà Chọi nhé!
+? Vịnh Hạ Long thuộc tỉnh nào? | Quảng Ninh | Cà Mau | Đắk Lắk | Hòa Bình | Hòn Gà Chọi là một hòn đảo nổi tiếng trong vịnh.
+
+== bien dem domdom
+@ van 0 0 vui chi; ngoc 0.95 0.3 ngac ngoi
++ rong -1.8 -1.6 30 0.8; bo-cui 1.6 0.4 0 0.7
+Đêm, ông kể: ngày xưa giặc tới, rồng mẹ cùng đàn con bay xuống, nhả ngọc thành đảo đá chặn thuyền giặc. Vì thế vịnh có tên Hạ Long.
+ngoc> Rồng xuống rồi có về trời không ông?
+? "Hạ Long" có nghĩa là gì? | Rồng bay xuống | Biển rộng | Gió to | Cá lớn | Đây là truyện dân gian, còn các nhà khoa học lại có cách giải thích khác.
+
+== bien
+@ lien 0 0 vui chi; ngoc 0.95 0.3 ngac
++ sach -1.6 0.4; da 1.8 -0.7 0 1.2; da -1.9 -1.4 0 1.4
+Cô Liên học địa chất, bảo rằng đá ở đây là đá vôi. Qua hàng trăm triệu năm, nước mưa và sóng biển gọt dần thành đảo, thành hang.
+lien> Mỗi hòn đảo là một bức tượng do nước và thời gian tạc nên!
+? Theo khoa học, điều gì tạo nên các đảo đá? | Nước và thời gian bào mòn đá vôi | Máy xúc | Người khổng lồ | Núi tuyết | Cả hai cách kể đều đẹp, một của trí tưởng tượng, một của khoa học.
+
+== thuyen vang
+@ van -0.5 0 cuoi y:0.32; lien 0.6 0 vui chi y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05
+Vịnh có tới một nghìn chín trăm sáu mươi chín hòn đảo. Hòn Trống Mái như đôi gà đang trò chuyện, hòn Đỉnh Hương như chiếc lư khổng lồ.
+van> Đếm cả đời cũng chưa hết đảo đâu cô ạ!
+? Vịnh Hạ Long có khoảng bao nhiêu hòn đảo? | Gần hai nghìn | Hai | Mười | Năm mươi | Hòn Trống Mái là hình ảnh quen thuộc của du lịch Việt Nam.
+
+== ben som
+@ khach 0 0 ngac viet; lien 1 0 vui; ngoc -0.95 0.3 vui vay
++ thuyen-nho -1.8 -1 60; ba-lo 1.8 0.3
+Một ngày, có bác khách lạ tới, máy ảnh đeo cổ, sổ tay cầm tay. Bác được cử tới xem Hạ Long có xứng là báu vật của cả thế giới không.
+khach> Tôi đi năm mươi nước, chưa thấy nơi nào thế này!
+? Bác khách tới Hạ Long để làm gì? | Xem vịnh có xứng là di sản thế giới | Mua cá | Xây nhà | Tìm vàng | UNESCO là tổ chức của Liên hợp quốc về giáo dục, khoa học, văn hóa.
+
+== hoinghi
+@ lien 0 0 cuoi reo; khach 1 0 vui
++ co-sao -1.9 -0.8; huy-chuong 1.8 0.4
+* nguoi-tay 4 0 -1.8 3.8
+Tháng 12 năm 1994, UNESCO ghi tên vịnh Hạ Long vào danh sách Di sản thiên nhiên thế giới. Cả vùng mỏ, vùng chài vui như mở hội.
+lien> Từ nay Hạ Long là của chung cả loài người!
+? Hạ Long thành Di sản thiên nhiên thế giới năm nào? | 1994 | 1010 | 1945 | 1975 | Năm 2000, vịnh được công nhận thêm lần nữa về giá trị địa chất.
+
+== hang
+@ ngoc 0 0.2 ngac chi; lien 1 0 vui
++ den-pin -1.5 0.4; da 1.8 -0.5
+* hoc-tro 3 0 -1.6 3
+Trong lòng đảo có những hang động lộng lẫy: hang Sửng Sốt, động Thiên Cung. Nhũ đá rủ xuống như rèm, như chuông, như đàn voi.
+ngoc> Có giọt nước vừa rơi vào mũi em này!
+? Hang nào sau đây ở vịnh Hạ Long? | Hang Sửng Sốt | Hang Pác Bó | Động Phong Nha | Hang Sơn Đoòng | Mỗi giọt nước mang theo chút đá vôi, nghìn năm mới xây nên một nhũ đá.
+
+== bien chieu
+@ van 0 0 buon; ngoc 0.95 0.3 buon
++ thuyen-nho -1.8 -1 60; gio-ca 1.7 0.4
+Khách tới đông, rác cũng theo tới. Có hôm Ngọc vớt được cả chục cái chai trôi quanh thuyền. Em nhìn đàn cá, lòng buồn thiu.
+ngoc> Cá ơi, xin lỗi cá nhé. Để tớ dọn!
+? Ngọc buồn vì điều gì? | Rác trôi trên biển | Trời mưa | Hết kẹo | Mất dép | Di sản chỉ đẹp khi mọi người cùng giữ gìn.
+
+== ben vang
+@ ngoc 0 0.2 quyet reo; lien 1 0 vui; van -1 0 cuoi
++ thuyen-nho 1.8 -1.2 60; gio-ca -1.7 0.4
+* hoc-tro 5 0 -1.8 4
+Ngọc rủ cả lớp lập đội "Rồng con nhặt rác". Mỗi chủ nhật, mấy chiếc thuyền nhỏ tỏa đi, trở về đầy những bao rác đã phân loại.
+ngoc> Rồng con xuất phát!
+? Đội của Ngọc tên là gì? | Rồng con nhặt rác | Cá mập | Hải âu | Sóng thần | Một việc nhỏ làm đều đặn sẽ thành việc lớn.
+
+== bien hoa
+@ ngoc 0 0.2 vui chi
++ thuyen-buom -1.8 -1.6 40 0.8; dan-chim 0.8 -2.2; hoa-sen 1.6 0.4
+* hoc-tro 4 0 -1.8 3.8
+Năm 2023, di sản được mở rộng, nối vịnh Hạ Long với quần đảo Cát Bà. Mỗi năm hàng triệu người tới, tròn mắt nhìn đàn rồng đá.
+ngoc> Tới nhà tớ chơi, nhớ mang rác về cùng nhé!
+? Khi đi thăm vịnh, bé nên làm gì? | Giữ sạch, không xả rác | Khắc tên lên đá | Ném chai xuống biển | Bẻ nhũ đá | Biển sạch thì rồng con mới có chỗ chơi.

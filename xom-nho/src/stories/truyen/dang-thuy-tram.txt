@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Đặng Thùy Trâm | https://vi.wikipedia.org/wiki/%C4%90%E1%BA%B7ng_Th%C3%B9y_Tr%C3%A2m
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Bé Bé và chú thương binh Sang là nhân vật kể chuyện. Bác sĩ Đặng Thùy Trâm, hai cuốn nhật ký và người lính Mỹ giữ nhật ký suốt ba mươi lăm năm là có thật; lời nói được viết lại, dịu nhẹ cho bé.
+nhac: rxblebnnbt
+tieng: 0 but; 1 buoc; 2 cat; 3 troi; 4 but; 5 buoc; 6 lua; 7 but; 8 chuong72; 9 votay
+vai tram = Chị Đặng Thùy Trâm | nu tre ao:#e8ecec quan:#26222a
+vai tb = Chú thương binh Sang | ao:#6b7d56 quan:#56663f khan:#ffffff mu:khan
+vai be = Bé Bé | be nu ao:#e0803a quan:#26222a toc:bim
+vai fred = Anh lính Mỹ Phrét | tre ao:#7a8a5a quan:#5a6a42 da:#f2cda8 toc:ngan mau:#b8864a
+vai hieu = Anh thông dịch Hiếu | tre ao:#8a8a5a quan:#6a6a48 toc:ngan
+vai me = Mẹ của Trâm | nu gia ao:#4a3a5a quan:#26222a
+
+== lop som
+@ tram 0 0 vui viet
++ sach -1.7 0.3; tui-thuoc 1.7 0.4; kinh-hien-vi 0.6 0.9 0 0.8
+* bac-si 3 0 -1.5 3
+Thùy Trâm lớn lên ở Hà Nội trong một nhà toàn thầy thuốc. Chị thích đọc sách, hát hay, và học rất giỏi ở Trường Đại học Y.
+tram> Em muốn làm bác sĩ ở nơi người ta cần em nhất!
+? Chị Trâm học ngành gì? | Y khoa | Kiến trúc | Âm nhạc | Hàng hải | Chị được tốt nghiệp sớm một năm.
+
+== rung
+@ tram 0 0 quyet; tb 1.1 0 ngac
++ ba-lo -1.6 0.3; tui-thuoc 0.5 0.7; cay -1.9 -1.2
+* bo-doi 3 0 -1.8 3
+Tốt nghiệp xong, chị xin vào chiến trường. Đi bộ mấy tháng vượt Trường Sơn, tháng 3 năm 1967 chị tới Đức Phổ, Quảng Ngãi.
+tb> Cô bác sĩ nhỏ xíu vầy mà đi bộ từ Hà Nội vô à?
+? Chị Trâm vào làm việc ở đâu? | Đức Phổ, Quảng Ngãi | Đà Lạt | Cần Thơ | Sa Pa | Chị phụ trách bệnh xá của cả huyện.
+
+== chienkhu
+@ tram 0 0 vui om; tb 1 0 vui; be -0.95 0.3 vui
++ giuong-benh 1.9 -1.1; bang-ca -1.8 -0.9; tui-thuoc -1.5 0.5
+Bệnh xá là mấy mái lá giữa rừng. Thiếu thuốc, thiếu đèn, thiếu cả bông băng. Chị vẫn mổ, vẫn băng bó, đêm thức canh từng người.
+tb> Cô hát cho tụi tui nghe, hết đau liền!
+? Bệnh xá của chị Trâm ở đâu? | Trong rừng | Trong nhà cao tầng | Trên tàu | Ngoài đảo | Chị coi mỗi thương binh như anh em ruột thịt.
+
+== rung am
+@ tram 0 0 quyet; tb 1 0 lo; be -0.95 0.3 lo
++ bang-ca -1.8 -0.4; truc-thang-bay 0.4 -2.8 90 0.5; khoi 1.9 -1.6
+* dan-cong 3 0 -1.8 3
+Địch lùng tới, bệnh xá phải dời đi trong đêm mưa. Chị Trâm cõng thương binh trên lưng, đi trước dò đường, chân bước trên đá trơn.
+tram> Bám chắc vai tôi nhé! Không ai bị bỏ lại đâu!
+? Khi phải dời bệnh xá, chị Trâm làm gì? | Cõng thương binh đi | Đi một mình | Ngồi chờ | Trốn trong hang | Người thầy thuốc giỏi có đôi vai rất vững.
+
+== nha dem
+@ tram 0 0 viet
++ den-dau 0.6 0.8; sach -0.6 0.8 0 0.8; ba-lo 1.7 0.2
+Khuya, khi mọi người ngủ, chị mở cuốn sổ nhỏ ra viết. Chị viết về nỗi nhớ mẹ, nhớ Hà Nội, về những người chị không cứu được.
+tram> Mẹ ơi, con thèm được làm nũng mẹ quá...
+? Đêm khuya chị Trâm thường làm gì? | Viết nhật ký | Xem phim | Đá bóng | Nấu chè | Nhật ký là người bạn để ta kể mọi điều trong lòng.
+
+== rung chieu
+@ tram 0 0 quyet; be 0.95 0.3 buon
++ tui-thuoc -1.5 0.4; ba-lo 1.7 0.3; hoa-sen -1.8 0
+Ngày 22 tháng 6 năm 1970, chị Trâm hi sinh trên đường rừng, khi chưa tròn hai mươi tám tuổi. Trong ba lô chị chỉ có thuốc, đèn và cuốn sổ.
+be> Cô Trâm hứa dạy con viết chữ mà...
+? Trong ba lô chị Trâm có thứ gì quý? | Cuốn nhật ký | Vàng | Điện thoại | Bản đồ kho báu | Chị ngã xuống khi đang làm việc cứu người.
+
+== trai dem
+@ fred -0.5 0 ngac; hieu 0.6 0 quyet chi
++ bo-cui -1.4 0.6; sach 1.4 0.5
+Anh lính Mỹ Phrét được giao đốt những giấy tờ nhặt được. Anh sắp ném cuốn sổ vào lửa thì người thông dịch Việt Nam giữ tay anh lại.
+hieu> Đừng đốt! Trong đó đã có lửa rồi!
+? Vì sao người thông dịch bảo đừng đốt cuốn sổ? | Vì những trang viết đầy lửa yêu thương | Vì sổ bị ướt | Vì sổ đắt tiền | Vì hết diêm | "Lửa" ở đây là tấm lòng cháy bỏng của người viết.
+
+== phu dem
+@ fred 0 0 nghi viet
++ ban 0 0.8; sach -1.6 0.3; den-dien 1.8 0
+Phrét lén mang cuốn sổ về nước, cất giữ suốt ba mươi lăm năm. Càng nghe dịch từng trang, anh càng day dứt: phải trả nó về cho mẹ chị!
+fred> Tôi từng là kẻ thù của cô ấy. Giờ tôi kính trọng cô ấy.
+? Anh Phrét giữ cuốn nhật ký bao lâu? | Ba mươi lăm năm | Ba ngày | Một tuần | Một tháng | Lòng tốt có thể nối hai bờ chiến tuyến.
+
+== nha sang
+@ me 0 0 khoc om; fred 1 0 khoc; be -1 0.3 vui
++ hoa-sen -1.7 0.4; sach 0.5 0.8 0 0.8
+Năm 2005, cuốn nhật ký trở về với người mẹ già ở Hà Nội. Bà ôm cuốn sổ vào lòng, như ôm cô con gái sau bao năm xa cách.
+me> Thùy ơi, con về với mẹ rồi...
+? Cuốn nhật ký trở về với gia đình năm nào? | 2005 | 1970 | 1945 | 1999 | Mẹ và các em chị xem anh Phrét như người trong nhà.
+
+== lop hoa
+@ be 0 0.2 vui chi
++ sach -1.6 0.3; hoa-sen 1.7 0.4; tui-thuoc -1.3 0.7
+* hoc-tro 5 0 -1.5 4
+Sách "Nhật ký Đặng Thùy Trâm" in ra mấy trăm nghìn bản, dịch ra nhiều thứ tiếng. Ở Đức Phổ nay có bệnh xá mang tên chị.
+be> Lớn lên em cũng làm bác sĩ, giống cô Trâm!
+? Bệnh xá ở Đức Phổ mang tên ai? | Đặng Thùy Trâm | Võ Thị Sáu | Bà Triệu | Mẹ Suốt | Ngọn lửa trong cuốn sổ nhỏ vẫn còn sưởi ấm bao người.

@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 13: Văn Miếu – Quốc Tử Giám | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-13-van-mieu-quoc-tu-giam.jsp
+nguon: Wikipedia tiếng Việt: Văn Miếu – Quốc Tử Giám | https://vi.wikipedia.org/wiki/V%C4%83n_Mi%E1%BA%BFu_%E2%80%93_Qu%E1%BB%91c_T%E1%BB%AD_Gi%C3%A1m
+luu: Cậu học trò Khoai, bà bán chè và bé Vân là nhân vật kể chuyện. Các mốc năm và 82 bia tiến sĩ là có thật.
+nhac: QdnooedkoV
+hat: d8IabSUJQ_M | Người Hà Nội | Đài Hà Nội
+tieng: 1 bua; 3 trong; 5 reo; 6 trong reo; 7 bua; 9 cuoi
+vai vua = Vua Lý Nhân Tông | tre dai ao:#e8b84a vien:#a8432e mu:vua
+vai khoai = Cậu Khoai | tre ao:#6a7a8a quan:#4a4038 mu:khan
+vai ba = Bà bán chè | gia nu ao:#8a4a5a mu:khan
+vai thay = Thầy đồ | gia dai ao:#4a5a6a vien:#d9c89a mu:khan raubac
+vai van = Bé Vân | be nu ao:#e87a9a quan:#3a4a6a toc:bim
+
+== cung som
+@ vua 0 0 nghi; thay 1 0 vui
++ sach -1.6 -0.3; cuon-to 1.9 -0.4
+Năm 1070, vua Lý Thánh Tông cho dựng Văn Miếu ở Thăng Long để thờ các bậc thầy của đạo học. Sáu năm sau, vua Lý Nhân Tông muốn có thêm một ngôi trường.
+vua> Nước muốn mạnh, phải có người tài. Người tài từ trường học mà ra.
+? Văn Miếu được dựng dưới triều nào? | Nhà Lý | Nhà Nguyễn | Nhà Hồ | Nhà Mạc | Vua Lý Thánh Tông cho dựng Văn Miếu năm 1070.
+
+== vanmieu
+@ vua -0.5 0 vui chi; thay 0.7 0 vui chap
++ gach -1.8 -0.2; thang 1.9 -0.4
+Năm 1076, Quốc Tử Giám được lập ngay cạnh Văn Miếu. Lúc đầu trường chỉ dạy hoàng tử và con các quan lớn. Về sau, con nhà dân học giỏi cũng được vào.
+thay> Có trường rồi, tiếng đọc sách sẽ vang khắp kinh thành.
+? Quốc Tử Giám được lập năm nào? | Năm 1076 | Năm 1945 | Năm 938 | Năm 1802 | Đây được coi là trường đại học đầu tiên của nước ta.
+
+== lang chieu
+@ khoai -0.4 0 vui viet; ba 0.8 0 vui
++ den-dau 0 0.8; chum 1.9 -0.4; trau -2 -0.8 40 0.9
+Nhiều đời sau, ở một làng nhỏ có cậu Khoai nhà nghèo. Ban ngày cậu chăn trâu, tối đến mượn sách về chép. Chữ của cậu đẹp nhất làng.
+ba> Khoai ơi, bát chè này bà cho. Ăn đi rồi học tiếp!
+khoai> Con cảm ơn bà. Con sẽ thi đỗ để bà vui!
+? Cậu Khoai học vào lúc nào? | Buổi tối | Lúc đang cưỡi trâu ngủ | Không bao giờ học | Chỉ ngày Tết | Nhà nghèo nhưng cậu vẫn chăm học.
+
+== vanmieu som
+@ khoai 0 0 lo; thay 1 0 binh
++ trong 1.9 -0.6; ban -1 0.7 0 0.8
+* nha-nho 7 0 -1.6 4.6
+Ngày thi tới. Sĩ tử khắp nơi đeo ống quyển, vác chõng về kinh. Trống nổi lên ba hồi, cả trường thi im phăng phắc, chỉ còn tiếng bút đưa sột soạt.
+thay> Viết điều mình nghĩ thật, đừng viết điều người ta muốn nghe.
+? Sĩ tử mang gì đi thi? | Ống quyển, lều chõng | Xe đạp | Máy tính | Cần câu | Ngày xưa người đi thi phải tự mang lều, chõng để ngồi làm bài.
+
+== vanmieu vang
+@ khoai 0 0 ngac; thay 1 0 cuoi; ba -1 0 cuoi om
++ bang-ca 1.8 -0.6 -20 0.9
+Vài hôm sau, tên người đỗ được viết lên bảng vàng. Khoai dụi mắt mấy lần. Tên cậu nằm ngay hàng thứ ba.
+khoai> Bà ơi, con đỗ rồi! Con đỗ thật rồi!
+ba> Bát chè của bà thế mà linh ghê!
+? Tên người đỗ được viết ở đâu? | Bảng vàng | Lá chuối | Vỏ trứng | Mái nhà | Bảng ghi tên người đỗ đạt gọi là bảng vàng.
+
+== lang hoa
+@ khoai 0 0 cuoi vay; ba -1 0 cuoi reo; van 1 0.3 cuoi reo
++ ngua 1.9 -1 -30 0.9; trong -1.9 -0.6; co 2.2 -1.2
+* dan-reo 6 0 -1.7 4.4
+Người đỗ cao được vua ban mũ áo, cho cưỡi ngựa về làng. Lệ ấy gọi là vinh quy bái tổ. Cả làng ra đón, trẻ con chạy theo reo hò.
+van> Lớn lên con cũng đi học như chú Khoai!
+? Lễ đón người đỗ đạt về làng gọi là gì? | Vinh quy bái tổ | Rước đèn | Đua thuyền | Hội vật | Người đỗ về làng để tạ ơn tổ tiên, thầy và cha mẹ.
+
+== vanmieu gan
+@ thay -0.5 0 vui chi; khoai 0.6 0 vui cui
++ bia 1.7 -0.6 0 0.9; bia -1.8 -0.7 0 0.9
+Năm 1484, vua Lê Thánh Tông cho dựng bia đá, khắc tên các tiến sĩ. Mỗi tấm bia đặt trên lưng một con rùa đá, như để giữ mãi với thời gian.
+khoai> Rùa cõng cả nghìn cái tên mà vẫn mỉm cười kìa thầy!
+? Bia tiến sĩ được đặt trên lưng con gì? | Rùa đá | Voi | Cá chép | Hổ | Rùa tượng trưng cho sự bền lâu.
+
+== vanmieu chieu
+@ thay 0 0 vui nghi
++ bia 1.6 -0.5; bia -1.6 -0.5; cay 2.2 -1.2
+Trên một tấm bia có khắc câu nổi tiếng: Hiền tài là nguyên khí của quốc gia. Nghĩa là người tài đức chính là sức sống của đất nước.
+thay> Nguyên khí mạnh thì nước mạnh. Các con nhớ lấy.
+? "Hiền tài là nguyên khí quốc gia" nghĩa là gì? | Người tài đức là sức sống của nước | Ai cũng phải khỏe | Rùa sống rất lâu | Đá rất cứng | Câu này do Thân Nhân Trung viết trên bia năm 1484.
+
+== vanmieu
+@ van -0.4 0.3 ngac chi; ba 0.7 0 vui
++ bia 1.9 -0.6
+Nay ở Văn Miếu còn 82 tấm bia tiến sĩ. Năm 2011, UNESCO ghi danh những tấm bia ấy là Di sản tư liệu thế giới.
+van> Bà ơi, cháu không xoa đầu rùa đâu, kẻo rùa mòn mất!
+? Ở Văn Miếu còn bao nhiêu bia tiến sĩ? | 82 bia | 5 bia | 1000 bia | 12 bia | Mỗi khách sờ một cái là đá mòn đi, nên chỉ ngắm thôi nhé.
+
+== vanmieu hoa
+@ van 0 0.3 cuoi reo; thay 1 0 vui; ba -1 0 vui
++ den-long -1.9 -0.5; hoa-dao 1.9 -0.6
+* hoc-tro 6 0 -1.7 4.4
+Ngày nay, mỗi dịp xuân về, các bạn học sinh lại tới Văn Miếu xin chữ đầu năm, được tuyên dương vì học tốt. Khuê Văn Các đã trở thành biểu tượng của Hà Nội.
+van> Cháu xin chữ "Học" thật to ạ!
+? Biểu tượng của Hà Nội nằm trong Văn Miếu là gì? | Khuê Văn Các | Tháp Chàm | Cầu Long Biên | Chợ Đồng Xuân | "Khuê Văn Các" là gác vẻ đẹp của sao Khuê, ngôi sao văn chương.

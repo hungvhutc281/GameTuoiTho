@@ -1,0 +1,93 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Cầu Hàm Rồng | https://vi.wikipedia.org/wiki/C%E1%BA%A7u_H%C3%A0m_R%E1%BB%93ng
+nguon: Wikipedia tiếng Việt: Ngô Thị Tuyển | https://vi.wikipedia.org/wiki/Ng%C3%B4_Th%E1%BB%8B_Tuy%E1%BB%83n
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Bé Mã và ông Từ lái đò là nhân vật kể chuyện. Cầu Hàm Rồng và chuyện cô Ngô Thị Tuyển vác hai hòm đạn nặng 98 kg là có thật; lời nói được viết lại cho bé dễ hiểu.
+nhac: dtlhhvkhnt
+hat: NlxViJcQENk | Chào sông Mã anh hùng | Trọng Tấn
+tieng: 0 cheo; 1 xe; 2 trong; 3 no; 4 buoc; 5 oa; 6 reo; 7 bua; 8 bua; 9 xe
+vai tuyen = Cô Ngô Thị Tuyển | nu tre ao:#5a6a4a quan:#26222a mu:beo
+vai ma = Bé Mã | be ao:#e0b03a quan:#33475c
+vai tu = Ông Từ lái đò | gia ao:#4a3a2a quan:#33302f khan:#26222a mu:khan rau
+vai phao = Anh pháo thủ | tre ao:#6b7d56 quan:#56663f mu:beo
+vai bao = Chú nhà báo | ao:#d8d2c0 quan:#4a4a42 toc:ngan
+
+== song som
+@ tu 0 0 vui chi; ma 0.95 0.3 ngac
++ thuyen-nho -1.8 -0.8 60; da 1.9 -1.3
+Ở Thanh Hóa, sông Mã chảy giữa hai ngọn núi. Bờ bên này là núi Rồng uốn lượn, bờ bên kia là núi Ngọc tròn như viên ngọc.
+tu> Cháu xem, rồng đang vờn ngọc đấy!
+? Hai ngọn núi bên cầu tên là gì? | Núi Rồng và núi Ngọc | Núi Voi và núi Ngựa | Núi Cao và núi Thấp | Núi Lửa và núi Tuyết | Vì thế cây cầu có tên là Hàm Rồng.
+
+== cau
+@ ma 0 0.2 cuoi reo; tu 0.95 0 cuoi; tuyen -0.95 0 cuoi vay
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 5 0 -1.8 4.2
+Tháng 5 năm 1964, cầu mới khánh thành, nhịp thép vững chãi. Tàu hỏa, ô tô nối nhau qua sông. Dân làng đứng kín hai bờ mà vẫy.
+ma> Cầu to quá! Từ nay ông khỏi phải chèo đò rồi!
+? Cầu Hàm Rồng bắc qua sông nào? | Sông Mã | Sông Hương | Sông Hồng | Sông Hậu | Xe và tàu vào Nam đều phải qua cây cầu này.
+
+== cau am
+@ phao 0 0 quyet chi; tuyen 0.95 0 quyet; ma -0.95 0.3 lo
++ phao-cao-xa 1.9 -1.2 -30 0.8; loa -1.8 -0.4
+* bo-doi 3 0.2 -1.8 3
+Chưa đầy một năm sau, máy bay Mỹ nhắm vào cây cầu. Bộ đội kéo pháo lên núi Rồng, núi Ngọc. Dân quân các làng cũng xách súng ra bờ sông.
+phao> Cầu còn thì đường vào Nam còn!
+? Vì sao phải giữ bằng được cây cầu? | Vì đó là đường vào miền Nam | Vì cầu đẹp | Vì cầu mới sơn | Vì có nhiều cá | Mất cầu, xe hàng không thể đi tiếp.
+
+== doi chieu
+@ phao 0 0 quyet chi; tuyen 0.95 0 quyet
++ phao-cao-xa -1.8 -1 30 0.9; mig-bay 0 -2.8 90 0.5; khoi 1.9 -1.4; khoi -1.9 -1.9
+* bo-doi 4 0.3 -1.8 3.6
+Ngày 3 và 4 tháng 4 năm 1965, từng đàn máy bay lao xuống. Hai ngọn núi đứng chắn hai bên, máy bay chỉ còn một lối vào, ngay trước họng pháo.
+phao> Rồng đang phun lửa đấy! Bắn!
+? Hai ngọn núi giúp ta điều gì? | Che chắn cho cây cầu | Làm mát | Trồng hoa | Nuôi dê | Trong hai ngày ấy, nhiều máy bay Mỹ đã bị bắn rơi.
+
+== lang dem
+@ tuyen 0 0 quyet vay; phao 1.1 0 ngac
++ hom-dan -1.7 0.3; hom-dan 0.4 0.6 0 0.8; den-pin 1.8 0.3
+Một đêm, đạn cần chuyển gấp tới trận địa. Cô dân quân Ngô Thị Tuyển mười chín tuổi ghé vai vác một lúc hai hòm đạn chồng lên nhau.
+phao> Trời ơi, nặng lắm! Để tôi đỡ một hòm!
+tuyen> Anh cứ lo bắn, đạn để em!
+? Cô Tuyển vác một lúc mấy hòm đạn? | Hai hòm | Nửa hòm | Mười hòm | Không hòm nào | Đường ra trận địa tối om và gập ghềnh.
+
+== san
+@ bao 0 0 ngac; tuyen 0.95 0 cuoi; ma -0.95 0.3 ngac chi
++ hom-dan 1.8 0.2; hom-dan 1.7 0.6
+* dan 3 0.1 -1.8 3
+Người ta đem cân thử: hai hòm đạn nặng chín mươi tám cân! Mà cô Tuyển chỉ nặng bốn mươi hai cân. Ai nghe cũng tròn mắt.
+bao> Cô làm thế nào mà vác nổi?
+tuyen> Tôi cũng không biết. Lúc ấy chỉ nghĩ pháo đang đợi đạn!
+? Hai hòm đạn nặng bao nhiêu? | 98 cân | 9 cân | 20 cân | 5 cân | Nặng hơn gấp đôi người cô!
+
+== song vang
+@ tuyen 0 0 cuoi; phao 0.95 0 cuoi reo; ma -0.95 0.3 cuoi reo
++ co-sao 1.9 -0.8; phao-cao-xa -1.9 -1.3 30 0.8
+* bo-doi 4 0 -1.8 3.6
+Bom dội đỏ sông, cầu Hàm Rồng vẫn sừng sững. Suốt những năm chống trả, quân dân nơi đây bắn rơi hơn một trăm máy bay các loại.
+ma> Cầu mình đánh thắng máy bay rồi!
+? Quân dân Hàm Rồng bắn rơi bao nhiêu máy bay? | Hơn một trăm chiếc | Một chiếc | Không chiếc nào | Hai chiếc | Phi công Mỹ rất ngại bay tới đây.
+
+== cau chieu
+@ tu 0 0 quyet; phao 0.95 0 quyet; tuyen -0.95 0 quyet keo
++ dong-go 1.8 0.1; khoi 1.9 -1.8
+* cong-nhan 4 0 -1.8 3.8
+Năm 1972, một loại bom mới đã làm cầu gãy. Thợ cầu, bộ đội, dân làng xúm vào, ngày đêm nối lại từng nhịp thép.
+tu> Cầu gãy thì tay ta nối. Có gì mà nản!
+? Khi cầu bị gãy, mọi người làm gì? | Cùng nhau sửa lại | Bỏ đi hết | Ngồi chờ | Xây lâu đài | Năm 1973, cầu lại thông xe.
+
+== cau vang
+@ tuyen 0 0 vui vay; phao 0.95 0 vui vay
++ co-sao -1.9 -0.8; xe-tai 1.9 -1.3 -30 0.8; hoa-sen -1.6 0.3
+* dan-co 5 0 -1.8 4.2
+Đoàn xe lại nối nhau qua cầu, chở hàng, chở lính, chở cả những lá thư nhà. Cô Tuyển đứng bên đường vẫy tay chào từng chuyến.
+tuyen> Các anh đi nhé! Cầu quê em vững lắm!
+? Cô Tuyển được phong danh hiệu gì? | Anh hùng Lực lượng vũ trang nhân dân | Vô địch bơi lội | Hoa khôi | Nghệ sĩ | Cô nhận danh hiệu ngày 1 tháng 1 năm 1967.
+
+== cau hoa
+@ ma 0 0.2 vui chi
++ bia -1.8 -0.7; hoa-sen -1.4 0.3
+* hoc-tro 5 0 -1.8 4.2
+Trên núi, hai chữ "Quyết thắng" vẫn nhìn xuống dòng sông. Cầu Hàm Rồng nay đã có những cây cầu mới làm bạn, soi bóng xuống sông Mã.
+ma> Rồng ơi, giờ rồng cứ ngủ yên mà ôm ngọc nhé!
+? Trên núi bên cầu có hai chữ gì? | Quyết thắng | Xin chào | Cẩn thận | Mùa hè | Cây cầu đã thành biểu tượng của lòng gan dạ.

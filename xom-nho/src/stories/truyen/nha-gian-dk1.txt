@@ -1,0 +1,84 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Nhà giàn DK1 | https://vi.wikipedia.org/wiki/Nh%C3%A0_gi%C3%A0n_DK1
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 3: Biển, đảo Việt Nam | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-3-bien-dao-viet-nam.jsp
+luu: Chú Đảo, anh Lộc và bé Na là nhân vật kể chuyện. Các nhà giàn DK1, ngày 5 tháng 7 năm 1989 và những cơn bão năm 1990, 1998 là có thật.
+nhac: nDvelhbtvD
+hat: FB8BPc2JFG8 | Tổ quốc gọi tên mình | Vũ Thắng Lợi
+tieng: 0 but; 1 bua; 2 songbien; 3 sao60; 4 sam; 5 songbien; 6 songbien; 7 bua; 8 chimhot; 9 reo
+vai dao = Chú Đảo | ao:#e8ecf0 quan:#2c4a78 toc:ngan rau
+vai loc = Anh Lộc lính trẻ | tre ao:#5a8ab8 quan:#2c4a78
+vai na = Bé Na | be nu ao:#d85a7a quan:#33475c toc:bim
+vai ks = Cô kĩ sư | nu tre ao:#5a7a9a quan:#33302f mu:coi mau:#c8a83a
+
+== phu
+@ ks 0 0 quyet chi; dao 1 0 ngac
++ ban 0 0.8; cuon-to -1.7 0.3
+Ngoài khơi phía nam nước ta có những bãi ngầm, nước ngập quanh năm. Làm sao đứng canh ở nơi không có đất? Các kĩ sư nghĩ ra cách.
+ks> Không có đảo thì mình dựng một cái nhà trên cọc!
+? Vì sao phải dựng nhà trên cọc giữa biển? | Vì nơi ấy chỉ có bãi ngầm dưới nước | Vì đất đắt | Vì thích cao | Vì sợ kiến | Khu vực này cách đất liền tới vài trăm hải lí.
+
+== nhagian som
+@ ks 0 0 vui; dao 1 0 cuoi
++ dong-go -1.7 0.3 0 0.7
+Ngày 5 tháng 7 năm 1989, Nhà nước ra chỉ thị dựng nhà giàn DK1. Từng chân cọc thép cắm sâu xuống đáy biển, một ngôi nhà nhỏ mọc lên trên sóng.
+dao> Nhà mình bốn mặt tiền, mặt nào cũng nhìn ra biển!
+? Nhà giàn DK1 ra đời năm nào? | 1989 | 1010 | 1945 | 2015 | DK là viết tắt của Dịch vụ và Khoa học kĩ thuật.
+
+== nhagian
+@ loc 0 0 lo; dao 1 0 cuoi
++ bao-gao -1.7 0.2; ba-lo 1.7 0.4
+Anh Lộc, lính mới, lên nhà giàn hôm đầu cứ bám chặt lan can. Sàn nhà rung rung theo sóng, đêm ngủ như nằm võng.
+loc> Chú ơi, nhà mình đang đi đâu thế ạ?
+dao> Nó chỉ hát ru em thôi!
+? Vì sao anh Lộc thấy nhà cứ rung rung? | Vì sóng vỗ vào chân nhà | Vì có voi | Vì tàu hỏa chạy | Vì nhảy múa | Sống lâu trên nhà giàn, về đất liền lại thấy... say đất!
+
+== nhagian dem
+@ loc 0 0 vui viet; dao 1 0 vui
++ den-pin -1.4 0.5; dan-kim 1.6 0.3; to-roi -1.6 0.2
+Thư nhà mấy tháng mới tới một lần. Cả nhà giàn chuyền tay nhau đọc chung. Có người thuộc lòng cả thư của vợ... anh bên cạnh.
+dao> Con gái chú viết được chữ "Ba" rồi này!
+? Các chú trên nhà giàn mong nhất điều gì? | Thư nhà | Tuyết rơi | Tàu hỏa | Xe đạp | Bây giờ các chú đã gọi được điện thoại về nhà.
+
+== nhagian mua
+@ dao 0 0 quyet chi; loc 1 0 quyet
++ co-sao -1.8 -0.8
+Rồi bão tới. Sóng cao như tòa nhà mấy tầng đập vào chân cọc. Tháng 12 năm 1990 và tháng 12 năm 1998, có nhà giàn đã bị sóng cuốn đổ.
+dao> Giữ máy liên lạc! Giữ lá cờ! Nắm lấy tay nhau!
+? Điều gì từng làm đổ nhà giàn? | Bão lớn | Cá voi | Chim hải âu | Núi lửa | Các chú vẫn báo tin về đất liền tới phút cuối cùng.
+
+== bien am
+@ loc 0 0 khoc; dao 1 0 buon
++ hoa-sen -1.5 0.4; hoa-sen 1.6 0.5
+* hai-quan 3 0 -1.8 3
+Có những người lính đã nằm lại dưới thềm lục địa. Đại úy Vũ Quang Chương là người rời nhà giàn cuối cùng, cuộn lá cờ giữ trong ngực áo.
+loc> Các anh vẫn canh biển, ở dưới đó.
+? Người chỉ huy giữ gì trong ngực áo giữa cơn bão? | Lá cờ Tổ quốc | Túi vàng | Con mèo | Quả dừa | Các anh được truy tặng những huân chương cao quý.
+
+== nhagian vang
+@ dao 0 0 quyet; loc 1 0 quyet; ks -1 0 vui
++ co-sao -1.9 -0.9
+Đất liền lại dựng nhà mới, chân to hơn, cao hơn, vững hơn, có cả sân cho máy bay trực thăng đậu. Người trẻ lại lên thay người cũ.
+ks> Lần này, bão cứ việc tới!
+? Nhà giàn mới có gì hơn nhà cũ? | Vững hơn, có sân bay trực thăng | Có bể tuyết | Có vườn thú | Làm bằng giấy | Hiện có mười lăm nhà giàn đứng gác trên biển.
+
+== nhagian
+@ loc 0 0 cuoi; dao 1 0 cuoi
++ khay-lua -1.6 0.4 0 0.7; ga 1.6 0.4; hu-gao -1.8 -0.2
+Thiếu đất, các chú trồng rau trong khay, che chắn gió mặn như che cho em bé. Có con gà trống gáy giữa biển, nghe mà nhớ quê quá chừng.
+loc> Rau muống nhà giàn, mỗi người được ba cọng nhé!
+? Các chú trồng rau ở đâu? | Trong khay trên nhà giàn | Dưới đáy biển | Trên mây | Trong chai | Nước ngọt được chắt chiu, rửa rau xong lại đem tưới cây.
+
+== thuyen sang
+@ dao -0.5 0 vui vay y:0.32; loc 0.6 0 cuoi vay y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05; dan-chim 0.8 -2.4
+Bà con ngư dân đi biển xa, thấy bóng nhà giàn là yên tâm. Hết nước ngọt, hỏng máy, có người ốm, cứ ghé vào là được giúp.
+dao> Bà con cần gì cứ gọi, nhà giàn luôn có người thức!
+? Nhà giàn giúp ngư dân thế nào? | Cho nước, sửa máy, chữa bệnh | Bán vé | Đuổi cá | Đua thuyền | Nhà giàn là điểm tựa giữa trùng khơi.
+
+== nhagian hoa
+@ na 0 0.2 cuoi vay; dao 1 0 khoc
++ co-sao -1.8 -0.8; to-roi 1.6 0.5; hoa-sen -1.5 0.4
+* hoc-tro 3 0 -1.6 3
+Mùa xuân, tàu chở quà Tết ra: bánh chưng, cành đào, và những lá thư của học sinh cả nước. Có năm sóng to, quà phải thả dây kéo lên.
+na> Con vẽ nhà giàn tặng ba, có cả con gà trống nữa!
+? Học sinh cả nước gửi gì cho các chú nhà giàn? | Những lá thư | Xe tăng | Con voi | Hòn đá | Bé có muốn viết một lá thư gửi các chú không?

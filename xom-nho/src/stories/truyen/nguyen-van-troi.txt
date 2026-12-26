@@ -1,0 +1,85 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Nguyễn Văn Trỗi | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_V%C4%83n_Tr%E1%BB%97i
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Bé Bi và bác thợ già là nhân vật kể chuyện. Anh Nguyễn Văn Trỗi, chị Quyên, cầu Công Lý và những lời anh nói trước lúc hi sinh là có thật; các lời nói khác được viết lại cho bé dễ hiểu.
+nhac: dtxlnnhbht
+hat: AUGBxbSlYhY | Lời anh vọng mãi ngàn năm | Bel Canto
+tieng: 0 chimhot; 1 go2; 2 but; 3 buoc; 4 cua; 5 dap; 6 trong; 7 chuong72; 8 songbien; 9 trong
+vai troi = Anh Nguyễn Văn Trỗi | tre ao:#e8e4d8 quan:#33475c
+vai quyen = Chị Quyên | nu tre ao:#e8b8c8 quan:#26222a
+vai bi = Bé Bi | be ao:#5a9ad8 quan:#33302f
+vai tho = Bác thợ già | gia ao:#4a5a6a quan:#33302f mu:coi mau:#c8a83a
+vai cai = Viên sĩ quan | ao:#8a8a5a quan:#6a6a48 mu:coi
+
+== dong som
+@ troi 0 0 vui
++ tre -1.9 -1.2; trau 1.9 -0.9 -40; ba-lo 1 0.4
+Anh Trỗi sinh ở làng Thanh Quýt, Quảng Nam. Nhà nghèo, anh vào Sài Gòn kiếm sống, đạp xích lô, làm đủ nghề, rồi học thành thợ điện.
+troi> Có nghề trong tay, đi đâu mình cũng sống được!
+? Anh Trỗi làm nghề gì? | Thợ điện | Thợ may | Bác sĩ | Phi công | Anh là công nhân nhà máy điện Chợ Quán.
+
+== phosaigon
+@ troi 0 0 vui; bi 0.9 0.3 ngac; tho -1 0 cuoi
++ cot-dien 1.9 -1; den-dien -1.8 0.2
+Anh sửa điện khéo lắm. Bóng đèn nhà ai tắt, chỉ cần gọi anh một tiếng. Lũ trẻ trong hẻm cứ bám theo xem anh nối dây.
+bi> Anh Trỗi ơi, sao anh bắt được điện vậy?
+? Vì sao lũ trẻ quý anh Trỗi? | Anh vui vẻ, hay giúp mọi người | Anh có nhiều kẹo | Anh biết bay | Anh có ngựa | Người thợ giỏi mang ánh sáng tới từng nhà.
+
+== nha dem
+@ troi 0 0 quyet; tho 0.95 0 quyet
++ den-dau 0.5 0.8; to-roi -1.6 0.3
+Nhưng ngoài kia, xe tăng và lính Mỹ kéo vào ngày một đông. Bom rơi xuống làng quê anh. Anh Trỗi xin vào đội biệt động bí mật của thành phố.
+tho> Việc này nguy hiểm lắm, cháu nghĩ kĩ chưa?
+troi> Cháu nghĩ kĩ rồi bác ạ!
+? Anh Trỗi tham gia lực lượng nào? | Biệt động thành phố | Đội bóng | Đoàn xiếc | Đội tàu buôn | Đó là những người chiến đấu bí mật giữa lòng địch.
+
+== cau dem
+@ troi 0 0 quyet nghi
++ den-pin 0.6 0.6; cuoc-xeng -1.6 0.2
+Tháng 5 năm 1964, phái đoàn quân sự cấp cao của Mỹ sắp tới Sài Gòn. Anh Trỗi nhận nhiệm vụ đánh đoàn xe ấy ở cầu Công Lý. Việc chưa thành thì anh bị bắt.
+troi> Mình bị bắt, nhưng nhất định không khai ai cả!
+? Anh Trỗi nhận nhiệm vụ ở đâu? | Cầu Công Lý | Cầu Long Biên | Cầu Hiền Lương | Cầu Thê Húc | Lúc ấy anh mới cưới chị Quyên được ít ngày.
+
+== nguc
+@ cai -0.8 0 buon chi; troi 0.7 0 quyet om
++ xich 1.8 0.3
+Trong tù, người ta dọa nạt rồi dụ dỗ anh đủ điều. Họ hứa cho nhà, cho tiền, chỉ cần anh nói tên đồng đội. Anh lắc đầu.
+troi> Còn giặc Mỹ thì không ai có hạnh phúc cả!
+? Anh Trỗi trả lời kẻ dụ dỗ mình thế nào? | Lắc đầu, không khai | Nhận tiền | Xin nhà | Kể hết | Vàng bạc không mua được lòng trung thành.
+
+== nguc am
+@ quyen 0.7 0 khoc; troi -0.6 0 vui
++ xich -1.8 0.3
+Chị Quyên được vào thăm. Chị khóc, anh lại mỉm cười, dặn chị giữ sức khỏe và thương lấy cha mẹ. Lúc nào anh cũng nghĩ cho người khác.
+troi> Em đừng khóc. Hãy sống vui và sống tốt nhé!
+? Khi gặp chị Quyên, anh Trỗi thế nào? | Mỉm cười, động viên chị | Trách mắng chị | Quay mặt đi | Ngủ | Người can đảm cũng là người rất dịu dàng.
+
+== nui am
+@ tho 0 0 lo; bi 0.95 0.3 ngac
++ loa -1.8 -0.4; bao-giay 1.7 0.4; to-roi -1.5 0.5
+* giai-phong 4 0 -1.8 3.6
+Ở tận Nam Mỹ, nhóm du kích Vê-nê-xu-ê-la nghe chuyện, đòi đổi một sĩ quan Mỹ họ đang giữ để cứu anh Trỗi. Cả thế giới xôn xao gọi tên anh.
+tho> Người ở nửa kia Trái Đất cũng muốn cứu cậu ấy!
+? Du kích nước nào đã tìm cách cứu anh Trỗi? | Vê-nê-xu-ê-la | Thụy Điển | Ai Cập | Nhật Bản | Tiếc rằng việc trao đổi đã không thành.
+
+== nguc sang
+@ troi 0 0 quyet reo
++ hoa-sen -1.7 0.4; hoa-sen 1.7 0.4
+Ngày 15 tháng 10 năm 1964, anh hi sinh khi mới hai mươi tư tuổi. Trước các nhà báo, anh không chịu để bịt mắt, nói lớn để ai cũng nghe.
+troi> Hãy nhớ lấy lời tôi! Việt Nam muôn năm!
+? Trước lúc hi sinh, anh Trỗi nói gì? | Hãy nhớ lấy lời tôi! | Tôi mệt rồi | Cho tôi về | Tôi quên hết | Anh muốn được nhìn mảnh đất thân yêu tới phút cuối.
+
+== quangtruong
+@ bi 0 0.2 quyet; quyen 0.95 0 quyet
++ co-sao -1.9 -0.8; bao-giay 1.8 0.3; sach -1.5 0.4
+Chuyện anh lan khắp nơi. Báo chí in ảnh anh, nhà thơ Tố Hữu làm thơ về anh, chị Quyên kể lại đời anh trong cuốn sách "Sống như Anh".
+quyen> Anh vẫn sống, trong tim mọi người.
+? Cuốn sách kể về anh Trỗi tên là gì? | Sống như Anh | Dế Mèn phiêu lưu kí | Tấm Cám | Đất phương Nam | Bao anh chị thanh niên đã mang cuốn sách ấy ra trận.
+
+== phosaigon hoa
+@ bi 0 0.2 vui chi
++ bia -1.8 -0.7; den-dien 1.8 0; hoa-sen -1.4 0.3
+* hoc-tro 5 0 -1.8 4.2
+Cây cầu Công Lý năm xưa nay mang tên cầu Nguyễn Văn Trỗi. Chiều chiều, đèn đường bật sáng, như có anh thợ điện vừa ghé qua.
+bi> Đèn sáng rồi kìa! Em chào anh Trỗi!
+? Cây cầu Công Lý nay mang tên gì? | Nguyễn Văn Trỗi | Long Biên | Chương Dương | Bãi Cháy | Tên anh còn được đặt cho nhiều trường học ở Việt Nam và Cu-ba.

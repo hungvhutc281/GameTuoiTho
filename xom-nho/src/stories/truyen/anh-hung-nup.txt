@@ -1,0 +1,89 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Anh hùng Núp | https://vi.wikipedia.org/wiki/%C4%90inh_N%C3%BAp
+nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 21: Lễ hội Cồng chiêng Tây Nguyên | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-21-dan-cu-va-hoat-dong-san-xuat-o-vung-tay-nguyen.jsp
+luu: Bé H'Lan và già làng là nhân vật kể chuyện. Anh hùng Núp, làng Stơr, mũi tên bắn lính Pháp và chuyến sang Cu-ba là có thật; lời nói được viết lại cho bé dễ hiểu.
+nhac: dlnxhbhkvt
+hat: yh1allVyiBo | Bóng cây Kơ-nia | NSND Tuyết Mai, NSƯT Phạm Khánh Ngọc
+tieng: 0 chimhot; 1 trong; 2 lua; 3 ten; 4 cong; 5 cat; 6 go2; 7 cong; 8 votay; 9 cong
+vai nup = Anh Núp | dat ao:#7a2f2a quan:#2b2530 khan:#b03a3a mu:khan
+vai gia = Già làng | gia raubac ao:#3a3a55 quan:#2b2530 khan:#7a2f2a mu:khan
+vai lan = Bé H'Lan | be nu ao:#7a2f2a quan:#2b2530 toc:bim
+vai lieu = Chị Liêu | nu tre ao:#3a3a55 quan:#2b2530
+vai tay = Lính Pháp | mu:coi mau:#e9e2d6 da:#f2cda8 ao:#d8cfa8 quan:#8a8a72 rau
+
+== taynguyen som
+@ nup 0 0 vui; lan 0.9 0.3 cuoi
++ nha-san -1.9 -1.6 30 0.8; ga 1.7 0.4
+* tay-nguyen 3 0.3 -1.8 3
+Giữa núi rừng Gia Lai có làng Stơr của người Ba Na. Anh Núp lớn lên cùng tiếng cồng, tiếng suối, và tài bắn nỏ hiếm ai bằng.
+lan> Anh Núp ơi, dạy em bắn trúng quả bứa kia đi!
+? Anh Núp là người dân tộc nào? | Ba Na | Kinh | Thái | Chăm | Làng Stơr nay thuộc tỉnh Gia Lai.
+
+== rung am
+@ gia 0 0 buon; nup 0.95 0 nghi; lan -0.95 0.3 lo om
++ khoi 1.9 -1.6; voi -1.9 -1.6 30 0.7
+* tay-nguyen 3 0 -1.9 3.2
+Lính Pháp tới bắt dân làng đi phu, làm đường, gùi nặng tới còng lưng. Người lớn sợ lắm. Họ bảo nhau: người Pháp là "thần", bắn không chảy máu.
+gia> Tên bắn không chết đâu cháu. Họ là con của Trời mà!
+? Dân làng tưởng lính Pháp là gì? | Thần, không biết chảy máu | Con voi | Cây rừng | Ông Bụt | Chưa ai dám thử xem điều ấy đúng hay sai.
+
+== nha dem
+@ nup 0 0 nghi; gia 0.95 0 lo
++ bo-cui -0.9 0.8 0 0.7; giao 1.8 -0.4
+Đêm ấy, Núp ngồi mãi bên bếp lửa. Nếu họ cũng ăn, cũng ngủ, cũng biết mệt như mình, thì sao lại không chảy máu được?
+nup> Cháu phải thử một lần cho cả làng biết!
+? Núp muốn thử điều gì? | Lính Pháp có chảy máu không | Nước suối có ngọt không | Voi có bay không | Lửa có nóng không | Biết đặt câu hỏi là bước đầu của lòng can đảm.
+
+== rung
+@ nup -0.5 0 quyet danh; tay 0.9 -0.2 ngac
++ cay -1.9 -0.6; cay 1.9 -1.3; tre -1.5 0.4 0 0.6
+Năm 1935, dân làng tránh hết vào rừng, một mình Núp ở lại với cây nỏ. Mũi tên bay ra khỏi lùm lá. Tên lính kêu to, ôm cánh tay: có máu!
+nup> Chảy máu rồi! Chúng nó cũng là người như mình thôi!
+? Mũi tên của Núp chứng minh điều gì? | Lính Pháp cũng là người, đánh được | Lính Pháp là thần | Nỏ bị hỏng | Rừng có ma | Nỗi sợ tan đi khi ta biết sự thật.
+
+== taynguyen vang
+@ nup 0 0 quyet chi; gia 0.95 0 cuoi; lieu -0.95 0 cuoi reo
++ cong-chieng -1.8 -0.8; giao 1.8 -0.4
+* tay-nguyen 5 0 -1.8 4.2
+Tin ấy làm cả làng bừng tỉnh. Thanh niên vót chông, đào hố bẫy, kéo đá lên sườn núi. Làng Stơr thành làng chiến đấu.
+gia> Già này sai rồi! Từ nay làng ta không sợ nữa!
+? Dân làng làm gì sau khi hết sợ? | Vót chông, đặt bẫy đánh giặc | Bỏ đi thật xa | Đi ngủ | Xây lâu đài | Vũ khí chỉ là tre, đá và nỏ mà giặc phải chùn bước.
+
+== rung chieu
+@ lieu 0 0 buon om; nup 0.95 0 buon; lan -0.95 0.3 buon
++ nha-la 1.9 -1.4 -20 0.7; noi -1.7 0.3
+Giặc vây chặt, làng phải dời đi nhiều lần. Không có muối, bà con đốt cỏ tranh lấy tro thay muối. Rẫy bị phá, cả làng ăn củ rừng.
+lieu> Hết muối thì mình ăn tro, chứ không về theo giặc!
+? Không có muối, dân làng ăn gì thay? | Tro cỏ tranh | Đường | Mật ong | Nước mắm | Thiếu đủ thứ nhưng không thiếu lòng kiên trung.
+
+== nui
+@ nup 0 0 quyet gio; lan 0.9 0.3 quyet
++ da -1.8 -0.6; da 1.8 -0.9 0 1.2; dong-go 1.7 0.4 0 0.8
+* tay-nguyen 5 0 -1.8 4.2
+Mỗi lần giặc lên, đá từ sườn núi lăn xuống ầm ầm, chông dựng dưới hố, tên bay từ bụi cây. Súng lớn mà không biết bắn vào đâu.
+nup> Rừng này là nhà mình. Nhà mình thì mình giữ!
+? Dân làng dùng gì lăn xuống chặn giặc? | Đá trên núi | Quả bí | Thùng phuy | Bánh xe | Rừng núi Tây Nguyên cũng đứng về phía người giữ làng.
+
+== hoinghi
+@ nup 0 0 vui; gia 1.1 0 cuoi
++ co-sao -1.9 -0.8; huy-chuong 1.7 0.4
+* bo-doi 4 0 -1.8 3.8
+Năm 1955, anh Núp được phong Anh hùng. Nhà văn Nguyên Ngọc viết chuyện đời anh thành cuốn sách "Đất nước đứng lên", bao người đọc say mê.
+nup> Không phải mình tôi đâu. Cả làng tôi là anh hùng!
+? Cuốn sách kể chuyện anh Núp tên là gì? | Đất nước đứng lên | Tắt đèn | Số đỏ | Rừng U Minh | Người anh hùng thật sự luôn nhớ tới bà con mình.
+
+== bien vang
+@ nup 0 0 cuoi vay
++ co-sao -1.8 -0.9; cay-dua 1.9 -1.1; tau-thuy -1.6 -2.8 60 0.6
+* nguoi-tay 5 0 -1.8 4.2
+Năm 1964, Núp sang tận Cu-ba theo lời mời của lãnh tụ Phi-đen Cát-xtơ-rô. Hai người kết nghĩa anh em. Người Cu-ba gọi anh là "Anh hùng miền núi".
+nup> Xa thế mà các bạn cũng đánh cồng, cũng nhảy múa như làng tôi!
+? Núp kết nghĩa anh em với ai? | Phi-đen Cát-xtơ-rô | Vua Pháp | Na-pô-lê-ông | Cô-lôm-bô | Người yêu tự do ở đâu cũng là bạn của nhau.
+
+== taynguyen hoa
+@ lan 0 0.2 vui chi; lieu 0.95 0 vui
++ nha-san -1.9 -1.6 30 0.8; bia 1.8 -0.8; cong-chieng -1.6 0.2
+* tay-nguyen 5 0 -1.8 4.2
+Ở Gia Lai nay có nhà lưu niệm Anh hùng Núp. Dưới mái nhà rông, trẻ em Ba Na vẫn được nghe chuyện mũi tên đã làm tan nỗi sợ.
+lan> Sợ thì cứ nhìn cho thật rõ, rồi hết sợ thôi!
+? Chuyện anh Núp dạy ta điều gì? | Dám tìm hiểu để không sợ hãi | Phải sợ mọi thứ | Không cần bạn bè | Đừng hỏi gì | Anh Núp mất năm 1999, thọ tám mươi lăm tuổi.

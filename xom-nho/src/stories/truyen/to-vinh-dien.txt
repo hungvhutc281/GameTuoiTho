@@ -1,0 +1,91 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 15: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954 | https://vietjack.com/lich-su-9-kn/bai-15-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 15: Chiến dịch Điện Biên Phủ năm 1954 | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-15-chien-dich-dien-bien-phu-nam-1954.jsp
+nguon: Wikipedia tiếng Việt: Tô Vĩnh Diện | https://vi.wikipedia.org/wiki/T%C3%B4_V%C4%A9nh_Di%E1%BB%87n
+nguon: Wikipedia tiếng Việt: Phan Đình Giót | https://vi.wikipedia.org/wiki/Phan_%C4%90%C3%ACnh_Gi%C3%B3t
+luu: Lời thoại được viết lại cho dễ hiểu; bé Pháo là nhân vật kể chuyện. Việc anh Tô Vĩnh Diện chèn pháo và anh Phan Đình Giót lấp lỗ châu mai là có thật.
+nhac: nCnbbCCbVV
+hat: Ip5akPL_e0o | Hò kéo pháo | Văn công Quân đội
+tieng: 0 buoc; 1 bua; 2 lua; 3 sam; 4 buoc; 5 no; 6 no; 7 no; 8 reo; 9 votay
+vai dien = Tô Vĩnh Diện | tre ao:#6b7d56 quan:#56663f mu:beo
+vai giot = Phan Đình Giót | ao:#75894c quan:#5f7348 mu:beo
+vai chi = Chú chỉ huy | ao:#5f7348 quan:#4c5c3a mu:coi
+vai phao = Bé Pháo | be ao:#33475c quan:#26222a mu:khan
+vai ban = Pháo thủ Chi | tre ao:#7a8a5a quan:#56663f mu:beo
+
+== duongrung
+@ chi 0 0 quyet chi; dien -0.95 0 vui; ban 0.95 0 vui
++ phao-cao-xa 1.9 -1.1 -40 0.8; co-sao -1.9 -0.8
+* bo-doi 4 0 -1.8 3.8
+Đầu năm 1954, bộ đội ta đưa những khẩu pháo nặng hơn hai tấn vào Điện Biên Phủ. Không có đường cho xe, chỉ có núi cao và vực sâu.
+chi> Xe không vào được thì ta kéo bằng tay!
+? Bộ đội đưa pháo vào trận địa bằng cách nào? | Kéo bằng sức người | Bằng máy bay | Bằng thuyền | Bằng ngựa | Mỗi khẩu pháo cần hàng chục, có khi cả trăm người kéo.
+
+== duongrung dem
+@ dien 0 0 quyet keo; ban 0.95 0 quyet keo; phao -0.95 0.3 vui
++ phao-cao-xa 1.9 -1.2 -40 0.8; xich -1.7 0.2
+* bo-doi 5 0 -1.8 4
+Dây kéo to bằng cổ tay, mỗi lần hô chỉ nhích được một gang. Tay phồng rộp, vai rớm máu, vậy mà rừng vẫn vang tiếng hò dô.
+dien> Hò dô ta nào! Kéo pháo ta vượt qua đèo!
+? Bài hát nào ra đời từ những đêm kéo pháo? | Hò kéo pháo | Lý ngựa ô | Trống cơm | Cò lả | Nhạc sĩ Hoàng Vân viết bài hát ngay ở chiến trường.
+
+== rung dem
+@ dien 0 0 vui; phao 0.9 0.3 vui; ban -0.95 0 vui
++ lua 0.2 0.9 0 0.5; noi 1.8 -0.3
+Tô Vĩnh Diện quê Thanh Hóa, đi ở từ năm tám tuổi. Anh ít nói, hay nhường. Phần khó anh nhận trước, phần ngon anh nhường bạn.
+phao> Anh Diện ơi, sao anh toàn ăn miếng cháy thế?
+dien> Miếng cháy giòn mà, ngon lắm!
+? Tính anh Diện thế nào? | Nhường phần tốt cho bạn | Tham ăn | Hay cãi | Lười | Tình đồng đội bắt đầu từ những điều nhỏ như thế.
+
+== duongrung dem
+@ dien 0 0 quyet keo; ban -0.95 0 lo keo
++ phao-cao-xa 1.7 -0.9 -40 0.9
+Đêm mồng 1 tháng 2, đơn vị kéo pháo ra để đổi cách đánh. Tới con dốc hẹp, một bên là vực, dây tời bỗng đứt. Khẩu pháo lao xuống!
+ban> Dây đứt rồi! Giữ lấy pháo!
+? Vì sao khẩu pháo lao xuống dốc? | Dây tời bị đứt | Có người đẩy | Trời có tuyết | Pháo có động cơ | Khẩu pháo quý hơn cả tính mạng với những người lính.
+
+== duongrung dem
+@ dien 0 0 quyet om; ban -0.95 0 khoc
++ phao-cao-xa 0.95 -0.5 -40 0.9
+Anh Diện đang cầm càng lái liền hô to, rồi buông tay lái, lao người vào chèn bánh xe. Khẩu pháo khựng lại bên bờ vực. Anh đã giữ được pháo, còn anh ra đi mãi mãi.
+dien> Thà hi sinh, quyết bảo vệ pháo!
+? Anh Diện đã làm gì để giữ pháo? | Lấy thân mình chèn bánh pháo | Buông tay chạy | Gọi điện | Cắt dây | Trước lúc đi xa, anh chỉ hỏi: pháo có việc gì không?
+
+== chienhao chieu
+@ giot 0 0 quyet; chi 0.95 0 quyet gio
++ phao-cao-xa -1.8 -1 40 0.8; khoi 1.9 -1.3; co-sao 2 -0.6
+* bo-doi 5 0 -1.8 4
+Năm giờ chiều ngày 13 tháng 3 năm 1954, những khẩu pháo ấy đồng loạt gầm lên. Trận Điện Biên Phủ bắt đầu, mục tiêu đầu tiên là đồi Him Lam.
+chi> Vì anh Diện, vì Tổ quốc, bắn!
+? Trận Điện Biên Phủ mở màn ngày nào? | 13 tháng 3 năm 1954 | 2 tháng 9 năm 1945 | 30 tháng 4 năm 1975 | 19 tháng 12 năm 1946 | Giặc không ngờ ta đưa được pháo lớn vào tới đây.
+
+== doi dem
+@ giot 0 0 quyet danh; ban -0.95 0 quyet
++ khoi 1.8 -1.2; hom-dan -1.7 0.1; lua 1.8 -0.9 0 0.6
+* bo-doi 4 -0.4 -1.8 3.4
+Anh Phan Đình Giót quê Hà Tĩnh, xông lên đánh liền mười quả bộc phá. Bị thương mấy lần anh vẫn tiến. Lỗ châu mai của giặc cứ bắn ra xối xả, chặn cả đơn vị.
+ban> Giót ơi, cậu bị thương rồi, lui lại!
+? Điều gì chặn đường tiến của đơn vị? | Lỗ châu mai của giặc | Con suối | Đàn voi | Cây đổ | Lỗ châu mai là ô nhỏ trên lô cốt để giặc bắn ra.
+
+== doi am
+@ giot 0 0 quyet; chi -0.95 0 khoc
++ khoi 1.8 -1.2; co-sao -1.9 -0.8
+Anh Giót dồn hết sức còn lại, lao tới, lấy thân mình bịt kín lỗ châu mai. Tiếng súng giặc tắt lịm. Đơn vị ào lên, chiếm được đồi Him Lam.
+giot> Quyết hi sinh vì Đảng, vì dân!
+? Nhờ anh Giót, đơn vị làm được gì? | Chiếm được đồi Him Lam | Rút lui | Nghỉ ngơi | Xây cầu | Anh hi sinh để đồng đội tiến lên.
+
+== doi vang
+@ ban 0 0 khoc gio; chi 0.95 0 cuoi; phao -0.95 0.3 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* bo-doi 6 0 -1.8 4.2
+Năm mươi sáu ngày đêm sau, lá cờ Quyết chiến Quyết thắng tung bay trên hầm tướng Đờ Cát. Anh em lính pháo ôm nhau, gọi tên anh Diện, anh Giót.
+ban> Thắng rồi các anh ơi! Pháo mình vẫn còn nguyên!
+? Chiến dịch Điện Biên Phủ kéo dài bao lâu? | Năm mươi sáu ngày đêm | Năm ngày | Hai năm | Một đêm | Chiến thắng ngày 7 tháng 5 năm 1954.
+
+== doi hoa
+@ phao 0 0.2 vui chap
++ phao-cao-xa -1.8 -0.9 40 0.8; hoa-sen 1.8 0; bia 2 -0.8
+* hoc-tro 5 0 -1.8 4.2
+Khẩu pháo anh Diện cứu được nay đặt trong bảo tàng ở Hà Nội. Mùa xuân, hoa ban nở trắng Điện Biên, như những người lính trẻ đang mỉm cười.
+phao> Anh Diện, anh Giót ơi, quê em giờ hoa nở khắp đồi!
+? Mùa xuân ở Điện Biên có hoa gì nở trắng? | Hoa ban | Hoa phượng | Hoa sen | Hoa cúc | Ta nhớ những người đã hi sinh cho mùa xuân hôm nay.

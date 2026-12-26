@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 3: Biển, đảo Việt Nam | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-3-bien-dao-viet-nam.jsp
+nguon: Wikipedia tiếng Việt: Hải chiến Trường Sa 1988 | https://vi.wikipedia.org/wiki/Xung_%C4%91%E1%BB%99t_gi%C3%A0nh_quy%E1%BB%81n_ki%E1%BB%83m_so%C3%A1t_t%E1%BA%A1i_qu%E1%BA%A7n_%C4%91%E1%BA%A3o_Tr%C6%B0%E1%BB%9Dng_Sa_1988
+luu: Anh lính công binh Biển, chú máy trưởng Hải và bé Khơi là nhân vật kể chuyện. Ngày 14 tháng 3 năm 1988, sáu mươi tư chiến sĩ hi sinh, anh Trần Văn Phương và con tàu HQ-505 lao lên bãi Cô Lin là có thật; chuyện được kể nhẹ cho bé.
+nhac: rDlhnbDbnD
+hat: IK8lClTiyC4 | Nơi đảo xa | Trọng Tấn
+tieng: 0 but; 1 songbien; 2 songbien; 3 no; 4 song; 5 troi; 6 songbien; 7 chuong72; 8 songbien; 9 trong
+vai bien = Anh Biển công binh | tre ao:#5a8ab8 quan:#2c4a78
+vai phuong = Anh Trần Văn Phương | tre ao:#e8ecf0 quan:#2c4a78
+vai le = Chú máy trưởng Hải | ao:#e8ecf0 quan:#26334a toc:ngan rau
+vai khoi = Bé Khơi | be ao:#e0803a quan:#33475c
+vai me = Mẹ của Biển | nu gia ao:#4a3a5a quan:#26222a
+
+== nha dem
+@ bien 0 0 vui; me 1 0 lo om
++ ba-lo -1.7 0.3; den-dau 0.5 0.8; to-roi 1.7 0.5
+Đầu năm 1988, anh Biển, chàng lính công binh hai mươi tuổi, viết thư về nhà: con sắp ra Trường Sa xây nhà giữ đảo, Tết sau con về.
+bien> Mẹ giữ cho con quả bưởi ngon nhất nhé!
+? Anh Biển ra Trường Sa để làm gì? | Xây nhà giữ đảo | Đi chơi | Đi học | Bán hàng | Công binh là những người lính chuyên xây dựng, mở đường.
+
+== cang som
+@ le 0 0 quyet chi; bien 1 0 vui; phuong -1 0 vui
++ gach -1.8 0.3; bao-gao 1.8 0.2; dong-go 1.5 0.6 0 0.7
+* hai-quan 4 0 -1.6 3.6
+Ba con tàu chở gạch, đá, xi măng và những người lính trẻ rời bến. Họ mang theo xẻng, bay, búa, chỉ có rất ít súng.
+phuong> Mình đi xây đảo, như đi xây nhà mới cho Tổ quốc!
+? Các con tàu chở gì ra đảo? | Gạch, đá, xi măng | Đồ chơi | Voi | Vàng | Đó là các tàu HQ-604, HQ-605 và HQ-505.
+
+== thuyen am
+@ le -0.5 0 lo chi y:0.32; bien 0.6 0 lo y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05; tau-thuy 1.8 -3 90 0.6; tau-thuy -1.2 -3.6 90 0.5
+Tới ba bãi đá Gạc Ma, Cô Lin, Len Đao thì các anh thấy tàu chiến Trung Quốc kéo tới vây quanh, to lớn và mang nhiều pháo.
+le> Bình tĩnh! Đây là vùng biển của ta!
+? Ba bãi đá trong chuyện tên là gì? | Gạc Ma, Cô Lin, Len Đao | Hòn Trống, Hòn Mái, Hòn Dấu | Ba Vì, Tam Đảo, Tản Viên | Cát Bà, Cát Hải, Cát Tiên | Đó là những bãi đá thuộc quần đảo Trường Sa của Việt Nam.
+
+== truongsa som
+@ phuong 0 0 quyet; bien 1 0 quyet
++ co-sao -0.7 -0.4
+* hai-quan 5 0 -1.6 3.6
+Sáng 14 tháng 3, quân Trung Quốc đổ bộ, đòi nhổ lá cờ trên bãi Gạc Ma. Anh Phương cùng đồng đội nắm tay nhau, đứng thành vòng tròn quanh lá cờ.
+phuong> Thà hi sinh chứ không chịu mất đảo!
+? Các anh đứng thành vòng tròn để làm gì? | Bảo vệ lá cờ Tổ quốc | Chơi trò chơi | Chụp ảnh | Múa hát | Người ta gọi đó là "vòng tròn bất tử".
+
+== bien am
+@ bien 0 0 khoc cui
++ hoa-sen -1.5 0.4; hoa-sen 1.5 0.4; co-sao -1.9 -0.9
+Súng lớn từ tàu giặc nổ. Hai con tàu HQ-604 và HQ-605 chìm xuống. Sáu mươi tư chiến sĩ đã nằm lại giữa biển xanh, có anh vừa tròn mười tám.
+bien> Các bạn ơi, biển ôm các bạn nhé...
+? Có bao nhiêu chiến sĩ đã hi sinh ở Gạc Ma? | 64 chiến sĩ | 6 chiến sĩ | 10 chiến sĩ | 3 chiến sĩ | Ta hãy nhớ các anh mỗi ngày 14 tháng 3.
+
+== thuyen am
+@ le 0.6 0 quyet chi y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05; khoi 1.9 -2.2
+Ở bãi Cô Lin gần đó, tàu HQ-505 cũng trúng đạn, bốc cháy. Thuyền trưởng Vũ Huy Lễ ra một mệnh lệnh chưa từng có: cho tàu lao thẳng lên bãi!
+le> Rõ! Tăng hết máy! Tàu mình sẽ thành cột mốc!
+? Thuyền trưởng Vũ Huy Lễ làm gì với con tàu? | Cho lao lên bãi đá để giữ đảo | Cho quay về | Bán đi | Sơn lại | Con tàu nằm trên bãi như một hòn đảo thép.
+
+== truongsa chieu
+@ le 0 0 quyet; bien 1 0 quyet
++ co-sao -1.8 -0.8; tau-thuy 1.8 -2.2 60 0.7
+* hai-quan 4 0 -1.6 3.6
+Nhờ vậy, bãi Cô Lin được giữ vững, Len Đao cũng còn trong tay ta. Riêng Gạc Ma bị Trung Quốc chiếm giữ trái phép cho tới nay.
+le> Tàu cháy rồi, nhưng cờ vẫn bay!
+? Hai bãi đá nào ta giữ được? | Cô Lin và Len Đao | Hạ Long và Cát Bà | Phú Quốc và Thổ Chu | Lý Sơn và Cồn Cỏ | Việt Nam vẫn bền bỉ đòi lại Gạc Ma bằng con đường hòa bình.
+
+== nha am
+@ me 0 0 khoc om; bien 1 0 khoc
++ hoa-sen -1.7 0.4; buoi 0.5 0.8; to-roi 1.7 0.4
+Có những lá thư về tới nhà sau khi người viết đã nằm dưới biển. Anh Biển về, đi thăm từng người mẹ của bạn, gọi mỗi người một tiếng "Mẹ ơi".
+me> Từ nay mẹ có thêm sáu mươi tư đứa con.
+? Anh Biển làm gì khi trở về? | Đi thăm mẹ của các bạn | Đi du lịch | Ngủ suốt ngày | Mua nhà | Người còn sống sống thay cả phần của bạn mình.
+
+== bien hoa
+@ khoi 0 0.2 binh; bien 1 0 binh
++ bia -1.8 -0.7; hoa-sen 1.6 0.4; hoa-sen -1.3 0.5
+* hoc-tro 4 0 -1.8 3.8
+Bên bờ biển Cam Lâm, Khánh Hòa có khu tưởng niệm chiến sĩ Gạc Ma, dựng hình những người lính đứng vòng tròn quanh lá cờ.
+khoi> Chú Biển ơi, cháu đứng vào vòng tròn được không?
+? Khu tưởng niệm chiến sĩ Gạc Ma ở đâu? | Khánh Hòa | Lạng Sơn | Kon Tum | An Giang | Tên khu tưởng niệm là "Những người nằm lại phía chân trời".
+
+== truongsa hoa
+@ khoi 0 0.2 vui vay
++ bia-chu-quyen -1.8 -0.8; dan-chim 0.6 -2.4; hoa-sen 1.6 0.4
+* hai-quan 4 0 -1.8 3.8
+Mỗi đoàn tàu ra Trường Sa đều dừng lại giữa biển, thả vòng hoa và những con hạc giấy. Sóng nâng hoa lên, dịu dàng như bàn tay mẹ.
+khoi> Các chú ơi, cháu gấp hạc giấy gửi các chú này!
+? Các đoàn ra Trường Sa thả gì xuống biển? | Vòng hoa và hạc giấy | Lưới | Đá | Bóng bay | Trường Sa, Hoàng Sa luôn trong trái tim người Việt.

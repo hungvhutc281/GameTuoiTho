@@ -1,4 +1,5 @@
 // Danh mục của Xóm Nhỏ: 5 thể loại, mỗi món đều có 4 mức.
+import { CHUYEN_SU } from './chuyen-su.ts';
 export type Part = 'choi' | 'tho' | 'lam' | 'chuyen' | 'toan';
 export const PARTS: Part[] = ['choi', 'tho', 'lam', 'chuyen', 'toan'];
 export const MUC = ['Dễ', 'Trung bình', 'Hơi khó', 'Siêu khó'] as const;
@@ -8,7 +9,7 @@ export const KHU: Record<Part, Khu> = {
   choi: { ten: 'Sân đình', loai: 'Trò chơi dân gian', loi: 'Hai mươi chín trò ngày xưa, chơi một mình, hai người hay cả nhóm đều được. Trò nào cũng có hình chỉ cách chơi và ván chơi thử.', link: '#/san-dinh' },
   tho: { ten: 'Đường làng', loai: 'Game 9x, 2k', loi: 'Sáu trò nghịch của tuổi thơ 9x, 2k, dựng 3D. Trò nào cũng có một màn riêng rồi tới đoạn chạy bán sống bán chết về nhà.', link: '#/duong-lang' },
   lam: { ten: 'Hiên nhà ông', loai: 'Làm đồ chơi', loi: 'Tự chọn giấy, cắt, bôi hồ, dán, tô màu. Làm xong thì mang ra sân chơi luôn, rồi làm thật ở nhà.', link: '#/hien-nha' },
-  chuyen: { ten: 'Gốc đa', loai: 'Kể chuyện', loi: '34 cuốn chuyện 3D từ thuở Lạc Long Quân, Âu Cơ tới hôm nay. Mỗi chuyện mười trang, đọc xong có câu hỏi cho bé.', link: '#/goc-da' },
+  chuyen: { ten: 'Gốc đa', loai: 'Kể chuyện', loi: 'Một trăm ba mươi tư chuyện sử 3D từ thuở Lạc Long Quân, Âu Cơ tới hôm nay. Mỗi chuyện mười trang, đọc xong có câu hỏi cho bé.', link: '#/goc-da' },
   toan: { ten: 'Giếng nước', loai: 'Học toán cùng bé', loi: 'Hai mươi sáu bài vừa chơi vừa đếm. Chạm vào con vật để nghe nó kêu thật, trả lời đúng là cả đàn kêu theo.', link: '#/gieng-nuoc' },
 };
 
@@ -49,12 +50,12 @@ export const TRO: Mon[] = [
 
 /** Danh mục Game 9x, 2k: nghịch cho vui trong máy, ngoài đời thì có lời dặn riêng ở thẻ Chơi thật. */
 export const THO: Mon[] = [
-  { id: 'treu-cho', ten: 'Trêu chó quanh làng', note: 'Rón rén lại gần, chọc rồi chạy', cau: 'Chó ta ngày xưa thả rông khắp xóm, tối ngủ trước cổng giữ nhà. Đứa nào lớn lên ở quê cũng có một lần chạy rớt dép vì chó đuổi.' },
-  { id: 'trom-oi', ten: 'Ăn trộm ổi', note: 'Leo cây lúc ông ngủ trưa', cau: 'Ổi chấm muối ớt là món ăn vặt của cả tuổi thơ 9x. Trái hái ở nhà mình không hiểu sao chẳng ngon bằng.' },
-  { id: 'be-ngo', ten: 'Bẻ ngô trộm', note: 'Lẻn vào ruộng, né ánh mắt chú Ba', cau: 'Ngô non nướng trên đống rơm cháy, ăn xong đứa nào miệng cũng đen nhẻm. Mùi ngô nướng là mùi của những buổi chiều chăn trâu.' },
-  { id: 'tam-song', ten: 'Tắm sông, ao, hồ', note: 'Bơi đuổi bắt tới khi mẹ gọi', cau: 'Trưa hè, cả xóm ùm xuống khúc sông trước nhà. Có người lớn ngồi canh trên bờ mới được xuống nước, xưa sao nay vậy.' },
-  { id: 'phao-giay', ten: 'Pháo giấy ngày hội', note: 'Gõ đúng nhịp trống cho giấy bay', cau: 'Một tờ giấy vở gập vài đường, vung tay một cái là nghe BỐP. Pháo giấy kêu bằng hơi, không cần thuốc, không sợ bỏng.' },
-  { id: 'nem-bun', ten: 'Ném đất, ném bùn', note: 'Nhắm trúng bù nhìn, né cục bùn bay', cau: 'Sau trận mưa, ruộng thành sân chơi. Đứa nào về nhà cũng chỉ còn trắng mỗi hàm răng.' },
+  { id: 'treu-cho', ten: 'Trêu chó quanh làng', note: 'Ném dép, bắn súng phốc, coi chừng đứt xích', cau: 'Chó ta ngày xưa thả rông khắp xóm, tối ngủ trước cổng giữ nhà. Đứa nào lớn lên ở quê cũng có một lần chạy rớt dép vì chó đuổi.' },
+  { id: 'trom-oi', ten: 'Ăn trộm ổi', note: 'Bò trên cành hái ổi, núp khi ông ra', cau: 'Ổi chấm muối ớt là món ăn vặt của cả tuổi thơ 9x. Trái hái ở nhà mình không hiểu sao chẳng ngon bằng.' },
+  { id: 'be-ngo', ten: 'Bẻ ngô trộm', note: 'Bò giữa luống ngô, ném đất dụ chú Ba', cau: 'Ngô non nướng trên đống rơm cháy, ăn xong đứa nào miệng cũng đen nhẻm. Mùi ngô nướng là mùi của những buổi chiều chăn trâu.' },
+  { id: 'tam-song', ten: 'Tắm sông, ao, hồ', note: 'Té nước, nhảy ùm, bơi bắt bạn', cau: 'Trưa hè, cả xóm ùm xuống khúc sông trước nhà. Có người lớn ngồi canh trên bờ mới được xuống nước, xưa sao nay vậy.' },
+  { id: 'phao-giay', ten: 'Pháo giấy ngày hội', note: 'Bắn bong bóng rồi gõ pháo theo trống', cau: 'Một tờ giấy vở gập vài đường, vung tay một cái là nghe BỐP. Pháo giấy kêu bằng hơi, không cần thuốc, không sợ bỏng.' },
+  { id: 'nem-bun', ten: 'Ném đất, ném bùn', note: 'Chạy trên ruộng bùn, ngắm ném đón đầu', cau: 'Sau trận mưa, ruộng thành sân chơi. Đứa nào về nhà cũng chỉ còn trắng mỗi hàm răng.' },
 ];
 
 export const DO: Mon[] = [
@@ -103,14 +104,15 @@ export const CHUYEN: (Mon & { nam: number })[] = [
   { id: 'kinh-thanh-hue', ten: 'Tên nước Việt Nam và Kinh thành Huế', note: 'Năm 1804', nam: 1804 },
   { id: 'ham-nghi', ten: 'Vua Hàm Nghi và chiếu Cần Vương', note: 'Năm 1885', nam: 1885 },
   { id: 'kim-dong', ten: 'Kim Đồng, người đội trưởng nhỏ', note: 'Năm 1943', nam: 1943 },
-  { id: 'ba-dinh', ten: 'Mùa thu Ba Đình', note: 'Năm 1945', nam: 1945 },
-  { id: 'dien-bien-phu', ten: 'Xe đạp thồ lên Điện Biên', note: 'Năm 1954', nam: 1954 },
-  { id: 'mu-rom', ten: 'Lớp học mũ rơm', note: 'Năm 1965', nam: 1965 },
-  { id: 'thong-nhat', ten: 'Ngày đất nước thống nhất', note: 'Năm 1975', nam: 1975 },
+  { id: 'ba-dinh', ten: 'Mùa thu Ba Đình', note: 'Năm 1945', nam: 1945.67 },
+  { id: 'dien-bien-phu', ten: 'Xe đạp thồ lên Điện Biên', note: 'Năm 1954', nam: 1954.35 },
+  { id: 'mu-rom', ten: 'Lớp học mũ rơm', note: 'Năm 1965', nam: 1965.7 },
+  { id: 'thong-nhat', ten: 'Ngày đất nước thống nhất', note: 'Năm 1975', nam: 1975.33 },
   { id: 'so-gao', ten: 'Cuốn sổ gạo', note: 'Năm 1986', nam: 1986 },
-  { id: 'xom-nho', ten: 'Cả xóm một chiếc tivi', note: 'Năm 1995', nam: 1995 },
+  { id: 'xom-nho', ten: 'Cả xóm một chiếc tivi', note: 'Năm 1995', nam: 1995.9 },
   { id: 'hom-nay', ten: 'Nước mình hôm nay', note: 'Bây giờ', nam: 2025 },
-];
+  ...CHUYEN_SU,
+].sort((a, b) => a.nam - b.nam);
 
 export const TOAN: Mon[] = [
   { id: 'keo-gau', ten: 'Kéo gàu giếng làng', note: 'Cộng, trừ' },

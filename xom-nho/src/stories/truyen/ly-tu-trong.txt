@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 7: Phong trào cách mạng Việt Nam thời kì 1930 - 1939 | https://vietjack.com/lich-su-9-kn/bai-7-phong-trao-cach-mang-viet-nam-thoi-ki-1930.jsp
+nguon: Wikipedia tiếng Việt: Lý Tự Trọng | https://vi.wikipedia.org/wiki/L%C3%BD_T%E1%BB%B1_Tr%E1%BB%8Dng
+luu: Bé Tám là nhân vật kể chuyện. Câu nói "Con đường của thanh niên chỉ là con đường cách mạng" và biệt danh "Ông Nhỏ" là có thật; các lời thoại khác được viết lại cho dễ hiểu.
+nhac: nbVnkCCbCV
+hat: Gf3ILbXVrEI | Lên đàng | Đài Tiếng nói Việt Nam
+tieng: 0 chimhot; 1 votay; 2 songbien; 3 xe; 4 but; 5 reo; 6 no; 7 buoc; 8 co; 9 votay
+vai trong = Lý Tự Trọng | tre ao:#f1ece0 quan:#33475c toc:ngan
+vai vuong = Thầy Vương | ao:#8a8272 quan:#4a4a42 toc:ngan
+vai tam = Bé Tám | be ao:#5aa5d6 quan:#33302f toc:ngan
+vai quan = Ông quan tòa | ao:#3a2f3a quan:#33302f toc:ngan da:#f2cda8 rau
+vai gac = Người gác ngục | ao:#8a7a4a quan:#8a7a4a mu:coi mau:#8a7a4a
+
+== lang som
+@ trong 0 0 vui
++ sach -1.7 0; ba-lo 1.2 0.2; cay 1.9 -1
+Lý Tự Trọng tên thật là Lê Hữu Trọng, quê Hà Tĩnh. Nhà nghèo, gia đình sang Xiêm làm ăn. Cậu bé thông minh, nhanh nhẹn, học tiếng nước nào cũng mau thuộc.
+trong> Con nói được tiếng Thái, tiếng Trung, cả tiếng Anh nữa mẹ ạ!
+? Tên thật của Lý Tự Trọng là gì? | Lê Hữu Trọng | Nguyễn Văn Ba | Trần Phú | Lê Lợi | Cái tên Lý Tự Trọng là do tổ chức đặt cho.
+
+== lop
+@ vuong -0.5 0 vui chi; trong 0.5 0.1 vui viet
++ bang -1.9 -0.9 20 0.9; ban 0.4 0.9
+* hoc-tro 5 0 -1.5 4
+Hơn mười tuổi, Trọng cùng mấy bạn nhỏ được đưa sang Quảng Châu học, được gặp Nguyễn Ái Quốc. Người thương các em như con, đặt cho các em họ Lý.
+vuong> Các cháu là măng non. Măng thẳng thì tre mới thẳng!
+? Ở Quảng Châu, Trọng được gặp ai? | Nguyễn Ái Quốc | Vua Duy Tân | Đề Thám | Hàm Nghi | Các em nhỏ ấy là nhóm thiếu niên yêu nước đầu tiên.
+
+== cang
+@ trong 0 0 vui
++ vali 0.8 0.3; bao-gao -1.7 0
+* cong-nhan 4 0.3 -1.9 3.4
+Mùa thu năm 1929, mười lăm tuổi, anh về Sài Gòn. Ban ngày anh làm thợ nhặt than ở bến cảng, tối đến làm liên lạc, chuyển thư từ, đánh máy tài liệu.
+trong> Tàu nào vào, tàu nào ra, tôi nhớ hết trong đầu!
+? Ở Sài Gòn, anh Trọng làm nhiệm vụ gì? | Liên lạc, chuyển tài liệu | Bán kem | Đóng phim | Làm quan | Anh là người nối liên lạc với bên ngoài qua đường biển.
+
+== phosaigon
+@ trong -0.4 0 vui; gac 0.8 0 gian chi
++ xe-dap -1.4 0.3 90 1; vali 1.4 0.2
+* dan-pho 3 0 -1.8 3.6
+Một lần, anh buộc bọc truyền đơn sau xe đạp. Tên lính đòi khám. Anh vờ lúng túng cởi mãi không ra, bảo nó tự mở. Nó vừa dựng xe mình xuống, anh nhảy lên xe nó phóng mất!
+gac> Ơ kìa! Xe của ta! Đứng lại!
+? Anh Trọng thoát khỏi tên lính bằng cách nào? | Nhanh trí nhảy lên xe nó phóng đi | Ngồi khóc | Đưa tiền | Biến mất | Mưu trí giúp anh nhiều lần thoát hiểm.
+
+== nha dem
+@ trong 0 0 quyet viet; tam 0.95 0.2 vui
++ den-dau 0.4 0.9; to-roi -1.6 0.2; may-chu 1.8 -0.4
+Tới bữa, anh nhường cơm cho trẻ em bến tàu, tối dạy các em học chữ. Bé Tám hỏi anh lớn lên muốn làm gì, anh chỉ cười.
+tam> Anh Trọng ơi, chữ này là chữ gì?
+trong> Là chữ Nước, em ạ. Đất nước của mình đó!
+? Buổi tối anh Trọng làm gì cho trẻ em bến tàu? | Dạy chữ | Dạy bơi | Bán báo | Kể chuyện ma | Anh hơn các em vài tuổi mà như người anh cả.
+
+== phosaigon vang
+@ trong 0 0 quyet; tam -0.95 0.3 cuoi
++ co -1.9 -0.8
+* dan-pho 7 0 -1.8 4.6
+Chiều mồng 8 tháng 2 năm 1931, đông đảo người Sài Gòn tụ lại nghe diễn thuyết sau một trận bóng đá. Anh Trọng đứng gác, giữ an toàn cho người diễn thuyết.
+tam> Đông ghê! Ai cũng vỗ tay kìa!
+? Anh Trọng làm nhiệm vụ gì trong buổi ấy? | Bảo vệ người diễn thuyết | Đá bóng | Bán nước | Chụp ảnh | Buổi ấy kỷ niệm một năm khởi nghĩa Yên Bái.
+
+== phosaigon am
+@ trong 0 0 quyet danh; quan 1.3 -0.3 gian
++ khoi 1.9 -1.2
+* linh-tay 4 0.8 -1.8 2.6
+Tên mật thám Pháp xông tới bắt người diễn thuyết. Không ngần ngại, anh Trọng lao ra ngăn hắn, cứu đồng chí mình. Còn anh thì bị giặc bắt.
+trong> Anh chạy đi! Để tôi!
+? Vì sao anh Trọng bị bắt? | Vì cứu đồng chí của mình | Vì đi lạc | Vì ngủ quên | Vì trộm đồ | Anh chọn nguy hiểm về mình để bạn được an toàn.
+
+== nguc
+@ trong 0 0 vui viet; gac 0.95 0 ngac
++ xich -1.6 0.2; sach 1.8 0
+Trong tù, giặc tra khảo rất dã man, anh không khai nửa lời. Lính gác nể quá, gọi anh là Ông Nhỏ. Anh vẫn tập thể dục, đọc Truyện Kiều mỗi ngày.
+gac> Ông Nhỏ ơi, ông không biết sợ là gì à?
+? Lính gác gọi anh Trọng là gì? | Ông Nhỏ | Ông Hổ | Cậu Ba | Đại ca | Kẻ địch cũng phải kính phục người dũng cảm.
+
+== hoinghi am
+@ quan 0.7 0 ngac; trong -0.5 0 quyet
++ ban 0.7 0.8
+* nguoi-tay 4 0 -1.8 3.8
+Trước tòa, luật sư xin giảm tội vì anh còn trẻ, chưa đủ trí khôn. Anh gạt đi, đứng thẳng, nói to cho mọi người cùng nghe.
+trong> Con đường của thanh niên chỉ là con đường cách mạng, không thể có con đường nào khác!
+? Anh Trọng nói con đường của thanh niên là gì? | Con đường cách mạng | Đường làng | Đường biển | Đường mía | Câu nói ấy được nhiều thế hệ ghi nhớ.
+
+== lop vang
+@ tam 0 0.2 vui chap
++ co-sao -1.9 -0.8; hoa-sen 1.8 0; sach 2 -0.4
+* hoc-tro 6 0 -1.5 4.4
+Ngày 21 tháng 11 năm 1931, anh hi sinh khi vừa tròn mười bảy tuổi, vừa đi vừa hát. Ngày nay nhiều trường học, đường phố mang tên anh.
+tam> Anh Trọng ơi, em viết được chữ Nước rất đẹp rồi!
+? Lý Tự Trọng hi sinh khi bao nhiêu tuổi? | Mười bảy tuổi | Bảy mươi tuổi | Bốn mươi tuổi | Sáu mươi tuổi | Tuổi trẻ của anh là tấm gương cho đoàn viên, thanh niên.

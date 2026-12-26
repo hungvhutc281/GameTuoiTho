@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Ngã ba Đồng Lộc | https://vi.wikipedia.org/wiki/Ng%C3%A3_ba_%C4%90%E1%BB%93ng_L%E1%BB%99c
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Bé Sim và anh lái xe là nhân vật kể chuyện. Mười cô gái thanh niên xung phong, tiểu đội trưởng Võ Thị Tần và ngày 24 tháng 7 năm 1968 là có thật; lời nói được viết lại, dịu nhẹ cho bé.
+nhac: dhvhtbbntb
+hat: KoVFnjg41Qk | Cúc ơi | VTC14
+tieng: 0 xe; 1 bua; 2 cuoi; 3 xe; 4 cat; 5 troi; 6 chuong72; 7 songbien; 8 xe; 9 chuong72
+vai tan = Chị Võ Thị Tần | nu tre ao:#5a6a4a quan:#26222a mu:beo
+vai cuc = Chị Hồ Thị Cúc | nu tre ao:#e8e4d8 quan:#26222a
+vai ha = Chị Võ Thị Hà | nu tre ao:#d8a8b8 quan:#26222a mu:non
+vai xe = Anh lái xe | tre ao:#6b7d56 quan:#56663f toc:ngan
+vai sim = Bé Sim | be nu ao:#9a5ac8 quan:#33475c toc:bim
+
+== duongrung
+@ xe 0 0 quyet; tan 0.95 0 quyet chi
++ xe-tai -1.9 -1.2 30 0.9; cuoc-xeng 1.8 -0.3
+* thanh-nien-xung-phong 4 0.2 -1.8 3.6
+Ở Hà Tĩnh có một ngã ba nằm lọt giữa hai dãy đồi. Mọi chuyến xe vào Nam đều phải qua đây. Vì thế, bom Mỹ trút xuống không ngày nào ngơi.
+xe> Qua được Đồng Lộc là coi như tới miền Nam rồi!
+? Ngã ba Đồng Lộc thuộc tỉnh nào? | Hà Tĩnh | Hà Giang | Bến Tre | Lâm Đồng | Đó là điểm nút trên đường vào Trường Sơn.
+
+== doi chieu
+@ tan 0 0 quyet keo; cuc 0.95 0 quyet keo; ha -0.95 0 vui
++ cuoc-xeng -1.8 0.1; khoi 1.9 -1.8; bao-gao 1.8 0
+* thanh-nien-xung-phong 4 0 -1.8 3.8
+Chị Võ Thị Tần dẫn một tiểu đội toàn con gái. Người lớn nhất hai mươi tư, người nhỏ nhất mới mười bảy. Bom vừa dứt là các chị lao ra san đường.
+tan> Hố này lấp trong một tiếng, được không các em?
+cuc> Được ạ!
+? Các chị làm nhiệm vụ gì? | Lấp hố bom, giữ đường thông | Bán hàng | Dạy bơi | Nấu tiệc | Các chị là thanh niên xung phong.
+
+== san chieu
+@ ha 0 0 cuoi; cuc 0.95 0 cuoi; tan -0.95 0 cuoi
++ guong 1.7 0.3; noi -1.7 0.4; hoa-sen -1.9 0
+Lúc nghỉ, các chị lại là những cô gái hay cười. Người gội đầu bằng lá bưởi, người thêu khăn, người viết thư cho mẹ dưới ánh đèn dầu.
+ha> Hết chiến tranh, em sẽ đi học tiếp để làm cô giáo!
+? Lúc nghỉ ngơi, các chị thường làm gì? | Gội đầu, thêu khăn, viết thư | Ngủ cả ngày | Đi săn | Đá bóng | Các chị cũng có bao ước mơ giản dị như mọi người.
+
+== duongrung dem
+@ ha 0 0 vui vay; tan 0.95 0 quyet vay; xe -1.1 0 vui
++ xe-tai -1.9 -1.4 30 0.9; den-pin 0.5 0.7
+Đêm tối, xe không được bật đèn. Các chị mặc áo trắng, đứng thành hàng bên mép hố làm cọc tiêu, cho anh lái xe nhìn theo mà đi.
+xe> Cọc tiêu biết cười, cả tuyến chỉ có ở Đồng Lộc!
+? Vì sao các chị mặc áo trắng đứng ven đường? | Để anh lái xe thấy lối đi | Để dự tiệc | Để chụp ảnh | Để cho mát | Mỗi bóng áo trắng là một ngọn đèn dẫn đường.
+
+== nha dem
+@ tan 0 0 viet nghi; cuc 0.95 0 vui
++ den-dau 0.5 0.8; to-roi -1.5 0.4; ba-lo 1.8 0.1
+Chị Tần viết cho mẹ, giọng vui lắm: ở đây ban ngày bom đạn, ban đêm lại có trăng, nên mẹ đừng lo cho con mà gầy đi.
+tan> Mẹ ơi, con của mẹ khỏe, chỉ hơi đen thôi!
+? Chị Tần dặn mẹ điều gì trong thư? | Đừng lo cho con | Gửi tiền cho con | Mua xe cho con | Đừng viết thư | Người ở nơi nguy hiểm lại đi an ủi người ở nhà.
+
+== doi am
+@ tan 0 0 quyet; cuc 0.95 0 quyet; ha -0.95 0 quyet
++ cuoc-xeng -1.8 0.1; bao-gao 1.8 0; khoi 1.9 -2
+* thanh-nien-xung-phong 5 0 -1.8 4
+Chiều 24 tháng 7 năm 1968, mười chị ra mặt đường như mọi ngày. Gần tối phải có đường cho xe qua. Trên trời lại vang tiếng máy bay.
+tan> Tất cả vào hầm! Nhanh lên các em!
+? Hôm ấy có bao nhiêu chị ra mặt đường? | Mười chị | Hai chị | Một trăm chị | Năm mươi chị | Tiểu đội mười hai người, hai chị vắng mặt hôm ấy.
+
+== doi dem
+@ xe 0 0 khoc cui
++ hoa-sen -1.4 0.4; hoa-sen 1.4 0.4; hoa-sen 0.6 0.8 0 0.8
+* bo-doi 4 0 -1.8 3.6
+Một quả bom rơi sát căn hầm. Cả mười chị nằm lại dưới lòng đất Đồng Lộc. Đồng đội vừa đào vừa gọi tên từng người, gọi mãi trong đêm.
+xe> Các em ơi, xe qua được rồi... Dậy đi các em!
+? Điều gì đã xảy ra với mười chị? | Các chị đã hi sinh | Các chị về quê | Các chị đi học | Các chị ngủ quên | Có thể im lặng một chút để nhớ các chị, bé nhé.
+
+== duongrung chieu
+@ xe 0 0 quyet; sim 0.95 0.3 buon
++ xe-tai -1.9 -1.2 30 0.9; hoa-sen 1.7 0.4; cuoc-xeng 1.9 -0.4
+* thanh-nien-xung-phong 5 0 -1.8 4.2
+Đêm đó, xe vẫn qua. Lớp người khác cầm lấy cuốc xẻng của các chị, san lấp tiếp. Mỗi chuyến xe qua ngã ba đều đi thật chậm.
+xe> Mười hồi còi, chào mười chị!
+? Sau đêm ấy, con đường thế nào? | Vẫn thông, xe vẫn qua | Bỏ hoang | Thành sông | Biến mất | Người đi trước ngã xuống, người đi sau bước tiếp.
+
+== doi hoa
+@ sim 0 0.2 vui chi; xe 0.95 0 binh
++ bia -1.8 -0.7; hoa-sen 1.7 0.4; guong -1.4 0.4
+* hoc-tro 5 0 -1.8 4.2
+Ngày nay đồi thông Đồng Lộc xanh ngát. Trên mười ngôi mộ trắng, người ta đặt gương, lược và những chùm bồ kết, vì các chị là con gái mà.
+sim> Em mang cho các chị chùm bồ kết để gội đầu!
+? Người ta đặt gì lên mộ các chị? | Gương, lược, bồ kết | Đồ sắt | Bánh xe | Sách toán | Hương bồ kết là hương tóc của các chị ngày ấy.
+
+== doi vang
+@ sim 0 0.2 quyet vay
++ hoa-sen -1.5 0.4; chuong 1.8 -0.8; co-sao -1.9 -0.9
+* thanh-nien-xung-phong 5 0 -1.8 4.4
+Tháp chuông trên đồi ngân lên mỗi chiều. Ngã ba giờ có đường lớn thênh thang. Đi trên con đường êm, ta biết có mười người giữ nó.
+sim> Các chị ngủ ngon. Đường thông rồi, các chị ạ!
+? Ta nhớ gì khi đi qua Đồng Lộc? | Công ơn mười cô gái giữ đường | Một cuộc đua | Một lễ hội bánh | Một trận bóng | Các chị mãi mãi tuổi đôi mươi.

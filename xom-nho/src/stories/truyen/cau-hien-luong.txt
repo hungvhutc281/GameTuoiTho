@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 16: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965 | https://vietjack.com/lich-su-9-kn/bai-16-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 18: Truyền thống yêu nước, cách mạng của đồng bào Bắc Trung Bộ và Nam Trung Bộ | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-18-co-do-hue.jsp
+nguon: Wikipedia tiếng Việt: Cầu Hiền Lương | https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Hi%E1%BB%81n_L%C6%B0%C6%A1ng
+luu: Bé Hiền và chú Lương là nhân vật kể chuyện. Cây cầu sơn hai màu, cuộc "chọi loa", "chọi cờ" và mẹ Diệm vá cờ là có thật.
+nhac: eobVVnkbVV
+hat: uzy9WdZ8Y4E | Câu hò bên bờ Hiền Lương | Anh Thơ
+tieng: 0 song; 1 buoc; 2 but; 3 go2; 4 votay; 5 but; 6 no; 7 sam; 8 reo; 9 chimhot
+vai hien = Bé Hiền | be nu ao:#5aa5d6 quan:#33475c toc:bim
+vai luong = Chú Lương công an | ao:#b9a56a quan:#8a7a4a mu:coi mau:#b9a56a
+vai me = Mẹ Diệm | gia nu ao:#5a3a3a quan:#26222a mu:van
+vai ba = Ba của Hiền | ao:#4a5a4a quan:#33302f toc:ngan
+vai ngoai = Bà ngoại bờ Nam | gia nu ao:#7a4a5a quan:#26222a mu:non
+
+== song som
+@ hien -0.4 0.3 buon chi; ba 0.6 0 buon
++ cot-moc 1.8 -0.5; thuyen-nho -1.8 -1.3
+Sông Bến Hải ở Quảng Trị hẹp thôi, đứng bên này gọi, bên kia nghe tiếng. Vậy mà từ năm 1954, nó chia nước mình thành hai miền.
+hien> Ba ơi, bà ngoại ngay bên kia sông, sao mình không qua được?
+? Dòng sông nào chia đôi đất nước năm ấy? | Bến Hải | Sông Hồng | Sông Hương | Sông Tiền | Sông nằm ở vĩ tuyến 17.
+
+== cau
+@ luong 0 0 binh; hien 0.9 0.3 ngac chi
++ cot-moc -1.8 -0.4; co-sao -1.9 -1
+Bắc qua sông có cầu Hiền Lương dài 178 mét. Giữa cầu có một vạch trắng. Người ta sơn nửa cầu màu xanh, nửa cầu màu vàng.
+hien> Một cây cầu mà mặc hai màu áo, kỳ quá chú ơi!
+? Cầu Hiền Lương có gì đặc biệt? | Sơn hai màu khác nhau | Làm bằng kính | Bay được | Không có lan can | Phía Bắc nhiều lần sơn lại cả cầu một màu, vì mong đất nước là một.
+
+== nha dem
+@ ba -0.4 0 buon viet; hien 0.6 0.2 nghi
++ den-dau 0.2 0.9; to-roi -1.6 0.2; hom-thu 1.8 -0.2
+Ba của Hiền quê bờ Nam, vợ con bờ Bắc. Mỗi tháng chỉ được gửi một tấm bưu thiếp in sẵn, viết vài chữ. Thư tới nơi có khi mất cả năm.
+hien> Ba viết là Hiền cao bằng cái chum rồi ba nhé!
+? Hai miền liên lạc với nhau bằng gì? | Bưu thiếp nhỏ | Điện thoại di động | Máy tính | Ti vi | Bao gia đình phải xa nhau vì đất nước bị chia cắt.
+
+== song chieu
+@ luong 0 0 vui; hien 0.9 0.3 cuoi che
++ loa -1.8 -0.6 30 1.2; loa 1.9 -0.8 -30 1
+Bên kia sông bắc loa thật to để nói xấu. Bên này cũng bắc loa, to hơn, hát dân ca, đọc thơ, gọi đồng bào. Cả khúc sông vang tiếng, người ta gọi là chọi loa.
+hien> Loa mình hát hay hơn, bà ngoại nghe thấy chắc vui!
+? "Chọi loa" là gì? | Hai bên thi nhau phát loa qua sông | Đập vỡ loa | Thi hát trong lớp | Bán loa | Có chiếc loa to đường kính tới một mét bảy.
+
+== lang som
+@ luong 0 0 quyet keo; hien 0.9 0.3 vui chi
++ cot-co -1.8 -0.8; co-sao 1.9 -0.8
+* dan 4 0 -1.8 3.6
+Rồi tới chọi cờ. Bên này dựng cột cờ cao, bên kia dựng cao hơn. Ta lại làm cao hơn nữa: cột thép gần ba mươi chín mét, lá cờ rộng bằng cả sân nhà.
+luong> Cờ phải thật cao, để bà con bờ Nam ngày nào cũng nhìn thấy!
+? Vì sao ta dựng cột cờ thật cao? | Để đồng bào bờ Nam nhìn thấy | Để phơi quần áo | Để đo gió | Để chim đậu | Nhìn thấy cờ là thấy niềm tin thống nhất.
+
+== nha dem
+@ me 0 0.1 quyet viet; hien 0.9 0.2 vui
++ den-dau 0.2 0.9; co-sao -1.8 -0.6
+Gió biển, rồi bom đạn làm cờ rách liên miên. Mẹ Diệm ở thôn bên sông thức đêm vá cờ. Rách chỗ nào vá chỗ ấy, dưới hầm, bên ngọn đèn dầu.
+me> Cờ rách thì vá, chớ cờ không được hạ, con ạ.
+? Mẹ Diệm làm việc gì hằng đêm? | Vá cờ | Đan lưới | Nấu rượu | Làm nón | Mẹ vá đi vá lại lá cờ suốt nhiều năm trời.
+
+== song am
+@ luong 0 0 quyet gio; me -0.95 0 quyet; hien 0.95 0.3 lo
++ khoi 1.9 -1.2; cot-co -1.9 -0.9; b52-bay 0 -2.6 90 0.55
+Năm 1967, bom Mỹ đánh sập cầu, bắn gãy cột cờ. Ta lại dựng cột khác bằng gỗ. Hàng trăm lần cờ bị bắn, hàng trăm lần cờ lại bay.
+luong> Còn một người là còn lá cờ!
+? Khi cột cờ bị bắn gãy, ta làm gì? | Dựng lại cột khác | Bỏ luôn | Khóc | Dọn đi | Nhiều người đã hi sinh để giữ lá cờ.
+
+== song chieu
+@ hien 0 0.2 buon vay; ngoai 1.2 -0.6 buon vay
++ den -1.8 -0.3
+Chiều chiều, Hiền ra bờ sông. Bên kia, có bóng một bà cụ đội nón đứng rất lâu, đưa nón lên vẫy. Hai bà cháu không gọi, sợ lính nghe thấy.
+hien> Chắc chắn là bà ngoại. Con nhận ra cái nón mà!
+? Vì sao hai bà cháu không dám gọi nhau? | Sợ lính nghe thấy | Vì ngủ | Vì không quen | Vì giận | Hai mươi năm, họ chỉ nhìn nhau qua dòng sông.
+
+== cau vang
+@ hien -0.4 0.2 cuoi reo; ngoai 0.6 0 khoc om; ba 1.4 0 cuoi
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 6 0 -1.8 4.4
+Rồi ngày thống nhất cũng tới. Vạch trắng giữa cầu bị xóa đi. Hiền, giờ đã là một cô gái, chạy một mạch qua cầu.
+ngoai> Cái Hiền đây à? Bà đợi con hơn hai mươi năm rồi!
+? Khi đất nước thống nhất, vạch trắng trên cầu thế nào? | Bị xóa đi | Sơn đậm hơn | Rào lại | Làm bằng vàng | Từ đó Nam Bắc là một nhà.
+
+== song hoa
+@ hien 0 0.2 vui chi; luong 0.95 0 vui
++ cot-co -1.8 -0.9; dan-chim 0 -1.9; hoa-sen 1.8 0.2
+* hoc-tro 5 0 -1.8 4
+Cầu Hiền Lương nay được dựng lại đúng như xưa, hai bên bờ lúa xanh như nhau. Ai qua cầu cũng đi chậm lại, để nhớ những năm một bước chân mà thành muôn dặm.
+hien> Cầu ơi, từ nay cầu chỉ để nối, không để chia nữa nhé!
+? Cầu Hiền Lương nhắc ta quý điều gì? | Đất nước thống nhất | Màu sơn đẹp | Dòng sông rộng | Chiếc loa to | Hòa bình, thống nhất là điều vô cùng quý giá.

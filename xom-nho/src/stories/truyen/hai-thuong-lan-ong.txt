@@ -1,0 +1,83 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 9: Tình hình kinh tế, văn hoá, tôn giáo trong các thế kỉ XVI - XVIII | https://vietjack.com/lich-su-8-kn/bai-9-tinh-hinh-kinh-te-van-hoa-ton-giao-trong-cac-the-ki-xvi-xviii.jsp
+nguon: Wikipedia tiếng Việt: Hải Thượng Lãn Ông | https://vi.wikipedia.org/wiki/H%E1%BA%A3i_Th%C6%B0%E1%BB%A3ng_L%C3%A3n_%C3%94ng
+luu: Các nhân vật bé Cún, bác thuyền chài là người kể chuyện. Tên hiệu, bộ sách và chuyến lên kinh năm 1782 được chính ông ghi lại.
+nhac: dnddbeonrV
+tieng: 1 chimhot; 2 nuoc; 3 cho; 5 but; 6 nguaphi; 7 mo; 8 ga; 9 cuoi
+vai ong = Hải Thượng Lãn Ông | gia dai ao:#5a7a5a vien:#e8d9b0 mu:khan raubac
+vai trac = Chàng Lê Hữu Trác | tre ao:#4a6a8a quan:#4a4038 mu:khan
+vai cun = Bé Cún | be ao:#e8a530 quan:#5a4a3a toc:chom
+vai bac = Bác thuyền chài | ao:#6a5a44 quan:#3a332c mu:non kho
+vai quan = Quan truyền lệnh | dai ao:#8a3a5a vien:#e8c98a mu:quan rau
+
+== trai am
+@ trac 0 0 buon nghi
++ giao 1.6 -0.4; co -1.9 -0.8
+* linh 5 0.4 -1.8 3.6
+Thời vua Lê chúa Trịnh, có chàng trai Lê Hữu Trác văn hay võ giỏi, từng đi lính. Thấy cảnh đánh nhau chỉ làm khổ dân, chàng buồn lắm, xin về quê mẹ ở Hương Sơn.
+trac> Cầm gươm chẳng cứu được ai cả. Ta phải tìm con đường khác.
+? Vì sao Lê Hữu Trác rời quân ngũ? | Vì thấy đánh nhau làm khổ dân | Vì hết gạo | Vì lạc đường | Vì thích ngủ | Hương Sơn thuộc tỉnh Hà Tĩnh ngày nay.
+
+== nui
+@ trac -0.4 0 vui; cun 0.7 0.3 vui chi
++ cay 1.9 -0.9; noi -1.7 0 0 0.8
+Chàng bị ốm nặng, được một thầy thuốc giỏi chữa khỏi. Từ đó chàng mê nghề thuốc, ngày đêm đọc sách, lên núi hái lá, nếm thử từng vị đắng, cay.
+cun> Anh ơi, lá này đắng nghét, sao anh cứ nhấm hoài vậy?
+? Vì sao chàng mê nghề thuốc? | Được thầy thuốc chữa khỏi bệnh | Vì thích màu xanh | Vì muốn giàu | Vì sợ kim | Người từng ốm hiểu người ốm cần gì.
+
+== nha
+@ ong 0 0 vui viet; cun 0.95 0.3 cuoi
++ tho -1.9 -0.8 20 0.8; tui-thuoc 1.7 -0.2; sach 0 0.9
+Giỏi nghề rồi, ông lấy tên hiệu là Hải Thượng Lãn Ông, nghĩa là ông già lười đất Hải Thượng. Thật ra ông chỉ lười chuyện danh lợi, chứ chữa bệnh thì chăm vô cùng.
+cun> Ông lười mà thức khuya hơn cả gà trống!
+? "Lãn Ông" nghĩa là gì? | Ông lười | Ông cao | Ông béo | Ông vui | Ông chỉ lười danh lợi, không lười giúp người.
+
+== song dem
+@ bac -0.6 0 khoc; ong 0.4 0 quyet; cun 1.2 0.3 lo
++ thuyen-mui 1.9 -1 -20 0.9; tui-thuoc -1.7 0.1
+Đêm nọ, bác thuyền chài nghèo có con bị đậu mùa rất nặng, người đầy mủ, nằm trong khoang thuyền chật hẹp, nóng nực. Ông nghe tin, xách túi thuốc đi ngay.
+bac> Nhà con nghèo lắm, chẳng có gì trả ơn cụ đâu ạ.
+ong> Ta tới vì cháu bé, có tới vì tiền đâu!
+? Ông chữa bệnh cho ai trong đêm ấy? | Con bác thuyền chài nghèo | Con vua | Con hổ | Con quan huyện | Ông luôn ưu tiên người nghèo.
+
+== thuyen
+@ ong -0.45 0 vui y:0.32; bac 0.55 0 khoc cui y:0.32
++ thuyen-cau 0 -0.1 90 1.5 y:-0.05; dan-chim 0 -1.8
+Suốt một tháng trời, ngày nào ông cũng xuống thuyền chăm sóc đứa bé. Khi bé khỏi hẳn, ông không lấy tiền, còn cho thêm gạo, củi.
+ong> Cháu ăn được bát cháo đầy, thế là ta được trả công rồi.
+? Ông lấy bao nhiêu tiền công? | Không lấy đồng nào | Mười lạng vàng | Một con trâu | Cả chiếc thuyền | Chuyện này có trong sách Tiếng Việt lớp 5 đấy.
+
+== nha dem
+@ ong 0 0 nghi viet
++ den-dau 0 0.9; sach -1.7 -0.2; sach 1.7 -0.2
+Bệnh nào chữa được ông chép lại, bệnh nào chữa không được ông cũng chép, để người sau rút kinh nghiệm. Gần bốn mươi năm, ông viết bộ sách thuốc 66 quyển.
+ong> Giấu cái sai của mình là làm hại người bệnh đời sau.
+? Vì sao ông ghi cả những lần chữa không khỏi? | Để người sau rút kinh nghiệm | Để khoe | Vì quên | Để bán lấy tiền | Bộ sách tên là Hải Thượng y tông tâm lĩnh.
+
+== lang som
+@ quan -0.5 0 binh dua; ong 0.7 0 ngac
++ ngua -1.9 -1 30 0.9; ngua 2.1 -1.2 -30 0.8
+Năm 1782, chúa Trịnh Sâm triệu ông lên kinh chữa bệnh cho thế tử Cán. Ông không muốn dính tới chốn quyền quý, nhưng lệnh chúa không thể từ chối.
+quan> Xin cụ lên cáng ngay cho, chúa đang chờ!
+? Ông được gọi lên kinh để làm gì? | Chữa bệnh cho thế tử | Dạy đàn | Trồng hoa | Đi thi | Thế tử là con chúa, người sẽ nối ngôi.
+
+== phu
+@ ong 0 0 nghi; quan 1.1 0 binh chi
++ den -1.8 -0.4; hom-vang 1.9 -0.4; cot-co -2.2 -1.2 0 0.7
+Phủ chúa lộng lẫy, cửa này nối cửa kia, đâu đâu cũng gác son. Ông thấy cậu bé ốm vì ăn quá no, mặc quá ấm, ở trong phòng kín mít, thiếu cả nắng lẫn gió.
+ong> Trẻ con cũng như cây non, phải có nắng, có gió mới lớn khỏe.
+? Vì sao thế tử hay ốm? | Ở phòng kín, thiếu nắng gió | Chạy nhảy nhiều | Uống nhiều nước | Dậy sớm quá | Bé nhớ ra sân chơi, tắm nắng, vận động nhé.
+
+== lang chieu
+@ ong -0.4 0 cuoi; cun 0.6 0.3 cuoi chay; bac 1.4 0 cuoi vay
++ cay 1.9 -1; ga -1.8 0
+Người ta muốn giữ ông lại làm quan. Ông chỉ mong về núi. Về đến Hương Sơn, ông thở phào nhẹ nhõm, kể lại chuyến đi trong cuốn Thượng kinh ký sự.
+ong> Về với mùi lá thuốc, sướng hơn ở lầu son gác tía!
+? Ông kể chuyến đi trong cuốn sách nào? | Thượng kinh ký sự | Truyện Kiều | Dế Mèn phiêu lưu ký | Binh thư yếu lược | "Thượng kinh" là lên kinh đô.
+
+== dinhnui hoa
+@ cun -0.4 0.3 vui chap; bac 0.6 0 vui chap
++ co-theu 1.9 -0.8; hoa-dao -1.8 -0.7
+Ông mất năm 1791. Ngày nay ngành y nước ta tôn ông là ông tổ của nghề thuốc cổ truyền. Lời dạy của ông vẫn được treo trong nhiều bệnh viện.
+cun> Lương y như từ mẫu, nghĩa là thầy thuốc như mẹ hiền đó!
+? "Lương y như từ mẫu" nghĩa là gì? | Thầy thuốc như mẹ hiền | Thuốc rất đắng | Mẹ biết nấu ăn | Bác sĩ rất cao | Ông Lười để lại tấm gương chăm chỉ và nhân hậu.

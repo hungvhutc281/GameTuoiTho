@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 8: Đấu tranh giành độc lập thời kì Bắc thuộc | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-8-dau-tranh-gianh-doc-lap-thoi-ki-bac-thuoc.jsp
+nguon: Wikipedia tiếng Việt: Khúc Thừa Dụ | https://vi.wikipedia.org/wiki/Kh%C3%BAc_Th%E1%BB%ABa_D%E1%BB%A5
+luu: Bà bán nước và bé Na là nhân vật kể chuyện. Các việc làm của Khúc Thừa Dụ và Khúc Hạo được chép trong sử.
+nhac: dlnnBBkdtB
+hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
+tieng: 1 dap; 3 trong; 4 trong quanreo; 5 cong reo; 7 trau; 9 trong reo
+vai du = Khúc Thừa Dụ | dai ao:#3a4f7a vien:#e8c98a mu:khan rau
+vai hao = Khúc Hạo | tre dai ao:#5f7a4a vien:#e8d9b0 mu:khan
+vai ba = Bà bán nước | gia nu ao:#7a4a5a mu:non
+vai na = Bé Na | be nu ao:#e8a530 quan:#7a4a3a toc:bim
+vai bac = Bác nông dân | ao:#6a5a44 quan:#3a332c mu:non
+
+== lang
+@ du -0.3 0 vui; ba 0.8 0 vui; na -1.1 0.3 vui
++ gieng 1.9 -0.8; cay -2 -0.9
+Ở vùng Hồng Châu, nay thuộc Hải Dương cũ, có một hào trưởng tên là Khúc Thừa Dụ. Ông giàu lòng thương người, ai đói đều được ông giúp, nên cả vùng quý mến.
+ba> Năm mất mùa, ông Khúc mở kho chia thóc cho cả làng đấy.
+? Vì sao dân quý mến Khúc Thừa Dụ? | Ông hay giúp đỡ người nghèo | Ông hát hay | Ông có nhiều trâu | Ông ở rất xa | Sử chép ông là người khoan hòa, hay thương người.
+
+== pho am
+@ bac -0.6 0 buon; ba 0.5 0 buon; na 1.3 0.3 lo
++ khoi -2 -1.2 0 0.8; xe-keo -2 -0.3 40 0.9
+Cuối thế kỉ chín, nhà Đường bên phương Bắc rối loạn, quan lại đánh nhau liên miên. Ở nước ta, bọn quan đô hộ chỉ lo vơ vét rồi bỏ mặc dân.
+bac> Quan thì chạy mất, còn thuế thì vẫn phải nộp.
+? Cuối thế kỉ chín, nhà Đường thế nào? | Rối loạn, suy yếu | Mạnh nhất | Rất vui vẻ | Chưa ra đời | Nhà Đường suy yếu là thời cơ cho dân ta.
+
+== nha dem
+@ du -0.5 0 nghi ngoi; hao 0.6 0 quyet ngoi
++ den-dem 0 0.8; ban 0 0.4 0 0.8
+Đêm ấy hai cha con họ Khúc bàn việc rất khuya. Đánh nhau thì dân khổ, mà ngồi yên thì lỡ mất thời cơ. Phải làm sao vừa giành được quyền, vừa đỡ đổ máu?
+hao> Thưa cha, dân đang mong một người đứng ra lo việc nước.
+du> Vậy thì cha con ta đứng ra. Nhưng phải khéo.
+? Khúc Thừa Dụ muốn giành quyền theo cách nào? | Khéo léo, đỡ đổ máu | Đốt hết nhà cửa | Đi trốn | Chờ người khác làm | Ông rất thương dân nên tính cách làm khôn khéo.
+
+== san
+@ du 0 0 quyet gio; hao -1 0 quyet; bac 1 0 quyet
++ trong 1.9 -0.6; co -1.9 -0.7
+* dan 7 0 -1.6 4.4
+Ông gửi tin đi khắp nơi. Các làng cử trai tráng đến, người mang giáo, người mang gạo. Ai cũng tin ông Khúc.
+bac> Làng tôi góp ba mươi người, thưa ông!
+? Dân các làng làm gì khi nghe tin? | Cử người và góp gạo | Đóng cửa ngủ | Bỏ đi thật xa | Đem trâu ra bán | Được lòng dân thì việc lớn mới thành.
+
+== thanh
+@ du 0 0 quyet chi; hao -1 0.1 quyet; bac 1 0 quyet
++ co -2 -0.7; co 2 -0.7
+* linh-co 7 0 -1.7 4.6
+Năm 905, nhân lúc thành Tống Bình không có quan cai trị, Khúc Thừa Dụ dẫn quân tiến vào, chiếm lấy phủ thành. Mọi việc xong nhanh đến mức nhiều nhà còn chưa kịp thức giấc.
+du> Không ai được lấy của dân một hạt thóc!
+? Khúc Thừa Dụ chiếm thành Tống Bình năm nào? | Năm 905 | Năm 1010 | Năm 248 | Năm 1789 | Năm 905 mở đầu thời kì tự chủ của nước ta.
+
+== cung
+@ du 0 0 vui; hao -1 0 vui dua; bac 1 0 cuoi
++ cuon-to 1.7 -0.4 0 0.9
+Ông tự xưng là Tiết độ sứ, chức đứng đầu cả vùng. Nhà Đường không làm gì được, năm 906 đành phải công nhận. Từ đây người Việt tự cai quản nước mình.
+hao> Họ đành phải chịu rồi, thưa cha!
+du> Tên chức là của họ, nhưng quyền là của ta.
+? "Tự chủ" nghĩa là gì? | Người mình tự lo việc nước mình | Đi chơi một mình | Không cần ăn cơm | Ở nhà một mình | Từ đó người Việt nắm quyền cai quản đất nước.
+
+== dong chieu
+@ hao -0.5 0 buon nghi; bac 0.6 0 buon
++ cay 1.9 -0.9
+Năm 907, Khúc Thừa Dụ mất. Con trai là Khúc Hạo lên thay. Trước khi mất, ông dặn con phải giữ lấy lòng dân.
+hao> Con xin nhớ. Việc gì có lợi cho dân, con sẽ làm trước.
+? Ai lên thay Khúc Thừa Dụ? | Con trai ông là Khúc Hạo | Vua nhà Đường | Bé Na | Ngô Quyền | Khúc Hạo tiếp tục công việc của cha.
+
+== lang som
+@ hao -0.5 0 vui viet; bac 0.6 0 cuoi; na 1.3 0.3 vui
++ trau -2 -0.8 40 0.9; sach 0 0.9
+Khúc Hạo sửa lại mọi việc: chia ruộng thuế cho đều, tha bớt lao dịch, lập sổ ghi tên người từng xã. Nhờ thế dân được yên ổn làm ăn.
+bac> Thuế chia đều, nhà nghèo cũng thở được rồi!
+? Khúc Hạo làm gì cho dân đỡ khổ? | Chia thuế đều, bớt lao dịch | Tăng thuế gấp đôi | Bắt dân xây núi | Cấm trồng lúa | Sử khen chính sự của ông khoan dung, giản dị.
+
+== song vang
+@ ba -0.5 0 vui chi; na 0.5 0.3 vui
++ coc-hang 0 -1.4; thuyen 1.9 -1 -20
+Họ Khúc giữ quyền tự chủ được mấy chục năm. Đó là bước đệm để sau này Dương Đình Nghệ rồi Ngô Quyền giành độc lập hoàn toàn trên sông Bạch Đằng.
+na> Giống như xây nhà, phải có móng trước, bà nhỉ!
+? Công của họ Khúc giống như phần nào của ngôi nhà? | Phần móng | Cái chuông cửa | Tấm rèm | Ống khói | Họ Khúc đặt nền móng cho nền độc lập lâu dài.
+
+== dinh
+@ na -0.4 0.3 vui chap; ba 0.6 0 vui chap
++ co-theu -1.8 -0.7; co-theu 1.8 -0.7
+Ngày nay ở quê ông có đền thờ họ Khúc rất đẹp bên dòng sông. Nhân dân gọi ông là Khúc Tiên Chủ, người đi đầu dựng quyền làm chủ cho nước nhà.
+na> Cháu cảm ơn ông Khúc ạ!
+? Nhân dân kính trọng gọi Khúc Thừa Dụ là gì? | Khúc Tiên Chủ | Bố Cái Đại Vương | Mai Hắc Đế | Trạng Lường | "Tiên Chủ" là vị chúa đầu tiên.

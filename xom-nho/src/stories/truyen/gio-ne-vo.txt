@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 15: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954 | https://vietjack.com/lich-su-9-kn/bai-15-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
+nguon: Wikipedia tiếng Việt: Hiệp định Genève 1954 | https://vi.wikipedia.org/wiki/Hi%E1%BB%87p_%C4%91%E1%BB%8Bnh_Gen%C3%A8ve_1954
+luu: Bé Lan và chú phiên dịch là nhân vật kể chuyện. Hội nghị Giơ-ne-vơ, trưởng đoàn Phạm Văn Đồng, ông Tạ Quang Bửu ký hiệp định là có thật; chuyện đồng hồ được cho ngừng kim được nhiều người dự họp kể lại.
+nhac: VoxbVonVbV
+tieng: 0 reo; 1 vut; 2 buoc; 3 but; 4 go2; 5 buoc; 6 dong; 7 but; 8 reo; 9 cho
+vai dong = Trưởng đoàn Phạm Văn Đồng | ao:#3a4a5a quan:#33475c toc:ngan
+vai buu = Ông Tạ Quang Bửu | ao:#4a4a42 quan:#3a3a34 toc:ngan
+vai dich = Chú phiên dịch | tre ao:#5a6a7a quan:#33475c toc:ngan
+vai lan = Bé Lan | be nu ao:#e0567a quan:#33475c toc:bim
+vai tay = Đại biểu Pháp | ao:#4a3a42 quan:#33302f toc:ngan da:#f2cda8 rau
+
+== doi vang
+@ lan 0 0.2 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* bo-doi 6 0 -1.8 4.4
+Chiều 7 tháng 5 năm 1954, Điện Biên Phủ toàn thắng. Đúng sáng hôm sau, ở thành phố Giơ-ne-vơ bên Thụy Sĩ, các nước ngồi vào bàn họp về Đông Dương.
+lan> Bố em thắng ở Điện Biên, giờ các bác đi thắng ở bàn họp!
+? Hội nghị Giơ-ne-vơ họp ngay sau chiến thắng nào? | Điện Biên Phủ | Bạch Đằng | Sông Lô | Đông Khê | Thắng trên chiến trường thì nói mới có người nghe.
+
+== ga som
+@ dong 0 0 vui; dich 0.95 0 vui; buu -0.95 0 binh
++ vali -1.7 0.2
+* nguoi-tay 4 0 -1.8 3.8
+Đoàn Việt Nam do Phó Thủ tướng Phạm Văn Đồng dẫn đầu, đi vòng nửa Trái Đất mới tới. Áo quần giản dị, va li nhỏ xíu, nhưng ai cũng đĩnh đạc.
+dich> Nhà báo các nước xúm lại đông quá anh ơi!
+? Ai dẫn đầu đoàn Việt Nam? | Phạm Văn Đồng | Nguyễn Trãi | Phan Bội Châu | Lê Lợi | Lần đầu tiên nước ta dự một hội nghị quốc tế lớn như vậy.
+
+== hoinghi
+@ dong 0.4 0 quyet; tay -0.7 0 vui chi
++ co-sao 1.9 -0.8; ban 0.4 0.8
+* nguoi-tay 4 0 -1.8 4
+Lúc đầu, phía Pháp chỉ muốn bàn chuyện đưa thương binh về. Trưởng đoàn ta đồng ý ngay chuyện nhân đạo ấy, rồi nói thẳng điều quan trọng nhất.
+dong> Phải công nhận độc lập, chủ quyền của Việt Nam, Lào và Cam-pu-chia!
+? Điều quan trọng nhất đoàn ta đòi là gì? | Công nhận độc lập, chủ quyền | Thêm tiền | Mua máy bay | Đổi thực đơn | Đó là điều không thể nhân nhượng.
+
+== phu dem
+@ dong -0.4 0 nghi viet; dich 0.6 0 nghi; buu 1.4 0 vui
++ den-dau 0.2 0.9; to-roi -1.6 0.2; sach 1.9 -0.2
+Bảy mươi lăm ngày ròng, tám phiên họp lớn, hai mươi ba phiên họp nhỏ, chưa kể những cuộc gặp riêng. Đêm nào phòng đoàn ta cũng sáng đèn tới khuya.
+dich> Từ này dịch sai một chữ là mất một tấc đất đấy!
+? Hội nghị kéo dài khoảng bao lâu? | Bảy mươi lăm ngày | Một ngày | Mười năm | Một giờ | Đàm phán cũng gian khổ như đánh trận.
+
+== hoinghi
+@ dong 0.4 0 quyet chi; tay -0.7 0 nghi
++ ban 0.4 0.8; cuon-to -1.8 0
+* nguoi-tay 4 0 -1.8 4
+Khó nhất là đường ranh tạm thời chia đất nước để hai bên rút quân. Bên này đòi vĩ tuyến 13, bên kia đòi vĩ tuyến 18. Cuối cùng chọn vĩ tuyến 17.
+dong> Chỉ là đường ranh tạm thời. Hai năm sau phải tổng tuyển cử thống nhất!
+? Đường ranh tạm thời nằm ở vĩ tuyến nào? | Vĩ tuyến 17 | Vĩ tuyến 5 | Vĩ tuyến 50 | Vĩ tuyến 90 | Vĩ tuyến 17 đi qua sông Bến Hải, Quảng Trị.
+
+== hoinghi dem
+@ dich 0 0 ngac chi; tay 0.95 0 lo
++ dong-ho -1.7 -0.4; ban 0 0.8
+* nguoi-tay 3 0 -1.8 3.6
+Thủ tướng Pháp đã hứa phải xong trước nửa đêm 20 tháng 7. Gần tới giờ mà vẫn còn điều chưa thỏa thuận. Thế là người ta cho đồng hồ trên tường ngừng lại!
+dich> Ơ, kim đồng hồ đứng im rồi kìa!
+? Người ta làm gì để kịp giờ đã hứa? | Cho đồng hồ ngừng lại | Bỏ về | Ngủ | Chạy bộ | Thực ra lúc ký đã là rạng sáng ngày 21 tháng 7.
+
+== hoinghi
+@ buu 0 0 quyet viet; dong 0.95 0 vui; tay -0.95 0 binh
++ ban 0 0.8; to-roi 1.8 0.2; co-sao 1.9 -0.8
+Rạng sáng 21 tháng 7 năm 1954, ông Tạ Quang Bửu thay mặt ta ký vào bản hiệp định. Chữ ký gọn gàng, nhưng sau nó là chín năm gian khổ của cả dân tộc.
+buu> Chữ ký này là của hàng triệu người đã ngã xuống.
+? Hiệp định Giơ-ne-vơ được ký năm nào? | 1954 | 1911 | 1975 | 1802 | Chính là năm chiến thắng Điện Biên Phủ.
+
+== hoinghi sang
+@ dong 0 0 vui vay; dich 0.95 0 vui
++ bao-giay -1.6 0.2; co-sao 1.9 -0.8
+* nguoi-tay 5 0 -1.8 4.2
+Báo chí khắp thế giới đưa tin. Các nước công nhận độc lập, chủ quyền, thống nhất, toàn vẹn lãnh thổ của Việt Nam. Bạn bè ôm hôn đoàn ta.
+dich> Hôm nay cả thế giới biết tên nước mình rồi!
+? Hiệp định công nhận điều gì của Việt Nam? | Độc lập, chủ quyền, thống nhất | Món phở ngon | Có nhiều voi | Có nhiều núi | Đó là các quyền cơ bản của một dân tộc.
+
+== pho vang
+@ lan 0 0.2 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 6 0 -1.8 4.4
+Quân Pháp phải rút hết về nước. Miền Bắc hoàn toàn giải phóng. Tiếng súng im, trẻ con lại được chạy chơi ngoài đê.
+lan> Hết súng nổ rồi! Con được đi học rồi mẹ ơi!
+? Sau hiệp định, miền nào được hoàn toàn giải phóng? | Miền Bắc | Miền Nam | Miền Tây nước Pháp | Không miền nào | Bố bé Lan sắp được về nhà.
+
+== song chieu
+@ lan 0 0.2 buon; dich 0.9 0 quyet
++ cot-moc -1.8 -0.5; dan-chim 0 -1.9
+Nhưng ngày tổng tuyển cử thống nhất không bao giờ được thực hiện vì đối phương phá bỏ. Sông Bến Hải chia đôi đất nước suốt hơn hai mươi năm.
+dich> Còn một nửa đất nước. Chúng ta sẽ đi tiếp, cháu ạ.
+? Vì sao đất nước vẫn bị chia cắt? | Đối phương phá bỏ tổng tuyển cử | Vì sông quá rộng | Vì không có cầu | Vì trời mưa | Phải đến năm 1975 nước ta mới thống nhất.

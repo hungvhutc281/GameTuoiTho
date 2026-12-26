@@ -1,0 +1,92 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Chiến dịch Tây Nguyên | https://vi.wikipedia.org/wiki/Chi%E1%BA%BFn_d%E1%BB%8Bch_T%C3%A2y_Nguy%C3%AAn
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 16: Chiến dịch Hồ Chí Minh năm 1975 | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-16-chien-dich-ho-chi-minh-nam-1975.jsp
+luu: Bé Y Thim, ama Kông và anh Dũng lái xe tăng là nhân vật kể chuyện. Kế nghi binh, những thân cây cưa sẵn và ngày 10 tháng 3 năm 1975 ở Buôn Ma Thuột là có thật.
+nhac: dnxvlhhkkt
+hat: 7NRvp3ahu3Y | Tháng Ba Tây Nguyên | Rơ Chăm Pheng
+tieng: 0 voi; 1 but; 2 reo; 3 cat; 4 dap; 5 xe; 6 no; 7 reo; 8 xe; 9 cong
+vai thim = Bé Y Thim | be ao:#7a2f2a quan:#2b2530 khan:#b03a3a mu:khan
+vai ama = Ama Kông | gia dat raubac ao:#26222a quan:#2b2530 khan:#7a2f2a mu:khan
+vai dung = Anh Dũng lái xe tăng | tre ao:#6b7d56 quan:#56663f mu:beo mau:#3a4a3a
+vai chi = Chú chỉ huy | ao:#5f7348 quan:#4c5c3a mu:coi
+vai h = Amí H'Bia | nu ao:#26222a quan:#7a2f2a
+
+== taynguyen som
+@ thim 0 0.2 cuoi; ama 0.95 0 vui
++ voi -1.9 -1.4 30 0.8; nha-san 1.9 -1.7 -30 0.7
+Buôn Ma Thuột nằm giữa cao nguyên đất đỏ, có voi, có cà phê, có tiếng cồng. Năm 1975, thị xã còn nằm trong tay quân đội Sài Gòn.
+thim> Ama ơi, bao giờ mình được vào thị xã chơi hội?
+? Buôn Ma Thuột nằm ở vùng nào? | Tây Nguyên | Đồng bằng sông Hồng | Đồng Tháp Mười | Ven biển miền Trung | "Ama" là tiếng Ê Đê gọi cha.
+
+== chienkhu dem
+@ chi 0 0 nghi chi; dung 1 0 ngac
++ ban 0 0.8; cuon-to -1.7 0.2; den-dau 0.5 0.9
+Các tướng tá ngồi bên tấm bản đồ. Đánh vào Buôn Ma Thuột là đánh vào "huyệt" của cả Tây Nguyên. Nhưng phải làm sao cho địch không ngờ tới.
+chi> Đánh ở phía nam, thì phải làm ồn ở phía bắc!
+? Quân ta chọn đánh vào đâu? | Buôn Ma Thuột | Đà Lạt | Vũng Tàu | Nha Trang | Đánh trúng chỗ hiểm, cả tuyến phòng thủ sẽ rung chuyển.
+
+== duongrung
+@ dung 0 0 cuoi; h 0.95 0 cuoi reo; ama -1 0 cuoi
++ co-sao -1.8 -0.8; xe-tai 1.9 -1.2 -30 0.8; loa -1.6 0.2
+* tay-nguyen 4 0 -1.8 3.6
+Thế là ở phía Plây-cu, Kon Tum, xe chạy ầm ầm, bà con mang cờ, làm đường, chuẩn bị "đón bộ đội". Địch vội kéo quân lên phía bắc.
+h> Cứ reo to vào! Cho họ tưởng thật!
+? Vì sao ta làm ồn ào ở phía bắc? | Để đánh lừa địch | Để mở hội | Để dọa voi | Để tập hát | Kế này gọi là nghi binh.
+
+== rung chieu
+@ dung 0 0 vui; thim -0.95 0.3 ngac chi; chi 1 0 vui
++ dong-go 1.8 0.2; cay -1.9 -1; cay 1.9 -1.6
+* bo-doi 3 0 -1.8 3
+Còn ở phía nam, trong rừng im phăng phắc, bộ đội cưa những thân cây trên lối xe tăng sẽ đi. Nhưng lạ chưa: chỉ cưa gần đứt rồi để cây đứng nguyên!
+thim> Sao chú không cưa cho đổ luôn?
+dung> Cây đứng thì máy bay không biết. Xe húc một cái là đổ!
+? Vì sao bộ đội không cưa đứt hẳn cây? | Để địch không phát hiện con đường | Vì cưa cùn | Vì mỏi tay | Vì thương cây | Rừng vẫn xanh nguyên, mà đường thì đã sẵn.
+
+== rung dem
+@ ama 0 0 quyet chi; dung 1 0 quyet; thim -0.95 0.3 quyet
++ voi -1.9 -1.4 30 0.8; hom-dan 1.8 0.2
+* tay-nguyen 3 0.2 -1.9 3
+Bà con Ê Đê, Mnông dẫn đường, gùi đạn, giữ kín bí mật. Người già dặn trẻ nhỏ: thấy bộ đội cũng nói là không thấy.
+ama> Voi của ta cũng biết giữ bí mật đấy!
+? Bà con Tây Nguyên giúp bộ đội thế nào? | Dẫn đường, gùi đạn, giữ bí mật | Bán vé xem voi | Báo cho địch | Đi chơi | Không có dân giúp thì không giấu nổi cả đoàn quân.
+
+== rung dem
+@ dung 0 0 quyet chi; chi 1 0 quyet
++ xe-tang -1.9 -1.2 30 0.9; xe-tang 1.9 -1.7 -30 0.7; phao-sang 0.4 -2.6
+* bo-doi 4 0 -1.8 3.6
+Rạng sáng 10 tháng 3 năm 1975, giờ nổ súng đã điểm. Xe tăng rồ máy, cây cối ngã rạp hai bên, từng đoàn xe lao thẳng ra thị xã.
+dung> Cây đổ, đường mở! Tiến lên!
+? Trận đánh Buôn Ma Thuột bắt đầu ngày nào? | 10 tháng 3 năm 1975 | 2 tháng 9 năm 1945 | 7 tháng 5 năm 1954 | 20 tháng 7 năm 1954 | Địch hoàn toàn bất ngờ, không hiểu xe tăng từ đâu ra.
+
+== taynguyen am
+@ dung 0 0 quyet; chi 1 0 quyet chi
++ xe-tang -1.9 -1.2 30 0.9; khoi 1.9 -1.6
+* bo-doi 5 0 -1.8 4
+Chỉ hơn một ngày, bộ đội ta đã làm chủ thị xã. Cả hệ thống phòng thủ Tây Nguyên của địch lung lay như cây đã bị cưa sẵn.
+chi> Huyệt đã trúng rồi. Cả người nó sẽ khuỵu xuống!
+? Quân ta chiếm Buôn Ma Thuột trong bao lâu? | Hơn một ngày | Một năm | Mười năm | Sáu tháng | Trận then chốt mở màn cho mùa xuân đại thắng.
+
+== taynguyen vang
+@ ama 0 0 cuoi; thim 0.95 0.3 cuoi reo; h -0.95 0 cuoi reo
++ co-sao -1.9 -0.8; cong-chieng 1.8 -0.6; voi 1.9 -1.9 -30 0.7
+* tay-nguyen 5 0 -1.8 4.2
+Quân địch hoảng hốt rút khỏi Tây Nguyên. Ngày 24 tháng 3, cả vùng được giải phóng. Cồng chiêng nổi lên, buôn làng nhảy múa quanh ngọn lửa.
+thim> Vào thị xã chơi hội thôi, ama ơi!
+? Tây Nguyên được giải phóng vào tháng mấy năm 1975? | Tháng 3 | Tháng 9 | Tháng 12 | Tháng 7 | Bé Y Thim đã được đi chơi hội như mong ước.
+
+== duongrung vang
+@ dung 0 0 cuoi vay; chi 1 0 quyet chi
++ xe-tang-390 -1.9 -1.2 30 0.9; xe-tai 1.9 -1.4 -30 0.8; co-sao 1.2 -1.8
+* bo-doi 6 0 -1.8 4.4
+Từ Tây Nguyên, đoàn quân tràn xuống đồng bằng. Huế, Đà Nẵng, rồi Sài Gòn. Năm mươi lăm ngày sau trận mở màn, đất nước sạch bóng giặc.
+dung> Thần tốc, thần tốc hơn nữa!
+? Sau Tây Nguyên, quân ta tiến về đâu? | Huế, Đà Nẵng rồi Sài Gòn | Hà Giang | Sang Pháp | Ra đảo hoang | Chiến dịch cuối cùng mang tên Bác: Chiến dịch Hồ Chí Minh.
+
+== taynguyen hoa
+@ thim 0 0.2 vui chi; ama 0.95 0 vui
++ xe-tang -1.9 -1.3 30 0.8; nha-san 1.9 -1.7 -30 0.7
+* tay-nguyen 4 0 -1.8 3.8
+Giữa Buôn Ma Thuột nay có tượng đài chiến thắng với chiếc xe tăng dẫn đầu. Mùa hoa cà phê nở, cả phố trắng thơm như phủ tuyết.
+thim> Cháu trồng lại cây ở con đường ngày xưa rồi ama!
+? Giữa thành phố Buôn Ma Thuột có gì? | Tượng đài chiến thắng có xe tăng | Tháp Ép-phen | Núi lửa | Bãi biển | Buôn Ma Thuột nay là "thủ phủ cà phê" của Việt Nam.

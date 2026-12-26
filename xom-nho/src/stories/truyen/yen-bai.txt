@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 5: Phong trào dân tộc dân chủ trong những năm 1918 - 1930 | https://vietjack.com/lich-su-9-kn/bai-5-phong-trao-dan-toc-dan-chu-trong-nhung-nam-1918-1930.jsp
+nguon: Wikipedia tiếng Việt: Khởi nghĩa Yên Bái | https://vi.wikipedia.org/wiki/Kh%E1%BB%9Fi_ngh%C4%A9a_Y%C3%AAn_B%C3%A1i
+luu: Bé Chè là nhân vật kể chuyện. Khởi nghĩa Yên Bái, thầy Nguyễn Thái Học, cô Nguyễn Thị Giang và câu "không thành công cũng thành nhân" là có thật.
+nhac: dCbnCCbCbV
+tieng: 0 but; 1 trong; 2 buoc; 3 lua; 4 trong no; 5 no; 6 co; 7 trong; 8 sam; 9 votay
+vai hoc = Nguyễn Thái Học | tre ao:#f1ece0 quan:#33475c toc:ngan
+vai giang = Cô Giang | nu tre dai ao:#c9677a vien:#fff2d0 toc:bui
+vai che = Bé Chè | be nu ao:#5aa56a quan:#33475c toc:bim
+vai cai = Chú lính khố đỏ | ao:#8a7a4a quan:#8a7a4a mu:non
+vai tay = Quan Pháp | ao:#e9e2d6 quan:#3a3a42 mu:coi mau:#e9e2d6 da:#f2cda8 rau
+
+== lop dem
+@ hoc 0 0 quyet viet
++ den-dau 0.4 0.9; sach -1.8 -0.2; bao-giay 1.8 0.1
+Nguyễn Thái Học là con nhà nông ở Vĩnh Yên, học giỏi, làm sinh viên ở Hà Nội. Hai lần anh viết thư gửi toàn quyền Pháp, xin mở trường, bớt thuế cho dân. Không ai trả lời.
+hoc> Xin mãi không được, thì chỉ còn cách đứng lên thôi!
+? Thư anh Học gửi toàn quyền Pháp xin điều gì? | Mở trường, bớt thuế cho dân | Xin làm quan | Xin tiền | Xin đi du lịch | Thư gửi đi mà không có hồi âm.
+
+== nha dem
+@ hoc 0 0 quyet gio; giang 0.95 0 quyet
++ den-dau 0 0.9; sach -1.7 -0.2
+* nha-nho 4 0 -1.7 3.6
+Đêm Giáng sinh năm 1927, anh cùng bạn bè lập Việt Nam Quốc dân Đảng. Thầy giáo, sinh viên, người buôn bán, cả lính người Việt trong quân đội Pháp cũng xin gia nhập.
+hoc> Từ nay chúng ta sống chết có nhau!
+? Việt Nam Quốc dân Đảng ra đời năm nào? | 1927 | 1802 | 1954 | 1975 | Đảng do Nguyễn Thái Học đứng đầu.
+
+== ga chieu
+@ giang 0 0 vui; che 0.95 0.3 ngac
++ gio-ca -1.6 0.2; vali 1.8 0.2
+Cô Nguyễn Thị Giang làm liên lạc. Cô giả làm người buôn chè, buôn vải, đi tàu ngược xuôi Hà Nội, Bắc Giang, Yên Bái để đưa tin và vận động binh lính.
+che> Chị ơi, gánh chè của chị sao nặng thế ạ?
+giang> Vì trong này có cả một mùa xuân đấy em!
+? Cô Giang làm nhiệm vụ gì? | Đưa tin, vận động binh lính | Nấu cơm cho quan Pháp | Lái tàu | Dạy múa | Cô phải cải trang để qua mắt mật thám.
+
+== nha am
+@ hoc -0.4 0 nghi; giang 0.6 0 lo
++ den-dau 0 0.9; to-roi 1.7 0.1
+Mật thám vây bắt hàng trăm người, nhiều cơ sở bị vỡ. Ngồi yên thì cũng bị bắt hết. Các anh quyết định hành động, dù biết phần thắng rất ít.
+hoc> Không thành công thì cũng thành nhân!
+? "Không thành công thì cũng thành nhân" nghĩa là gì? | Dù thua vẫn nêu gương sống có nghĩa | Phải thắng mới vui | Đừng làm gì | Làm người giàu | Các anh muốn đánh thức lòng yêu nước của cả dân tộc.
+
+== nui dem
+@ cai 0 0 quyet gio; giang 0.95 0 quyet
++ trong -1.8 -0.7
+* ba-ba 5 0 -1.8 4
+Đêm mồng 9, rạng mồng 10 tháng 2 năm 1930, súng nổ ở Yên Bái. Nghĩa quân đánh vào trại lính. Những người lính khố đỏ yêu nước mở cổng, cùng đứng lên.
+cai> Anh em ơi, mình là người Việt, theo cờ nghĩa thôi!
+? Khởi nghĩa nổ ra đầu tiên ở đâu? | Yên Bái | Cần Thơ | Huế | Vũng Tàu | Yên Bái nay thuộc tỉnh Lào Cai.
+
+== thanh am
+@ tay 0.6 0 gian chi; cai -0.6 0 quyet danh
++ khoi 1.9 -1.2; co -1.9 -0.8
+* linh-tay 5 1 -1.8 2.6
+Trời sáng, quân Pháp phản công. Lực lượng quá chênh lệch, vũ khí quá ít, các nơi khác không kịp phối hợp. Cuộc khởi nghĩa thất bại sau một ngày.
+tay> Phản công ngay!
+? Vì sao khởi nghĩa thất bại? | Lực lượng, vũ khí còn quá yếu | Vì trời mưa | Vì ngủ quên | Vì lạc đường | Khởi nghĩa cần chuẩn bị thật kỹ và có đông đảo nhân dân tham gia.
+
+== nguc am
+@ hoc 0 0 quyet; tay 1.2 0 binh
++ xich -1.5 0.2
+Nguyễn Thái Học bị bắt. Trước tòa, anh không xin tha cho mình. Anh nhận hết trách nhiệm, chỉ nói về nỗi khổ của đồng bào.
+hoc> Tôi là người chịu trách nhiệm, xin đừng làm khổ dân!
+? Trước tòa, anh Học làm gì? | Nhận hết trách nhiệm về mình | Đổ lỗi cho bạn | Xin tha | Bỏ trốn | Người chỉ huy dũng cảm luôn nhận trách nhiệm.
+
+== doi som
+@ hoc 0 0 cuoi; cai -0.95 0 quyet
++ hoa-sen 1.8 0
+* dan 6 0 -1.8 4.4
+Sáng 17 tháng 6 năm 1930, anh và mười hai đồng chí bước ra pháp trường ở Yên Bái. Các anh mỉm cười, lần lượt hô vang hai tiếng Việt Nam rồi hi sinh.
+hoc> Việt Nam vạn tuế!
+? Mười ba liệt sĩ đã hô vang điều gì? | Việt Nam vạn tuế | Tên mình | Xin tha | Không nói gì | Vạn tuế nghĩa là muôn năm, sống mãi.
+
+== lang chieu
+@ giang 0 0 khoc; che 0.9 0.3 khoc
++ cay -1.9 -1; den 1.8 -0.4
+Cô Giang đứng lẫn trong đám đông tiễn anh. Hôm sau cô về quê anh, lạy cha mẹ anh, để lại bức thư rồi đi theo anh. Người dân gọi cô là người con gái của núi sông.
+che> Chị Giang ơi, em nhớ gánh chè của chị.
+? Người dân nhớ cô Giang vì điều gì? | Lòng yêu nước và thủy chung | Giọng hát | Tài bơi lội | Cửa hàng to | Nhiều đường phố nước ta mang tên Cô Giang, Cô Bắc.
+
+== doi vang
+@ che 0 0.2 vui chap
++ hoa-sen -1.7 0; co-sao 1.9 -0.8; bia -1.9 -0.9
+* hoc-tro 5 0 -1.8 4.2
+Khởi nghĩa tắt đi nhưng tiếng hô ở Yên Bái còn vang mãi. Hằng năm, học sinh đến khu tưởng niệm Nguyễn Thái Học thắp hương, kể nhau nghe về những người tuổi đôi mươi ấy.
+che> Các anh chị ngã xuống để chúng em được đứng thẳng.
+? Vì sao ta nhớ những người ở Yên Bái? | Họ dám hi sinh vì đất nước | Họ rất giàu | Họ hát hay | Họ sống lâu | Thất bại nhưng lòng yêu nước thì không bao giờ thất bại.

@@ -1,0 +1,89 @@
+loai: Tư liệu
+nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 21: Lễ hội Cồng chiêng Tây Nguyên | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-21-dan-cu-va-hoat-dong-san-xuat-o-vung-tay-nguyen.jsp
+nguon: Wikipedia tiếng Việt: Không gian văn hóa Cồng Chiêng Tây Nguyên | https://vi.wikipedia.org/wiki/Kh%C3%B4ng_gian_v%C4%83n_h%C3%B3a_C%E1%BB%93ng_chi%C3%AAng_T%C3%A2y_Nguy%C3%AAn
+luu: Bé Y Bang, bé H'Rin và nghệ nhân Ama Loan là nhân vật kể chuyện. Tục đánh cồng chiêng và ngày UNESCO vinh danh là có thật.
+nhac: eoxbnokott
+hat: yh1allVyiBo | Bóng cây Kơ-nia | NSND Tuyết Mai, NSƯT Phạm Khánh Ngọc
+tieng: 0 cong; 1 cong; 2 go2; 3 cong; 4 cat; 5 cong; 6 votay; 7 cong; 8 cong; 9 cong
+vai bang = Bé Y Bang | be ao:#7a2f2a quan:#2b2530 khan:#b03a3a mu:khan
+vai rin = Bé H'Rin | be nu ao:#26222a quan:#7a2f2a toc:bim
+vai ama = Nghệ nhân Ama Loan | gia raubac dat ao:#26222a quan:#2b2530 khan:#7a2f2a mu:khan
+vai lai = Người buôn đồ cũ | ao:#8a8a7a quan:#4a4a42 toc:ngan
+vai co = Cô cán bộ văn hóa | nu tre ao:#5a8ad8 quan:#26222a
+
+== taynguyen dem
+@ ama 0 0 vui danh; bang -0.95 0.3 ngac; rin 0.95 0.3 cuoi
++ cong-chieng 1.8 -0.7; bo-cui -1.6 0.4 0 0.8
+* tay-nguyen 5 0 -1.8 4.2
+Đêm hội, lửa bập bùng giữa buôn. Tiếng cồng trầm như đất, tiếng chiêng ngân như gió. Mọi người nắm tay nhau, nhảy vòng quanh ngọn lửa.
+bang> Tiếng cồng chạy vào tận trong bụng con, ama ơi!
+? Cồng chiêng là nhạc cụ của vùng nào? | Tây Nguyên | Sa mạc | Nam Cực | Đảo hoang | Cồng có núm ở giữa, chiêng thì phẳng.
+
+== nha
+@ ama 0 0 vui om; rin 0.95 0.3 cuoi
++ cong-chieng -1.7 -0.5; chum 1.8 0; chum 1.9 -0.6 0 0.8
+Người Tây Nguyên tin rằng mỗi chiếc cồng có một vị thần ở trong. Em bé vừa sinh, buôn làng đã đánh một tiếng cồng bên tai để chào đón.
+ama> Tiếng cồng này đã chào con ra đời đó, H'Rin!
+? Khi có em bé chào đời, buôn làng làm gì? | Đánh tiếng cồng chào đón | Bắn pháo | Chèo thuyền | Thả diều | Từ lúc sinh ra tới lúc về với đất, đời người luôn có tiếng cồng.
+
+== taynguyen
+@ ama 0 0 quyet danh; bang 0.95 0.3 nghi
++ cong-chieng -1.8 -0.7
+Ama Loan biết "chữa bệnh" cho cồng. Chiếc nào kêu lạc giọng, ông áp tai nghe, rồi gõ nhẹ từng nhát búa, tới khi nó hát đúng trở lại.
+bang> Ama ơi, cồng bị đau ở đâu ạ?
+ama> Ở chỗ này. Nó đang hắt hơi đó!
+? Ama Loan có tài gì? | Chỉnh âm cho cồng chiêng | Lái xe | Vẽ tranh | Câu cá | Người chỉnh chiêng phải có đôi tai rất tinh.
+
+== rung chieu
+@ lai 0 0 vui chi; ama 1 0 buon; rin -0.95 0.3 lo
++ cong-chieng 1.9 -0.9; bao-gao -1.7 0.2
+Có thời, người buôn đồ cũ tới từng buôn hỏi mua cồng. Nhà nghèo, có người bán đi. Tiếng cồng trong các buôn thưa dần, thưa dần.
+lai> Bán đi, tôi đổi cho cái máy hát mới tinh!
+? Vì sao tiếng cồng thưa dần? | Vì nhiều nhà bán cồng đi | Vì cồng bay mất | Vì trời mưa | Vì voi giấu | Bán cái cồng thì dễ, tìm lại tiếng cồng thì rất khó.
+
+== taynguyen am
+@ ama 0 0 buon ngoi; bang 0.95 0.3 quyet
++ cong-chieng -1.8 -0.7; bo-cui 1.7 0.4 0 0.6
+Ama Loan ngồi ôm bộ cồng cuối cùng của buôn. Thanh niên giờ thích nhạc điện tử. Y Bang ngồi xuống bên ông, xin học.
+bang> Ama dạy con đi. Con sẽ không bán đâu!
+? Y Bang xin ông điều gì? | Dạy đánh cồng | Cho tiền | Mua máy hát | Đi thành phố | Chỉ cần một người muốn học, di sản vẫn còn sống.
+
+== san vang
+@ bang 0 0.2 quyet danh; rin 0.95 0.3 cuoi danh; ama -1 0 cuoi
++ cong-chieng 1.9 -0.8
+* hoc-tro 4 0 -1.8 3.6
+Mỗi em giữ một chiếc cồng, mỗi chiếc chỉ có một nốt. Muốn thành bài, phải lắng nghe bạn, tới lượt mình mới gõ.
+rin> Y Bang ơi, cậu gõ sớm rồi! Nghe tớ trước đã!
+? Muốn đánh cồng thành bài, phải làm gì? | Lắng nghe nhau, gõ đúng lượt | Gõ thật to | Gõ thật nhanh | Mỗi người một bài | Dàn cồng chiêng dạy ta biết chờ và biết nghe.
+
+== hoinghi
+@ co 0 0 cuoi reo; ama 1 0 khoc
++ co-sao -1.9 -0.8; huy-chuong 1.8 0.4
+* nguoi-tay 4 0 -1.8 3.8
+Ngày 25 tháng 11 năm 2005, tin vui bay về: UNESCO vinh danh Không gian văn hóa cồng chiêng Tây Nguyên là di sản của nhân loại!
+co> Cả thế giới muốn nghe tiếng cồng của buôn mình, ama ơi!
+? UNESCO vinh danh cồng chiêng Tây Nguyên năm nào? | 2005 | 1945 | 1802 | 1010 | Đây là di sản thứ hai của Việt Nam được vinh danh kiểu này, sau Nhã nhạc cung đình Huế.
+
+== taynguyen vang
+@ ama 0 0 cuoi danh; bang -0.95 0.3 cuoi danh; rin 0.95 0.3 cuoi reo
++ cong-chieng 1.8 -0.7; voi -1.9 -1.5 30 0.8
+* tay-nguyen 5 0 -1.8 4.2
+Mùa lễ hội, các buôn Ê Đê, Gia Rai, Ba Na, Mạ... cùng về. Mỗi dân tộc một điệu, một cách cầm cồng, mà ai cũng hiểu lòng nhau.
+ama> Nghe đi con, đó là tiếng rừng, tiếng suối, tiếng ông bà!
+? Những dân tộc nào có văn hóa cồng chiêng? | Ê Đê, Gia Rai, Ba Na, Mạ | Chỉ người Pháp | Chỉ người Nhật | Chỉ người Úc | Cồng chiêng gắn với lễ mừng lúa mới, lễ bỏ mả, lễ cúng bến nước.
+
+== nhahat
+@ bang 0 0.2 lo danh; rin 0.95 0.3 quyet danh; ama -1 0 vui
++ cong-chieng 1.9 -0.8
+* nguoi-tay 4 0 -1.8 3.8
+Đội cồng nhí của buôn được đi diễn xa. Đèn sân khấu chói mắt, Y Bang run quá. Rồi em nhắm mắt, nhớ tới ngọn lửa giữa buôn.
+bang> Một, hai... Nghe bạn trước, rồi tới mình!
+? Y Bang làm gì để hết run? | Nhớ tới ngọn lửa ở buôn | Chạy đi | Khóc to | Ngủ | Mang theo quê hương trong lòng thì ở đâu cũng vững.
+
+== taynguyen hoa
+@ rin 0 0.2 vui chi; bang 0.95 0.3 cuoi danh
++ cong-chieng -1.8 -0.7; hoa-sen 1.7 0.4
+* hoc-tro 5 0 -1.8 4.2
+Bây giờ nhiều trường ở Tây Nguyên có câu lạc bộ cồng chiêng. Chiều tan học, tiếng "boong, boong" lại vọng khắp sườn đồi.
+rin> Mỗi bạn một nốt, cả lớp thành một bài!
+? Làm sao để tiếng cồng còn mãi? | Các bạn nhỏ học và gìn giữ | Cất vào tủ khóa | Bán đi | Quên đi | Di sản sống được là nhờ có người yêu nó.

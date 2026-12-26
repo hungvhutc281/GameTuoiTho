@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Di chúc Hồ Chí Minh | https://vi.wikipedia.org/wiki/Di_chúc_Hồ_Chí_Minh
+nguon: Wikipedia tiếng Việt: Hồ Chí Minh | https://vi.wikipedia.org/wiki/H%E1%BB%93_Ch%C3%AD_Minh
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Chú cảnh vệ và bé Hoa là nhân vật kể chuyện. Các năm Bác viết, vườn cây, ao cá, nhà sàn và những lời dặn trong Di chúc là có thật; lời trò chuyện được viết lại, dịu nhẹ cho bé.
+nhac: rdntnbbntt
+hat: C6a6IP5E4qc | Lời Bác dặn trước lúc đi xa | NSND Thái Bảo
+tieng: 0 chimhot; 1 but; 2 but; 3 but; 4 cuoi; 5 songbien; 6 nuoc; 7 trong; 8 chuong72; 9 chimhot
+vai bac = Bác Hồ | gia raubac ao:#a89a7a quan:#8a7a5a toc:ngan
+vai chu = Chú cảnh vệ | tre ao:#6b7d56 quan:#56663f mu:coi
+vai hoa = Bé Hoa | be nu ao:#e8e4d8 quan:#33475c toc:bim
+vai ba = Bà của Hoa | nu gia ao:#4a3a2a quan:#26222a mu:van
+
+== san som
+@ bac 0 0 vui; chu 0.95 0 vui
++ nha-san -1.9 -1.7 30 0.8; cay 1.9 -1.2; hoa-sen 1.5 0.5
+Bác Hồ là Chủ tịch nước mà ở một ngôi nhà sàn nhỏ. Sáng dậy, Bác tập thể dục, tưới cây, rồi vỗ tay gọi cá. Đàn cá quẫy nước, bơi cả lại.
+bac> Các chú cá hôm nay dậy muộn đấy nhé!
+? Bác Hồ ở trong ngôi nhà thế nào? | Nhà sàn nhỏ, giản dị | Lâu đài vàng | Nhà trên cây | Khách sạn | Bác chọn sống giản dị như bao người dân.
+
+== phu som
+@ bac 0 0 viet nghi
++ ban 0 0.8; dong-ho 1.8 -0.4; hoa-dao -1.8 -0.4
+Tháng 5 năm 1965, Bác bảy mươi lăm tuổi. Bác ngồi vào bàn lúc chín giờ sáng, giờ minh mẫn nhất, đặt bút viết một bức thư đặc biệt.
+bac> Mình viết sẵn mấy lời, phòng khi đi xa.
+? Bác bắt đầu viết Di chúc năm nào? | 1965 | 1911 | 1945 | 1930 | Di chúc là lời dặn dò để lại cho những người ở lại.
+
+== phu
+@ bac -0.4 0 viet; chu 0.8 0 lo
++ sach -1.7 0.3; to-roi 1.7 0.4; hoa-sen 0.3 0.9 0 0.7
+Cứ đến tháng 5, dịp sinh nhật, Bác lại mang thư ra đọc, sửa từng câu, từng chữ. Ngoài bìa Bác ghi: tuyệt đối bí mật.
+chu> Sinh nhật mà Bác vẫn làm việc ạ?
+bac> Bác viết thư cho người Bác yêu thương!
+? Dịp nào hằng năm Bác lại sửa Di chúc? | Dịp sinh nhật tháng 5 | Tết Trung thu | Lễ Giáng sinh | Ngày khai trường | Bác viết và sửa suốt bốn năm.
+
+== san vang
+@ bac 0 0.1 cuoi; hoa 0.95 0.3 cuoi reo; ba -0.95 0 cuoi
++ gio-ca -1.7 0.4; cay 1.9 -1.2
+* hoc-tro 5 0 -1.8 4
+Bác thương nhất các cháu nhỏ. Có đoàn thiếu nhi nào tới, Bác cũng chia kẹo, hỏi han, bắt nhịp cho cả bọn cùng hát.
+hoa> Bác ơi, cháu ăn kẹo rồi, còn cái này cháu để dành cho em!
+? Bé Hoa để dành kẹo cho ai? | Cho em | Cho mèo | Cho mình | Cho cá | Bác vui nhất khi các cháu biết thương nhau.
+
+== lang vang
+@ bac 0 0 vui; ba 0.95 0 vui
++ lua -1.8 -0.6; trau 1.9 -1 -40
+* dan 5 0 -1.8 4.2
+Trong thư, Bác dặn phải chăm lo cho dân, cho đồng bào nghèo, cho người thương binh; chiến tranh xong thì miễn thuế nông nghiệp một năm cho bà con.
+bac> Đầu tiên là công việc đối với con người.
+? Bác dặn sau chiến tranh phải lo điều gì trước tiên? | Con người | Lâu đài | Xe hơi | Vàng bạc | Bác luôn nghĩ tới người dân trước.
+
+== rung am
+@ bac 0 0 buon nghi; chu 0.95 0 buon
++ loa -1.8 -0.4; cuon-to 1.7 0.3
+Bác nhớ miền Nam da diết. Bác muốn vào thăm đồng bào, nhưng đường xa, bom đạn, sức yếu. Bác vẫn tập đi bộ, tập leo núi mỗi ngày.
+bac> Bác phải khỏe để còn vào Nam chứ!
+? Bác tập đi bộ mỗi ngày để làm gì? | Để vào thăm miền Nam | Để thi chạy | Để bán hàng | Để đi săn | Miền Nam luôn ở trong trái tim Bác.
+
+== pho mua
+@ ba 0 0 khoc; hoa 0.9 0.3 khoc om
++ loa -1.8 -0.4; hoa-sen 1.6 0.4
+* dan-pho 5 0 -1.8 4.2
+Ngày 2 tháng 9 năm 1969, Bác đi xa, thọ bảy mươi chín tuổi. Hà Nội mưa tầm tã. Người lớn khóc, trẻ em khóc, cả đất trời cùng khóc.
+hoa> Bà ơi, Bác ngủ rồi hả bà?
+? Hôm Bác mất, trời Hà Nội thế nào? | Mưa tầm tã | Tuyết rơi | Nắng chang chang | Có cầu vồng | Bác mất đúng ngày Quốc khánh của đất nước.
+
+== quangtruong
+@ chu 0 0 khoc; ba 0.95 0 khoc; hoa -0.95 0.3 khoc
++ hoa-sen -1.7 0.4; hoa-sen 1.7 0.4
+Ngày 9 tháng 9, hàng chục vạn người đứng chật Quảng trường Ba Đình. Bản Di chúc được đọc lên, lời lẽ giản dị, ấm như lời người ông trong nhà.
+chu> Bác để lại muôn vàn tình thân yêu cho tất cả chúng ta.
+? Di chúc của Bác được đọc ở đâu? | Quảng trường Ba Đình | Bến Nhà Rồng | Chợ Đồng Xuân | Vịnh Hạ Long | Chính nơi Bác đã đọc Tuyên ngôn Độc lập năm 1945.
+
+== duongrung
+@ chu 0 0 quyet; hoa -0.95 0.3 quyet
++ xe-tai 1.9 -1.2 -30 0.8; co-sao -1.8 -0.9; hoa-sen 1.6 0.4
+* bo-doi 6 0 -1.8 4.4
+Bác tin rằng cuộc chiến dù gian khổ nhất định sẽ thắng, Bắc Nam nhất định sum họp một nhà. Cả nước biến đau thương thành sức mạnh.
+chu> Bác dặn rồi: còn non, còn nước, còn người!
+? Bác tin điều gì về đất nước? | Nam Bắc sẽ sum họp một nhà | Đất nước sẽ chia đôi mãi | Sẽ có tuyết | Sông sẽ cạn | Sáu năm sau, lời Bác đã thành sự thật.
+
+== ho hoa
+@ hoa 0 0.2 vui chi; ba 0.95 0 vui
++ hoa-sen -1.6 0.4; cay 1.9 -1.2
+* hoc-tro 5 0 -1.8 4.2
+Hôm nay, ao cá, vườn cây, nhà sàn của Bác vẫn còn nguyên. Trẻ em khắp nước xếp hàng vào Lăng viếng Bác, rồi ra vườn đếm cá.
+hoa> Cháu chào Bác! Hôm nay cháu ngoan lắm ạ!
+? Các em nhỏ có thể tới đâu để thăm Bác? | Lăng Bác và nhà sàn ở Hà Nội | Cung trăng | Tháp Ép-phen | Đỉnh núi lửa | Thương yêu nhau là món quà Bác thích nhất.

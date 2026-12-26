@@ -1,0 +1,83 @@
+loai: Tích xưa và chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 7, Bài 13: Đại Việt thời Trần (1226 - 1400) | https://vietjack.com/lich-su-7-kn/bai-13-dai-viet-thoi-tran-1226-1400.jsp
+nguon: Wikipedia tiếng Việt: Mạc Đĩnh Chi | https://vi.wikipedia.org/wiki/M%E1%BA%A1c_%C4%90%C4%A9nh_Chi
+luu: Việc ông đỗ Trạng nguyên năm 1304, đi sứ, làm bài phú hoa sen được chép trong sử. Vài mẩu đối đáp ở nước ngoài là giai thoại truyền miệng.
+nhac: ddondAodnd
+tieng: 0 chimhot; 1 mo; 2 trong; 4 reo; 5 nguaphi; 6 cong; 7 cuoi votay; 9 reo
+vai chi = Mạc Đĩnh Chi | tre ao:#5a6a7a quan:#4a4038 mu:khan h:0.9
+vai trang = Mạc Đĩnh Chi | dai ao:#a8432e vien:#e8c98a mu:quan h:0.9
+vai me = Mẹ Chi | nu ao:#7a5a48 toc:bui
+vai vua = Vua Trần Anh Tông | dai ao:#e8b84a vien:#a8432e mu:vua rau
+vai quan = Quan gác cổng | dai ao:#3a4a7a vien:#d9c89a mu:quan rau
+
+== rung som
+@ chi -0.4 0 vui om; me 0.7 0 vui
++ bo-cui 0 0.8; ho-nuoc 1.9 -0.8
+Ở vùng Chí Linh có cậu bé Mạc Đĩnh Chi, cha mất sớm, hai mẹ con vào rừng kiếm củi sống qua ngày. Cậu nhỏ thó, đen đúa, nhưng đôi mắt sáng như sao.
+me> Con không cao bằng bạn thì cố cho cái đầu mình cao lên, con nhé.
+? Nhà Mạc Đĩnh Chi sống bằng nghề gì? | Kiếm củi | Buôn vàng | Đóng thuyền | Nuôi voi | Nhà nghèo, hai mẹ con đốn củi đổi gạo.
+
+== lop chieu
+@ chi 0 0.2 vui viet
++ den-dau 0 0.9; sach 1.7 -0.3; ban -1.6 0.2
+Không có tiền đến lớp, cậu đứng ngoài hiên nghe thầy giảng. Tối về không có dầu thắp, cậu đốt lá cây, học dưới ánh lửa bập bùng.
+chi> Lá cháy mau quá, mình phải nhớ thật nhanh mới kịp!
+? Tối đến, cậu Chi học bằng ánh sáng gì? | Lửa đốt lá cây | Đèn điện | Pháo hoa | Màn hình | Nghèo khó không ngăn được cậu bé ham học.
+
+== vanmieu
+@ chi 0 0 quyet viet; vua 1.2 -0.3 vui
++ trong -1.9 -0.6; ban 0 0.8
+* nha-nho 6 0 -1.7 4.6
+Năm 1304, vua Trần Anh Tông mở khoa thi. Bài văn của Mạc Đĩnh Chi hay nhất, đáng đỗ đầu. Vua mừng lắm, cho gọi người đỗ vào gặp.
+? Mạc Đĩnh Chi thi đỗ năm nào? | Năm 1304 | Năm 1954 | Năm 40 | Năm 1802 | Ông thi dưới triều vua Trần Anh Tông.
+
+== cung
+@ vua -0.6 0 nghi; chi 0.7 0 binh chap
+Vừa thấy một chàng trai thấp bé, xấu xí bước vào, vua hơi ngần ngại, không muốn cho đỗ đầu. Cả điện nín lặng. Mạc Đĩnh Chi xin giấy bút, viết ngay một bài.
+chi> Muôn tâu, xin bệ hạ đừng nhìn mặt, hãy đọc bài này đã ạ.
+? Vì sao vua ngần ngại lúc đầu? | Vì chàng trông xấu xí, nhỏ bé | Vì chàng đến muộn | Vì chàng viết sai | Vì chàng hát dở | Đánh giá người qua vẻ ngoài thì dễ nhầm lắm.
+
+== ho hoa
+@ chi 0 0 vui chi
++ sen 1.6 -0.6; sen -1.6 -0.6; hoa-sen 0 -1.5 0 1.4
+Bài phú tên là Hoa sen trong giếng ngọc. Bông sen mọc ở nơi sâu, ít người thấy, nhưng hương thơm và phẩm giá chẳng kém loài hoa nào.
+chi> Sen không khoe mình, nhưng ai hiểu thì sẽ quý sen.
+? Mạc Đĩnh Chi ví mình với hoa gì? | Hoa sen | Hoa hồng | Hoa súng | Hoa cải | Ông muốn nói: giá trị ở bên trong, không ở vẻ ngoài.
+
+== cung vang
+@ vua -0.6 0 cuoi vay; trang 0.7 0 vui chap
++ co-theu 1.8 -0.6; co-theu -1.8 -0.6
+* quan 6 0 -1.7 4
+Vua đọc xong, khen mãi không thôi, lập tức cho ông đỗ Trạng nguyên. Từ đó, người đời gọi ông là Lưỡng quốc Trạng nguyên.
+vua> Trẫm suýt nữa đánh mất một viên ngọc. Khanh đáng đứng đầu!
+? Cuối cùng vua làm gì? | Cho ông đỗ Trạng nguyên | Đuổi ông về | Bắt ông thi lại | Cho ông đi chăn trâu | Vua biết sửa lỗi nên nước có thêm người tài.
+
+== thanh am
+@ trang -0.5 0 binh; quan 0.7 0 gian chi
++ ngua -1.9 -0.9 30 0.9; co 1.9 -0.8
+Sau đó ông được cử đi sứ nhà Nguyên. Truyện kể rằng hôm ấy đường xa mưa gió, đoàn đến trễ, quan gác cửa ải ra một câu đối rất khó, đối được mới cho qua.
+quan> Đối được thì mở cửa, không đối được thì ngủ ngoài trời!
+trang> Ra câu đối thì dễ, đối câu đối mới khó. Xin mời ngài ra trước ạ!
+? Mạc Đĩnh Chi được cử đi đâu? | Đi sứ sang nhà Nguyên | Đi đánh cá | Đi trồng rừng | Đi thi hát | Đi sứ là thay mặt nước mình sang nước khác.
+
+== cung
+@ trang 0 0 vui chi; quan 1.1 0 cuoi
++ chim -1.7 -0.6; tre -1.8 -0.8
+Có lần, ông thấy tấm trướng thêu con chim sẻ đậu cành trúc, liền kéo xuống xé. Mọi người giật mình. Ông điềm tĩnh giải thích, ai nấy đều phục.
+trang> Trúc là người quân tử, sẻ là kẻ tiểu nhân. Sao lại để sẻ đứng trên trúc?
+? Tấm trướng thêu con gì đậu trên cành trúc? | Chim sẻ | Con mèo | Con cá | Con rồng | Đây là giai thoại về tài ứng đối của ông.
+
+== nha chieu
+@ trang -0.3 0 vui; me 0.8 0 vui
++ mam-le 0 0.8 0 0.8; noi 1.9 -0.4
+Làm quan to nhưng ông sống rất thanh liêm. Vua thử lòng, sai người bí mật để tiền trước cửa nhà ông. Sáng ra, ông đem số tiền ấy vào nộp lại cho vua.
+trang> Tâu, của này không phải của thần, thần không dám giữ.
+? Ông làm gì với số tiền nhặt được trước cửa? | Đem nộp lại cho vua | Giấu đi | Mua ngựa | Chia cho bạn | Sử khen ông là người liêm khiết.
+
+== lop
+@ me -0.6 0 vui chi; chi 0.6 0.2 cuoi
++ bang -1.9 -0.8 20 0.9; sach 1.7 -0.4
+* hoc-tro 5 0 -1.5 4
+Đến nay, nhiều trường học, con đường mang tên Mạc Đĩnh Chi. Chuyện ông nhắc các bé rằng đừng chê ai xấu đẹp, hãy nhìn vào việc họ làm.
+me> Hoa sen ở trong giếng, thơm rồi cũng có người tìm thấy.
+? Bài học từ chuyện Mạc Đĩnh Chi là gì? | Đừng đánh giá người qua vẻ ngoài | Phải thật cao mới giỏi | Không cần học | Hoa sen rất đắt | Tấm lòng và tài năng mới đáng quý.

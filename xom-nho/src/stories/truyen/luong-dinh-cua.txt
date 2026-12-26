@@ -1,0 +1,89 @@
+loai: Tư liệu
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 16: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965 | https://vietjack.com/lich-su-9-kn/bai-16-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Wikipedia tiếng Việt: Lương Định Của | https://vi.wikipedia.org/wiki/L%C6%B0%C6%A1ng_%C4%90%E1%BB%8Bnh_C%E1%BB%A7a
+luu: Bé Thóc và cô Mận là nhân vật kể chuyện. Nhà nông học Lương Định Của, các giống lúa và cách cấy thẳng hàng là có thật; lời nói được viết lại cho bé dễ hiểu.
+nhac: ddtdnddvtd
+hat: YchlPyUJhPY | Hạt gạo làng ta | Voi TV
+tieng: 0 trau; 1 but; 2 xe; 3 nuoc; 4 ech; 5 cheo; 6 cuoi; 7 dap; 8 votay; 9 chimhot
+vai cua = Bác Lương Định Của | ao:#d8d2c0 quan:#4a4a42 toc:ngan
+vai vo = Cô vợ người Nhật | nu ao:#b8c8d8 quan:#33475c
+vai man = Cô Mận | nu tre ao:#7a5a48 quan:#26222a mu:non
+vai thoc = Bé Thóc | be ao:#e0b03a quan:#33475c
+vai lao = Cụ trưởng thôn | gia ao:#4a3a2a quan:#33302f khan:#26222a mu:khan rau
+
+== ben som
+@ cua 0 0 vui
++ cay-dua -1.8 -1; thuyen-nho 1.9 -0.8 60; ba-lo 1.2 0.4; rom -1.9 0
+Cậu bé Của sinh năm 1920 ở vùng sông nước Sóc Trăng. Nhà quanh năm làm lúa mà vẫn thiếu ăn. Cậu cứ băn khoăn: sao cây lúa quê mình cho ít hạt thế?
+cua> Lớn lên, tôi sẽ học để làm bạn với cây lúa!
+? Cậu Của băn khoăn điều gì? | Sao cây lúa cho ít hạt | Sao trời xanh | Sao sông dài | Sao chim hót | Một câu hỏi nhỏ có thể theo ta cả đời.
+
+== lop dem
+@ cua 0 0 viet nghi; vo 0.95 0 vui
++ sach -1.7 0.2; kinh-hien-vi 0.5 0.8; den-dau -0.5 0.8
+Cậu sang tận Nhật Bản học về cây trồng. Ban ngày ở ruộng, ban đêm bên kính hiển vi. Cậu trở thành nhà khoa học giỏi, được nhiều nơi mời ở lại.
+vo> Anh nghĩ gì mà nhìn hạt thóc mãi thế?
+cua> Tôi nghĩ đến cánh đồng quê tôi.
+? Ông Của học về cây trồng ở nước nào? | Nhật Bản | Ai Cập | Bra-xin | Lào | Vợ của ông là người Nhật, cũng theo ông về Việt Nam.
+
+== ga
+@ cua 0 0 vui vay; vo 0.95 0 vui; lao -1.1 0 cuoi
++ vali 1.8 0.3; co-sao -1.9 -1; hu-gao 1.6 -0.4
+* dan-pho 4 0 -1.8 3.6
+Giữa lúc sự nghiệp đang rộng mở, ông bỏ lại tất cả, đưa vợ con về nước. Rồi gia đình ra miền Bắc, mang theo thứ quý nhất: những túi hạt giống.
+lao> Va li người ta đựng áo, va li ông Của đựng thóc!
+? Ông Của mang theo thứ gì quý nhất? | Hạt giống | Vàng bạc | Đồ chơi | Máy ảnh | Với nhà nông, hạt giống quý như vàng.
+
+== dong som
+@ cua 0 0 nghi cui; thoc 0.9 0.3 ngac chi
++ khay-lua -1.6 0.3; sach 1.6 0.2; cuoc-xeng -1.9 -0.4
+Sáng nào ông cũng xắn quần lội ruộng. Ông đo từng nhánh lúa, đếm từng hạt trên bông, ghi hết vào sổ. Đám trẻ con đi theo cười khúc khích.
+thoc> Bác ơi, bác đếm hết hạt lúa trên đồng ạ?
+cua> Bác đếm để biết cây nào khỏe nhất!
+? Ông Của đếm hạt lúa để làm gì? | Để tìm cây lúa khỏe nhất | Để chơi đố | Để đem bán | Để ngủ ngon | Nhà khoa học phải kiên nhẫn và thật chính xác.
+
+== phongthi dem
+@ cua 0 0 vui gio; man 0.95 0 ngac
++ kinh-hien-vi -1.5 0.5; ong-nghiem 1.6 0.5; khay-lua -0.4 0.9
+Ông lấy phấn của cây lúa này rắc lên bông lúa kia, cho chúng "kết duyên" với nhau. Cây con vừa khỏe như cha, vừa sai hạt như mẹ.
+man> Hóa ra cây lúa cũng có đám cưới hả bác?
+? Ông tạo giống lúa mới bằng cách nào? | Lai hai giống lúa với nhau | Sơn màu hạt thóc | Hát cho lúa nghe | Cắt ngắn lá | Cách làm ấy gọi là lai giống.
+
+== dong am
+@ cua 0 0 vui viet; man 0.95 0 vui; thoc -0.9 0.3 cuoi
++ khay-lua -1.7 0.1; khay-lua 1.8 0
+* dan 4 0 -1.8 4
+Ngày trước bà con cấy lúa lộn xộn. Ông chỉ cách căng dây, cấy thẳng hàng, để cây nào cũng có nắng, có gió, lại dễ đẩy cào làm cỏ.
+man> Cấy thế này, ruộng đẹp như vở ô li ấy!
+? Vì sao nên cấy lúa thẳng hàng? | Cây nào cũng có nắng, dễ làm cỏ | Cho giống đường tàu | Để chuột chạy | Để đỡ tốn nước | Bà con vừa cấy vừa căng dây cho thật thẳng.
+
+== san vang
+@ thoc 0 0.2 cuoi om; cua 0.95 0 cuoi; man -0.95 0 cuoi
++ dua -1.6 0.4; dua 1.8 0.3; dua 1.5 0.8 0 0.7; rom -1.9 -0.8
+Không chỉ có lúa. Ông còn lai tạo rau, khoai, cà chua và cả thứ quả làm lũ trẻ mê tít: dưa hấu không hạt!
+thoc> Ơ, cắn cả miếng to mà không phải nhả hạt nào!
+? Quả gì ông tạo ra làm trẻ con thích mê? | Dưa hấu không hạt | Mít không gai | Dừa không nước | Chuối không vỏ | Dân gian gọi luôn là dưa ông Của.
+
+== dong vang
+@ lao 0 0 cuoi; cua 0.95 0 cuoi; man -0.95 0 cuoi reo
++ rom -1.9 -0.8; bao-gao 1.8 0; lua 1.9 -1
+* dan 5 0 -1.8 4.2
+Giống lúa ngắn ngày của ông chín sớm, bà con gặt xong còn kịp làm thêm vụ nữa. Thời chiến gian khó, thêm một vụ là thêm bao nồi cơm.
+lao> Năm nay thóc đầy bồ, còn gửi được ra tiền tuyến!
+? Lúa ngắn ngày có ích gì? | Kịp trồng thêm một vụ nữa | Lúa có màu tím | Không cần tưới | Cây cao như tre | Hạt gạo hậu phương nuôi người ra trận.
+
+== hoinghi
+@ cua 0 0 vui; man 0.95 0 cuoi reo
++ huy-chuong -1.6 0.4; co-sao 1.9 -0.8; hoa-sen -1.9 0
+* dan-pho 4 0 -1.8 3.8
+Năm 1967, ông được phong Anh hùng Lao động. Nhận hoa xong, ông lại xin phép về sớm. Ngoài ruộng thí nghiệm, lúa đang tới kì trổ bông.
+cua> Lúa nó không đợi mình họp xong đâu!
+? Vì sao ông xin về sớm? | Vì lúa đang trổ bông | Vì đói bụng | Vì buồn ngủ | Vì trời tối | Yêu việc nào thì lo cho việc ấy từng chút một.
+
+== dong hoa
+@ thoc 0 0.2 vui chi; man 0.95 0 vui
++ khay-lua -1.6 0.3; may-cay 1.9 -1.1 -30 0.9; bia -1.9 -0.8
+* hoc-tro 4 0 -1.8 3.8
+Ngày nay, giải thưởng mang tên Lương Định Của được trao cho những nhà nông trẻ giỏi. Bát cơm bé ăn hôm nay có công của người đã đếm từng hạt lúa.
+thoc> Em ăn hết bát, không để rơi hạt nào nhé!
+? Giải thưởng Lương Định Của dành cho ai? | Nhà nông trẻ giỏi | Người đá bóng | Ca sĩ | Người lái tàu | Ông được truy tặng Giải thưởng Hồ Chí Minh năm 1996.

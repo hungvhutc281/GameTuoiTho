@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Địa đạo Vịnh Mốc | https://vi.wikipedia.org/wiki/%C4%90%E1%BB%8Ba_%C4%91%E1%BA%A1o_V%E1%BB%8Bnh_M%E1%BB%91c
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Gia đình bé Mốc là nhân vật kể chuyện. Địa đạo Vịnh Mốc, ba tầng hầm, mười ba cửa và mười bảy em bé chào đời dưới lòng đất là có thật.
+nhac: dlxhrrvkbt
+tieng: 0 songbien; 1 no; 2 dap; 3 go2; 4 cho; 5 chuong72; 6 cuoi; 7 songbien; 8 troi; 9 songbien
+vai ba = Ba của Mốc | tre ao:#5a4a3a quan:#26222a toc:ngan
+vai me = Mẹ của Mốc | nu tre ao:#7a5a48 quan:#26222a
+vai on = Ông nội | gia ao:#4a3a2a quan:#33302f khan:#26222a mu:khan rau
+vai si = Cô y sĩ | nu ao:#e8ecec quan:#33475c mu:luc mau:#ffffff
+vai moc = Bé Mốc | be ao:#e0803a quan:#33475c
+
+== bien som
+@ ba 0 0 vui; me 0.95 0 vui; on -0.95 0 vui
++ thuyen-nho -1.8 -1.3 60; gio-ca 1.7 0.4
+Vịnh Mốc là làng chài nhỏ của Vĩnh Linh, Quảng Trị, sát bên bờ Bắc sông Bến Hải. Sáng ra khơi, chiều phơi lưới, cuộc sống êm đềm.
+on> Biển hôm nay lặng, đi sớm về sớm nghe con!
+? Người Vịnh Mốc sống bằng nghề gì? | Đánh cá | Làm vàng | Trồng nho | Lái tàu hỏa | Làng nằm sát bên vĩ tuyến 17.
+
+== lang am
+@ on 0 0 lo; me 0.95 0 lo om; ba -0.95 0 quyet
++ khoi -1.9 -1.4; khoi 1.9 -1.6; b52-bay 0 -2.8 90 0.5
+Rồi bom đạn trút xuống, ngoài biển bắn vào, trên trời thả xuống. Nhà cháy, vườn cháy. Cả làng không còn chỗ nào yên.
+me> Mình ở đâu bây giờ, khi em bé sắp chào đời?
+? Vì sao làng Vịnh Mốc không còn yên ổn? | Vì bom đạn | Vì động đất | Vì cọp về | Vì nắng to | Vĩnh Linh là nơi hứng chịu bom đạn dữ dội nhất.
+
+== doi dem
+@ on 0 0 quyet chi; ba 0.95 0 quyet keo
++ cuoc-xeng -1.6 0.2; den-pin 1.7 0.4
+* dan-cong 4 0 -1.8 3.6
+Dân làng cùng bộ đội quyết định: đào cả làng xuống lòng đất! Không máy móc, chỉ có cuốc chim, xẻng ngắn và những đôi bàn tay chai sần.
+on> Đào ngày không đủ thì đào cả đêm!
+? Dân làng đưa cả làng đi đâu? | Xuống lòng đất | Lên cung trăng | Sang nước khác | Ra đảo hoang | Đất đào lên được đổ xuống biển, sóng cuốn đi hết.
+
+== diadao
+@ ba 0 0 vui chi; on 0.95 0 cuoi
++ den-dau -1.6 0.4; bao-gao 1.8 0
+* dan 3 0 -1.8 2.8
+Địa đạo có ba tầng như ba tầng nhà. Trục chính dài hơn hai nghìn mét, mười ba cửa, cửa thì lên đồi, cửa thì nhìn thẳng ra biển.
+ba> Cửa ra biển này đón gió vào, thở mát rượi!
+? Địa đạo Vịnh Mốc có mấy tầng? | Ba tầng | Một tầng | Mười tầng | Hai mươi tầng | Tầng sâu nhất hơn hai mươi mét.
+
+== diadao dem
+@ me 0 0 vui om; si 0.95 0 cuoi; ba -0.95 0 cuoi reo
++ den-dau -1.7 0.4; tui-thuoc 1.7 0.4
+Một đêm bom rung trên đầu, dưới hầm vang lên tiếng khóc oe oe. Em bé chào đời! Cả đường hầm vỗ tay thật khẽ để em khỏi giật mình.
+si> Con trai! Khỏe như con cá mú!
+? Em bé Mốc chào đời ở đâu? | Dưới địa đạo | Trên thuyền | Trong rừng | Trên máy bay | Có mười bảy em bé ra đời trong địa đạo Vịnh Mốc.
+
+== diadao
+@ on 0 0 cuoi; me 0.95 0 vui om; ba -0.95 0 cuoi
++ den-dau 1.7 0.4; chum -1.8 0
+* dan 3 0 -1.8 2.8
+Mỗi nhà được một ngách nhỏ, trải vừa tấm chiếu. Có giếng nước, có bếp, có phòng họp cho mấy chục người ngồi xem phim, nghe hát.
+on> Đặt tên cháu là Mốc, để nhớ làng mình!
+? Trong địa đạo mỗi gia đình ở thế nào? | Trong một ngách nhỏ | Trong lâu đài | Trên cây | Trong lều | Lúc đông nhất có khoảng một nghìn hai trăm người.
+
+== diadao
+@ moc 0 0.2 cuoi reo; me 0.95 0 cuoi
++ den-pin -1.6 0.4; bong -1.3 0.7; sach 1.7 0.4
+* hoc-tro 3 0 -1.8 2.8
+Bé Mốc tập đi trong đường hầm. Em quen ánh đèn dầu trước khi quen ánh mặt trời. Lần đầu ra cửa biển, em nheo mắt, cười toe.
+moc> Mẹ ơi, đèn ở ngoài kia to quá!
+? "Cái đèn to" bé Mốc nhìn thấy là gì? | Mặt Trời | Bóng điện | Đèn pin | Ngôi sao | Em lớn lên mà ít khi được ra nắng.
+
+== bien dem
+@ ba 0 0 quyet; on 0.95 0 quyet
++ thuyen-nho -1.8 -1.2 60; bao-gao 1.7 0.2; hom-dan 1.8 0.6
+* dan 3 0 -1.8 3
+Đêm xuống, từ cửa hầm, thuyền lại lặng lẽ ra khơi, chở gạo, chở đạn cho đảo Cồn Cỏ. Có người đi rồi không về nữa.
+ba> Đảo đang chờ mình. Chèo thôi, bà con!
+? Từ Vịnh Mốc, thuyền chở hàng cho đảo nào? | Cồn Cỏ | Phú Quốc | Cát Bà | Côn Đảo | Cồn Cỏ là hòn đảo nhỏ kiên cường giữa biển Quảng Trị.
+
+== bien vang
+@ moc 0 0.2 cuoi reo; me 0.95 0 khoc; on -0.95 0 cuoi
++ co-sao -1.9 -0.8; dieu-bay 1.4 -1.8
+* dan-co 5 0 -1.8 4.2
+Rồi bom ngừng rơi. Cả làng bước lên mặt đất, ngồi giữa nắng mà khóc mà cười. Suốt những năm ấy, không ai ở trong địa đạo bị bom làm hại.
+on> Ông cháu mình thắng rồi, thắng bằng cái cuốc!
+? Địa đạo đã giúp dân làng điều gì? | Che chở an toàn qua bom đạn | Tìm ra vàng | Bắt được cá voi | Trồng được lúa | Đó là kì tích của những người dân chài bình thường.
+
+== bien hoa
+@ moc 0 0.2 vui chi
++ bia -1.8 -0.7; tre 1.9 -1.2; hoa-sen -1.4 0.3
+* hoc-tro 5 0 -1.8 4.2
+Những em bé địa đạo năm ấy nay đã lên ông, lên bà. Du khách khắp thế giới tới Vịnh Mốc, cúi đầu đi qua căn phòng nhỏ nơi các em chào đời.
+moc> Nhà em ở dưới lòng đất, mà lòng em ở ngoài biển!
+? Có bao nhiêu em bé sinh ra trong địa đạo Vịnh Mốc? | Mười bảy em | Một em | Hai em | Một nghìn em | Sự sống vẫn nảy mầm giữa những năm bom đạn.

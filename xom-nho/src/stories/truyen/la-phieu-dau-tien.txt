@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 13: Việt Nam trong năm đầu sau Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-9-kn/bai-13-viet-nam-trong-nam-dau-sau-cach-mang-thang-tam.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-9-kn/bai-8-cach-mang-thang-tam-nam-1945.jsp
+luu: Cái Bống, bà Vại và cô Lụa là nhân vật kể chuyện. Cuộc Tổng tuyển cử ngày 6 tháng 1 năm 1946, việc cử tri nhiều nơi bỏ phiếu dưới bom đạn là có thật.
+nhac: koVVoVnVVV
+tieng: 0 ga; 1 but; 2 xe; 3 trong; 4 votay; 5 trong; 6 no cheo; 7 reo; 8 votay; 9 trong
+vai bong = Cái Bống | be nu ao:#e0567a quan:#33475c toc:bim
+vai vai = Bà Vại | gia nu dai ao:#5a4a3a vien:#c23a24 mu:khan
+vai lua = Cô Lụa | nu tre dai ao:#f3a9bd vien:#fffdf6 toc:bui
+vai to = Bác tổ trưởng | ao:#e9e2d6 quan:#4a4a52 mu:khan
+vai bay = Chú Bảy Nam Bộ | ao:#3a3532 quan:#2b2522 mu:khan mau:#e9e2d6
+
+== nha som
+@ vai -0.4 0 vui; bong 0.6 0.3 ngac
++ guong 1.7 -0.4; ga -1.7 0.4
+Sáng Chủ nhật, ngày 6 tháng 1 năm 1946. Bà Vại dậy từ gà gáy, vấn khăn nhung, mặc áo dài mới, soi gương mãi. Bống tưởng bà đi ăn cưới.
+bong> Bà ơi, hôm nay cưới ai thế ạ?
+vai> Cưới gì! Hôm nay bà đi bầu cử!
+? Bà Vại mặc đẹp để đi đâu? | Đi bầu cử | Đi ăn cưới | Đi chợ | Đi chùa | Cả đời bà chưa bao giờ được đi bầu cử.
+
+== san
+@ vai -0.4 0 vui chi; bong 0.6 0.3 nghi
++ hom-phieu 1.8 -0.2; co-sao -1.9 -0.8
+Bà kể: ngày trước chỉ vua quan quyết định, dân đen có biết gì. Bây giờ ai đủ mười tám tuổi, trai hay gái, giàu hay nghèo, đều được chọn người làm việc nước.
+bong> Cháu tám tuổi, cháu bầu được chưa bà?
+? Bao nhiêu tuổi thì được đi bầu cử? | Mười tám tuổi | Tám tuổi | Năm mươi tuổi | Năm tuổi | Bống phải đợi mười năm nữa.
+
+== pho
+@ lua -0.4 0 vui dua; bong 0.6 0.3 cuoi; vai 1.4 0 vui
++ xe-dap -1.8 -0.2 40 0.9; co-sao 1.9 -0.8; loa -2 -0.9
+* dan-pho 5 0 -1.8 4.2
+Phố rợp cờ hoa. Trên tường dán danh sách người ứng cử, có kỹ sư, thầy giáo, bác nông dân, nhà sư, có cả các cô phụ nữ. Người xúm lại đọc cho nhau nghe.
+lua> Có mười cô phụ nữ trúng cử Quốc hội khóa đầu đấy bà ạ!
+? Những ai có thể ứng cử? | Đủ mọi nghề, cả nam lẫn nữ | Chỉ vua | Chỉ người giàu | Chỉ người Pháp | Mọi công dân đều bình đẳng.
+
+== dinh
+@ to 0 0 vui dua; vai 0.95 0 vui chap; bong -0.95 0.3 ngac
++ hom-phieu -0.2 0.7; co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan 5 0 -1.8 4.2
+Phòng bỏ phiếu đặt ở đình làng, có trống, có cờ, có hương thơm. Người đến bầu xếp hàng, nói khẽ như vào nơi thiêng liêng.
+to> Mời cụ. Lá phiếu này là quyền của cụ đấy ạ!
+? Phòng bỏ phiếu của làng đặt ở đâu? | Đình làng | Ngoài đồng | Trên thuyền | Dưới hầm | Đình làng là nơi trang trọng nhất của làng.
+
+== dinh
+@ vai 0 0 vui viet; lua 0.95 0 vui; bong -0.95 0.3 vui
++ hom-phieu -1.6 -0.1; co-sao 1.9 -0.8
+Bà Vại mới học xong lớp Bình dân học vụ. Có người bảo để viết hộ, bà xua tay. Bà nắn nót từng chữ, trán lấm tấm mồ hôi.
+vai> Chữ xấu cũng là chữ của tôi. Tôi tự viết!
+? Vì sao bà không nhờ viết hộ? | Bà muốn tự tay viết lá phiếu của mình | Bà giận | Bà hết mực | Bà vội | Mỗi lá phiếu là ý kiến của chính mình.
+
+== dinh vang
+@ vai 0 0 cuoi dua; bong 0.9 0.3 cuoi reo; to -0.95 0 cuoi
++ hom-phieu 0.4 0.6; trong -1.9 -0.7
+* dan 6 0 -1.8 4.4
+Lá phiếu rơi vào hòm, nghe khẽ một tiếng xoẹt. Bà đứng ngẩn ra, tay vẫn để trên nắp hòm, rồi cười móm mém.
+vai> Bảy mươi tuổi, hôm nay bà mới được làm chủ đất nước!
+? Bỏ phiếu xong, bà Vại cảm thấy thế nào? | Vui vì được làm chủ đất nước | Buồn | Mệt | Đói | Đó là lần đầu tiên người dân được chọn người thay mặt mình.
+
+== song am
+@ bay 0 0 quyet cheo
++ thuyen-nho -1.7 -1.2; cay-dua 1.7 -1.1; hom-phieu 1.2 0.3; khoi -2 -1.3
+Ở Nam Bộ, giặc Pháp ném bom, bắn phá các điểm bầu cử. Chú Bảy ôm hòm phiếu chèo xuồng qua từng con rạch. Nhiều người đã ngã xuống để giữ lá phiếu.
+bay> Bom rơi thì rơi, phiếu này phải tới tay bà con!
+? Ở Nam Bộ, hòm phiếu được chở bằng gì? | Xuồng nhỏ | Máy bay | Tàu hỏa | Xe buýt | Có người đã hi sinh để bảo vệ hòm phiếu.
+
+== quangtruong
+@ lua 0 0 cuoi vay; bong 0.9 0.3 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+Cả nước có khoảng chín phần mười cử tri đi bầu. Quốc hội đầu tiên có 333 đại biểu đủ ba miền Bắc, Trung, Nam. Bác Hồ là người được nhiều phiếu nhất ở Hà Nội.
+lua> Quốc hội của mình, do chính tay mình bầu ra!
+? Quốc hội đầu tiên có bao nhiêu đại biểu? | 333 | 3 | 33.000 | 10 | Tính cả những nơi bầu cử giữa lửa đạn.
+
+== nhahat
+@ to 0 0 vui; lua 0.95 0 vui; vai -0.95 0 vui
++ co-sao -1.9 -0.8; sach 1.8 0
+* dan-pho 5 0 -1.8 4.4
+Tháng 11 năm 1946, tại Nhà hát Lớn Hà Nội, Quốc hội thông qua bản Hiến pháp đầu tiên: tất cả quyền bính trong nước là của toàn thể nhân dân Việt Nam.
+to> Đàn bà ngang quyền đàn ông! Hiến pháp ghi rõ thế đó cụ!
+? Hiến pháp đầu tiên của nước ta ra đời năm nào? | 1946 | 1010 | 1858 | 2020 | Hiến pháp là bộ luật quan trọng nhất của đất nước.
+
+== lop
+@ bong 0 0.2 vui gio
++ hom-phieu -1.7 0; co-sao 1.9 -0.8; bang -2 -1 20 0.9
+* hoc-tro 5 0 -1.5 4
+Khi lớp em bầu lớp trưởng, em hãy suy nghĩ kỹ và tự mình chọn nhé. Một lá phiếu nhỏ, nhưng là cả niềm tin của mình.
+bong> Em chọn bạn nào biết nghĩ cho cả lớp!
+? Khi bầu lớp trưởng, em nên làm gì? | Suy nghĩ và tự chọn người xứng đáng | Chọn bừa | Bỏ phiếu trắng cho nhanh | Nhờ bạn chọn hộ | Tập làm chủ từ những việc nhỏ.

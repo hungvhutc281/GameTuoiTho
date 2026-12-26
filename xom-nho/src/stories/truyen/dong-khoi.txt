@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 16: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965 | https://vietjack.com/lich-su-9-kn/bai-16-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+nguon: Wikipedia tiếng Việt: Phong trào Đồng khởi | https://vi.wikipedia.org/wiki/Phong_tr%C3%A0o_%C4%90%E1%BB%93ng_kh%E1%BB%9Fi
+nguon: Wikipedia tiếng Việt: Nguyễn Thị Định | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Th%E1%BB%8B_%C4%90%E1%BB%8Bnh
+luu: Chị Lài và bé Nụ là nhân vật kể chuyện. Bà Nguyễn Thị Định (cô Ba Định), ba xã Định Thủy, Phước Hiệp, Bình Khánh và đội quân tóc dài là có thật; lời nói được viết lại cho bé dễ hiểu.
+nhac: blxhkCVkVt
+hat: MOoxI9EVYzo | Dáng đứng Bến Tre | NSND Thu Hiền
+tieng: 0 cheo; 1 cho; 2 cheo; 3 cat; 4 mo; 5 trong; 6 votay; 7 cheo; 8 trong; 9 songbien
+vai dinh = Cô Ba Định | nu ao:#26222a quan:#26222a khan:#3a3a40 mu:van
+vai lai = Chị Lài | nu tre ao:#5a3a6a quan:#26222a
+vai nu = Bé Nụ | be nu ao:#e08a3a quan:#26222a toc:bim
+vai tu = Bác Tư thợ mộc | gia ao:#4a3a2a quan:#33302f rau
+vai linh = Cai đồn | ao:#8a8a5a quan:#6a6a48 mu:coi
+
+== song som
+@ lai 0 0 vui; nu 0.9 0.3 cuoi vay
++ cay-dua -1.8 -0.8 0 1; cay-dua 1.9 -1.1 0 0.9
+Bến Tre là xứ dừa. Rạch nhỏ luồn dưới bóng lá, nhà ai cũng có chiếc xuồng buộc trước hiên. Bé Nụ biết bơi xuồng trước khi biết chữ.
+nu> Dừa quê mình nhiều hơn sao trên trời, chị Lài hả?
+? Bến Tre nổi tiếng vì trồng nhiều cây gì? | Cây dừa | Cây thông | Cây đào | Cây chè | Người ta vẫn gọi Bến Tre là xứ dừa.
+
+== lang am
+@ lai 0 0 lo; nu 0.9 0.3 lo om; linh -1.2 -0.1 quyet chi
++ khoi 1.9 -1.4; khoi -1.9 -1.6
+* linh-tay 3 0 -1.9 3.6
+Mấy năm rồi, chính quyền Sài Gòn lập đồn bót khắp nơi, bắt bớ người kháng chiến cũ. Dân làng bị lấy đất, bị dồn đi, nhà nhà nơm nớp lo.
+linh> Ai che giấu cán bộ là bị bắt hết, nghe chưa?
+? Vì sao dân làng khổ sở, lo lắng? | Vì bị bắt bớ, lấy mất đất | Vì trời quá đẹp | Vì hết dừa | Vì đông khách | Không thể sống mãi như vậy, bà con phải đứng dậy.
+
+== song dem
+@ dinh 0 0 quyet; lai -0.95 0 nghi
++ cay-dua 1.8 -0.9; den-dau 0.5 0.8; thuyen-nho -1.9 -0.4 70 0.8
+Đầu tháng 1 năm 1960, một chuyến xuồng đi trong đêm chở cô Ba Định về họp kín. Cô mặc áo bà ba đen, nói nhỏ nhẹ mà ai nghe cũng thấy vững lòng.
+dinh> Cả tỉnh cùng đứng dậy một lúc, giặc sẽ không biết đỡ vào đâu!
+? Cô Ba Định tên thật là gì? | Nguyễn Thị Định | Võ Thị Sáu | Bà Trưng Trắc | Bà Triệu | Cô Ba Định quê ở Giồng Trôm, Bến Tre.
+
+== san
+@ tu 0 0 vui; nu 0.9 0.3 ngac chi; lai -0.95 0 cuoi
++ dong-go -1.8 -0.5; cay-dua 1.9 -1; tre 1.9 -1.6
+Không có súng thì làm sao? Bác Tư lấy bập dừa, đẽo gọt thành khẩu súng, bôi than đen bóng. Đứng xa trông y như súng thật!
+nu> Bác ơi, súng này bắn ra nước dừa hả bác?
+? Bác Tư làm súng giả bằng gì? | Bập dừa | Đất sét | Giấy | Củ khoai | Mẹo này làm lính trong đồn tưởng quân ta đông lắm.
+
+== lang dem
+@ dinh 0 0 quyet chi; lai 0.95 0 quyet; tu -0.95 0 quyet
++ bo-cui 1.8 0.2; trong -1.8 -0.6
+* ba-ba 6 0 -1.8 4.4
+Rạng sáng 17 tháng 1 năm 1960, ba xã Định Thủy, Phước Hiệp, Bình Khánh cùng nổi dậy. Mõ tre nhà này gõ, mõ nhà kia đáp, vang khắp các ngả rạch.
+dinh> Giờ đã tới! Bà con ơi, đứng dậy giành lại quê mình!
+? Cuộc nổi dậy bắt đầu ngày nào? | 17 tháng 1 năm 1960 | 2 tháng 9 năm 1945 | 7 tháng 5 năm 1954 | 30 tháng 4 năm 1975 | Ba xã đầu tiên đều thuộc huyện Mỏ Cày.
+
+== thanh dem
+@ linh 0 0 lo; lai 1.2 0.3 quyet chi
++ trong 1.9 -0.8; cay-dua -1.9 -1
+* ba-ba 6 0.3 -1.8 4.4
+Trống mõ dồn dập, đuốc sáng rực bốn phía, bóng súng lô nhô sau rặng dừa. Lính trong đồn hoảng quá, đứa bỏ chạy, đứa vứt súng ra ngoài.
+linh> Quân ở đâu mà đông dữ vậy trời? Mở cửa, chạy thôi!
+? Vì sao lính trong đồn hoảng sợ? | Vì tưởng quân ta rất đông | Vì thấy ma | Vì trời mưa | Vì mất điện | Lòng dân đồng lòng còn mạnh hơn súng thật.
+
+== lang sang
+@ dinh 0 0 cuoi; tu 0.95 0 cuoi reo; nu -0.9 0.3 cuoi reo
++ co-sao -1.9 -0.8; cay-dua 1.9 -1.1
+* ba-ba 6 0 -1.8 4.2
+Sáng ra, ba xã đã về tay bà con. Ruộng đất được chia lại cho người cày. Chỉ một tuần, gần năm mươi xã trong tỉnh nối nhau nổi dậy.
+tu> Khẩu súng bập dừa của tui lập công lớn nghen!
+? Sau khi nổi dậy, ruộng đất về tay ai? | Người nông dân | Ông vua | Quân Pháp | Nhà buôn | Có đất để cày là niềm mong bao đời của bà con.
+
+== ben
+@ lai 0 0 quyet; dinh 0.95 0 quyet; nu -0.9 0.3 quyet
++ thuyen-nho -1.9 -0.9 60; cay-dua 1.9 -1; bang-ca 1.7 0.4 0 0.8
+* ba-ba 7 0 -1.8 4.6
+Giặc kéo quân tới trả thù. Các má, các chị không cầm súng. Hàng nghìn người chèo xuồng kéo lên quận, đòi rút quân, đòi thôi bắn vào làng.
+lai> Trả lại bình yên cho xóm tôi! Rút quân về đi!
+? Các má, các chị đấu tranh bằng cách nào? | Kéo lên quận đòi rút quân | Đi du lịch | Trốn lên núi | Bán hàng | Từ đó có tên gọi "đội quân tóc dài".
+
+== rung vang
+@ dinh 0 0 quyet; lai 0.95 0 vui reo
++ co-theu -1.9 -0.8; trong 1.9 -0.6
+* giai-phong 6 0 -1.8 4.4
+Lửa Đồng khởi lan khắp miền Nam. Ngày 20 tháng 12 năm 1960, Mặt trận Dân tộc Giải phóng miền Nam ra đời, tập hợp mọi người cùng đứng lên.
+dinh> Một đốm lửa nhỏ, cả cánh đồng đã sáng rồi!
+? Tổ chức nào ra đời cuối năm 1960? | Mặt trận Dân tộc Giải phóng miền Nam | Hội Đông Du | Đội cờ đỏ | Quân Tây Sơn | Từ đây cách mạng miền Nam bước sang thời kì tiến công.
+
+== song hoa
+@ nu 0 0.2 vui chi
++ bia -1.8 -0.7; cay-dua 1.9 -1; hoa-sen 1.5 0.4
+* hoc-tro 5 0 -1.8 4.2
+Cô Ba Định sau này là nữ tướng đầu tiên của Quân đội nhân dân Việt Nam. Còn khẩu súng bập dừa thì nằm trong tủ kính, kể mãi chuyện đêm trống mõ.
+nu> Nước mình có vị tướng mặc áo bà ba đó các bạn!
+? Bà Nguyễn Thị Định là ai? | Nữ tướng đầu tiên của Quân đội ta | Nữ hoàng Anh | Cô giáo dạy múa | Người làm bánh | Bà dịu dàng mà đánh giặc rất giỏi.

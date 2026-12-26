@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 13: Việt Nam trong năm đầu sau Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-9-kn/bai-13-viet-nam-trong-nam-dau-sau-cach-mang-thang-tam.jsp
+nguon: Wikipedia tiếng Việt: Bình dân học vụ | https://vi.wikipedia.org/wiki/B%C3%ACnh_d%C3%A2n_h%E1%BB%8Dc_v%E1%BB%A5
+luu: Cu Tí, bà Tí và cô giáo Mơ là nhân vật kể chuyện. Phong trào Bình dân học vụ, cổng mù và vần thơ học chữ "o tròn như quả trứng gà" là có thật.
+nhac: dkhkbohkov
+tieng: 0 sao60; 1 trong; 2 but; 3 ga; 4 cuoi; 5 trau; 6 cheo; 7 but; 8 votay; 9 chuong72
+vai ti = Cu Tí | be ao:#e8a530 quan:#4a3a2f toc:chom
+vai ba = Bà Tí | gia nu ao:#6a4a3a quan:#33291f mu:khan
+vai mo = Cô giáo Mơ | nu tre ao:#5aa5d6 quan:#26222a toc:bui
+vai can = Bác tuần đình | ao:#6b4f35 quan:#33291f mu:khan
+vai bo = Bố Tí | ao:#5a4a3a quan:#33291f mu:non
+
+== lang chieu
+@ ba -0.4 0 buon; ti 0.6 0.3 nghi
++ to-roi 1.6 0.2; gieng -1.9 -0.8
+Bà Tí nhận được lá thư của chú Út đi bộ đội mà không đọc được. Cả xóm cũng không ai đọc được. Bà áp lá thư vào ngực, đoán xem con viết gì.
+ba> Chắc nó bảo nó khỏe. Bà đoán vậy.
+? Vì sao bà Tí không đọc được thư? | Bà không biết chữ | Trời tối | Thư bị ướt | Bà ngủ quên | Năm 1945, cứ một trăm người Việt thì khoảng chín mươi lăm người mù chữ.
+
+== dinh
+@ mo 0 0 vui dua; ti -0.95 0.3 ngac; ba 1 0 nghi
++ bang -1.9 -0.9 20 0.9; co-sao 1.9 -0.8
+* dan 6 0 -1.8 4.4
+Ngày 8 tháng 9 năm 1945, chính phủ mới mở phong trào Bình dân học vụ. Ai biết chữ thì dạy người chưa biết. Cô Mơ mới mười tám tuổi đã thành cô giáo làng.
+mo> Bác Hồ nói: một dân tộc dốt là một dân tộc yếu. Mình đi học thôi bà con!
+? Phong trào dạy chữ cho toàn dân tên là gì? | Bình dân học vụ | Đông Du | Cần Vương | Đồng khởi | Người biết chữ dạy người chưa biết chữ.
+
+== san dem
+@ mo -0.5 0 vui chi; ba 0.5 0 nghi viet; ti 1.3 0.3 vui viet
++ den-dau 0 0.9; bang -1.9 -0.9 20 0.9
+* dan 5 0 -1.8 4
+Đêm nào sân nhà Tí cũng sáng đèn. Bàn là cái chõng tre, bảng là cánh cửa quét than, phấn là cục gạch non. Bà ngồi cạnh cháu, tay cầm bút run như cầm kim.
+ti> Bà ơi, bà viết chữ o méo rồi kìa!
+? Lớp học lấy gì làm bảng? | Cánh cửa quét than | Ti vi | Tấm kính | Mái nhà | Thiếu thốn mà ai cũng ham học.
+
+== san
+@ mo -0.4 0 vui chi; ti 0.6 0.2 cuoi; ba 1.4 0 cuoi
++ ga -1.7 0.3; bang 1.9 -0.9 -20 0.9
+Cô Mơ dạy bằng thơ cho dễ nhớ. Cả lớp đọc theo, con gà mái ngoài sân cũng nghiêng đầu nghe.
+mo> O tròn như quả trứng gà!
+ti> Ô thì đội mũ, ơ thì mang râu!
+? Trong bài thơ, chữ "ô" thì thế nào? | Đội mũ | Đi giày | Cầm ô | Có đuôi | Cả nước đều học bằng những vần thơ vui như thế.
+
+== lang som
+@ can 0 0 vui che; ba 0.95 0 lo; ti -0.95 0.3 cuoi
++ cong -1.9 -1.2 0 0.8; bang 1.9 -0.8 -20 0.9
+* dan 4 0 -1.8 3.8
+Cổng chợ hôm nay chia hai lối. Cổng chào có hoa dành cho người đọc được chữ trên bảng. Ai không đọc được thì phải chui cổng mù thấp lè tè bên cạnh.
+can> Bà đọc giúp tôi chữ này là chữ gì nào?
+? Người chưa đọc được chữ phải đi lối nào? | Cổng mù | Cổng chào | Cổng thành | Cổng trời | Trò vui ấy khiến ai cũng cố học thật nhanh.
+
+== dong
+@ bo -0.4 0 vui viet; ti 0.6 0.3 cuoi chi
++ trau -1.9 -0.8 40 0.9; rom 1.9 -0.9
+Bố Tí cày ruộng cũng học. Bố viết chữ lên mai cua, lên lưng trâu bằng cục vôi, cày một đường đọc một chữ. Đi hết thửa ruộng là thuộc cả vần.
+ti> Trâu nhà mình cũng biết chữ rồi bố ạ!
+? Bố Tí viết chữ lên đâu để học? | Lưng trâu | Đám mây | Dòng sông | Cánh diều | Học mọi lúc, mọi nơi.
+
+== song
+@ mo 0 0 vui cheo; ti 0.9 0.3 vui
++ thuyen-nho -1.7 -1.2; den-dau 0.5 0.9
+Làng chài ở xa không tới lớp được, cô Mơ chèo thuyền đến từng nhà. Có hôm mưa to, cô ủ quyển vở trong áo tơi, người ướt sũng mà vở vẫn khô.
+mo> Người ướt thì phơi được, chữ ướt là mất đó Tí!
+? Trời mưa, cô Mơ giữ khô vật gì? | Quyển vở | Cái nón | Đôi dép | Con thuyền | Cô quý từng trang giấy vì giấy khi ấy rất hiếm.
+
+== nha dem
+@ ba 0 0.1 khoc viet; ti 0.9 0.2 cuoi
++ den-dau 0.2 0.9; to-roi -1.6 0.2
+Ba tháng sau, bà đem lá thư cũ ra, dò từng chữ: con khỏe, u đừng lo. Bà đọc đi đọc lại, nước mắt nhòe cả giấy.
+ba> Nó bảo nó khỏe thật này! Bà đọc được rồi, bà đọc được rồi!
+? Ba tháng sau, bà Tí làm được điều gì? | Tự đọc lá thư của con | Lái thuyền | Dệt vải | Nấu cỗ | Biết chữ là mở được một cánh cửa.
+
+== dinh vang
+@ mo -0.4 0 vui; ti 0.6 0.3 cuoi reo; ba 1.4 0 cuoi
++ co-sao -1.9 -0.8; bang 1.9 -0.9 -20 0.9
+* dan-reo 6 0 -1.8 4.2
+Chỉ sau một năm, cả nước có hơn bảy mươi lăm nghìn lớp học, hai triệu rưỡi người thoát nạn mù chữ. Hơn chín mươi nghìn thầy cô giáo không nhận một đồng lương.
+mo> Hai triệu rưỡi người biết đọc! Giặc dốt thua rồi!
+? Sau một năm, bao nhiêu người biết đọc biết viết? | Hai triệu rưỡi người | Hai người | Hai mươi người | Hai trăm người | Đó là một chiến thắng không cần súng đạn.
+
+== lop
+@ ti 0 0.2 vui dua
++ bang -1.9 -0.9 20 0.9; sach 1.8 -0.3; co-sao 2.1 -0.9
+* hoc-tro 5 0 -1.5 4
+Bây giờ nhà nào cũng có sách. Em có đọc sách cho ông bà nghe không? Hay em thử dạy ông bà dùng điện thoại xem, đó cũng là Bình dân học vụ thời nay!
+ti> Người biết dạy người chưa biết, vui lắm các bạn ạ!
+? "Bình dân học vụ" thời nay, em có thể làm gì? | Dạy ông bà dùng điện thoại | Giấu điện thoại | Xé sách | Chê ông bà | Ai cũng có điều để dạy và để học.

@@ -1,0 +1,87 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-9-kn/bai-8-cach-mang-thang-tam-nam-1945.jsp
+nguon: Wikipedia tiếng Việt: Nạn đói năm Ất Dậu, 1944–1945 | https://vi.wikipedia.org/wiki/N%E1%BA%A1n_%C4%91%C3%B3i_n%C4%83m_%E1%BA%A4t_D%E1%BA%ADu,_1944%E2%80%931945
+luu: Bé Thóc, mẹ và anh Lực là nhân vật kể chuyện. Nạn đói năm Ất Dậu và phong trào phá kho thóc của Nhật là có thật.
+nhac: bkbbnCCVdV
+tieng: 0 dut; 1 buoc; 2 sam; 3 xe; 4 lua; 5 trong; 6 reo; 7 reo; 8 mo; 9 trong
+vai thoc = Bé Thóc | be nu ao:#8a6a4a quan:#4a3a34 toc:bim
+vai me = Mẹ Thóc | nu ao:#6a4a3a quan:#33291f mu:khan
+vai luc = Anh Lực | tre ao:#6b4f35 quan:#33302f mu:khan
+vai linh = Lính Nhật | ao:#a89a5a quan:#a89a5a mu:beo mau:#a89a5a
+vai ba = Bà cụ hàng xóm | gia nu ao:#5a4a3a quan:#33291f mu:khan
+
+== dong chieu
+@ me -0.4 0 buon; thoc 0.6 0.3 ngac; linh 1.6 -0.4 gian chi
++ cuoc-xeng -1.8 -0.3
+Cuối năm 1944, lính Nhật bắt dân miền Bắc nhổ lúa, nhổ ngô để trồng cây đay lấy sợi. Thóc trong nhà thì chúng vét mang đi hết.
+thoc> Mẹ ơi, sao lại nhổ lúa đang xanh hả mẹ?
+? Quân Nhật bắt dân nhổ lúa để trồng gì? | Cây đay | Cây kẹo | Hoa hồng | Cây dừa | Đay là cây lấy sợi, không ăn được.
+
+== lang am
+@ me 0 0 buon om; thoc 0.8 0.3 buon
++ noi -1.7 0
+Rồi mùa đông rét cắt da, lụt lội, vỡ đê. Nhà nào cũng hết gạo. Người ta ăn rau má, củ chuối, ăn cả cám. Bé Thóc gầy như que tăm.
+thoc> Con không đói đâu. Mẹ ăn đi mẹ.
+? Khi hết gạo, người dân phải ăn gì? | Rau má, củ chuối, cám | Bánh ngọt | Phở | Kem | Bé Thóc nói không đói vì thương mẹ.
+
+== duongrung mua
+@ me -0.3 0 buon; thoc 0.5 0.3 buon; ba 1.4 0 buon
++ bao-gao -1.8 0 0 0.6
+* dan 5 0 -1.8 4
+Người đói dắt díu nhau đi về phố, về Hà Nội, mong tìm miếng ăn. Dọc đường, nhiều người mãi mãi không về nữa. Đó là năm Ất Dậu, năm đau thương nhất.
+ba> Các cháu cố lên, qua khúc đê này là tới phố.
+? Nạn đói khủng khiếp ấy xảy ra vào năm nào? | Năm Ất Dậu, 1945 | Năm 2000 | Năm 1802 | Năm 1010 | Người ta ước tính tới khoảng hai triệu người chết đói.
+
+== pho am
+@ thoc 0 0.2 buon; linh 1.4 -0.3 binh
++ xe-tai 1.9 -1.2 -30 0.8; kho-lua -1.9 -1.4 20 0.8
+* dan 4 -0.4 -1.8 3
+Vậy mà kho thóc của Nhật thì đầy ăm ắp, khóa chặt, có lính gác. Thóc của dân mình, dân mình lại không được ăn.
+thoc> Thóc ở trong kia mà mẹ con cháu đói ở ngoài này.
+? Vì sao dân đói mà kho lại đầy thóc? | Quân Nhật vơ vét, cất giữ | Dân không thích ăn | Thóc bị hỏng | Không ai biết | Đó là tội ác của bọn phát xít.
+
+== nha dem
+@ me -0.4 0 vui dua; ba 0.6 0 khoc; thoc 1.3 0.3 vui
++ noi -1.7 0; den-dau 0.2 0.9
+Tối ấy mẹ xin được một bát cháo loãng. Bà cụ hàng xóm nằm co ro ở góc hiên. Mẹ nhìn Thóc, Thóc gật đầu. Bát cháo sẻ làm ba.
+me> Bà húp miếng cho ấm. Mẹ con cháu ăn thế này là no rồi.
+? Mẹ con bé Thóc làm gì với bát cháo? | Sẻ cho bà cụ | Ăn hết | Bán đi | Đổ đi | Lá lành đùm lá rách, lá rách đùm lá nát.
+
+== dinh am
+@ luc 0 0 quyet gio; me 0.95 0 quyet; thoc -1 0.3 ngac
++ trong 1.9 -0.7; co-sao -1.9 -0.8
+* dan 7 0 -1.8 4.6
+Anh Lực là người của Việt Minh. Anh về làng, đánh trống gọi bà con: thóc ấy do mồ hôi mình làm ra, không ngồi chờ chết đói nữa!
+luc> Phá kho thóc, giải quyết nạn đói!
+? Khẩu hiệu của Việt Minh lúc ấy là gì? | Phá kho thóc, giải quyết nạn đói | Đi ngủ sớm | Trồng thêm đay | Chờ mưa | Khẩu hiệu ấy đúng với mong mỏi của hàng triệu người.
+
+== san
+@ luc 0 0 quyet danh; me -0.95 0 quyet gio; linh 1.5 -0.4 lo chay
++ kho-lua 1.8 -1.6 -20 0.9; bao-gao -1.8 0
+* dan-reo 7 -0.3 -1.8 4.2
+Hàng trăm người cầm đòn gánh, thúng mủng kéo tới. Cửa kho bật tung. Mấy tên lính gác thấy đông quá, bỏ súng mà chạy.
+me> Vào đi bà con ơi, thóc của mình đây!
+? Vì sao lính gác phải bỏ chạy? | Dân kéo đến quá đông | Trời tối | Hết giờ | Có hổ | Người dân đoàn kết thì mạnh hơn cả súng.
+
+== lang vang
+@ thoc 0 0.2 cuoi reo; ba 0.95 0 cuoi; luc -0.95 0 vui
++ bao-gao 1.8 0; bao-gao -1.8 0.1; noi 1.4 0.4 0 0.8
+* dan 5 0 -1.8 4
+Thóc được chia đều cho từng nhà, nhà đông con được phần hơn. Khói bếp lại bay lên trên mái rạ. Cả làng thơm mùi cơm mới.
+thoc> Hạt gạo ơi, tớ nhớ cậu lắm!
+? Thóc lấy được đem làm gì? | Chia đều cho dân | Bán đi | Đổ xuống sông | Cất vào kho | Nhờ vậy nhiều gia đình được cứu sống.
+
+== lang som
+@ luc 0 0 quyet; thoc 0.9 0.3 quyet; me -0.95 0 vui
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan 6 0 -1.8 4.2
+Từ phá kho thóc, người dân hiểu rằng: cứ đứng cùng nhau thì làm được mọi việc. Mấy tháng sau, họ lại đứng lên giành chính quyền.
+luc> Hôm nay giành lại thóc. Ngày mai giành lại nước!
+? Sau khi phá kho thóc, người dân hiểu ra điều gì? | Đoàn kết thì làm được mọi việc | Nên ở một mình | Phải đợi người khác | Thóc không ngon | Đó là bước chuẩn bị cho Cách mạng tháng Tám.
+
+== nha vang
+@ thoc -0.3 0.2 vui om; me 0.6 0 vui
++ noi 1.8 -0.2; bao-gao -1.8 0
+Mỗi bữa cơm hôm nay, có bát cơm trắng, ta hãy nhớ tới năm Ất Dậu. Đừng bỏ phí một hạt nào, và nhớ sẻ chia cho người còn thiếu.
+thoc> Con ăn hết sạch bát rồi, không sót hạt nào!
+? Nhớ chuyện năm Ất Dậu, ta nên làm gì? | Quý hạt gạo, biết sẻ chia | Bỏ thừa cơm | Kén ăn | Giấu đồ ăn | Một hạt gạo là bao giọt mồ hôi.

@@ -1,0 +1,89 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-9-kn/bai-8-cach-mang-thang-tam-nam-1945.jsp
+nguon: Wikipedia tiếng Việt: Đội Việt Nam Tuyên truyền Giải phóng quân | https://vi.wikipedia.org/wiki/Vi%E1%BB%87t_Nam_Tuy%C3%AAn_truy%E1%BB%81n_Gi%E1%BA%A3i_ph%C3%B3ng_qu%C3%A2n
+luu: Bé Pảo là nhân vật kể chuyện. Buổi lễ ngày 22 tháng 12 năm 1944, bữa cơm nhạt và hai trận Phai Khắt, Nà Ngần là có thật.
+nhac: hVVVnCCVVV
+hat: 2psm8wY3EbQ | Tiến bước dưới quân kỳ | Đoàn Ca múa Quân đội
+tieng: 0 nuoc; 1 but; 2 votay; 3 trong; 4 lua; 5 buoc; 6 reo; 7 no; 8 buoc; 9 trong
+vai van = Anh Văn | tre ao:#5a6a7a quan:#33302f mu:rom mau:#5a5a62
+vai sam = Đội trưởng Hoàng Sâm | ao:#2f3a5a quan:#26222a mu:khan
+vai bao = Bé Pảo | be ao:#33475c quan:#26222a mu:khan
+vai linh = Chị đội viên | nu tre ao:#2b2a3a quan:#26222a mu:khan
+vai don = Cai đồn | ao:#c9b88a quan:#c9b88a mu:coi mau:#e9e2d6 rau
+
+== rung som
+@ bao 0 0.2 vui; sam 0.95 0 vui
++ cay -1.9 -1; ba-lo 1.7 0.2
+Bé Pảo là liên lạc nhỏ ở vùng Nguyên Bình, Cao Bằng. Mấy hôm nay, em thấy nhiều anh chị lạ mặt lần lượt đi vào khu rừng đại ngàn.
+bao> Chú Sâm ơi, trong rừng có hội gì vui thế ạ?
+? Câu chuyện diễn ra ở tỉnh nào? | Cao Bằng | Bến Tre | Hà Nam | Khánh Hòa | Khu rừng ấy nằm giữa hai tổng Hoàng Hoa Thám và Trần Hưng Đạo.
+
+== hang
+@ van 0 0 quyet viet
++ den-dau 0.4 0.9; to-roi -1.6 0.2
+Bác Hồ gửi cho anh Văn một mẩu giấy nhỏ giấu trong bao thuốc lá. Đó là chỉ thị lập đội quân mới. Bác dặn: người trước, súng sau, có dân là có tất cả.
+van> Đội quân ta nhỏ, nhưng tiền đồ thật vẻ vang!
+? Anh Văn là ai? | Võ Nguyên Giáp | Văn Cao | Trần Phú | Kim Đồng | Bí danh của Đại tướng Võ Nguyên Giáp là Văn.
+
+== rung chieu
+@ van 0 0 quyet gio; sam -0.95 0 quyet; linh 1 0 quyet
++ co-sao -1.9 -0.8; lua 1.8 0.2 0 0.5
+* ba-ba 6 0 -1.8 4.2
+Chiều 22 tháng 12 năm 1944, ba mươi tư đội viên đứng nghiêm dưới lá cờ đỏ sao vàng: người Kinh, Tày, Nùng, Dao, Mông. Trong đội có ba chị nữ.
+van> Từ giờ phút này, chúng ta là đội quân của nhân dân!
+? Đội quân đầu tiên có bao nhiêu người? | 34 người | 3.400 người | 10 người | 1 triệu người | Ngày 22 tháng 12 nay là ngày thành lập Quân đội nhân dân.
+
+== rung chieu
+@ sam 0 0 quyet gio; linh 0.95 0 quyet gio; bao -1 0.3 cuoi
++ co-sao -1.9 -0.8; giao 1.8 -0.4
+* ba-ba 6 0 -1.8 4.2
+Cả đội đọc mười lời thề danh dự. Vũ khí chỉ có ba mươi tư khẩu, hầu hết là súng kíp, súng trường cũ, và đúng một khẩu súng máy.
+sam> Xin thề! Xin thề! Xin thề!
+? Đội đã đọc bao nhiêu lời thề danh dự? | Mười lời thề | Một lời thề | Một trăm lời thề | Không có | Ngày nay các chú bộ đội vẫn đọc mười lời thề ấy.
+
+== rung dem
+@ linh 0 0 vui dua; bao 0.9 0.3 ngac; sam -0.95 0 vui
++ lua 0 0.9 0 0.6; noi 1.7 -0.2
+Tối ấy, đội ăn bữa cơm nhạt, không muối, không rau. Không phải vì hết muối, mà để nhớ rằng đời người lính còn nhiều gian khổ phía trước.
+bao> Cơm nhạt mà sao ai cũng cười ạ?
+linh> Vì tụi chị có nhau, em à!
+? Vì sao đội ăn bữa cơm nhạt? | Để nhắc nhau quen gian khổ | Vì quên muối | Vì nấu dở | Vì không thích ăn mặn | Bữa cơm nhạt ấy thành kỷ niệm thiêng liêng.
+
+== duongrung chieu
+@ van -0.4 0 quyet nghi; sam 0.6 0 quyet; bao 1.4 0.3 vui chi
++ ban 0 0.9 0 0.7; cay -1.9 -1
+Bác Hồ dặn trong vòng một tháng phải đánh, và trận đầu nhất định phải thắng. Bé Pảo vào ra đồn Phai Khắt bán củi, đếm từng tên lính về báo.
+bao> Trong đồn có chừng hai mươi lính, chiều nào cũng ăn cơm sớm ạ!
+? Bé Pảo giúp đội bằng cách nào? | Vào đồn xem rồi về báo | Bắn súng | Thổi kèn | Nấu ăn | Trong đội thật cũng có em bé liên lạc giúp trinh sát.
+
+== san chieu
+@ sam 0 0 quyet chi; don 1 0 ngac reo; van -0.95 0 vui
++ co-lau 1.9 -0.8
+* ba-ba 4 -0.8 -1.8 2.6
+Chiều 25 tháng 12, một toán lính tuần đi thẳng vào đồn Phai Khắt. Lính gác chào răm rắp. Hóa ra đó là đội ta cải trang! Lính trong đồn bị bắt gọn, trở tay không kịp.
+sam> Giơ tay lên! Chúng tôi là quân cách mạng!
+? Đội vào đồn Phai Khắt bằng cách nào? | Cải trang làm lính tuần | Đào hầm | Nhảy dù | Bắn pháo | Mưu trí giúp đội thắng trận đầu.
+
+== thanh som
+@ van 0 0 vui; sam -0.95 0 cuoi; linh 1 0 cuoi reo
++ co-sao -1.9 -0.8; giao 1.8 -0.4
+* ba-ba 5 0 -1.8 4
+Ngay sáng hôm sau, đội đi hơn hai mươi cây số, hạ luôn đồn Nà Ngần. Hai ngày thắng hai trận. Tù binh được đối xử tử tế, ai muốn về thì cho về.
+linh> Đánh thắng rồi, mình có thêm súng tốt nữa!
+? Hai trận thắng đầu tiên là trận nào? | Phai Khắt và Nà Ngần | Ngọc Hồi và Đống Đa | Chi Lăng và Xương Giang | Him Lam và Độc Lập | Từ đó quân đội ta có truyền thống trận đầu đánh thắng.
+
+== chienkhu vang
+@ van -0.4 0 vui chi; bao 0.6 0.3 vui
++ co-sao 1.9 -0.8
+* bo-doi 7 0 -1.8 4.4
+Từ ba mươi tư người, đội quân lớn nhanh như Thánh Gióng. Mười năm sau, họ là đoàn quân làm nên chiến thắng Điện Biên Phủ chấn động địa cầu.
+bao> Cháu lớn rồi, cho cháu vào đội với!
+? Mười năm sau, đội quân ấy thắng trận lớn nào? | Điện Biên Phủ | Bạch Đằng | Như Nguyệt | Chi Lăng | Đó là năm 1954.
+
+== lop
+@ bao 0 0.2 vui gio
++ co-sao -1.9 -0.8; bia 1.8 -0.7; hoa-sen 2 0.2
+* hoc-tro 6 0 -1.5 4.2
+Ngày 22 tháng 12 hằng năm, các bạn nhỏ viết thư, tặng hoa cho các chú bộ đội. Khu rừng Trần Hưng Đạo nay là khu di tích, cây cổ thụ vẫn xanh.
+bao> Chào các chú bộ đội! Từ ba mươi tư người mà thành cả đoàn quân!
+? Ngày 22 tháng 12 là ngày gì? | Ngày thành lập Quân đội nhân dân Việt Nam | Tết Trung thu | Ngày Nhà giáo | Giỗ Tổ Hùng Vương | Đó cũng là ngày hội Quốc phòng toàn dân.

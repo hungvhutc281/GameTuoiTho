@@ -1,0 +1,84 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 6: Vương quốc Phù Nam | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-6-vuong-quoc-phu-nam.jsp
+nguon: Wikipedia tiếng Việt: Văn hóa Óc Eo | https://vi.wikipedia.org/wiki/V%C4%83n_h%C3%B3a_%C3%93c_Eo
+luu: Bé Sa, ông Mun và chú lái buôn là nhân vật kể chuyện. Nhà sàn, kênh đào, đồ trang sức, đồng tiền La Mã là những thứ các nhà khảo cổ đã tìm thấy thật.
+nhac: dDoDdonlbt
+tieng: 0 cheo nuoc; 1 songbien; 2 bua; 5 reo; 6 nuoc; 9 chimhot
+vai sa = Bé Sa | be nu ao:#d9713a quan:#7a4a3a toc:bim
+vai mun = Ông Mun | gia ao:#7a5a48 quan:#4b3a34 raubac mu:khan
+vai lai = Chú lái buôn | rau ao:#3a6a8a quan:#4a4038 mu:khan da:#c98e62
+vai me = Mẹ Sa | nu ao:#a8432e quan:#4b2a26 toc:bui
+vai co = Cô khảo cổ | nu ao:#e9dcc0 quan:#5a6a4a mu:bui
+
+== song som
+@ sa -0.5 0.2 cuoi cheo; mun 0.7 0 vui cheo
++ thuyen 1.9 -1 20 0.9
+Gần hai nghìn năm trước, vùng đất Nam Bộ mênh mông sông nước. Nơi đây có một vương quốc tên là Phù Nam. Bé Sa lớn lên trong nhà sàn, đi đâu cũng bằng thuyền.
+sa> Ông ơi, chèo nhanh lên, hôm nay có thuyền lớn vào cảng đấy!
+? Vương quốc Phù Nam nằm ở vùng nào nước ta ngày nay? | Nam Bộ | Tây Bắc | Hà Nội | Lạng Sơn | Phù Nam ra đời khoảng thế kỉ một, trên vùng đất Nam Bộ ngày nay.
+
+== bien
+@ mun -0.6 0 vui chi; sa 0.4 0.3 ngac; lai 1.4 0 vui vay
++ thuyen-buom -1.6 -1.6 20 1.1; thuyen-rong 1.9 -2 -20 0.8; hom-vang -1.8 -0.4 20 0.8; gom 2.3 0.1 0 0.8
+Cảng Óc Eo đông như hội. Thuyền từ Ấn Độ, từ Trung Hoa, từ những xứ rất xa ghé vào bán vải, bán gốm rồi mua gạo, mua gỗ thơm chở về.
+lai> Chào cháu bé! Chú đi biển ba tháng mới tới được đây đó.
+? Thuyền các nước ghé Óc Eo để làm gì? | Buôn bán | Đánh cá | Đua thuyền | Tránh bão | Óc Eo là một cảng buôn bán rất sầm uất thời cổ.
+
+== xuong
+@ me -0.5 0.1 vui nghi; sa 0.6 0.3 ngac cui
++ khay-lua 1.8 -0.5 0 0.8; ban -0.4 0.9 0 0.8
+Mẹ Sa là thợ kim hoàn. Mẹ dát vàng mỏng như lá lúa, khắc lên đó hình bông hoa, con ốc, rồi xâu những hạt đá đủ màu thành chuỗi.
+sa> Mẹ ơi, sao mẹ khắc được cánh hoa bé tí thế?
+me> Tay phải thật nhẹ, còn mắt thì phải thật kiên nhẫn con ạ.
+? Mẹ bé Sa làm nghề gì? | Làm đồ trang sức | Bán cá | Dạy học | Nấu đường | Người thợ Phù Nam làm trang sức vàng và đá quý rất khéo.
+
+== dong
+@ mun -0.6 0 vui gio; sa 0.5 0.3 vui
++ trau 1.9 -0.8 -40 0.9; ho-nuoc -1.9 -0.6 0 0.9
+Không chỉ buôn bán, người Phù Nam còn trồng lúa trên đồng ngập nước. Họ đào những con kênh dài thẳng tắp để dẫn nước ngọt về, thuyền bè cũng nhờ kênh mà đi khắp nơi.
+mun> Kênh này các cụ đào bằng tay cả đấy, cháu nhớ giữ cho sạch.
+? Người Phù Nam đào kênh để làm gì? | Dẫn nước và cho thuyền đi | Nuôi cá sấu | Chôn kho báu | Làm hồ bơi | Kênh vừa tưới ruộng, vừa là đường đi của thuyền.
+
+== nha chieu
+@ sa -0.2 0.2 vui ngoi; me -1.1 0 vui ngoi; mun 0.8 0 vui ngoi
++ noi 0.3 0.8 0 0.8; mam-le 1.8 -0.3 0 0.8
+Nhà của Sa dựng trên cọc gỗ, nước lên cũng không sợ. Tối đến cả nhà ngồi quanh nồi cà ràng, ăn cơm với cá nướng, nghe gió thổi qua mái lá.
+sa> Nhà mình đứng trên nước như con cò ấy mẹ nhỉ!
+? Vì sao nhà của Sa dựng trên cọc gỗ? | Để nước lên không bị ngập | Để bắt chim | Để gần mặt trời | Để giấu thóc | Nhà sàn trên cọc rất hợp với vùng sông nước.
+
+== cho
+@ lai -0.6 0 vui dua; sa 0.4 0.3 ngac; mun 1.3 0 ngac
++ sen -1.9 -0.4; gio-ca 2.2 0 0 0.9
+* dan 6 0 -1.6 4.4
+Chú lái buôn đưa cho Sa xem một đồng tiền lạ, trên có khắc hình một ông vua. Chú bảo nó đến từ đế quốc La Mã, đi qua biết bao biển rộng mới tới đây.
+lai> Đồng tiền này còn đi xa hơn cả chú đấy!
+sa> Thế nó có biết say sóng không chú?
+? Đồng tiền lạ đến từ đâu? | Đế quốc La Mã | Nhà của Sa | Núi Tản Viên | Thăng Long | Các nhà khảo cổ đã tìm thấy đồng tiền La Mã ở Óc Eo.
+
+== cung vang
+@ mun -0.5 0 vui chap; sa 0.5 0.3 binh chap
++ tuong-dat 0 -1.6 0 1; hoa-sen -1.7 -0.3 0 0.9; hoa-sen 1.7 -0.3 0 0.9
+Trong đền có những pho tượng tạc bằng gỗ và đá. Người Phù Nam thờ các vị thần Hin-đu, thờ Phật, cầu cho mưa thuận gió hòa, thuyền đi biển bình yên.
+mun> Mỗi nhát đục là một lời cầu mong của người thợ đấy cháu.
+? Người Phù Nam tạc tượng bằng gì? | Gỗ và đá | Bánh kẹo | Tuyết | Giấy màu | Nhiều tượng Phật bằng gỗ hơn nghìn năm tuổi vẫn còn đến nay.
+
+== song am
+@ mun -0.4 0 lo nghi; sa 0.6 0.3 buon
++ coc 1.9 -0.6 0 0.9; coc -1.9 -0.7 0 0.8
+Rồi nhiều đời trôi qua. Thuyền buôn đổi sang đường khác, nước mặn lấn dần vào ruộng. Đến thế kỉ bảy, vương quốc Phù Nam suy yếu rồi tan rã. Bùn cát phủ kín phố cảng xưa.
+sa> Phố mình ngủ quên dưới đất hả ông?
+? Phố cảng Óc Eo xưa bị gì phủ lên? | Bùn cát | Tuyết trắng | Lá vàng | Dung nham | Óc Eo nằm im dưới đất hơn một nghìn năm.
+
+== doi
+@ co -0.5 0.1 ngac cui; sa 0.7 0.3 ngac chi
++ cuoc-xeng 0 -1; gom 1.8 -0.2 0 0.9; gach -1.7 -0.3 0 0.9
+Hơn một nghìn năm sau, bên núi Ba Thê ở An Giang, các nhà khảo cổ đào đất và tìm thấy nền nhà, cọc gỗ, trang sức vàng, hạt chuỗi. Cả một phố cảng hiện ra.
+co> Nhẹ tay thôi nhé, chúng ta đang chạm vào nhà của người xưa đấy.
+? Dấu tích Óc Eo được tìm thấy ở tỉnh nào? | An Giang | Hà Giang | Lào Cai | Nghệ An | Di tích Óc Eo nằm cạnh núi Ba Thê, tỉnh An Giang.
+
+== lop
+@ co -0.5 0 vui chi; sa 0.6 0.3 cuoi reo
++ bang -1.8 -0.8 20 0.9; hom-vang 1.8 -0.4 0 0.8
+Ngày nay, các bạn nhỏ vào bảo tàng có thể ngắm những hạt chuỗi, chiếc nhẫn vàng của Óc Eo. Vùng đất phương Nam đã có một nền văn hóa rực rỡ từ rất lâu rồi.
+sa> Ông bà mình ngày xưa giỏi quá cô ạ!
+? Muốn xem đồ vật Óc Eo, bé nên đến đâu? | Bảo tàng | Rạp xiếc | Bến xe | Sân bóng | Bảo tàng giữ gìn đồ vật xưa để ai cũng được xem.

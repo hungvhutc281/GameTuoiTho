@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 19: Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917 | https://vietjack.com/lich-su-8-kn/bai-19-phong-trao-yeu-nuoc-chong-phap-o-viet-nam-tu-dau-the-ki-xx.jsp
+nguon: Wikipedia tiếng Việt: Cầu Long Biên | https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Long_Bi%C3%AAn
+luu: Bé Nụ và ông Phu Cầu là nhân vật kể chuyện. Việc xây cầu, bom đánh trúng cầu nhiều lần và người Hà Nội sửa cầu là có thật.
+nhac: loxlQnVVxo
+hat: d8IabSUJQ_M | Người Hà Nội | Đài Hà Nội
+tieng: 0 song cheo; 1 bua; 2 dap; 3 bua nuoc; 4 reo; 5 buoc; 6 buoc; 7 no; 8 bua; 9 xe
+vai phu = Ông Phu Cầu | gia ao:#6b4f35 quan:#33291f mu:khan raubac
+vai trai = Anh Phu Cầu | tre ao:#7a5a3a quan:#33291f mu:khan
+vai nu = Bé Nụ | be nu ao:#e0567a quan:#33475c toc:bim
+vai ky = Kỹ sư người Pháp | ao:#e9e2d6 quan:#8a8272 mu:rom mau:#e9e2d6 da:#f2cda8 rau
+vai bo = Anh bộ đội | tre ao:#6b7d56 quan:#56663f mu:coi
+
+== song som
+@ phu -0.4 0 vui chi; nu 0.7 0.3 ngac
++ thuyen-nho 1.6 -1.4; thuyen-buom -1.9 -1.8 30 0.8
+Ngày xưa sông Hồng mênh mông, muốn sang bờ bên kia thì phải chờ đò. Hôm nào nước lớn, đò không dám chạy, cả chợ đứng ngóng bên sông.
+nu> Ông ơi, sao không ai bắc cầu cho nhanh ạ?
+? Trước khi có cầu, người ta qua sông Hồng bằng gì? | Đò | Máy bay | Xe buýt | Tàu điện | Bến đò Ngọc Lâm xưa rất đông người qua lại.
+
+== song
+@ ky 0.5 0 vui chi; trai -0.6 0 ngac
++ ban 0.4 0.9 0 0.8; thang -1.8 -0.6
+* ba-ba 5 0 -1.8 4
+Năm 1898, người Pháp khởi công xây cầu. Họ vẽ một cây cầu sắt dài hơn một cây số rưỡi, thuộc loại dài nhất châu Á khi ấy.
+ky> Cầu sẽ có mười chín nhịp thép, dài như một con rồng.
+? Cầu Long Biên bắt đầu xây khoảng năm nào? | 1898 | 1010 | 2000 | 1975 | Cầu được xây suốt gần bốn năm.
+
+== song am
+@ trai 0 0 quyet keo; phu 1 0 lo
++ dong-go -1.8 -0.4; da 1.8 -0.4; thang 2 -1
+* ba-ba 6 0 -1.8 4.2
+Hơn ba nghìn người thợ Việt Nam ngày đêm khuân đá, tán đinh, chui xuống những chiếc giếng chìm sâu dưới đáy sông để xây móng trụ. Việc rất nặng và nguy hiểm.
+trai> Hò dô ta nào! Mỗi hòn đá là một giọt mồ hôi!
+? Ai trực tiếp xây nên cây cầu? | Hàng nghìn người thợ Việt Nam | Những con voi | Máy bay | Các vị thần | Nhiều người thợ đã bỏ mạng vì công việc quá vất vả.
+
+== cau chieu
+@ trai -0.4 0 buon; phu 0.6 0 buon om
++ bo-cui -1.9 0.1; den 1.9 -0.4
+Có những người thợ đã nằm lại dưới lòng sông. Vì thế, cây cầu tuy mang tên ông toàn quyền Pháp Đu-me, nhưng trong lòng dân, nó là của người Việt.
+phu> Trụ nào cũng có anh em mình ở đó, con ạ.
+? Lúc mới xây, cầu mang tên ai? | Ông toàn quyền Pháp Đu-me | Vua Gia Long | Bà Triệu | Ông Gióng | Từ năm 1945 cầu được gọi là Long Biên.
+
+== cau
+@ nu -0.4 0.2 cuoi reo; phu 0.6 0 vui; ky 1.5 -0.2 vui
++ dau-tau -1.7 -1.4 90 0.8
+* dan-pho 5 0 -1.9 4
+Năm 1902, cầu khánh thành. Đoàn tàu xình xịch chạy ở giữa, hai bên là lối cho người đi. Cả Hà Nội kéo nhau ra xem con rồng sắt.
+nu> Tàu chạy trên mặt sông kìa ông ơi!
+? Phần giữa cầu Long Biên dành cho gì? | Tàu hỏa | Thuyền buồm | Máy bay | Đá bóng | Hai bên là lối cho xe đạp, người đi bộ.
+
+== cau vang
+@ bo 0 0 cuoi vay; nu 0.9 0.3 cuoi reo
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8
+* dan-co 6 0 -1.8 4.4
+Ngày 10 tháng 10 năm 1954, bộ đội ta về tiếp quản Hà Nội. Cũng chính trên cây cầu này, những người lính Pháp cuối cùng lặng lẽ rời thủ đô.
+bo> Từ hôm nay, cầu là của mình thật rồi!
+? Tháng 10 năm 1954, ai rời Hà Nội qua cầu Long Biên? | Những người lính Pháp cuối cùng | Quân Nguyên | Đoàn xiếc | Quân Minh | Từ đó Hà Nội hoàn toàn được giải phóng.
+
+== cau som
+@ phu -0.4 0 vui; nu 0.6 0.3 vui
++ xe-dap 1.7 -0.2 60 0.9; bao-gao -1.8 0 0 0.8
+* dan-pho 5 0 -1.9 4
+Những năm hòa bình, sớm sớm người ngoại thành chở rau, chở hoa qua cầu vào phố. Bánh xe đạp lóc cóc trên cầu, ai cũng quen mặt nhau.
+nu> Con đếm được một trăm xe rau rồi ông ạ!
+? Buổi sớm, người ngoại thành qua cầu để làm gì? | Chở rau, chở hoa vào phố | Đi săn | Đi thả diều | Đi trượt tuyết | Cây cầu nuôi cả thành phố mỗi ngày.
+
+== cau am
+@ bo 0 0 quyet gio; nu -0.9 0.3 lo
++ phao-cao-xa 1.7 -0.8; b52-bay 0 -2.6 90 0.55; khoi -1.9 -1.4
+* bo-doi 4 0.4 -1.8 3
+Từ năm 1965 đến 1972, máy bay Mỹ mười mấy lần ném bom cầu, đánh sập nhiều nhịp. Pháo cao xạ của ta đặt ngay trên bãi giữa sông để bảo vệ cầu.
+bo> Còn người là còn cầu!
+? Vì sao máy bay Mỹ đánh phá cầu Long Biên? | Để cắt đường tiếp tế | Vì cầu xấu | Vì cầu cũ | Để lấy sắt | Cầu nối Hà Nội với các tỉnh phía bắc và cảng Hải Phòng.
+
+== cau dem
+@ trai -0.3 0 quyet keo; phu 0.7 0 quyet
++ den-pin 0 0.8; thang -1.8 -0.5
+* cong-nhan 5 0 -1.8 4
+Bom vừa ngớt, công nhân cầu đường lại ra nối nhịp, hàn thép ngay trong đêm. Cầu gãy, rồi cầu lại liền. Sáng ra, tàu lại chạy.
+trai> Mai đoàn tàu phải qua được, bà con ráng lên!
+? Khi cầu bị bom đánh gãy, công nhân làm gì? | Sửa cầu ngay trong đêm | Bỏ đi | Xây nhà | Đi xem phim | Vì thế trên cầu ngày nay có nhiều nhịp khác nhau.
+
+== cau vang
+@ nu 0 0.2 vui chi; phu 0.95 0 vui
++ xe-dap -1.8 -0.2 40 0.9
+* dan-pho 5 0 -1.9 4
+Hơn một trăm hai mươi tuổi, cây cầu cong cong những nhịp thép gỉ, chỗ cao chỗ thấp, như một ông cụ kể chuyện Hà Nội. Tàu vẫn qua, người vẫn qua.
+nu> Chào ông cầu! Ông kể chuyện cho con nữa nhé!
+? Vì sao người Hà Nội yêu cầu Long Biên? | Cầu cùng Hà Nội đi qua lịch sử | Cầu làm bằng vàng | Cầu mới xây | Cầu biết bay | Cây cầu là chứng nhân của cả một thế kỷ.

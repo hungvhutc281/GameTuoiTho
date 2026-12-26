@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 6: Công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII | https://vietjack.com/lich-su-8-kn/bai-6-cong-cuoc-khai-pha-vung-dat-phia-nam-tu-the-ki-xvi-den-the-ki-xviii.jsp
+nguon: Wikipedia tiếng Việt: Nguyễn Hữu Cảnh | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_H%E1%BB%AFu_C%E1%BA%A3nh
+luu: Gia đình bé Lúa là nhân vật kể chuyện. Các mốc năm 1623, 1698, 1757 và tên các dinh trấn được chép trong sử.
+nhac: dlDndodkbV
+tieng: 0 nuoc; 1 ech; 2 songbien; 3 trong; 5 trau; 6 reo; 7 cheo; 9 cuoi
+vai canh = Nguyễn Hữu Cảnh | dai ao:#3a5a8a vien:#e8c98a mu:quan rau
+vai lua = Bé Lúa | be nu ao:#e8a530 quan:#3a332f toc:bim
+vai tia = Tía bé Lúa | ao:#3a3532 quan:#2b2522 khan:#b8b0a0 mu:non
+vai ma = Má bé Lúa | nu ao:#5a3a4a quan:#2b2522 toc:bui
+vai linh = Chú lính | tre ao:#5a6a4a quan:#3a3a2f mu:non
+
+== thuyen am
+@ tia -0.75 0 quyet cheo y:0.32; lua 0 0.05 lo y:0.32; ma 0.7 0 lo om y:0.32
++ thuyen-cau 0 -0.1 90 1.7 y:-0.05; dan-chim 0 -1.8
+Ngày ấy miền Trung liên miên khói lửa, đất cằn, mùa thất. Gia đình bé Lúa cùng nhiều nhà khác dắt díu nhau lên ghe, xuôi về phương Nam tìm đất sống.
+lua> Tía ơi, trong đó có gì hả tía?
+tia> Có đất, có nước, có trời. Còn lại thì mình làm!
+? Gia đình bé Lúa đi về đâu? | Phương Nam | Phương Bắc | Lên núi tuyết | Sang châu Âu | Nhiều người dân miền Trung đã vào Nam khai hoang.
+
+== rung chieu
+@ tia -0.4 0 lo chi; lua 0.5 0.3 lo; ma 1.2 0 lo
++ ho 2.2 -1.6 -60 0.8; ho-nuoc -1.9 -0.6
+Đất phương Nam rừng rậm, đầm lầy mênh mông. Người xưa than: tới đây xứ sở lạ lùng, con chim kêu cũng sợ, con cá vùng cũng kinh.
+ma> Dưới sông sấu lội, trên bờ cọp um, coi chừng nghe con!
+? Vùng đất mới khi ấy có gì đáng sợ? | Rừng rậm, cọp và cá sấu | Tuyết lở | Núi lửa | Bão cát | Những người đi mở đất thật gan dạ.
+
+== dong
+@ tia -0.5 0 vui; lua 0.4 0.3 vui; ma 1.2 0 vui
++ trau 2.1 -0.8 -40 0.9; bo-cui -1.8 -0.2
+Mọi người chung tay phát cỏ, đắp bờ, gieo lúa. Đất mới màu mỡ, cây lúa lên xanh ngút mắt. Người Việt, người Hoa, người Khơ-me, người Chăm làm xóm giềng của nhau.
+tia> Cây lúa bén rễ rồi, nhà mình cũng bén rễ rồi!
+? Những dân tộc nào cùng sống ở vùng đất mới? | Việt, Hoa, Khơ-me, Chăm | Chỉ người Việt | Chỉ người Pháp | Không có ai | Phương Nam từ xưa đã là nơi nhiều dân tộc chung sống.
+
+== phu
+@ canh 0 0 quyet; linh 1 0 binh
++ cuon-to 0 0.9; co -1.9 -0.7
+Dân đông dần mà chưa có ai cai quản, việc tranh chấp chẳng biết nhờ ai. Năm 1698, chúa Nguyễn Phúc Chu cử Thống suất Nguyễn Hữu Cảnh vào kinh lược phía Nam.
+canh> Dân đi trước mở đất, ta theo sau lo cho dân được yên.
+? Ai được cử vào phía Nam năm 1698? | Nguyễn Hữu Cảnh | Nguyễn Trãi | Lý Thường Kiệt | Yết Kiêu | "Kinh lược" là đi xem xét, sắp đặt việc cai trị.
+
+== san
+@ canh -0.4 0 vui chi; tia 0.7 0 vui; lua 1.4 0.3 vui
++ ban 0 0.9; sach -0.3 1; co-theu -1.9 -0.7
+* dan 5 0 -1.7 4
+Ông lấy đất Đồng Nai làm huyện Phước Long, đất Sài Gòn làm huyện Tân Bình, đặt chung vào phủ Gia Định. Ông cho lập làng, lập sổ, cử người trông coi.
+canh> Nhà anh tên gì, mấy người, để ta ghi vào sổ của nước mình.
+? Vùng đất Sài Gòn khi ấy đặt làm huyện gì? | Tân Bình | Phước Long | Thăng Long | Hương Khê | Phủ Gia Định có hai huyện Phước Long và Tân Bình.
+
+== dong vang
+@ lua -0.4 0.3 cuoi reo; ma 0.6 0 cuoi; tia 1.4 0 cuoi
++ kho-lua -1.9 -0.9; trau 2.2 -0.9 -30 0.9
+* dan-cong 5 0 -1.8 4
+Ông kêu gọi thêm dân miền ngoài vào khẩn hoang, ai khai được đất thì được giữ làm của mình. Chẳng mấy năm, nơi đây có tới bốn vạn hộ dân.
+lua> Lúa cao hơn đầu con rồi nè má!
+? Ai khai hoang được đất thì sao? | Được giữ làm ruộng của mình | Phải nộp hết cho vua | Phải đi nơi khác | Bị phạt | Vì thế người dân rất hăng hái khai hoang.
+
+== cho
+@ ma -0.5 0 vui; canh 0.6 0 vui; lua -1.3 0.3 cuoi
++ gio-ca 1.9 0.1; bao-gao -2 -0.3 20 0.9
+* dan 6 0 -1.7 4.4
+Chợ búa mọc lên, ghe xuồng tấp nập. Cù lao Phố ở Biên Hòa, rồi Bến Nghé, Sài Gòn dần thành nơi buôn bán sầm uất nhất phương Nam.
+ma> Mời ngài ăn thử trái cây đất mới, ngọt lắm đó!
+? Nơi nào thành chỗ buôn bán sầm uất? | Cù lao Phố, Bến Nghé | Đỉnh Phan Xi Păng | Hồ Tây | Đảo hoang | Bến Nghé nay nằm ở trung tâm Thành phố Hồ Chí Minh.
+
+== song am
+@ canh -0.3 0 buon; linh 0.7 0 lo
++ thuyen-mui 1.9 -1 -20 0.9
+Năm 1700, trong một chuyến đi giữ yên biên cương về phía sông Tiền, ông lâm bệnh rồi mất trên đường về. Người dân dọc hai bờ sông đều thương khóc.
+linh> Đất này sẽ nhớ ông mãi, thưa Lễ Thành Hầu.
+? Nguyễn Hữu Cảnh mất năm nào? | Năm 1700 | Năm 1010 | Năm 1802 | Năm 1954 | Dân lập nhiều đền thờ ông ở Đồng Nai, An Giang, Sài Gòn.
+
+== bien
+@ linh -0.5 0 vui chi; tia 0.6 0 vui; lua 1.3 0.3 vui
++ thuyen-buom 1.9 -1.5 -20 1; co -1.9 -0.8
+Các đời chúa Nguyễn nối tiếp công việc ấy. Đến giữa thế kỉ mười tám, năm 1757, vùng đất Nam Bộ đã thuộc hẳn về lãnh thổ nước ta như ngày nay.
+linh> Từ đây ra tới mũi đất cuối cùng, đâu cũng là nhà mình!
+? Vùng Nam Bộ đã thuộc về nước ta vào thế kỉ nào? | Thế kỉ mười tám | Thế kỉ một | Thế kỉ hai mươi mốt | Thế kỉ mười | Đó là công lao của biết bao người dân đi mở đất.
+
+== phosaigon vang
+@ lua 0 0.3 cuoi reo; ma -0.95 0 vui; tia 0.95 0 vui vay
++ co-sao 1.9 -0.7
+* dan-pho 5 0 -1.8 4
+Sài Gòn - Gia Định nay là Thành phố Hồ Chí Minh, thành phố đông dân nhất nước. Năm 1998, cả thành phố mừng ba trăm năm tuổi, nhớ ơn người đi mở cõi.
+lua> Hồi xưa chỗ này toàn cọp, giờ toàn xe máy!
+? Năm 1998, Sài Gòn kỷ niệm bao nhiêu năm tuổi? | 300 năm | 50 năm | 1000 năm | 20 năm | Tính từ năm 1698, khi lập phủ Gia Định.

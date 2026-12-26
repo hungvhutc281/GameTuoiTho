@@ -1,0 +1,88 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 14: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1946 - 1950 | https://vietjack.com/lich-su-9-kn/bai-14-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
+nguon: Wikipedia tiếng Việt: Trận Hà Nội 1946 | https://vi.wikipedia.org/wiki/Tr%E1%BA%ADn_H%C3%A0_N%E1%BB%99i_1946
+luu: Bé Bi, anh Quyết và chị bán xôi là nhân vật kể chuyện. Lời kêu gọi Toàn quốc kháng chiến, bom ba càng và cuộc rút quân qua gầm cầu Long Biên là có thật.
+nhac: onVCCdCnVV
+hat: OlHV2Yu6sl4 | Cảm tử quân | Mendy Nguyễn
+tieng: 0 xe; 1 but; 2 no; 3 bua; 4 no; 5 votay; 6 no; 7 buoc; 8 reo; 9 trong
+vai quyet = Anh Quyết | tre ao:#6a5a3a quan:#33302f mu:beo
+vai bi = Bé Bi | be ao:#7a5a3a quan:#33302f mu:beo
+vai xoi = Chị bán xôi | nu ao:#c9677a quan:#26222a mu:khan
+vai thay = Thầy đồ Hàng Bạc | gia dai ao:#3a3532 vien:#8a8272 mu:khan raubac
+vai tay = Lính Pháp | ao:#c9b88a quan:#c9b88a mu:coi mau:#8a7a4a da:#f2cda8
+
+== pho chieu
+@ xoi -0.4 0 lo; bi 0.6 0.3 lo; tay 1.6 -0.5 gian chi
++ cua-hang -2 -1.2 20 0.9
+* linh-tay 3 1.2 -1.9 1.8
+Cuối năm 1946, quân Pháp gây hấn ngay giữa Hà Nội. Chúng nổ súng ở phố Hàng Bún, rồi gửi thư đòi ta giao nộp súng.
+xoi> Mình càng nhường, nó càng lấn tới!
+? Ai gây hấn ở Hà Nội cuối năm 1946? | Quân Pháp | Quân Minh | Quân Xiêm | Quân Nguyên | Ta đã nhân nhượng nhưng chúng quyết cướp nước ta lần nữa.
+
+== nha dem
+@ quyet 0 0 quyet; bi 0.9 0.3 nghi
++ den-dau 0.2 0.9; loa -1.8 -0.6; to-roi 1.7 0.1
+Ngày 19 tháng 12 năm 1946, ở làng Vạn Phúc, Bác Hồ viết Lời kêu gọi Toàn quốc kháng chiến: thà hi sinh tất cả, chứ nhất định không chịu mất nước.
+quyet> Ai có súng dùng súng, ai có gươm dùng gươm, Bi nhớ chưa?
+? Lời kêu gọi Toàn quốc kháng chiến ra đời ngày nào? | 19 tháng 12 năm 1946 | 2 tháng 9 năm 1945 | 7 tháng 5 năm 1954 | 5 tháng 6 năm 1911 | Bác viết ở làng lụa Vạn Phúc, Hà Đông.
+
+== pho dem
+@ quyet 0 0 quyet gio; bi -0.95 0.3 ngac; xoi 1 0 ngac
++ den-dien -1.8 -0.6; phao-cao-xa 1.9 -1.2 -30 0.8
+Tám giờ ba phút tối, đèn cả thành phố phụt tắt. Đó là hiệu lệnh! Pháo từ Pháo đài Láng gầm lên. Hà Nội bắt đầu kháng chiến.
+quyet> Đèn tắt rồi! Đánh!
+? Hiệu lệnh đánh giặc ở Hà Nội là gì? | Đèn cả thành phố tắt | Tiếng trống trường | Pháo hoa | Tiếng gà gáy | Công nhân nhà máy điện Yên Phụ đã tắt đèn đúng giờ hẹn.
+
+== pho am
+@ thay -0.4 0 quyet dua; xoi 0.6 0 quyet keo; bi 1.4 0.3 quyet keo
++ ban -1.8 -0.4 20; giuong 1.8 -0.8 -30; thang 2.1 0 20 0.8
+* dan-pho 5 0 -1.8 4
+Phố cổ thành chiến lũy. Nhà nhà khiêng sập gụ, tủ chè, đàn dương cầm ra chặn đường. Người ta đục tường thông từ nhà này sang nhà kia để đi lại.
+thay> Cái sập này của cụ nội tôi. Đem ra chặn xe tăng cũng đáng!
+? Người Hà Nội lấy gì làm chiến lũy? | Sập gụ, tủ, bàn ghế trong nhà | Cát biển | Tuyết | Rơm | Của quý đến mấy cũng không quý bằng độc lập.
+
+== pho am
+@ quyet 0 0 quyet danh; bi -0.95 0.4 lo che
++ xe-tang 1.8 -1.2 -30 0.8; khoi 2 -1.6; co-sao -1.9 -0.8
+Những chiến sĩ cảm tử ôm bom ba càng, đứng chờ xe tăng giặc tới thật gần. Các anh biết mình khó trở về, nhưng không ai lùi.
+quyet> Tất cả vì Thủ đô!
+? "Cảm tử" nghĩa là gì? | Sẵn sàng hi sinh vì Tổ quốc | Bị cảm lạnh | Sợ hãi | Đi chơi | Quyết tử để Tổ quốc quyết sinh.
+
+== nha dem
+@ bi 0 0.2 cuoi; quyet -0.95 0 vui; xoi 0.95 0 vui dua
++ den-dau 0.2 0.9; banh-chung -1.6 0.2; noi 1.8 -0.3
+Tết Đinh Hợi đến giữa vòng vây. Chị bán xôi nấu bánh chưng, bé Bi làm liên lạc luồn qua lỗ tường, đem bánh cho các chốt. Đêm ấy có cả hát, có cành đào.
+bi> Bánh nóng đây! Mỗi anh một miếng, đừng ăn hết cả lá nhé!
+? Bé Bi luồn qua đâu để đưa bánh? | Lỗ đục trên tường | Ống khói | Cống ngầm biển | Cửa sổ tàu | Nhiều em bé Hà Nội đã làm Vệ út như bé Bi.
+
+== cho am
+@ quyet 0 0 quyet danh; xoi -0.95 0 quyet; tay 1.4 -0.4 lo chay
++ khoi 1.9 -1.2; bao-gao -1.8 0
+* ba-ba 4 -0.6 -1.8 3
+Ở chợ Đồng Xuân, quân ta đánh giáp lá cà quanh từng phản thịt, từng sạp rau. Quân Pháp tưởng một ngày là chiếm xong, vậy mà gần hai tháng vẫn chưa vào hết phố cổ.
+quyet> Giữ thêm một ngày, chiến khu mạnh thêm một ngày!
+? Quân dân Hà Nội giữ thành phố bao lâu? | Sáu mươi ngày đêm | Một ngày | Mười năm | Một giờ | Nhờ vậy cả nước có thời gian chuẩn bị kháng chiến lâu dài.
+
+== cau dem
+@ quyet 0 0 quyet; bi 0.9 0.3 ngac; thay -0.95 0 quyet
++ thuyen-nho 1.7 -1.2; ba-lo -1.5 0.3
+* bo-doi 4 0 -1.8 3.6
+Đêm 17 tháng 2 năm 1947, trời rét căm căm. Cả Trung đoàn Thủ đô hơn một nghìn người lặng lẽ rút qua gầm cầu Long Biên, ngay dưới chân lính gác Pháp trên cầu.
+bi> Suỵt! Cháu nín thở luôn rồi đây!
+? Trung đoàn Thủ đô rút quân qua đâu? | Gầm cầu Long Biên | Nhà hát Lớn | Hồ Gươm | Đỉnh núi | Cuộc rút quân thần kỳ, giặc không hề hay biết.
+
+== chienkhu som
+@ quyet 0 0 vui; bi 0.9 0.3 vui vay
++ co-sao -1.9 -0.8; ba-lo 1.7 0
+* bo-doi 5 0 -1.8 4
+Các anh lên chiến khu, ngoái lại nhìn thành phố, hẹn một ngày trở về. Trên tường nhà còn dòng chữ viết bằng than: hẹn ngày trở lại.
+quyet> Hà Nội ơi, chúng tôi sẽ về!
+? Các chiến sĩ hẹn điều gì với Hà Nội? | Sẽ có ngày trở lại | Không bao giờ về | Đi du lịch | Xây nhà mới | Gần tám năm sau, các anh đã trở về đúng như lời hẹn.
+
+== pho vang
+@ bi 0 0.2 vui chap
++ co-sao 1.9 -0.8; hoa-dao -1.9 -0.8
+* hoc-tro 5 0 -1.8 4.2
+Bên Hồ Gươm có tượng đài ghi câu: Quyết tử để Tổ quốc quyết sinh. Đi qua đó, em hãy nhớ những người đã đem cả tủ thờ ra giữ lấy từng góc phố.
+bi> Phố Hàng nào ngày ấy cũng là một pháo đài!
+? Câu ghi trên tượng đài là gì? | Quyết tử để Tổ quốc quyết sinh | Đi chậm lại | Cấm câu cá | Chào mừng năm mới | Câu nói ngợi ca những người con của Hà Nội.

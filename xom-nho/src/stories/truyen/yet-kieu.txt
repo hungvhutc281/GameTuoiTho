@@ -1,0 +1,88 @@
+loai: Tích xưa và chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 10: Triều Trần xây dựng đất nước và kháng chiến chống quân Mông - Nguyên xâm lược | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-10-trieu-tran-xay-dung-dat-nuoc-va-khang-chien-chong-mong-nguyen.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 7, Bài 14: Ba lần kháng chiến chống quân xâm lược Mông - Nguyên | https://vietjack.com/lich-su-7-kn/bai-14-ba-lan-khang-chien-chong-quan-xam-luoc-mong-nguyen.jsp
+nguon: Wikipedia tiếng Việt: Yết Kiêu | https://vi.wikipedia.org/wiki/Y%E1%BA%BFt_Ki%C3%AAu
+luu: Yết Kiêu là người có thật. Chuyện ông ở dưới nước nhiều ngày, đi trên nước như đi trên đất là lời dân gian thêu dệt cho thêm kì diệu.
+nhac: ddonAAlkBd
+hat: lEDzHvQ6i9U | Bạch Đằng Giang | Truyền hình Quảng Ninh
+tieng: 0 nuoc; 1 nuoc; 3 trong; 4 nuoc; 5 dap nuoc; 6 quanreo; 7 cheo; 8 dut nuoc quanreo; 9 reo
+vai yet = Yết Kiêu | tre ao:#4a6a7a quan:#33291f da:#a86a42 kho
+vai me = Mẹ Yết Kiêu | nu ao:#8a5a4a mu:non
+vai dao = Trần Hưng Đạo | giap ao:#8a3a2e quan:#3a2f2a mu:giap rau
+vai tuong = Tướng giặc | giap ao:#5a5a4a quan:#33302a mu:long rau
+vai ti = Bé Tí | be ao:#e8a530 quan:#5a4a3a
+
+== song som
+@ yet -0.4 0 vui; me 0.8 0 vui
++ thuyen 1.9 -1.1 -20 0.9; gio-ca -1.8 -0.2
+Thời Trần, ở làng Hạ Bì ven sông có chàng trai nghèo tên là Phạm Hữu Thế, sau này gọi là Yết Kiêu. Ngày nào chàng cũng xuống sông mò cua bắt cá nuôi mẹ.
+me> Con lặn vừa thôi, mẹ đứng trên bờ mà nín thở theo đấy!
+yet> Mẹ đếm tới một trăm là con lên, mẹ nhé!
+? Yết Kiêu giỏi việc gì nhất? | Bơi lặn | Thổi sáo | Làm bánh | Cưỡi ngựa | Chàng sinh ra bên sông nước nên bơi lặn rất tài.
+
+== thuycung
+@ yet 0 0 cuoi
++ gio-ca -1.5 0.1
+Chàng lặn lâu đến nỗi người làng đồn rằng chàng nuốt được lông của trâu thần, đi dưới nước như đi trên đường làng. Thật ra, chàng tập lặn từ lúc bé tí.
+yet> Cá ơi, tránh đường cho tớ đi nhờ một tí!
+? Thật ra vì sao Yết Kiêu lặn giỏi? | Chàng tập luyện từ bé | Chàng có vây cá | Chàng ăn nhiều kẹo | Chàng có máy thở | Chuyện trâu thần là lời thêu dệt cho vui thôi.
+
+== lang trua
+@ ti -0.6 0.3 lo chi; yet 0.4 0 quyet; me 1.3 0 lo
++ gio-ca -1.9 -0.3
+Tin dữ bay về: quân Nguyên đem hàng chục vạn người sang đánh nước ta. Chúng có đoàn thuyền lớn, đông kín mặt sông.
+ti> Thuyền giặc to như quả núi, làm sao mà đánh hả anh?
+yet> Núi thì cũng có cái chân nằm dưới nước chứ!
+? Giặc nào kéo sang nước ta thời ấy? | Quân Nguyên | Quân Thanh | Quân Pháp | Quân Xiêm | Quân Mông - Nguyên ba lần sang xâm lược và đều thua.
+
+== trai
+@ dao -0.5 0 vui nghi; yet 0.7 0 quyet chap
++ co -1.9 -0.8; trong 1.9 -0.6
+* linh 6 0 -1.7 4.4
+Yết Kiêu xin vào quân của Hưng Đạo Vương Trần Quốc Tuấn. Vương hỏi chàng cần bao nhiêu người, bao nhiêu thuyền để phá thuyền giặc.
+dao> Ngươi cần bao nhiêu người?
+yet> Thưa, một mình con cùng một chiếc búa và một cái dùi là đủ!
+? Yết Kiêu xin mang theo thứ gì? | Búa và dùi | Pháo hoa | Trống đồng | Một trăm con voi | Chàng định lặn xuống đục thủng đáy thuyền giặc.
+
+== song dem
+@ yet 0 0 quyet
++ thuyen-giac 1.8 -1.4 -20 1.1; thuyen-giac -1.8 -1.6 20 1
+Đêm tối đen như mực, chàng ngậm ống sậy, lặn xuống đáy sông. Thuyền giặc đậu san sát, lính trên thuyền ngáy o o.
+yet> Ngủ ngon nhé, lát nữa ta gọi dậy!
+? Yết Kiêu hành động lúc nào? | Đêm khuya | Giữa trưa | Lúc bình minh | Buổi chiều | Đêm tối giặc không nhìn thấy người lặn dưới nước.
+
+== thuycung dem
+@ yet 0 0.1 quyet danh
+Cộc, cộc, cộc! Chàng khoan một lỗ, nhét giẻ có buộc dây vào rồi khoan sang thuyền khác. Xong xuôi, chàng giật một cái, nước ùa vào mấy chục thuyền cùng lúc.
+yet> Nào, dậy thôi, nước vào nhà rồi!
+? Vì sao Yết Kiêu nhét giẻ vào lỗ khoan? | Để các thuyền chìm cùng một lúc | Để thuyền đẹp hơn | Để cho cá ăn | Để thuyền chạy nhanh | Rút giẻ một lượt thì giặc không kịp trở tay.
+
+== song dem
+@ tuong 0 0 ngac chay; yet -1.3 0.3 cuoi y:-0.4
++ thuyen-giac 1.6 -1.4 -30 1.1; song-dang 0 -1.6
+Tướng giặc choàng tỉnh, thấy thuyền nghiêng ngả, lính rơi xuống sông lõm bõm. Chúng hoảng hốt tưởng có cả đạo quân đang nấp dưới nước.
+tuong> Có bao nhiêu người đục thuyền của ta thế này?
+? Tướng giặc tưởng điều gì? | Có cả đạo quân dưới nước | Trời đang mưa | Có hội đua thuyền | Cá voi đến chơi | Một người gan dạ mà giặc tưởng cả đội quân.
+
+== song am
+@ dao -0.5 0 lo; yet 0.7 0 quyet cheo
++ thuyen-nho 0.7 -0.6 0 1; co-lau -1.9 -0.6
+Lần khác, Hưng Đạo Vương phải rút quân qua sông gấp. Ai cũng tưởng thuyền đã đi hết. Vậy mà Yết Kiêu vẫn cắm thuyền ở Bãi Tân đợi chủ tướng.
+yet> Chưa thấy Đại Vương thì con chưa nhổ sào!
+dao> Chim hồng hộc bay cao được là nhờ sáu trụ cánh. Ngươi là trụ cánh của ta.
+? Yết Kiêu làm gì khi quân ta rút? | Ở lại đợi chủ tướng | Chạy trước một mình | Đi ngủ | Đi câu cá | Lòng trung thành của ông được chép trong sử.
+
+== song vang
+@ dao -0.5 0 vui gio; yet 0.6 0 cuoi reo; ti 1.4 0.3 cuoi reo
++ coc-hang 0 -1.5; co 2.1 -0.9
+* linh-co 5 -1 -1.7 3
+Năm 1288, quân ta thắng lớn trên sông Bạch Đằng. Trong đội thủy quân có những người lính sông nước như Yết Kiêu, thuộc từng con sóng quê mình.
+ti> Anh Yết Kiêu ơi, dạy em bơi với!
+? Trận thắng lớn năm 1288 diễn ra ở đâu? | Sông Bạch Đằng | Sông Hương | Hồ Tây | Sông Tiền | Quân Nguyên thua to, bỏ mộng xâm lược nước ta.
+
+== dinh
+@ ti -0.4 0.3 vui chap; me 0.6 0 vui chap
++ co-theu 1.9 -0.7; hoa-sen -1.8 -0.4
+Ở quê ông có đền Quát thờ Yết Kiêu, tháng Giêng mở hội bơi chải tưng bừng. Tên ông còn được đặt cho nhiều con đường, có đường nằm ngay bên sông.
+ti> Muốn giỏi như ông thì phải học bơi có người lớn trông, mẹ nhỉ!
+? Muốn tập bơi an toàn, bé cần gì? | Có người lớn trông | Đi một mình | Tập lúc nửa đêm | Nhảy từ cầu xuống | Bé luôn phải học bơi cùng người lớn nhé.

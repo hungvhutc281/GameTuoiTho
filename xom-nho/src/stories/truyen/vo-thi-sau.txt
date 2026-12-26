@@ -1,0 +1,86 @@
+loai: Chính sử
+nguon: Wikipedia tiếng Việt: Võ Thị Sáu | https://vi.wikipedia.org/wiki/V%C3%B5_Th%E1%BB%8B_S%C3%A1u
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 15: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954 | https://vietjack.com/lich-su-9-kn/bai-15-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
+luu: Bé Út và chú tù chính trị là nhân vật kể chuyện. Việc chị Sáu cài hoa, hát trên đường ra pháp trường và không chịu bịt mắt được kể lại theo lời các cựu tù Côn Đảo.
+nhac: kbCnbdbbCV
+hat: ddQU0zhrUn8 | Biết ơn chị Võ Thị Sáu | Đinh Trang
+tieng: 0 songbien; 1 no; 2 buoc; 3 no; 4 reo; 5 songbien; 6 but; 7 chimhot; 8 trong; 9 songbien
+vai sau = Chị Sáu | nu tre ao:#3a3532 quan:#26222a toc:xoa
+vai ut = Bé Út | be nu ao:#5aa56a quan:#33302f toc:bim
+vai chu = Chú tù chính trị | ao:#8a8a92 quan:#6a6a72 toc:ngan
+vai dan = Bà bán bưởi | nu ao:#5a4a3a quan:#26222a mu:non
+vai tay = Sĩ quan Pháp | ao:#e9e2d6 quan:#8a8272 mu:coi mau:#e9e2d6 da:#f2cda8 rau
+
+== lang som
+@ sau -0.4 0 cuoi; ut 0.6 0.3 cuoi reo
++ cay -1.9 -1; gio-ca 1.6 0.2; cay-dua 1.8 -1.3
+Võ Thị Sáu sinh năm 1933 ở miền Đất Đỏ, gần biển Bà Rịa. Nơi ấy mùa hè hoa lê-ki-ma nở vàng. Chị hay giúp mẹ gánh hàng, vừa đi vừa hát.
+ut> Chị Sáu ơi, hái cho em bông hoa kia đi!
+? Quê chị Sáu nổi tiếng có hoa gì? | Lê-ki-ma | Tuyết | Anh đào | Tam giác mạch | Cây lê-ki-ma còn gọi là cây trứng gà.
+
+== lang am
+@ sau 0 0 buon; ut 0.9 0.3 khoc
++ khoi 1.9 -1.2
+* linh-tay 4 1 -1.8 2.4
+Giặc Pháp trở lại, lập đồn, bắt bớ dân làng. Nhìn xóm mình cháy, cô bé mười bốn tuổi xin theo anh trai vào rừng đi kháng chiến.
+sau> Em nín đi. Chị đi, rồi chị về, xóm mình lại có hoa!
+? Chị Sáu đi kháng chiến khi mấy tuổi? | Mười bốn tuổi | Bốn mươi tuổi | Bảy tuổi | Sáu mươi tuổi | Chị vào Đội Công an xung phong Đất Đỏ.
+
+== cho
+@ sau -0.4 0 vui; dan 0.6 0 vui; ut 1.4 0.3 vui
++ gio-ca -1.7 0.2; bao-gao 1.8 0
+* dan 4 0 -1.8 3.6
+Chị nhỏ nhắn, nhanh như sóc, giả làm người bán hàng để vào chợ dò la tin tức. Nhiều lần chị báo trước cho cán bộ thoát khỏi vòng vây.
+dan> Bưởi ngọt đây! Bữa nay lính đi càn hướng rẫy đó con!
+? Chị Sáu giả làm gì để lấy tin? | Người bán hàng | Lính gác | Cô giáo | Thợ may | Mưu trí giúp chị nhiều lần qua mắt giặc.
+
+== san
+@ sau 0 0 quyet danh; tay 1.1 -0.2 ngac chay
++ co-lau 1.9 -0.9; khoi 2 -1.5
+* dan 4 -0.6 -1.8 2.8
+Ngày quốc khánh Pháp 14 tháng 7, giặc bắt dân tới dự mít tinh. Chị ném lựu đạn vào khán đài, cuộc mít tinh tan tác, bà con chạy về nhà an toàn.
+sau> Bà con ơi, về nhà mau!
+? Chị Sáu phá cuộc mít tinh nhân ngày gì? | Quốc khánh Pháp | Tết Trung thu | Ngày Nhà giáo | Giỗ Tổ | Giặc bắt dân tới dự nên ai cũng mừng khi nó tan.
+
+== nguc
+@ tay -0.5 0 gian chi; sau 0.6 0 quyet
++ xich 1.6 0.2; ban -1.7 -0.4 20 0.8
+Năm 1950, chị bị bắt. Giặc tra hỏi, dọa nạt, rồi dụ dỗ, chị chỉ im lặng. Trước tòa, chị đứng thẳng, giọng trong veo.
+sau> Yêu nước, chống kẻ cướp nước không phải là tội!
+? Trước tòa, chị Sáu nói điều gì? | Yêu nước không phải là tội | Xin tha tội | Không nói gì | Khai hết | Câu nói ấy làm cả phòng xử án lặng đi.
+
+== cang am
+@ sau 0 0 binh; chu 0.95 0 buon
++ xich -1.5 0.3; dan-chim 0 -1.9
+Vì chị chưa đủ tuổi, chúng không dám xử công khai ở đất liền. Đầu năm 1952, chúng lén đưa chị ra Côn Đảo giữa biển khơi.
+chu> Cô bé này mà chúng cũng sợ đến thế ư?
+? Giặc đưa chị Sáu ra đâu? | Côn Đảo | Phú Quốc | Cát Bà | Hạ Long | Khi ấy Côn Đảo là nhà tù khét tiếng.
+
+== nguc dem
+@ sau 0 0 vui; chu 0.95 0 khoc
++ den -1.8 -0.4
+Đêm cuối cùng, chị hát suốt đêm. Hát bài Lên đàng, hát Tiến quân ca. Tiếng hát len qua song sắt, các buồng giam khác cũng hát theo.
+sau> Các chú, các anh hát cùng em cho vui nhé!
+? Đêm cuối cùng, chị Sáu làm gì? | Hát | Khóc | Ngủ | Viết đơn xin tha | Tiếng hát của chị tiếp sức mạnh cho mọi người.
+
+== bien som
+@ sau 0 0 cuoi; tay 1.2 0 ngac
++ hoa-sen -1.7 0; dan-chim 0 -1.9
+Sớm 23 tháng 1 năm 1952, chị ngắt một bông hoa ven đường cài lên tóc, vừa đi vừa hát. Giặc định bịt mắt, chị gạt ra.
+sau> Không cần bịt mắt tôi. Để tôi nhìn đất nước tôi đến phút cuối!
+? Chị Sáu không cho bịt mắt để làm gì? | Để nhìn đất nước đến phút cuối | Để thấy đường chạy | Vì khăn bẩn | Vì trời tối | Khi ấy chị chưa tròn mười chín tuổi.
+
+== dao
+@ chu 0 0 khoc chap; dan -0.95 0 khoc
++ bia 1.8 -0.7; hoa-sen -1.8 0; den 1.4 0.2
+Những người tù khóc thương chị, đắp mộ, dựng bia bằng xi măng giấu được. Chúa đảo cho đập bia, sáng hôm sau bia mới lại mọc lên. Cứ thế, nhiều lần.
+chu> Chúng đập một, chúng tôi dựng mười!
+? Khi bia mộ chị bị đập, những người tù làm gì? | Dựng lại bia mới | Bỏ đi | Sợ hãi | Không quan tâm | Tình thương và lòng kính trọng mạnh hơn sự đàn áp.
+
+== bien vang
+@ ut 0 0.2 vui chap
++ hoa-sen -1.7 0; bia 1.9 -0.7; co-sao -1.9 -0.9
+* hoc-tro 5 0 -1.8 4.2
+Ngày nay, mộ chị Sáu ở Côn Đảo đêm nào cũng sáng ánh nến, thơm mùi hoa trắng. Bài hát kể rằng mùa hoa lê-ki-ma nở, quê ta miền Đất Đỏ.
+ut> Chị Sáu ơi, hoa lại nở rồi. Em cài cho chị nhé!
+? Bài hát nổi tiếng nhắc tên loài hoa nào quê chị Sáu? | Lê-ki-ma | Hoa sữa | Hoa đào | Hoa phượng | Bài Biết ơn chị Võ Thị Sáu của nhạc sĩ Nguyễn Đức Toàn.

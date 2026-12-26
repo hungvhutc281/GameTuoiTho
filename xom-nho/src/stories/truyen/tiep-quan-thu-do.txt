@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 12: Thăng Long – Hà Nội | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-12-thang-long-ha-noi.jsp
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 16: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965 | https://vietjack.com/lich-su-9-kn/bai-16-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
+luu: Bé Hoa Sữa, anh Thủ đô và bà cụ Hàng Đào là nhân vật kể chuyện. Lời Bác Hồ dặn ở Đền Hùng và ngày bộ đội vào Hà Nội là có thật.
+nhac: VoooVVVooV
+hat: nru5RZMIYRs | Tiến về Hà Nội | NSƯT Tiến Thành và hợp xướng
+tieng: 0 votay; 1 buoc; 2 xe; 3 buoc; 4 reo; 5 reo; 6 votay; 7 trong; 8 cho; 9 xe
+vai anh = Anh Thủ đô | tre ao:#6b7d56 quan:#56663f mu:beo
+vai hoa = Bé Hoa Sữa | be nu ao:#fffdf6 quan:#33475c toc:bim
+vai ba = Bà cụ Hàng Đào | gia nu dai ao:#5a4a3a vien:#e8d9b0 mu:van
+vai bac = Bác Hồ | ao:#a89a7a quan:#8a7a5a toc:ngan rau
+vai me = Mẹ Hoa | nu dai ao:#f3a9bd vien:#fffdf6 toc:bui
+
+== dinhnui som
+@ bac 0 0 vui chi; anh 0.95 0 vui
++ cay -1.9 -1; co-sao 1.9 -0.8
+* bo-doi 6 0 -1.8 4.4
+Tháng 9 năm 1954, trước khi về tiếp quản Hà Nội, các chiến sĩ được gặp Bác ở Đền Hùng. Bác ngồi trên bậc thềm, trò chuyện thân mật.
+bac> Các vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước!
+? Bác Hồ dặn các chiến sĩ ở đâu? | Đền Hùng | Hồ Gươm | Bến Nhà Rồng | Hội An | Lời dặn ấy được khắc đá ở Đền Hùng.
+
+== pho dem
+@ me -0.4 0 vui; hoa 0.6 0.3 vui
++ den-dau 0.2 0.9; co-sao -1.9 -0.8
+Trong thành phố, quân Pháp sắp rút. Chúng định tháo máy móc mang đi. Công nhân đêm ngày canh giữ nhà máy điện, nhà máy nước. Còn mẹ Hoa thì bí mật may cờ.
+hoa> Mẹ ơi, ngôi sao này để con khâu nhé!
+? Công nhân Hà Nội canh giữ những gì? | Nhà máy điện, nhà máy nước | Cửa hàng kẹo | Rạp xiếc | Vườn hoa | Nhờ vậy ngày bộ đội về, đèn vẫn sáng, nước vẫn chảy.
+
+== cau chieu
+@ ba 0 0 vui; hoa 0.9 0.3 vui chi
++ xe-tai -1.8 -1.2 30 0.8
+* linh-tay 5 0.4 -1.8 3.4
+Chiều 9 tháng 10, trời lất phất mưa. Những người lính Pháp cuối cùng lặng lẽ qua cầu Long Biên. Bộ đội ta tiến tới đâu, họ lùi tới đó, không một tiếng súng.
+ba> Tám mươi năm rồi. Đi nhé, đừng bao giờ quay lại!
+? Lính Pháp rời Hà Nội qua cầu nào? | Cầu Long Biên | Cầu Rồng | Cầu Mỹ Thuận | Cầu Thê Húc | Pháp chiếm Hà Nội từ cuối thế kỉ mười chín.
+
+== pho som
+@ me -0.4 0 vui dua; hoa 0.6 0.3 cuoi; ba 1.4 0 vui
++ hoa-dao -1.9 -0.8; co-sao 1.9 -0.8; hoa-sen 0 0.9
+* dan-pho 5 0 -1.8 4.2
+Sáng 10 tháng 10, cả thành phố dậy từ tinh mơ. Nhà nào cũng treo cờ, giăng cổng chào. Áo dài nhiều năm cất trong rương nay được mặc ra phố.
+hoa> Con cầm bó hoa này tặng chú bộ đội đầu tiên con gặp!
+? Hà Nội được giải phóng ngày nào? | 10 tháng 10 năm 1954 | 1 tháng 1 năm 1954 | 30 tháng 4 năm 1975 | 5 tháng 6 năm 1911 | Người Hà Nội gọi là ngày Giải phóng Thủ đô.
+
+== pho vang
+@ anh 0 0 cuoi vay; hoa 0.9 0.3 cuoi dua; me -0.95 0 cuoi
++ co-sao -1.9 -0.8; co-sao 1.9 -0.8; xe-tai 2 -1.6 -30 0.7
+* dan-co 7 0 -1.8 4.6
+Từ năm cửa ô, đoàn quân tiến về, trùng trùng như sóng. Người hai bên đường vẫy cờ, tung hoa, có bà mẹ chạy theo gọi tên con.
+hoa> Chú ơi, cháu tặng chú! Chú tên là gì ạ?
+? Đoàn quân tiến vào Hà Nội từ đâu? | Từ các cửa ô | Từ dưới sông | Từ trên trời | Từ biển | Bài hát Tiến về Hà Nội của Văn Cao có câu: năm cửa ô đón mừng đoàn quân tiến về.
+
+== pho
+@ anh -0.4 0 khoc; ba 0.6 0 khoc om
++ co-sao 1.9 -0.8; cua-hang -2 -1.2 20 0.9
+* dan-co 4 0 -1.8 3.6
+Anh Thủ đô tám năm trước rút qua gầm cầu, hôm nay đứng trước ngôi nhà cũ ở Hàng Đào. Bà cụ sờ lên mặt anh, tay run run.
+ba> Quyết đấy à con? Gầy quá, đen quá, nhưng đúng là con rồi!
+? Anh lính trở về sau bao lâu xa Hà Nội? | Khoảng tám năm | Tám ngày | Tám mươi năm | Tám giờ | Lời hẹn năm 1946 đã được giữ trọn.
+
+== thanh chieu
+@ anh 0 0 quyet chap; hoa 0.9 0.3 vui; me -0.95 0 vui
++ cot-co -1.8 -0.9; co-sao 1.9 -0.8
+* bo-doi 6 0 -1.8 4.2
+Ba giờ chiều, còi Nhà hát Lớn rúc một hồi dài. Tại sân Cột Cờ, lá cờ đỏ sao vàng từ từ kéo lên. Cả thành phố đứng nghiêm, có người vừa hát vừa khóc.
+me> Nghiêm nào con. Quốc ca của mình đấy!
+? Lễ chào cờ chiều hôm ấy diễn ra ở đâu? | Sân Cột Cờ Hà Nội | Trên tàu | Ở Huế | Trong rừng | Cột Cờ Hà Nội nay vẫn đứng sừng sững.
+
+== pho dem
+@ hoa 0 0.2 cuoi; anh 0.95 0 vui; me -0.95 0 vui
++ den-dien -1.8 -0.5; den-sao 1.8 0.1; co-sao -1.9 -1
+* dan-pho 6 0 -1.8 4.4
+Tối ấy, đèn các phố sáng trưng. Bộ đội không vào nhà dân, trải chiếu ngủ ngoài hiên cho khỏi phiền. Các bà bưng nước chè, bưng xôi ra ép ăn cho bằng được.
+hoa> Chú ăn xôi lúa của bà cháu đi, ngon nhất Hà Nội luôn!
+? Vì sao bộ đội ngủ ngoài hiên? | Để không làm phiền dân | Vì thích ngắm trăng | Vì bị đuổi | Vì nóng | Bộ đội của dân thì không lấy của dân cái kim sợi chỉ.
+
+== lop sang
+@ me 0 0 vui chi; hoa -0.95 0.2 vui gio
++ bang -1.9 -0.9 20 0.9; co-sao 1.9 -0.8
+* hoc-tro 5 0 -1.5 4
+Hôm sau, chợ họp, tàu điện leng keng, trường học mở cửa. Hoa đến lớp, lần đầu tiên bài học bắt đầu bằng ba chữ: Thủ đô ta.
+hoa> Thủ đô ta là Hà Nội ạ!
+? Thủ đô của nước ta là thành phố nào? | Hà Nội | Đà Nẵng | Cần Thơ | Hải Phòng | Hà Nội đã hơn nghìn năm tuổi.
+
+== ho hoa
+@ hoa 0 0.2 vui chi; ba 0.95 0 vui
++ co-sao -1.9 -0.8; hoa-dao 1.9 -0.8
+Mỗi mùa thu, hoa sữa thơm trên phố, người Hà Nội lại nhớ ngày năm cửa ô rợp cờ. Năm 1999, Hà Nội được UNESCO tặng danh hiệu Thành phố vì hòa bình.
+hoa> Thành phố của chúng em là thành phố vì hòa bình!
+? UNESCO tặng Hà Nội danh hiệu gì? | Thành phố vì hòa bình | Thành phố tuyết | Thành phố ngầm | Thành phố bay | Người Hà Nội rất yêu và quý hòa bình.

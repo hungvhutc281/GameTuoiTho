@@ -1,0 +1,84 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 16: Việt Nam dưới thời Nguyễn (nửa đầu thế kỉ XIX) | https://vietjack.com/lich-su-8-kn/bai-16-viet-nam-duoi-thoi-nguyen-nua-dau-the-ki-xix.jsp
+nguon: Wikipedia tiếng Việt: Truyện Kiều | https://vi.wikipedia.org/wiki/Truy%E1%BB%87n_Ki%E1%BB%81u
+luu: Bé Lam và bà ru cháu là nhân vật kể chuyện. Cuộc đời Nguyễn Du và 3.254 câu thơ Kiều là có thật.
+nhac: dlbednobrV
+tieng: 0 chimhot; 1 sam; 2 ech; 3 tranh62 tranh69; 5 nguaphi; 7 but; 9 votay
+vai du = Nguyễn Du | dai ao:#4a5a7a vien:#e8d9b0 mu:khan
+vai nho = Cậu Chiêu Bảy | be dai ao:#5f8a6a vien:#e8d9b0 mu:khan
+vai me = Mẹ Nguyễn Du | nu dai ao:#c9677a vien:#fff2d0 toc:bui
+vai ba = Bà cụ | gia nu ao:#8a5a4a mu:khan
+vai lam = Bé Lam | be nu ao:#e8a530 quan:#7a4a3a toc:bim
+
+== nha chieu
+@ me -0.4 0 vui; nho 0.7 0.3 vui
++ dan-bau -1.9 -0.2 0 0.8; sach 1.8 -0.3
+Nguyễn Du sinh ở Thăng Long, trong một gia đình quan lớn. Mẹ người Kinh Bắc, hát quan họ rất hay. Cậu bé lớn lên giữa sách vở và những câu hát ru.
+nho> Mẹ hát nữa đi, con nghe mãi không chán!
+? Mẹ của Nguyễn Du quê ở đâu? | Kinh Bắc | Cà Mau | Lạng Sơn | Huế | Kinh Bắc nay là Bắc Ninh, quê hương của hát quan họ.
+
+== pho am
+@ nho 0 0.2 buon om
++ khoi -1.9 -1.2 0 0.8; sach 1.6 0
+Mười tuổi cậu mất cha, mười ba tuổi mất mẹ. Rồi kinh thành loạn lạc, nhà cửa bị đốt phá. Cậu công tử hôm nào phải nay ở nhờ nhà này, mai ở nhờ nhà khác.
+nho> Nhà mình ở đâu bây giờ hả mẹ ơi?
+? Tuổi thơ Nguyễn Du có chuyện gì buồn? | Mồ côi cha mẹ rất sớm | Bị mất diều | Không được ăn kẹo | Bị lạc trong rừng | Vì thế ông rất thương những người khổ đau.
+
+== lang dem
+@ du -0.4 0 buon nghi; ba 0.7 0 binh dua
++ den-dau 0 0.8; noi 1.8 -0.3
+Mười năm lưu lạc, ông sống giữa những người nông dân nghèo. Ông nghe họ hò khi cấy lúa, nghe hát ví trong phường vải, nghe các bà ru cháu bằng ca dao.
+ba> Cậu ăn củ khoai cho ấm bụng. Nhà tôi chỉ có thế thôi.
+? Nguyễn Du học lời ăn tiếng nói đẹp từ ai? | Người dân lao động | Con vẹt | Quan nhà Thanh | Cái loa | Ông viết: nghe tiếng hát thôn dã mà học được lời trồng dâu, trồng gai.
+
+== nha dem
+@ du 0 0 nghi viet
++ den-dau 0 0.9; nghien -1 0.6; sach 1.7 -0.3
+Đọc một cuốn truyện cũ của Trung Hoa kể về nàng Thúy Kiều tài sắc mà gặp toàn chuyện đau lòng, ông thương quá. Ông quyết định kể lại chuyện ấy bằng thơ của người Việt.
+du> Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau.
+? Nhân vật chính trong truyện thơ của Nguyễn Du là ai? | Thúy Kiều | Tấm | Mị Châu | Âu Cơ | Đây cũng là hai câu mở đầu của Truyện Kiều.
+
+== ho hoa
+@ du 0 0 vui viet
++ hoa-dao -1.8 -0.7; sen 1.9 -0.6; dan-chim 0 -1.8
+Ông viết bằng thơ lục bát, câu sáu chữ rồi câu tám chữ, giống như lời ru. Cảnh trong thơ đẹp như tranh, đọc lên là thấy cỏ, thấy hoa, thấy cả làn gió.
+du> Cỏ non xanh tận chân trời, cành lê trắng điểm một vài bông hoa.
+? Thơ lục bát có câu mấy chữ? | Sáu chữ và tám chữ | Năm chữ và năm chữ | Một chữ | Mười chữ | "Lục" là sáu, "bát" là tám.
+
+== cung
+@ du 0 0 binh chap
++ ngua -1.9 -0.9 30 0.8; cuon-to 1.8 -0.3
+Triều Nguyễn mời ông ra làm quan. Năm 1813, ông dẫn đầu đoàn sứ sang nhà Thanh. Đi đến đâu, thấy người nghèo khổ, ông đều viết thơ thương họ.
+du> Người khổ ở nước nào thì nước mắt cũng mặn như nhau.
+? Năm 1813, Nguyễn Du đi đâu? | Đi sứ nhà Thanh | Đi biển Đông | Đi săn | Lên Mặt Trăng | Ông làm Chánh sứ, người đứng đầu đoàn sứ.
+
+== cho
+@ ba -0.5 0 vui chi; lam 0.5 0.3 vui
++ sach 1.8 -0.2; bao-gao -1.9 -0.2 20 0.8
+* dan 6 0 -1.7 4.4
+Truyện Kiều có 3.254 câu thơ. Người ta chép tay, truyền nhau, rồi thuộc lòng. Người không biết chữ cũng thuộc hàng trăm câu, ngâm nga khi gánh hàng ra chợ.
+lam> Bà không biết chữ mà bà thuộc cả quyển ạ?
+ba> Bà học bằng tai, cháu ạ!
+? Truyện Kiều dài bao nhiêu câu thơ? | 3.254 câu | 10 câu | 100 câu | 20 câu | Người xưa thuộc Kiều vì lời thơ gần gũi như lời ăn tiếng nói.
+
+== nha am
+@ ba -0.3 0.1 vui om; lam 0.7 0.3 vui
++ vong 1.7 -0.8 0 0.9
+Người Việt yêu Kiều đến nỗi có trò lẩy Kiều, đố Kiều, có cả hát ru bằng Kiều. Buồn cũng mở Kiều, vui cũng đọc Kiều.
+ba> Ngủ đi cháu, bà ru câu Kiều cho nghe.
+? Người Việt dùng Truyện Kiều để làm gì? | Ngâm, đố, ru con | Gói bánh | Lợp nhà | Đánh giặc | Truyện Kiều đã đi vào đời sống của người Việt.
+
+== cung am
+@ du 0 0 buon nghi
++ den -1.8 -0.4; sach 1.7 -0.2
+Năm 1820, ông mất ở Huế. Lúc sinh thời, ông từng tự hỏi không biết ba trăm năm nữa có ai khóc mình không. Ông nào ngờ cả dân tộc vẫn nhớ tới ông.
+du> Ba trăm năm nữa, còn ai nhớ Tố Như không nhỉ?
+? Tố Như là tên chữ của ai? | Nguyễn Du | Nguyễn Trãi | Lê Lợi | Trần Quốc Toản | Tố Như là tên tự của Nguyễn Du.
+
+== lop vang
+@ lam -0.4 0.2 cuoi reo; ba 0.7 0 vui
++ bang -1.9 -0.9 20 0.9; sach 1.8 -0.3; hoa-sen 2.1 0.2
+* hoc-tro 5 0 -1.5 4
+Năm 1965, thế giới cùng kỷ niệm hai trăm năm ngày sinh của Nguyễn Du. Truyện Kiều đã được dịch ra hàng chục thứ tiếng. Người Việt gọi ông là Đại thi hào dân tộc.
+lam> Tiếng Việt mình đẹp ghê bà nhỉ!
+? Người Việt tôn Nguyễn Du là gì? | Đại thi hào dân tộc | Ông vua bóng đá | Danh y | Trạng Lường | Ông đã làm cho tiếng Việt thêm giàu, thêm đẹp.

@@ -1,0 +1,90 @@
+loai: Chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
+nguon: Wikipedia tiếng Việt: Lê Đình Chinh | https://vi.wikipedia.org/wiki/L%C3%AA_%C4%90%C3%ACnh_Chinh
+nguon: Wikipedia tiếng Việt: Chiến tranh biên giới Việt–Trung 1979 | https://vi.wikipedia.org/wiki/Chi%E1%BA%BFn_tranh_bi%C3%AAn_gi%E1%BB%9Bi_Vi%E1%BB%87t_%E2%80%93_Trung_1979
+luu: Bé Sẩu, thầy Páo và ông Sùng là nhân vật kể chuyện. Anh Lê Đình Chinh, ngày 17 tháng 2 năm 1979 và lệnh tổng động viên là có thật; chuyện chiến tranh được kể nhẹ cho bé.
+nhac: dnlhbhkbvt
+hat: VFh0dqw4y08 | Chiều biên giới | Thúy Lan
+tieng: 0 chimhot; 1 buoc; 2 no; 3 trong; 4 buoc; 5 no; 6 xe; 7 chuong72; 8 cho; 9 trong
+vai sau = Bé Sẩu | be nu ao:#26334a quan:#26222a khan:#c03a3a toc:bim
+vai pao = Thầy Páo | tre ao:#33475c quan:#26334a khan:#26222a mu:khan
+vai ong = Ông Sùng | gia raubac ao:#26334a quan:#26222a khan:#26222a mu:khan
+vai chinh = Anh Lê Đình Chinh | tre ao:#7a8a4a quan:#5a6a3a mu:coi mau:#6a7a3a
+vai bd = Chú bộ đội biên phòng | ao:#7a8a4a quan:#5a6a3a mu:coi mau:#6a7a3a
+
+== nui hoa
+@ sau 0 0.2 cuoi; pao 1 0 vui
++ hoa-dao -1.8 -0.5; cay-dao 1.9 -1.2; ngua -1.9 -1.6 30 0.8
+* hoc-tro 3 0.2 -1.8 3
+Bản của Sẩu nằm sát cột mốc biên giới. Mùa xuân, hoa đào nở hồng cả sườn núi. Đứng ở sân trường, nhìn thấy cả núi bên kia.
+sau> Thầy ơi, hoa đào bên ấy có giống bên mình không ạ?
+? Bản của Sẩu nằm ở đâu? | Sát biên giới phía Bắc | Giữa biển | Trong thành phố | Ở đồng bằng | Biên giới Việt Trung dài hơn một nghìn bốn trăm cây số.
+
+== biengioi
+@ chinh 0 0 quyet; sau -0.95 0.3 vui; bd 1 0 binh
++ cot-moc 1.8 -0.4; cay -1.9 -1.2
+Mùa thu năm 1978, biên giới không còn yên. Anh Lê Đình Chinh, chiến sĩ trẻ quê Thanh Hóa, đứng ra che chở đồng bào bị hành hung ở Lạng Sơn.
+chinh> Không ai được đụng tới dân mình!
+? Anh Lê Đình Chinh đã làm gì? | Đứng ra che chở đồng bào | Đi buôn | Trốn về nhà | Đi câu | Anh hi sinh ngày 25 tháng 8 năm 1978, mới mười tám tuổi.
+
+== nui am
+@ ong 0 0 quyet; pao 1 0 lo; sau -0.95 0.3 lo om
++ khoi -1.9 -1.6; khoi 1.9 -1.8
+* dan 3 0 -1.8 3
+Sáng 17 tháng 2 năm 1979, tiếng pháo xé tan sương núi. Trung Quốc đưa hàng chục vạn quân tràn qua toàn tuyến biên giới phía Bắc nước ta.
+ong> Thầy Páo, đưa bọn trẻ vào hang trước đi!
+? Cuộc chiến ở biên giới phía Bắc bắt đầu ngày nào? | 17 tháng 2 năm 1979 | 2 tháng 9 năm 1945 | 30 tháng 4 năm 1975 | 7 tháng 5 năm 1954 | Khi ấy phần lớn bộ đội chủ lực của ta đang ở phía Nam.
+
+== biengioi chieu
+@ bd 0 0 quyet chi; ong -1 0 quyet; pao 1 0 quyet
++ khoi 1.9 -1.7; bao-gao -1.8 0.1; hom-dan 1.8 0.3
+* bo-doi 4 0 -1.8 3.6
+Bộ đội biên phòng, dân quân các bản và cả thầy giáo cầm súng giữ từng ngọn đồi, từng khúc suối. Người ít mà không ai lùi.
+bd> Sau lưng mình là bản làng. Không lùi nữa!
+? Những ai cùng giữ biên giới những ngày đầu? | Bộ đội biên phòng và dân quân các bản | Khách du lịch | Chỉ có trẻ em | Không ai cả | Đồng bào Tày, Nùng, Mông, Dao cùng đứng chung một chiến hào.
+
+== hang am
+@ pao 0 0 binh om; sau 0.95 0.3 buon ngoi
++ sach -1.6 0.4; den-dau 1.6 0.4; noi -1.8 0
+* hoc-tro 4 0 -1.6 3.4
+Trong hang đá, thầy Páo thắp đèn, lấy than viết lên vách. Ngoài kia tiếng pháo còn vọng, trong này các em vẫn đánh vần khe khẽ.
+pao> Hôm nay ta học chữ "nước". Nước, là đất nước.
+? Trong hang, thầy Páo dạy các em chữ gì? | Chữ "nước" | Chữ "kẹo" | Chữ "mèo" | Chữ "xe" | Giữ được chữ là giữ được niềm tin.
+
+== quangtruong
+@ bd 0 0 quyet reo; pao 1 0 quyet
++ co-sao -1.9 -0.8; loa 1.8 -0.4
+Ngày 5 tháng 3, nước ta ra lệnh tổng động viên: toàn dân sẵn sàng bảo vệ Tổ quốc. Cả nước hướng về biên giới, nhà nhà tiễn con lên đường.
+bd> Cả nước đang ở sau lưng chúng ta!
+? "Tổng động viên" nghĩa là gì? | Kêu gọi toàn dân bảo vệ đất nước | Tổ chức đá bóng | Cho học sinh nghỉ hè | Mở chợ phiên | Từng đoàn tàu chở bộ đội ngược lên phía Bắc.
+
+== duongrung vang
+@ ong 0 0 cuoi; sau -0.95 0.3 cuoi reo; bd 1 0 cuoi vay
++ xe-tai 1.9 -1.3 -30 0.8; co-sao -1.9 -0.9
+* bo-doi 4 0 -1.8 3.8
+Chịu thiệt hại nặng và bị cả thế giới lên tiếng phản đối, quân Trung Quốc phải rút về nước trong tháng 3. Dân bản từ hang núi trở về.
+sau> Hoa đào nhà mình vẫn còn nở kìa ông ơi!
+? Cuối cùng cuộc chiến năm 1979 thế nào? | Quân Trung Quốc phải rút về | Ta mất biên giới | Không có gì | Hai bên đua ngựa | Nhưng tiếng súng ở vài nơi như Vị Xuyên còn kéo dài tới năm 1989.
+
+== nui chieu
+@ sau 0 0.2 buon; pao 1 0 buon; ong -1 0 binh
++ bia 1.8 -0.8; hoa-dao -1.8 -0.4; hoa-sen 1.5 0.5
+Nhiều chú bộ đội đã nằm lại bên những sườn đá. Ở Vị Xuyên, có người khắc lên báng súng lời thề sống chết với từng tảng đá quê hương.
+ong> Đá ở đây cũng biết nhớ người, cháu ạ.
+? Vì sao ông Sùng nói đá biết nhớ người? | Vì nhiều chiến sĩ đã nằm lại nơi này | Vì đá biết nói | Vì đá có mắt | Vì đá biết đi | Nghĩa trang Vị Xuyên ở Hà Giang quanh năm có người tới thắp hương.
+
+== cho hoa
+@ sau 0 0.2 cuoi; ong 1 0 cuoi
++ ngua -1.9 -1.2 30 0.8; gio-ca -1.6 0.4
+* dan 4 0 -1.8 3.8
+Năm 1991, hai nước làm lành, chợ biên giới lại họp. Hai bên ngồi lại, cắm từng cột mốc cho rõ ràng, để con cháu sống yên bên nhau.
+sau> Cột mốc đứng đó, ai cũng nhìn thấy, khỏi cãi nhau!
+? Hai nước làm gì để giữ biên giới yên bình? | Cùng cắm cột mốc rõ ràng | Xây tường cao | Đào hào | Bỏ hoang | Ghi nhớ quá khứ, trân trọng hòa bình.
+
+== nui hoa
+@ sau 0 0.2 vui chi; pao 1 0 vui
++ co-sao -1.8 -0.8; hoa-dao 1.8 -0.4; cot-moc -1.4 0.3
+* hoc-tro 5 0 -1.8 4.2
+Mỗi sáng thứ Hai, trường của Sẩu chào cờ ngay dưới chân cột mốc. Gió núi thổi lá cờ bay, cánh hoa đào rơi trên vai áo học trò.
+sau> Đất nước bắt đầu từ sân trường em đấy!
+? Mỗi sáng thứ Hai trường của Sẩu làm gì? | Chào cờ bên cột mốc | Đi chợ | Đi săn | Ngủ nướng | Ở nơi địa đầu, lá cờ có ý nghĩa thật đặc biệt.

@@ -1,9 +1,9 @@
-// Giọng kể chuyện thu sẵn, mỗi câu một tệp, xem cong-cu/giong-doc/doc.py. Người kể ở mọi chuyện là một giọng nữ Bắc trầm ấm; nhân vật nam nói bằng giọng nam trầm hùng, trẻ con và phụ nữ có giọng riêng.
+// Giọng kể chuyện thu sẵn, mỗi câu một tệp, xem cong-cu/giong-doc/doc.py. Sáu giọng nữ Bắc trầm ấm thay nhau kể, mỗi chuyện một người; nhân vật nam nói bằng giọng nam trầm hùng, trẻ con và phụ nữ có giọng riêng.
 import { phatLoi, taiTruoc } from '../audio.ts';
 import type { Chuyen } from './kich-ban.ts';
 
 /** Thu lại câu nào thì tăng số này để máy người chơi tải bản mới. */
-const BAN_THU = 1;
+const BAN_THU = 2;
 /** Câu 0 là lời kể, từ câu 1 là lời thoại. */
 const tepLoi = (id: string, trang: number, cau: number) => `./am/chuyen/${id}/${trang}-${cau}.mp3?v=${BAN_THU}`;
 

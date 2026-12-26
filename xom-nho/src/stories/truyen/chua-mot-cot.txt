@@ -1,0 +1,82 @@
+loai: Truyền thuyết và chính sử
+nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 9: Triều Lý và việc định đô ở Thăng Long | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-9-trieu-ly-va-viec-dinh-do-o-thang-long.jsp
+nguon: Wikipedia tiếng Việt: Chùa Một Cột | https://vi.wikipedia.org/wiki/Ch%C3%B9a_M%E1%BB%99t_C%E1%BB%99t
+luu: Giấc mơ của nhà vua được chép trong sách sử xưa như một điềm lành. Bác thợ mộc và bé Sen là nhân vật kể chuyện.
+nhac: neQnooklbt
+tieng: 0 mo; 1 mo; 3 bua go2; 4 go2 nuoc; 5 cong; 6 reo; 7 no; 8 bua; 9 chimhot
+vai vua = Vua Lý Thái Tông | dai ao:#e8b84a vien:#a8432e mu:vua rau
+vai su = Sư Thiền Tuệ | gia dai ao:#a8672e vien:#e8c98a toc:troc
+vai tho = Bác thợ mộc | ao:#6a5a44 quan:#3a332c mu:khan
+vai sen = Bé Sen | be nu ao:#e87a9a quan:#5a8a5a toc:bim
+vai kts = Bác kiến trúc sư | ao:#e9dcc0 quan:#4a4a5a toc:ngan
+
+== cung dem
+@ vua 0 0 ngu nam
++ den -1.8 -0.4; den-dau 1.8 -0.4
+Hơn chín trăm năm trước, ở kinh thành Thăng Long có vua Lý Thái Tông. Vua chăm lo việc nước, lại rất mộ đạo Phật. Một đêm, vua nằm mơ một giấc mơ lạ.
+? Vua Lý Thái Tông sống ở kinh thành nào? | Thăng Long | Phú Xuân | Cổ Loa | Hoa Lư | Thăng Long chính là Hà Nội ngày nay.
+
+== troi vang
+@ vua 0 0 ngac chap
++ hoa-sen 0 -1.4 0 1.8; hoa-sen -1.7 -0.8; hoa-sen 1.7 -0.8
+Trong mơ, vua thấy Phật Bà Quan Âm ngồi trên một đóa sen tỏa sáng, đưa tay dắt vua lên đài sen. Hương thơm bay ngào ngạt.
+vua> Đẹp quá! Đóa sen sáng như mặt trăng rằm.
+? Trong mơ, Phật Bà ngồi trên gì? | Đóa sen | Con voi | Chiếc thuyền | Ngọn núi | Hoa sen là hình ảnh trong sạch, cao quý.
+
+== cung som
+@ vua -0.6 0 nghi; su 0.6 0 vui chap
+Tỉnh dậy, vua kể cho quần thần nghe. Nhà sư Thiền Tuệ khuyên vua dựng một ngôi chùa giống như đài sen trong mộng để cầu cho nước được bình yên lâu dài.
+su> Xin bệ hạ dựng một cột đá giữa hồ, trên cột làm tòa sen.
+vua> Hay lắm! Chỉ một cột thôi, như cuống sen vậy.
+? Nhà sư khuyên vua dựng chùa giống gì? | Đài sen trên một cột | Con rồng | Quả bóng | Chiếc nón | Chùa Một Cột mô phỏng bông sen mọc lên từ nước.
+
+== ho
+@ tho -0.5 0 nghi; sen 0.6 0.3 ngac chi
++ dong-go 1.7 -0.4 20 0.8; ho-nuoc 1.9 -0.8; gach -1.8 -0.3
+Tin truyền đi, thợ giỏi khắp nơi về Thăng Long. Bác thợ mộc gãi đầu mãi. Cả một ngôi chùa mà chỉ đứng trên một cây cột, làm sao cho khỏi đổ?
+sen> Bác ơi, bông sen ngoài ao cũng chỉ có một cuống mà đâu có đổ!
+? Bé Sen gợi ý cho bác thợ nhìn vào đâu? | Bông sen có một cuống | Con cua | Quả bưởi | Cái chổi | Quan sát thiên nhiên giúp ta nghĩ ra điều hay.
+
+== ho sang
+@ tho -0.4 0 vui chi; sen 0.7 0.3 vui
++ chua-mot-cot 0.1 -1.9 0 1; thang -1.7 -0.6; sen 1.8 -0.7
+Bác thợ sáng mắt ra. Bác cho những thanh gỗ tỏa từ thân cột lên, đỡ lấy sàn chùa như những cánh sen xòe. Gỗ ghép vào nhau bằng mộng, chắc như một khối.
+tho> Cột là cuống, gỗ chống là đài, chùa là hoa!
+? Những thanh gỗ chống giống phần nào của bông sen? | Đài sen nâng cánh hoa | Hạt sen | Rễ sen | Con ếch | Nhờ các thanh chống, ngôi chùa đứng vững trên một cột.
+
+== ho vang
+@ vua -0.9 0 vui chap; su -1.7 0 vui chap; sen 1.3 0.3 cuoi
++ chua-mot-cot 0.2 -1.7 0 1.1; hoa-sen 1.9 -0.6
+* dan 3 -1.5 -1.5 1.6
+Mùa đông năm 1049, ngôi chùa hoàn thành, đặt tên là Diên Hựu, nghĩa là phúc lành dài lâu. Các nhà sư đi vòng quanh hồ, tụng kinh cầu cho đất nước bình yên.
+vua> Mong muôn dân được bình yên như mặt hồ này.
+? Tên chùa "Diên Hựu" nghĩa là gì? | Phúc lành dài lâu | Nước chảy mau | Trăng rất sáng | Rồng bay lên | Chùa được dựng năm 1049 thời nhà Lý.
+
+== ho hoa
+@ sen -0.9 0.3 cuoi; tho 1.1 0 vui; su 1.8 0 vui
++ chua-mot-cot 0.1 -1.8 0 1.1
+* dan-reo 4 -1.6 -1.3 1.8
+Từ đó, mỗi độ lễ Phật, dân kinh thành lại dắt nhau ra xem chùa đứng trên mặt nước. Trẻ con thích nhất là cúi nhìn thấy có tới hai ngôi chùa.
+sen> Một chùa trên hồ, một chùa dưới nước kìa bác!
+? Vì sao bé Sen thấy hai ngôi chùa? | Chùa in bóng xuống nước | Có hai chùa thật | Bé ngủ mơ | Có người vẽ | Mặt hồ phẳng lặng soi bóng như tấm gương.
+
+== ho am
+@ sen 0 0.2 khoc quy; tho -1 0 buon
++ khoi 1.8 -1 0 0.8; dong-go -1.8 -0.3 20 0.8
+Chùa được sửa lại nhiều lần qua các đời. Đến tháng 9 năm 1954, trước khi rút khỏi Hà Nội, quân Pháp đặt mìn phá chùa. Tòa sen gỗ đổ sập xuống hồ.
+sen> Bông sen của mình gãy mất rồi!
+? Ai đã phá chùa Một Cột năm 1954? | Quân Pháp trước khi rút đi | Cơn gió | Bác thợ mộc | Con rồng | Sau đó nhân dân ta đã dựng lại chùa.
+
+== ho sang
+@ kts -0.4 0 quyet chi; sen 0.6 0.3 vui
++ chua-mot-cot 0.1 -1.9 0 1; dong-go 1.8 -0.4 20 0.8; thang -1.7 -0.6
+Hòa bình về, Nhà nước cho dựng lại ngay. Kiến trúc sư Nguyễn Bá Lăng và những người thợ khéo ghép từng thanh gỗ theo đúng dáng cũ. Năm 1955, bông sen lại nở.
+kts> Phải giống như xưa, để trẻ em mai sau còn được ngắm.
+? Chùa Một Cột được dựng lại năm nào? | Năm 1955 | Năm 1010 | Năm 2010 | Năm 1789 | Chỉ một năm sau ngày Thủ đô giải phóng.
+
+== ho sang
+@ sen -0.8 0.3 cuoi reo; kts 1 0 vui
++ chua-mot-cot 0.1 -1.7 0 1.15; co 2.1 -0.7; sen -1.8 -0.5
+Ngày nay, chùa Một Cột nằm gần Lăng Bác ở Ba Đình, là hình ảnh quen thuộc của Hà Nội. Bé có thể nhìn thấy đóa sen ấy trong sách, trên tranh, và ngoài đời thật.
+sen> Ngôi chùa bé xíu mà cả nước đều biết!
+? Chùa Một Cột ngày nay ở gần đâu? | Lăng Bác, Ba Đình | Vịnh Hạ Long | Chợ Bến Thành | Sông Hương | Đây là một biểu tượng của Thủ đô Hà Nội.
