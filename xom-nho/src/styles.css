@@ -96,6 +96,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .tai-khoan { width: 236px; }
   .tai-khoan h3 { margin-top: 0; }
 }
+/* Bảng lưu ảnh, xem luu-anh.ts: ảnh phải nhấn giữ được để lưu */
+.luu-anh { width: max-content; max-width: none; max-height: none; padding: 0; color: var(--ink); background: none; border: 0; overflow: visible; }
+.luu-anh::backdrop { background: rgba(35, 18, 10, .62); }
+.luu-anh .panel { position: relative; width: auto; max-width: none; padding: 14px; }
+.luu-anh img { display: block; margin: 0 auto; max-width: min(100vw - 56px, 560px); max-height: calc(100dvh - 240px); border: 2.5px solid var(--ink); border-radius: 10px; background: #fff; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
+.luu-anh .round { position: absolute; right: -14px; top: -14px; }
+.luu-loi { width: min(100vw - 56px, 400px); margin: 10px auto 0; }
+.luu-loi p { font-size: .95rem; line-height: 1.35; overflow-wrap: anywhere; text-wrap: pretty; }
+.luu-loi .pair { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 10px; }
+.luu-loi .btn { padding: 11px 12px; font-size: 1rem; }
+@media (orientation: landscape) and (max-height: 620px) {
+  .luu-anh .panel { display: flex; align-items: center; gap: 16px; }
+  .luu-anh img { max-width: calc(100vw - 340px); max-height: calc(100dvh - 72px); }
+  .luu-loi { width: 236px; margin: 0; }
+  .luu-loi .pair { grid-auto-flow: row; }
+}
 .book span { padding: 4px 9px; font-size: .84rem; font-weight: 700; line-height: 1.4; white-space: nowrap; background: var(--muc); border-radius: 99px; }
 .khus, .mons { display: grid; grid-auto-flow: dense; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .khu, .mon { display: flex; flex-direction: column; height: 100%; overflow: hidden; padding-bottom: 10px; color: var(--ink); text-decoration: none; line-height: 1.3; background: var(--trang); border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink); transition: transform .08s, box-shadow .08s; }

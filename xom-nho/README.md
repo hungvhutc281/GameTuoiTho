@@ -41,6 +41,7 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | `src/audio.ts` | Phát nhạc, tiếng nền, tiếng động. `src/am/phoi.ts`: trang nào, trò nào dùng nhạc gì. `src/stories/nhac.ts`: nhạc và tiếng động của từng chuyện. `src/am/bang.ts` là tệp tự sinh, đừng sửa tay |
 | `src/am-luong.ts` | Bảng Âm lượng: bốn thanh kéo Cả app, Trò chơi, Nhạc nền, Giọng đọc |
 | `src/ung-ho.ts` | Thẻ "Ủng hộ tác giả" ở trang đầu, mở mã QR, tên chủ tài khoản và số tài khoản. Đổi tài khoản thì thay `public/img/ung-ho.png` và sửa `TAI_KHOAN` cho khớp |
+| `src/luu-anh.ts` | Bảng lưu ảnh, dùng cho nút Lưu ảnh ở bàn thủ công, Tải mẫu về in, và nút Khoe ở máy không gửi thẳng được. iPhone thì mở bảng Chia sẻ, trình duyệt thường thì tải tệp, trong Zalo và Facebook thì nhấn giữ vào ảnh |
 | `src/giong.ts`, `src/am/loi.ts` | Đọc chữ bằng giọng nữ thu sẵn; lời chào, lời khen, lời động viên |
 | `src/am/hieu.ts` | Tiếng hiệu riêng của từng khu: lúc bước vào, lúc thắng, lúc chưa qua |
 | `public/am/` | `nhac/`: 70 bản nhạc nền, mỗi trò, mỗi món đồ chơi, mỗi bài toán một bản trùng tên. `giong/`: giọng đọc. `nen/`: gió, mưa, chim, dế, chợ. `tieng/`: tiếng động. `vat/`: 60 tiếng thật của con vật, tàu xe, con người trong phần toán, có `NGUON.txt` riêng. `NGUON.txt`: nguồn và giấy phép từng tiếng |

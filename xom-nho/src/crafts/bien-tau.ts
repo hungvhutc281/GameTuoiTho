@@ -1,5 +1,6 @@
 // Ý tưởng để mỗi bé làm ra một món không giống ai, và mẫu tải về in ra giấy.
 import { INK, type Ctx } from '../art/figures.ts';
+import { luuAnh } from '../luu-anh.ts';
 import { TAU, canh, da, dongDau, tron } from './do-nghe.ts';
 import { PN, TRANH, matNa } from './mon.ts';
 
@@ -42,5 +43,5 @@ export const MAU_IN: Record<string, Ve> = {
 let lan = 0;
 export function taiMau(id: string, ten: string) {
   const W = 1240, H = 1754, el = document.createElement('canvas'); el.width = W; el.height = H; const c = el.getContext('2d')!; c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = INK; c.textAlign = 'center'; c.font = '700 54px "Be Vietnam Pro", sans-serif'; c.fillText(ten, W / 2, 150); c.font = '500 34px "Be Vietnam Pro", sans-serif'; c.fillText('Tô màu, cắt theo nét rồi làm nhé. Tên bé: ..............................', W / 2, 1640);
-  c.translate(W / 2, 880); c.scale(520, 520); c.lineCap = c.lineJoin = 'round'; MAU_IN[id](c, lan++); const a = document.createElement('a'); a.href = el.toDataURL('image/png'); a.download = `mau-${id}-${lan}.png`; a.click();
+  c.translate(W / 2, 880); c.scale(520, 520); c.lineCap = c.lineJoin = 'round'; MAU_IN[id](c, lan++); luuAnh(el.toDataURL('image/png'), `mau-${id}-${lan}.png`);
 }

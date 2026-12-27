@@ -245,5 +245,5 @@ export function choi3d(canvas: HTMLCanvasElement, id: string, b: Bai, bao: (s: s
     da: (map, sang = false) => (sang ? new MeshBasicMaterial({ map, transparent: true, alphaTest: 0.35, side: DoubleSide }) : (toon({ map, transparent: true, alphaTest: 0.35, side: DoubleSide }) as unknown as MeshBasicMaterial)),
   });
   sk.mo(docChuyen(VAI + canh.kich), 0, undefined, canh.them);
-  return { nhan: () => canh.nhan(), chup: (w: number, h: number) => sk.chup(w, h), stop() { sk.stop(); anh.forEach((t) => t.dispose()); } };
+  return { nhan: () => canh.nhan(), chup: (w: number, h: number, kieu?: string) => sk.chup(w, h, kieu), stop() { sk.stop(); anh.forEach((t) => t.dispose()); } };
 }

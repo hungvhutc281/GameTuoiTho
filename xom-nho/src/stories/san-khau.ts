@@ -17,7 +17,7 @@ const TIN: Partial<Record<string, Sky>> = { nha: ['#6b4a34', '#8a6040'], phu: ['
 
 /** Gắn thêm đồ vào cảnh trước khi gom lưới; trả về khung nhìn nếu cần rộng hơn mức tự canh. */
 export type Them = (k: Kit, ai: DienVien[]) => { rong?: number; cao?: number; x?: number; y?: number; z?: number } | void;
-export interface SanKhau { mo(c: Chuyen, trang: number, sa?: (k: Kit) => Cam[], them?: Them): void; noi(id: string | null, net?: Net): void; /** Có gì che kín cảnh thì ngừng vẽ cho máy đỡ nóng. */ nghi(on: boolean): void; /** Vị trí đầu người nói trên màn hình, tính từ góc trên trái khung. */ cho(id: string): [number, number] | null; stop(): void; chup(w: number, h: number): string; readonly tam: number; onFrame: () => void }
+export interface SanKhau { mo(c: Chuyen, trang: number, sa?: (k: Kit) => Cam[], them?: Them): void; noi(id: string | null, net?: Net): void; /** Có gì che kín cảnh thì ngừng vẽ cho máy đỡ nóng. */ nghi(on: boolean): void; /** Vị trí đầu người nói trên màn hình, tính từ góc trên trái khung. */ cho(id: string): [number, number] | null; stop(): void; chup(w: number, h: number, kieu?: string): string; readonly tam: number; onFrame: () => void }
 
 export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -98,10 +98,11 @@ export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
     mo, noi(id, net) { for (const a of ai) { a.noi = a.id === id; if (a.noi && net) a.net = net; } who = ai.find((a) => a.id === id) ?? null; }, nghi(on) { che = on; wake(); },
     cho(id) { const a = ai.find((x) => x.id === id); if (!a) return null; p.copy(a.dau).project(cam); return [((p.x + 1) / 2) * W, ((1 - p.y) / 2) * H]; },
     stop() { loop.stop(); io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', wake); kit?.drop(); sun.dispose(); for (const x of dungChung) x.dispose(); gl.dispose(); gl.forceContextLoss(); },
-    chup(w, h) {
+    chup(w, h, kieu = 'image/webp') {
       gl.setPixelRatio(1); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); for (let i = 0; i < 24; i++) tick(0.05); now = [...base] as Cam; gl.shadowMap.needsUpdate = true; aim(9); gl.render(scene, cam);
       const el = document.createElement('canvas'); el.width = w; el.height = h; const c = el.getContext('2d')!, g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, sky[0]); g.addColorStop(0.72, sky[1]); c.fillStyle = g; c.fillRect(0, 0, w, h); c.drawImage(canvas, 0, 0, w, h);
-      return el.toDataURL('image/webp', 0.82);
+      size(); gl.shadowMap.needsUpdate = true; aim(9); gl.render(scene, cam); // trả khung vẽ về cỡ màn hình, không thì cảnh bị méo
+      return el.toDataURL(kieu, kieu === 'image/webp' ? 0.82 : 0.92);
     },
     get tam() { return gl.info.render.triangles; },
   };

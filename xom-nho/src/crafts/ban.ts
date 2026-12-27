@@ -9,6 +9,7 @@ import { linkOf, monOf } from '../content.ts';
 import { coGiong, doc, thoiDoc } from '../giong.ts';
 import { createLoop, netVe } from '../engine/loop.ts';
 import { clamp } from '../engine/util.ts';
+import { luuAnh } from '../luu-anh.ts';
 import { record } from '../store.ts';
 import { backIcon } from '../ui.ts';
 import { CO, GIAY, HINH, MAU, TAU, baiMoi, but, cucBot, dongDau, giay, lop, type Bai, type XY } from './do-nghe.ts';
@@ -230,7 +231,7 @@ export async function banThuCong(root: HTMLElement, id: string) {
       const nhan = () => { unlockAudio(); const s = v.nhan(); if (s) { loi.textContent = s; if (coGiong(s)) doc(s); } }; let d: XY | null = null; ba.onpointerdown = (e) => { d = [e.clientX, e.clientY]; }; ba.onpointerup = (e) => { if (d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) < 10) nhan(); d = null; };
       khay.innerHTML = `<div class="ban-nut"><button class="btn main big" data-dong>${mon.dong}</button></div><div class="ban-nut"><button class="btn" data-anh>Lưu ảnh</button><button class="btn" data-lai>Làm lại</button><a class="btn" href="#/hien-nha">Món khác</a></div>`;
       khay.querySelector<HTMLButtonElement>('[data-dong]')!.onclick = nhan;
-      khay.querySelector<HTMLButtonElement>('[data-anh]')!.onclick = () => { const a = document.createElement('a'); a.href = v.chup(1080, 1080); a.download = `${id}-cua-be.webp`; a.click(); };
+      khay.querySelector<HTMLButtonElement>('[data-anh]')!.onclick = () => { sfx.tap(); luuAnh(v.chup(1080, 1080, 'image/jpeg'), `${id}-cua-be.jpg`); };
       khay.querySelector<HTMLButtonElement>('[data-lai]')!.onclick = () => { choi?.stop(); choi = null; const moi = ba.cloneNode() as HTMLCanvasElement; ba.replaceWith(moi); moi.hidden = true; viec.hidden = false; b = baiMoi(); n = 0; nghi = 0; vaoBuoc(); loop.start(); };
     } catch (err) { console.warn('Không dựng được cảnh 3D', err); ba.hidden = true; viec.hidden = false; n = mon.buoc.length - 1; k = 1; loop.stop(); khung(0); loi.textContent = 'Xong rồi, đẹp quá!'; khay.innerHTML = '<div class="ban-nut"><a class="btn main" href="#/hien-nha">Làm món khác</a></div>'; }
   };

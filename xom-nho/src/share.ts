@@ -1,4 +1,5 @@
 import { BI, INK, TEO, kid } from './art/figures.ts';
+import { guiDuoc, luuAnh, tepAnh } from './luu-anh.ts';
 
 export interface Result { lead: string; value: number; unit: string; rank: string }
 
@@ -26,7 +27,7 @@ function card(bg: HTMLCanvasElement, r: Result) {
   c.fillStyle = '#c23a24'; c.fillText(big, 540, 1115);
   c.fillStyle = INK; c.font = '700 46px "Be Vietnam Pro", sans-serif'; c.fillText(r.rank, 540, 1195);
   c.font = '700 40px "Be Vietnam Pro", sans-serif'; c.fillText('Tới lượt bạn! Chơi ở Xóm Nhỏ', 540, 1285);
-  return new Promise<Blob | null>((ok) => el.toBlob(ok, 'image/jpeg', 0.88));
+  return el.toDataURL('image/jpeg', 0.88);
 }
 
 /** `trong` là chỗ đặt ô chữ tạm: đang mở hộp thoại thì phải nằm trong hộp thoại đó mới chọn được chữ. */
@@ -45,17 +46,12 @@ export function copy(text: string, trong: Element = document.body) {
 export async function shareResult(btn: HTMLButtonElement, bg: HTMLCanvasElement, r: Result, link: string) {
   const text = `${line(r)} ở Xóm Nhỏ (${r.rank}). Tới lượt bạn!`;
   const url = `${location.href.split('#')[0]}${link}`;
-  const label = btn.textContent;
   btn.disabled = true;
   try {
-    if (navigator.share) {
-      const blob = await card(bg, r);
-      const files = blob ? [new File([blob], 'xom-nho.jpg', { type: 'image/jpeg' })] : [];
-      await navigator.share(files.length && navigator.canShare?.({ files }) ? { files, text: `${text} ${url}` } : { text, url });
-    } else {
-      btn.textContent = (await copy(`${text} ${url}`)) ? 'Đã chép, dán vào Zalo nhé!' : url;
-      setTimeout(() => { btn.textContent = label; }, 2600);
-    }
+    const anh = card(bg, r), tep = tepAnh(anh, 'xom-nho.jpg');
+    if (guiDuoc(tep)) await navigator.share({ files: [tep], text: `${text} ${url}` });
+    else if (navigator.share) await navigator.share({ text, url });
+    else luuAnh(anh, 'xom-nho.jpg', { tu: false, loi: (await copy(`${text} ${url}`)) ? 'Đã chép lời khoe và link. Lưu ảnh này rồi gửi cùng nhé!' : `Lưu ảnh này rồi gửi kèm link: ${url}` });
   } catch { /* người chơi đóng bảng chia sẻ */ } finally {
     btn.disabled = false;
   }
