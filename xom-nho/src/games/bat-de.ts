@@ -112,7 +112,7 @@ export function create(s: Stage): Game {
         c.globalAlpha = 1;
       }
     },
-    down: (x, y) => joy.down(x, y), move: (x, y) => joy.move(x, y), up: () => joy.up(),
+    down: (x, y) => joy.down(x, y), move: (x, y) => joy.move(x, y), up: () => joy.up(), phim: (x, y) => joy.phim(x, y),
   };
 }
 

@@ -127,6 +127,7 @@ export function create(s: Stage): Game {
     down(x, y) { joy.down(x, y); },
     move(x, y) { joy.move(x, y); },
     up() { joy.up(); },
+    phim(x, y) { joy.phim(x, y); },
   };
 }
 

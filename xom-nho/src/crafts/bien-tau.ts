@@ -17,6 +17,14 @@ export const BIEN_TAU: Record<string, string[]> = {
   'chong-chong': ['Vẽ xoáy ốc lên cánh, lúc quay trông như kẹo mút.', 'Gấp hai tờ giấy chồng nhau thành tám cánh.', 'Cắm cả hàng chong chóng trước cửa sổ để xem gió thổi từ đâu.'],
   'mat-na': ['Mỗi bé làm một nhân vật rồi cùng diễn lại chuyện Thánh Gióng.', 'Dán hạt đậu, len, vỏ trứng làm râu, tóc, vảy.', 'Tô nửa mặt cười, nửa mặt mếu.'],
   'tranh-dong-ho': ['In con vật trong tranh thành cả một đàn.', 'Làm thiệp Tết: in ở mặt ngoài, viết lời chúc bên trong.', 'Thử màu tự nhiên: nước nghệ, lá rau ngót, củ dền.'],
+  'banh-chung': ['Gói chiếc bánh tí hon bằng bàn tay cho riêng bé.', 'Buộc bánh bằng lạt nhuộm đỏ, thắt nơ ở giữa.', 'Vẽ thiệp chúc Tết hình bánh chưng: mở lá ra là thấy lời chúc.'],
+  'bao-li-xi': ['Vẽ con giáp của năm mới lên mặt bao: năm 2027 là năm con dê.', 'Gấp bao tí hon treo lên cành đào.', 'Viết phiếu quà bỏ vào bao: một cái ôm, một lần rửa bát giúp mẹ.'],
+  'canh-dao': ['Trộn hoa đào và hoa mai trên một cành cho hai miền gặp nhau.', 'Viết điều ước lên mặt sau cánh hoa rồi mới dán.', 'Mỗi ngày trước Tết dán thêm một bông, đủ hoa là tới giao thừa.'],
+  'day-phao': ['Mỗi quả pháo giấu một mẩu giấy ghi trò chơi, mùng Một bốc ra chơi.', 'Đổi giấy đỏ thành giấy báo, giấy gói quà cho lạ mắt.', 'Xếp mười quả thành dây đếm ngược tới Tết.'],
+  'dau-lan': ['Làm lân mèo, lân trâu hay lân khủng long.', 'Dán nắp chai làm mắt, đội vào lắc nghe lách cách.', 'Làm thêm mặt nạ ông Địa bụng phệ cầm quạt đi trước lân.'],
+  'qua-con': ['Mỗi múi còn một màu áo của người trong nhà.', 'Buộc chuông nhỏ vào tua, còn bay nghe leng keng.', 'Làm còn mềm nhồi bông để ném trong nhà, trúng rổ thì thắng.'],
+  'neu-nho': ['Mỗi người viết một điều ước lên một lá giấy rồi treo quanh vòng.', 'Treo cá chép giấy cho ông Táo cưỡi về trời.', 'Cắm cây nêu vào chai nước lớn đổ đầy cát, đặt trước cửa phòng bé.'],
+  'mam-ngu-qua': ['Nặn quả có mặt cười, mỗi quả một nét mặt.', 'Bày hai mâm Bắc, Nam cạnh nhau rồi đố cả nhà tìm chỗ khác.', 'Thử nặn những quả quê mình có: thanh long, vải, măng cụt.'],
   'to-he': ['Nặn con vật chưa từng có: mình trâu, cánh bướm, đuôi rồng.', 'Nặn cả nhà mình, mỗi người một que.', 'Trộn hai màu bột chưa đều để ra vân như đá cuội.'],
 };
 

@@ -14,6 +14,8 @@ import { anhMat, coBong2, conMat } from './ve2.ts';
 
 const { hypot, sin, cos, atan2, min, max, floor, PI } = Math;
 let khung3d: Khung | null = null;
+/** Tấm nháp một chấm: lúc chạy bù thì chữ và nút vẽ vào đây, không hiện ra. */
+const nhap = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d')!;
 const sans: San[] = [];
 /** Chuyền máy: ai đi tìm ở ván tới. Bạn bị thấy đầu tiên sẽ đi tìm ván sau. */
 let nguoiTim = -1;
@@ -166,6 +168,15 @@ export function create(s: Stage): Game {
     if (B.pha === 'dem') return kieu === 1 ? 'Úp mặt vào gốc cây, không được hé mắt nha!' : 'Chuẩn bị…'; return s.fresh && V.t < 7 ? 'Kéo để đi, tới sát chỗ nấp để soi' : '';
   };
 
+  const buocChoi = (dt: number, c: Ctx) => {
+    clock += dt; tim2 = max(0, tim2 - dt * 4); truocVe = 0;
+    if (buoc === 'moi') { K.ve(V, nhin(), clock, dt, hien, false); moi(); return; }
+    if (buoc === 'chon') { K.ve(V, nhin(), clock, dt, hien, false); veChon(c); s.prompt(''); s.stat(0, V.T); s.stat(1, ai.length); return; }
+    const x = kx || ky ? kx / (hypot(kx, ky) || 1) : joy.x, z = kx || ky ? ky / (hypot(kx, ky) || 1) : joy.y; if (x || z) daChay += dt;
+    if (!over) { const p = V.be[0], B = V.bong, px = p.x, pz = p.z, bx = B.x, bz = B.z; chay(V, dt, { x, z }, bao); if (kieu === 0) chan(dt, hypot(p.x - px, p.z - pz) > dt * 0.6); buocBong(dt, hypot(B.x - bx, B.z - bz) > dt * 0.4, kieu === 0 ? hypot(B.x - p.x, B.z - p.z) : 5, kieu === 0 ? (B.x - p.x) / 8 : 0); } else for (const b of V.be) if (b.vai === 'thay') b.toc = 0;
+    K.ve(V, nhin(), clock, dt, hien); dauHieu(c, dt); s.prompt(nhac(), V.bong.pha === 'quet'); s.stat(0, max(0, Math.ceil(V.T - V.t))); s.stat(1, conLai(V));
+  };
+
   return {
     layout() { K.co_(s.w, s.h); },
     paint(c, w, h) { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f0b98a'); g.addColorStop(1, '#98bd5c'); c.fillStyle = g; c.fillRect(0, 0, w, h); },
@@ -175,13 +186,9 @@ export function create(s: Stage): Game {
         if (V.bong.t || buoc === 'chon') { K.ve(V, { ...nhin(), em: 0 }, clock, 0.001, hien); return; }
         K.ve(V, { x: 0, z: 0, xa: max(24, 15 / (0.7677 * ti())), nghieng: 0.62, xoay: tt * 0.09, y: 0 }, tt, 0.04, () => kieu !== 2, false); return;
       }
-      clock += dt; tim2 = max(0, tim2 - dt * 4); truocVe = 0;
-      if (buoc === 'moi') { K.ve(V, nhin(), clock, dt, hien, false); moi(); return; }
-      if (buoc === 'chon') { K.ve(V, nhin(), clock, dt, hien, false); veChon(c); s.prompt(''); s.stat(0, V.T); s.stat(1, ai.length); return; }
-      const x = kx || ky ? kx / (hypot(kx, ky) || 1) : joy.x, z = kx || ky ? ky / (hypot(kx, ky) || 1) : joy.y; if (x || z) daChay += dt;
-      if (!over) { const p = V.be[0], B = V.bong, px = p.x, pz = p.z, bx = B.x, bz = B.z; chay(V, dt, { x, z }, bao); if (kieu === 0) chan(dt, hypot(p.x - px, p.z - pz) > dt * 0.6); buocBong(dt, hypot(B.x - bx, B.z - bz) > dt * 0.4, kieu === 0 ? hypot(B.x - p.x, B.z - p.z) : 5, kieu === 0 ? (B.x - p.x) / 8 : 0); } else for (const b of V.be) if (b.vai === 'thay') b.toc = 0;
-      K.ve(V, nhin(), clock, dt, hien); dauHieu(c, dt); s.prompt(nhac(), V.bong.pha === 'quet'); s.stat(0, max(0, Math.ceil(V.T - V.t))); s.stat(1, conLai(V));
+      buocChoi(dt, c);
     },
+    bu(dt) { if (buoc !== 'choi') return; K.khongVe = true; buocChoi(dt, nhap); K.khongVe = false; },
     down(x, y) { if (buoc === 'chon') { chamChon(x, y); return; } joy.down(x, y); dx = x; dy = y; },
     move(x, y) { joy.move(x, y); if (joy.on) { const d = hypot(x - dx, y - dy); if (d > 44) { dx = x - ((x - dx) / d) * 44; dy = y - ((y - dy) / d) * 44; } } },
     up() { joy.up(); },

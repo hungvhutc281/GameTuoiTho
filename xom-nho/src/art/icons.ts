@@ -70,7 +70,7 @@ export const ICON: Record<string, Paint> = {
 };
 
 /** Độ phóng và độ lệch dọc để món nào cũng vừa khung. */
-const FIT: Record<string, [number, number]> = { 'qua-cau-giay': [0.78, 0.2], 'thuyen-giay': [0.74, -0.06], 'dien-thoai-ong-bo': [0.74, 0], 'con-quay-bia': [0.92, 0.06], 'trong-lon': [0.6, -0.02], 'phao-dat': [0.68, 0.02], 'trau-la': [0.55, 0.04], 'dieu-giay': [0.54, -0.14], 'den-lon': [0.5, 0], 'den-ong-sao': [0.6, 0], 'chong-chong': [0.46, -0.1], 'mat-na': [0.5, -0.08], 'tranh-dong-ho': [0.52, 0], 'to-he': [0.52, -0.1] };
+const FIT: Record<string, [number, number]> = { 'qua-cau-giay': [0.78, 0.2], 'thuyen-giay': [0.74, -0.06], 'dien-thoai-ong-bo': [0.74, 0], 'con-quay-bia': [0.92, 0.06], 'trong-lon': [0.6, -0.02], 'phao-dat': [0.68, 0.02], 'trau-la': [0.55, 0.04], 'dieu-giay': [0.54, -0.14], 'den-lon': [0.5, 0], 'den-ong-sao': [0.6, 0], 'chong-chong': [0.46, -0.1], 'mat-na': [0.5, -0.08], 'tranh-dong-ho': [0.52, 0], 'to-he': [0.52, -0.1], 'banh-chung': [0.62, 0], 'bao-li-xi': [0.5, -0.02], 'canh-dao': [0.46, 0], 'day-phao': [0.46, 0.04], 'dau-lan': [0.5, 0], 'qua-con': [0.48, 0.06], 'neu-nho': [0.46, 0], 'mam-ngu-qua': [0.52, -0.16] };
 
 /** Món đồ chơi đã làm xong, đặt trên chiếu. */
 export const toyIcon = (id: string, step?: number): Paint => (c, w, h) => {

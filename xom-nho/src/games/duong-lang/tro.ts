@@ -21,6 +21,8 @@ export interface KichBan { de: [De, De, De, De]; thu: De; vung: (muc: number) =>
 
 interface SanKhau { K: KhungDuong; be: Nguoi[]; khac: Map<string, Nguoi | Cho>; xem: Set<number>; /** Dọn cảnh màn đầu của ván trước. */ don: (() => void) | null }
 let san: SanKhau | null = null;
+/** Tấm nháp một chấm: lúc chạy bù thì chữ và nút vẽ vào đây, không hiện ra. */
+const nhap = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d')!;
 
 export function taoTro(kb: KichBan) {
   return (s: Stage): Game => {
@@ -32,6 +34,7 @@ export function taoTro(kb: KichBan) {
       nguoi(k, d) { let n = S.khac.get(k) as Nguoi | undefined; if (!n) { n = K.nguoi(d); S.khac.set(k, n); } n.hien(true); return n; }, cho(k, g) { let n = S.khac.get(k) as Cho | undefined; if (!n) { n = K.cho(g); S.khac.set(k, n); } n.hien(true); return n; } };
     C.me.hien(true); for (const b of C.ban) b.ng.hien(true); const m1 = kb.man1(C); S.don = () => m1.don?.(); let chay: CuocChay | null = null, truoc = 0, duHinh = false;
     const vao = () => { const x = m1.xong!; if (!m1.donSau) { m1.don?.(); S.don = null; } K.anDuong = false; de.duoi *= x.nhanh ?? 1; const t = kb.chay(C, x); if (x.duoi) t.duoi = x.duoi; chay = new CuocChay(s, K, t, de, C.me, minh, C.ban, Math.max(3.4, de.cach + x.cach), x.dan); chay.c.diemThuong = x.thuong; chay.c.nho = x.nho ?? 0; S.xem.add(muc); };
+    const buoc = (dt: number, c: Ctx) => { if (!chay) { m1.frame(dt, c); if (m1.xong) vao(); return; } if (S.don && chay.c.s > (m1.donSau ?? 0)) { S.don(); S.don = null; } chay.frame(dt, c); };
     return {
       nhieuNgon: true,
       layout() { K.co(s.w, s.h); },
@@ -39,8 +42,9 @@ export function taoTro(kb: KichBan) {
       frame(dt, c) {
         if (!dt) { const now = performance.now(); if (!K.xayDan() || now - truoc < 40) { if (truoc) return; } const t = now / 1000, d = truoc ? Math.min(0.1, (now - truoc) / 1000) : 0.04; truoc = now; if (chay) { chay.K_ve(); return; } m1.nghi(t, d); return; }
         if (!duHinh) { while (!K.xayDan()); duHinh = true; } truoc = 0;
-        if (!chay) { m1.frame(dt, c); if (m1.xong) vao(); return; } if (S.don && chay.c.s > (m1.donSau ?? 0)) { S.don(); S.don = null; } chay.frame(dt, c);
+        buoc(dt, c);
       },
+      bu(dt) { if (!duHinh) return; K.khongVe = true; buoc(dt, nhap); K.khongVe = false; },
       down(x, y, n) { if (chay) chay.down(x, y, n); else m1.down?.(x, y, n); }, move(x, y, n) { if (chay) chay.move(x, y, n); else m1.move?.(x, y, n); }, up(x, y, ok, n) { if (chay) chay.up(x, y, ok, n); else m1.up?.(x, y, ok, n); },
       phim(x, y) { if (chay) chay.phim(x, y); else m1.phim?.(x, y); }, space(d) { if (!chay) m1.space?.(d); else chay.nemPhim(d); }, phu(k, d) { if (!chay) { m1.phu?.(k, d); return; } if (k === 'nhanh') chay.nhanh(d); else if (d) chay.lam('cui'); },
       chup(c, w, h) { K.chup(c, w, h); }, cham() { K.cham(); }, soi() { return { pha: chay ? 'chay' : 'man1', c: chay?.c, m: m1.soi?.() }; },

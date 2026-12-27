@@ -41,6 +41,13 @@ export const mem = (a: XY, b: XY, cao: number, n = 16): XY[] => Array.from({ len
 export const canh = (n: number, r: number, r2 = r, goc = -PI / 2): XY[] => Array.from({ length: r2 === r ? n : n * 2 }, (_, i) => { const m = r2 === r ? n : n * 2, a = goc + (i / m) * TAU, q = i % 2 && r2 !== r ? r2 : r; return [cos(a) * q, sin(a) * q] as XY; });
 export const luot = (a: number, b: number, k: number) => a + (b - a) * Math.min(1, Math.max(0, k));
 
+/** Bóng dưới đất, vẽ cắt theo khung, chùm tua, nút dây buộc. */
+const TOI = 'rgba(43,29,21,.2)';
+export const bongDo = (c: Ctx, y: number, r: number) => to(c, tron(0, y, r, r * 0.16), TOI, 0);
+export const kep = (c: Ctx, p: Path2D, f: () => void) => { c.save(); c.clip(p); f(); c.restore(); };
+export const tua = (c: Ctx, x: number, y: number, m: string, L = 0.42, w = 0.12) => { to(c, tron(x, y + 0.03, 0.05), '#f6c343'); for (let i = -2; i <= 2; i++) day(c, mem([x + i * w * 0.18, y + 0.07], [x + i * w * 0.42, y + L], i * 0.01, 5), m, 0.02, 0.006); };
+export const nutDay = (c: Ctx, x: number, y: number, k: number, m = '#c23a24') => { const n = Math.floor(k * 7) + 1; for (let i = 0; i < n; i++) { const a = i % 2 ? 0.7 : -0.7; day(c, [[x - 0.07 * cos(a), y - 0.07 * sin(a) + i * 0.008], [x + 0.07 * cos(a), y + 0.07 * sin(a) - i * 0.008]], m, 0.018, 0.005); } };
+
 /* ---- Hoa văn: vẽ trong vòng tròn bán kính 1. `m` là màu tô, để trống thì chỉ có nét ---- */
 type Ve = (c: Ctx, m: string | null) => void;
 const phu = (m: string | null, x: string) => (m ? x : null);

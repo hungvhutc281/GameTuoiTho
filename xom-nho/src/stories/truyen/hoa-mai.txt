@@ -1,0 +1,83 @@
+loai: Truyện cổ tích
+nguon: Mytour: Sự tích hoa mai | https://mytour.vn/vi/blog/bai-viet/cau-chuyen-ve-nguon-goc-cua-hoa-mai-su-tich-ve-cay-hoa-mai.html
+luu: Chuyện hoa mai có nhiều bản kể khác nhau, đoạn đánh quái vật ở đây kể nhẹ đi cho hợp với bé.
+nhac: ddvdlrlbok
+tieng: 0 nuoc; 2 nuoc cuoi; 4 trong; 6 sam trong; 8 cho cuoi; 9 trong reo
+vai mai = Mai | tre nu ao:#7fae5a quan:#4a3a34 toc:bui
+vai mv = Mai | tre nu dai ao:#f6c02e vien:#fff0b0 toc:bui mu:hoa
+vai chi = Chị Hai | nu dai ao:#c9708a vien:#f7d9e0 toc:bui
+vai cha = Cha | ao:#6a5a3a quan:#4a3f30 mu:khan mau:#3a2f2a rau cam:lau
+vai me = Mẹ | nu dai ao:#8a6a9a vien:#e8d9f0 toc:bui khan:#d9b45a
+vai tao = Ông Táo | gia dai ao:#c23a24 vien:#f2c14a mu:quan mau:#7a1f1a raubac
+vai chim = Chim vàng | thu:chimvang
+
+== nha
+@ chi -0.6 0.1 vui dua; mai 0.7 0.2 cuoi
++ dau-rau 0 -0.4 0 0.8; lua 0 -0.4 0 0.6
+Ngày xưa, ở một làng nọ có hai chị em gái rất ngoan. Thấy tượng ông Táo ngồi sát bếp lửa, người chị sợ ông nóng, bèn múc nước mát tắm cho ông.
+chi> Ông ngồi gần lửa thế này thì nóng lắm!
+? Người chị làm gì cho ông Táo? | Múc nước mát tắm cho ông | Quạt lửa to hơn | Mua áo mới | Nấu cơm | Chị thương ông Táo nên sợ ông bị nóng.
+
+== nha
+@ tao 0 -0.1 cuoi chi; chi -1.05 0.2 ngac; mai 1.05 0.3 ngac
++ khoi 0 -0.5 0 0.6
+Bỗng ông Táo hiện ra, vừa run vừa cười. Ông bảo ông chỉ thích ở gần lửa, càng ấm càng khỏe, chứ tắm nước lạnh thì rét lắm.
+tao> Ta biết các cháu thương ta. Nhưng ta quen ở bếp ấm rồi!
+mai> Ôi, chúng cháu xin lỗi ông ạ!
+? Ông Táo thích ở đâu? | Gần bếp lửa | Dưới ao | Trên cây | Trong tủ | Ông Táo giữ bếp nên quen hơi ấm của lửa.
+
+== song
+@ mai -0.65 0.2 cuoi dua; chi 0.55 0.1 cuoi; tao 1.5 -0.1 vui vay
++ chau-ca -0.05 0.75 0 0.9
+Từ đó ông Táo hay ra trò chuyện với hai chị em. Cuối năm ông phải về trời, hai chị em ra sông bắt một con cá chép thật to cho ông cưỡi.
+tao> Có cá chép rồi, ta bay một lèo là tới!
+? Hai chị em bắt con gì cho ông Táo cưỡi? | Cá chép | Con cua | Con ngỗng | Con trâu | Ngày 23 tháng Chạp, ông Táo cưỡi cá chép về trời.
+
+== rung
+@ cha -0.75 0 vui chi; mai 0.65 0.2 quyet danh
+Cha của hai cô là thợ săn giỏi. Mai xin học nghề, cha sợ nguy hiểm nên không cho. Mai năn nỉ mãi, cha đành dạy. Cô học một biết mười.
+mai> Con chạy nhanh, leo trèo cũng giỏi. Cha dạy con nhé!
+cha> Được, nhưng vào rừng thì phải nghe lời cha.
+? Mai xin cha dạy nghề gì? | Đi săn | Thêu thùa | Nấu bếp | Chèo đò | Mai can đảm và khéo léo, học nghề của cha rất nhanh.
+
+== lang am
+@ mai -0.5 0.2 quyet chong; cha -1.3 0.1 lo; chi 0.45 0.3 lo; me 1.2 0.2 lo
+* dan 4 0 -1.4 4
+Vài năm sau, trong vùng có con quái vật hung dữ hay phá làng, bắt trâu bò. Cha đã già yếu, dân làng tìm đến nhờ hai cha con giúp.
+mai> Mẹ với chị đừng lo. Con còn trẻ, con đi được!
+? Vì sao dân làng tìm đến nhà Mai? | Nhờ đánh quái vật | Rủ đi chợ | Xin hoa mai | Mượn cái cày | Quái vật phá làng, ai cũng sợ, chỉ hai cha con Mai dám đi.
+
+== san chieu
+@ me -0.6 0.1 buon dua; mv 0.6 0.2 vui
+Trước ngày con đi, mẹ thức may cho Mai một chiếc áo vàng, màu cô thích nhất. Lúc con về, từ xa mẹ đã nhận ra ngay.
+me> Con mặc áo vàng, để mẹ đứng ở cổng cũng nhìn thấy con.
+mv> Con nhất định sẽ về với mẹ!
+? Mẹ may cho Mai chiếc áo màu gì? | Màu vàng | Màu đen | Màu xanh | Màu tím | Màu vàng là màu Mai thích nhất.
+
+== rung am
+@ mv -0.95 0.3 quyet danh; cha 1.35 0.35 quyet
++ quai-gam 0.15 -0.75 0 1.05
+Hai cha con đi hơn một tháng mới gặp quái vật. Đánh mãi không xong, Mai nghĩ ra mẹo: ghim đầu và đuôi nó vào hai gốc cây. Quái vật hết đường cựa quậy.
+mv> Cha ơi, con giữ được nó rồi!
+? Mai dùng mẹo gì để thắng quái vật? | Ghim đầu và đuôi vào gốc cây | Cho nó ăn bánh | Rủ nó đi bơi | Hát ru nó ngủ | Quái vật khỏe hơn nhiều, nhưng Mai thắng nhờ thông minh.
+
+== rung som hoa
+@ cha -0.65 0.1 khoc quy; chim 0.6 0.2 y:0.85 q:-30
+Làng được cứu, nhưng Mai bị thương nặng, không về nhà được nữa. Thương cha mẹ và chị, cô hóa thành con chim vàng bay đi tìm ông Táo.
+chim> Ông ơi, xin cho cháu được về thăm nhà!
+? Mai hóa thành con gì? | Con chim vàng | Con cá | Con bướm trắng | Con thỏ | Bộ lông chim vàng như chiếc áo mẹ may.
+
+== san hoa vang
+@ mv 0 0.2 cuoi reo; me -0.85 0.1 khoc; cha -1.6 0.2 cuoi; chi 0.9 0.2 cuoi
++ mai-chau 1.8 -0.2; cau-doi 0 -1.7 0 0.9
+Ông Táo lên trời xin giúp. Ngọc Hoàng cho Mai mỗi năm được về nhà chín ngày. Từ 29 Tết, cô về dọn nhà, gói bánh, đến mùng Bảy mới bay đi.
+mv> Mẹ ơi, cha ơi, chị ơi, con về ăn Tết đây!
+? Mỗi năm Mai được về nhà mấy ngày? | Chín ngày | Một ngày | Ba mươi ngày | Hai ngày | Từ 29 Tết tới mùng Bảy là vừa đúng chín ngày.
+
+== lang vang hoa
+@ mv 0 0.1 cuoi vay
++ cay-mai -1.35 -0.6 0 1; cay-mai 1.5 -0.9 0 0.9
+* tre 5 0 -1.6 4
+Khi cha mẹ và chị không còn nữa, Mai hóa thành một cây hoa bên đền làng. Quanh năm cây chỉ có lá, đến Tết thì nở vàng rực. Người ta gọi là cây mai.
+mv> Thấy hoa vàng nở, là cháu về ăn Tết với mọi nhà đấy!
+? Hoa mai nở rộ vào dịp nào? | Tết | Trung thu | Mùa hè | Khai trường | Ở miền Nam, nhà nào cũng thích có cây mai vàng ngày Tết.

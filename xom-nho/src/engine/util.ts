@@ -26,4 +26,6 @@ export class Joy {
     this.x = dx / this.reach; this.y = dy / this.reach;
   }
   up() { this.on = false; this.x = this.y = 0; }
+  /** Phím mũi tên trên máy tính. */
+  phim(x: number, y: number) { if (this.on) return; const d = Math.hypot(x, y) || 1; this.x = x / d; this.y = y / d; }
 }

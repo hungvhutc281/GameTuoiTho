@@ -1,6 +1,7 @@
 // Diễn viên của chuyện: thân nặn 3D, mặt vẽ nét, tay có khớp, biết chớp mắt, nói, vẫy, gật.
 import { CanvasTexture, Group, Mesh, SRGBColorSpace, SphereGeometry, Vector3, type MeshToonMaterial } from 'three';
 import { Clay, toon, type V3, dungChung } from './clay.ts';
+import { CAO_CON, CON, type TenCon } from './con-giap.ts';
 import * as M from './models.ts';
 import { DA, SON, TOC, VANG, type Cam, type Mu } from './models.ts';
 
@@ -8,7 +9,7 @@ const { PI, sin, cos, abs, max, min, hypot } = Math;
 export const NET = ['vui', 'cuoi', 'binh', 'buon', 'lo', 'gian', 'ngac', 'quyet', 'ngu', 'khoc'] as const;
 export type Net = (typeof NET)[number];
 export const DANG = ['dung', 'gio', 'vay', 'reo', 'chi', 'dua', 'om', 'chap', 'chong', 'nghi', 'chay', 'cui', 'quy', 'ngoi', 'ghe', 'nam', 'keo', 'viet', 'cheo', 'che', 'danh'] as const;
-export const VOI = ['ngua', 'voi', 'trau', 'ho', 'rong', 'rua', 'chim', 'ca'] as const;
+export const VOI = ['ngua', 'voi', 'trau', 'ho', 'rong', 'rua', 'chim', 'ca', 'chuot', 'meo', 'ran', 'de', 'khi', 'ga', 'cho', 'lon', 'chimvang'] as const;
 export type Thu = (typeof VOI)[number];
 
 /** Vai diễn, đọc từ dòng `vai` đầu mỗi chuyện. */
@@ -75,14 +76,14 @@ export interface DienVien { root: Group; id: string; ten: string; net: Net; noi:
 
 /** Con vật biết nói: thân là mô hình sẵn, chỉ gật gù. */
 function thu(v: Vai, id: string): DienVien {
-  const root = new Group(), c = new Clay(), k = v.h ?? 1, cao = { ngua: 1.5, voi: 1.75, trau: 1.05, ho: 0.95, rong: 0.6, rua: 0.75, chim: 0.4, ca: 0.4 }[v.thu!] * k;
+  const root = new Group(), c = new Clay(), k = v.h ?? 1, cao = { ngua: 1.5, voi: 1.75, trau: 1.05, ho: 0.95, rong: 0.6, rua: 0.75, chim: 0.4, ca: 0.4, ...CAO_CON }[v.thu!] * k;
   c.at(0, 0, 0, 0, k, () => animal(c, v.thu!, v.ao));
   const m = c.mesh(); root.add(m);
-  const o: DienVien = { root, id, ten: v.ten, net: 'binh', noi: false, cao, dau: new Vector3(), tick(t) { m.rotation.x = o.noi ? sin(t * 9) * 0.05 : sin(t * 1.3) * 0.012; m.position.y = v.thu === 'chim' || v.thu === 'rong' ? sin(t * 2) * 0.05 : 0; root.updateWorldMatrix(true, false); o.dau.set(0, cao, v.thu === 'rua' ? 0.9 * k : v.thu === 'ngua' || v.thu === 'voi' ? 0.7 * k : 0.3 * k).applyMatrix4(root.matrixWorld); } };
+  const o: DienVien = { root, id, ten: v.ten, net: 'binh', noi: false, cao, dau: new Vector3(), tick(t) { m.rotation.x = o.noi ? sin(t * 9) * 0.05 : sin(t * 1.3) * 0.012; m.position.y = v.thu === 'chim' || v.thu === 'chimvang' || v.thu === 'rong' ? sin(t * 2) * 0.05 : 0; root.updateWorldMatrix(true, false); o.dau.set(0, cao, v.thu === 'rua' ? 0.9 * k : v.thu === 'ngua' || v.thu === 'voi' ? 0.7 * k : 0.3 * k).applyMatrix4(root.matrixWorld); } };
   return o;
 }
 export function animal(c: Clay, k: Thu, col?: string, rider?: (c: Clay) => void) {
-  if (k === 'ngua') M.horse(c, col, rider); else if (k === 'voi') M.elephant(c, rider, col); else if (k === 'trau') M.buffalo(c, rider); else if (k === 'rua') M.turtle(c, 0.9); else if (k === 'chim') M.crane(c, 0.1);
+  if (k in CON) CON[k as TenCon](c, col); else if (k === 'ngua') M.horse(c, col, rider); else if (k === 'voi') M.elephant(c, rider, col); else if (k === 'trau') M.buffalo(c, rider); else if (k === 'rua') M.turtle(c, 0.9); else if (k === 'chim') M.crane(c, 0.1);
   else if (k === 'ho') tiger(c); else if (k === 'ca') { c.ball(col ?? '#ee8a4a', 0, 0.2, 0, 0.12, 0.14, 0.26); c.cone(col ?? '#ee8a4a', 0.14, 0.2, 0, 0.1, -0.32, 6, PI / 2); } else { M.dragonHead(c, col ?? VANG); for (let i = 1; i < 9; i++) c.at(sin(i * 0.8) * 0.3, -0.04 * i, -i * 0.32, 0, 1 - i * 0.07, () => M.dragonLink(c, col ?? VANG)); }
 }
 export function tiger(c: Clay) {

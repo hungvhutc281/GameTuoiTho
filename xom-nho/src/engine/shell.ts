@@ -57,6 +57,8 @@ export interface Game {
   /** Vẽ nền, chỉ gọi khi đổi cỡ màn hình. */
   paint(c: Ctx, w: number, h: number): void;
   frame(dt: number, c: Ctx): void;
+  /** Máy vẽ quá chậm: chạy luật thêm một bước mà không vẽ cảnh 3D, xem `chayBu`. Trò vẽ phẳng thì khung chung tự lo. */
+  bu?(dt: number): void;
   down?(x: number, y: number, ngon: number): void;
   move?(x: number, y: number, ngon: number): void;
   /** `ok` là false khi hệ thống ngắt giữa chừng. */
@@ -144,6 +146,8 @@ export interface Info {
 interface Float { text: string; x: number; y: number; t: number; life: number; size: number; color: string }
 interface Dust { x: number; y: number; vx: number; vy: number; t: number; life: number; r: number; color: string }
 
+/** Tấm nháp một chấm: lúc chạy bù thì hình vẽ vào đây, không hiện ra. */
+const nhap = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d')!;
 /** Số ván thua liền ở từng mức, để nới tay cho bé. Chỉ nhớ trong lần mở này. */
 const thua = new Map<string, number>();
 /** Số người và kiểu chơi đã chọn, giữ nguyên khi sang trò khác để cả nhóm khỏi chọn lại. */
@@ -305,8 +309,15 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     c.globalAlpha = 1;
   };
 
-  const frame = (dt: number) => {
-    if (menuOpen) dt = 0;
+  /** Dưới 20 hình mỗi giây thì mỗi khung còn thiếu một khúc thời gian: tính bù khúc đó mà không vẽ, để bé kéo tới đâu nhân vật tới đó.
+      Chính phần tính toán mà nặng thì thôi bù, kẻo càng bù càng chậm. */
+  let giaBu = 0;
+  const chayBu = (thieu: number) => {
+    for (let con = thieu; con > 0.004 && !done && !menuOpen && giaBu < 14; con -= 0.05) { const t = performance.now(), d = Math.min(con, 0.05); if (game.bu) game.bu(d); else game.frame(d, nhap); if (thi) thi.con -= d; giaBu += (performance.now() - t - giaBu) * 0.25; }
+  };
+
+  const frame = (dt: number, thieu: number) => {
+    if (menuOpen) dt = 0; else if (thieu) chayBu(thieu);
     render(dt);
     if (shake > 0) {
       shake = Math.max(0, shake - dt);
@@ -453,6 +464,8 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     unlockAudio();
     if (paused) { paused = false; stage.prompt(''); loop.start(); return; }
     if (!over.hidden || (e.target as Element).closest('.round')) return;
+    // Đây là ngón đầu tiên trên màn mà app vẫn tưởng còn ngón cũ: lần nhấc tay trước bị trình duyệt nuốt mất. Nhả ngón cũ ra, không thì cần đi bị kẹt luôn
+    if (e.isPrimary && (pointer !== -1 || ngon.size)) buong();
     if (game.nhieuTay) { game.down?.(...at(e), e.pointerId); return; }
     if (game.nhieuNgon) { ngon.add(e.pointerId); try { stageEl.setPointerCapture(e.pointerId); } catch { /* con trỏ đã nhả */ } game.down?.(...at(e), e.pointerId); return; }
     if (pointer !== -1) return;

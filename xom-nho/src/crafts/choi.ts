@@ -7,8 +7,9 @@ import type { DienVien } from '../stories/dien-vien.ts';
 import { docChuyen } from '../stories/kich-ban.ts';
 import type { Kit } from '../stories/kit.ts';
 import { sanKhau, type SanKhau, type Them } from '../stories/san-khau.ts';
-import { BIEN, TAU, an, giay, to, tron, type Bai, type XY } from './do-nghe.ts';
-import { PL, canhCC, cau, loThung, matSao, quayBia, thanhPham, tua, veTranh } from './mon.ts';
+import { BIEN, TAU, an, giay, to, tron, tua, type Bai, type XY } from './do-nghe.ts';
+import { PL, canhCC, cau, loThung, matSao, quayBia, thanhPham, veTranh } from './mon.ts';
+import { CHOI_TET } from './choi-tet.ts';
 
 const { PI, sin, cos, abs, max, min, hypot, sqrt, floor, exp } = Math;
 const VAI = `loai: Chơi
@@ -19,33 +20,33 @@ vai ong = Ông | gia ao:#8a6a48 raubac
 const TRE = '#d2a94e';
 
 /* ---- Dựng hình từ tấm vẽ ---- */
-type Ba = [XY, XY, XY];
+export type Ba = [XY, XY, XY];
 /** Lưới vuông phủ một phần tấm vẽ. */
-const o = (n = 10, x0 = -BIEN, y0 = -BIEN, x1 = BIEN, y1 = BIEN): Ba[] => Array.from({ length: n * n }, (_, i) => { const a = i % n, b = floor(i / n), X = (k: number) => x0 + ((x1 - x0) * k) / n, Y = (k: number) => y0 + ((y1 - y0) * k) / n; return [[[X(a), Y(b)], [X(a), Y(b + 1)], [X(a + 1), Y(b + 1)]], [[X(a), Y(b)], [X(a + 1), Y(b + 1)], [X(a + 1), Y(b)]]] as Ba[]; }).flat();
+export const o = (n = 10, x0 = -BIEN, y0 = -BIEN, x1 = BIEN, y1 = BIEN): Ba[] => Array.from({ length: n * n }, (_, i) => { const a = i % n, b = floor(i / n), X = (k: number) => x0 + ((x1 - x0) * k) / n, Y = (k: number) => y0 + ((y1 - y0) * k) / n; return [[[X(a), Y(b)], [X(a), Y(b + 1)], [X(a + 1), Y(b + 1)]], [[X(a), Y(b)], [X(a + 1), Y(b + 1)], [X(a + 1), Y(b)]]] as Ba[]; }).flat();
 const uv = (x: number, y: number): XY => [(x + BIEN) / (2 * BIEN), 1 - (y + BIEN) / (2 * BIEN)];
 /** Biến các tam giác trên tấm vẽ thành mặt 3D theo hàm `f`. */
-function mat(ba: Ba[], f: (x: number, y: number) => V3) { const g = new BufferGeometry(), p: number[] = [], u: number[] = []; for (const t of ba) for (const [x, y] of t) { p.push(...f(x, y)); u.push(...uv(x, y)); } g.setAttribute('position', new Float32BufferAttribute(p, 3)); g.setAttribute('uv', new Float32BufferAttribute(u, 2)); g.computeVertexNormals(); return g; }
-const phang = (z: (x: number, y: number) => number = () => 0) => (x: number, y: number): V3 => [x, -y, z(x, y)];
+export function mat(ba: Ba[], f: (x: number, y: number) => V3) { const g = new BufferGeometry(), p: number[] = [], u: number[] = []; for (const t of ba) for (const [x, y] of t) { p.push(...f(x, y)); u.push(...uv(x, y)); } g.setAttribute('position', new Float32BufferAttribute(p, 3)); g.setAttribute('uv', new Float32BufferAttribute(u, 2)); g.computeVertexNormals(); return g; }
+export const phang = (z: (x: number, y: number) => number = () => 0) => (x: number, y: number): V3 => [x, -y, z(x, y)];
 /** Quấn mặt trước của lon quanh một ống tròn. */
-function ong(r: number, tren: number, duoi: number) { const g = new BufferGeometry(), p: number[] = [], u: number[] = [], n = 30, d = (i: number, y: number) => { const a = (i / n) * TAU; p.push(sin(a) * r, -y, cos(a) * r); u.push(...uv(sin(a) * 0.612, y + 0.15 * abs(cos(a)))); }; for (let i = 0; i < n; i++) { d(i, tren); d(i, duoi); d(i + 1, duoi); d(i, tren); d(i + 1, duoi); d(i + 1, tren); } g.setAttribute('position', new Float32BufferAttribute(p, 3)); g.setAttribute('uv', new Float32BufferAttribute(u, 2)); g.computeVertexNormals(); return g; }
+export function ong(r: number, tren: number, duoi: number) { const g = new BufferGeometry(), p: number[] = [], u: number[] = [], n = 30, d = (i: number, y: number) => { const a = (i / n) * TAU; p.push(sin(a) * r, -y, cos(a) * r); u.push(...uv(sin(a) * 0.612, y + 0.15 * abs(cos(a)))); }; for (let i = 0; i < n; i++) { d(i, tren); d(i, duoi); d(i + 1, duoi); d(i, tren); d(i + 1, duoi); d(i + 1, tren); } g.setAttribute('position', new Float32BufferAttribute(p, 3)); g.setAttribute('uv', new Float32BufferAttribute(u, 2)); g.computeVertexNormals(); return g; }
 /** Mặt tròn nằm ngang; `ax`, `ay` là cỡ hình trên tấm vẽ, `lom` là độ trũng ở giữa. */
-function dia(r: number, ax: number, ay: number, lom = 0) { const g = new BufferGeometry(), p: number[] = [], u: number[] = [], n = 32, v = 4, d = (i: number, j: number) => { const a = (i / n) * TAU, k = j / v; p.push(sin(a) * k * r, -lom * (1 - k * k), cos(a) * k * r); u.push(...uv(sin(a) * k * ax, cos(a) * k * ay)); }; for (let j = 0; j < v; j++) for (let i = 0; i < n; i++) { d(i, j); d(i, j + 1); d(i + 1, j + 1); d(i, j); d(i + 1, j + 1); d(i + 1, j); } g.setAttribute('position', new Float32BufferAttribute(p, 3)); g.setAttribute('uv', new Float32BufferAttribute(u, 2)); g.computeVertexNormals(); return g; }
+export function dia(r: number, ax: number, ay: number, lom = 0) { const g = new BufferGeometry(), p: number[] = [], u: number[] = [], n = 32, v = 4, d = (i: number, j: number) => { const a = (i / n) * TAU, k = j / v; p.push(sin(a) * k * r, -lom * (1 - k * k), cos(a) * k * r); u.push(...uv(sin(a) * k * ax, cos(a) * k * ay)); }; for (let j = 0; j < v; j++) for (let i = 0; i < n; i++) { d(i, j); d(i, j + 1); d(i + 1, j + 1); d(i, j); d(i + 1, j + 1); d(i + 1, j); } g.setAttribute('position', new Float32BufferAttribute(p, 3)); g.setAttribute('uv', new Float32BufferAttribute(u, 2)); g.computeVertexNormals(); return g; }
 
-interface Canh { kich: string; them: Them; nhan(): string }
-interface Nghe {
+export interface Canh { kich: string; them: Them; nhan(): string }
+export interface Nghe {
   b: Bai; id: string; sk(): SanKhau; bao(s: string): void;
   anh(ve: (c: Ctx) => void): CanvasTexture;
   da(t: CanvasTexture, sang?: boolean): MeshBasicMaterial;
 }
 /** Nhóm đồ có thể di chuyển: phần nặn đất cộng với phần mang hình bé vẽ. */
-function nhom(k: Kit, x: number, y: number, z: number, s: number, dat: ((c: Clay) => void) | null, ...them: Object3D[]) { const g = new Group(); if (dat) { const c = new Clay(); dat(c); g.add(c.mesh()); } if (them.length) g.add(...them); g.position.set(x, y, z); g.scale.setScalar(s); g.traverse((m) => { m.castShadow = true; }); k.root.add(g); return g; }
-const luoi = (g: BufferGeometry, m: MeshBasicMaterial) => { const q = new Mesh(g, m); q.castShadow = true; return q; };
-const tay = (a: DienVien, v = new Vector3()) => { const h = a.tay!; a.root.updateWorldMatrix(true, true); return v.set(...h.p).applyMatrix4(h.g.matrixWorld); };
+export function nhom(k: Kit, x: number, y: number, z: number, s: number, dat: ((c: Clay) => void) | null, ...them: Object3D[]) { const g = new Group(); if (dat) { const c = new Clay(); dat(c); g.add(c.mesh()); } if (them.length) g.add(...them); g.position.set(x, y, z); g.scale.setScalar(s); g.traverse((m) => { m.castShadow = true; }); k.root.add(g); return g; }
+export const luoi = (g: BufferGeometry, m: MeshBasicMaterial) => { const q = new Mesh(g, m); q.castShadow = true; return q; };
+export const tay = (a: DienVien, v = new Vector3()) => { const h = a.tay!; a.root.updateWorldMatrix(true, true); return v.set(...h.p).applyMatrix4(h.g.matrixWorld); };
 /** Sợi dây hoặc que nối hai điểm đang động. */
 const len = new Vector3(0, 1, 0), dv = new Vector3();
-function soi(k: Kit, mau: string, r: number) { const c = new Clay(); c.bar(mau, [0, -0.5, 0], [0, 0.5, 0], 1); const m = c.mesh(); m.frustumCulled = false; m.children.forEach((q) => m.remove(q)); m.castShadow = false; k.root.add(m); return (a: Vector3, z: Vector3) => { dv.copy(z).sub(a); const l = max(dv.length(), 1e-4); m.position.copy(a).addScaledVector(dv, 0.5); m.quaternion.setFromUnitVectors(len, dv.normalize()); m.scale.set(r, l, r); }; }
-const nhip = (k: Kit, g: Object3D, f: (t: number, dt: number) => void) => { k.ticks.push({ o: g, f: (_o, t, _b, dt) => f(t, dt) }); };
-const lan = (ds: string[]) => { let i = -1; return () => ds[(i = (i + 1) % ds.length)]; };
+export function soi(k: Kit, mau: string, r: number) { const c = new Clay(); c.bar(mau, [0, -0.5, 0], [0, 0.5, 0], 1); const m = c.mesh(); m.frustumCulled = false; m.children.forEach((q) => m.remove(q)); m.castShadow = false; k.root.add(m); return (a: Vector3, z: Vector3) => { dv.copy(z).sub(a); const l = max(dv.length(), 1e-4); m.position.copy(a).addScaledVector(dv, 0.5); m.quaternion.setFromUnitVectors(len, dv.normalize()); m.scale.set(r, l, r); }; }
+export const nhip = (k: Kit, g: Object3D, f: (t: number, dt: number) => void) => { k.ticks.push({ o: g, f: (_o, t, _b, dt) => f(t, dt) }); };
+export const lan = (ds: string[]) => { let i = -1; return () => ds[(i = (i + 1) % ds.length)]; };
 
 const CHOI: Record<string, (n: Nghe) => Canh> = {
   'dieu-giay'(n) {
@@ -238,7 +239,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
 /** Dựng cảnh chơi cho món đồ. `bao` đổi dòng chữ phía trên khi có chuyện vui xảy ra. */
 export function choi3d(canvas: HTMLCanvasElement, id: string, b: Bai, bao: (s: string) => void) {
   const anh: CanvasTexture[] = [], sk = sanKhau(canvas);
-  const canh = CHOI[id]({
+  const canh = (CHOI[id] ?? CHOI_TET[id])({ // tra lúc chạy, vì choi-tet.ts nhập ngược lại tệp này
     b, id, sk: () => sk, bao,
     anh(ve) { const S = 640, el = document.createElement('canvas'); el.width = el.height = S; const c = el.getContext('2d')!; c.setTransform(S / 2 / BIEN, 0, 0, S / 2 / BIEN, S / 2, S / 2); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = INK; ve(c); const t = new CanvasTexture(el); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; anh.push(t); return t; },
     da: (map, sang = false) => (sang ? new MeshBasicMaterial({ map, transparent: true, alphaTest: 0.35, side: DoubleSide }) : (toon({ map, transparent: true, alphaTest: 0.35, side: DoubleSide }) as unknown as MeshBasicMaterial)),

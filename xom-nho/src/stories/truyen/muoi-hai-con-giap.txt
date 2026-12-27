@@ -1,0 +1,91 @@
+loai: Truyện dân gian
+nguon: CellphoneS: Ý nghĩa sự tích 12 con giáp | https://cellphones.com.vn/sforum/su-tich-12-con-giap
+nguon: Bách hóa XANH: Sự tích 12 con giáp | https://www.bachhoaxanh.com/kinh-nghiem-hay/su-tich-12-con-giap-truyen-thuyet-cuoc-chay-dua-12-con-giap-1472705
+luu: Chuyện này nhiều nước cùng kể, mỗi nơi một khác. Vì sao Việt Nam có Mèo mà nhiều nước có Thỏ thì tới nay chưa ai chắc chắn.
+nhac: nevkvlvvvo
+tieng: 0 cong; 1 ech; 2 trau nuoc; 3 trong reo; 4 nuoc; 5 sam; 6 nguahi; 7 cheo ga; 8 cho nuoc; 9 trong reo
+vai ngoc = Ngọc Hoàng | gia dai ao:#f2c14a vien:#c23a24 mu:long raubac choang:#c23a24
+vai chuot = Chuột | thu:chuot
+vai trau = Trâu | thu:trau
+vai ho = Hổ | thu:ho
+vai meo = Mèo | thu:meo
+vai rong = Rồng | thu:rong ao:#e8b83a
+vai ran = Rắn | thu:ran
+vai ngua = Ngựa | thu:ngua
+vai de = Dê | thu:de
+vai khi = Khỉ | thu:khi
+vai ga = Gà | thu:ga
+vai cho = Chó | thu:cho
+vai lon = Lợn | thu:lon
+
+== troi
+@ ngoc 0 -0.4 vui gio; meo -1.05 0.35 vui; ga 1.05 0.35 vui; chuot -0.45 0.75 ngac; cho 1.75 0.2 vui
+Ngày xưa, năm chưa có tên. Ngọc Hoàng bèn mời muôn thú thi chạy lên cổng trời. Mười hai con tới trước sẽ được lấy tên đặt cho mười hai năm.
+ngoc> Ai tới trước thì đứng trước. Sáng mai bắt đầu!
+? Ngọc Hoàng mở cuộc đua để làm gì? | Đặt tên cho các năm | Tìm người nấu cơm | Chọn vua mới | Xây cổng trời | Mười hai con vật tới trước sẽ có tên trong mười hai năm.
+
+== lang dem
+@ chuot 0 0.3 lo q:15
++ nha-la -1.6 -1.6 20 1; den-dem 0.7 0.1 0 1.1
+Chuột bé tí, chân lại ngắn. Biết mình chậm, chú dậy từ lúc trời còn tối mịt, chạy thật sớm. Nhưng tới bờ sông thì chú đứng sững lại.
+chuot> Nước chảy xiết thế này, làm sao mình qua được?
+? Vì sao Chuột dậy từ rất sớm? | Vì biết mình chậm | Vì đói bụng | Vì mất ngủ | Vì trời nóng | Chân ngắn thì phải đi sớm, Chuột biết lo xa.
+
+== song som gan
+@ trau 0 -1.55 binh q:50 y:-0.3; chuot 0 -1.53 cuoi q:50 y:0.57 s:0.8
+Vừa hay Trâu đi tới, lội xuống sông phăm phăm. Chuột nhảy tót lên người Trâu ngồi im thin thít. Trâu khỏe quá nên chẳng hay biết gì.
+trau> Lạ nhỉ, hình như hôm nay có ai hát bên tai mình?
+chuot> Suỵt!
+? Chuột qua sông bằng cách nào? | Ngồi nhờ trên người Trâu | Bơi một mình | Đi thuyền | Bay qua | Chuột nhanh trí, còn Trâu thì khỏe và hiền.
+
+== troi vang
+@ chuot 0.75 0.75 cuoi; trau -0.35 0.1 ngac q:30; ho -1.55 0.2 gian q:35
++ cong-troi -0.3 -1.5 0 1
+Gần tới cổng trời, Chuột nhảy phốc xuống, chạy vào trước. Chuột về nhất, Trâu về nhì. Hổ gầm gừ chạy tới, đứng thứ ba.
+chuot> Tôi về nhất rồi! Cảm ơn anh Trâu nhé!
+trau> Ơ kìa, chú ngồi trên lưng tôi từ bao giờ thế?
+? Con vật nào về đích đầu tiên? | Chuột | Trâu | Hổ | Rồng | Vì thế năm Tý, tức năm con Chuột, đứng đầu mười hai năm.
+
+== song gan
+@ meo 0 -1.65 quyet q:20 y:0.24
++ da 0 -1.7 0 0.9 y:0.4; da -1 -1.85 40 0.8 y:0.4; da 1 -1.6 20 0.75 y:0.4
+Mèo sợ nước nhưng rất khéo. Chú nhảy từ hòn đá này sang hòn đá kia, qua sông rồi về thứ tư. Ở nhiều nước khác, chỗ này là của Thỏ.
+meo> Ướt có mỗi cái đuôi thôi, meo!
+? Ở Việt Nam, con vật thứ tư là con gì? | Con Mèo | Con Voi | Con Vịt | Con Cá | Nước mình có năm con Mèo, nhiều nước khác là năm con Thỏ.
+
+== lang am mua xa
+@ rong 0.65 -0.1 quyet y:1.15 q:-40
++ nha-la -1.2 -1.3 25 0.9; lua -0.95 -0.35 0 1.3; lua -1.5 -0.3 0 1; khoi -1.1 -0.4 0 1.1
+Rồng biết bay mà chỉ về thứ năm. Dọc đường, Rồng thấy một ngôi làng bị cháy nên dừng lại phun mưa dập lửa, cứu hết mọi người rồi mới bay tiếp.
+rong> Về muộn một chút cũng được, cứu người đã!
+? Vì sao Rồng về muộn? | Dừng lại dập lửa cứu làng | Ngủ quên | Bay lạc đường | Mải ăn | Với Rồng, cứu người quan trọng hơn về nhất.
+
+== doi
+@ ngua -0.7 0 ngac q:35; ran 0.75 0.45 cuoi q:-15
+Ngựa phi như gió, sắp tới nơi thì Rắn trườn ra ngay trước mũi. Ngựa giật mình khựng lại. Thế là Rắn thứ sáu, Ngựa thứ bảy.
+ngua> Ôi mẹ ơi, bác Rắn làm cháu hết cả hồn!
+ran> Xin lỗi nhé, tôi chỉ đang vội thôi mà!
+? Con nào về ngay trước Ngựa? | Rắn | Lợn | Gà | Chó | Rắn thứ sáu rồi tới Ngựa thứ bảy.
+
+== song gan
+@ de -0.62 -2.3 vui q:15 y:0.05; khi 0.08 -2.25 cuoi q:0 y:0.05; ga 0.68 -2.3 vui q:-15 y:0.05
++ be-go 0.05 -2.3 0 1.25 y:-0.1
+Dê, Khỉ và Gà chung nhau một chiếc bè. Con dọn cỏ, con chèo, con trông đường. Tới bờ, các bạn nhường nhau: Dê thứ tám, Khỉ thứ chín, Gà thứ mười.
+khi> Một, hai, ba, chèo nào!
+ga> Bên trái có đá, cẩn thận nhé, ò ó o!
+? Dê, Khỉ, Gà qua sông bằng gì? | Chung một chiếc bè | Đi xe đạp | Cưỡi trâu | Bơi thi | Ba bạn giúp nhau nên cùng tới nơi.
+
+== song chieu
+@ cho -0.6 -1.45 cuoi q:20 y:-0.2; lon 0.6 0.25 ngu q:-20
++ ngo -0.1 0.55 0 0.6
+Chó bơi giỏi nhưng mải nghịch nước, về thứ mười một. Lợn thấy đồ ăn ngon thì dừng lại chén no, rồi lăn ra ngủ. Tỉnh dậy, Lợn về thứ mười hai.
+cho> Nước mát quá, tắm thêm tí nữa thôi!
+lon> Ụt ịt, ngủ một giấc rồi chạy cũng kịp!
+? Con vật nào về cuối cùng? | Lợn | Chuột | Hổ | Mèo | Lợn mải ăn, mải ngủ nên đứng thứ mười hai.
+
+== troi hoa xa
+@ ngoc 0 -0.9 cuoi reo; chuot -1.05 0.95 cuoi; de 0.35 0.7 cuoi; lon 1.35 0.8 cuoi
++ con-meo -0.45 0.65 10; con-ran 1.85 0.1 -20 0.9; con-khi -1.65 0.55 20; con-ga 0.95 0.05 -10; con-cho -0.95 0.05 10; ho -2.2 -0.4 35 0.9; ngua 2.4 -0.7 -40 0.9; trau -1.45 -1 25 0.9; rong-bay 0 -1.7 0 0.75 y:0.15
+Từ đó, cứ mười hai năm lại quay về một vòng, từ Tý tới Hợi. Ai sinh năm nào thì cầm tinh con vật ấy. Tết Đinh Mùi 2027 là năm con Dê.
+de> Năm tới là năm của Dê, chúc các bạn hay ăn chóng lớn!
+? Bao nhiêu năm thì hết một vòng con giáp? | Mười hai năm | Ba năm | Bảy năm | Một trăm năm | Có mười hai con giáp, mỗi con giữ một năm.

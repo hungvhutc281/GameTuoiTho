@@ -26,7 +26,7 @@ export class CanTay {
   private s: Stage; constructor(s: Stage) { this.s = s; }
   private get cho() { const { w, h } = this.s, r = co(w, h) * 1.62; return { x: le(w) + r + 4, y: h - r - 22, r }; }
   x = 0; y = 0; private so = -1; private g = [0, 0]; private n = [0, 0]; private phim_ = [0, 0];
-  xuong(x: number, y: number, so: number) { if (this.so >= 0) return; this.so = so; const c = this.cho; this.g = hypot(x - c.x, y - c.y) < c.r + 16 ? [c.x, c.y] : [x, y]; this.n = [x, y]; this.tinh(); }
+  xuong(x: number, y: number, so: number) { const c = this.cho, trung = hypot(x - c.x, y - c.y) < c.r + 16; if (this.so >= 0 && !trung) return; this.so = so; this.g = trung ? [c.x, c.y] : [x, y]; this.n = [x, y]; this.tinh(); }
   di(x: number, y: number, so: number) { if (so !== this.so) return; this.n = [x, y]; const dx = x - this.g[0], dy = y - this.g[1], d = hypot(dx, dy); if (d > 62) this.g = [x - (dx / d) * 62, y - (dy / d) * 62]; this.tinh(); }
   len(so: number) { if (so !== this.so) return; this.so = -1; this.tinh(); }
   phim(x: number, y: number) { this.phim_ = [x, y]; this.tinh(); }

@@ -1,0 +1,86 @@
+loai: Truyện cổ tích
+nguon: Tạp chí Công Thương: Gốc rễ sự tích ông Công ông Táo | https://tapchicongthuong.vn/goc-re-su-tich-ong-cong-ong-tao-59691.htm
+nguon: Báo Thế giới và Việt Nam: Sự tích ông Công ông Táo | https://baoquocte.vn/su-tich-ong-cong-ong-tao-gan-lien-huyen-tich-hai-ong-mot-ba-209348-209348.html
+luu: Chuyện này có nhiều bản kể. Ở đây kể nhẹ đi cho hợp với bé.
+nhac: rbdbbnlnko
+tieng: 1 oa; 4 cho; 7 cong; 8 reo; 9 nuoc phaohoa
+vai ba = Bà ngoại | gia nu dai ao:#8a6a48 vien:#e8c98a cam:quat
+vai bong = Bé Bống | be nu ao:#e0567a quan:#7a4a5a toc:bim
+vai cao = Trọng Cao | ao:#4f6d7a quan:#3f3a34 mu:khan mau:#3a2f2a
+vai nhi = Thị Nhi | nu dai ao:#c9704a vien:#f2d9a0 toc:bui
+vai lang = Phạm Lang | ao:#7a8a4a quan:#4a4030 dat
+vai ngoc = Ngọc Hoàng | gia dai ao:#f2c14a vien:#c23a24 mu:long raubac choang:#c23a24
+vai tcao = Táo Trọng Cao | dai ao:#2f6fa8 vien:#f2c14a mu:quan mau:#1f3f6a
+vai tnhi = Táo Thị Nhi | nu dai ao:#c23a24 vien:#f2c14a mu:van
+vai tlang = Táo Phạm Lang | dai ao:#2f7f5a vien:#f2c14a mu:quan mau:#1f4f3a rau
+
+== nha dem
+@ ba -0.7 0.1 vui ngoi; bong 0.75 0.3 ngac ngoi
++ dau-rau 0 -0.35 0 0.9; lua 0 -0.35 0 0.8
+Trong bếp nhà bà có ba hòn đất kê nồi, bà gọi là ba ông đầu rau. Tối cuối năm, Bống ngồi sưởi lửa, hỏi bà vì sao lại có đến ba ông.
+bong> Bà ơi, ba ông là ai thế ạ?
+ba> Là hai ông một bà cháu ạ. Để bà kể cho nghe.
+? Bà gọi ba hòn đất kê nồi là gì? | Ba ông đầu rau | Ba chú lính | Ba quả bóng | Ba con mèo | Ba ông đầu rau đỡ cho nồi khỏi đổ khi nấu bếp.
+
+== nha
+@ cao -0.75 0 gian chi; nhi 0.75 0 buon
+Ngày xưa có đôi vợ chồng nghèo là Trọng Cao và Thị Nhi. Hai người thương nhau nhưng hay cãi cọ. Một hôm Trọng Cao nổi nóng, nặng lời với vợ.
+cao> Tôi đã bảo rồi mà sao cứ cãi!
+nhi> Mình nói thế, tôi buồn lắm.
+? Vì sao Thị Nhi buồn? | Chồng nổi nóng, nặng lời | Trời mưa | Mất con gà | Nhà hết gạo | Lời nói lúc nóng giận dễ làm người thân đau lòng.
+
+== lang chieu
+@ nhi -0.6 0.1 lo om; lang 0.65 0 vui dua
++ nha-la 0.4 -2.2 0 1.1
+Thị Nhi bỏ nhà đi, đi mãi tới một làng xa lạ. Ở đó nàng gặp Phạm Lang hiền lành, chăm chỉ. Ít lâu sau, hai người nên vợ nên chồng.
+lang> Trời sắp tối rồi, mời cô vào nhà tôi nghỉ tạm.
+? Ai đã giúp Thị Nhi ở làng xa? | Phạm Lang | Nhà vua | Ông Bụt | Trọng Cao | Phạm Lang là người hiền lành, chăm chỉ.
+
+== song am
+@ cao 0 0.1 buon chong
+Trọng Cao nguôi giận thì vợ đã đi mất. Chàng hối hận, bỏ cả việc nhà, lội sông trèo núi đi tìm. Tiền hết, gạo hết, chàng phải đi xin ăn.
+cao> Mình ơi, tôi sai rồi. Mình ở đâu?
+? Hết giận rồi, Trọng Cao làm gì? | Đi tìm vợ khắp nơi | Đi ngủ | Đi câu cá | Ngồi hát | Chàng biết mình sai nên đi tìm để nói lời xin lỗi.
+
+== san
+@ nhi 0.65 0 ngac dua; cao -0.65 0.1 khoc
++ mam-co 0.05 0.65 0 0.6
+Một hôm, chàng ghé vào một nhà xin bát cơm. Người bưng cơm ra chính là Thị Nhi. Hai người nhận ra nhau, vừa mừng vừa tủi.
+nhi> Trời ơi, sao mình gầy thế này? Ăn đi cho lại sức.
+? Ai mang cơm ra cho Trọng Cao? | Thị Nhi | Bà ngoại | Phạm Lang | Ngọc Hoàng | Hai người gặp lại nhau sau bao ngày xa cách.
+
+== san chieu
+@ nhi -0.45 0.1 lo chi; cao -1.3 0.2 lo; lang 1.45 0.1 vui
++ rom -1.5 -0.75 0 1.15
+Vừa lúc ấy Phạm Lang đi làm đồng về. Sợ chồng hiểu lầm, Thị Nhi bảo Trọng Cao nấp tạm vào đống rơm. Chàng mệt quá nên ngủ thiếp đi.
+nhi> Mình vào đây một lát, để tôi thưa chuyện với anh ấy.
+? Trọng Cao nấp ở đâu? | Trong đống rơm | Dưới gầm giường | Trên cây | Trong chum nước | Chàng đi đường xa mệt lắm nên nằm trong rơm là ngủ ngay.
+
+== san dem
+@ nhi -0.7 0.1 khoc; lang 0.8 0.1 ngac chay q:-60
++ rom 0 -0.8 0 1.1; lua-trai 0 -0.1 0 1.5; khoi 0 -0.5 0 1.2
+Phạm Lang không hay biết, đốt đống rơm lấy tro bón ruộng. Lửa bùng lên, Thị Nhi chạy vào cứu, Phạm Lang cũng lao theo. Cả ba không ai trở ra nữa.
+lang> Nhi ơi! Chờ tôi với!
+? Vì sao Thị Nhi chạy vào đám lửa? | Để cứu Trọng Cao | Để lấy rơm | Để sưởi ấm | Để nấu cơm | Nàng quên mình vì muốn cứu người.
+
+== troi vang
+@ ngoc 0 -0.45 vui dua; tcao -1.35 0.2 binh chap; tnhi 1.5 0.1 binh chap; tlang 0.6 0.7 binh chap
++ dau-rau -0.4 0.75 0 0.6
+Ngọc Hoàng thương ba người sống có tình có nghĩa, cho ở bên nhau mãi mãi thành ba ông đầu rau. Phạm Lang coi bếp, Trọng Cao coi nhà, Thị Nhi coi việc chợ búa.
+ngoc> Từ nay ba người là Táo Quân, giữ lửa cho mọi nhà.
+? Ngọc Hoàng cho ba người làm gì? | Làm Táo Quân giữ bếp | Làm lính gác cổng | Làm người chèo đò | Làm thầy đồ | Táo Quân trông coi bếp lửa và nhà cửa của mọi gia đình.
+
+== troi
+@ tnhi 0 0.1 cuoi y:0.88 q:50 vay; tcao -1.35 -0.1 cuoi y:0.55 q:50 gio; tlang 1.4 -0.2 cuoi y:0.7 q:50 gio
++ chep-bay -1.35 -0.1 50 1.1 y:0.42; chep-bay 0 0.1 50 1.1 y:0.75; chep-bay 1.4 -0.2 50 1.1 y:0.57; may-bay-bong 0 0.8 0 0.7 y:0.1
+Hằng năm, ngày 23 tháng Chạp, Táo Quân cưỡi cá chép bay lên trời, kể cho Ngọc Hoàng nghe việc của từng nhà trong năm.
+tnhi> Nhà bé Bống năm nay ngoan lắm, tôi nhớ kỹ rồi!
+? Táo Quân cưỡi con gì lên trời? | Cá chép | Con ngựa | Con rùa | Con voi | Người xưa tin cá chép vượt được vũ môn thì hóa rồng, bay lên trời.
+
+== san som
+@ ba -0.75 0.1 cuoi; bong 0.75 0.3 cuoi chi
++ chau-ca 0 0.45 0 0.8; mu-tao 1.75 0.1 0 0.9; dao-chau -1.8 -0.2
+Vì thế, ngày 23 tháng Chạp, nhà nhà làm mâm cơm tiễn ông Táo rồi thả cá chép ra sông. Đến đêm giao thừa, ông Táo lại về với bếp nhà mình.
+bong> Cháu thả cá nhẹ tay, còn túi ni lông cháu mang về ạ!
+ba> Giỏi lắm! Ông Táo nhìn thấy hết đấy.
+? Nhà mình tiễn ông Táo vào ngày nào? | 23 tháng Chạp | Mùng Một Tết | Rằm tháng Tám | Mùng Ba tháng Ba | Đêm giao thừa ông Táo lại trở về bếp.

@@ -26,7 +26,7 @@ for (const [id, g] of Object.entries(CACH)) { khu = laDuongLang(id) ? 'tho' : ''
 khu = '';
 for (const t of TOYS) them('lam', t.steps.map((s) => s.say), `Cần có: ${t.need}`, t.how, `An toàn: ${t.safe}`, `Vì sao được vậy? ${t.why}`, BIEN_TAU[t.id]);
 for (const m of Object.values(MON)) them('ban', m.buoc.map((b) => b.loi), m.xong);
-for (const f of ['choi']) { const s = readFileSync(`src/crafts/${f}.ts`, 'utf8'); for (const m of s.matchAll(/'((?:Bé|Ông|Bạn)?:? ?[^'\\<>{}#=]{6,120}[!?.])'/g)) if (/\p{Lu}/u.test(m[1][0]) && / /.test(m[1])) them('ban', m[1]); }
+for (const f of ['choi', 'choi-tet']) { const s = readFileSync(`src/crafts/${f}.ts`, 'utf8'); for (const m of s.matchAll(/'((?:Bé|Ông|Bạn)?:? ?[^'\\<>{}#=]{6,120}[!?.])'/g)) if (/\p{Lu}/u.test(m[1][0]) && / /.test(m[1])) them('ban', m[1]); }
 // Toán: mức Dễ đọc hết; mức Trung bình đọc những câu có lời văn
 const chuDe = [...Object.values(T).find((x) => Array.isArray(x) && x[0]?.one), ...(await nap('/src/math/de-moi.ts')).DE_1, ...(await nap('/src/math/de-moi-2.ts')).DE_2];
 for (const x of chuDe) for (const l of [0, 1]) for (let i = 0; i < (x.id === 'di-cho' || x.id === 'keo-gau' ? 30000 : 9000); i++) { const q = x.one(l); if (l && !/\p{L}{2}/u.test(q.ask)) continue; them('toan', q.ask, q.why); }

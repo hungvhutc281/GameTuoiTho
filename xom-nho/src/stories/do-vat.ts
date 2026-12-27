@@ -6,6 +6,7 @@ import type { Mesh } from 'three';
 import type { Kit } from './kit.ts';
 import * as M from './models.ts';
 import { DAN, GO, RA, SON, TOC, TRE, VANG, person, type Who } from './models.ts';
+import { DONG_TET, DO_TET } from './do-tet.ts';
 
 const { PI, sin, cos, abs, hypot } = Math, TAU = PI * 2;
 const lua = (c: Clay) => M.fire(c, 0.26);
@@ -79,5 +80,6 @@ export const DONG: Record<string, (k: Kit, x: number, z: number, quay: number, s
   'song-dang'(k, x, z, _q, s, y) { for (let i = 0; i < 3; i++) k.move(x, z - i * 0.9, 0, s, (c) => { for (let j = 0; j < 9; j++) { c.at(-3.2 + j * 0.8, 0, sin(j) * 0.1, 0, 1, () => { c.ball(i % 2 ? '#3f8fb0' : '#57adc4', 0, 0.2, 0, 0.56, 0.62 + (j % 3) * 0.14, 0.4, 2); c.ball('#eefafa', 0.1, 0.74 + (j % 3) * 0.14, 0.12, 0.26, 0.12, 0.2, 1); }); } }, (o, t) => { o.position.y = y - 0.3 + sin(t * 1.5 + i * 1.6) * 0.2; o.position.x = x + sin(t * 0.8 + i) * 0.3; }, y); },
 };
 for (const ten of ['thuyen', 'thuyen-mui', 'thuyen-buom', 'thuyen-rong', 'thuyen-giac', 'thuyen-nho', 'thuyen-cau', 'tau']) { const ve = DO_VAT[ten]; DONG[ten] = (k, x, z, q, s, y) => { k.move(x, z, q, s, ve, (o, t) => { o.position.y = y - 0.04 + sin(t * 1.4 + x) * 0.02; o.rotation.z = sin(t * 1.1 + z) * 0.018; }, y); }; }
+Object.assign(DO_VAT, DO_TET); Object.assign(DONG, DONG_TET); // đồ ngày Tết
 Object.assign(DONG, DONG_MOI);
 export const CO_DO = (ten: string) => ten in DONG || ten in DO_VAT;

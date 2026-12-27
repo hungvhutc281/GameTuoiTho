@@ -9,12 +9,13 @@ export const KHU: Record<Part, Khu> = {
   choi: { ten: 'Sân đình', loai: 'Trò chơi dân gian', loi: 'Hai mươi chín trò ngày xưa, chơi một mình, hai người hay cả nhóm đều được. Trò nào cũng có hình chỉ cách chơi và ván chơi thử.', link: '#/san-dinh' },
   tho: { ten: 'Đường làng', loai: 'Game 9x, 2k', loi: 'Sáu trò nghịch của tuổi thơ 9x, 2k, dựng 3D. Trò nào cũng có một màn riêng rồi tới đoạn chạy bán sống bán chết về nhà.', link: '#/duong-lang' },
   lam: { ten: 'Hiên nhà ông', loai: 'Làm đồ chơi', loi: 'Tự chọn giấy, cắt, bôi hồ, dán, tô màu. Làm xong thì mang ra sân chơi luôn, rồi làm thật ở nhà.', link: '#/hien-nha' },
-  chuyen: { ten: 'Gốc đa', loai: 'Kể chuyện', loi: 'Một trăm ba mươi tư chuyện sử 3D từ thuở Lạc Long Quân, Âu Cơ tới hôm nay. Mỗi chuyện mười trang, đọc xong có câu hỏi cho bé.', link: '#/goc-da' },
+  chuyen: { ten: 'Gốc đa', loai: 'Kể chuyện', loi: 'Một trăm ba mươi tư chuyện sử 3D từ thuở Lạc Long Quân, Âu Cơ tới hôm nay, thêm sáu chuyện ngày Tết. Mỗi chuyện mười trang, đọc xong có câu hỏi cho bé.', link: '#/goc-da' },
   toan: { ten: 'Giếng nước', loai: 'Học toán cùng bé', loi: 'Hai mươi sáu bài vừa chơi vừa đếm. Chạm vào con vật để nghe nó kêu thật, trả lời đúng là cả đàn kêu theo.', link: '#/gieng-nuoc' },
 };
 
 /** `cau` là câu chuyện ngắn hiện sau mỗi ván. */
-export interface Mon { id: string; ten: string; note: string; cau?: string }
+/** `tet`: món hay chuyện của ngày Tết, có mục riêng ở đầu trang danh sách. */
+export interface Mon { id: string; ten: string; note: string; cau?: string; tet?: boolean }
 
 export const TRO: Mon[] = [
   { id: 'tron-tim-xom', ten: 'Trốn tìm cả xóm', note: '3D, 2 đến 15 bạn, bốn chỗ chơi', cau: 'Múa rối nước có từ thời Lý. Bia chùa Đọi dựng năm 1121 đã tả rùa vàng nổi trên sóng nước chúc mừng nhà vua. Cô Bống trong trò này là một con rối nước khổng lồ.' },
@@ -73,10 +74,24 @@ export const DO: Mon[] = [
   { id: 'dieu-giay', ten: 'Diều giấy', note: '30 phút, vừa' },
   { id: 'den-lon', ten: 'Đèn lon sữa bò', note: '30 phút, vừa' },
   { id: 'den-ong-sao', ten: 'Đèn ông sao', note: '60 phút, khó' },
+  { id: 'bao-li-xi', ten: 'Bao lì xì', note: '10 phút, dễ', tet: true },
+  { id: 'canh-dao', ten: 'Cành đào giấy', note: '40 phút, vừa', tet: true },
+  { id: 'day-phao', ten: 'Dây pháo giấy', note: '30 phút, dễ', tet: true },
+  { id: 'mam-ngu-qua', ten: 'Mâm ngũ quả', note: '40 phút, vừa', tet: true },
+  { id: 'neu-nho', ten: 'Cây nêu tí hon', note: '40 phút, vừa', tet: true },
+  { id: 'qua-con', ten: 'Quả còn', note: '60 phút, vừa', tet: true },
+  { id: 'dau-lan', ten: 'Đầu lân', note: '60 phút, vừa', tet: true },
+  { id: 'banh-chung', ten: 'Gói bánh chưng', note: 'Cả ngày, làm cùng cả nhà', tet: true },
 ];
 
 /** Danh sách nhẹ cho trang Gốc đa; lời kể và sa bàn nằm trong src/stories, chỉ tải khi mở. */
 export const CHUYEN: (Mon & { nam: number })[] = [
+  { id: 'cay-neu', ten: 'Sự tích cây nêu', note: 'Vì sao Tết phải dựng nêu', nam: 0, tet: true },
+  { id: 'ong-tao', ten: 'Ông Táo cưỡi cá chép', note: 'Ngày 23 tháng Chạp', nam: 0, tet: true },
+  { id: 'hoa-dao', ten: 'Bà cụ và cây hoa đào', note: 'Vì sao có ngày Tết', nam: 0, tet: true },
+  { id: 'hoa-mai', ten: 'Cô Mai áo vàng', note: 'Sự tích hoa mai', nam: 0, tet: true },
+  { id: 'muoi-hai-con-giap', ten: 'Cuộc đua mười hai con giáp', note: 'Vì sao Chuột đứng đầu', nam: 0, tet: true },
+  { id: 'tet-xom-nho', ten: 'Tết ở Xóm Nhỏ', note: 'Từ 23 tháng Chạp tới mùng Bảy', nam: 0, tet: true },
   { id: 'con-rong-chau-tien', ten: 'Con Rồng cháu Tiên', note: 'Thuở ban đầu', nam: -2879 },
   { id: 'son-tinh-thuy-tinh', ten: 'Sơn Tinh, Thủy Tinh', note: 'Thời Hùng Vương', nam: -1700 },
   { id: 'an-tiem', ten: 'Quả dưa hấu của An Tiêm', note: 'Thời Hùng Vương', nam: -1600 },
@@ -112,7 +127,7 @@ export const CHUYEN: (Mon & { nam: number })[] = [
   { id: 'xom-nho', ten: 'Cả xóm một chiếc tivi', note: 'Năm 1995', nam: 1995.9 },
   { id: 'hom-nay', ten: 'Nước mình hôm nay', note: 'Bây giờ', nam: 2025 },
   ...CHUYEN_SU,
-].sort((a, b) => a.nam - b.nam);
+].sort((a: Mon & { nam: number }, b: Mon & { nam: number }) => Number(!a.tet) - Number(!b.tet) || a.nam - b.nam);
 
 export const TOAN: Mon[] = [
   { id: 'keo-gau', ten: 'Kéo gàu giếng làng', note: 'Cộng, trừ' },

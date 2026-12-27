@@ -1,7 +1,7 @@
 // Dựng hình 3D cho trốn tìm cả xóm: sân chơi, mười lăm đứa trẻ, cô Bống khổng lồ và vệt sáng ánh mắt.
 // Mỗi bản đồ gom thành vài mảng lưới, bóng đổ chỉ tính một lần, nên điện thoại yếu vẫn kịp.
 import { BufferAttribute, BufferGeometry, CircleGeometry, Color, DirectionalLight, DoubleSide, Fog, GreaterDepth, Group, HemisphereLight, Mesh, MeshBasicMaterial, PCFShadowMap, PerspectiveCamera, Quaternion, Scene, SRGBColorSpace, Vector3, WebGLRenderer, type MeshToonMaterial, type Object3D } from 'three';
-import { netVe } from '../../engine/loop.ts';
+import { mayYeu, nacVe, net3D } from '../../engine/loop.ts';
 import { NGUOI } from '../../engine/nguoi.ts';
 import { clamp } from '../../engine/util.ts';
 import { Clay, dungChung, ink, toon, type V3 } from '../../stories/clay.ts';
@@ -113,9 +113,9 @@ export class Khung {
   private quat: Mesh; private quatP: Float32Array; private quatM: Float32Array; private now: Nhin | null = null; private w = 1; private h = 1; private p = new Vector3();
 
   constructor(khung: HTMLElement) {
-    this.gl = new WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: 'low-power' }); khung.insertBefore(this.canvas, khung.lastElementChild);
-    this.gl.shadowMap.enabled = true; this.gl.shadowMap.type = PCFShadowMap; this.gl.shadowMap.autoUpdate = false; this.gl.outputColorSpace = SRGBColorSpace;
-    const s = this.sun; s.position.set(9, 24, 13); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0006; s.shadow.normalBias = 0.04; Object.assign(s.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25, near: 2, far: 60 }); this.scene.add(s, new HemisphereLight('#eef7ff', '#d8ae80', 1.8)); this.scene.fog = this.fog;
+    this.gl = new WebGLRenderer({ canvas: this.canvas, antialias: !mayYeu(), powerPreference: 'high-performance' }); khung.insertBefore(this.canvas, khung.lastElementChild);
+    this.gl.shadowMap.enabled = nacVe() < 2; this.gl.shadowMap.type = PCFShadowMap; this.gl.shadowMap.autoUpdate = false; this.gl.outputColorSpace = SRGBColorSpace;
+    ink.visible = nacVe() < 3; const s = this.sun; s.position.set(9, 24, 13); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0006; s.shadow.normalBias = 0.04; Object.assign(s.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25, near: 2, far: 60 }); this.scene.add(s, new HemisphereLight('#eef7ff', '#d8ae80', 1.8)); this.scene.fog = this.fog;
     this.co = new CoBong(this.bongMau); this.scene.add(this.co.root);
     this.quatP = new Float32Array((SUON + 2) * 3); this.quatM = new Float32Array((SUON + 2) * 4); const g = new BufferGeometry(), id: number[] = []; for (let i = 1; i <= SUON; i++) id.push(0, i, i + 1); g.setAttribute('position', new BufferAttribute(this.quatP, 3)); g.setAttribute('color', new BufferAttribute(this.quatM, 4)); g.setIndex(id);
     this.quat = new Mesh(g, new MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: DoubleSide, fog: false })); this.quat.frustumCulled = false; this.quat.renderOrder = 2; this.scene.add(this.quat);
@@ -136,13 +136,18 @@ export class Khung {
     for (const t of this.tre) { this.scene.remove(t.root, t.bong); t.root.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); t.don(); }
     this.tre = ai.map((a, i) => { const t = new Tre(a, coBanToi && i === 0 ? this.toi : undefined); this.scene.add(t.root, t.bong); return t; });
   }
-  cham() { if (netVe(this.w, this.h, 2.2e6) !== this.gl.getPixelRatio()) this.co_(this.w, this.h); }
-  co_(w: number, h: number) { this.w = w; this.h = h; this.gl.setPixelRatio(netVe(w, h, 2.2e6)); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+  /** Đang chạy bù cho máy chậm thì chỉ tính, không vẽ. */
+  khongVe = false;
+  cham() {
+    if (net3D(this.w, this.h) !== this.gl.getPixelRatio()) this.co_(this.w, this.h);
+    ink.visible = nacVe() < 3; if (nacVe() > 1 && this.gl.shadowMap.enabled) { this.gl.shadowMap.enabled = false; this.scene.traverse((m) => { if (m instanceof Mesh) for (const x of [m.material].flat()) x.needsUpdate = true; }); }
+  }
+  co_(w: number, h: number) { this.w = w; this.h = h; this.gl.setPixelRatio(net3D(w, h)); this.gl.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
   /** Vẽ một khung hình. `hien(b)` cho biết bạn nào nhìn thấy được. */
   ve(V: Van, n: Nhin, t: number, dt: number, hien: (b: Be) => boolean, mat = true) {
     const a = this.now ?? (this.now = { ...n }), k = n.em ? 1 - Math.exp(-dt * n.em) : 1; a.x += (n.x - a.x) * k; a.z += (n.z - a.z) * k; a.xa += (n.xa - a.xa) * k; a.nghieng += (n.nghieng - a.nghieng) * k; a.y = (a.y ?? 0) + ((n.y ?? 0) - (a.y ?? 0)) * k; const x = n.xoay ?? 0;
     this.cam.position.set(a.x + sin(x) * cos(a.nghieng) * a.xa, a.y + sin(a.nghieng) * a.xa, a.z + cos(x) * cos(a.nghieng) * a.xa); this.cam.lookAt(a.x, a.y, a.z); this.fog.near = a.xa + 13; this.fog.far = a.xa + 38; ink.uniforms.near.value = this.fog.near; ink.uniforms.far.value = this.fog.far; ink.uniforms.k.value = 0.82;
-    this.tre.forEach((q, i) => { const b = V.be[i]; if (b) q.ve(b, t, dt, hien(b), V.kieu === 0 && i === 0); }); this.co.ve(V, t, dt); this.veQuat(V, mat); this.gl.render(this.scene, this.cam); ink.uniforms.k.value = 1;
+    this.tre.forEach((q, i) => { const b = V.be[i]; if (b) q.ve(b, t, dt, hien(b), V.kieu === 0 && i === 0); }); this.co.ve(V, t, dt); this.veQuat(V, mat); if (!this.khongVe) this.gl.render(this.scene, this.cam); ink.uniforms.k.value = 1;
   }
   /** Vệt sáng trên mặt đất: đúng chỗ cô Bống nhìn thấy, vướng vật cản thì dừng. */
   private veQuat(V: Van, mat: boolean) {

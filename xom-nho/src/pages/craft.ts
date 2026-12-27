@@ -29,7 +29,7 @@ export function craftPage(root: HTMLElement, id: string) {
       <div class="strip" aria-hidden="true" style="--n:${toy.steps.length}">${toy.steps.map((_, i) => `<canvas data-step="${i + 1}"></canvas>`).join('')}</div>
       <a class="btn main big" href="${linkOf('lam', id)}/ban">Vào bàn thủ công</a>
       ${nutHatMon(id)}
-      <p class="under">Bé tự chọn giấy, tô màu theo ý mình, rồi mang ra sân chơi.</p>
+      <p class="under">Bé tự tay làm từng bước theo ý mình, rồi mang ra chơi.</p>
       <a class="btn" href="${linkOf('lam', id)}/thu">Thử tài khéo tay ${pips('lam', id)}</a>
       ${id === 'dien-thoai-ong-bo' ? '<div data-phone></div>' : ''}
       <h2>Làm thật ở nhà</h2>

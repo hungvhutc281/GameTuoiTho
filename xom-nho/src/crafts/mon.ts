@@ -1,23 +1,20 @@
-// Mười bốn món trên Bàn thủ công. Mỗi món một chuỗi việc riêng, đúng thứ tự làm thật ở nhà.
+// Các món trên Bàn thủ công (món ngày Tết nằm trong tet.ts). Mỗi món một chuỗi việc riêng, đúng thứ tự làm thật ở nhà.
 import { INK, type Ctx } from '../art/figures.ts';
 import type { Buoc, Manh, MonThuCong, Vung } from './ban.ts';
-import { GIAY, LW, MAU, TAU, an, canh, cucBot, da, day, dongDau, giay, hop, luot, mem, to, tron, type Bai, type Net, type XY } from './do-nghe.ts';
+import { GIAY, LW, MAU, TAU, an, bongDo, canh, cucBot, da, day, dongDau, giay, hop, kep, luot, mem, nutDay, to, tron, tua, type Bai, type Net, type XY } from './do-nghe.ts';
+import { MON_TET } from './tet.ts';
 
 const { PI, sin, cos, floor } = Math;
 const TRE = '#d2a94e', GO = '#a9713a', HO = 'rgba(255,253,240,.92)', TON = '#c9d2d4', TOI = 'rgba(43,29,21,.2)';
 const MOI = Object.keys(GIAY), v = (p: Path2D, eo = false): Vung => ({ p, eo });
 const vong = (ngoai: XY[], trong: XY[]) => { const p = da(ngoai); p.addPath(da(trong)); return v(p, true); };
 const nhan = (pts: XY[], s: number): XY[] => pts.map(([x, y]) => [x * s, y * s] as XY);
-export const tua = (c: Ctx, x: number, y: number, m: string, L = 0.42, w = 0.12) => { to(c, tron(x, y + 0.03, 0.05), '#f6c343'); for (let i = -2; i <= 2; i++) day(c, mem([x + i * w * 0.18, y + 0.07], [x + i * w * 0.42, y + L], i * 0.01, 5), m, 0.02, 0.006); };
-const kep = (c: Ctx, p: Path2D, f: () => void) => { c.save(); c.clip(p); f(); c.restore(); };
-const bongDo = (c: Ctx, y: number, r: number) => to(c, tron(0, y, r, r * 0.16), TOI, 0);
 
 /* ---- Diều giấy ---- */
 const D: XY[] = [[0, -0.95], [0.76, -0.24], [0, 0.66], [-0.76, -0.24]], PD = da(D);
 export const matDieu = (c: Ctx, b: Bai) => { to(c, PD, giay(c, b.o.than), LW * 1.3); kep(c, PD, () => { an(c, b, 'mat'); }); if (b.o.hinh) dongDau(c, b.o.hinh, 0, -0.2, 0.4, 0, null); };
 const nanDoc = (c: Ctx) => day(c, [[0, -0.8], [0, 0.8]], TRE, 0.045), nanNgang = (c: Ctx) => day(c, mem([-0.74, 0.06], [0.74, 0.06], -0.16), TRE, 0.045);
 const khungDieu = (c: Ctx) => { c.save(); c.translate(0, -0.14); nanDoc(c); c.restore(); c.save(); c.translate(0, -0.28); nanNgang(c); c.restore(); };
-const nutDay = (c: Ctx, x: number, y: number, k: number, m = '#c23a24') => { const n = floor(k * 7) + 1; for (let i = 0; i < n; i++) { const a = i % 2 ? 0.7 : -0.7; day(c, [[x - 0.07 * cos(a), y - 0.07 * sin(a) + i * 0.008], [x + 0.07 * cos(a), y + 0.07 * sin(a) - i * 0.008]], m, 0.018, 0.005); } };
 const vat = (c: Ctx, a: XY, z: XY, f: number, m: string) => { const dx = z[0] - a[0], dy = z[1] - a[1], l = Math.hypot(dx, dy), nx = dy / l, ny = -dx / l, o = 0.15 * (1 - 2 * f), q = 0.12; to(c, da([a, z, [z[0] - dx * q + nx * o, z[1] - dy * q + ny * o], [a[0] + dx * q + nx * o, a[1] + dy * q + ny * o]]), m); };
 const duoi = (m: string, L = 0.44): Manh['ve'] => (c, b) => { for (let i = 0; i < 2; i++) { c.save(); c.rotate((i - 0.5) * 0.3); const p = new Path2D(); p.moveTo(-0.045, 0); p.bezierCurveTo(-0.13, L * 0.35, 0.05, L * 0.65, -0.05, L); p.lineTo(0.06, L * 0.96); p.bezierCurveTo(0.14, L * 0.65, -0.03, L * 0.35, 0.045, 0); p.closePath(); to(c, p, giay(c, b.o[m] ?? 'do')); c.restore(); } };
 
@@ -269,4 +266,5 @@ export const MON: Record<string, MonThuCong> = {
   'mat-na': { id: 'mat-na', xong: 'Đeo mặt nạ đi rước đèn!', dong: 'Làm trò', buoc: na },
   'tranh-dong-ho': { id: 'tranh-dong-ho', xong: 'Tranh của bé treo giữa nhà!', dong: 'Mời cả nhà xem', buoc: tranh },
   'to-he': { id: 'to-he', xong: 'Tò he của bé đẹp quá!', dong: 'Xoay một vòng', buoc: toHe },
+  ...MON_TET,
 };

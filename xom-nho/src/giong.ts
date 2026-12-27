@@ -1,4 +1,4 @@
-// Giọng đọc của cả app: một giọng nữ trầm ấm, thu sẵn từng câu, xem cong-cu/giong.
+// Giọng đọc của cả app: mỗi khu một giọng nữ Bắc trầm ấm, thu sẵn từng câu, xem cong-cu/giong.
 // Không dùng giọng có sẵn trên máy, vì mỗi máy một kiểu và nhiều máy đọc sai dấu.
 import { BAN_GIONG } from './am/ban-giong.ts';
 import { maGiong } from './am/loi.ts';

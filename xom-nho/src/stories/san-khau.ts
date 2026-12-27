@@ -1,6 +1,6 @@
 // Sân khấu 3D: một bộ vẽ duy nhất, mỗi trang dựng cảnh mới, máy quay tự canh theo diễn viên.
-import { Color, DirectionalLight, Fog, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
-import { createLoop, netVe } from '../engine/loop.ts';
+import { Mesh, Color, DirectionalLight, Fog, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
+import { createLoop, mayYeu, nacVe, net3D } from '../engine/loop.ts';
 import { clamp } from '../engine/util.ts';
 import { CANH } from './canh.ts';
 import { dungChung, ink } from './clay.ts';
@@ -21,15 +21,16 @@ export interface SanKhau { mo(c: Chuyen, trang: number, sa?: (k: Kit) => Cam[], 
 
 export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const gl = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-  gl.shadowMap.enabled = true; gl.shadowMap.type = PCFShadowMap; gl.shadowMap.autoUpdate = false;
+  const gl = new WebGLRenderer({ canvas, antialias: still || !mayYeu(), alpha: true, powerPreference: 'low-power' });
+  gl.shadowMap.enabled = still || nacVe() < 2; gl.shadowMap.type = PCFShadowMap; gl.shadowMap.autoUpdate = false;
+  ink.visible = still || nacVe() < 3;
   const scene = new Scene(), cam = new PerspectiveCamera(30, 1, 0.3, 80), fog = new Fog('#fff', 20, 40), at = new Vector3(), p = new Vector3();
   const sun = new DirectionalLight('#fff', 2), air = new HemisphereLight('#fff', '#ccc', 1.6);
   sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.025; scene.add(sun, air, sun.target); scene.fog = fog;
   let kit: Kit | null = null, ai: DienVien[] = [], sky: Sky = GIO.sang, beat = 0, dio = false;
   let base: Cam = [0, 9, 7, 0, 0.8, 0], now: Cam = [...base], turn = 0, tilt = 0, zoom = 1, t = 0, n = 0, idle = 0, who: DienVien | null = null, rong = 3, caoNhat = 1.2, dirty = true, W = 1, H = 1;
 
-  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; W = w; H = h; gl.setPixelRatio(netVe(w, h, 2.2e6)); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; W = w; H = h; gl.setPixelRatio(net3D(w, h)); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   const xa = (w: number, a: number) => { const tan = Math.tan((cam.fov * Math.PI) / 360); return Math.max(w / 2 / (tan * a), Math.max(1.95, caoNhat * 1.5) / 2 / tan); };
   const aim = (dt: number) => {
     const to = [...base] as Cam; if (!dio) { to[2] = xa(rong, cam.aspect); if (who) { to[3] += clamp(who.root.position.x - base[3], -1.2, 1.2) * 0.16; to[2] *= 0.965; } } else to[2] *= Math.max(1, 1.12 / cam.aspect);
@@ -41,7 +42,7 @@ export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
   };
   const tick = (dt: number) => { t += dt; idle += dt; if (!kit) return; for (const { o, f } of kit.ticks) f(o, t, beat, dt); for (const a of ai) a.tick(t, dt); };
   const draw = (dt: number) => { tick(dt); if (dirty || n++ % 3 === 0) { gl.shadowMap.needsUpdate = true; dirty = false; } aim(dt); gl.render(scene, cam); api.onFrame(); };
-  const loop = createLoop((dt) => draw(dt), () => { if (netVe(W, H, 2.2e6) !== gl.getPixelRatio()) size(); });
+  const loop = createLoop((dt) => draw(dt), () => { if (net3D(W, H) !== gl.getPixelRatio()) size(); ink.visible = nacVe() < 3; if (nacVe() > 1 && gl.shadowMap.enabled) { gl.shadowMap.enabled = false; scene.traverse((m) => { if (m instanceof Mesh) for (const x of [m.material].flat()) x.needsUpdate = true; }); } });
 
   function mo(c: Chuyen, i: number, sa?: (k: Kit) => Cam[], them?: Them) {
     const g: Trang = c.trang[i], k = new Kit(), the = g.the, dem = the.includes('dem'); if (kit) { scene.remove(kit.root); kit.drop(); }

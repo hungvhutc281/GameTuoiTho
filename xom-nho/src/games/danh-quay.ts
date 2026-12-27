@@ -145,6 +145,7 @@ export function create(s: Stage): Game {
     },
     down(x, y) { if (ready) joy.down(x, y); else { swipeX = x; swipeY = y; swipeT = clock; } },
     move(x, y) { joy.move(x, y); },
+    phim(x, y) { if (ready) joy.phim(x, y); },
     up(x, y, ok) {
       if (ready) { joy.up(); return; }
       const d = dist({ x, y }, { x: swipeX, y: swipeY });

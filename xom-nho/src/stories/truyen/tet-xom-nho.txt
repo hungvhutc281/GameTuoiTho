@@ -1,0 +1,95 @@
+loai: Đời sống
+nguon: Tạp chí Công Thương: Mâm ngũ quả ngày Tết, mỗi miền một nét riêng | https://tapchicongthuong.vn/mam-ngu-qua-ngay-tet--moi-mien-mot-net-rieng-59965.htm
+nguon: Báo VnExpress: Vì sao lại có mâm ngũ quả | https://vnexpress.net/vi-sao-lai-co-mam-ngu-qua-2271742.html
+luu: Mỗi vùng ăn Tết một kiểu. Đây là Tết ở một xóm nhỏ miền Bắc.
+nhac: dodrdedovo
+tieng: 0 nuoc cuoi; 1 reo ga; 2 cuoi; 5 phaohoa phaohoa reo; 6 cuoi; 7 cho; 8 trong trong reo; 9 cuoi
+vai bi = Bé Bi | be ao:#1f8f8a quan:#4a3a34 toc:ngan
+vai hoa = Bé Hoa | be nu ao:#f3a9bd quan:#7a4a5a toc:bim
+vai teo = Bé Tèo | be ao:#e8a530 quan:#5a4a3a toc:troc
+vai bim = Bé Bi | be dai ao:#c23a24 vien:#f2c14a toc:ngan
+vai hoam = Bé Hoa | be nu dai ao:#f2c14a vien:#c23a24 toc:bim
+vai ba = Bà ngoại | gia nu dai ao:#8a6a48 vien:#e8c98a
+vai me = Mẹ Bi | nu ao:#a06a8a quan:#2b2522 toc:bui
+vai bo = Bố Bi | ao:#5a7a5a quan:#3f3a34
+vai bac = Bác Ba | ao:#5a7fb0 quan:#4a4238 rau
+vai thay = Thầy giáo | gia ao:#e8e2d0 quan:#4a4a5a toc:ngan bac
+
+== song
+@ bi -0.6 0.3 cuoi dua; me 0.55 0.1 vui
++ chau-ca 0 0.55 0 0.75
+Ngày 23 tháng Chạp, mẹ làm mâm cơm tiễn ông Táo. Bi được bê chậu cá chép ra sông thả, nhẹ tay kẻo cá đau.
+bi> Cá ơi, bơi nhanh lên, đưa ông Táo về trời nhé!
+? Ngày 23 tháng Chạp, Bi thả con gì? | Cá chép | Con vịt | Con rùa | Con ếch | Cá chép đưa ông Táo về trời.
+
+== cho hoa
+@ me -0.55 0.1 vui; hoa 0.25 0.35 cuoi chi; teo 1 0.35 ngac
++ dao-chau -1.6 -0.1; cay-quat 1.75 -0.2 0 0.95; cau-doi 0.55 -1.5 0 0.9
+* dan 5 0 -2 4.6
+Chợ Tết đông như hội. Người mua lá dong, người chọn cành đào, chậu quất. Mùi hương trầm, mùi mứt gừng thơm nức cả lối đi.
+hoa> Cô ơi, cành đào này nhiều nụ quá!
+me> Nhiều nụ thì hoa nở được đến hết Tết cháu ạ.
+? Người đi chợ Tết hay mua cây gì? | Cành đào, chậu quất | Cây dừa | Cây rơm | Cây chuối | Miền Bắc chuộng đào, quất. Miền Nam thích mai vàng.
+
+== san
+@ ba -0.7 0.1 vui ngoi viet; bo 0.7 0.1 vui ngoi viet; bi 1.5 0.4 cuoi
++ la-dong -0.15 0.85 40 0.9; gao 0.4 0.95 0 0.7; vac-banh -1 0.85 10 0.75
+Ngày 28 Tết, cả nhà trải chiếu gói bánh chưng. Bà rải gạo nếp, đậu xanh, thịt lợn, bố buộc lạt. Bi được gói một cái bánh bé xíu cho riêng mình.
+bi> Bánh của cháu hơi méo, nhưng là to nhất trong các bánh nhỏ!
+? Bên trong bánh chưng có gì? | Gạo nếp, đậu xanh, thịt | Kẹo và sô cô la | Cá và cua | Khoai và sắn | Gạo nếp ở ngoài, đậu xanh và thịt lợn ở giữa.
+
+== san dem
+@ ba -0.95 0.1 vui ngoi; bi 0.85 0.25 ngac ngoi; teo 1.5 0.35 ngu ngoi
++ noi 0 0 0 1.25; khoi 0 0 0 0.8 y:0.8; khoai -0.25 0.85 0 0.5
+Nồi bánh sôi lục bục suốt đêm. Trẻ con xin thức canh nồi bánh, vùi khoai vào tro, nghe bà kể chuyện ngày xưa. Kể chưa hết thì Tèo đã ngủ.
+ba> Ngày bé, bà cũng ngồi canh nồi bánh với mẹ bà như thế này.
+? Các bạn thức đêm để làm gì? | Canh nồi bánh chưng | Học bài | Bắt đom đóm | Đi câu | Bánh chưng phải luộc nhiều giờ nên cần có người canh lửa, thêm nước.
+
+== nha
+@ ba 0.85 0.1 vui chi; hoa -0.75 0.3 cuoi dua
++ tho-tet 0 -0.75 0 1; dao-chau 1.8 -0.7
+Sáng 30 Tết, nhà cửa quét sạch bong. Bà bày mâm ngũ quả lên bàn thờ: nải chuối xanh ôm quả bưởi vàng, thêm cam, hồng, quất.
+hoa> Nải chuối giống bàn tay đỡ các quả khác, bà nhỉ!
+ba> Ừ, như ông bà che chở cho con cháu.
+? Mâm ngũ quả miền Bắc thường có nải gì ôm bên dưới? | Nải chuối xanh | Chùm nho | Quả mít | Quả dừa | Nải chuối xanh cong như bàn tay che chở.
+
+== dong dem thap
+@ bi -0.75 0.3 cuoi reo; hoa 0 0.35 cuoi reo; bac 0.95 0 cuoi chi
++ tivi 1.85 -0.4 -25 0.9; phao-hoa 0.2 -5.5 0 1 y:2.75
+* dan-reo 5 0 -1.4 4
+Giao thừa, bác Ba bê tivi ra sân cho cả xóm xem. Đúng mười hai giờ, phía thị xã pháo hoa nở sáng rực. Mọi người chúc nhau năm mới.
+bac> Chúc cả xóm mạnh khỏe, vui vẻ quanh năm!
+bi> Thêm một tuổi rồi! Cháu lớn rồi!
+? Giao thừa là lúc nào? | Lúc năm cũ sang năm mới | Lúc đi học | Giữa trưa | Lúc gặt lúa | Đúng nửa đêm 30 Tết là năm mới bắt đầu.
+
+== nha
+@ ba 0 0 cuoi dua; bim -0.95 0.3 cuoi chap; hoam 0.95 0.3 cuoi chap
++ bao-li-xi 0.05 0.75 0 0.9; mam-co -1.8 -0.4 20 0.8; dao-chau 1.8 -0.6
+Sáng mùng Một, ai cũng mặc áo mới. Bi và Hoa khoanh tay chúc Tết bà. Bà mừng tuổi mỗi cháu một bao lì xì đỏ.
+bim> Cháu chúc bà sống lâu trăm tuổi ạ!
+ba> Bà chúc các cháu hay ăn chóng lớn, học hành tiến bộ!
+? Bà tặng các cháu món quà gì đầu năm? | Bao lì xì đỏ | Đôi giày | Con diều | Quyển vở | Bao lì xì là lời chúc may mắn, nhiều hay ít tiền không quan trọng.
+
+== lang hoa
+@ thay 0.8 0 cuoi; bim -0.35 0.3 vui chap; hoam -1.05 0.35 vui
++ nha-la 1.4 -2 -10 1.1; cay-quat 1.8 0 0 0.8
+Mùng Một Tết cha, mùng Hai Tết mẹ, mùng Ba Tết thầy. Hôm nay cả lớp rủ nhau tới nhà thầy giáo cũ, mang theo cặp bánh chưng.
+hoam> Chúng em chúc thầy năm mới mạnh khỏe ạ!
+thay> Thầy vui lắm! Vào nhà ăn mứt gừng nào các em.
+? Theo câu nói xưa, mùng Ba Tết đi thăm ai? | Thầy cô giáo | Bác sĩ | Chú công an | Người bán hàng | Mùng Ba là dịp học trò nhớ ơn thầy cô.
+
+== dinh vang
+@ teo -1.5 0.4 cuoi reo; bim -0.85 0.45 cuoi; hoam 1.5 0.4 cuoi reo
++ lan 0.25 0.15 -10 1.15; trong 2.1 -0.4; cot-con -2.3 -1 0 0.75
+* dan-reo 6 0 -1.9 4.6
+Sân đình mở hội. Trống nổi thùng thùng, đầu lân lắc lư, chớp mắt, há miệng. Chỗ này kéo co, chỗ kia ném quả còn qua vòng đỏ.
+teo> Lân ơi, lại đây! Tớ có bao lì xì này!
+? Con gì nhảy múa theo tiếng trống? | Con lân | Con mèo | Con cua | Con chim | Múa lân đầu năm để cầu may mắn, no ấm.
+
+== san chieu xa
+@ bo -0.75 0.2 vui gio; ba 0.8 0.1 vui; bi 0.1 0.55 buon; hoa 1.5 0.4 cuoi
++ cay-neu -0.1 -0.8 0 0.95
+Mùng Bảy, bố hạ cây nêu, thế là hết Tết. Đào rụng cánh hồng đầy sân. Bi buồn một tí, rồi chạy đi lấy cặp sách, mai lại tới trường.
+bi> Bà ơi, còn bao nhiêu ngày nữa lại đến Tết ạ?
+ba> Còn lâu, nhưng cháu ngoan thì Tết đến nhanh lắm!
+? Mùng Bảy người ta làm gì để hết Tết? | Hạ cây nêu | Dựng cây nêu | Gói bánh | Thả cá chép | Nêu dựng lên từ 23 tháng Chạp, mùng Bảy thì hạ xuống.

@@ -1,0 +1,83 @@
+loai: Truyện cổ tích
+nguon: Ủy ban Nhà nước về người Việt Nam ở nước ngoài: Cây nêu ngày Tết | https://scov.gov.vn/que-huong/goc-thieu-nhi/cay-neu-ngay-tet.html
+luu: Chuyện cũ gọi ông Bụt là đức Phật, và có thêm vài thứ Quỷ sợ mà ở đây lược đi cho hợp với bé.
+nhac: llddvdnkno
+tieng: 1 cuoi; 3 reo; 5 reo; 7 sam reo; 8 songbien trong; 9 trong reo
+vai nong = Bác Nông | ao:#8a6a48 quan:#5e4632 mu:non dat
+vai vo = Bác gái | nu ao:#a0564a quan:#3a2f2a mu:khan mau:#5e4632 dat
+vai thoc = Bé Thóc | be ao:#e8a530 quan:#5a4a3a dat
+vai but = Ông Bụt | gia dai ao:#e8a530 vien:#a8432e raubac toc:troc choang:#d9852a cam:gay
+vai quy = Chúa Quỷ | dai ao:#5a3a6a vien:#2f2540 mu:sung da:#8fbf6a toc:xoa h:1.15
+vai con = Quỷ con | tre ao:#6a4a3a quan:#3a2f3a mu:sung da:#a5d080
+
+== dong chieu
+@ quy 0.85 0 gian chi; nong -0.6 0.1 lo; thoc -1.3 0.3 buon
++ kho-lua 0.1 -1.3
+Ngày xửa ngày xưa, Quỷ chiếm hết đất đai. Người muốn có ruộng cày cấy thì phải làm thuê cho Quỷ, mùa nào cũng phải nộp thóc.
+quy> Đất này của ta! Muốn trồng thì phải chia phần!
+? Ngày xưa, ai chiếm hết đất đai? | Quỷ | Nhà vua | Ông Bụt | Con trâu | Người phải làm thuê trên ruộng của Quỷ.
+
+== dong am
+@ con 1.05 0.1 cuoi reo; vo -0.5 0.1 buon om; thoc -1.2 0.3 khoc
++ ra 0.25 0.6 0 1.1
+Quỷ ra luật: ăn ngọn, cho gốc. Lúa chín, Quỷ gặt hết bông lúa mang về. Người chỉ còn trơ gốc rạ, nhà nào cũng đói.
+con> Gốc của các ngươi đây, hí hí!
+vo> Con ơi, hôm nay nhà mình lại nhịn rồi.
+? Quỷ lấy ngọn lúa thì Người còn lại gì? | Gốc rạ | Thóc vàng | Gạo trắng | Bánh chưng | Hạt thóc nằm ở ngọn cây lúa, nên gốc chỉ còn là rạ.
+
+== dong som
+@ but 0.6 0 vui chi; nong -0.55 0.1 ngac chap; thoc -1.25 0.3 ngac
+Thương Người cực khổ, ông Bụt từ phương xa tới giúp. Ông ghé tai bác Nông, mách một cách thật hay.
+but> Mùa này đừng trồng lúa. Hãy vun luống, trồng khoai lang nhé!
+nong> Khoai lang ạ? À, con hiểu rồi!
+? Ông Bụt mách bác Nông trồng cây gì? | Khoai lang | Cây lúa | Cây bàng | Hoa hồng | Củ khoai nằm dưới đất, đúng vào phần gốc.
+
+== dong
+@ quy 1.35 0 gian chong; nong -0.75 0.1 cuoi; thoc -1.45 0.4 cuoi reo
++ khoai -0.15 0.6 0 1.2; day-khoai 1.2 0.85 0 1.05
+Quỷ vẫn đòi ăn ngọn, cho gốc. Đến ngày dỡ khoai, củ to chất thành đống trong nhà Người. Quỷ ôm về toàn dây với lá.
+quy> Hừ! Mùa sau ta đổi luật: ăn gốc, cho ngọn!
+thoc> Dạ, xin mời Quỷ cứ đổi!
+? Mùa khoai, Quỷ được phần nào? | Dây và lá khoai | Củ khoai to | Khoai nướng | Hạt ngô | Quỷ đòi phần ngọn, mà ngọn khoai chỉ có dây với lá.
+
+== dong vang
+@ but -1.3 0 cuoi; vo -0.4 0.2 cuoi om; quy 1.1 0 ngac
++ gao 0.25 0.6 0 1.1; ra 1.15 0.75 90 0.7
+Quỷ đòi phần gốc thì Người quay về trồng lúa. Thóc vàng theo Người vào bồ, còn Quỷ nhận về một đống rạ.
+quy> Lại bị lừa rồi! Tức quá đi mất!
+? Quỷ đòi ăn gốc thì Người trồng cây gì? | Cây lúa | Khoai lang | Củ cải | Củ sắn | Hạt lúa ở trên ngọn, nên phần ngon vẫn về với Người.
+
+== dong
+@ quy 1.2 0.1 khoc; con 1.8 0.4 khoc; nong -0.6 0.1 cuoi gio; thoc -1.3 0.4 cuoi
++ cay-ngo 0.3 -0.9 0 1.1; ngo -0.05 0.75 0 1.15
+Mùa thứ ba, Quỷ đòi ăn cả gốc lẫn ngọn. Bụt đưa cho Người hạt giống mới: cây ngô. Bắp ngô mọc ở giữa thân cây!
+thoc> Gốc của Quỷ, ngọn của Quỷ, còn bắp là của nhà cháu!
+? Bắp ngô mọc ở đâu trên cây? | Ở giữa thân | Dưới đất | Trên ngọn | Ngoài ao | Vì thế Quỷ lấy cả gốc lẫn ngọn mà vẫn về tay không.
+
+== dong chieu
+@ but -0.55 0 vui dua; nong -1.35 0.2 lo; quy 0.75 0 cuoi chong; con 1.5 0.3 cuoi
+Quỷ tức quá, đòi lại hết ruộng. Bụt bảo Người xin mua một miếng đất nhỏ, chỉ bằng bóng một chiếc áo cà sa treo trên ngọn tre.
+quy> Bằng cái bóng áo thôi à? Bán! Bán ngay!
+? Người xin mua miếng đất rộng chừng nào? | Bằng bóng chiếc áo | Bằng cả nước | Bằng cái sân | Bằng con thuyền | Quỷ tưởng bóng áo thì bé tí nên gật đầu ngay.
+
+== doi trua xa
+@ but -1.05 0.2 vui gio; thoc -1.8 0.5 cuoi reo; quy 1.4 0.4 ngac chay q:60; con 2.05 0.6 khoc chay q:60
++ tre-ca-sa 0 -0.6 0 1.15
+Cây tre bỗng lớn vù vù, cao tới tận trời. Tấm áo xòe ra, bóng áo lan mãi, lan mãi, phủ kín cả đồng ruộng, núi đồi.
+quy> Hết đất rồi! Chạy ra biển mau!
+? Vì sao Quỷ phải chạy ra biển? | Bóng áo phủ kín mặt đất | Trời mưa to | Quỷ muốn tắm biển | Quỷ đi câu cá | Đã hứa bóng áo tới đâu, đất của Người tới đó.
+
+== bien am
+@ quy 0.75 0 khoc quy; con 1.45 0.3 khoc quy; but -0.6 0 binh; nong -1.35 0.2 quyet
++ la-dong -0.05 0.75 40 0.9
+Quỷ kéo quân về cướp đất, nhưng sợ nhất lá dứa, tỏi và vôi bột nên thua chạy. Quỷ khóc xin mỗi năm được về thăm mộ tổ tiên vài ngày Tết.
+but> Được, nhưng thấy nhà nào có cây nêu thì đừng vào nhé!
+? Quỷ sợ những thứ gì? | Lá dứa, tỏi, vôi bột | Kẹo và bánh | Hoa đào | Con mèo | Người xưa treo lá dứa và rắc vôi bột để xua Quỷ.
+
+== san hoa xa
+@ nong -0.75 0.3 cuoi chi; vo 0.85 0.3 cuoi; thoc 0.15 0.6 cuoi reo
++ cay-neu -0.05 -0.75 0 0.95; dao-chau 1.75 -0.2 0 1
+* tre 4 0 -1.5 4
+Từ đó, cứ 23 tháng Chạp, nhà nhà dựng cây nêu trước sân, treo lá dứa và khánh đất. Gió thổi, khánh kêu lanh canh. Mùng Bảy Tết thì hạ nêu.
+thoc> Nghe thấy tiếng khánh là Quỷ tránh xa nhà mình rồi!
+? Người ta dựng cây nêu để làm gì? | Báo cho Quỷ biết mà tránh | Phơi quần áo | Leo chơi | Che nắng | Cây nêu nhắc Quỷ rằng đất này đã có Người ở.
