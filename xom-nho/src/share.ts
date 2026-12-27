@@ -29,12 +29,13 @@ function card(bg: HTMLCanvasElement, r: Result) {
   return new Promise<Blob | null>((ok) => el.toBlob(ok, 'image/jpeg', 0.88));
 }
 
-function copy(text: string) {
+/** `trong` là chỗ đặt ô chữ tạm: đang mở hộp thoại thì phải nằm trong hộp thoại đó mới chọn được chữ. */
+export function copy(text: string, trong: Element = document.body) {
   if (navigator.clipboard && isSecureContext) return navigator.clipboard.writeText(text).then(() => true, () => false);
   // Trang mở bằng http trong mạng nhà không có clipboard API.
   const t = document.createElement('textarea');
   t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
-  document.body.append(t); t.select();
+  trong.append(t); t.select();
   let ok = false;
   try { ok = document.execCommand('copy'); } catch { /* trả về false */ }
   t.remove();
