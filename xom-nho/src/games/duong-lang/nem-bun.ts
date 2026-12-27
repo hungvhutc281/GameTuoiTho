@@ -120,7 +120,7 @@ function man1(C: Canh): Man1 {
       }
       if (pha === 'vo' && t > 0.2) hetToang(c, s, ['Hết giờ rồi!', 'Bên kia xông qua, chạy mau!'], t - 0.2); loi.ve(c, K, s, dt, pha === 'vo' ? s.h * 0.22 + 66 : y0 + (pha === 'nem' ? 50 : 60));
     },
-    down(px, py, n) { if (pha === 'vao') { t = max(t, tong); return; } if (pha !== 'nem') return; if (tn.xuong(px, py, n)) return; if (trong(nutCui(), px, py, 8)) { giu = true; ngonCui = n; phat('trot', { to: 0.3 }); return; } if (px < s.w * 0.45 && py > s.h * 0.42) { cay.xuong(px, py, n); return; } tn.ngam.nhan('cham', px, py, n); },
+    down(px, py, n) { if (pha === 'vao') { t = max(t, tong); if (px < s.w * 0.45 && py > s.h * 0.42) cay.xuong(px, py, n); return; } if (pha !== 'nem') return; if (tn.xuong(px, py, n)) return; if (trong(nutCui(), px, py, 8)) { giu = true; ngonCui = n; phat('trot', { to: 0.3 }); return; } if (px < s.w * 0.45 && py > s.h * 0.42) { cay.xuong(px, py, n); return; } tn.ngam.nhan('cham', px, py, n); },
     move(px, py, n) { cay.di(px, py, n); tn.ngam.keo(px, py, n); }, up(_x, _y, _ok, n) { cay.len(n); if (n === ngonCui) { giu = false; ngonCui = -1; } if (tn.ngam.tha(n)) nem(); },
     phim(a, b) { if (pha === 'vao') { if (a || b) t = max(t, tong); return; } tn.huong(a, b); cay.phim(a, b); }, space(d) { tn.coPhim = true; if (pha === 'vao') { if (d) t = max(t, tong); return; } if (d) tn.ngam.nhan('phim', 0, 0, -5); else if (tn.ngam.tha(-5)) nem(); },
     phu(k, d) { if (pha !== 'nem') return; tn.coPhim = true; if (k === 'cui') giu = d; else if (d) tn.doi((tn.chon + 1) % 3); },

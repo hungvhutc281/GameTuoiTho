@@ -1,11 +1,12 @@
 // Đồ nghề chung cho màn đầu của các trò 9x, 2k: bóng nói, cần điều khiển, nền đất, thanh đo ở mép trên.
 import { INK, type Ctx } from '../../art/figures.ts';
+import { choCan, veCan } from '../../engine/can.ts';
 import type { Stage } from '../../engine/shell.ts';
 import { clamp } from '../../engine/util.ts';
 import type { Clay } from '../../stories/clay.ts';
 import type { KhungDuong } from './khung-duong.ts';
 import { Cho, Nguoi } from './nguoi3d.ts';
-import { co, le } from './nut-bam.ts';
+import { le } from './nut-bam.ts';
 import { bongNoi, chuTo, chuVua, hop, vua } from './ve-tren.ts';
 
 const { PI, sin, hypot, min, max } = Math, TAU = PI * 2;
@@ -24,20 +25,17 @@ export class LoiNoi {
 /** Cần điều khiển nằm sẵn ở góc trái dưới; chạm chỗ khác thì cần chạy tới chỗ đó. Phím mũi tên cũng dùng được. */
 export class CanTay {
   private s: Stage; constructor(s: Stage) { this.s = s; }
-  private get cho() { const { w, h } = this.s, r = co(w, h) * 1.62; return { x: le(w) + r + 4, y: h - r - 22, r }; }
-  x = 0; y = 0; private so = -1; private g = [0, 0]; private n = [0, 0]; private phim_ = [0, 0];
-  xuong(x: number, y: number, so: number) { const c = this.cho, trung = hypot(x - c.x, y - c.y) < c.r + 16; if (this.so >= 0 && !trung) return; this.so = so; this.g = trung ? [c.x, c.y] : [x, y]; this.n = [x, y]; this.tinh(); }
-  di(x: number, y: number, so: number) { if (so !== this.so) return; this.n = [x, y]; const dx = x - this.g[0], dy = y - this.g[1], d = hypot(dx, dy); if (d > 62) this.g = [x - (dx / d) * 62, y - (dy / d) * 62]; this.tinh(); }
-  len(so: number) { if (so !== this.so) return; this.so = -1; this.tinh(); }
+  private get cho() { return choCan(this.s.w, this.s.h); }
+  x = 0; y = 0; private so = -1; /** Ngón vẫn đang giữ mà cần bị ngắt tạm: hễ còn kéo thì cần chạy tiếp, khỏi nhấc tay ra bấm lại. */ private con = -1; private g = [0, 0]; private n = [0, 0]; private phim_ = [0, 0];
+  xuong(x: number, y: number, so: number) { const c = this.cho, trung = hypot(x - c.x, y - c.y) < c.r + 16; if (this.so >= 0 && !trung) return; this.so = so; this.con = -1; this.g = trung ? [c.x, c.y] : [x, y]; this.n = [x, y]; this.tinh(); }
+  di(x: number, y: number, so: number) { if (so === this.con && this.so < 0) { this.so = so; this.con = -1; } if (so !== this.so) return; this.n = [x, y]; const dx = x - this.g[0], dy = y - this.g[1], d = hypot(dx, dy); if (d > 62) this.g = [x - (dx / d) * 62, y - (dy / d) * 62]; this.tinh(); }
+  len(so: number) { if (so === this.con) this.con = -1; if (so !== this.so) return; this.so = -1; this.tinh(); }
   phim(x: number, y: number) { this.phim_ = [x, y]; this.tinh(); }
-  thoi() { this.so = -1; this.phim_ = [0, 0]; this.tinh(); }
+  /** Thả cần. `tam` là chỉ ngắt một lúc rồi cho đi tiếp. */
+  thoi(tam = false) { this.con = tam ? this.so : -1; this.so = -1; this.phim_ = [0, 0]; this.tinh(); }
   private tinh() { let x = 0, y = 0; if (this.so >= 0) { x = (this.n[0] - this.g[0]) / 46; y = (this.n[1] - this.g[1]) / 46; } else [x, y] = this.phim_; const d = hypot(x, y); if (d < 0.22) { this.x = this.y = 0; return; } const k = min(1, d) / d; this.x = x * k; this.y = y * k; }
   /** `moi`: chưa ai chạm thì cần nhấp nháy mời bé kéo. */
-  ve(c: Ctx, moi = false, t = 0) {
-    const o = this.cho, dung = this.so >= 0, [x, y] = dung ? this.g : [o.x, o.y], r = o.r; c.globalAlpha = dung ? 0.6 : 0.5; c.fillStyle = '#fffdf6'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); if (moi && !dung) { c.globalAlpha = 0.5 + 0.5 * sin(t * 7); c.strokeStyle = '#ffd23f'; c.lineWidth = 7; c.beginPath(); c.arc(x, y, r + 6, 0, TAU); c.stroke(); }
-    c.globalAlpha = 0.85; c.fillStyle = '#1f6f63'; for (let i = 0; i < 4; i++) { c.save(); c.translate(x, y); c.rotate((i * PI) / 2); c.beginPath(); c.moveTo(r - 6, 0); c.lineTo(r - 17, -8); c.lineTo(r - 17, 8); c.closePath(); c.fill(); c.restore(); }
-    c.strokeStyle = INK; c.lineWidth = 3; c.globalAlpha = 0.95; c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x + this.x * r * 0.62, y + this.y * r * 0.62, r * 0.42, 0, TAU); c.fill(); c.stroke(); c.globalAlpha = 1;
-  }
+  ve(c: Ctx, moi = false, t = 0) { const o = this.cho, dung = this.so >= 0; veCan(c, dung ? { x: this.g[0], y: this.g[1], r: o.r } : o, this.x, this.y, dung, moi, t); }
 }
 
 /** Nền rộng chia ô nhỏ để uốn theo chân trời. `mau(x, z)` trả về màu của từng ô, bỏ trống thì không trải. */

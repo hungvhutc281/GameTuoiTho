@@ -4,6 +4,7 @@ import { BI, DOCTOR, FRIENDS, INK, kid, type KidLook } from '../art/figures.ts';
 import { paintCourt, shade, speech } from '../art/props.ts';
 import { house } from '../art/scenery.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import { veJoy } from '../engine/can.ts';
 import { Joy, TAU, clamp, dist, pick, rand } from '../engine/util.ts';
 
 const SONG = ['Rồng rắn lên mây', 'Có cây lúc lắc', 'Có nhà hiển vinh', 'Thầy thuốc có nhà hay không?'];
@@ -122,6 +123,7 @@ export function create(s: Stage): Game {
         if (doc.t < 6.8) speech(c, SONG[verse], head.x, head.y - size * 1.12, w);
         else speech(c, 'Thầy có nhà!', doc.x, doc.y - size * 1.22, w);
       }
+      if (!over) veJoy(c, w, s.h, joy, !seen, clock);
       if (!over) s.prompt(!seen ? 'Kéo để dắt đoàn đi đón bạn' : danger ? 'Quay lại che cho đuôi!' : '', danger);
     },
     down(x, y) { joy.down(x, y); },

@@ -7,6 +7,7 @@ import { SO } from '../am/loi.ts';
 import { doc } from '../giong.ts';
 import { NGUOI } from '../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import { veJoy } from '../engine/can.ts';
 import { Joy, TAU, clamp, dist, lerp, pick, rand } from '../engine/util.ts';
 
 interface Quan { x: number; y: number; hx: number; hy: number; so: number; look: KidLook; mau: string; ten: string; buoc: number; co: boolean; nhat: number; cham: number; di: boolean }
@@ -71,6 +72,7 @@ export function create(s: Stage): Game {
       if (!doi && pha === 'chay' && !q[0].co && !q[1].co && dem > 0.6) { const p = q[1], ngo = loT > 0; chuVien(c, ngo ? 'ngó lơ…' : '👀', p.x, p.y - H() * 1.3, ngo ? 17 : 20, ngo ? '#b9f07c' : '#fff'); if (ngo && dist(p, co) < H() * 1.6) { c.strokeStyle = '#b9f07c'; c.lineWidth = 5; c.beginPath(); c.ellipse(co.x, co.y, H() * 0.5, H() * 0.2, 0, 0, TAU); c.stroke(); } }
       if (pha === 'goi' && dang > 0) { const x = goi[dang - 1], k = clamp((0.95 - goiT) * 8, 0, 1); chuVien(c, `Số ${x}!`, w / 2, h * 0.43, lerp(20, 50, k), '#fffdf6'); } else if (pha === 'chay' && dem < 0.9) { chuVien(c, `Số ${q[0].so}! Chạy!`, w / 2, h * 0.43, 42, '#ffd23f'); if (!doi && l && toc * suc > 1.07) chuVien(c, 'Bạn kia chạy nhanh lắm!', w / 2, h * 0.49, 17, '#fffdf6'); }
       if (doi) for (const i of [0, 1]) if (!joy[i].on && pha !== 'nghi') { c.globalAlpha = 0.75; chuVien(c, `${q[i].ten}: kéo ở nửa ${i ? 'trên' : 'dưới'}`, w / 2, i ? h * 0.22 : h * 0.955, 15, '#fffdf6'); c.globalAlpha = 1; }
+      if (!over && !doi) veJoy(c, w, h, joy[0], luot === 1 && pha === 'chay', clock);
       if (!over && !doi) s.prompt(luot === 1 || s.practice ? (pha === 'goi' ? `Bạn mang số ${q[0].so}, chờ gọi đúng số` : q[0].co ? 'Chạy về vạch của mình!' : loT > 0 ? 'Bạn kia ngó lơ, lấy cờ đi!' : pha === 'chay' ? 'Kéo ngón tay để chạy tới gần cờ' : '') : '');
     },
     down(x, y, id) { const i = doi && y < s.h / 2 ? 1 : 0; if (ngon[i] >= 0) return; ngon[i] = id; joy[i].down(x, y); },

@@ -4,6 +4,7 @@ import { BI, FRIENDS, HOA, INK, TEO, kid, type Ctx, type KidLook } from '../art/
 import { paintCourt, shade } from '../art/props.ts';
 import { goat } from '../art/que.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import { veJoy } from '../engine/can.ts';
 import { Joy, TAU, clamp, dist, rand } from '../engine/util.ts';
 
 interface De { x: number; y: number; vx: number; vy: number; tx: number; ty: number; dir: number; nhip: number; keu: number; met: number; chay: number; xong: number }
@@ -111,6 +112,7 @@ export function create(s: Stage): Game {
         const chu = q.gia ? 'Be… hí hí' : 'Be be!', y = q.y - (44 + k * 14) * u; c.strokeText(chu, q.x, y); c.fillStyle = q.gia ? '#ffb0a0' : '#fff3c4'; c.fillText(chu, q.x, y);
         c.globalAlpha = 1;
       }
+      if (!over) veJoy(c, w, h, joy, got === 0 && !me.chay, clock);
     },
     down: (x, y) => joy.down(x, y), move: (x, y) => joy.move(x, y), up: () => joy.up(), phim: (x, y) => joy.phim(x, y),
   };

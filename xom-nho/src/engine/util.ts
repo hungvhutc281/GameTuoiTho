@@ -5,7 +5,7 @@ export const rand = (a: number, b: number) => a + Math.random() * (b - a);
 export const pick = <T,>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)];
 export const dist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
 
-/** Cần điều khiển vô hình: chạm chỗ nào cũng được, kéo hướng nào thì đi hướng đó. */
+/** Cần điều khiển: chạm chỗ nào cũng được, kéo hướng nào thì đi hướng đó. */
 export class Joy {
   on = false;
   x = 0; // hướng, độ dài từ 0 đến 1
@@ -14,7 +14,13 @@ export class Joy {
   private ay = 0;
   private reach: number;
   constructor(reach = 46) { this.reach = reach; }
-  down(x: number, y: number) { this.on = true; this.ax = x; this.ay = y; this.x = this.y = 0; }
+  /** Chỗ cần đang vẽ sẵn trên màn, xem can.ts. Chạm trong đó thì tính từ tâm: bấm vào mũi tên nào là đi hướng đó ngay, không phải kéo. */
+  o: { x: number; y: number; r: number } | null = null;
+  get tam() { return [this.ax, this.ay] as const; }
+  down(x: number, y: number) {
+    const { o } = this; this.on = true; this.x = this.y = 0;
+    if (o && Math.hypot(x - o.x, y - o.y) < o.r + 16) { this.ax = o.x; this.ay = o.y; this.move(x, y); } else { this.ax = x; this.ay = y; }
+  }
   move(x: number, y: number) {
     if (!this.on) return;
     let dx = x - this.ax, dy = y - this.ay;

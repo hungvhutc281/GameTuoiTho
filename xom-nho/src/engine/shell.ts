@@ -310,10 +310,11 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   };
 
   /** Dưới 20 hình mỗi giây thì mỗi khung còn thiếu một khúc thời gian: tính bù khúc đó mà không vẽ, để bé kéo tới đâu nhân vật tới đó.
-      Chính phần tính toán mà nặng thì thôi bù, kẻo càng bù càng chậm. */
+      Chính phần tính toán mà nặng thì thôi bù, kẻo càng bù càng chậm; nghỉ một lúc lại thử, vì có khi chỉ nặng ở mấy khung đầu. */
   let giaBu = 0;
   const chayBu = (thieu: number) => {
-    for (let con = thieu; con > 0.004 && !done && !menuOpen && giaBu < 14; con -= 0.05) { const t = performance.now(), d = Math.min(con, 0.05); if (game.bu) game.bu(d); else game.frame(d, nhap); if (thi) thi.con -= d; giaBu += (performance.now() - t - giaBu) * 0.25; }
+    if (giaBu >= 14) { giaBu *= 0.94; return; }
+    for (let con = thieu; con > 0.004 && !done && !menuOpen && giaBu < 14; con -= 0.05) { const t = performance.now(), d = Math.min(con, 0.05); if (game.bu) game.bu(d); else game.frame(d, nhap); if (thi) thi.con -= d; giaBu += (Math.min(60, performance.now() - t) - giaBu) * 0.25; }
   };
 
   const frame = (dt: number, thieu: number) => {

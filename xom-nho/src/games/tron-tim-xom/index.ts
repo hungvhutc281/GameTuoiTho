@@ -5,6 +5,7 @@ import { haystack } from '../../art/que.ts';
 import { seeded } from '../../art/scenery.ts';
 import { NGUOI } from '../../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../../engine/shell.ts';
+import { veJoy } from '../../engine/can.ts';
 import { Joy, TAU, clamp } from '../../engine/util.ts';
 import { paintInto } from '../../ui.ts';
 import { BAN_DO } from './ban-do.ts';
@@ -30,7 +31,7 @@ export function create(s: Stage): Game {
   const chon: number[] = [];
   let V: Van = taoVan(san, kieu, muc, n, kieu === 2 ? ai.map(() => 0) : undefined, s.nhuong), buoc: 'moi' | 'chon' | 'choi' = kieu === 2 ? 'moi' : 'choi', dangChon = -1;
   if (s.practice) { V.T = kieu === 0 ? 20 : 60; V.m.dem = 15; V.mui = 0; }
-  let clock = 0, over = false, kx = 0, ky = 0, dx = 0, dy = 0, tim2 = 0, truocVe = 0, nhacTim = 0, soDoc = -1, daNap = false, daChay = 0;
+  let clock = 0, over = false, kx = 0, ky = 0, tim2 = 0, truocVe = 0, nhacTim = 0, soDoc = -1, daNap = false, daChay = 0;
   const chan = chanChay(0.25, 0.36); let buocB = 0;
   /** Bước chân nặng của cô Bống: càng gần càng to, nghe được cô ở bên nào. */
   const buocBong = (dt: number, di: boolean, xa: number, ben: number) => { if (di && (buocB += dt) > 0.46) { buocB = 0; phat('dap', { to: clamp(1.05 - xa / 11, 0.05, 0.8), cao: -5, ben: clamp(ben, -0.8, 0.8) }); } };
@@ -149,7 +150,7 @@ export function create(s: Stage): Game {
     if (B.pha === 'demlai') { const k = min(3, floor((B.t / DEM_LAI) * 4)); if (k !== soDoc) { soDoc = k; tim2 = 1; sfx.flute(NOT[k + 2], 0.5, 0.1); } chuTo(c, DOC_LAI[k], s.w / 2, s.h * 0.2, 30 + tim2 * 8, '#b9f07c'); }
     if (B.pha === 'quet') { c.strokeStyle = `rgba(255,90,60,${0.55 + 0.3 * sin(clock * 22)})`; c.lineWidth = 12; c.strokeRect(0, 0, s.w, s.h); }
     hangDau(c);
-    if (joy.on) { c.fillStyle = 'rgba(255,253,246,.22)'; c.strokeStyle = 'rgba(255,253,246,.7)'; c.lineWidth = 3; c.beginPath(); c.arc(dx, dy, 44, 0, TAU); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,253,246,.85)'; c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.arc(dx + joy.x * 38, dy + joy.y * 38, 18, 0, TAU); c.fill(); c.stroke(); }
+    if (!over) veJoy(c, s.w, s.h, joy, daChay < 0.6, clock, 66); // nhấc cao hơn lời nhắc ở mép dưới
   };
 
   const veChon = (c: Ctx) => {
@@ -189,8 +190,8 @@ export function create(s: Stage): Game {
       buocChoi(dt, c);
     },
     bu(dt) { if (buoc !== 'choi') return; K.khongVe = true; buocChoi(dt, nhap); K.khongVe = false; },
-    down(x, y) { if (buoc === 'chon') { chamChon(x, y); return; } joy.down(x, y); dx = x; dy = y; },
-    move(x, y) { joy.move(x, y); if (joy.on) { const d = hypot(x - dx, y - dy); if (d > 44) { dx = x - ((x - dx) / d) * 44; dy = y - ((y - dy) / d) * 44; } } },
+    down(x, y) { if (buoc === 'chon') { chamChon(x, y); return; } joy.down(x, y); },
+    move(x, y) { joy.move(x, y); },
     up() { joy.up(); },
     phim(x, y) { kx = x; ky = y; },
     chup(c, w, h) { K.chup(c, w, h); },

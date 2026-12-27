@@ -1,15 +1,14 @@
 // Nút bấm trên màn hình của các trò 9x, 2k: xếp ở hai góc dưới cho vừa hai ngón cái, bấm chuột cũng được.
 import { INK, type Ctx } from '../../art/figures.ts';
+import { co, le } from '../../engine/can.ts';
 import { TAU } from '../../engine/util.ts';
 import { chuTo } from './ve-tren.ts';
 
-const { PI, min, max, sin, hypot } = Math;
+const { PI, min, sin, hypot } = Math;
 export type Lenh = 'trai' | 'phai' | 'nhay' | 'cui' | 'nhanh' | 'nem';
 export interface Nut { x: number; y: number; r: number }
 
-/** Lề hai bên. Màn hình quá rộng thì kéo hai cụm vào gần giữa, khỏi phải rê chuột từ mép này sang mép kia. */
-export const le = (w: number) => max(w < 350 ? 9 : 14, (w - 1080) / 2);
-export const co = (w: number, h: number) => (w < 350 || h < 340 ? 30 : min(w, h) < 600 ? 34 : 42);
+export { co, le };
 /** Bốn chỗ đặt nút: góc trái, góc phải, trên nút góc phải, cạnh nút góc phải. */
 export function goc(w: number, h: number) {
   const r = co(w, h), l = le(w), y = h - r - 22, b = r * 2 + 10;

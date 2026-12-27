@@ -3,6 +3,7 @@ import { ngan, phat, sfx } from '../audio.ts';
 import { INK } from '../art/figures.ts';
 import { TOP_COLORS, paintCourt, shade, top, whip } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import { veJoy } from '../engine/can.ts';
 import { Joy, TAU, clamp, dist, rand } from '../engine/util.ts';
 
 interface Spin { on: boolean; x: number; y: number; vx: number; vy: number; e: number; a: number; col: number; out: number; think: number; tx: number; ty: number }
@@ -141,6 +142,7 @@ export function create(s: Stage): Game {
         const ax = q.x - sz + k * sz * 2.4, ay = s.h * 0.8; c.beginPath(); c.moveTo(q.x - sz, ay); c.lineTo(ax, ay); c.moveTo(ax - 13, ay - 12); c.lineTo(ax, ay); c.lineTo(ax - 13, ay + 12); c.stroke(); c.globalAlpha = 1;
       }
       if (joy.on && ready) { c.strokeStyle = INK; c.globalAlpha = 0.5; c.lineWidth = 3; c.beginPath(); c.moveTo(me.x, me.y); c.lineTo(me.x + joy.x * sz * 0.9, me.y + joy.y * sz * 0.9 * K); c.stroke(); c.globalAlpha = 1; }
+      if (ready && !over) veJoy(c, s.w, s.h, joy, time < 5 && s.fresh, clock);
       if (!over) s.prompt(!ready ? 'Vuốt thật nhanh để giật dây' : time < 5 && s.fresh ? 'Kéo để lái, nhặt roi cho quay khỏe' : me.e < 22 ? 'Sắp đổ! Nhặt roi mau' : '', ready && me.e < 22);
     },
     down(x, y) { if (ready) joy.down(x, y); else { swipeX = x; swipeY = y; swipeT = clock; } },

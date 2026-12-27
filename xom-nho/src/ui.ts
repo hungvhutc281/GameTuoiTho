@@ -28,6 +28,11 @@ export const pips = (part: Part, id: string) => {
 export const topbar = (title: string, back = '#/', label = 'Về xóm') => `
   <header class="topbar"><a class="round" href="${back}" aria-label="${label}">${backIcon}</a><h1>${title}</h1>${nutTieng()}</header>`;
 
+/** Hình còn nằm dưới mép màn thì xếp hàng, mỗi khung vẽ một ít: trang danh mục mấy chục hình mở ra là vuốt được ngay, không đơ. */
+const hang: (() => void)[] = [];
+let dangVe = 0;
+const veDan = () => { const t = performance.now(); do hang.shift()?.(); while (hang.length && performance.now() - t < 6); dangVe = hang.length ? requestAnimationFrame(veDan) : 0; };
+
 /** Gắn hàm vẽ vào canvas, tự vẽ lại khi đổi cỡ. Trả về hàm dọn dẹp. */
 export function paintInto(el: HTMLCanvasElement, paint: (c: Ctx, w: number, h: number) => void) {
   const draw = () => {
@@ -41,7 +46,7 @@ export function paintInto(el: HTMLCanvasElement, paint: (c: Ctx, w: number, h: n
     c.strokeStyle = INK;
     paint(c, w, h);
   };
-  const ro = new ResizeObserver(draw);
+  const ro = new ResizeObserver(() => { if (el.getBoundingClientRect().top < innerHeight) draw(); else { hang.push(draw); dangVe ||= requestAnimationFrame(veDan); } });
   ro.observe(el);
   return () => ro.disconnect();
 }

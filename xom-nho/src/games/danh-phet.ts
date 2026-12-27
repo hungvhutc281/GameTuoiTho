@@ -5,6 +5,7 @@ import { chuVien, dayHoi, hangXem, phet } from '../art/hoi.ts';
 import { paintCourt, shade } from '../art/props.ts';
 import { NGUOI } from '../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import { veJoy } from '../engine/can.ts';
 import { Joy, TAU, clamp, dist, lerp, rand } from '../engine/util.ts';
 
 interface Cau { x: number; y: number; vx: number; vy: number; phe: 0 | 1; vai: number; look: KidLook; buoc: number; di: boolean; gx: number; gy: number; cho: number; vung: number; suc: number }
@@ -68,6 +69,7 @@ export function create(s: Stage): Game {
       for (const i of thuTu) { const p = ng[i]; if (!veQ && q.y < p.y) veP(); const hh = H(); if (nguoiChoi(i)) { c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.beginPath(); c.ellipse(p.x, p.y, hh * 0.32, hh * 0.13, 0, 0, TAU); c.stroke(); if (dist(p, q) < hh * 0.72 && nghi <= 0) { const g = lo(p.phe), a = Math.atan2(p.gy, p.gx); c.save(); c.translate(q.x, q.y); c.rotate(a); c.setLineDash([7, 7]); c.strokeStyle = 'rgba(255,210,63,.9)'; c.lineWidth = 4; c.beginPath(); c.moveTo(12, 0); c.lineTo(hh * 0.95, 0); c.stroke(); c.restore(); void g; } } shade(c, p.x, p.y, hh * 0.2); kid(c, p.x, p.y, hh, p.look, { view: p.gy < 0 ? 'back' : 'front', stride: p.di ? p.buoc : 0, running: p.di, arm: 0.2 + p.vung * 0.5, mood: vui[p.phe] > 0 ? 'cuoi' : 'vui' }); gayCong(c, p, hh); }
       if (!veQ) veP();
       if (!doi) chuVien(c, nghi > 1 && dau ? 'Chuẩn bị' : `${vang ? 'Hiệp phụ ' : ''}${Math.max(0, Math.ceil(con))}`, w / 2, h * 0.935 + 6, 20, '#fffdf6'); else for (const i of [0, 1]) if (!joy[i].on) { c.globalAlpha = 0.7; chuVien(c, `${NGUOI[i].ten}: kéo ở nửa ${i ? 'trên' : 'dưới'}, thả tay để vụt`, w / 2, i ? h * 0.265 : h * 0.93, 14, '#fffdf6'); c.globalAlpha = 1; }
+      if (!over && !doi) veJoy(c, w, h, joy[0], s.fresh && diem[0] + diem[1] < 1 && Math.hypot(joy[0].x, joy[0].y) < 0.1, clock);
       if (!over && !doi) s.prompt(s.fresh && diem[0] + diem[1] < 1 ? (dist(ng[0], q) < H() * 0.72 && nghi <= 0 ? 'Thả tay ra để vụt mạnh!' : 'Kéo để chạy, lùa phết về lỗ phía trên') : '');
     },
     down(x, y, id) { const i = doi && y < s.h / 2 ? 1 : 0; if (ngon[i] >= 0) { danh(i ? 3 : 0); return; } ngon[i] = id; joy[i].down(x, y); },

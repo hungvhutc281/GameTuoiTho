@@ -170,7 +170,7 @@ function man1(C: Canh): Man1 {
       if (pha === 'vo' && t > 0.25) hetToang(c, s, ['Ối giời ơi!', 'Bị phát hiện rồi, chạy mau!'], t - 0.25); loi.ve(c, K, s, dt, pha === 'vo' ? s.h * 0.22 + 66 : y0 + (pha === 'hai' ? (dem >= can ? 104 : 50) : 60));
     },
     down(x, y, n) {
-      if (pha === 'vao') { t = max(t, tong); return; } if (pha !== 'hai') return; if (dem >= can && trong_(nutChuon(), x, y)) { toang('chuon'); return; } if (trong(nutHai(), x, y, 8)) { const q = ganNhat(); if (q) hai(q); return; } if (tn.xuong(x, y, n)) return; if (trong(nutNup(), x, y, 8)) { nup = true; ngonNup = n; phat('ao', { to: 0.35 }); return; }
+      if (pha === 'vao') { t = max(t, tong); if (x < s.w * 0.5 && y > s.h * 0.5) tay.xuong(x, y, n); return; } if (pha !== 'hai') return; if (dem >= can && trong_(nutChuon(), x, y)) { toang('chuon'); return; } if (trong(nutHai(), x, y, 8)) { const q = ganNhat(); if (q) hai(q); return; } if (tn.xuong(x, y, n)) return; if (trong(nutNup(), x, y, 8)) { nup = true; ngonNup = n; phat('ao', { to: 0.35 }); return; }
       let g: Qua | null = null, gd = max(32, s.w * 0.075); for (const q of qua) { if (!haiDuoc(q)) continue; const [a, b] = K.chieu(q.x, q.y, q.z), d = hypot(a - x, b - y); if (d < gd) { gd = d; g = q; } } if (g) { toiQua(g); return; }
       const muc_: V3[] = [[CHUM.x, 0.5, CHUM.z], [G.x, 0.4, -2.6], ...(cho && D.tt !== 'ngu' ? [[D.x, 0.5, D.z] as V3] : [])]; if (tn.con.oi && muc_.some((q) => { const [a, b] = K.chieu(...q); return hypot(a - x, b - y) < 44; })) { tn.ngam.nhan('cham', x, y, n); return; } if (x < s.w * 0.5 && y > s.h * 0.5) tay.xuong(x, y, n);
     },
