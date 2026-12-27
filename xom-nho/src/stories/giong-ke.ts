@@ -3,7 +3,7 @@ import { phatLoi, taiTruoc } from '../audio.ts';
 import type { Chuyen } from './kich-ban.ts';
 
 /** Thu lại câu nào thì tăng số này để máy người chơi tải bản mới. */
-const BAN_THU = 3;
+const BAN_THU = 4;
 /** Câu 0 là lời kể, từ câu 1 là lời thoại. */
 const tepLoi = (id: string, trang: number, cau: number) => `./am/chuyen/${id}/${trang}-${cau}.mp3?v=${BAN_THU}`;
 

@@ -2,7 +2,6 @@ loai: Đời sống
 nguon: Wikipedia tiếng Việt: Nguyễn Ngọc Ký | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Ng%E1%BB%8Dc_K%C3%BD
 luu: Thầy Nguyễn Ngọc Ký, cô giáo Cương và chuyện tập viết bằng chân là có thật, từng được kể trong sách Tiếng Việt lớp 4. Bạn Tý là nhân vật thêm vào; lời nói được viết lại cho bé dễ hiểu.
 nhac: dbdbnvtvtd
-hat: anf2tZOCAHo | Bụi phấn | Kênh Thiếu Nhi
 tieng: 0 chimhot; 1 chai; 2 buoc; 3 but; 4 dut; 5 cuoi; 6 votay; 7 but; 8 trong; 9 votay
 vai ky = Ký | be ao:#5a9ad8 quan:#33475c
 vai kylon = Thầy Ký | ao:#e8e4d8 quan:#33475c toc:ngan

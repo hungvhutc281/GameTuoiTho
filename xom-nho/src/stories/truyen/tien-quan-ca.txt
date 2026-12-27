@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Tiến quân ca | https://vi.wikipedia.org/wiki
 nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 14: Cách mạng tháng Tám năm 1945 | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-14-cach-mang-thang-tam-nam-1945.jsp
 luu: Bé Gạo là nhân vật kể chuyện. Việc Văn Cao viết bài hát trên căn gác phố Nguyễn Thượng Hiền, tự tay viết lên bản in đá và lần hát đầu tiên trước Nhà hát Lớn là có thật.
 nhac: kobVdVVVVV
-hat: dLY5TsY0dTY | Tiến quân ca | Trịnh Minh Quân
 tieng: 0 sam; 1 buoc; 2 go2; 3 but; 4 bua; 5 votay; 6 trong reo; 7 votay; 8 trong; 9 trong
 vai cao = Văn Cao | tre ao:#f1ece0 quan:#33475c toc:ngan
 vai ban = Anh cán bộ | tre ao:#6b4f35 quan:#33302f mu:rom

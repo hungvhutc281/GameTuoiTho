@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Võ Thị Sáu | https://vi.wikipedia.org/wiki/
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 15: Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954 | https://vietjack.com/lich-su-9-kn/bai-15-viet-nam-khang-chien-chong-thuc-dan-phap.jsp
 luu: Bé Út và chú tù chính trị là nhân vật kể chuyện. Việc chị Sáu cài hoa, hát trên đường ra pháp trường và không chịu bịt mắt được kể lại theo lời các cựu tù Côn Đảo.
 nhac: kbCnbdbbCV
-hat: ddQU0zhrUn8 | Biết ơn chị Võ Thị Sáu | Đinh Trang
 tieng: 0 songbien; 1 no; 2 buoc; 3 no; 4 reo; 5 songbien; 6 but; 7 chimhot; 8 trong; 9 songbien
 vai sau = Chị Sáu | nu tre ao:#3a3532 quan:#26222a toc:xoa
 vai ut = Bé Út | be nu ao:#5aa56a quan:#33302f toc:bim

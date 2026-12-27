@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 6: Hoạt động c�
 nguon: Wikipedia tiếng Việt: Hội Việt Nam Cách mạng Thanh niên | https://vi.wikipedia.org/wiki/Vi%E1%BB%87t_Nam_Thanh_ni%C3%AAn_C%C3%A1ch_m%E1%BA%A1ng_%C4%90%E1%BB%93ng_ch%C3%AD_H%E1%BB%99i
 luu: Hai học viên Tư và Lành là nhân vật kể chuyện. Lớp học ở Quảng Châu, báo Thanh niên, sách Đường Kách mệnh và người anh hùng Phạm Hồng Thái là có thật; lời thoại được viết lại cho dễ hiểu.
 nhac: nCVboVVbxV
-hat: Gf3ILbXVrEI | Lên đàng | Đài Tiếng nói Việt Nam
 tieng: 0 buoc; 1 no; 2 buoc; 3 but; 4 votay; 5 but; 6 votay; 7 buoc; 8 cheo; 9 trong
 vai vuong = Thầy Vương | ao:#8a8272 quan:#4a4a42 toc:ngan
 vai tu = Anh Tư | tre ao:#5a7a8a quan:#33302f toc:ngan

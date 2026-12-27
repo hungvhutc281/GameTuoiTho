@@ -8,7 +8,6 @@ import { TOYS } from '../crafts/toys.ts';
 import { play } from '../engine/shell.ts';
 import { doc, thoiDoc } from '../giong.ts';
 import '../giong.css';
-import { nutHatMon } from '../khung-hat.ts';
 import { persist, save } from '../store.ts';
 import { paintInto, pips, soundIcon, topbar } from '../ui.ts';
 import { phone } from './phone.ts';
@@ -28,7 +27,6 @@ export function craftPage(root: HTMLElement, id: string) {
       <canvas class="toy" role="img" aria-label="${m.ten} đã làm xong"></canvas>
       <div class="strip" aria-hidden="true" style="--n:${toy.steps.length}">${toy.steps.map((_, i) => `<canvas data-step="${i + 1}"></canvas>`).join('')}</div>
       <a class="btn main big" href="${linkOf('lam', id)}/ban">Vào bàn thủ công</a>
-      ${nutHatMon(id)}
       <p class="under">Bé tự tay làm từng bước theo ý mình, rồi mang ra chơi.</p>
       <a class="btn" href="${linkOf('lam', id)}/thu">Thử tài khéo tay ${pips('lam', id)}</a>
       ${id === 'dien-thoai-ong-bo' ? '<div data-phone></div>' : ''}

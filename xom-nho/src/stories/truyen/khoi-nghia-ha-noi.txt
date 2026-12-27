@@ -4,7 +4,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 14: Cách mạng thá
 nguon: Wikipedia tiếng Việt: Cách mạng Tháng Tám | https://vi.wikipedia.org/wiki/C%C3%A1ch_m%E1%BA%A1ng_Th%C3%A1ng_T%C3%A1m
 luu: Bé Cốm, anh Hùng và chị Ngân là nhân vật kể chuyện. Cuộc mít tinh trước Nhà hát Lớn và việc chiếm Bắc Bộ phủ ngày 19 tháng 8 năm 1945 là có thật.
 nhac: bnVVVCVVVV
-hat: KcggzufbXCw | Mười chín tháng Tám | Đài Tiếng nói Việt Nam
 tieng: 0 xe; 1 but; 2 reo; 3 buoc; 4 trong; 5 buoc reo; 6 co; 7 votay; 8 reo; 9 trong
 vai com = Bé Cốm | be nu ao:#5aa56a quan:#33475c toc:bim
 vai hung = Anh Hùng | tre ao:#f1ece0 quan:#33475c toc:ngan

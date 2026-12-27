@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Anh hùng Núp | https://vi.wikipedia.org/wiki/
 nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 21: Lễ hội Cồng chiêng Tây Nguyên | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-21-dan-cu-va-hoat-dong-san-xuat-o-vung-tay-nguyen.jsp
 luu: Bé H'Lan và già làng là nhân vật kể chuyện. Anh hùng Núp, làng Stơr, mũi tên bắn lính Pháp và chuyến sang Cu-ba là có thật; lời nói được viết lại cho bé dễ hiểu.
 nhac: dlnxhbhkvt
-hat: yh1allVyiBo | Bóng cây Kơ-nia | NSND Tuyết Mai, NSƯT Phạm Khánh Ngọc
 tieng: 0 chimhot; 1 trong; 2 lua; 3 ten; 4 cong; 5 cat; 6 go2; 7 cong; 8 votay; 9 cong
 vai nup = Anh Núp | dat ao:#7a2f2a quan:#2b2530 khan:#b03a3a mu:khan
 vai gia = Già làng | gia raubac ao:#3a3a55 quan:#2b2530 khan:#7a2f2a mu:khan

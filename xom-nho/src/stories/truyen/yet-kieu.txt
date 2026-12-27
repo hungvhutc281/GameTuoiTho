@@ -4,7 +4,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 7, Bài 14: Ba lần kháng c
 nguon: Wikipedia tiếng Việt: Yết Kiêu | https://vi.wikipedia.org/wiki/Y%E1%BA%BFt_Ki%C3%AAu
 luu: Yết Kiêu là người có thật. Chuyện ông ở dưới nước nhiều ngày, đi trên nước như đi trên đất là lời dân gian thêu dệt cho thêm kì diệu.
 nhac: ddonAAlkBd
-hat: lEDzHvQ6i9U | Bạch Đằng Giang | Truyền hình Quảng Ninh
 tieng: 0 nuoc; 1 nuoc; 3 trong; 4 nuoc; 5 dap nuoc; 6 quanreo; 7 cheo; 8 dut nuoc quanreo; 9 reo
 vai yet = Yết Kiêu | tre ao:#4a6a7a quan:#33291f da:#a86a42 kho
 vai me = Mẹ Yết Kiêu | nu ao:#8a5a4a mu:non

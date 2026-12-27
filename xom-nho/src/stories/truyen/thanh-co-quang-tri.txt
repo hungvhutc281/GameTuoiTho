@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Trận Thành cổ Quảng Trị | https://vi.w
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
 luu: Anh lính sinh viên Bách, anh Quế và bé Thảo là nhân vật kể chuyện. Tám mươi mốt ngày đêm, sông Thạch Hãn, những người lính sinh viên và tấm ảnh nụ cười chiến sĩ Thành cổ là có thật.
 nhac: dxhhdbhbnt
-hat: IdAiKHkfS-s | Cỏ non thành cổ | Anh Thơ
 tieng: 0 trong; 1 cheo; 2 no; 3 no; 4 cuoi; 5 but; 6 cheo; 7 songbien; 8 cheo; 9 chuong72
 vai bach = Anh Bách sinh viên | tre ao:#6b7d56 quan:#56663f mu:beo
 vai que = Anh Quế | tre ao:#7a8a5a quan:#4c5c3a mu:coi

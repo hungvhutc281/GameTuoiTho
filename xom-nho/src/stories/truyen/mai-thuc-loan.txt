@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 8: Đấu tranh giàn
 nguon: Wikipedia tiếng Việt: Mai Thúc Loan | https://vi.wikipedia.org/wiki/Mai_H%E1%BA%AFc_%C4%90%E1%BA%BF
 luu: Chuyện gánh vải nộp cho nhà Đường là lời kể lưu truyền trong dân gian. Khởi nghĩa Hoan Châu là việc có thật, được chép trong sử.
 nhac: dllnMMMkbM
-hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
 tieng: 2 dap; 3 trong; 4 bua; 5 trong quanreo; 6 guom quanreo; 7 trong reo; 9 trong
 vai loan = Mai Thúc Loan | ao:#5a4632 quan:#33291f da:#8a5634 mu:khan
 vai giap = Mai Thúc Loan | giap ao:#7a2f2a quan:#33291f da:#8a5634 mu:khan cam:guom

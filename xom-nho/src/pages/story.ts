@@ -9,7 +9,6 @@ import { playQuiz, shuffle, type Question } from '../engine/quiz.ts';
 import { clamp } from '../engine/util.ts';
 import { doc, thoiDoc } from '../giong.ts';
 import { giuSang } from '../man-hinh.ts';
-import { moHat, nutHat } from '../stories/bai-hat.ts';
 import { docLoi, taiLoi } from '../stories/giong-ke.ts';
 import { layChuyen, type Chuyen } from '../stories/kich-ban.ts';
 import { RULES, cau, makeStory } from '../stories/quiz.ts';
@@ -41,7 +40,7 @@ export async function story(root: HTMLElement, id: string) {
     </main>`;
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const tale = $('.tale'), stage = $('[data-stage]'), say = $('[data-say]'), sheet = $('[data-sheet]'), leaf = $('[data-leaf]'), canvas = $<HTMLCanvasElement>('canvas'), speak = $<HTMLButtonElement>('[data-voice]');
-  let sk: SanKhau | null = null, sa: Record<string, Parameters<SanKhau['mo']>[2]> = {}, gone = false, telling = false, line = 0, dungDoc = () => {}, dungHat = () => {};
+  let sk: SanKhau | null = null, sa: Record<string, Parameters<SanKhau['mo']>[2]> = {}, gone = false, telling = false, line = 0, dungDoc = () => {};
   let mode: 'bia' | 'doc' | 'hoi' | 'xong' = 'bia', page = 0, step = 0, busy = false, who: string | null = null, shown = -1, nghe = -1;
 
   /* ---- Cảnh và bong bóng lời thoại ---- */
@@ -90,9 +89,6 @@ export async function story(root: HTMLElement, id: string) {
   };
   const read = (from: number) => { mode = 'doc'; tale.className = 'tale'; page = from; step = 0; paintVoice(); if (shown !== from) scene(from); show(); };
 
-  /** Bài hát trên YouTube: đang kể thì ngừng, nghe xong nhạc của chuyện chơi tiếp. */
-  const hat = () => { telling = false; hush(); paintVoice(); sk?.nghi(true); dungHat = moHat(id, () => { dungHat = () => {}; sk?.nghi(false); }); };
-
   /* ---- Bìa ---- */
   const cover = () => {
     mode = 'bia'; nghe = -1; nhacBia(id); tale.className = 'tale cover'; say.hidden = true; who = null;
@@ -100,10 +96,9 @@ export async function story(root: HTMLElement, id: string) {
     sheet.innerHTML = `
       <div class="told"><p class="when">${m.note}</p><h1>${m.ten}</h1><p>Có trong chuyện: ${vai.join(', ')}.</p></div>
       <button class="btn main big" data-nghe>${tiep ? `Nghe kể tiếp, trang ${den + 1}` : 'Nghe kể chuyện'}</button>
-      <div class="pair">${tiep ? '<button class="btn" data-dau>Nghe từ đầu</button>' : ''}<button class="btn" data-doc>Tự đọc</button><a class="btn" href="${linkOf('chuyen', id)}/do">Đố vui</a></div>
-      ${nutHat(id)}`;
+      <div class="pair">${tiep ? '<button class="btn" data-dau>Nghe từ đầu</button>' : ''}<button class="btn" data-doc>Tự đọc</button><a class="btn" href="${linkOf('chuyen', id)}/do">Đố vui</a></div>`;
     const mo = (trang: number, nghe: boolean) => { telling = nghe; if (nghe) batGiong(); paintVoice(); flip(1, () => read(trang)); }, bam = (s: string, f: () => void) => { const b = sheet.querySelector<HTMLButtonElement>(s); if (b) b.onclick = f; };
-    bam('[data-nghe]', () => mo(tiep ? den : 0, true)); bam('[data-dau]', () => mo(0, true)); bam('[data-doc]', () => mo(tiep ? den : 0, false)); bam('[data-hat]', hat); taiLoi(id, c, tiep ? den : 0);
+    bam('[data-nghe]', () => mo(tiep ? den : 0, true)); bam('[data-dau]', () => mo(0, true)); bam('[data-doc]', () => mo(tiep ? den : 0, false)); taiLoi(id, c, tiep ? den : 0);
   };
 
   /* ---- Năm câu hỏi cuối chuyện: sai thì xem lại hình rồi chọn lại ---- */
@@ -134,9 +129,7 @@ export async function story(root: HTMLElement, id: string) {
         <h1>${khen}</h1><p>${dung}/${HOI} câu đúng ngay lần đầu.${ok ? '' : ' Đọc lại một lần nữa là nhớ thôi.'}</p>
         <p class="src">Lời thoại và cảnh được dựng lại cho bé dễ hình dung.${c.luu ? ` ${esc(c.luu)}` : ''}${c.nguon.length ? ` Đọc thêm: ${c.nguon.map(([ten, url]) => `<a href="${url}" target="_blank" rel="noopener">${ten}</a>`).join(', ')}.` : ''}</p></div>
       <a class="btn main" href="${linkOf('chuyen', sau.id)}">Chuyện sau: ${sau.ten}</a>
-      <div class="pair"><button class="btn" data-lai>Đọc lại</button><a class="btn" href="${linkOf('chuyen', id)}/do">Đố khó hơn</a></div>
-      ${nutHat(id)}`;
-    const h = sheet.querySelector<HTMLButtonElement>('[data-hat]'); if (h) h.onclick = hat;
+      <div class="pair"><button class="btn" data-lai>Đọc lại</button><a class="btn" href="${linkOf('chuyen', id)}/do">Đố khó hơn</a></div>`;
     sheet.querySelector<HTMLButtonElement>('[data-lai]')!.onclick = () => flip(-1, () => read(0));
   };
 
@@ -169,7 +162,7 @@ export async function story(root: HTMLElement, id: string) {
     catch (err) { sk = null; canvas.hidden = true; console.warn('Máy này không dựng được 3D, dùng ảnh thay.', err); }
   }).catch(() => { /* mất mạng giữa chừng: vẫn còn ảnh và lời kể */ });
 
-  return () => { gone = true; hush(); dungHat(); void giuSang(false); sk?.stop(); removeEventListener('keydown', key); };
+  return () => { gone = true; hush(); void giuSang(false); sk?.stop(); removeEventListener('keydown', key); };
 }
 
 export async function storyQuiz(root: HTMLElement, id: string) {

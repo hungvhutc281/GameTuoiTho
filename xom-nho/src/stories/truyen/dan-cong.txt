@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 15: Việt Nam kháng
 nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 15: Chiến dịch Điện Biên Phủ năm 1954 | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-15-chien-dich-dien-bien-phu-nam-1954.jsp
 luu: Bé Đỗ, bố Thồ và cô Gánh là nhân vật kể chuyện. Hơn hai mươi vạn dân công và khoảng hai mươi nghìn xe đạp thồ phục vụ chiến dịch Điện Biên Phủ là có thật.
 nhac: dnbonCbVVV
-hat: ua_sG57bDdY | Qua miền Tây Bắc | tốp ca nam nữ
 tieng: 0 trong; 1 bua; 2 vut; 3 cuoi; 4 buoc; 5 no; 6 cheo; 7 buoc; 8 reo; 9 votay
 vai tho = Bố Thồ | ao:#6b4f35 quan:#33291f mu:beo
 vai do = Bé Đỗ | be ao:#5aa5d6 quan:#33302f toc:ngan

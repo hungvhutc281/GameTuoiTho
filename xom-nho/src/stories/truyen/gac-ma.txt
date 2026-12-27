@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 3: Biển, đảo Vi�
 nguon: Wikipedia tiếng Việt: Hải chiến Trường Sa 1988 | https://vi.wikipedia.org/wiki/Xung_%C4%91%E1%BB%99t_gi%C3%A0nh_quy%E1%BB%81n_ki%E1%BB%83m_so%C3%A1t_t%E1%BA%A1i_qu%E1%BA%A7n_%C4%91%E1%BA%A3o_Tr%C6%B0%E1%BB%9Dng_Sa_1988
 luu: Anh lính công binh Biển, chú máy trưởng Hải và bé Khơi là nhân vật kể chuyện. Ngày 14 tháng 3 năm 1988, sáu mươi tư chiến sĩ hi sinh, anh Trần Văn Phương và con tàu HQ-505 lao lên bãi Cô Lin là có thật; chuyện được kể nhẹ cho bé.
 nhac: rDlhnbDbnD
-hat: IK8lClTiyC4 | Nơi đảo xa | Trọng Tấn
 tieng: 0 but; 1 songbien; 2 songbien; 3 no; 4 song; 5 troi; 6 songbien; 7 chuong72; 8 songbien; 9 trong
 vai bien = Anh Biển công binh | tre ao:#5a8ab8 quan:#2c4a78
 vai phuong = Anh Trần Văn Phương | tre ao:#e8ecf0 quan:#2c4a78

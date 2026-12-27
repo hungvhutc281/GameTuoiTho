@@ -4,7 +4,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng
 nguon: Wikipedia tiếng Việt: Đường Trường Sơn | https://vi.wikipedia.org/wiki/%C4%90%C6%B0%E1%BB%9Dng_Tr%C6%B0%E1%BB%9Dng_S%C6%A1n
 luu: Anh Bẩm giao liên, cô Mây và bé Hồ Vai là nhân vật kể chuyện. Đoàn 559, người gùi hàng Nguyễn Viết Sinh và con đường Trường Sơn là có thật.
 nhac: hnnhCnVbnV
-hat: NMMclMkrcT8 | Cô gái mở đường | NSND Thu Hiền, NSND Thanh Hoa
 tieng: 0 but; 1 buoc; 2 troi; 3 votay; 4 xe; 5 no; 6 cuoi; 7 xe; 8 reo; 9 xe
 vai giao = Anh giao liên | tre ao:#6b7d56 quan:#56663f mu:beo
 vai may = Cô Mây | nu tre ao:#7a5a48 quan:#26222a mu:beo

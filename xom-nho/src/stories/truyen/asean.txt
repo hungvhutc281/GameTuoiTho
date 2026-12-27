@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 21: Hiệp hội các
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 19: Châu Á từ năm 1991 đến nay | https://vietjack.com/lich-su-9-kn/bai-19-trat-tu-the-gioi-moi-tu-nam-1991-den-nay.jsp
 luu: Bé Lúa, bác phiên dịch và các bạn nhỏ Đông Nam Á là nhân vật kể chuyện. Ngày thành lập ASEAN, ngày Việt Nam gia nhập và lá cờ bó lúa là có thật.
 nhac: vntnkvovtt
-hat: S5TtIKDrqAo | Việt Nam ơi | Minh Beta
 tieng: 0 cuoi; 1 but; 2 troi; 3 songbien; 4 votay; 5 cong; 6 cho; 7 reo; 8 reo; 9 cuoi
 vai lua = Bé Lúa | be nu ao:#e8b0c0 quan:#33475c toc:bim
 vai bac = Bác phiên dịch | ao:#3a4a5a quan:#33475c toc:ngan

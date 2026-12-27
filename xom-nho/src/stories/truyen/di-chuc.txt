@@ -4,7 +4,6 @@ nguon: Wikipedia tiếng Việt: Hồ Chí Minh | https://vi.wikipedia.org/wiki/
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
 luu: Chú cảnh vệ và bé Hoa là nhân vật kể chuyện. Các năm Bác viết, vườn cây, ao cá, nhà sàn và những lời dặn trong Di chúc là có thật; lời trò chuyện được viết lại, dịu nhẹ cho bé.
 nhac: rdntnbbntt
-hat: C6a6IP5E4qc | Lời Bác dặn trước lúc đi xa | NSND Thái Bảo
 tieng: 0 chimhot; 1 but; 2 but; 3 but; 4 cuoi; 5 songbien; 6 nuoc; 7 trong; 8 chuong72; 9 chimhot
 vai bac = Bác Hồ | gia raubac ao:#a89a7a quan:#8a7a5a toc:ngan
 vai chu = Chú cảnh vệ | tre ao:#6b7d56 quan:#56663f mu:coi

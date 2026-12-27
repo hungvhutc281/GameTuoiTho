@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 13: Việt Nam trong 
 nguon: Wikipedia tiếng Việt: Nam Bộ kháng chiến | https://vi.wikipedia.org/wiki/Nam_B%E1%BB%99_kh%C3%A1ng_chi%E1%BA%BFn
 luu: Bé Sen, anh Hai Lúa và chị Tư là nhân vật kể chuyện. Ngày 23 tháng 9 năm 1945, các đoàn Nam tiến và danh hiệu "Thành đồng Tổ quốc" là có thật.
 nhac: dnCCVCVbVV
-hat: euto6VzF1Pw | Nam Bộ kháng chiến | Lương Chí Cường
 tieng: 0 reo; 1 no; 2 buoc; 3 lua; 4 xe; 5 cheo; 6 trong reo; 7 but; 8 cheo; 9 trong
 vai sen = Bé Sen | be nu ao:#e0567a quan:#33302f toc:bim
 vai lua = Anh Hai Lúa | tre ao:#3a3532 quan:#2b2522 mu:khan mau:#e9e2d6

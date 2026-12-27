@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 14: Việt Nam kháng
 nguon: Wikipedia tiếng Việt: Chiến dịch Việt Bắc | https://vi.wikipedia.org/wiki/Chi%E1%BA%BFn_d%E1%BB%8Bch_Vi%E1%BB%87t_B%E1%BA%AFc
 luu: Bé Mai và anh Lương pháo thủ là nhân vật kể chuyện. Chiến dịch Việt Bắc, trận sông Lô, trận đèo Bông Lau là có thật.
 nhac: hnCVCCVVhV
-hat: uNg2CJzUztM | Trường ca Sông Lô | NSND Quang Thọ, Quang Tú
 tieng: 0 chimhot; 1 no; 2 but; 3 ga; 4 no nuoc; 5 no; 6 reo; 7 buoc; 8 cheo; 9 votay
 vai luong = Anh Lương pháo thủ | tre ao:#6b7d56 quan:#56663f mu:beo
 vai mai = Bé Mai | be nu ao:#33475c quan:#26222a toc:bim

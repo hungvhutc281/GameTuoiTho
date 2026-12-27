@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Thủy điện Hòa Bình | https://vi.wikipedi
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
 luu: Bé Mế, bố Tạ và bác Xéc-gây là nhân vật kể chuyện. Các mốc khởi công, khánh thành, số người đã hi sinh và lá thư gửi năm 2100 là có thật.
 nhac: dlhvhbokvt
-hat: -r_eatuUfSI | Tiếng đàn ba-la-lai-ca trên sông Đà | Kiều Hưng
 tieng: 0 songbien; 1 but; 2 trong; 3 cuoi; 4 bua; 5 chuong72; 6 nuoc; 7 votay; 8 but; 9 nuoc
 vai me = Bé Mế | be nu ao:#5a3a8a quan:#26222a khan:#e8e4d8 toc:bim
 vai ta = Bố Tạ thợ đường hầm | ao:#4a6a8a quan:#33302f mu:coi mau:#c8a83a

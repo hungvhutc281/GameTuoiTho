@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: ST25 | https://vi.wikipedia.org/wiki/ST25
 nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 23: Dân cư và hoạt động sản xuất ở vùng Nam Bộ | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-23-le-hoi-cong-chieng-tay-nguyen.jsp
 luu: Bé Thơm, ngoại Tám và cô Hương là nhân vật kể chuyện, không có thật. Nhóm kĩ sư Hồ Quang Cua, giống lúa ST25 và các giải thưởng là có thật.
 nhac: dnddlvokvt
-hat: YchlPyUJhPY | Hạt gạo làng ta | Voi TV
 tieng: 0 trau; 1 cuoi; 2 but; 3 cua; 4 songbien; 5 ech; 6 cuoi; 7 reo; 8 cho; 9 cuoi
 vai thom = Bé Thơm | be nu ao:#e8c03a quan:#26222a toc:bim
 vai tam = Ngoại Tám | gia raubac ao:#26222a quan:#26222a khan:#e8e4d8 mu:khan

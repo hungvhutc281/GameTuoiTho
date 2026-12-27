@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 18: Phong trào chố
 nguon: Wikipedia tiếng Việt: Phan Đình Phùng | https://vi.wikipedia.org/wiki/Phan_%C4%90%C3%ACnh_Ph%C3%B9ng
 luu: Bé Sung là nhân vật kể chuyện. Khởi nghĩa Hương Khê, việc Cao Thắng đúc súng kiểu Pháp và trận Vụ Quang là có thật.
 nhac: nlCnCCCbbC
-hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
 tieng: 0 trong; 2 trong; 3 dap; 4 bua bua; 5 no reo; 6 nuoc no; 8 sam; 9 trong
 vai phan = Phan Đình Phùng | dai ao:#3a4a5a vien:#d9c89a mu:khan rau
 vai thang = Cao Thắng | tre ao:#5a4a3a quan:#33291f mu:khan

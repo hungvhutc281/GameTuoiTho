@@ -196,9 +196,7 @@ function banLap(loai: 'nhac' | 'nen', ten: string) {
 /** Đặt không khí cho trang đang mở: bản nhạc nào, tiếng nền nào, to bao nhiêu. Đang phát đúng bản đó thì chỉ chỉnh độ to. */
 export function khongKhi(nhac: TenNhac | null, nen: TenNen | null = null, toNhac = 0.3, toNen = 0.4) { muon = { nhac, nen, toNhac, toNen }; chinh(); }
 
-let thuNhac = false, ngung = false;
-/** Im hẳn nhạc, tiếng nền và giọng đọc trong lúc mở trình phát khác; tắt đi thì chơi lại như cũ. `giuLoi` thì giọng đang đọc vẫn đọc nốt. */
-export function ngungNhac(on: boolean, giuLoi = false) { if (on && !giuLoi) loiDang?.(); if (ngung !== on) { ngung = on; chinh(); } }
+let thuNhac = false;
 /** Trong ván phải nghe nhịp thì không có nhạc; đang chỉnh âm lượng thì phát tạm một bản để nghe thử. */
 export function ngheNhac(on: boolean) { if (thuNhac !== on) { thuNhac = on; chinh(); } }
 
@@ -209,7 +207,7 @@ function chinh() {
   }
   const c = ctx;
   for (const loai of ['nhac', 'nen'] as const) {
-    const ten = ngung || save.tat.tong || save.tat.nhac ? null : muon[loai] ?? (thuNhac && loai === 'nhac' ? 'xom-nho' : null), to = loai === 'nhac' ? muon.toNhac : muon.toNen, cu = lop[loai];
+    const ten = save.tat.tong || save.tat.nhac ? null : muon[loai] ?? (thuNhac && loai === 'nhac' ? 'xom-nho' : null), to = loai === 'nhac' ? muon.toNhac : muon.toNen, cu = lop[loai];
     if (cu && cu.ten === ten) { cu.g.gain.cancelScheduledValues(c.currentTime); cu.g.gain.setTargetAtTime(to, c.currentTime, 0.5); continue; }
     if (cu) { cu.g.gain.cancelScheduledValues(c.currentTime); cu.g.gain.setTargetAtTime(0, c.currentTime, 0.4); cu.s?.stop(c.currentTime + 2); lop[loai] = null; }
     if (!ten) continue;

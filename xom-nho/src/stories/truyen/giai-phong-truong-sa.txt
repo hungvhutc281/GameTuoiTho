@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 3: Biển, đảo Vi�
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
 luu: Anh đặc công Vịnh, thuyền trưởng Khơi và cậu lính trẻ Sóng là nhân vật kể chuyện. Đoàn tàu không số, các đảo Song Tử Tây, Sơn Ca, Nam Yết, Sinh Tồn, Trường Sa và các mốc ngày tháng 4 năm 1975 là có thật.
 nhac: nDDlhkDkDD
-hat: mJasIlXEqUE | Gần lắm Trường Sa | Bùi Thúy, Hải Đăng
 tieng: 0 but; 1 songbien; 2 cheo; 3 sam; 4 songbien; 5 reo; 6 songbien; 7 trong; 8 chimbay; 9 songbien
 vai vinh = Anh đặc công Vịnh | tre ao:#3a4a5a quan:#26222a toc:ngan
 vai khoi = Thuyền trưởng Khơi | ao:#e8ecf0 quan:#2c4a78 toc:ngan rau

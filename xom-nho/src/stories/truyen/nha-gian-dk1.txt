@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Nhà giàn DK1 | https://vi.wikipedia.org/wiki/
 nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 3: Biển, đảo Việt Nam | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-3-bien-dao-viet-nam.jsp
 luu: Chú Đảo, anh Lộc và bé Na là nhân vật kể chuyện. Các nhà giàn DK1, ngày 5 tháng 7 năm 1989 và những cơn bão năm 1990, 1998 là có thật.
 nhac: nDvelhbtvD
-hat: FB8BPc2JFG8 | Tổ quốc gọi tên mình | Vũ Thắng Lợi
 tieng: 0 but; 1 bua; 2 songbien; 3 sao60; 4 sam; 5 songbien; 6 songbien; 7 bua; 8 chimhot; 9 reo
 vai dao = Chú Đảo | ao:#e8ecf0 quan:#2c4a78 toc:ngan rau
 vai loc = Anh Lộc lính trẻ | tre ao:#5a8ab8 quan:#2c4a78

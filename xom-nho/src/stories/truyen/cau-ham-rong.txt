@@ -4,7 +4,6 @@ nguon: Wikipedia tiếng Việt: Ngô Thị Tuyển | https://vi.wikipedia.org/w
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
 luu: Bé Mã và ông Từ lái đò là nhân vật kể chuyện. Cầu Hàm Rồng và chuyện cô Ngô Thị Tuyển vác hai hòm đạn nặng 98 kg là có thật; lời nói được viết lại cho bé dễ hiểu.
 nhac: dtlhhvkhnt
-hat: NlxViJcQENk | Chào sông Mã anh hùng | Trọng Tấn
 tieng: 0 cheo; 1 xe; 2 trong; 3 no; 4 buoc; 5 oa; 6 reo; 7 bua; 8 bua; 9 xe
 vai tuyen = Cô Ngô Thị Tuyển | nu tre ao:#5a6a4a quan:#26222a mu:beo
 vai ma = Bé Mã | be ao:#e0b03a quan:#33475c

@@ -4,7 +4,6 @@ nguon: Wikipedia tiếng Việt: Phong trào Đồng khởi | https://vi.wikiped
 nguon: Wikipedia tiếng Việt: Nguyễn Thị Định | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Th%E1%BB%8B_%C4%90%E1%BB%8Bnh
 luu: Chị Lài và bé Nụ là nhân vật kể chuyện. Bà Nguyễn Thị Định (cô Ba Định), ba xã Định Thủy, Phước Hiệp, Bình Khánh và đội quân tóc dài là có thật; lời nói được viết lại cho bé dễ hiểu.
 nhac: blxhkCVkVt
-hat: MOoxI9EVYzo | Dáng đứng Bến Tre | NSND Thu Hiền
 tieng: 0 cheo; 1 cho; 2 cheo; 3 cat; 4 mo; 5 trong; 6 votay; 7 cheo; 8 trong; 9 songbien
 vai dinh = Cô Ba Định | nu ao:#26222a quan:#26222a khan:#3a3a40 mu:van
 vai lai = Chị Lài | nu tre ao:#5a3a6a quan:#26222a

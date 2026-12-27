@@ -66,6 +66,14 @@ DONG_DAO={
 'cau-tre':'ví dầu cầu ván đóng đinh/cầu tre lắc lẻo gập ghình khó đi/khó đi mẹ dắt con đi/con đi trường học mẹ đi trường đời',
 'chia-banh':'thịt mỡ dưa hành câu đối đỏ/cây nêu tràng pháo bánh chưng xanh/bánh chưng chia tám phần đều đặn/mời ông mời bà mời cả nhà',
 'ga-gay':'gió đưa cành trúc la đà/tiếng chuông trấn vũ canh gà thọ xương/mịt mù khói tỏa ngàn sương/nhịp chày yên thái mặt gương tây hồ',
+# Đồ chơi ngày Tết: ca dao, vè trái cây, thơ Tú Xương và Truyện Kiều; vài câu tự viết cho cây nêu, đầu lân
+'bao-li-xi':'mùng một tết cha/mùng hai tết mẹ/mùng ba tết thầy/con cháu về đây/chúc ông chúc bà/sống lâu trăm tuổi/bao lì xì đỏ/cả nhà vui thay',
+'canh-dao':'trước sau nào thấy bóng người/hoa đào năm ngoái còn cười gió đông/cỏ non xanh tận chân trời/cành lê trắng điểm một vài bông hoa',
+'day-phao':'xuân từ trong ấy mới ban ra/xuân chẳng riêng ai khắp mọi nhà/đì đẹt ngoài sân tràng pháo chuột/om thòm trên vách bức tranh gà',
+'mam-ngu-qua':'nghe vẻ nghe ve/nghe vè trái cây/dây ở trên mây/là trái đậu rồng/có vợ có chồng/là trái đu đủ/chặt ra nhiều mủ/là trái mít ướt',
+'neu-nho':'cu kêu ba tiếng cu kêu/cho mau tới tết dựng nêu ăn chè/cây nêu ngả ngọn trước hè/leng keng khánh sứ gió về đầu xuân',
+'dau-lan':'tùng dinh dinh cắc tùng dinh dinh/đầu lân gật gù mắt tròn lúng liếng/ông địa cười tươi cầm quạt phe phẩy/trẻ con cả xóm rộn ràng theo sau',
+'banh-chung':'ai ơi bưng bát cơm đầy/dẻo thơm một hạt đắng cay muôn phần/cày đồng đang buổi ban trưa/mồ hôi thánh thót như mưa ruộng cày',
 }
 THANG={'C':'C D E G A','G':'G A B D E','F':'F G A C D','D':'D E Fs A B','Am':'A C D E G','Dm':'D F G A C','Em':'E G A B D'}
 def thanh(tu):
@@ -274,6 +282,15 @@ TAT={
 'dieu-giay':bai_('dieu-giay',D['co-la'],'nghe',80,'sao+kalimba*.6','ocarina+kalimba*.5',lufs=-20.5,vang_=.3),
 'den-lon':bai_('den-lon',L('den-lon','C'),'ru',84,'kalimba+ocarina*.5','sao+kalimba*.5',lufs=-20.5,vang_=.3,vong=3),
 'den-ong-sao':ruoc_den,
+# Đồ chơi ngày Tết
+'bao-li-xi':bai_('bao-li-xi',L('bao-li-xi','G'),'dongdao',104,'tranh+saothang*.5','trung+tranh*.6',vong=3,lufs=-20),
+'canh-dao':bai_('canh-dao',L('canh-dao','Dm'),'que',76,'sao','nhinhe*1.2+sao*.4',lufs=-20.5,vang_=.3),
+'day-phao':bai_('day-phao',L('day-phao','F'),'hoi',118,'viongat^+saothang*.6','trumrung+trung*.6',vong=4,lufs=-18.5),
+'mam-ngu-qua':bai_('mam-ngu-qua',L('mam-ngu-qua','Am'),'nghich',102,'kalimba+ocarina*.6','trung+kalimba*.5',vong=3,lufs=-20),
+'neu-nho':bai_('neu-nho',L('neu-nho','D'),'hoi',96,'nhi*1.2+tranh*.6','sao+tranh*.5',lufs=-19.5,vang_=.26),
+'qua-con':bai_('qua-con',D['xoe-hoa'],'nui',98,'trung^+ocarina*.5','saothang+trung^*.6',vong=3,cao=2,lufs=-19),
+'dau-lan':bai_('dau-lan',L('dau-lan','C'),'mua',116,'trumrung+saothang*.7','saothang+chuongtay*.6+trumrung*.4',vong=3,lufs=-18),
+'banh-chung':bai_('banh-chung',L('banh-chung','F'),'ru',80,'tranh+ocarina*.6','sao+kalimba*.4',lufs=-20.5,vang_=.3),
 # Học toán
 'keo-gau':bai_('keo-gau',L('keo-gau','D'),'nuoc',92,'trungmem+saothang*.55','sao+trungmem*.6',lufs=-20.5),
 'dem-dan':bai_('dem-dan',L('dem-dan','G'),'dongdao',96,'trung+ocarina*.5','saothang*.8+trung*.6',vong=2,lufs=-20.5),

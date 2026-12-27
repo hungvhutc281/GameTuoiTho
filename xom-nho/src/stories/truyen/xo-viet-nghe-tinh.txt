@@ -4,7 +4,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 18: Truyền thống 
 nguon: Wikipedia tiếng Việt: Xô viết Nghệ Tĩnh | https://vi.wikipedia.org/wiki/X%C3%B4_Vi%E1%BA%BFt_Ngh%E1%BB%87_T%C4%A9nh
 luu: Bác Cả, bé Na và thầy giáo là nhân vật kể chuyện. Cuộc biểu tình ở Hưng Nguyên, chính quyền Xô viết và lớp học chữ Quốc ngữ là có thật.
 nhac: kCnCbVdbCV
-hat: MK5Pk6yvzug | Cùng nhau đi hồng binh | Âm nhạc cổ điển Việt Nam
 tieng: 0 trau; 1 co; 2 trong; 3 trong reo; 4 no; 5 trong; 6 votay; 7 dap; 8 mo; 9 trong
 vai ca = Bác Cả | ao:#6b4f35 quan:#33291f mu:non
 vai na = Bé Na | be nu ao:#e8a530 quan:#3a2f2a toc:bim

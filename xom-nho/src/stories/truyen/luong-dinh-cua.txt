@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 16: Việt Nam kháng
 nguon: Wikipedia tiếng Việt: Lương Định Của | https://vi.wikipedia.org/wiki/L%C6%B0%C6%A1ng_%C4%90%E1%BB%8Bnh_C%E1%BB%A7a
 luu: Bé Thóc và cô Mận là nhân vật kể chuyện. Nhà nông học Lương Định Của, các giống lúa và cách cấy thẳng hàng là có thật; lời nói được viết lại cho bé dễ hiểu.
 nhac: ddtdnddvtd
-hat: YchlPyUJhPY | Hạt gạo làng ta | Voi TV
 tieng: 0 trau; 1 but; 2 xe; 3 nuoc; 4 ech; 5 cheo; 6 cuoi; 7 dap; 8 votay; 9 chimhot
 vai cua = Bác Lương Định Của | ao:#d8d2c0 quan:#4a4a42 toc:ngan
 vai vo = Cô vợ người Nhật | nu ao:#b8c8d8 quan:#33475c

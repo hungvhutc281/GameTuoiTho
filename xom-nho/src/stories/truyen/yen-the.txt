@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 18: Phong trào chố
 nguon: Wikipedia tiếng Việt: Khởi nghĩa Yên Thế | https://vi.wikipedia.org/wiki/Kh%E1%BB%9Fi_ngh%C4%A9a_Y%C3%AAn_Th%E1%BA%BF
 luu: Bé Mây và bác Ba Cày là nhân vật kể chuyện. Khởi nghĩa Yên Thế, hai lần giảng hòa, đồn Phồn Xương và bà Ba Cẩn là có thật.
 nhac: nCCnCCnCbC
-hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
 tieng: 0 trau; 1 no; 2 trong; 3 no quanreo; 5 ga; 6 nguaphi; 7 no; 8 sam; 9 trong
 vai tham = Đề Thám | ao:#4a3a2f quan:#2b2522 mu:khan rau
 vai can = Bà Ba Cẩn | nu ao:#7a2f3a quan:#26222a mu:khan cam:guom

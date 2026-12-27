@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng thán
 nguon: Wikipedia tiếng Việt: Bảo Đại | https://vi.wikipedia.org/wiki/B%E1%BA%A3o_%C4%90%E1%BA%A1i
 luu: Bé Hương và bà nội là nhân vật kể chuyện. Câu nói "Trẫm muốn được làm dân một nước tự do" và lễ trao ấn kiếm là có thật.
 nhac: klknVVVVbV
-hat: BVj-C6HIM_8 | Huế thương | Vân Khánh
 tieng: 0 trong; 1 votay; 2 buoc; 3 but; 4 reo; 5 trong; 6 votay; 7 trong; 8 buoc; 9 chimhot
 vai vua = Vua Bảo Đại | dai ao:#e8b93a vien:#c23a24 mu:khan mau:#e8b93a
 vai lieu = Ông Trần Huy Liệu | ao:#e9e2d6 quan:#4a4a52 toc:ngan

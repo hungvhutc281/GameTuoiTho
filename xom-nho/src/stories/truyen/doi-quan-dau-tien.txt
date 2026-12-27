@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng thán
 nguon: Wikipedia tiếng Việt: Đội Việt Nam Tuyên truyền Giải phóng quân | https://vi.wikipedia.org/wiki/Vi%E1%BB%87t_Nam_Tuy%C3%AAn_truy%E1%BB%81n_Gi%E1%BA%A3i_ph%C3%B3ng_qu%C3%A2n
 luu: Bé Pảo là nhân vật kể chuyện. Buổi lễ ngày 22 tháng 12 năm 1944, bữa cơm nhạt và hai trận Phai Khắt, Nà Ngần là có thật.
 nhac: hVVVnCCVVV
-hat: 2psm8wY3EbQ | Tiến bước dưới quân kỳ | Đoàn Ca múa Quân đội
 tieng: 0 nuoc; 1 but; 2 votay; 3 trong; 4 lua; 5 buoc; 6 reo; 7 no; 8 buoc; 9 trong
 vai van = Anh Văn | tre ao:#5a6a7a quan:#33302f mu:rom mau:#5a5a62
 vai sam = Đội trưởng Hoàng Sâm | ao:#2f3a5a quan:#26222a mu:khan

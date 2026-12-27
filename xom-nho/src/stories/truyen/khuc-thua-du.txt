@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 8: Đấu tranh giàn
 nguon: Wikipedia tiếng Việt: Khúc Thừa Dụ | https://vi.wikipedia.org/wiki/Kh%C3%BAc_Th%E1%BB%ABa_D%E1%BB%A5
 luu: Bà bán nước và bé Na là nhân vật kể chuyện. Các việc làm của Khúc Thừa Dụ và Khúc Hạo được chép trong sử.
 nhac: dlnnBBkdtB
-hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
 tieng: 1 dap; 3 trong; 4 trong quanreo; 5 cong reo; 7 trau; 9 trong reo
 vai du = Khúc Thừa Dụ | dai ao:#3a4f7a vien:#e8c98a mu:khan rau
 vai hao = Khúc Hạo | tre dai ao:#5f7a4a vien:#e8d9b0 mu:khan

@@ -4,7 +4,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng
 nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 16: Chiến dịch Hồ Chí Minh năm 1975 | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-16-chien-dich-ho-chi-minh-nam-1975.jsp
 luu: Bé Y Thim, ama Kông và anh Dũng lái xe tăng là nhân vật kể chuyện. Kế nghi binh, những thân cây cưa sẵn và ngày 10 tháng 3 năm 1975 ở Buôn Ma Thuột là có thật.
 nhac: dnxvlhhkkt
-hat: 7NRvp3ahu3Y | Tháng Ba Tây Nguyên | Rơ Chăm Pheng
 tieng: 0 voi; 1 but; 2 reo; 3 cat; 4 dap; 5 xe; 6 no; 7 reo; 8 xe; 9 cong
 vai thim = Bé Y Thim | be ao:#7a2f2a quan:#2b2530 khan:#b03a3a mu:khan
 vai ama = Ama Kông | gia dat raubac ao:#26222a quan:#2b2530 khan:#7a2f2a mu:khan

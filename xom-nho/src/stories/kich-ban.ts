@@ -3,7 +3,6 @@
 //   loai: Truyền thuyết            phần đầu: loai, nguon, luu, rồi các dòng vai
 //   nhac: dVVlnVVVkV               mười chữ cho mười trang, xem bảng BAN ở nhac.ts
 //   tieng: 0 trong reo; 7 dut      tiếng động lúc mở trang, trang đếm từ 0
-//   hat: mã YouTube | tên bài | người hát
 //   vai giong = Gióng | be ao:#e8a530
 //   == lang sang gan               mở trang mới: tên cảnh, giờ, thời tiết, góc máy ("sa 1" là sa bàn, đoạn 1)
 //   @ giong -0.6 0 vui gio; me 0.6 0 lo     diễn viên: x z, nét mặt, dáng
@@ -21,7 +20,7 @@ export interface Dam { kieu: string; n: number; x: number; z: number; rong: numb
 export interface Loi { id: string; net?: Net; loi: string }
 export type Hoi = [hoi: string, dung: string, sai: [string, string, string], viSao: string];
 export interface Trang { canh: string; sa: number; the: string[]; ai: Dien[]; do: DoVat[]; dam: Dam[]; ke: string; noi: Loi[]; hoi: Hoi[] }
-export interface Chuyen { loai: string; luu?: string; nhac?: string; tieng?: Record<number, string>; hat?: [ma: string, ten: string, ai: string]; nguon: [string, string][]; vai: Record<string, Vai>; trang: Trang[] }
+export interface Chuyen { loai: string; luu?: string; nhac?: string; tieng?: Record<number, string>; nguon: [string, string][]; vai: Record<string, Vai>; trang: Trang[] }
 
 const NET: string[] = ['vui', 'cuoi', 'binh', 'buon', 'lo', 'gian', 'ngac', 'quyet', 'ngu', 'khoc'];
 const CO = new Set(['be', 'tre', 'gia', 'nu', 'dai', 'giap', 'kho', 'yem', 'dat', 'bac']);
@@ -43,7 +42,6 @@ export function docChuyen(raw: string): Chuyen {
     if (!t) {
       const i = l.indexOf(':');
       if (l.startsWith('vai ')) { const j = l.indexOf('='); o.vai[l.slice(4, j).trim()] = docVai(l.slice(j + 1)); } else if (l.startsWith('loai:')) o.loai = l.slice(i + 1).trim(); else if (l.startsWith('luu:')) o.luu = l.slice(i + 1).trim(); else if (l.startsWith('nhac:')) o.nhac = l.slice(i + 1).trim(); else if (l.startsWith('tieng:')) o.tieng = Object.fromEntries(chia(l.slice(i + 1)).map(([so, ...ten]) => [Number(so), ten.join(' ')]));
-      else if (l.startsWith('hat:')) o.hat = l.slice(i + 1).split('|').map((x) => x.trim()) as [string, string, string];
        else if (l.startsWith('nguon:')) { const [ten, url] = l.slice(i + 1).split('|').map((x) => x.trim()); o.nguon.push([ten, url]); } else throw new Error(`Dòng đầu lạ: ${l}`);
       continue;
     }

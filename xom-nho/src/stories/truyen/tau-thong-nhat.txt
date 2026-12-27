@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Đường sắt Bắc Nam | https://vi.wikipedi
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
 luu: Bác lái tàu Hỏa, cô Hiền thợ cầu và bé Ray là nhân vật kể chuyện. Việc nối lại đường sắt và chuyến tàu Thống Nhất đầu tiên ngày 31 tháng 12 năm 1976 là có thật.
 nhac: dbhvhkVvkt
-hat: gVMUcgqs9RY | Tàu anh qua núi | NSND Thanh Hoa
 tieng: 0 xe; 1 no; 2 bua; 3 bua; 4 dap; 5 coi; 6 xe; 7 cuoi; 8 coi; 9 xe
 vai hoa = Bác lái tàu Hỏa | gia ao:#33475c quan:#26334a mu:coi mau:#26334a rau
 vai hien = Cô Hiền thợ cầu | nu tre ao:#5a7a9a quan:#26222a mu:coi mau:#c8a83a

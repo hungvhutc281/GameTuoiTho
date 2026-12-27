@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 6: Hoạt động c�
 nguon: Wikipedia tiếng Việt: Hội nghị thành lập Đảng Cộng sản Việt Nam | https://vi.wikipedia.org/wiki/H%E1%BB%99i_ngh%E1%BB%8B_th%C3%A0nh_l%E1%BA%ADp_%C4%90%E1%BA%A3ng_C%E1%BB%99ng_s%E1%BA%A3n_Vi%E1%BB%87t_Nam
 luu: Cậu bé A Phúc là nhân vật kể chuyện. Hội nghị hợp nhất đầu năm 1930 ở Hương Cảng là có thật; chuyện các đại biểu giả làm người đi xem bóng đá được kể lại trong nhiều hồi ký.
 nhac: nVoxVVVnVV
-hat: NF51peWEE9M | Đảng đã cho ta một mùa xuân | Dương Đức, Lan Quỳnh
 tieng: 0 co; 1 buoc; 2 songbien; 3 votay; 4 but; 5 votay; 6 cho; 7 cheo; 8 trong; 9 trong
 vai quoc = Nguyễn Ái Quốc | ao:#3a4a5a quan:#33302f toc:ngan
 vai bac = Đại biểu miền Bắc | tre ao:#5a7a8a quan:#33302f toc:ngan

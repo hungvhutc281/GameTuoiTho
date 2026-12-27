@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ n
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
 luu: Bà Nội ở Nam Định, ông Ngoại ở Sài Gòn và bé Hòa là nhân vật kể chuyện. Ngày bầu cử 25 tháng 4 năm 1976 và những quyết định của Quốc hội là có thật.
 nhac: tdvtnkVnVt
-hat: T2G4LTzgC2A | Như có Bác trong ngày đại thắng | Thanh Hoa
 tieng: 0 xe; 1 but; 2 trong; 3 but; 4 xe; 5 votay; 6 trong; 7 votay; 8 reo; 9 cuoi
 vai hoa = Bé Hòa | be nu ao:#e8b0c0 quan:#33475c toc:bim
 vai noi = Bà nội | nu gia ao:#4a3a2a quan:#26222a mu:van

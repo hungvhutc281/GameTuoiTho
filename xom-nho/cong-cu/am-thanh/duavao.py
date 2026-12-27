@@ -43,7 +43,7 @@ open(os.path.join(AM,'NGUON.txt'),'w',encoding='utf-8',newline='\n').write(f"""�
 
 Nhạc nền ({len(dai('nhac'))+len(glob.glob(os.path.join(AM,'su','*.mp3')))} bản) do Xóm Nhỏ tự soạn và tự phối, chơi bằng mẫu nhạc cụ thật.
 Mỗi trò chơi, mỗi món đồ chơi, mỗi bài toán một bài riêng. Một số bài dựa trên dân ca, là vốn chung của mọi người: Trống cơm, Lý ngựa ô, Lý kéo chài,
-Inh lả ơi, Cò lả, Đi cấy, Qua cầu gió bay, Xòe hoa, Lý cây bông, Lý lu là, Bắc kim thang, và các câu đồng dao đọc theo dấu giọng.
+Inh lả ơi, Cò lả, Đi cấy, Qua cầu gió bay, Xòe hoa, Lý cây bông, Lý lu là, Bắc kim thang, và các câu đồng dao, ca dao, thơ cổ đọc theo dấu giọng.
 Bài của đèn ông sao là bài rước đèn tự soạn, không phải bài hát thiếu nhi đang còn bản quyền.
 Tiếng động và tiếng nền được cắt, ghép, chỉnh từ các bản thu dưới đây. Tất cả đều thuộc phạm vi công cộng (CC0 1.0).
 

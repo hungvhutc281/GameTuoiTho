@@ -4,7 +4,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 7, Bài 16: Khởi nghĩa Lam
 nguon: Wikipedia tiếng Việt: Nguyễn Trãi | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Tr%C3%A3i
 luu: Lời dặn của cha ở biên ải là câu chuyện lưu truyền từ xưa. Lời thư gửi giặc trong truyện được viết lại cho dễ hiểu.
 nhac: dbnSnSnkbV
-hat: 1EMjke7-0kM | Truyền thuyết Hồ Gươm | Đăng Dương
 tieng: 1 nguaphi; 3 nuoc; 5 trong; 6 cong; 7 trong reo; 8 dap; 9 votay
 vai trai = Nguyễn Trãi | dai ao:#4a6a8a vien:#e8d9b0 mu:khan
 vai cha = Cụ Nguyễn Phi Khanh | gia ao:#8a8272 quan:#4a4038 raubac

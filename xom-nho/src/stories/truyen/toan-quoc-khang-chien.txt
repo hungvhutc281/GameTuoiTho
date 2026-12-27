@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 14: Việt Nam kháng
 nguon: Wikipedia tiếng Việt: Trận Hà Nội 1946 | https://vi.wikipedia.org/wiki/Tr%E1%BA%ADn_H%C3%A0_N%E1%BB%99i_1946
 luu: Bé Bi, anh Quyết và chị bán xôi là nhân vật kể chuyện. Lời kêu gọi Toàn quốc kháng chiến, bom ba càng và cuộc rút quân qua gầm cầu Long Biên là có thật.
 nhac: onVCCdCnVV
-hat: OlHV2Yu6sl4 | Cảm tử quân | Mendy Nguyễn
 tieng: 0 xe; 1 but; 2 no; 3 bua; 4 no; 5 votay; 6 no; 7 buoc; 8 reo; 9 trong
 vai quyet = Anh Quyết | tre ao:#6a5a3a quan:#33302f mu:beo
 vai bi = Bé Bi | be ao:#7a5a3a quan:#33302f mu:beo

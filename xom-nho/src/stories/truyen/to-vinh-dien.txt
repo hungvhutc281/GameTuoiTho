@@ -5,7 +5,6 @@ nguon: Wikipedia tiếng Việt: Tô Vĩnh Diện | https://vi.wikipedia.org/wik
 nguon: Wikipedia tiếng Việt: Phan Đình Giót | https://vi.wikipedia.org/wiki/Phan_%C4%90%C3%ACnh_Gi%C3%B3t
 luu: Lời thoại được viết lại cho dễ hiểu; bé Pháo là nhân vật kể chuyện. Việc anh Tô Vĩnh Diện chèn pháo và anh Phan Đình Giót lấp lỗ châu mai là có thật.
 nhac: nCnbbCCbVV
-hat: Ip5akPL_e0o | Hò kéo pháo | Văn công Quân đội
 tieng: 0 buoc; 1 bua; 2 lua; 3 sam; 4 buoc; 5 no; 6 no; 7 no; 8 reo; 9 votay
 vai dien = Tô Vĩnh Diện | tre ao:#6b7d56 quan:#56663f mu:beo
 vai giot = Phan Đình Giót | ao:#75894c quan:#5f7348 mu:beo

@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng thán
 nguon: Wikipedia tiếng Việt: Hang Pác Bó | https://vi.wikipedia.org/wiki/Khu_di_t%C3%ADch_P%C3%A1c_B%C3%B3
 luu: Bé Slao là nhân vật kể chuyện. Hang Cốc Bó, suối Lê-nin, chiếc vòng bạc và bài thơ "Tức cảnh Pác Bó" là có thật.
 nhac: vVdhobnVVV
-hat: PMN4F-Iam-A | Tiếng hát giữa rừng Pác Bó | NSƯT Phương Nga
 tieng: 0 buoc; 1 vut; 2 nuoc; 3 but; 4 nuoc; 5 votay; 6 reo; 7 lua; 8 trong; 9 chimhot
 vai ke = Ông Ké | ao:#2f3a5a quan:#26222a mu:khan rau
 vai slao = Bé Slao | be nu ao:#33475c quan:#26222a toc:bim

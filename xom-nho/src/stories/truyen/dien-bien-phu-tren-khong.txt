@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Chiến dịch Linebacker II | https://vi.wikip
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
 luu: Bé Sao, bà nội và anh Tuấn tên lửa là nhân vật kể chuyện. Mười hai ngày đêm cuối năm 1972 và chiếc B-52 rơi xuống hồ Hữu Tiệp là có thật; lời nói được viết lại cho bé.
 nhac: olhkbhkhkt
-hat: dTOqE1fa33A | Vạch nhiễu tìm thù | Đài Hà Nội
 tieng: 0 xe; 1 trong; 2 no; 3 reo; 4 chuong72; 5 troi; 6 no; 7 reo; 8 trong; 9 chimhot
 vai sao = Bé Sao | be nu ao:#d85a7a quan:#33475c toc:bim
 vai noi = Bà nội | nu gia ao:#4a3a2a quan:#26222a mu:van

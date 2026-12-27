@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 26: Địa đạo C�
 nguon: Wikipedia tiếng Việt: Địa đạo Củ Chi | https://vi.wikipedia.org/wiki/%C4%90%E1%BB%8Ba_%C4%91%E1%BA%A1o_C%E1%BB%A7_Chi
 luu: Bé Hột, bác Tám và chị Út là nhân vật kể chuyện. Địa đạo Củ Chi, bếp Hoàng Cầm và cách giấu gạo trong búi tóc là có thật, kể theo sách Lịch sử và Địa lí 4.
 nhac: dxlvlhdkbt
-hat: VKnh4n9269c | Tiếng hát người nữ du kích Củ Chi | Trung Hậu
 tieng: 0 chimhot; 1 dap; 2 buoc; 3 lua; 4 go2; 5 no; 6 cuoi; 7 trong; 8 songbien; 9 cuoi
 vai tam = Bác Tám | ao:#26222a quan:#26222a khan:#e8e4d8 mu:khan rau
 vai ut = Chị Út | nu tre ao:#3a3a40 quan:#26222a khan:#e8e4d8

@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 13: Văn Miếu – Q
 nguon: Wikipedia tiếng Việt: Văn Miếu – Quốc Tử Giám | https://vi.wikipedia.org/wiki/V%C4%83n_Mi%E1%BA%BFu_%E2%80%93_Qu%E1%BB%91c_T%E1%BB%AD_Gi%C3%A1m
 luu: Cậu học trò Khoai, bà bán chè và bé Vân là nhân vật kể chuyện. Các mốc năm và 82 bia tiến sĩ là có thật.
 nhac: QdnooedkoV
-hat: d8IabSUJQ_M | Người Hà Nội | Đài Hà Nội
 tieng: 1 bua; 3 trong; 5 reo; 6 trong reo; 7 bua; 9 cuoi
 vai vua = Vua Lý Nhân Tông | tre dai ao:#e8b84a vien:#a8432e mu:vua
 vai khoai = Cậu Khoai | tre ao:#6a7a8a quan:#4a4038 mu:khan

@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Đại dịch COVID-19 tại Việt Nam | https
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 20: Việt Nam từ năm 1976 đến nay | https://vietjack.com/lich-su-9-kn/bai-20-chau-a-tu-nam-1991-den-nay.jsp
 luu: Bé Na, mẹ Na là y tá, chú Gạo và bà Sáu là nhân vật kể chuyện. Các mốc thời gian, việc giãn cách và những cây "ATM gạo" là có thật.
 nhac: vlbvorbnkt
-hat: BtulL3oArQw | Ghen Cô Vy | Min, Erik, Khắc Hưng
 tieng: 0 trong; 1 but; 2 xe; 3 but; 4 cuoi; 5 songbien; 6 xe; 7 chuong72; 8 votay; 9 trong
 vai na = Bé Na | be nu ao:#e8b0c0 quan:#33475c toc:bim
 vai me = Mẹ Na y tá | nu tre ao:#e8f0f4 quan:#a8c8d8

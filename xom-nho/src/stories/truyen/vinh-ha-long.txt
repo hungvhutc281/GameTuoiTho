@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Vịnh Hạ Long | https://vi.wikipedia.org/wik
 nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 3: Biển, đảo Việt Nam | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-3-bien-dao-viet-nam.jsp
 luu: Bé Ngọc, ông Vạn chài và cô Liên là nhân vật kể chuyện. Sự tích rồng mẹ là truyện dân gian; năm UNESCO công nhận và số đảo là có thật.
 nhac: rDeDotvtDD
-hat: wKNKnfFC8Y0 | Hạ Long biển nhớ | Anh Thơ
 tieng: 0 songbien; 1 songbien; 2 cheo; 3 songbien; 4 but; 5 votay; 6 nuoc; 7 songbien; 8 cheo; 9 songbien
 vai ngoc = Bé Ngọc | be nu ao:#5ac0d8 quan:#33475c toc:bim
 vai van = Ông Vạn chài | gia raubac ao:#6a4a3a quan:#26222a mu:non

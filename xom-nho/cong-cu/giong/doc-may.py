@@ -23,7 +23,7 @@ def so(n):
     if n < 1000000: t, d = divmod(n, 1000); return so(t) + ' nghìn' + ('' if d == 0 else (' không trăm' + (' linh ' if d < 10 else ' ') if d < 100 else ' ') + so(d))
     return str(n)
 def thanh_loi(s):
-    s = s.replace('ASEAN', 'A xê an').replace('A4', 'a bốn'); s = re.sub(r'\b[A-ZĐÙÀOẰÁ]{3,}\b', lambda m: m[0].capitalize(), s)
+    s = s.replace('ASEAN', 'A xê an').replace('A4', 'a bốn').replace('B-52', 'bê 52'); s = re.sub(r'\b([A-E])(\d)\b', lambda m: dict(zip('ABCDE', ['a', 'bê', 'xê', 'dê', 'e']))[m[1]] + ' ' + m[2], s); s = re.sub(r'\b[A-ZĐÙÀOẰÁ]{3,}\b', lambda m: m[0].capitalize(), s)
     return re.sub(r'\d+', lambda m: so(int(m[0])), s)
 def chu(s): return re.sub(r'[^\w\s]', ' ', unicodedata.normalize('NFC', s).lower()).replace('tivi', 'ti vi').split()
 def lech(a, b):

@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 21: Lễ hội Cồng
 nguon: Wikipedia tiếng Việt: Không gian văn hóa Cồng Chiêng Tây Nguyên | https://vi.wikipedia.org/wiki/Kh%C3%B4ng_gian_v%C4%83n_h%C3%B3a_C%E1%BB%93ng_chi%C3%AAng_T%C3%A2y_Nguy%C3%AAn
 luu: Bé Y Bang, bé H'Rin và nghệ nhân Ama Loan là nhân vật kể chuyện. Tục đánh cồng chiêng và ngày UNESCO vinh danh là có thật.
 nhac: eoxbnokott
-hat: yh1allVyiBo | Bóng cây Kơ-nia | NSND Tuyết Mai, NSƯT Phạm Khánh Ngọc
 tieng: 0 cong; 1 cong; 2 go2; 3 cong; 4 cat; 5 cong; 6 votay; 7 cong; 8 cong; 9 cong
 vai bang = Bé Y Bang | be ao:#7a2f2a quan:#2b2530 khan:#b03a3a mu:khan
 vai rin = Bé H'Rin | be nu ao:#26222a quan:#7a2f2a toc:bim

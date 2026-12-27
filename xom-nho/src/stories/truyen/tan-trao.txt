@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 8: Cách mạng thán
 nguon: Wikipedia tiếng Việt: Tân Trào | https://vi.wikipedia.org/wiki/T%C3%A2n_Tr%C3%A0o
 luu: Bé Lả là nhân vật kể chuyện. Lán Nà Nưa, đình Tân Trào, cây đa và câu nói "dù phải đốt cháy cả dãy Trường Sơn" là có thật.
 nhac: hbVVVCVVVV
-hat: _6sGIHaRf8c | Diệt phát xít | Âm nhạc cổ điển Việt Nam
 tieng: 0 chimhot; 1 sam; 2 ga; 3 buoc; 4 trong; 5 reo; 6 votay; 7 trong; 8 trong reo; 9 chimhot
 vai bac = Bác Hồ | ao:#8a7a5a quan:#6a5a44 toc:ngan rau
 vai van = Anh Văn | tre ao:#6b7d56 quan:#56663f toc:ngan

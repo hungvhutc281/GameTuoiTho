@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 17: Cuộc kháng chi
 nguon: Wikipedia tiếng Việt: Nguyễn Trung Trực | https://vi.wikipedia.org/wiki/Nguy%E1%BB%85n_Trung_Tr%E1%BB%B1c
 luu: Bé Tí và chú Sáu là nhân vật kể chuyện. Trận Nhật Tảo, trận Kiên Giang và câu nói trước lúc hi sinh được ghi lại trong sử.
 nhac: dlCnCCCbCt
-hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
 tieng: 0 nuoc; 1 no; 3 trong; 4 cheo; 5 lua quanreo; 6 reo; 7 trong quanreo; 9 trong
 vai truc = Nguyễn Trung Trực | ao:#3a3532 quan:#2b2522 khan:#a8432e mu:khan
 vai sau = Chú Sáu | tre ao:#5a4a3a quan:#33291f mu:non

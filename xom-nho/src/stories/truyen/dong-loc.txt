@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Ngã ba Đồng Lộc | https://vi.wikipedia.or
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
 luu: Bé Sim và anh lái xe là nhân vật kể chuyện. Mười cô gái thanh niên xung phong, tiểu đội trưởng Võ Thị Tần và ngày 24 tháng 7 năm 1968 là có thật; lời nói được viết lại, dịu nhẹ cho bé.
 nhac: dhvhtbbntb
-hat: KoVFnjg41Qk | Cúc ơi | VTC14
 tieng: 0 xe; 1 bua; 2 cuoi; 3 xe; 4 cat; 5 troi; 6 chuong72; 7 songbien; 8 xe; 9 chuong72
 vai tan = Chị Võ Thị Tần | nu tre ao:#5a6a4a quan:#26222a mu:beo
 vai cuc = Chị Hồ Thị Cúc | nu tre ao:#e8e4d8 quan:#26222a

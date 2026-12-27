@@ -4,7 +4,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 18: Truyền thống 
 nguon: Wikipedia tiếng Việt: Cầu Hiền Lương | https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Hi%E1%BB%81n_L%C6%B0%C6%A1ng
 luu: Bé Hiền và chú Lương là nhân vật kể chuyện. Cây cầu sơn hai màu, cuộc "chọi loa", "chọi cờ" và mẹ Diệm vá cờ là có thật.
 nhac: eobVVnkbVV
-hat: uzy9WdZ8Y4E | Câu hò bên bờ Hiền Lương | Anh Thơ
 tieng: 0 song; 1 buoc; 2 but; 3 go2; 4 votay; 5 but; 6 no; 7 sam; 8 reo; 9 chimhot
 vai hien = Bé Hiền | be nu ao:#5aa5d6 quan:#33475c toc:bim
 vai luong = Chú Lương công an | ao:#b9a56a quan:#8a7a4a mu:coi mau:#b9a56a

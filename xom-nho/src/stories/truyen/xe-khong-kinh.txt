@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng
 nguon: Wikipedia tiếng Việt: Đường Trường Sơn | https://vi.wikipedia.org/wiki/%C4%90%C6%B0%E1%BB%9Dng_Tr%C6%B0%E1%BB%9Dng_S%C6%A1n
 luu: Anh Tếu, anh Lành và bé A Páo là nhân vật kể chuyện. Những đoàn xe vỡ hết kính trên đường Trường Sơn, bếp Hoàng Cầm và các đội lái xe là có thật, đã được nhà thơ Phạm Tiến Duật đưa vào thơ.
 nhac: hvhvlvhtkv
-hat: SOMFF1RpRGU | Trường Sơn Đông, Trường Sơn Tây | NSND Thanh Hoa, Tôn Thất Lợi
 tieng: 0 xe; 1 no; 2 xe; 3 cuoi; 4 nuoc; 5 lua; 6 no; 7 xe; 8 reo; 9 xe
 vai teu = Anh lái xe Tếu | tre ao:#6b7d56 quan:#56663f toc:ngan
 vai lanh = Anh Lành phụ lái | tre ao:#7a8a5a quan:#4c5c3a mu:beo

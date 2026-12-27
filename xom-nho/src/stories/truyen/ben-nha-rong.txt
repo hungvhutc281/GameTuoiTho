@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 19: Phong trào yêu 
 nguon: Wikipedia tiếng Việt: Bến Nhà Rồng | https://vi.wikipedia.org/wiki/B%E1%BA%BFn_Nh%C3%A0_R%E1%BB%93ng
 luu: Anh Lê là người bạn được nhắc tới trong sách về Bác. Lời thoại viết theo câu chuyện "Hai bàn tay". Con tàu và ngày 5 tháng 6 năm 1911 là có thật.
 nhac: nodbxxeVVV
-hat: 8-BhZhO_N1I | Thăm bến Nhà Rồng | NSND Thái Bảo
 tieng: 0 chimhot; 1 trong; 2 reo; 3 buoc; 4 nuoc; 5 songbien; 6 lua; 7 songbien; 8 xe; 9 votay
 vai thanh = Anh Thành | tre ao:#f1ece0 quan:#33475c toc:ngan
 vai le = Anh Lê | tre ao:#5aa5d6 quan:#33302f toc:ngan

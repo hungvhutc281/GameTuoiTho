@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 17: Cuộc kháng chi
 nguon: Wikipedia tiếng Việt: Trương Định | https://vi.wikipedia.org/wiki/Tr%C6%B0%C6%A1ng_%C4%90%E1%BB%8Bnh
 luu: Lời nói trong truyện được viết lại cho dễ hiểu. Việc ông không theo lệnh vua, ở lại cùng dân đánh Pháp là có thật, có trong sách Tiếng Việt lớp 5.
 nhac: dlCnlCCCbt
-hat: pgmUCOKu9iY | Dòng máu Lạc Hồng | Đan Trường
 tieng: 0 trau; 1 no; 2 trong; 5 trong reo; 6 cheo; 7 no quanreo; 9 votay
 vai dinh = Trương Định | ao:#4a3a2f quan:#2b2522 mu:khan rau cam:guom
 vai quan = Sứ giả của vua | dai ao:#3a4a7a vien:#e8c98a mu:quan

@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 7, Bài 13: Đại Việt th�
 nguon: Wikipedia tiếng Việt: Chu Văn An | https://vi.wikipedia.org/wiki/Chu_V%C4%83n_An
 luu: Cậu Tôm là nhân vật kể chuyện. Việc dạy học ở Huỳnh Cung, dâng Thất trảm sớ và về ở núi Phượng Hoàng được chép trong sử.
 nhac: donQnlberV
-hat: anf2tZOCAHo | Bụi phấn | Kênh Thiếu Nhi
 tieng: 0 chimhot; 1 trong; 3 trong; 5 dap; 6 nguaphi; 8 chimhot; 9 votay
 vai thay = Thầy Chu Văn An | dai ao:#e9dcc0 vien:#5a6a7a mu:khan rau
 vai tom = Cậu Tôm | be ao:#e8a530 quan:#5a4a3a toc:chom

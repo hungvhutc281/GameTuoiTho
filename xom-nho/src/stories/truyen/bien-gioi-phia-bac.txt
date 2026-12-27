@@ -4,7 +4,6 @@ nguon: Wikipedia tiếng Việt: Lê Đình Chinh | https://vi.wikipedia.org/wik
 nguon: Wikipedia tiếng Việt: Chiến tranh biên giới Việt–Trung 1979 | https://vi.wikipedia.org/wiki/Chi%E1%BA%BFn_tranh_bi%C3%AAn_gi%E1%BB%9Bi_Vi%E1%BB%87t_%E2%80%93_Trung_1979
 luu: Bé Sẩu, thầy Páo và ông Sùng là nhân vật kể chuyện. Anh Lê Đình Chinh, ngày 17 tháng 2 năm 1979 và lệnh tổng động viên là có thật; chuyện chiến tranh được kể nhẹ cho bé.
 nhac: dnlhbhkbvt
-hat: VFh0dqw4y08 | Chiều biên giới | Thúy Lan
 tieng: 0 chimhot; 1 buoc; 2 no; 3 trong; 4 buoc; 5 no; 6 xe; 7 chuong72; 8 cho; 9 trong
 vai sau = Bé Sẩu | be nu ao:#26334a quan:#26222a khan:#c03a3a toc:bim
 vai pao = Thầy Páo | tre ao:#33475c quan:#26334a khan:#26222a mu:khan

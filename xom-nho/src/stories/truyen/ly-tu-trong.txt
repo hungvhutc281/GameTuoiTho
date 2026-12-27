@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 7: Phong trào cách 
 nguon: Wikipedia tiếng Việt: Lý Tự Trọng | https://vi.wikipedia.org/wiki/L%C3%BD_T%E1%BB%B1_Tr%E1%BB%8Dng
 luu: Bé Tám là nhân vật kể chuyện. Câu nói "Con đường của thanh niên chỉ là con đường cách mạng" và biệt danh "Ông Nhỏ" là có thật; các lời thoại khác được viết lại cho dễ hiểu.
 nhac: nbVnkCCbCV
-hat: Gf3ILbXVrEI | Lên đàng | Đài Tiếng nói Việt Nam
 tieng: 0 chimhot; 1 votay; 2 songbien; 3 xe; 4 but; 5 reo; 6 no; 7 buoc; 8 co; 9 votay
 vai trong = Lý Tự Trọng | tre ao:#f1ece0 quan:#33475c toc:ngan
 vai vuong = Thầy Vương | ao:#8a8272 quan:#4a4a42 toc:ngan

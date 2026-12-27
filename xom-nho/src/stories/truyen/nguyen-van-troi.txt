@@ -3,7 +3,6 @@ nguon: Wikipedia tiếng Việt: Nguyễn Văn Trỗi | https://vi.wikipedia.org
 nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975 | https://vietjack.com/lich-su-9-kn/bai-17-viet-nam-khang-chien-chong-my-cuu-nuoc.jsp
 luu: Bé Bi và bác thợ già là nhân vật kể chuyện. Anh Nguyễn Văn Trỗi, chị Quyên, cầu Công Lý và những lời anh nói trước lúc hi sinh là có thật; các lời nói khác được viết lại cho bé dễ hiểu.
 nhac: dtxlnnhbht
-hat: AUGBxbSlYhY | Lời anh vọng mãi ngàn năm | Bel Canto
 tieng: 0 chimhot; 1 go2; 2 but; 3 buoc; 4 cua; 5 dap; 6 trong; 7 chuong72; 8 songbien; 9 trong
 vai troi = Anh Nguyễn Văn Trỗi | tre ao:#e8e4d8 quan:#33475c
 vai quyen = Chị Quyên | nu tre ao:#e8b8c8 quan:#26222a

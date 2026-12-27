@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 19: Phong trào yêu 
 nguon: Wikipedia tiếng Việt: Cầu Long Biên | https://vi.wikipedia.org/wiki/C%E1%BA%A7u_Long_Bi%C3%AAn
 luu: Bé Nụ và ông Phu Cầu là nhân vật kể chuyện. Việc xây cầu, bom đánh trúng cầu nhiều lần và người Hà Nội sửa cầu là có thật.
 nhac: loxlQnVVxo
-hat: d8IabSUJQ_M | Người Hà Nội | Đài Hà Nội
 tieng: 0 song cheo; 1 bua; 2 dap; 3 bua nuoc; 4 reo; 5 buoc; 6 buoc; 7 no; 8 bua; 9 xe
 vai phu = Ông Phu Cầu | gia ao:#6b4f35 quan:#33291f mu:khan raubac
 vai trai = Anh Phu Cầu | tre ao:#7a5a3a quan:#33291f mu:khan

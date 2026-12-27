@@ -3,7 +3,6 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 8, Bài 19: Phong trào yêu 
 nguon: Sách giáo khoa Lịch sử và Địa lí 5, Bài 13: Triều Nguyễn | https://vietjack.com/lich-su-va-dia-li-5-kn/bai-13-trieu-nguyen.jsp
 luu: Bé Lụa là nhân vật kể chuyện. Các câu nói của vua thời nhỏ được truyền kể trong dân gian; cuộc khởi nghĩa tháng 5 năm 1916 và việc vua bị đày là có thật.
 nhac: dkbCnnCnbV
-hat: BVj-C6HIM_8 | Huế thương | Vân Khánh
 tieng: 0 nguaphi; 1 trong; 2 songbien; 3 nuoc; 4 but; 5 cheo; 6 buoc; 7 co; 8 songbien; 9 votay
 vai vua = Vua Duy Tân | be dai ao:#e8b93a vien:#c23a24 mu:khan mau:#c23a24
 vai lon = Vua Duy Tân | tre dai ao:#e8b93a vien:#c23a24 mu:khan mau:#c23a24
