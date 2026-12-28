@@ -333,6 +333,13 @@ button.tinrow { width: 100%; text-align: left; }
 .hud { position: absolute; inset: max(10px, env(safe-area-inset-top)) 12px auto; display: flex; align-items: center; gap: 9px; pointer-events: none; }
 .hud .round { pointer-events: auto; }
 .choosing .hud { z-index: 1; }
+/* Phóng to, thu nhỏ */
+.phong { display: flex; gap: 7px; }
+.lives:empty { flex: 0 0 0; }
+.phong .round:disabled { opacity: .42; }
+.phong .an { scale: .9; }
+.choosing .phong { visibility: hidden; }
+@media (max-aspect-ratio: 1/1) { .phong { position: absolute; left: 0; right: auto; top: 38vh; flex-direction: column; } [data-tho] .phong { top: 234px; } }
 .tally { display: flex; align-items: baseline; gap: 5px; padding: 8px 12px; line-height: 1; color: #fff; background: var(--ve); border: 2.5px solid var(--ink); border-radius: 10px; }
 .tally b { font: var(--bien); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
 .tally span { font-size: .8rem; white-space: nowrap; }

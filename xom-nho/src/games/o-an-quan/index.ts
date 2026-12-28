@@ -92,6 +92,8 @@ export function create(s: Stage): Game {
     c.strokeText(label, bx, by - h * 0.044 - 14); c.fillStyle = '#fff'; c.fillText(label, bx, by - h * 0.044 - 14);
   };
 
+  /** Phóng to rồi thì chạm về phía nào, bàn trôi về phía đó. */
+  const nhinO: [number, number] = [s.w / 2, s.h * 0.55];
   return {
     layout() {
       const m = 10, cw = (s.w - m * 2) / 7, ch = Math.min(cw * 1.75, s.h * 0.125), y = s.h * 0.55 - ch;
@@ -142,8 +144,9 @@ export function create(s: Stage): Game {
       if (foe) s.stat(0, show.score[0]);
       else s.bang([0, 1].map((i) => ({ ten: NGUOI[i].ten, mau: NGUOI[i].mau, diem: show.score[i] })), busy() ? mover : real.turn);
     },
+    tam: () => { if (queue.length) { nhinO[0] = hx; nhinO[1] = hy; } else if (picked >= 0) { nhinO[0] = centre(picked).x; nhinO[1] = centre(picked).y; } else if (!human(real.turn)) nhinO[0] = s.w / 2; return nhinO; },
     down(x, y) {
-      if (busy() || !human(real.turn)) return;
+      nhinO[0] = x; nhinO[1] = y; if (busy() || !human(real.turn)) return;
       for (const a of arrows()) if (Math.abs(a.x - x) < 40 && Math.abs(a.y - y) < 32) { go(picked, toDir(picked, a.d)); return; }
       const i = boxes.findIndex((b, k) => !isQuan(k) && x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h);
       picked = i >= 0 && (i < 5) === (real.turn === 0) && show.dan[i] > 0 ? i : -1;

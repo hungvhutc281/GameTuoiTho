@@ -11,8 +11,10 @@ import { chuaDuTen, hoiNhom, hoiTen, tenNhom } from '../ho-ten.ts';
 import { persist, save } from '../store.ts';
 import { backIcon, pauseIcon, soundIcon } from '../ui.ts';
 import { levelMenu, showEnding, showPractice } from './ending.ts';
-import { createLoop, netVe } from './loop.ts';
+import { datGhim, ghim } from './ghim.ts';
+import { createLoop, nacVe, netVe } from './loop.ts';
 import { NGUOI, bangXep, coMat, moiLuot, type ThemXep } from './nguoi.ts';
+import { Phong } from './phong.ts';
 import { TAU } from './util.ts';
 
 export interface Stage {
@@ -54,6 +56,12 @@ export interface Stage {
   moBang(ve: (el: HTMLElement, dong: () => void) => void): void;
   /** Vẽ sẵn một lớp hình để dùng lại nhiều khung. */
   layer(w: number, h: number, paint: (c: Ctx) => void): HTMLCanvasElement;
+  /** Trò vẽ phẳng: phần đứng yên trên màn (nút bấm, thanh lực, bảng nhỏ) khi cảnh đang phóng to thì vẽ trong này. */
+  tren(c: Ctx, ve: () => void): void;
+  /** Đổi điểm chạm trong cảnh ra điểm trên màn, để dò những nút vẽ bằng `tren`. */
+  man(x: number, y: number): readonly [number, number];
+  /** Điểm trong cảnh đang nằm đâu trên màn hình, kể cả khi phóng to. */
+  raMan(x: number, y: number): readonly [number, number];
 }
 
 export interface Game {
@@ -71,11 +79,17 @@ export interface Game {
   /** Phím mũi tên hoặc WASD trên máy tính: hướng đang giữ, mỗi chiều -1, 0 hoặc 1. */
   phim?(x: number, y: number): void;
   /** Phím phụ: Shift giữ để chạy nhanh, Ctrl để cúi. */
-  phu?(k: 'nhanh' | 'cui', down: boolean): void;
+  /** Shift, Ctrl, và phím E cho món đồ thêm. */ phu?(k: 'nhanh' | 'cui' | 'them', down: boolean): void;
   /** Hết ván: chép cảnh đang hiện vào tấm nền để làm ảnh khoe. Chỉ trò 3D cần. */
   chup?(c: Ctx, w: number, h: number): void;
   /** Máy vẽ không kịp, giảm bớt độ nét. */
   cham?(): void;
+  /** Nút phóng to, thu nhỏ của trò 3D: `z` là 1 thì như thường, trò tự đưa máy quay lại gần hay ra xa. */
+  phong?(z: number): void;
+  /** Nút phóng to của trò vẽ phẳng: khung chung phóng cả sân quanh điểm này, thường là chỗ nhân vật đang đứng. */
+  tam?(): readonly [number, number];
+  /** Cả trò chỉ bấm nút và kéo cần trên màn, không chạm vào vật trong cảnh: điểm chạm giữ nguyên theo màn hình khi phóng to. */
+  readonly chamMan?: boolean;
   /** Trạng thái sân cho người chơi mô phỏng, chỉ dùng khi canh độ khó. */
   soi?(): Record<string, unknown>;
   /** Nhiều ngón cùng chạm một lúc: mỗi lần chạm gọi down, không gọi move và up. */
@@ -171,6 +185,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
         <div class="tally"><b data-s0>0</b><span><span data-goal></span> <span data-t0>${info.stats[0]}</span></span></div>
         ${info.stats[1] ? `<div class="tally score"><b data-s1>0</b><span data-t1>${info.stats[1]}</span></div>` : ''}
         <div class="lives" data-lives role="img"></div>
+        <div class="phong" data-phong hidden></div>
         <button class="round" data-nut></button>
       </div>
       <p class="prompt" data-prompt aria-live="polite"></p>
@@ -184,7 +199,8 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const b = bg.getContext('2d', { alpha: false })!, c = fg.getContext('2d')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let w = 0, h = 0, quality = 1;
+  const phong = new Phong($('[data-phong]')!, info.id);
+  let w = 0, h = 0, quality = 1, netNen = 1, yenLau = 0;
   /**
    * Ngón nào đang chạm: mã của trình duyệt đổi ra số thứ tự 1, 2, 3. Trò chơi chỉ được biết số thứ tự.
    * Chrome đếm mã từ 1, còn Safari trên iPhone cho số bất kỳ, mỗi lần chạm một số khác và có khi là số âm: trò nào coi số âm là "không có ngón" thì cần đi đứng im.
@@ -248,6 +264,10 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
       if (lives) livesEl.setAttribute('aria-label', `Còn ${n} mạng`);
     },
     float(text, x, y, color = '#fff', size = 24, life = 1.1) {
+      // Chữ trước chưa kịp bay đi mà câu sau rơi đúng chỗ ấy thì câu sau xuống một hàng
+      const cu = floats.find((q) => q.text === text && q.t < q.life && Math.abs(q.x - x) < 60 && Math.abs(q.y - y) < 90); if (cu) { cu.t = Math.min(cu.t, 0.12); return; }
+      const troi = (q: Float) => q.y - (q.t / q.life) * 34;
+      for (let i = 0; i < 4; i++) { const f = floats.find((q) => q.t < q.life * 0.75 && Math.abs(q.x - x) < Math.min(170, (q.text.length * q.size + text.length * size) * 0.26) && Math.abs(troi(q) - y) < (q.size + size) * 0.55); if (!f) break; y = troi(f) + (f.size + size) * 0.62; }
       Object.assign(floats[nf = (nf + 1) % floats.length], { text, x, y, t: 0, life, size, color }); reoTheo(text);
     },
     puff(x, y, n, size, color = '#ecc998') {
@@ -277,6 +297,9 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
       paint(lc); lops.push(el);
       return el;
     },
+    tren: ghim,
+    raMan: (x, y) => (game.tam ? [x * phong.z + phong.x, y * phong.z + phong.y] : [x, y]),
+    man: (x, y) => (game.tam && !game.chamMan ? [x * phong.z + phong.x, y * phong.z + phong.y] : [x, y]),
   };
 
   let game: Game;
@@ -288,16 +311,24 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     if (!r.width || !r.height) return;
     w = r.width; h = r.height;
     quality = netVe(w, h);
-    for (const el of [bg, fg]) { el.width = Math.round(w * quality); el.height = Math.round(h * quality); }
+    fg.width = Math.round(w * quality); fg.height = Math.round(h * quality);
     game.layout?.();
-    b.setTransform(quality, 0, 0, quality, 0, 0);
-    game.paint(b, w, h);
+    veNen(quality);
     if (!loop.running) render(0);
   };
 
+  /** Vẽ lại tấm nền với độ nét `q`. Phóng to rồi đứng yên thì vẽ lại cho nét, còn lúc đang trượt thì chỉ kéo giãn tấm cũ. */
+  function veNen(q: number) { netNen = q; bg.width = Math.round(w * q); bg.height = Math.round(h * q); b.setTransform(q, 0, 0, q, 0, 0); game.paint(b, w, h); }
+  const chinhNen = (dt: number) => {
+    const z = phong.z, to = z > 1.001; bg.style.transformOrigin = '0 0'; bg.style.transform = to ? `matrix(${z},0,0,${z},${phong.x},${phong.y})` : ''; yenLau = phong.yen ? yenLau + dt : 0;
+    if (yenLau < 0.35 || nacVe()) return; const q = to ? Math.min(quality * z, Math.sqrt(5.5e6 / (w * h))) : quality; if (Math.abs(q / netNen - 1) > 0.12) veNen(q);
+  };
+
   const render = (dt: number) => {
+    const phang = game.tam, z0 = phong.z; phong.nhip(dt, w, h, phang?.());
     c.setTransform(quality, 0, 0, quality, 0, 0);
     c.clearRect(0, 0, w, h);
+    if (phang) { chinhNen(dt); const q = quality * phong.z; c.setTransform(q, 0, 0, q, quality * phong.x, quality * phong.y); datGhim(phong.z > 1.001 ? c : null, quality); } else if (z0 !== phong.z) game.phong?.(phong.z);
     game.frame(dt, c);
     for (const d of dust) {
       if (d.t >= d.life) continue;
@@ -306,6 +337,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
       c.fillStyle = d.color;
       c.beginPath(); c.arc(d.x, d.y, d.r * (1 + d.t * 1.6), 0, TAU); c.fill();
     }
+    c.setTransform(quality, 0, 0, quality, 0, 0);
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
     for (const f of floats) {
       if (f.t >= f.life) continue;
@@ -313,9 +345,9 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
       const k = f.t / f.life, pop = Math.min(1, f.t / 0.12);
       c.globalAlpha = Math.max(0, k > 0.7 ? (1 - k) / 0.3 : 1);
       c.font = `400 ${f.size * (0.5 + 0.5 * pop)}px Bungee, "Be Vietnam Pro", sans-serif`;
-      const half = c.measureText(f.text).width / 2 + 8;
-      const x = Math.min(w - half, Math.max(half, f.x)), y = f.y - k * 34;
-      c.strokeStyle = INK; c.lineWidth = f.size * 0.26; c.strokeText(f.text, x, y);
+      let half = c.measureText(f.text).width / 2 + 8, co = 1; if (half * 2 > w) { co = w / (half * 2); half = w / 2; c.font = `400 ${f.size * (0.5 + 0.5 * pop) * co}px Bungee, "Be Vietnam Pro", sans-serif`; } // chữ dài hơn màn hình thì thu nhỏ cho vừa
+      const m = phang ? [f.x * phong.z + phong.x, f.y * phong.z + phong.y] : [f.x, f.y], x = Math.min(w - half, Math.max(half, m[0])), y = (phang && phong.z > 1.01 ? Math.min(h - 20, Math.max(84, m[1])) : m[1]) - k * 34;
+      c.strokeStyle = INK; c.lineWidth = f.size * 0.26 * co; c.strokeText(f.text, x, y);
       c.fillStyle = f.color; c.fillText(f.text, x, y);
     }
     c.globalAlpha = 1;
@@ -469,13 +501,15 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     stage.prompt('');
     nhaLop();
     game = make(stage);
+    phong.khoang(game.phong ? [0.62, 2.1] : game.tam ? [1, 2.2] : null); game.phong?.(phong.z);
     resize();
     loop.start();
   }
 
   /** Coi như mọi ngón đã nhấc, khi ván bị ngắt giữa chừng. */
   function buong() { for (const [ma, so] of [...ngon]) { ngon.delete(ma); game.up?.(0, 0, false, so); } }
-  const at = (e: PointerEvent) => { const r = stageEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
+  const at = (e: PointerEvent) => { const r = stageEl.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return game.tam && !game.chamMan ? [(x - phong.x) / phong.z, (y - phong.y) / phong.z] as const : [x, y] as const; };
+  const lan = (e: WheelEvent) => { if (!over.hidden || phong.el.hidden) return; e.preventDefault(); phong.lan(e.deltaMode ? e.deltaY * 30 : e.deltaY); };
   const down = (e: PointerEvent) => {
     unlockAudio();
     if (paused) { paused = false; stage.prompt(''); loop.start(); return; }
@@ -501,12 +535,13 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const dem = (e: TouchEvent) => { soCham = e.touches.length; if (!soCham && ngon.size) setTimeout(() => { if (!soCham) buong(); }, 80); };
   const giuPhim = new Set<string>();
   const key = (e: KeyboardEvent) => {
-    const huong = PHIM[e.code];
+    const huong = PHIM[e.code], co = e.key === '+' || e.key === '=' ? 1 : e.key === '-' || e.key === '_' ? -1 : 0;
+    if (co && over.hidden && !phong.el.hidden) { if (e.type === 'keydown') phong.nac(e.repeat ? co * 0.25 : co); return; }
     if (huong && game.phim) { // buông phím thì luôn nhận, bấm thì chỉ nhận khi đang chơi
       if (e.type === 'keyup') giuPhim.delete(e.code); else if (over.hidden) { giuPhim.add(e.code); e.preventDefault(); unlockAudio(); }
       const v = [...giuPhim].reduce((s, k) => [s[0] + PHIM[k][0], s[1] + PHIM[k][1]], [0, 0]); game.phim(Math.sign(v[0]), Math.sign(v[1])); return;
     }
-    if ((e.key === 'Shift' || e.key === 'Control') && game.phu && over.hidden) { if (!e.repeat) { e.preventDefault(); unlockAudio(); game.phu(e.key === 'Shift' ? 'nhanh' : 'cui', e.type === 'keydown'); } return; }
+    if ((e.key === 'Shift' || e.key === 'Control' || (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.altKey && !e.metaKey)) && game.phu && over.hidden) { if (!e.repeat) { e.preventDefault(); unlockAudio(); game.phu(e.key === 'Shift' ? 'nhanh' : e.key === 'Control' ? 'cui' : 'them', e.type === 'keydown'); } return; }
     if (e.code !== 'Space' || e.repeat || !over.hidden || (e.target as Element).closest?.('button, a')) return;
     e.preventDefault();
     if (e.type === 'keydown') unlockAudio();
@@ -525,6 +560,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   stageEl.addEventListener('pointermove', move);
   stageEl.addEventListener('pointerup', up);
   stageEl.addEventListener('pointercancel', up);
+  stageEl.addEventListener('wheel', lan, { passive: false });
   stageEl.addEventListener('contextmenu', block);
   scene.addEventListener('touchstart', block, { passive: false }); // chặn kính lúp khi giữ lâu trên iPhone
   for (const k of ['touchstart', 'touchend', 'touchcancel'] as const) document.addEventListener(k, dem, { passive: true, capture: true });

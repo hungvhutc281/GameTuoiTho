@@ -139,7 +139,7 @@ export function create(s: Stage): Game {
       trongTay(c, nam, size * 0.02, () => thung(c, Math.max(6, size * 0.055), () => { c.moveTo(dau[0], dau[1]); for (let i = 1; i < di.length - 1; i++) { const p = di[i], q = di[i + 1], giua = p[0] < mx && q[0] > mx; if (giua) { c.lineTo(p[0], p[1]); c.quadraticCurveTo(mx, ry + rung + 2, q[0], q[1]); } else c.quadraticCurveTo(p[0], p[1], i === di.length - 2 ? q[0] : (p[0] + q[0]) / 2, i === di.length - 2 ? q[1] : (p[1] + q[1]) / 2); } }));
       c.fillStyle = '#c9202a'; c.strokeStyle = 'rgba(92,10,14,.85)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(mx - 7, ry - 6); c.lineTo(mx + 7, ry - 6); c.lineTo(mx + 9, ry + 30); c.lineTo(mx, ry + 22); c.lineTo(mx - 9, ry + 30); c.closePath(); c.fill(); c.stroke();
       // Vòng nhịp: hai vòng khít nhau là đúng nhịp
-      const cy = h * 0.81, r = Math.min(58, h * 0.075, w * 0.15), { k: kNay, o } = lech(), tren = o < 0 ? -o / d.nhip : 1 - o / d.nhip;
+      s.tren(c, () => { const cy = h * 0.81, r = Math.min(58, h * 0.075, w * 0.15), { k: kNay, o } = lech(), tren = o < 0 ? -o / d.nhip : 1 - o / d.nhip;
       if (hai) { c.strokeStyle = 'rgba(255,253,246,.65)'; c.lineWidth = 3; c.setLineDash([4, 10]); c.beginPath(); c.moveTo(w / 2, h * 0.69); c.lineTo(w / 2, h); c.stroke(); c.setLineDash([]); }
       drum(c, hai ? w * 0.5 : w * 0.13, h * 0.88, Math.min(82, w * 0.2), trong);
       for (const phe of hai ? ([1, -1] as const) : ([0] as const)) {
@@ -158,10 +158,11 @@ export function create(s: Stage): Game {
         if (tayMoi === 2 && phe) for (const j of [0, 1]) { c.fillStyle = cham2[phe].k === kNay && cham2[phe].so > j ? '#ffd23f' : 'rgba(255,253,246,.8)'; c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.arc(cx + (j - 0.5) * 26, cy + r * 1.5, 8, 0, TAU); c.fill(); c.stroke(); }
       }
       // Bảng keo
-      for (let i = 0; i < can; i++) for (const p of [-1, 1]) { const x = w * (0.5 + p * 0.3) + p * i * 24, on = p < 0 ? ta > i : ban > i; c.fillStyle = on ? (p < 0 ? mauTa : mauBan) : 'rgba(255,253,246,.75)'; c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.arc(x, h * 0.64, 8.5, 0, TAU); c.fill(); c.stroke(); }
+      for (let i = 0; i < can; i++) for (const p of [-1, 1]) { const x = w * (0.5 + p * 0.3) + p * i * 24, on = p < 0 ? ta > i : ban > i; c.fillStyle = on ? (p < 0 ? mauTa : mauBan) : 'rgba(255,253,246,.75)'; c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.arc(x, h * 0.64, 8.5, 0, TAU); c.fill(); c.stroke(); } });
     },
     down(x) { if (hai) { keoHai(x < s.w / 2 ? 1 : -1); return; } giu = true; keoDay(); },
     up() { giu = false; },
+    chamMan: true, tam: () => [s.w / 2 - hien * s.w * 0.13, s.h * 0.48],
     space(k) { if (hai) return; giu = k; if (k) keoDay(); },
   };
 }

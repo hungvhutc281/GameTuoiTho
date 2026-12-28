@@ -51,7 +51,7 @@ export function nenDat(c: Clay, x0: number, x1: number, z0: number, z1: number, 
 }
 export const ytren = (s: Stage) => (s.h < 620 || s.w < 360 ? 62 : 70);
 /** Chỗ đặt chữ bay giữa màn hình ở tầm `k` chiều cao. Máy đứng mà thấp thì đẩy xuống dưới bảng nhắc cho khỏi bị che. */
-export const yChu = (s: Stage, k: number) => (s.h < 480 ? s.h * k : Math.max(s.h * k, ytren(s) + 168 + (k - 0.3) * s.h * 0.5));
+export const yChu = (s: Stage, k: number) => (s.h < 480 ? Math.max(s.h * k, 144) : Math.max(s.h * k, ytren(s) + 196 + (k - 0.3) * s.h * 0.5));
 /** Bảng nhỏ ở mép trên: tên, thanh đầy dần, chữ bên phải. `vach` là mốc cần để ý trên thanh. */
 export function thanhDo(c: Ctx, s: Stage, ten: string, v: number, mau: string, phai: string, o: { vach?: number; t?: number; nguy?: boolean; y?: number } = {}) {
   const y0 = o.y ?? ytren(s), W = min(s.w - 24, 350), x = (s.w - W) / 2, lac = o.nguy ? sin((o.t ?? 0) * 34) * 1.5 : 0; hop(c, x + lac, y0, W, 40, 12, 'rgba(255,253,246,.95)'); chuVua(c, ten, x + 14 + lac, y0 + 20, 13, o.nguy ? '#b3261a' : INK, 'left'); c.font = '700 13px "Be Vietnam Pro", sans-serif'; const tw = c.measureText(ten).width, bx = x + tw + 24 + lac, bw = W - tw - 24 - 68;

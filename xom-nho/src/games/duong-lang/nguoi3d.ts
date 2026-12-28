@@ -12,6 +12,7 @@ import type { TenDang, TenToc } from '../../nguoi/kho.ts';
 import { CHAN, DAU, HONG, LUNG, NguoiThat, TAY, VE_MAT, XHONG, buocDi, daiBuoc, sanSang, the, type Ve } from '../../nguoi/that.ts';
 import { datDang, thaTay } from '../../nguoi/tu-the.ts';
 import { ChoThat } from '../../thu/cho.ts';
+import { gomManh } from '../../thu/gom.ts';
 
 const { PI, sin, cos, abs, min, max } = Math, TAU = PI * 2, V9 = new Vector3();
 const gocGan = (a: number) => a - TAU * Math.round(a / TAU);
@@ -140,6 +141,8 @@ export class Nguoi {
   dungNuoc(dt: number, t: number) { const e = min(1, dt * 10); this.than.position.y = lerp(this.than.position.y, this.hongY + sin(t * 2.6) * 0.03, e); this.em(this.than, 0.12, sin(t * 2) * 0.12, 0, e); this.em(this.dau, -0.06, 0, sin(t * 1.4) * 0.06, e); for (const i of [0, 1]) { const s = i ? 1 : -1; this.em(this.tay[i], -0.9 + sin(t * 5 + i) * 0.25, 0, s * (0.95 + sin(t * 5 + i * 2) * 0.35), e); this.em(this.dui[i], -0.2 + sin(t * 4 + i * PI) * 0.3, 0, 0, e); this.em(this.cang[i], 0.3, 0, 0, e); } this.ghi('cu', 0, 0.7); }
   /** Vung tay ném, `k` từ 0 (giơ ra sau) tới 1 (đã buông). Gọi sau `chay` hay `dung` nên chân vẫn bước. */
   nem(k: number) { const v = clamp((k - 0.2) / 0.45, 0, 1), q = v * v * (3 - 2 * v); this.tay[1].rotation.set(lerp(-3.05, -0.35, q), 0, lerp(0.3, -0.3, q)); this.tay[0].rotation.set(lerp(-1.1, 0.55, q), 0, -0.25); this.than.rotation.y = lerp(-0.55, 0.5, q); this.than.rotation.x = lerp(-0.14, 0.4, q) * (k < 1 ? 1 : 0.6); this.gap[1] = lerp(1.95, 0.15, q); this.gap[0] = 0.75; }
+  /** Giả làm bù nhìn: người cứng đờ, hai tay dang ngang, cổ hơi ngoẹo. */
+  buNhin(dt: number, t: number, run = 0) { const e = min(1, dt * 13), r = sin(t * 38) * run * 0.05; this.root.rotation.z = lerp(this.root.rotation.z, 0, e); this.than.position.y = lerp(this.than.position.y, this.hongY, e); this.em(this.than, 0, 0, r + sin(t * 1.3) * 0.012, e); this.em(this.dau, 0.12, 0.05, 0.2 + r, e); for (const i of [0, 1]) { const s = i ? 1 : -1; this.em(this.tay[i], 0, 0, s * (1.5 + r), e); this.em(this.dui[i], 0, 0, s * 0.02, e); this.em(this.cang[i], 0.02, 0, 0, e); } this.ghi('cu', 0, 0.05); }
   /** Giương súng phốc ngang ngực, hai tay đưa ra trước. Món đang cầm được giữ thẳng theo hướng nhìn. */
   giuong(giat = 0) { this.than.rotation.x = 0.1 - giat * 0.16; this.than.rotation.y = 0.12; this.tay[1].rotation.set(-0.62 - giat * 0.25, 0, -0.32); this.tay[0].rotation.set(-0.78 - giat * 0.1, 0, 0.62); this.cam.rotation.x = 0.62 + giat * 0.12 - this.than.rotation.x; }
   /** Ôm cành mà leo: tay thay nhau với lên, chân đạp theo. */
@@ -161,7 +164,7 @@ export interface GiongCho { mau: string; bung?: string; dom?: string; s?: number
 export class Cho {
   readonly root = new Group(); readonly than: Group; readonly dau: Group; private ham: Group; private duoi: Group; private tai: Group[]; private dui: Group[]; private cang: Group[]; private that: ChoThat; readonly bong: Mesh; buoc = Math.random() * 6; readonly cao: number; /** Chỗ ngậm đồ ở miệng. */ readonly mom = new Group();
   constructor(o: GiongCho) {
-    const s = o.s ?? 1, t = (this.that = new ChoThat(o, uon)); this.cao = 0.95 * s; this.root.scale.setScalar(s); this.than = t.than; this.dau = t.dau; this.ham = t.ham; this.duoi = t.duoi; this.tai = t.tai; this.dui = t.dui; this.cang = t.cang; this.root.add(t.root); this.mom.position.set(0, -0.055, 0.2); this.dau.add(this.mom);
+    const s = o.s ?? 1, t = (this.that = gomManh(new ChoThat(o, uon)) as ChoThat); this.cao = 0.95 * s; this.root.scale.setScalar(s); this.than = t.than; this.dau = t.dau; this.ham = t.ham; this.duoi = t.duoi; this.tai = t.tai; this.dui = t.dui; this.cang = t.cang; this.root.add(t.root); this.mom.position.set(0, -0.055, 0.2); this.dau.add(this.mom);
     this.bong = new Mesh(new CircleGeometry(0.4, 18), uon(new MeshBasicMaterial({ color: '#1c0f08', transparent: true, opacity: 0.32, depthWrite: false }))); this.bong.rotation.x = -PI / 2; this.bong.frustumCulled = false; this.bong.renderOrder = 1; this.bong.scale.set(0.7 * s, 1.35 * s, 1);
   }
   dat(x: number, y: number, z: number, huong: number, dt = 1, nhanh = 12) { this.root.position.set(x, y, z); this.root.rotation.y += gocGan(huong - this.root.rotation.y) * min(1, dt * nhanh); this.bong.position.set(x, 0.036, z); this.bong.rotation.z = this.root.rotation.y; }

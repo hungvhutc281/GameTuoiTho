@@ -2,9 +2,11 @@
 import { tayO } from '../art/nguoi-that.ts';
 import { trongTay } from '../art/vat-that.ts';
 import { chanChay, phat, sfx } from '../audio.ts';
+import { keu, sanVat } from '../am/vat.ts';
 import { INK, kid, type Ctx, type KidLook } from '../art/figures.ts';
 import { paintCourt, reed, shade } from '../art/props.ts';
 import { seeded } from '../art/scenery.ts';
+import { buffalo } from '../art/que.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
 import { TAU, clamp, dist, rand } from '../engine/util.ts';
 
@@ -15,15 +17,24 @@ interface Mate extends P { path: P[]; sat: boolean; stride: number; moving: bool
 interface Guard extends P { hx: number; hy: number; tx: number; ty: number; mode: 'tuan' | 'duoi' | 'met'; t: number; prey: number; stride: number; moving: boolean }
 
 export function create(s: Stage): Game {
-  const u = s.w / 390;
+  const u = Math.min(s.w / 390, s.h / 540);
   const flagHome = { x: s.w / 2, y: s.h * 0.28 }, base = s.h * 0.84;
   const mates: Mate[] = OURS.map((_, i) => ({ x: s.w * (0.22 + i * 0.28), y: s.h * 0.92, path: [], sat: false, stride: 0, moving: false, up: false }));
   let guards: Guard[] = [], bushes: (P & { r: number })[] = [];
   let flags = 0, lives = 3, round = [0, 0, 0, 1][s.level] ?? 0, left = 45, carrier = -1, picked = -1, over = false, wait = 0, clock = 0, drew = false, score = 0;
-  const edge = [-1, -0.5, 2, 1.15][s.level] ?? 0; // đội xanh nhanh chân, tinh mắt hơn ngần này trận
+  const edge = [-1, 0, 2.6, 1.8][s.level] ?? 0; // đội xanh nhanh chân, tinh mắt hơn ngần này trận
   let bushArt: HTMLCanvasElement;
   const chan = chanChay(0.2);
 
+  // Con trâu gặm cỏ: bạn nào chạm vào thì cưỡi, quân xanh thấy trâu phải dạt ra. Trâu chạy một lát lại đứng ăn cỏ.
+  const trau = { x: 0, y: 0, dir: 1, ai: -1, t: 0, nghi: 0, tx: 0, ty: 0, di: 0 }; let soTrau = 0;
+  const datTrau = () => { const g = Math.random() < 0.5 ? -1 : 1; Object.assign(trau, { x: s.w / 2 + g * Math.min(s.w * 0.36, 230 * u), y: s.h * rand(0.6, 0.72), dir: -g, ai: -1, t: 0, nghi: 0 }); trau.tx = trau.x; trau.ty = trau.y; };
+  const buocTrau = (dt: number) => {
+    trau.nghi = Math.max(0, trau.nghi - dt);
+    if (trau.ai >= 0) { const m = mates[trau.ai]; if (Math.abs(m.x - trau.x) > 0.3) trau.dir = Math.sign(m.x - trau.x); if (m.moving) trau.di += dt; trau.x = m.x; trau.y = m.y; if ((trau.t -= dt) <= 0 || m.sat || wait > 0) { trau.ai = -1; trau.nghi = [7, 9, 12, 14][s.level] ?? 9; trau.tx = trau.x; trau.ty = trau.y; if (wait <= 0) s.float('Trâu dừng ăn cỏ rồi!', trau.x, trau.y - 62 * u, '#ffe0b0', 18, 1); } return; }
+    const dx = trau.tx - trau.x, dy = trau.ty - trau.y, d = Math.hypot(dx, dy); if (d > 3) { trau.x += (dx / d) * 13 * u * dt; trau.y += (dy / d) * 13 * u * dt; trau.dir = Math.sign(dx) || trau.dir; trau.di += dt * 0.5; } else if (Math.random() < dt * 0.25) { trau.tx = clamp(trau.x + rand(-60, 60) * u, 40, s.w - 40); trau.ty = clamp(trau.y + rand(-30, 30) * u, s.h * 0.45, base - 30 * u); }
+    if (trau.nghi > 0) return; for (let i = 0; i < mates.length; i++) if (!mates[i].sat && dist(mates[i], trau) < 33 * u) { trau.ai = i; trau.t = [7.5, 6.5, 5.5, 4.5][s.level] ?? 6; soTrau++; keu('trau', { to: 0.8 }); sfx.reo(); s.float('Cưỡi trâu! Dẹp đường!', trau.x, trau.y - 70 * u, '#ffd23f', 23, 1.2); break; }
+  };
   const setup = (fresh: boolean) => {
     if (fresh) {
       round++;
@@ -33,10 +44,10 @@ export function create(s: Stage): Game {
     const n = Math.min(5, 1 + Math.floor(round / 2));
     guards = Array.from({ length: n }, (_, i) => { const a = Math.PI * ((i + 0.5) / n), hx = s.w / 2 + Math.cos(a) * s.w * 0.33, hy = s.h * 0.33 + Math.sin(a) * s.h * 0.13; return { x: hx, y: hy, hx, hy, tx: hx, ty: hy, mode: 'tuan', t: rand(0, 2), prey: -1, stride: 0, moving: false }; });
     mates.forEach((m, i) => Object.assign(m, { x: s.w * (0.22 + i * 0.28), y: s.h * 0.92, path: [], sat: false }));
-    carrier = -1; picked = -1; left = 45;
+    datTrau(); carrier = -1; picked = -1; left = 45;
     s.float(`Trận ${flags + 1}`, s.w / 2, s.h * 0.56, '#ffd23f', 36, 1.2); sfx.drum(1);
   };
-  setup(true);
+  void sanVat('trau'); setup(true);
 
   const hidden = (m: P) => bushes.some((b) => Math.hypot(b.x - m.x, (b.y - m.y) * 1.3) < b.r);
   const go = (o: P & { stride: number; moving: boolean }, t: P, v: number, dt: number) => {
@@ -56,11 +67,11 @@ export function create(s: Stage): Game {
     clock += dt;
     if (over) return;
     if (wait > 0) { if ((wait -= dt) <= 0) setup(carrier === 9); return; }
-    left -= dt;
+    left -= dt; buocTrau(dt);
     mates.forEach((m, i) => {
       m.moving = false;
       if (m.sat) { m.path.length = 0; return; }
-      if (m.path.length && go(m, m.path[0], (i === carrier ? 104 : 118) * u, dt)) m.path.shift();
+      if (m.path.length && go(m, m.path[0], (i === trau.ai ? 178 : i === carrier ? 104 : 118) * u, dt)) m.path.shift();
       for (const o of mates) if (o.sat && dist(o, m) < 27 * u) { o.sat = false; score += 5; sfx.reo(); s.float('Cứu bạn!', o.x, o.y - 50 * u, '#b9f07c', 24); }
       if (carrier < 0 && dist(m, flagHome) < 27 * u) { carrier = i; sfx.pickup(); sfx.drum(0.8); phat('co', { to: 0.7 }); s.float('Lấy được cờ! Về thôi!', s.w / 2, s.h * 0.5, '#ffd23f', 25, 1.4); }
     });
@@ -68,9 +79,10 @@ export function create(s: Stage): Game {
     const speed = Math.min(126, 72 + (round + edge) * 5) * u, sight = Math.min(116, 62 + (round + edge) * 6) * u;
     for (const g of guards) {
       g.t += dt;
+      if (trau.ai >= 0 && dist(g, mates[trau.ai]) < 74 * u) { const m = mates[trau.ai], d = dist(g, m) || 1; g.x = clamp(g.x + ((g.x - m.x) / d) * 150 * u * dt, 14, s.w - 14); g.y = clamp(g.y + ((g.y - m.y) / d) * 150 * u * dt, s.h * 0.2, s.h * 0.72); g.moving = true; g.stride += dt * 20 * u; if (g.mode !== 'met') { g.mode = 'met'; s.float('Trâu, chạy đi!', g.x, g.y - 58 * u, '#a9dcff', 17, 0.7); } g.t = 0.6; continue; }
       if (g.mode === 'duoi') {
         const m = mates[g.prey];
-        if (m.sat || g.t > 3.4 || dist(g, m) > 180 * u || m.y > base - 26 * u || (hidden(m) && dist(g, m) > 58 * u)) { g.mode = 'met'; g.t = 0; continue; }
+        if (m.sat || g.prey === trau.ai || g.t > 3.4 || dist(g, m) > 180 * u || m.y > base - 26 * u || (hidden(m) && dist(g, m) > 58 * u)) { g.mode = 'met'; g.t = 0; continue; }
         go(g, m, speed, dt);
         if (dist(g, m) < 21 * u) {
           m.sat = true; m.path.length = 0; g.mode = 'met'; g.t = 0; sfx.caught(); s.shake(0.12);
@@ -82,7 +94,7 @@ export function create(s: Stage): Game {
         if (go(g, { x: g.tx, y: g.ty }, 36 * u, dt) || g.t > 3) { g.t = 0; g.tx = clamp(g.hx + rand(-62, 62) * u, 20, s.w - 20); g.ty = clamp(g.hy + rand(-46, 46) * u, s.h * 0.2, s.h * 0.62); }
         let near = 1e9;
         mates.forEach((m, i) => {
-          if (m.sat || m.y > base - 26 * u) return;
+          if (m.sat || i === trau.ai || m.y > base - 26 * u) return;
           const d = dist(g, m) * (i === carrier ? 0.75 : 1);
           if (d < (hidden(m) ? 40 * u : sight) && d < near) { near = d; g.prey = i; }
         });
@@ -100,6 +112,7 @@ export function create(s: Stage): Game {
 
   const flag = (c: Ctx, x: number, y: number, h: number) => reed(c, x, y, h, Math.sin(clock * 3) * 4, '#d3262f');
 
+  const nhinO: [number, number] = [s.w / 2, s.h * 0.6];
   return {
     layout() {
       const r = 46 * u;
@@ -126,18 +139,23 @@ export function create(s: Stage): Game {
       const list: { y: number; draw: () => void }[] = [];
       if (carrier < 0) list.push({ y: flagHome.y, draw: () => flag(c, flagHome.x, flagHome.y, 58 * u) });
       for (const b of bushes) list.push({ y: b.y + b.r * 0.5, draw: () => c.drawImage(bushArt, b.x - 69 * u, b.y - 85 * u, 138 * u, 124 * u) });
-      mates.forEach((m, i) => list.push({ y: m.y, draw: () => {
+      const tau = 47 * u; list.push({ y: trau.y, draw: () => {
+        shade(c, trau.x, trau.y, 30 * u); if (trau.ai < 0 && trau.nghi <= 0) { c.strokeStyle = 'rgba(255,210,63,.9)'; c.lineWidth = 4; c.beginPath(); c.ellipse(trau.x, trau.y, (33 + Math.sin(clock * 5) * 2) * u, 13 * u, 0, 0, TAU); c.stroke(); }
+        const co = trau.ai >= 0 && trau.ai === carrier; buffalo(c, trau.x, trau.y, tau, trau.dir, trau.di * (trau.ai >= 0 ? 3 : 1), trau.ai >= 0 ? OURS[trau.ai] : undefined);
+        if (co) flag(c, trau.x + trau.dir * 6 * u, trau.y - tau * 0.95, 44 * u); if (trau.ai >= 0) { const k = clamp(trau.t / 6.5, 0, 1); c.fillStyle = INK; c.fillRect(trau.x - 23 * u, trau.y + 9 * u, 46 * u, 7); c.fillStyle = k < 0.3 ? '#ff7a5c' : '#ffd23f'; c.fillRect(trau.x - 22 * u, trau.y + 10 * u, 44 * u * k, 5); }
+      } });
+      mates.forEach((m, i) => { if (i !== trau.ai) list.push({ y: m.y, draw: () => {
         shade(c, m.x, m.y, 15 * u);
         if (i === picked) { c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.beginPath(); c.ellipse(m.x, m.y, 23 * u, 10 * u, 0, 0, TAU); c.stroke(); }
         const up = m.path.length ? m.path[0].y < m.y - 1 : m.y > base;
         kid(c, m.x, m.y + (m.sat ? size * 0.2 : 0), m.sat ? size * 0.8 : size, OURS[i], { view: up && !m.sat ? 'back' : 'front', stride: m.stride, running: m.moving, arm: i === carrier || m.sat ? 1 : 0.1, siet: i === carrier, mood: m.sat ? 'lo' : i === carrier ? 'cuoi' : 'vui' });
         if (i === carrier) { const p = tayO(m.x, m.y, size, 1); trongTay(c, [p], size * 0.03, () => flag(c, p[0] - 1, p[1] + 12 * u, 44 * u)); } // giơ cao lá cờ trong tay
         if (m.sat) { c.font = '700 14px "Be Vietnam Pro", sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = INK; c.strokeText('Cứu với!', m.x, m.y - size * 0.78); c.fillStyle = '#fff'; c.fillText('Cứu với!', m.x, m.y - size * 0.78); }
-      } }));
+      } }); });
       for (const g of guards) list.push({ y: g.y, draw: () => { shade(c, g.x, g.y, 15 * u); kid(c, g.x, g.y, size, THEIRS, { view: 'front', stride: g.stride, running: g.moving, arm: g.mode === 'duoi' ? 0.9 : 0, mood: g.mode === 'met' ? 'lo' : g.mode === 'duoi' ? 'cuoi' : 'thuong' }); } });
       list.sort((a, b) => a.y - b.y).forEach((k) => k.draw());
       if (!drew && picked < 0) { const m = mates[1], k = (clock * 0.7) % 1; c.globalAlpha = 1 - k; c.strokeStyle = '#fff'; c.lineWidth = 4; c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.arc(m.x + Math.sin(k * 3) * w * 0.12, m.y - 20 - k * s.h * 0.3, 15, 0, TAU); c.fill(); c.stroke(); c.globalAlpha = 1; }
-      if (!over) s.prompt(!drew ? 'Kéo từ một bạn áo đỏ để vẽ đường đi' : carrier >= 0 && carrier < 9 ? 'Đem cờ về vạch!' : left < 10 && wait <= 0 ? 'Sắp hết giờ!' : flags === 0 && s.fresh ? 'Bụi lau che được mắt đối phương' : '');
+      if (!over) s.prompt(!drew ? 'Kéo từ một bạn áo đỏ để vẽ đường đi' : carrier >= 0 && carrier < 9 ? 'Đem cờ về vạch!' : left < 10 && wait <= 0 ? 'Sắp hết giờ!' : soTrau < 1 && clock > 7 ? 'Chạm vào trâu mà cưỡi, quân xanh phải dạt ra!' : flags === 0 && s.fresh ? 'Bụi lau che được mắt đối phương' : '');
     },
     down(x, y) {
       let near = 46 * u; picked = -1;
@@ -152,6 +170,9 @@ export function create(s: Stage): Game {
       if (dist(last, p) > 9 && m.path.length < 160) { m.path.push(p); drew = true; }
     },
     up() { picked = -1; },
+    soi: () => ({ mates: mates.map((m) => [m.x, m.y, m.sat]), guards: guards.map((g) => [g.x, g.y, g.mode]), trau: { ...trau }, flag: [flagHome.x, flagHome.y], carrier, flags, wait, base, u, over }),
+    // Đang vẽ đường thì cảnh đứng yên cho nét vẽ khỏi trôi
+    tam: () => { if (picked < 0) { const m = carrier >= 0 && carrier < 9 ? mates[carrier] : { x: s.w / 2, y: Math.max(...mates.map((o) => o.y)) - s.h * 0.2 }; nhinO[0] = m.x; nhinO[1] = m.y; } return nhinO; },
   };
 }
 

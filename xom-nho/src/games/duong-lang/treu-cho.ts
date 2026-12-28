@@ -25,9 +25,9 @@ const chang = (m: number): Chang[] => {
 const de = (m: number, o: Omit<De, 'dai' | 'hang' | 'vat'>): De => { const g = chang(m); return { ...o, dai: g.reduce((a, x) => a + x.n, 0) * DOAN, hang: {}, vat: [], chang: g }; };
 const DE: [De, De, De, De] = [
   de(0, { v: 6.4, nhip: 1.9, cach: 7, duoi: 1.012, them: 0.012, dao: 1 }),
-  de(1, { v: 7.1, nhip: 1.3, cach: 6.6, duoi: 1.029, them: 0.022, dao: 1 }),
-  de(2, { v: 7.8, nhip: 1.16, cach: 6.6, duoi: 1.031, them: 0.03, dao: 2 }),
-  de(3, { v: 8.7, nhip: 1, cach: 7.5, duoi: 1.02, them: 0.057, dao: 2 }),
+  de(1, { v: 7.1, nhip: 1.3, cach: 6.6, duoi: 1.022, them: 0.02, dao: 1 }),
+  de(2, { v: 7.8, nhip: 1.16, cach: 6.6, duoi: 1.02, them: 0.028, dao: 2 }),
+  de(3, { v: 8.7, nhip: 1, cach: 7.5, duoi: 1.012, them: 0.052, dao: 2 }),
 ];
 /** Mỗi khúc 24 mét là cảnh nào, theo từng chặng. */
 const VUNG: Record<string, (i: number, n: number) => Vung> = { dong: () => 'dong', de: (i, n) => (i ? (i === n - 1 ? 'deraa' : i === n - 2 ? 'dera' : 'de') : 'devao'), tre: () => 'tre', cho: (i, n) => (i === n - 1 ? 'chora' : 'cho'), cau: (i, n) => (i === n - 1 ? 'cau' : i % 2 ? 'dong' : 'ngo') };

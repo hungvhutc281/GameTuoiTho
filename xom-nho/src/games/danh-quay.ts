@@ -167,6 +167,7 @@ export function create(s: Stage): Game {
     },
     down(x, y) { if (ready) joy.down(x, y); else { swipeX = x; swipeY = y; swipeT = clock; } },
     move(x, y) { joy.move(x, y); },
+    chamMan: true, tam: () => (ready ? [me.x, me.y] : [C().x, C().y - C().r * 0.7]),
     phim(x, y) { if (ready) joy.phim(x, y); },
     up(x, y, ok) {
       if (ready) { joy.up(); return; }

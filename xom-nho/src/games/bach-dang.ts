@@ -153,8 +153,8 @@ export function create(s: Stage): Game {
           c.globalAlpha = 0.5; for (let k = 0; k < l.n; k++) { const y = h * 0.67 - ((clock * h * 0.07 + k * h * 0.13) % (h * 0.52)); warship(c, laneX(i, y), y, 46 * u, 0, 'di'); } c.globalAlpha = 1;
           c.font = '400 22px Bungee, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 5; c.lineJoin = 'round'; c.strokeStyle = INK; const nx = laneX(i, h * 0.76); c.strokeText(String(l.n), nx, h * 0.76); c.fillStyle = '#ffd23f'; c.fillText(String(l.n), nx, h * 0.76);
         });
-        const k = clamp(1 - t / PLANT, 0, 1); c.fillStyle = INK; c.beginPath(); c.roundRect(w * 0.16, h * 0.87, w * 0.68, 18, 9); c.fill(); c.fillStyle = k < 0.25 ? '#e5482f' : '#6fd0dc'; c.beginPath(); c.roundRect(w * 0.16 + 3, h * 0.87 + 3, Math.max(12, (w * 0.68 - 6) * k), 12, 6); c.fill();
-        c.font = '700 14px "Be Vietnam Pro", sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = INK; c.strokeText('Nước sắp lên', w / 2, h * 0.87 + 34); c.fillText('Nước sắp lên', w / 2, h * 0.87 + 34);
+        s.tren(c, () => { const k = clamp(1 - t / PLANT, 0, 1); c.fillStyle = INK; c.beginPath(); c.roundRect(w * 0.16, h * 0.87, w * 0.68, 18, 9); c.fill(); c.fillStyle = k < 0.25 ? '#e5482f' : '#6fd0dc'; c.beginPath(); c.roundRect(w * 0.16 + 3, h * 0.87 + 3, Math.max(12, (w * 0.68 - 6) * k), 12, 6); c.fill();
+        c.font = '700 14px "Be Vietnam Pro", sans-serif'; c.fillStyle = '#fff'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = INK; c.strokeText('Nước sắp lên', w / 2, h * 0.87 + 34); c.fillText('Nước sắp lên', w / 2, h * 0.87 + 34); });
       }
       if (phase !== 'nhu' || intro > 0) { c.globalAlpha = phase === 'nhu' ? clamp(1 - tide, 0, 1) : phase === 'trong' ? clamp(1.1 - tide * 1.2, 0, 1) : 1; for (const k of stakes) stake(c, k); c.globalAlpha = 1; }
 
@@ -169,18 +169,19 @@ export function create(s: Stage): Game {
       if (phase === 'trong' || phase === 'rut') {
         if (phase === 'trong') for (let k = 0; k < lured; k++) warship(c, w * (0.24 + 0.17 * (k % 4)) + Math.sin(clock + k) * 5, h * (0.71 + 0.042 * Math.floor(k / 4)), 46 * u, Math.sin(clock * 0.8 + k) * 0.2, 'di');
         for (const p of ships) if (!p.gone) warship(c, p.x, p.y, 48 * u, p.stuck ? Math.sin(p.lane + p.y) * 0.3 : 0, p.stuck ? 'mac' : 'di');
-        drum(c, w * 0.5, h * 0.915, Math.min(118, h * 0.15), beat);
+        s.tren(c, () => drum(c, w * 0.5, h * 0.915, Math.min(118, h * 0.15), beat));
       }
-      if (phase === 'trong') { // thước đo con nước
+      if (phase === 'trong') s.tren(c, () => { // thước đo con nước
         const gx = w * 0.85, a = h * 0.22, H = h * 0.42;
         c.fillStyle = INK; c.beginPath(); c.roundRect(gx - 17, a - 5, 34, H + 10, 12); c.fill(); c.fillStyle = '#efe4c4'; c.fillRect(gx - 12, a, 24, H);
         c.fillStyle = '#7cc04f'; c.fillRect(gx - 12, a + H * (1 - good - span), 24, H * span * 2); c.fillStyle = '#ffd23f'; c.fillRect(gx - 12, a + H * (1 - good - span * 0.45), 24, H * span * 0.9);
         const y = a + H * (1 - tide); c.globalAlpha = 0.72; c.fillStyle = '#3f8fae'; c.fillRect(gx - 12, y, 24, a + H - y); c.globalAlpha = 1;
         c.fillStyle = '#c23a24'; c.strokeStyle = INK; c.lineWidth = 2.6; c.lineJoin = 'round'; c.beginPath(); c.moveTo(gx - 14, y); c.lineTo(gx - 34, y - 11); c.lineTo(gx - 34, y + 11); c.closePath(); c.fill(); c.stroke();
-      }
+      });
       if (!over) s.prompt(phase === 'cam' ? (stakes.length < 3 ? 'Nước ròng: chạm lên các luồng để cắm cọc' : 'Mỗi cọc giữ một thuyền') : phase === 'nhu' ? (intro > 0 ? 'Nước lên: kéo thuyền nhỏ đi nhử' : near < 0 ? 'Xa ra chút!' : near > 0 ? 'Chờ họ một chút!' : 'Giữ khoảng này!') : phase === 'trong' ? 'Tới vạch vàng thì đánh trống!' : '');
     },
-    down(x, y) { if (phase === 'cam') { if (!over) plant(x, y); } else if (phase === 'nhu') { tx = clamp(x, s.w * 0.12, s.w * 0.88); ty = clamp(y - 30, s.h * 0.3, s.h * 0.88); } else if (phase === 'trong' && y > s.h * 0.7) hitDrum(); },
+    down(x, y) { if (phase === 'cam') { if (!over) plant(x, y); } else if (phase === 'nhu') { tx = clamp(x, s.w * 0.12, s.w * 0.88); ty = clamp(y - 30, s.h * 0.3, s.h * 0.88); } else if (phase === 'trong' && s.man(x, y)[1] > s.h * 0.7) hitDrum(); },
+    tam: () => (phase === 'nhu' ? [bx, by - s.h * 0.08] : phase === 'cam' ? [s.w / 2, (zone.a + zone.b) / 2] : [s.w / 2, s.h * 0.56]),
     move(x, y) { if (phase === 'nhu') { tx = clamp(x, s.w * 0.12, s.w * 0.88); ty = clamp(y - 30, s.h * 0.3, s.h * 0.88); } },
     space(d) { if (d) hitDrum(); },
   };

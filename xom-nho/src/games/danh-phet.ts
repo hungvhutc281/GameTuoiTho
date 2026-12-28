@@ -69,13 +69,14 @@ export function create(s: Stage): Game {
       const thuTu = [...ng.keys()].sort((a, b) => ng[a].y - ng[b].y); let veQ = false; const veP = () => { veQ = true; shade(c, q.x, q.y + qr() * 0.6, qr()); phet(c, q.x, q.y, qr() * (nghi > 0 && nghi < 1.9 && vui.some((v) => v > 0) ? 0.7 : 1), lan); };
       for (const i of thuTu) { const p = ng[i]; if (!veQ && q.y < p.y) veP(); const hh = H(); if (nguoiChoi(i)) { c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.beginPath(); c.ellipse(p.x, p.y, hh * 0.32, hh * 0.13, 0, 0, TAU); c.stroke(); if (dist(p, q) < hh * 0.72 && nghi <= 0) { const g = lo(p.phe), a = Math.atan2(p.gy, p.gx); c.save(); c.translate(q.x, q.y); c.rotate(a); c.setLineDash([7, 7]); c.strokeStyle = 'rgba(255,210,63,.9)'; c.lineWidth = 4; c.beginPath(); c.moveTo(12, 0); c.lineTo(hh * 0.95, 0); c.stroke(); c.restore(); void g; } } shade(c, p.x, p.y, hh * 0.2); kid(c, p.x, p.y, hh, p.look, { view: p.gy < 0 ? 'back' : 'front', stride: p.di ? p.buoc : 0, running: p.di, arm: 0.2 + p.vung * 0.5, siet: true, mood: vui[p.phe] > 0 ? 'cuoi' : 'vui' }); gayCong(c, p, hh); }
       if (!veQ) veP();
-      if (!doi) chuVien(c, nghi > 1 && dau ? 'Chuẩn bị' : `${vang ? 'Hiệp phụ ' : ''}${Math.max(0, Math.ceil(con))}`, w / 2, h * 0.935 + 6, 20, '#fffdf6'); else for (const i of [0, 1]) if (!joy[i].on) { c.globalAlpha = 0.7; chuVien(c, `${NGUOI[i].ten}: kéo ở nửa ${i ? 'trên' : 'dưới'}, thả tay để vụt`, w / 2, i ? h * 0.265 : h * 0.93, 14, '#fffdf6'); c.globalAlpha = 1; }
+      s.tren(c, () => { if (!doi) chuVien(c, nghi > 1 && dau ? 'Chuẩn bị' : `${vang ? 'Hiệp phụ ' : ''}${Math.max(0, Math.ceil(con))}`, w / 2, h * 0.935 + 6, 20, '#fffdf6'); else for (const i of [0, 1]) if (!joy[i].on) { c.globalAlpha = 0.7; chuVien(c, `${NGUOI[i].ten}: kéo ở nửa ${i ? 'trên' : 'dưới'}, thả tay để vụt`, w / 2, i ? h * 0.265 : h * 0.93, 14, '#fffdf6'); c.globalAlpha = 1; } });
       if (!over && !doi) veJoy(c, w, h, joy[0], s.fresh && diem[0] + diem[1] < 1 && Math.hypot(joy[0].x, joy[0].y) < 0.1, clock);
       if (!over && !doi) s.prompt(s.fresh && diem[0] + diem[1] < 1 ? (dist(ng[0], q) < H() * 0.72 && nghi <= 0 ? 'Thả tay ra để vụt mạnh!' : 'Kéo để chạy, lùa phết về lỗ phía trên') : '');
     },
     down(x, y, id) { const i = doi && y < s.h / 2 ? 1 : 0; if (ngon[i] >= 0) { danh(i ? 3 : 0); return; } ngon[i] = id; joy[i].down(x, y); },
     move(x, y, id) { const i = ngon.indexOf(id); if (i >= 0) joy[i].move(x, y); },
     up(_x, _y, ok, id) { const i = ngon.indexOf(id); if (i < 0) return; ngon[i] = -1; joy[i].up(); if (ok) danh(i ? 3 : 0); },
+    chamMan: true, tam: () => (doi ? [s.w / 2, s.h * 0.55] : [(ng[0].x * 2 + q.x) / 3, (ng[0].y * 2 + q.y) / 3]),
     phim(x, y) { const m = Math.hypot(x, y) || 1; joy[0].x = x / m; joy[0].y = y / m; },
     space(d) { if (d) danh(0); },
     soi: () => ({ ta: ng[0], q, lo: lo(0), nha: lo(1), H: H(), nghi, over, V: V() }),

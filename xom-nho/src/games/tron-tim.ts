@@ -112,6 +112,8 @@ export function create(s: Stage): Game {
   };
   const Q = 128 * u;
 
+  /** Phóng to rồi thì chạm về phía nào, cảnh trôi về phía đó. */
+  const nhinO: [number, number] = [w / 2, h * 0.6];
   return {
     layout() { anh.length = 0; for (const c of chos) anh.push(s.layer(Q, Q, (k) => veCho(k, c.k, Q))); },
     paint(c) {
@@ -152,7 +154,7 @@ export function create(s: Stage): Game {
         c.fillStyle = `rgba(30,14,22,${[0.35, 0.55, 0.74, 0.86][l] * clamp(t * 4, 0, 1)})`; c.fillRect(0, 0, w, h);
       }
     },
-    down: cham,
+    down(x, y) { nhinO[0] = x; nhinO[1] = y; cham(x, y); }, tam: () => nhinO,
   };
 }
 

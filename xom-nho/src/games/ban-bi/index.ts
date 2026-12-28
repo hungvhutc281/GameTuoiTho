@@ -127,6 +127,8 @@ export function create(s: Stage): Game {
     return '';
   };
 
+  /** Đang kéo ngắm thì cảnh đứng yên. */
+  const nhinO: [number, number] = [s.w / 2, s.h * 0.6];
   return {
     paint(c, w, h) {
       paintCourt(c, w, h, h * 0.13, 'nau', 14 + kieu);
@@ -172,11 +174,12 @@ export function create(s: Stage): Game {
       if (taiVach(V) && !aiming && !over && cho <= 0 && !may && kieu !== 1) for (const d of [-1, 1]) { const x = b.x + d * (b.r + lerp(24, 29, 0.5 + Math.sin(clock * 5) / 2) * u); c.fillStyle = '#fffdf6'; c.strokeStyle = INK; c.lineWidth = 2.4; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x + d * 9 * u, b.y); c.lineTo(x - d * 3 * u, b.y - 8 * u); c.lineTo(x - d * 3 * u, b.y + 8 * u); c.closePath(); c.fill(); c.stroke(); }
       s.prompt(loi());
     },
+    tam: () => { if (!aiming) { const q = V.lan ? V.nguoi[batI].bi : ta(); if (!q.lo) { nhinO[0] = q.x; nhinO[1] = q.y - (V.lan ? 0 : 60 * u); } } return nhinO; },
     down(x, y) { if (!V.lan && !over && cho <= 0 && !cua(V.toi)) { aiming = true; sx = x; sy = y; power = 0; } },
     move(x, y) {
       if (!aiming) return;
       const dx = sx - x, dy = sy - y, d = Math.hypot(dx, dy);
-      power = clamp(d / pull, 0, 1);
+      power = clamp((d * (s.man(1, 0)[0] - s.man(0, 0)[0])) / pull, 0, 1);
       if (d > 2) { ax = dx / d; ay = dy / d; }
     },
     up(x, y, ok) {

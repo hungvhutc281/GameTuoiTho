@@ -1,5 +1,6 @@
 // Ống nhòm buộc trên khẩu súng phốc: cả màn hình tối đi, chỉ còn nhìn qua một ống tre tròn, đưa vạch vào đích rồi mới bắn.
 import { INK, type Ctx } from '../../art/figures.ts';
+import { gocPhong } from '../../engine/do-hoa.ts';
 import type { V3 } from '../../stories/clay.ts';
 import type { Ngam } from './do-nem.ts';
 import type { KhungDuong } from './khung-duong.ts';
@@ -45,7 +46,7 @@ export interface DichNhom {
 }
 export interface CachNhom {
   /** Trong lòng ống thấy rộng mấy mét. */ rong: number; /** Viên đạn bay mấy mét một giây. */ bay: number; /** Ống nhòm tự lia theo đích nhiều hay ít, 0 tới 1. */ bam: number; /** Có chấm vàng báo chỗ đón đầu. */ don: boolean;
-  /** Mắt đang ở đâu. */ mat: () => V3; /** Vừa đưa ống nhòm lên thì nhìn vào đâu. */ toi: () => V3; ds: () => DichNhom[]; /** Lúc mới đưa lên, lệch khỏi đích chừng này mét. */ lech: number; con: () => number;
+  /** Mắt đang ở đâu. */ mat: () => V3; /** Vừa đưa ống nhòm lên thì nhìn vào đâu. */ toi: () => V3; ds: () => DichNhom[]; /** Không cho lia quá chừng này radian khỏi hướng đích. */ gioi?: number; /** Lúc mới đưa lên, lệch khỏi đích chừng này mét. */ lech: number; con: () => number;
 }
 /** Khẩu súng phốc có ống nhòm: giữ nút Bắn để ghé mắt vào, kéo cho vạch tới đích, buông tay là bắn. Chạm nhanh thì ống nhòm mở luôn, bấm Bắn mới nổ. */
 export class OngNhom {
@@ -79,11 +80,11 @@ export class OngNhom {
   buoc(dt: number, px: number, py: number) {
     this.mat_ = this.o.mat(); this.giat = max(0, this.giat - dt * 5); this.k = max(0, min(1, this.k + (this.mo ? dt * 6 : -dt * 7))); if (!this.mo) return; this.t += dt; const q = this.ngam, r = this.radPx, g = this.gan(), ds = this.o.ds(), moi = ds.map((d) => atan2(d.p[0] - this.mat_[0], d.p[2] - this.mat_[2]));
     if (q.dang && q.kieu !== 'phim') { const e = r * (q.kieu === 'cham' ? 1.25 : 1.9); this.yaw -= (q.dx - this.l[0]) * e; this.pit -= (q.dy - this.l[1]) * e; this.l = [q.dx, q.dy]; } if (px || py) { const e = this.goc * 0.0175 * dt * 0.85; this.yaw -= px * e; this.pit -= py * e; }
-    if (g.i >= 0) { const c = this.cu[g.i]; if (c !== undefined && g.lech < 1.4) { const e = moi[g.i] - c; if (abs(e) < 0.3) this.yaw += e * this.o.bam; } this.xa += (max(1.6, min(12, g.xa)) - this.xa) * min(1, dt * 1.6); } this.cu = moi; this.pit = max(-0.7, min(0.6, this.pit));
+    if (g.i >= 0) { const c = this.cu[g.i]; if (c !== undefined && g.lech < 1.4) { const e = moi[g.i] - c; if (abs(e) < 0.3) this.yaw += e * this.o.bam; } this.xa += (max(1.6, min(12, g.xa)) - this.xa) * min(1, dt * 1.6); } this.cu = moi; this.pit = max(-0.7, min(0.6, this.pit)); if (this.o.gioi && !(px || py)) { const y = this.huong(this.o.toi())[0], e = this.yaw - y, d = e - TAU * Math.round(e / TAU); if (abs(d) > this.o.gioi) this.yaw = y + Math.sign(d) * this.o.gioi; }
     if (this.khoa) { if (!this.o.con() && !q.dang) { this.khoa = false; this.sau = 0.6; } } else if (!q.dang && (this.sau -= dt) <= 0) this.dong();
   }
   /** Đưa máy quay vào đúng con mắt. */
-  nhin(dt: number) { const m = this.mat_, u = this.tia(), e = this.k * this.k * (3 - 2 * this.k); this.K.nhin(m, [m[0] + u[0] * 5, m[1] + u[1] * 5, m[2] + u[2] * 5], 56 + (this.goc - 56) * e, dt, 0); }
+  nhin(dt: number) { const m = this.mat_, u = this.tia(), e = this.k * this.k * (3 - 2 * this.k); /* Đang dán mắt vào ống nhòm thì nút phóng to chỉ kéo gần cảnh, máy vẫn ở đúng con mắt */ const z = this.K.phong; this.K.phong = 1; this.K.nhin(m, [m[0] + u[0] * 5, m[1] + u[1] * 5, m[2] + u[2] * 5], gocPhong(56 + (this.goc - 56) * e, 1 + (Math.max(1, z) - 1) * e), dt, 0); this.K.phong = z; }
   ve(c: Ctx, phim: boolean, nho = '', gap = '') {
     const g = this.gan(), ds = this.o.ds(), d = g.i >= 0 && g.lech < ds[g.i].r + 0.7 ? ds[g.i] : null, tr = this.trung(), dung = !!tr && !tr.cam && this.o.con() > 0, { w, h } = this.s; let don: [number, number] | undefined; if (d && this.o.don && !d.cam && d.v) { const T = g.xa / this.o.bay; if (hypot(...d.v) * T > 0.1) { const [x, y, th] = this.K.chieu(...this.toiKhi(d, T, 0)); if (th) don = [x - w / 2, y - h / 2]; } }
     veOngNhom(c, w, h, { k: this.k, t: this.t, dung, ten: d?.ten, xa: d ? g.xa : undefined, don: dung ? undefined : don, nho: nho || undefined, chu: gap || (tr?.cam ? 'Đừng bắn!' : dung ? (this.khoa ? (phim ? 'BẤM SPACE!' : 'BẤM BẮN!') : 'BUÔNG TAY!') : don ? 'Đưa vạch vào chấm vàng' : 'Kéo cho vạch vào đích') });

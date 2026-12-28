@@ -1,6 +1,7 @@
 import { sfx } from '../../audio.ts';
 import type { Ctx } from '../../art/figures.ts';
 import { thoai } from '../../am/thoai.ts';
+import { keu, sanVat } from '../../am/vat.ts';
 import { play, type Game, type Info, type Stage } from '../../engine/shell.ts';
 import { clamp, pick } from '../../engine/util.ts';
 import { MAX_ANGLE, MIN_POWER, TatLon, type GameEvent } from './logic.ts';
@@ -24,7 +25,7 @@ export function create(s: Stage): Game {
   let holding = false, armed = false, startX = 0, startY = 0, step = 0, thrown = !s.fresh, hand = 0;
   /** Nói thành tiếng, bóng nói hiện ít nhất đến khi nói xong. */
   const noi = (c: string, giay: number) => view.say(c, Math.max(giay, thoai(c, 'trai') + 0.2));
-  noi(pick(LINES.hello), 2.4);
+  noi(pick(LINES.hello), 2.4); void sanVat('cho');
 
   const readAim = (x: number, y: number) => {
     let dx = startX - x, dy = y - startY; // kéo xuống dưới là ném lên trên
@@ -50,6 +51,8 @@ export function create(s: Stage): Game {
         view.float(`+${e.points}`, can.x + 0.9, 1.2, can.z);
         noi(pick(LINES.hit), 1.5);
         break;
+      case 'thap': s.shake(0.3); sfx.canBounce(0.9); sfx.reo(); view.float(`Đổ cả tháp! +${e.points}`, can.x, 3.1, can.z, '#b9f07c', 26, 1.3); break;
+      case 'cho': keu('cho', { to: 0.6, dai: 0.8 }); view.float(e.viec === 'tha' ? 'Cún tha dép kìa!' : 'Gâu! Cún nhả dép rồi', game.cho.x, 3.3, game.cho.z, '#ffd23f', 20, 1.1); break;
       case 'ring': view.float(`Văng xa +${e.points}`, game.homeX - 1.5, 0.9, game.homeZ, '#b9f07c', 19, 0.9); break;
       case 'run': if (game.runner.on) view.float('Cẩn thận gà!', 0, 2.4, game.runner.z, '#ffb0a0', 20, 1.4); break;
       case 'pickup': sfx.pickup(); view.float('Về nhanh!', bi.x, 2.6, bi.z, '#fff', 24, 0.8); break;
@@ -107,7 +110,7 @@ export function create(s: Stage): Game {
       mang = bung;
       if (game.phase === 'aim') {
         s.prompt(aim.active && !thrown ? (aim.power >= MIN_POWER ? 'Thả tay để ném' : 'Kéo thêm chút nữa')
-          : !thrown ? 'Kéo dép xuống rồi thả' : game.wind ? (game.wind > 0 ? 'Gió thổi sang phải →' : '← Gió thổi sang trái') : '');
+          : !thrown ? 'Kéo dép xuống rồi thả' : game.thap ? 'Tháp ba lon! Ném trúng được thêm 20 điểm' : game.wind ? (game.wind > 0 ? 'Gió thổi sang phải →' : '← Gió thổi sang trái') : '');
       } else if (running) s.prompt(game.bi.stumble > 0 ? 'Vấp rồi!' : hold ? '' : game.bi.back ? 'Giữ để chạy về vạch!' : 'Giữ màn hình để chạy!', true);
       else if (game.phase !== 'over') s.prompt('');
       view.draw(c, game, aim, dt);
@@ -130,6 +133,8 @@ export function create(s: Stage): Game {
       aim.active = false;
     },
     space(d) { holding = d; },
+    soi: () => ({ phase: game.phase, home: [game.homeX, game.homeZ], sway: game.sway, wind: game.wind, thap: game.thap, cho: { ...game.cho }, hits: game.hits, lives: game.lives, pull: view.pull }),
+    chamMan: true, tam: () => view.tam(game),
   };
 }
 

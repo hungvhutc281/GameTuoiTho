@@ -207,6 +207,6 @@ function layOng() {
 const CAN: Can[] = [['betrai', 'ngan'], ['betrai', 'day'], ['begai', 'bim'], ['begai', 'bob'], ['begai', 'duoi'], ['ong', 'day']];
 export async function moAnh(): Promise<VeThat | null> {
   if (hinh) return V; await sanNguoi(CAN, 20000); if (!sanSang({ dang: 'betrai', toc: 'ngan' })) return null;
-  hinh = new WebGLRenderer({ antialias: !khongCard(), alpha: true }); hinh.setPixelRatio(1); W = 420; H = 560; hinh.setSize(W, H, false); hinh.setClearColor(0, 0); hinh.setScissorTest(true); hinh.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); hong = true; }); hinh.domElement.addEventListener('webglcontextrestored', () => { hong = false; });
+  hinh = new WebGLRenderer({ antialias: !khongCard(), alpha: true }); hinh.debug.checkShaderErrors = false; hinh.setPixelRatio(1); W = 420; H = 560; hinh.setSize(W, H, false); hinh.setClearColor(0, 0); hinh.setScissorTest(true); hinh.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); hong = true; }); hinh.domElement.addEventListener('webglcontextrestored', () => { hong = false; });
   canh = new Scene(); canh.add(new HemisphereLight('#fff8ee', '#e2c4a2', 2.5)); const d = new DirectionalLight('#fff1d8', 2.3); d.position.set(-0.7, 1.1, 1.2); canh.add(d); may = new OrthographicCamera(); may.near = 0.1; may.far = 20; may.position.set(0, SN * 8, CS * 8); may.lookAt(0, 0, 0); return V;
 }

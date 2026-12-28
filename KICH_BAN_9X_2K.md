@@ -338,6 +338,45 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 
 ---
 
+## Món chơi thêm, phóng to thu nhỏ và độ mượt
+
+**Hai nút phóng to, thu nhỏ** có ở mọi trò, cả dân gian lẫn 9x, 2k. Chạm một cái là một nấc, giữ thì phóng liên tục. Trên máy tính lăn chuột hoặc bấm phím cộng, phím trừ cũng được. Nút bấm trong trò luôn nằm yên một chỗ khi phóng to.
+
+**Sáu trò 9x, 2k**
+
+| Trò | Món thêm |
+|---|---|
+| Trêu chó | Rào tre nứa quanh con chó, nó húc nhiều thì thủng một lỗ. Que tre để vụt, khua dọc rào; nó ngoạm được que thì giằng co |
+| Ăn trộm ổi | Cây sào có rọ với quả ở xa. Kiến lửa bò lên phải phủi. Ông Nhâm lấy gậy chọc lên lá, chờ vòng khít mà né |
+| Bẻ ngô trộm | Giả làm bù nhìn, chú Bính lại soi tận mặt, phải nhịn hắt xì |
+| Tắm sông | Ống thụt bắn nước. Leo lên bè chuối giữ thăng bằng cho cả bọn xúm vào lật |
+| Pháo giấy | Ném vòng cổ vịt, đủ ba con được thưởng một con |
+| Ném bùn | Mẹt đỡ bùn, đỡ đúng lúc thì bùn bật ngược lại. Tát cả gầu bùn ở vũng nước |
+
+**Mười lăm trò dân gian**
+
+| Trò | Món thêm |
+|---|---|
+| Tạt lon | Tháp ba lon được 20 điểm, cún con tha mất dép |
+| Nhảy dây | Xoay một vòng trên không, nhặt sỏi, bạn vào nhảy đôi |
+| Đập niêu | Gõ thử nghe lạo xạo hay óc ách, kẹo rơi thì nhặt, niêu đung đưa |
+| Rồng rắn | Giang tay chắn thầy, vãi lá thuốc cho thầy mải nhặt |
+| Cờ lau | Cưỡi trâu dẹp đường |
+| Bịt mắt bắt dê | Vồ, gõ mõ cho dê kêu, dê đực húc |
+| Chuyền | Vỗ tay, đập chiếu, xoa đầu giữa hai bàn |
+| Cà kheo | Với quà treo trên dây, húc bạn cà kheo xông tới |
+| Bao bố | Vượt bó rơm, nhặt khúc mía |
+| Dung dăng dung dẻ | Nhảy qua vũng nước |
+| Kéo cưa | Đóng nêm khi gặp mắt gỗ, gọi bạn ngủ gật dậy |
+| Nhảy sạp | Xoay một vòng, nhặt khăn piêu |
+| Đấu vật | Ba thế liền thì bốc bổng, bị bốc thì ghì xuống |
+| Đánh đu | Giật quà treo hai bên |
+| Đẩy gậy | Dồn sức, đề phòng bạn kia cười gian rồi thả tay |
+
+**Độ khó đoạn chạy:** đo bằng máy chạy thử 200 ván mỗi mức, người chơi khá thắng khoảng 95, 75, 45 và 15 ván trong 100 ván, từ mức Dễ tới Siêu khó.
+
+---
+
 ## Hình ảnh và âm thanh
 
 - **Máy quay:** màn một đi theo sau lưng, lúc ngắm thì nhích lại gần. Trong ruộng ngô thì nhìn từ trên xuống, bò thì hạ thấp. Lúc chạy thì nhìn từ sau lưng, bị đuổi sát thì lùi ra cho thấy kẻ đuổi. Về tới nhà thì cắt sang góc trong sân, cả bọn chạy qua cổng về phía mình.

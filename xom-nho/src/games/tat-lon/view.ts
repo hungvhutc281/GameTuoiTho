@@ -1,6 +1,7 @@
 import { BI, TEO, INK, can as drawCan, chicken, dep as drawDep, kid, type Ctx, type LoaiLon } from '../../art/figures.ts';
 import { deo } from '../../art/nguoi-deo.ts';
 import { paintYard } from '../../art/scenery.ts';
+import { dog } from '../../art/que.ts';
 import type { Stage } from '../../engine/shell.ts';
 import { GRAVITY, MIN_POWER, RING_RADIUS, launch, type TatLon } from './logic.ts';
 
@@ -24,7 +25,7 @@ export class View {
   private hz = 1;
   private ring = { x: 0, z: 5 };
   private bubble = { text: '', t: 9, life: 0 };
-  private order: { z: number; id: number }[] = [0, 1, 2, 3, 4, 5].map((id) => ({ z: 0, id }));
+  private order: { z: number; id: number }[] = [0, 1, 2, 3, 4, 5, 6].map((id) => ({ z: 0, id }));
   private clock = 0;
   private keo = 0;
   /** Lon đang chơi: Coca hay bò húc. */
@@ -56,6 +57,8 @@ export class View {
 
   say(text: string, life = 1.6) { this.bubble.text = text; this.bubble.t = 0; this.bubble.life = life; }
 
+  /** Chỗ mắt nên nhìn khi phóng to: lúc ngắm thì nhìn cả đường ném, lúc chạy thì theo Bi. */
+  tam(g: { phase: string; bi: { x: number; z: number } }): [number, number] { const chay = g.phase !== 'aim'; return [this.px(chay ? g.bi.x * 0.8 : 0, chay ? g.bi.z : 1), chay ? this.py(0.6, g.bi.z) : this.h * 0.6]; }
   float(text: string, x: number, y: number, z: number, color = '#fff', size = 24, life = 1.1) {
     this.s.float(text, this.px(x, z), this.py(y, z), color, size, life);
   }
@@ -79,7 +82,7 @@ export class View {
     if (g.phase === 'aim' && aim.active) this.preview(g, aim);
 
     const o = this.order;
-    o[0].z = g.can.z; o[1].z = g.teo.z; o[2].z = g.bi.z - 0.01; o[3].z = g.dep.z; o[4].z = g.blocker.on ? g.blocker.z : -99; o[5].z = g.runner.on ? g.runner.z : -99;
+    o[0].z = g.can.z; o[1].z = g.teo.z; o[2].z = g.bi.z - 0.01; o[3].z = g.dep.z; o[4].z = g.blocker.on ? g.blocker.z : -99; o[5].z = g.runner.on ? g.runner.z : -99; o[6].z = g.cho.on ? g.cho.z : -99;
     for (let i = 0; i < o.length; i++) o[i].id = i;
     o.sort((a, b) => b.z - a.z);
     for (const e of o) {
@@ -89,6 +92,7 @@ export class View {
       else if (e.id === 3) this.drawDep(g);
       else if (e.id === 4 && g.blocker.on) this.drawChicken(g.blocker);
       else if (e.id === 5 && g.runner.on) this.drawChicken(g.runner);
+      else if (e.id === 6 && g.cho.on) { const d = g.cho, s = this.scale(d.z); this.shadow(d.x, d.z, 0.5); dog(this.c, this.px(d.x, d.z), this.py(0, d.z), 0.95 * s, d.dir, this.clock, '#d99b52', d.xong && d.t < 0.9); }
     }
     // Sắp xếp làm xáo trộn mảng, trả về thứ tự cũ cho khung sau.
     o.sort((a, b) => a.id - b.id);
@@ -139,6 +143,7 @@ export class View {
     const rot = lying ? (b.rest ? Math.PI / 2 : b.rot) : b.rot;
     const drop = lying && b.y < 0.2 ? h * 0.08 : 0;
     drawCan(this.c, this.px(b.x, b.z), this.py(b.y, b.z) + drop, h, rot, g.hits % 3 === 2, this.loai);
+    g.chong.forEach((q, i) => { const s2 = this.scale(q.z), nam = !g.thap; if (nam) this.shadow(q.x, q.z, 0.34, q.y); drawCan(this.c, this.px(q.x, q.z), this.py(q.y, q.z) + (nam && q.y < 0.2 ? LON * s2 * 0.08 : 0), LON * s2, nam ? (q.rest ? Math.PI / 2 : q.rot) : Math.sin(this.clock * 3 + i) * 0.02, false, i ? this.loai : this.loai === 'coca' ? 'bohuc' : 'coca'); });
   }
 
   private drawTeo(g: TatLon) {

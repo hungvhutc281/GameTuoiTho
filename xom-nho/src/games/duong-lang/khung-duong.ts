@@ -1,6 +1,7 @@
 // Khung vẽ của đường làng: máy quay, trời, nắng, bóng đổ, từng khúc đường nối nhau, chướng ngại, đồ nhặt và bụi bay.
 import { nhaChung } from '../../nguoi/kho.ts';
-import { BackSide, CanvasTexture, Color, DirectionalLight, DoubleSide, Fog, Group, HemisphereLight, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MirroredRepeatWrapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Scene, SphereGeometry, SRGBColorSpace, Vector3, WebGLRenderer, Euler, type Object3D } from 'three';
+import { BackSide, CanvasTexture, Color, DirectionalLight, DoubleSide, Fog, Group, HemisphereLight, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MirroredRepeatWrapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Scene, SphereGeometry, SRGBColorSpace, Vector3, WebGLRenderer, Euler, Object3D } from 'three';
+import { bam, batBong, datCo, gocPhong, khoiSoat } from '../../engine/do-hoa.ts';
 import { mayYeu, nacVe, net3D } from '../../engine/loop.ts';
 import { clamp } from '../../engine/util.ts';
 import { Clay, dungChung, ink, type V3 } from '../../stories/clay.ts';
@@ -9,8 +10,9 @@ import { TRE } from '../../stories/models.ts';
 import { hat } from '../tron-tim-xom/mon.ts';
 import { BIEN, KHUC, NHO, QUY, VE, bienRe, cauTre, congLang, dich, khuc, raoCao, type MonNho, type TenQuy, type Vung } from './canh.ts';
 import { MON } from '../tron-tim-xom/mon.ts';
-import { LAN, VAT, type Do, type Duong, type Vat } from './luat-chay.ts';
+import { LAN, VAT, type Do, type Duong, type TenVat, type Vat } from './luat-chay.ts';
 import { Cho, Nguoi, type Dang, type GiongCho } from './nguoi3d.ts';
+import { gomManh } from '../../thu/gom.ts';
 import { coThu } from '../../thu/kho-thu.ts';
 import { ThuSong, TuDo, type ViecThu } from '../../thu/song.ts';
 import type { TenThu } from '../../thu/thu.ts';
@@ -72,9 +74,9 @@ export class KhungDuong {
   readonly canvas = document.createElement('canvas'); readonly scene = new Scene(); readonly cam = new PerspectiveCamera(60, 1, 0.4, 170); private gl: WebGLRenderer; private fog = new Fog('#fff', 30, 78); private sun = new DirectionalLight('#fff', 2); private bau = new HemisphereLight('#fff', '#ccc', 1.7);
   private vom: Mesh; private troi = -1; private khucs = new Map<string, Mesh>(); private dangHien = new Set<Mesh>(); /** Vùng ít kiểu khúc thì có lúc một kiểu phải hiện hai nơi cùng lúc. */ private banSao = new Map<string, Mesh[]>(); private vungO: (i: number) => Vung = () => 'lang'; private choXay: [string, Vung, number][] = [];
   private hinh = new Map<string, Mesh>(); private kho = new Map<string, Object3D[]>(); private hien: Hien[] = []; private doHien = new Map<Do, Object3D>(); private phu: Hien[] = []; /** Người bán hàng hai bên chợ. */ cho_: NguoiCho[] = []; duong: Duong | null = null; private dan: Dan = { nho: 'bi', moi: 'xuong' }; private cuaDich: Mesh | null = null; private khoNguoi: Nguoi[] = [];
-  readonly tron = new DamHat(120, false); readonly det = new DamHat(110, true); private w = 1; private h = 1; private p = new Vector3(); private uonV = new Vector3(); private boNguoi = new Set<Nguoi>(); private boCho = new Set<Cho>(); private quay = { p: new Vector3(0, 4, 8), t: new Vector3(), fov: 60 }; private lac = 0; tam = 0; private congDich = 0; private nhom = new Group();
+  private demNguoi = 0; readonly tron = new DamHat(120, false); readonly det = new DamHat(110, true); private w = 1; private h = 1; private p = new Vector3(); private uonV = new Vector3(); private boNguoi = new Set<Nguoi>(); private boCho = new Set<Cho>(); private quay = { p: new Vector3(0, 4, 8), t: new Vector3(), fov: 60, /** Chỗ định tới ở khung hình trước. */ p0: new Vector3(), t0: new Vector3() }; private t1 = new Vector3(); /** Người chơi đang phóng to mấy lần: 1 là bình thường, nhỏ hơn 1 là lùi ra xa. */ phong = 1; private lac = 0; tam = 0; private congDich = 0; private nhom = new Group();
   constructor(khung: HTMLElement) {
-    this.gl = new WebGLRenderer({ canvas: this.canvas, antialias: !mayYeu(), powerPreference: 'high-performance' }); khung.insertBefore(this.canvas, khung.lastElementChild); this.gl.outputColorSpace = SRGBColorSpace; this.gl.shadowMap.enabled = nacVe() < 2; this.gl.shadowMap.type = PCFShadowMap;
+    this.gl = new WebGLRenderer({ canvas: this.canvas, antialias: !mayYeu(), powerPreference: 'high-performance' }); khung.insertBefore(this.canvas, khung.lastElementChild); khoiSoat(this.gl); this.gl.outputColorSpace = SRGBColorSpace; this.gl.shadowMap.enabled = nacVe() < 2; this.gl.shadowMap.type = PCFShadowMap;
     muc.visible = ink.visible = nacVe() < 3; const s = this.sun; s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0008; s.shadow.normalBias = 0.05; Object.assign(s.shadow.camera, { left: -13, right: 13, top: 24, bottom: -14, near: 1, far: 60 }); this.scene.add(s, s.target, this.bau, this.tron.m, this.det.m, this.nhom); this.scene.fog = this.fog;
     this.vom = new Mesh(new SphereGeometry(140, 40, 14, 0, TAU, PI * 0.12, PI * 0.6), new MeshBasicMaterial({ side: BackSide, fog: false, depthWrite: false })); this.vom.renderOrder = -5; this.vom.frustumCulled = false; this.scene.add(this.vom);
   }
@@ -93,6 +95,23 @@ export class KhungDuong {
   private xay(k: string, v: Vung, so: number) { const c = new Clay(); khuc(c, v, so); const m = luoi(c); m.visible = false; this.khucs.set(k, m); this.nhom.add(m); return m; }
   /** Xây thêm một khúc; trả về true khi đã đủ. */
   xayDan() { const x = this.choXay.shift(); if (x && !this.khucs.has(x[0])) this.xay(...x); else if (!x) { const d = this.choDan.shift(); if (d) { const n = this.nguoi(d); n.hien(false); this.khoNguoi.push(n); } } return !this.choXay.length && !this.choDan.length; }
+  private choAm: (() => Hien | Object3D | null)[] = []; private dangAm: (Hien | Object3D)[] = []; private daAm = new Set<string>(); private xinAm = 0;
+  /** Dựng sẵn mọi vật sẽ gặp dọc đường, từ lúc còn ở bảng chọn mức: để tới lúc chạy mới dựng thì mỗi con gà, mỗi gánh hàng hiện ra là hình khựng một cái. */
+  lamAm(vat: TenVat[], hang: string[], dan: Dan) {
+    this.dan = dan; if (hang.includes('re')) vat = [...vat, 'vach', 'canh', 'rao']; if (hang.includes('cua')) vat = [...vat, 'luy']; const them = (key: string, f: () => Hien | Object3D | null) => { if (!this.daAm.has(key)) { this.daAm.add(key); this.choAm.push(f); } };
+    for (const k of new Set(vat)) for (const so of [0, 1]) for (const lan of k === 'rao' ? [0, 9] : k === 'muong' || k === 'canh' || k === 'day' ? [9] : [0]) { if (so && !['ganh', 'dap', 'vach', 'luy', 'rao', 'chuoi'].includes(k)) continue; them(`${k}${so}${lan}`, () => (k === 'tru' ? null : this.dung({ s: 0, lan, k, v: 0, hang: 0, xong: false, trung: false, so }))); }
+    if (hang.includes('cong')) them('cong', () => { const o = this.muon('cong', congLang); this.nhom.remove(o); return o; }); if (hang.includes('re') || hang.includes('cua')) for (const l of [-1, 1]) them(`bien${l}`, () => { const o = this.muon(`bien${l}`, (c) => bienRe(c, l)); this.nhom.remove(o); return o; });
+    for (const q of ['nho', 'moi', 'mia', 'dep'] as const) them(`do-${q}-${q === 'nho' ? dan.nho : q === 'moi' ? dan.moi : ''}`, () => { const o = this.muon(this.khoaDo({ s: 0, lan: 0, y: 0, k: q, mat: false }), q === 'nho' ? NHO[dan.nho] : QUY[q === 'moi' ? dan.moi : q as TenQuy]); this.nhom.remove(o); return o; });
+  }
+  /** Làm thêm một món trong hàng chờ. Trả về true khi đã xong hết. */
+  amDan() { const f = this.choAm.shift(); if (f) { const o = f(); if (o) this.dangAm.push(o); } return !this.choAm.length; }
+  /** Vẽ thử những món vừa dựng ở dưới lòng đất đúng một khung, để máy nạp sẵn hình, rồi cất vào kho. */
+  private veAm(ve: () => void) {
+    const ds = this.dangAm; this.dangAm = []; const an: Object3D[] = []; for (const n of [...this.boNguoi, ...this.boCho]) if (!n.root.visible && !this.daThay.has(n)) { this.daThay.add(n); n.root.visible = true; n.root.position.y = -60; an.push(n.root); if (an.length > 1) break; }
+    for (const h of ds) for (const o of h instanceof Object3D ? [h] : [h.o, h.ng?.root, ...(h.ga ?? []).map((g) => g.o)]) if (o) { this.nhom.add(o); o.visible = true; o.position.y = -60; } ve();
+    for (const o of an) o.visible = false; for (const h of ds) if (h instanceof Object3D) this.nhom.remove(h); else this.thu(h); if (ds.length) this.xinAm = 0;
+  }
+  private daThay = new WeakSet<Nguoi | Cho>();
   /** Màn đầu có cảnh riêng thì cất con đường đi. */
   anDuong = false;
   /** Màn đầu là cái sân nằm ngay sau vạch xuất phát: chỉ cất mấy khúc đường phía sau. */
@@ -112,11 +131,11 @@ export class KhungDuong {
   private nhinThu: Vector3 | null = null; private boThu = new Map<ThuSong, TuDo | null>(); private khoThu = new Map<TenThu, ThuSong[]>(); private gioThu = 0;
   /** Thả một con vật biết đi lại, ăn, ngó nghiêng vào cảnh. Con nào chưa tải xong thì trả về null, chỗ gọi vẽ kiểu cũ. */
   thaThu(ten: TenThu, o: Tha): ThuSong | null {
-    if (!coThu(ten)) return null; const n = new ThuSong(ten, { cao: o.cao, mau: o.mau, boc: uon, nhe: o.nhe ?? true }); if (o.bong !== false) n.coBong(uon); n.root.position.set(o.x, o.y ?? 0, o.z); n.root.rotation.y = o.g ?? 0; this.scene.add(n.root); this.boThu.set(n, o.viec ? new TuDo(n, { r: o.r ?? 0, viec: o.viec, v: o.v, di: o.di }) : null); return n;
+    if (!coThu(ten)) return null; const n = new ThuSong(ten, { cao: o.cao, mau: o.mau, boc: uon, nhe: o.nhe ?? true }); gomManh(n.b); if (o.bong !== false) n.coBong(uon); n.root.position.set(o.x, o.y ?? 0, o.z); n.root.rotation.y = o.g ?? 0; this.scene.add(n.root); this.boThu.set(n, o.viec ? new TuDo(n, { r: o.r ?? 0, viec: o.viec, v: o.v, di: o.di }) : null); return n;
   }
   /** Dọn hết con vật của màn đầu. */
   donThu() { for (const n of this.boThu.keys()) { n.root.removeFromParent(); n.don(); } this.boThu.clear(); }
-  private layThu(ten: TenThu, cao: number) { const n = this.khoThu.get(ten)?.pop() ?? new ThuSong(ten, { cao, boc: uon, nhe: true }).coBong(uon); n.root.visible = true; this.nhom.add(n.root); return n; }
+  private layThu(ten: TenThu, cao: number) { let n = this.khoThu.get(ten)?.pop(); if (!n) { n = new ThuSong(ten, { cao, boc: uon, nhe: true }).coBong(uon); gomManh(n.b); } n.root.visible = true; this.nhom.add(n.root); return n; }
   private catThu(n: ThuSong) { n.root.visible = false; n.nhin = null; const k = this.khoThu.get(n.ten); if (k) k.push(n); else this.khoThu.set(n.ten, [n]); }
   duoi(n: Nguoi | Cho) { this.scene.remove(n.root, n.bong); n.don(); this.boNguoi.delete(n as Nguoi); this.boCho.delete(n as Cho); }
 
@@ -163,17 +182,25 @@ export class KhungDuong {
   uonDuong(x: number, dt: number, doc = 0) { this.congDich = x; const k = min(1, dt * 2.2); cong.value.x += (this.congDich - cong.value.x) * k; cong.value.y += (VONG + doc - cong.value.y) * k; }
 
   // ---------- Máy quay ----------
+  /** Nhân vật chính, để phóng to thì máy tiến lại gần nhân vật chứ không lướt qua mất. Trò nào muốn giữ cả hai con trong hình thì đặt `tamNhin`. */
+  nhanVat: { root: Object3D } | null = null; tamNhin: V3 | null = null; private huong = new Vector3(); private lechN = new Vector3();
+  private keoGan(P: Vector3, T: Vector3, z: number) {
+    const N = this.lechN, H = this.huong.copy(T).sub(P), D = H.length(), s = 1 / Math.sqrt(z), r = this.nhanVat?.root.position; H.divideScalar(D); let d = D;
+    if (this.tamNhin) N.set(...this.tamNhin); else if (r) N.set(r.x, r.y + 0.75, r.z); else N.copy(T);
+    N.sub(P); const sau = N.dot(H); N.addScaledVector(H, -sau); if (sau > 0.8 && sau < D * 1.7 && N.length() < sau * 0.62) { d = sau; N.multiplyScalar(max(0, 1 - 1.12 / z)); } else N.set(0, 0, 0);
+    P.addScaledVector(H, d * (1 - s)).add(N); T.add(N);
+  }
   /** Đưa máy quay tới chỗ mới; `em` càng lớn càng nhanh, 0 là nhảy thẳng tới. */
-  nhin(p: V3, t: V3, fov: number, dt: number, em: number) { const q = this.quay, k = em ? 1 - Math.exp(-dt * em) : 1; q.p.lerp(this.p.set(...p), k); q.t.lerp(this.p.set(...t), k); q.fov += (fov - q.fov) * k; }
+  nhin(p: V3, t: V3, fov: number, dt: number, em: number) { const q = this.quay, k = em ? 1 - Math.exp(-dt * em) : 1, z = this.phong, T = this.t1.set(...t), P = this.p.set(...p); if (z !== 1) { this.keoGan(P, T, z); P.y = max(P.y, 0.5); fov = gocPhong(fov, z); } if (em) { bam(q.p, q.p0, P, dt, em); bam(q.t, q.t0, T, dt, em); } else { q.p.copy(P); q.t.copy(T); } q.p0.copy(P); q.t0.copy(T); q.fov += (fov - q.fov) * k; }
   rung(s: number) { this.lac = max(this.lac, s); }
   /** Đang chạy bù cho máy chậm thì chỉ tính, không vẽ. */
   khongVe = false;
   /** Vẽ không kịp: vòng lặp đã tự hạ độ nét, chậm thêm lần nữa thì bỏ bóng đổ. */
   cham() {
     if (net3D(this.w, this.h) !== this.gl.getPixelRatio()) this.co(this.w, this.h);
-    muc.visible = ink.visible = nacVe() < 3; if (nacVe() > 1 && this.gl.shadowMap.enabled) { this.gl.shadowMap.enabled = false; this.scene.traverse((m) => { if (m instanceof Mesh) for (const x of [m.material].flat()) x.needsUpdate = true; }); }
+    muc.visible = ink.visible = nacVe() < 3; batBong(this.gl, this.sun, nacVe() < 2);
   }
-  co(w: number, h: number) { this.w = w; this.h = h; this.gl.setPixelRatio(net3D(w, h)); this.gl.setSize(w, h, false); this.cam.aspect = w / h; }
+  co(w: number, h: number) { this.w = w; this.h = h; datCo(this.gl, w, h); this.cam.aspect = w / h; }
   /** Màn hình dọc thì mở góc nhìn rộng hơn để thấy đủ ba làn. */
   gocNhin(rong: number, xa: number) { return clamp(MathUtils.radToDeg(2 * Math.atan(rong / 2 / xa / (this.w / this.h))), 46, 76); }
   /** `s` là chỗ người chơi đang đứng, để biết bày khúc đường nào. */
@@ -181,7 +208,7 @@ export class KhungDuong {
     this.gioThu += dt; for (const [n, td] of this.boThu) if (n.root.visible) { if (td) td.tick(this.gioThu, dt); else n.tick(this.gioThu, dt); }
     this.datKhuc(s, nguoc); this.tron.buoc(dt); this.det.buoc(dt); const q = this.quay, o = TROI[max(0, this.troi)]; this.lac = max(0, this.lac - dt * 1.6); const l = this.lac * 0.35; this.cam.position.copy(q.p).add(this.p.set((random() - 0.5) * l, (random() - 0.5) * l, 0)); this.cam.lookAt(q.t); if (this.cam.fov !== q.fov) { this.cam.fov = q.fov; } this.cam.updateProjectionMatrix(); this.cam.updateMatrixWorld();
     const z = Math.round(-s * 4) / 4 + (nguoc ? 5 : -5); this.sun.target.position.set(0, 0, z); this.sun.position.set(o.goc[0], o.goc[1], z + o.goc[2]); this.vom.position.set(this.cam.position.x, this.cam.position.y - 9 - (cong.value.y - VONG) * 5200, this.cam.position.z); this.vom.rotation.y = 0.9 + cong.value.x * 40;
-    this.fog.near = 34; this.fog.far = 80; muc.uniforms.near.value = 26; muc.uniforms.far.value = 70; sotSang.value = 1; this.uonV.set(cong.value.x, -cong.value.y, 0).transformDirection(this.cam.matrixWorldInverse).multiplyScalar(Math.hypot(cong.value.x, cong.value.y)); if (this.khongVe) return; this.gl.render(this.scene, this.cam); this.tam = this.gl.info.render.triangles;
+    this.fog.near = 34; this.fog.far = 80; muc.uniforms.near.value = 26; muc.uniforms.far.value = 70; sotSang.value = 1; this.uonV.set(cong.value.x, -cong.value.y, 0).transformDirection(this.cam.matrixWorldInverse).multiplyScalar(Math.hypot(cong.value.x, cong.value.y)); if (this.khongVe) return; if (dt > 0 && this.choAm.length && ++this.xinAm % 9 === 0) this.amDan(); if (this.dangAm.length || this.boNguoi.size + this.boCho.size !== this.demNguoi) { this.demNguoi = this.boNguoi.size + this.boCho.size; this.veAm(() => this.gl.render(this.scene, this.cam)); } else this.gl.render(this.scene, this.cam); this.tam = this.gl.info.render.triangles;
   }
   get lenh() { return this.gl.info.render.calls; }
   /** Điểm trong cảnh nằm ở đâu trên màn hình, tính cả độ cong của đường. */

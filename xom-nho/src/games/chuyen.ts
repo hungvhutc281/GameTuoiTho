@@ -1,7 +1,7 @@
 // Chơi chuyền: tung bóng lên, nhặt que cho kịp, rồi bắt bóng trước khi chạm đất. Vừa chơi vừa đọc đồng dao.
 import { phat, sfx } from '../audio.ts';
 import { HOA, INK, TEO, FRIENDS, kid, type Ctx } from '../art/figures.ts';
-import { gay } from '../art/hoi.ts';
+import { chuVien, gay, nutTo } from '../art/hoi.ts';
 import { deo } from '../art/nguoi-deo.ts';
 import { hinh } from '../art/vat-that.ts';
 import { paintCourt, shade } from '../art/props.ts';
@@ -41,6 +41,14 @@ export function create(s: Stage): Game {
   };
   rai();
 
+  // Hết mười que thì tung bóng múa tay: làm đủ các động tác theo thứ tự trước khi bóng rơi xuống
+  const MUA = ['Vỗ tay', 'Đập chiếu', 'Xoa đầu']; let mua: { ds: number[]; i: number; t: number; dai: number; nham: number } | null = null, dongTac = -1, dongT = 0, choMua = 0; const lunM = [0, 0, 0], oM = (i: number) => ({ x: w * (0.055 + i * 0.3), y: h * 0.525, w: w * 0.28, h: Math.min(74, h * 0.115) });
+  const batMua = () => { const n = [2, 3, 4, 5][l], ds: number[] = []; for (let i = 0; i < n; i++) { let v = Math.floor(Math.random() * 3); if (v === ds[i - 1]) v = (v + 1 + Math.floor(Math.random() * 2)) % 3; ds.push(v); } mua = { ds, i: 0, t: 0, dai: [3, 2.7, 2.6, 2.5][l], nham: 0 }; sfx.whoosh(); s.float('Chuyền tay nào!', w / 2, h * 0.36, '#ffd23f', 28, 1); };
+  const lamMua = (v: number) => {
+    const m = mua; if (!m || m.i >= m.ds.length || m.nham > 0) return; lunM[v] = 1; if (v !== m.ds[m.i]) { m.nham = 0.35; phat('truot', { to: 0.4 }); s.float('Nhầm rồi!', w / 2, h * 0.46, '#ffb0a0', 20, 0.4); return; }
+    m.i++; dongTac = v; dongT = 0.28; if (v === 0) sfx.clap(); else if (v === 1) phat('go2', { to: 0.6 }); else phat('ne', { to: 0.5 }); if (m.i === m.ds.length) sfx.right();
+  };
+  const xongMua = () => { const m = mua!; mua = null; bx = tay.x; by = tay.y; if (m.i >= m.ds.length) { got += 3; s.stat(0, got); nhip = 1; sfx.pickup(); sfx.reo(); s.float('Chuyền đẹp! +3', w / 2, h * 0.36, '#b9f07c', 28, 1.1); } else { phat('cau', { to: 0.6 }); s.float('Hụt chuyền, không sao!', w / 2, h * 0.36, '#ffe0b0', 22, 1.1); } choRai = 0.7; };
   const truot = (vi: string) => {
     mang--; bay = -1; roi = 0.7; nghi = 1.2; sfx.miss(); s.lives(mang); s.shake(0.15);
     for (const q of ques) if (q.o === 'tay') { q.o = 'dat'; q.t = 0; }
@@ -54,7 +62,7 @@ export function create(s: Stage): Game {
     got += n; lan++; s.stat(0, got);
     if (!con()) { // hết mười que thì lên bàn
       sfx.clap(); sfx.close(); sfx.reo(); nghi = 1.1; if (ban >= 4) ban = 0; else ban++;
-      choRai = 0.75;
+      choMua = 0.8;
     }
   };
   let choRai = 0; // chờ một nhịp rồi rải que mới
@@ -68,8 +76,10 @@ export function create(s: Stage): Game {
 
   const cham = (x: number, y: number) => {
     if (over || roi > 0) return;
+    if (mua) { for (const i of [0, 1, 2]) { const o = oM(i); if (x > o.x - 6 && x < o.x + o.w + 6 && y > o.y - 12 && y < o.y + o.h + 16) lamMua(i); } return; }
+    if (choMua > 0) return;
     const gan = Math.hypot(x - bx, y - by) < 62 * u || (y > h * 0.76);
-    if (bay < 0) { if (nghi <= 0 && choRai <= 0) tung(); return; }
+    if (bay < 0) { if (nghi <= 0 && choRai <= 0 && choMua <= 0) tung(); return; }
     const muon = dai - bay < M.bat[l]; // bóng sắp tới tay
     if (gan && muon) { batBong(); return; }
     if (cam() >= phai) return;
@@ -82,6 +92,8 @@ export function create(s: Stage): Game {
     clock += dt; loi.t += dt; nhip = Math.max(0, nhip - dt * 4); roi = Math.max(0, roi - dt);
     for (const q of ques) q.t += dt;
     if (choRai > 0 && (choRai -= dt) <= 0) rai();
+    dongT = Math.max(0, dongT - dt); for (const i of [0, 1, 2]) lunM[i] = Math.max(0, lunM[i] - dt * 6); if (choMua > 0 && (choMua -= dt) <= 0) batMua();
+    if (mua) { const m = mua; m.t += dt; m.nham = Math.max(0, m.nham - dt); const e = clamp(m.t / m.dai, 0, 1); bx = tay.x + Math.sin(e * Math.PI) * w * 0.05; by = lerp(tay.y, h * 0.2, 4 * e * (1 - e)); if (e >= 1) xongMua(); return; }
     if (bay >= 0) {
       bay += dt; const e = clamp(bay / dai, 0, 1), c = 4 * e * (1 - e);
       bx = tay.x + Math.sin(e * Math.PI) * w * 0.05; by = lerp(tay.y, dinh, c);
@@ -108,26 +120,32 @@ export function create(s: Stage): Game {
     frame(dt, c) {
       step(dt);
       const muon = bay >= 0 && dai - bay < M.bat[l], du = cam() >= phai;
-      if (!over) s.prompt(!s.fresh || got > 5 ? '' : bay < 0 ? (nghi <= 0 ? 'Chạm quả bóng để tung lên' : '') : !du ? (phai > 1 ? `Chạm ${phai} que trên chiếu` : 'Nhặt một que, nhanh lên!') : l === 0 ? 'Đủ rồi, chờ bóng rơi vào tay' : muon ? 'Chạm bóng để bắt!' : 'Chờ bóng rơi xuống…', muon && du && l > 0);
+      if (!over) s.prompt(mua ? (mua.i < mua.ds.length ? `Chạm: ${MUA[mua.ds[mua.i]]}!` : 'Xong rồi, bóng rơi vào tay!') : !s.fresh || got > 5 ? '' : bay < 0 ? (nghi <= 0 ? 'Chạm quả bóng để tung lên' : '') : !du ? (phai > 1 ? `Chạm ${phai} que trên chiếu` : 'Nhặt một que, nhanh lên!') : l === 0 ? 'Đủ rồi, chờ bóng rơi vào tay' : muon ? 'Chạm bóng để bắt!' : 'Chờ bóng rơi xuống…', muon && du && l > 0);
       for (const q of ques) if (q.o === 'dat') veQue(c, q.x, q.y, q.a, q.m, bay >= 0 && !du && l === 0);
       // Bạn Hoa: một tay nắm que vừa nhặt, tay kia ngửa ra tung và đỡ quả bưởi non
       const sz = 176 * u, r = 17 * u * (1 + nhip * 0.2), nh = bay >= 0 ? (bay < 0.18 ? -7 * (1 - bay / 0.18) : 0) : nhip * 4, X = tay.x - sz * 0.34, Y = tay.y + r * 0.9 + sz * 0.58, qx = X - sz * 0.27, qy = Y - sz * 0.53;
       const xong = ques.filter((q) => q.o === 'xong').length; for (let i = 0; i < xong; i++) veQue(c, w * 0.8 + ((i * 7) % 5) * u, h * 0.955 - i * 6.5 * u, ((i * 5) % 3) * 0.05 - 0.05, '#d9b061', false);
       shade(c, X, Y, sz * 0.24);
       const que = ques.filter((q) => q.o === 'tay'); que.forEach((q, i) => { const e = clamp(q.t / 0.18, 0, 1), goc = -1.95 + (i - (que.length - 1) / 2) * 0.17; veQue(c, lerp(q.x, qx + Math.cos(goc) * 18 * u, e), lerp(q.y, qy + Math.sin(goc) * 14 * u, e) - Math.sin(e * Math.PI) * 24, lerp(q.a, goc, e), q.m, false); });
-      deo(c, X, Y, sz, HOA, { quay: 0.18, nhun: 0.1 + nhip * 0.1, tay: [[-27, -53], [34, -58 + nh]], siet: false, mood: roi > 0 ? 'lo' : 'cuoi' });
+      deo(c, X, Y, sz, HOA, { quay: 0.18, nhun: dongT > 0 && dongTac === 1 ? 0.5 : 0.1 + nhip * 0.1, tay: dongT > 0 ? ([[[-3, -52], [4, -52]], [[-24, -20], [24, -20]], [[-9, -96], [9, -96]]] as [[number, number], [number, number]][])[dongTac] : mua ? [[-22, -50], [22, -50]] : [[-27, -53], [34, -58 + nh]], siet: false, mood: roi > 0 ? 'lo' : 'cuoi' });
       // Quả bóng và vòng bắt bóng
       if (bay >= 0 && du && l > 0) { c.strokeStyle = muon ? '#ffd23f' : 'rgba(255,253,246,.8)'; c.lineWidth = 6; c.beginPath(); c.arc(tay.x, tay.y, (27 + (muon ? 6 * Math.sin(clock * 20) : 0) + clamp((dai - bay - M.bat[l]) * 70, 0, 80)) * u, 0, TAU); c.stroke(); }
-      if (!hinh(c, 'buoi', bx, by, r * 2.05, bay >= 0 ? bay * 4 : 0)) { c.fillStyle = '#8fb84b'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(bx, by, r, 0, TAU); c.fill(); c.stroke(); }
-      if (bay < 0 && nghi <= 0 && choRai <= 0 && !over) { c.strokeStyle = `rgba(255,210,63,${0.6 + 0.4 * Math.sin(clock * 6)})`; c.lineWidth = 5; c.beginPath(); c.arc(bx, by, r * 1.7, 0, TAU); c.stroke(); }
+      if (!hinh(c, 'buoi', bx, by, r * 2.05, bay >= 0 ? bay * 4 : mua ? mua.t * 4 : 0)) { c.fillStyle = '#8fb84b'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(bx, by, r, 0, TAU); c.fill(); c.stroke(); }
+      if (mua && !over) s.tren(c, () => {
+        const m = mua!; for (const i of [0, 1, 2]) { const o = oM(i), dung = m.ds[m.i] === i; nutTo(c, o.x, o.y, o.w, o.h, MUA[i], dung && l < 2 ? '#d8901a' : ['#c23a24', '#1f6f66', '#5a4a9c'][i], lunM[i], 19); if (dung && l < 2) { c.strokeStyle = '#ffd23f'; c.lineWidth = 5; c.beginPath(); c.roundRect(o.x - 5, o.y - 5, o.w + 10, o.h + 12, 20); c.stroke(); } }
+        m.ds.forEach((v, i) => { const x = w / 2 + (i - (m.ds.length - 1) / 2) * Math.min(92, w * 0.19); c.globalAlpha = i < m.i ? 0.35 : 1; chuVien(c, MUA[v], x, h * 0.44, i === m.i ? 17 : 14, i < m.i ? '#b9f07c' : i === m.i ? '#ffd23f' : '#fffdf6'); c.globalAlpha = 1; });
+      });
+      if (bay < 0 && nghi <= 0 && choRai <= 0 && choMua <= 0 && !mua && !over) { c.strokeStyle = `rgba(255,210,63,${0.6 + 0.4 * Math.sin(clock * 6)})`; c.lineWidth = 5; c.beginPath(); c.arc(bx, by, r * 1.7, 0, TAU); c.stroke(); }
       // Câu đồng dao đang đọc
-      if (loi.chu && loi.t < 2.2 && roi <= 0) {
+      if (loi.chu && loi.t < 2.2 && roi <= 0) s.tren(c, () => {
         const e = clamp(loi.t / 0.15, 0, 1); c.globalAlpha = clamp((2.2 - loi.t) * 3, 0, 1); c.font = `400 ${(25 + 6 * e) * u}px Bungee, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
         const bw = c.measureText(loi.chu).width + 34 * u; c.fillStyle = '#fffdf6'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(w / 2 - bw / 2, h * 0.235 - 23 * u, bw, 46 * u, 16); c.fill(); c.stroke(); c.fillStyle = '#c23a24'; c.fillText(loi.chu, w / 2, h * 0.235 + 2); c.globalAlpha = 1;
-      }
+      });
     },
-    down: cham,
-    space(d) { if (d) cham(tay.x, tay.y); },
+    down: cham, tam: () => [lerp(w / 2, tay.x, 0.4), lerp(h * 0.68, by, 0.35)],
+    space(d) { if (d && !mua) cham(tay.x, tay.y); },
+    phim(x, y) { if (x < 0) lamMua(0); else if (y > 0) lamMua(1); else if (x > 0) lamMua(2); },
+    soi: () => ({ bay, dai, k: k(), cam: cam(), phai, ques: ques.filter((q) => q.o === 'dat').map((q) => [q.x, q.y]), mua: mua && { ds: mua.ds, i: mua.i, t: mua.t }, nghi, choRai, choMua, got, over, bat: M.bat[l], tay }),
   };
 }
 

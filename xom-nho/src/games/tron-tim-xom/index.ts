@@ -38,12 +38,13 @@ export function create(s: Stage): Game {
   const cuoi = new Map<Be, number>();
   K.doiBan(ai, kieu === 0); K.co_(s.w, s.h);
 
+  let phong = 1;
   const ti = () => s.w / s.h, tam = (rong: number) => max(13, rong / (0.7677 * ti()));
   const nhin = (): Nhin => {
     if (buoc === 'chon') return { x: 0, z: 0.4, xa: 36.5 / (0.7677 * ti()), nghieng: 1.36, em: 5 };
     const p = kieu === 0 ? V.be[0] : V.bong, dem = V.bong.pha === 'dem';
-    if (dem && kieu !== 0) return { x: V.bong.x, z: V.bong.z + 1, xa: tam(muc < 2 ? 13 : 10), nghieng: 0.9, em: 2.4 };
-    return { x: clamp(p.x, -12.5, 12.5), z: clamp(p.z, -11.6, 11.2) + 0.3, xa: tam(kieu === 0 ? 9 : 10.6), nghieng: 0.9, y: kieu === 0 ? 0.4 : 1, em: 6 };
+    if (dem && kieu !== 0) return { x: V.bong.x, z: V.bong.z + 1, xa: tam(muc < 2 ? 13 : 10) / phong, nghieng: 0.9, em: 2.4 };
+    return { x: clamp(p.x, -12.5, 12.5), z: clamp(p.z, -11.6, 11.2) + 0.3, xa: tam(kieu === 0 ? 9 : 10.6) / phong, nghieng: 0.9 - (phong - 1) * 0.16, y: kieu === 0 ? 0.4 : 1, em: 6 };
   };
 
   // ---------- Chuyền máy: từng người chọn chỗ trốn ----------
@@ -179,7 +180,7 @@ export function create(s: Stage): Game {
   };
 
   return {
-    layout() { K.co_(s.w, s.h); },
+    layout() { K.co_(s.w, s.h); }, phong(z) { phong = z; },
     paint(c, w, h) { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f0b98a'); g.addColorStop(1, '#98bd5c'); c.fillStyle = g; c.fillRect(0, 0, w, h); },
     frame(dt, c) {
       if (!dt) { // sau bảng chọn: bay lượn quanh sân cho bé ngắm, chỉ vẽ chừng 24 hình mỗi giây

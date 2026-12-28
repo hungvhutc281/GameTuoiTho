@@ -36,6 +36,8 @@ export type GameEvent =
   | { type: 'home'; close: boolean; points: number }
   | { type: 'miss'; near: boolean }
   | { type: 'caught' }
+  | { type: 'thap'; points: number }
+  | { type: 'cho'; viec: 'tha' | 'nha' }
   | { type: 'chicken'; reason: 'dep' | 'bump' }
   | { type: 'over' };
 
@@ -78,6 +80,11 @@ export class TatLon {
   runner: Chicken = { on: false, x: 0, z: 0, dir: 1, speed: 0, scared: 0, y: 0 };
   blocker: Chicken = { on: false, x: 0, z: 0, dir: 1, speed: 0, scared: 0, y: 0 };
   wind = 0;
+  /** Tháp ba lon: hai lon chồng thêm lên trên lon chính. */
+  thap = false;
+  chong: Body[] = [];
+  /** Chó con chạy ra tha dép; (toiX, toiZ) là chỗ nó nhả dép. */
+  cho = { on: false, x: 0, z: 0, dir: 1, t: 0, ngam: false, xong: false, toiX: 0, toiZ: 0 };
 
   private events: GameEvent[] = [];
   /** Chỗ sẽ đặt lon ở lượt sau. */
@@ -142,6 +149,8 @@ export class TatLon {
     this.clock += h;
     this.stepChicken(this.blocker, h, true);
     this.stepChicken(this.runner, h, false);
+    for (const b of this.chong) this.moveBody(b, h, 0.42, 5, 'can');
+    if (this.cho.on) this.stepCho(h);
 
     switch (this.phase) {
       case 'fly': this.stepFly(h); break;
@@ -186,7 +195,7 @@ export class TatLon {
 
     const dx = c.x - d.x, dz = c.z - d.z;
     const dist = Math.hypot(dx, dz);
-    if (this.canUp && dist < CAN_RADIUS + DEP_RADIUS && d.y < CAN_HEIGHT + 0.08) {
+    if (this.canUp && dist < CAN_RADIUS + DEP_RADIUS && d.y < CAN_HEIGHT + (this.thap ? 1.5 : 0.08)) {
       this.hitCan(dx / (dist || 1), dz / (dist || 1));
       return;
     }
@@ -216,6 +225,10 @@ export class TatLon {
     this.bestStreak = Math.max(this.bestStreak, this.streak);
     const points = 10 * this.multiplier;
     this.score += points;
+    if (this.thap) { // cả tháp đổ tung tóe
+      this.thap = false; this.score += 20; this.events.push({ type: 'thap', points: 20 });
+      this.chong.forEach((b, i) => { b.vx = c.vx * 0.6 + (i ? -1 : 1) * (1.2 + this.rng() * 1.6); b.vz = c.vz * (0.5 + this.rng() * 0.5); b.vy = 2.6 + this.rng() * 1.6; b.spin = (i ? -1 : 1) * (6 + this.rng() * 6); b.rest = false; });
+    }
     this.events.push({ type: 'hit', force: clamp(speed / 13, 0, 1), points, double: this.multiplier > 1 });
     this.go('settle');
   }
@@ -237,10 +250,17 @@ export class TatLon {
     const withChicken = this.rank >= 3 && this.rng() < clamp(0.4 + this.rank * 0.02, 0, 0.8);
     if (withChicken) this.sendRunner();
 
+    const cho = this.cho; cho.on = !withChicken && this.rank >= 2 && dep.z > 2 && this.rng() < 0.45; // chó con rình sẵn bên sân
+    if (cho.on) {
+      const g = dep.x > 0 ? -1 : 1; cho.x = dep.x + g * 3.6; cho.z = dep.z + 0.1; cho.dir = -g; cho.t = 0; cho.ngam = cho.xong = false;
+      cho.toiX = clamp(dep.x - g * (1.1 + this.rng() * 0.7), -2.5, 2.5); cho.toiZ = clamp(dep.z + 0.5 + this.rng() * 0.8, 2, 9);
+      bi.length = Math.hypot(cho.toiX - HOME_X, cho.toiZ) + 0.5;
+    }
     // Lon văng càng xa thì càng nhiều thời gian, nhưng luôn đủ để chạy kịp.
     const ideal = (2 * bi.length) / RUN_SPEED + 0.55;
     const margin = Math.max(1.0, 1.4 - this.rank * 0.016);
-    const lo = ideal * margin + (withChicken ? 0.65 : 0);
+    const lo = ideal * margin + (withChicken ? 0.65 : cho.on ? 0.55 : 0);
+    if (cho.on) bi.length = Math.hypot(dep.x - HOME_X, dep.z);
     const path = Math.hypot(can.x - teo.x, can.z - teo.z) + Math.hypot(can.x - this.homeX, can.z - this.homeZ);
     const fixed = 0.45; // thời gian đặt lon xuống
     this.deadline = clamp(fixed + 0.25 + path / 4, lo, lo * 1.2);
@@ -264,6 +284,17 @@ export class TatLon {
     r.dir = this.rng() < 0.5 ? 1 : -1;
     r.x = cx - r.dir * r.speed * when;
     r.on = true; r.scared = 0; r.y = 0;
+  }
+
+  /** Chó con: chạy tới ngoạm dép, tha đi một quãng rồi nhả ra đứng sủa; Bi tới giành trước thì nó bỏ chạy. */
+  private stepCho(h: number) {
+    const { cho, dep, bi } = this; cho.t += h;
+    const toi = (x: number, z: number, v: number) => { const dx = x - cho.x, dz = z - cho.z, d = Math.hypot(dx, dz); if (Math.abs(dx) > 0.05) cho.dir = Math.sign(dx); if (d <= v * h) { cho.x = x; cho.z = z; return true; } cho.x += (dx / d) * v * h; cho.z += (dz / d) * v * h; return false; };
+    if (cho.xong) { if (cho.t > 0.9) { cho.x += cho.dir * 5 * h; if (Math.abs(cho.x) > 8) cho.on = false; } return; }
+    if (this.hasDep || this.phase !== 'run') { cho.ngam = false; cho.xong = true; cho.t = 0.5; return; }
+    if (!cho.ngam) { if (toi(dep.x - cho.dir * 0.5, dep.z - 0.12, 6)) { cho.ngam = true; this.events.push({ type: 'cho', viec: 'tha' }); } return; }
+    if (toi(cho.toiX, cho.toiZ, 2.7)) { cho.ngam = false; cho.xong = true; cho.t = 0; dep.y = 0; this.events.push({ type: 'cho', viec: 'nha' }); }
+    dep.x = cho.x + cho.dir * (cho.ngam ? 0.45 : 0.65); dep.z = cho.z + 0.12; dep.y = cho.ngam ? 0.42 : 0; bi.length = Math.hypot(dep.x - HOME_X, dep.z);
   }
 
   private stepRun(h: number, hold: boolean) {
@@ -327,7 +358,7 @@ export class TatLon {
         break;
       case 'fetch':
         if (this.walk(can.x, can.z + 0.05, h)) {
-          this.canHeld = true;
+          this.canHeld = true; this.chong.length = 0; // ôm cả chồng lon đi
           this.teoGo('carry');
         }
         break;
@@ -442,7 +473,8 @@ export class TatLon {
     this.hasDep = true;
     bi.x = HOME_X; bi.z = 0; bi.out = 0; bi.back = false; bi.stumble = 0; bi.speed = 0;
     teo.state = 'watch'; teo.x = this.homeX + 1.7; teo.z = this.homeZ + 0.6; teo.moving = 0;
-    this.runner.on = false;
+    this.runner.on = false; this.cho.on = false;
+    this.thap = this.hits % 4 === 3; this.chong = this.thap ? [0, 1].map((i) => ({ ...body(), x: this.homeX, z: this.homeZ, y: 0.7 * (i + 1) })) : [];
     blocker.on = this.rank >= 10 && this.rng() < 0.6;
     if (blocker.on) {
       blocker.z = this.homeZ * 0.62;

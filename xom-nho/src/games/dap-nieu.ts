@@ -1,5 +1,5 @@
 // Đập niêu: nhìn vị trí niêu, bịt mắt, nghe bạn chỉ đường rồi vung gậy.
-import { gay } from '../art/hoi.ts';
+import { gay, nutTo } from '../art/hoi.ts';
 import { tayO } from '../art/nguoi-that.ts';
 import { trongTay } from '../art/vat-that.ts';
 import { phat, sfx } from '../audio.ts';
@@ -8,7 +8,8 @@ import { paintCourt, pot, potSign, shade } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
 import { TAU, clamp, lerp, rand } from '../engine/util.ts';
 
-interface Pot { x: number; kind: 'keo' | 'nuoc'; broken: boolean }
+interface Keo { x: number; y: number; vx: number; vy: number; day: number; mau: string; a: number }
+interface Pot { x0: number; lac: number; x: number; kind: 'keo' | 'nuoc'; broken: boolean }
 
 export function create(s: Stage): Game {
   const from = [0, 3, 5, 8][s.level] ?? 0;
@@ -19,13 +20,28 @@ export function create(s: Stage): Game {
   const barY = () => s.h * 0.34;
   const btnY = () => s.h * 0.84;
 
+  // Đập trúng thì kẹo đổ ra, chạm mà nhặt; đủ sáu cái đổi được một gậy. Chưa chắc niêu nào thì gõ thử nghe tiếng.
+  let keos: Keo[] = [], nhat = 0, tong = 0, goNghi = 0, nGo = 0, soGo = 0, dua = false;
+  const doKeo = (x: number, y: number) => { const M = ['#e5482f', '#ffd23f', '#5fae4a', '#4fa6d8', '#e58ac0']; keos = Array.from({ length: 7 + s.level }, (_, i) => ({ x, y, vx: rand(-0.42, 0.42) * s.w, vy: rand(-260, -60), day: s.h * rand(0.6, 0.76), mau: M[i % 5], a: rand(0, 6) })); };
+  const nhatKeo = (px: number, py: number) => { let g = -1, d0 = 48; keos.forEach((k, i) => { const [x, y] = s.raMan(k.x, k.y), d = Math.hypot(x - px, y - py); if (d < d0) { d0 = d; g = i; } }); if (g < 0) return; const k = keos[g]; keos.splice(g, 1); nhat++; tong++; sfx.pickup(); if (nhat >= 6) { nhat = 0; if (sticks < 3) { s.lives(++sticks); s.float('Đủ sáu kẹo, đổi thêm một gậy!', s.w / 2, s.h * 0.5, '#b9f07c', 21, 1.4); } else s.float('Đầy túi kẹo rồi!', s.w / 2, s.h * 0.5, '#ffd23f', 24, 1.2); sfx.reo(); } else s.float(`Kẹo ${nhat}/6`, k.x, k.y - 24, '#ffd23f', 18, 0.5); };
+  const goThu = () => {
+    nGo = 1; if (phase !== 'di' || over || goNghi > 0) return; goNghi = 1.3; soGo++; const X = s.w / 2, Y = s.h * 0.66, p = pots.find((q) => Math.abs(q.x - x) < half * 0.95);
+    if (t < walk * 0.55) { phat('vut', { to: 0.3 }); s.float('Còn xa, gậy chưa chạm tới!', X, Y, '#ffe0b0', 19, 0.9); }
+    else if (!p) { phat('vut', { to: 0.4 }); s.float('Khua vào không khí…', X, Y, '#ffe0b0', 20, 0.9); }
+    else if (p.kind === 'keo') { phat('go2', { to: 0.6, cao: 5 }); phat('tre', { to: 0.4, tre: 0.12 }); s.float('Lạo xạo… có kẹo đấy!', X, Y, '#b9f07c', 23, 1); }
+    else { phat('go2', { to: 0.6, cao: -5 }); sfx.splash(); s.float('Óc ách… toàn là nước!', X, Y, '#a9dcff', 23, 1); }
+  };
+  const veKeo = (c: Ctx, k: Keo) => { const r = Math.min(13, s.w * 0.03); c.save(); c.translate(k.x, k.y); c.rotate(k.a); c.fillStyle = k.mau; c.strokeStyle = INK; c.lineWidth = 2; for (const g of [-1, 1]) { c.beginPath(); c.moveTo(g * r * 0.8, 0); c.lineTo(g * r * 1.7, -r * 0.62); c.lineTo(g * r * 1.5, 0); c.lineTo(g * r * 1.7, r * 0.62); c.closePath(); c.fill(); c.stroke(); } c.beginPath(); c.ellipse(0, 0, r, r * 0.78, 0, 0, TAU); c.fill(); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2.4; c.beginPath(); c.arc(0, 0, r * 0.5, 3.6, 5); c.stroke(); c.restore(); };
+  const oNut = () => { const bh = Math.min(74, s.h * 0.11); return { go: { x: s.w * 0.245, w: s.w * 0.19 }, dap: { x: s.w * 0.45, w: s.w * 0.31 }, h: bh }; };
+
   const begin = () => {
+    keos = []; goNghi = 0;
     round++; phase = 'nhin'; t = 0; swing = 0; wet = 0; side = 0;
     const n = Math.min(6, 3 + Math.floor((round - 1) / 3)), gap = (s.w * 0.84) / n;
     half = Math.min(gap / 2, s.w * 0.1);
     const lucky = Math.floor(Math.random() * n);
-    pots = Array.from({ length: n }, (_, i) => ({ x: s.w * 0.08 + gap * (i + 0.5), kind: i === lucky || (n > 3 && Math.random() < 0.2) ? 'keo' : 'nuoc', broken: false }));
-    x = rand(0.25, 0.75) * s.w; veer = rand(0, 9);
+    pots = Array.from({ length: n }, (_, i) => ({ x0: s.w * 0.08 + gap * (i + 0.5), lac: rand(0, 6), x: s.w * 0.08 + gap * (i + 0.5), kind: i === lucky || (n > 3 && Math.random() < 0.2) ? 'keo' : 'nuoc', broken: false }));
+    dua = round > 2 && round % 2 === 1; x = rand(0.25, 0.75) * s.w; veer = rand(0, 9);
     walk = Math.max(3, 5.4 - round * 0.15);
     call.t = 9; nextCall = 0.5;
   };
@@ -46,7 +62,7 @@ export function create(s: Stage): Game {
     const hit = early ? undefined : pots.find((p) => Math.abs(p.x - x) < half * 0.82);
     if (hit) {
       hit.broken = true; phat('gay', { to: 0.6 }); sfx.smash(); s.shake(0.25); s.puff(hit.x, barY() + 20, 12, 7, '#b8653a'); navigator.vibrate?.(40);
-      if (hit.kind === 'keo') { got++; sfx.close(); sfx.reo(); s.puff(hit.x, barY() + 30, 10, 6, '#ffd23f'); s.float('Trúng niêu kẹo!', hit.x, barY() - 40, '#ffd23f', 30, 1.4); }
+      if (hit.kind === 'keo') { got++; sfx.close(); sfx.reo(); doKeo(hit.x, barY() + 26); s.puff(hit.x, barY() + 30, 10, 6, '#ffd23f'); s.float('Trúng niêu kẹo!', hit.x, barY() - 40, '#ffd23f', 30, 1.4); }
       else { wet = 1; sfx.splash(); phat('cuoi', { to: 0.8, tre: 0.4 }); s.puff(hit.x, barY() + 30, 14, 6, '#4fa6d8'); s.float('Ướt như chuột!', hit.x, barY() - 40, '#a9dcff', 28, 1.4); }
     } else {
       sticks--; if (!phat('vut')) sfx.whoosh(); phat('oa', { to: 0.55, tre: 0.2 }); s.lives(sticks);
@@ -60,8 +76,10 @@ export function create(s: Stage): Game {
     t += dt; clock += dt; call.t += dt;
     blind += ((phase === 'di' ? 1 : 0) - blind) * Math.min(1, dt * 9);
     swing = Math.max(0, swing - dt * 2.4);
-    if (phase === 'nhin') { if (t > Math.max(1.5, 2.9 - round * 0.1)) { phase = 'di'; t = 0; sfx.drum(0.7); } return; }
-    if (phase === 'mo') { if (t > 1.45 && !over) begin(); return; }
+    if (phase === 'nhin') { if (dua) for (const p of pots) p.x = p.x0 + Math.sin(clock * 1.5 + p.lac) * half * 0.5; if (t > Math.max(1.5, 2.9 - round * 0.1)) { phase = 'di'; t = 0; sfx.drum(0.7); } return; }
+    nGo = Math.max(0, nGo - dt * 5); goNghi = Math.max(0, goNghi - dt); if (dua && phase !== 'mo') for (const p of pots) p.x = p.x0 + Math.sin(clock * 1.5 + p.lac) * half * 0.5;
+    for (const k of keos) { if (k.y < k.day || k.vy < 0) { k.vy += 900 * dt; k.x = clamp(k.x + k.vx * dt, 20, s.w - 20); k.y += k.vy * dt; k.a += dt * 6; if (k.y >= k.day) { k.y = k.day; k.vy = k.vy > 160 ? -k.vy * 0.35 : 0; k.vx *= 0.5; } } }
+    if (phase === 'mo') { if (t > (pots.some((p) => p.broken && p.kind === 'keo') ? (keos.length ? 3.4 : 0.9) : 1.45) && !over) begin(); return; }
     stride += dt * 9;
     // Bịt mắt thì đi hay bị lệch
     const drift = Math.min(0.26, 0.045 + round * 0.012) * s.w * (Math.sin(clock * 0.9 + veer) + 0.6 * Math.sin(clock * 2.1 + veer * 2));
@@ -98,25 +116,26 @@ export function create(s: Stage): Game {
     const { w, h } = s, y = btnY(), bh = Math.min(74, h * 0.11), ready = t >= walk;
     c.strokeStyle = INK; c.lineWidth = 3; c.textAlign = 'center'; c.textBaseline = 'middle';
     for (const d of [-1, 1]) {
-      const cx = d < 0 ? w * 0.17 : w * 0.83;
-      c.fillStyle = side === d ? '#f6c343' : '#fffdf6'; c.beginPath(); c.roundRect(cx - w * 0.13, y, w * 0.26, bh, 16); c.fill(); c.stroke();
+      const cx = d < 0 ? w * 0.13 : w * 0.87;
+      c.fillStyle = side === d ? '#f6c343' : '#fffdf6'; c.beginPath(); c.roundRect(cx - w * 0.1, y, w * 0.2, bh, 16); c.fill(); c.stroke();
       c.fillStyle = INK; c.beginPath(); c.moveTo(cx + d * 15, y + bh / 2); c.lineTo(cx - d * 9, y + bh / 2 - 15); c.lineTo(cx - d * 9, y + bh / 2 + 15); c.closePath(); c.fill();
     }
     const p = ready ? 3 + Math.sin(clock * 14) * 3 : 0;
-    c.fillStyle = ready ? '#e5482f' : '#c23a24'; c.beginPath(); c.roundRect(w * 0.335 - p, y - p, w * 0.33 + p * 2, bh + p * 2, 18); c.fill(); c.stroke();
-    c.fillStyle = '#fff'; c.font = '400 25px Bungee, sans-serif'; c.fillText('ĐẬP!', w / 2, y + bh / 2 + 1);
+    c.fillStyle = ready ? '#e5482f' : '#c23a24'; c.beginPath(); c.roundRect(w * 0.45 - p, y - p, w * 0.31 + p * 2, bh + p * 2, 18); c.fill(); c.stroke();
+    c.fillStyle = '#fff'; c.font = '400 25px Bungee, sans-serif'; c.fillText('ĐẬP!', w * 0.605, y + bh / 2 + 1);
+    nutTo(c, w * 0.245, y, w * 0.19, bh, 'Gõ thử', goNghi > 0 ? '#9a8a78' : '#1f6f66', nGo, 17);
   };
 
   return {
     paint(c, w, h) {
       paintCourt(c, w, h, h * 0.36, 'nau', 5);
-      c.strokeStyle = INK; c.lineWidth = 13; c.lineCap = 'round'; const y = barY() - Math.min(w * 0.17, 74) * 1.6;
+      c.strokeStyle = INK; c.lineWidth = 13; c.lineCap = 'round'; const y = barY() - Math.min(w * 0.17, 74, h * 0.17) * 1.6;
       const bar = () => { c.beginPath(); c.moveTo(w * 0.03, h * 0.44); c.lineTo(w * 0.03, y); c.lineTo(w * 0.97, y); c.lineTo(w * 0.97, h * 0.44); c.stroke(); };
       bar(); c.strokeStyle = '#c9a04a'; c.lineWidth = 8; bar();
     },
     frame(dt, c) {
       step(dt);
-      const { w, h } = s, ps = Math.min(half * 1.75, w * 0.17);
+      const { w, h } = s, ps = Math.min(half * 1.75, w * 0.17, h * 0.17);
       if (phase !== 'di' || blind < 0.9) {
         for (const p of pots) {
           if (p.broken) { c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(p.x, barY() - ps * 1.6); c.lineTo(p.x, barY() - ps * 0.8); c.stroke(); continue; }
@@ -127,29 +146,34 @@ export function create(s: Stage): Game {
         shade(c, x, y, size * 0.24);
         kid(c, x, y, size, { ...BI, hat: phase === 'nhin' && t < 0.9 ? undefined : 'bitmat' }, { view: 'back', stride, running: phase === 'di', arm: phase === 'mo' ? 1 : 0.4, siet: true, mood: 'vui' });
         { const g = phase === 'mo' ? lerp(-0.2, 0.9, swing) : 0.45, t = tayO(x, y, size, 1), sx = Math.sin(g) * size, sy = -Math.cos(g) * size; trongTay(c, [t], size * 0.028, () => gay(c, t[0] - sx * 0.08, t[1] - sy * 0.08, t[0] + sx * 0.72, t[1] + sy * 0.72, size * 0.036)); } // gậy tre nằm trong nắm tay phải
+        keos.forEach((k) => { shade(c, k.x, k.day + 5, 9); veKeo(c, k); });
         if (wet > 0) { c.fillStyle = 'rgba(79,166,216,.8)'; for (let i = 0; i < 6; i++) { const q = (clock * 1.4 + i / 6) % 1; c.beginPath(); c.arc(x + Math.sin(i * 2.3) * size * 0.3, y - size + q * size, 3.6, 0, TAU); c.fill(); } }
       }
       if (blind > 0.02) { // tấm khăn đỏ che mắt
         c.globalAlpha = blind; c.fillStyle = '#5e1a1c'; c.fillRect(0, 0, w, h);
         c.strokeStyle = 'rgba(255,190,170,.07)'; c.lineWidth = 2; c.beginPath(); for (let i = -h; i < w; i += 15) { c.moveTo(i, 0); c.lineTo(i + h, h); } c.stroke(); c.globalAlpha = 1;
       }
-      if (phase === 'di') {
+      if (phase === 'di') s.tren(c, () => {
         const k = clamp(t / walk, 0, 1), bx = w * 0.12, bw = w * 0.76, y = h * 0.74;
         c.fillStyle = INK; c.beginPath(); c.roundRect(bx - 3, y - 3, bw + 6, 16, 8); c.fill();
         c.fillStyle = k >= 1 ? '#ffd23f' : '#e9d6b4'; c.beginPath(); c.roundRect(bx, y, Math.max(10, bw * k), 10, 5); c.fill();
         c.fillStyle = '#ffe9cf'; c.font = '700 15px "Be Vietnam Pro", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(k >= 1 ? 'Tới tầm rồi!' : 'Đang bước tới…', w / 2, y - 17);
         caller(c); buttons(c);
-      }
-      if (!over) s.prompt(phase === 'nhin' ? 'Nhớ chỗ niêu có kẹo!' : phase === 'di' && round === from + 1 && round < 4 ? 'Nghe Hoa chỉ, bước trái phải' : phase === 'di' && round === 4 ? 'Cẩn thận Tèo chỉ sai!' : '');
+      });
+      if (!over) s.prompt(phase === 'nhin' ? dua ? 'Tèo giật dây, niêu đung đưa kìa!' : 'Nhớ chỗ niêu có kẹo!' : keos.length && tong < 8 ? 'Chạm vào kẹo mà nhặt!' : phase === 'di' && round === from + 1 && round < 4 ? 'Nghe Hoa chỉ, bước trái phải' : phase === 'di' && soGo < 1 && t > walk * 0.6 ? 'Chưa chắc thì chạm Gõ thử mà nghe' : phase === 'di' && round === 4 ? 'Cẩn thận Tèo chỉ sai!' : '');
     },
     down(px, py) {
-      if (phase !== 'di') return;
-      if (py > btnY() - 12 && Math.abs(px - s.w / 2) < s.w * 0.175) strike();
+      if (phase === 'mo') nhatKeo(px, py); if (phase !== 'di') return; const o = oNut();
+      if (py > btnY() - 12 && px > o.dap.x - 4 && px < o.dap.x + o.dap.w + 4) strike(); else if (py > btnY() - 12 && px > o.go.x - 4 && px < o.go.x + o.go.w + 4) goThu();
       else side = px < s.w / 2 ? -1 : 1;
     },
-    move(px) { if (side) side = px < s.w / 2 ? -1 : 1; },
+    move(px, py) { if (phase === 'mo') nhatKeo(px, py); if (side) side = px < s.w / 2 ? -1 : 1; },
     up() { side = 0; },
+    chamMan: true, tam: () => [phase === 'nhin' ? s.w / 2 : x, s.h * (phase === 'di' ? 0.6 : 0.52)],
     space(d) { if (d) strike(); },
+    phu(_k, d) { if (d) goThu(); },
+    phim(x) { side = Math.sign(x); },
+    soi: () => ({ phase, t, walk, x, half, pots: pots.map((p) => [p.x, p.kind, p.broken]), keos: keos.map((k) => s.raMan(k.x, k.y)), dua, sticks, got, over }),
   };
 }
 

@@ -157,7 +157,7 @@ export function create(s: Stage): Game {
         c.fillStyle = can > 0.5 ? '#8fc06a' : can > 0.25 ? '#f2bd3a' : '#dd5a44'; c.beginPath(); c.roundRect(x - bw / 2, by, Math.max(4, bw * can), 12 * u, 6); c.fill();
       }
     },
-    down: cham,
+    down: cham, tam: () => [lerp(s.w / 2, x, 0.6), pha === 'nem' ? Math.min(s.h * 0.78, o(muc).y + rh * 0.5 + s.h * 0.14) : lerp(s.h * 0.5, y - 50 * u, 0.75)],
     space(k) { if (k && pha === 'nem') cham(0, 0); },
   };
 }

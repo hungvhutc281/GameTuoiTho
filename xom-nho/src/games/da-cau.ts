@@ -106,6 +106,7 @@ function motMinh(s: Stage): Game {
       if (gd < s.w * 0.3) { chon = g; sfx.tap(); }
     },
     space(d) { if (d && !vong) tang(); },
+    tam: () => (vong ? [s.w / 2, s.h * 0.66] : [lerp(x, bay.x1, 0.4), dat() - H() * 0.85]),
     soi: () => ({ con: bay.T - bay.t, T: bay.T, roi, giu, goi, chon, bx: ban.map((_, i) => bx(i)), by: ban.map((_, i) => by(i) - bh() * 0.5), over }),
   };
 }
@@ -158,11 +159,12 @@ function quaLuoi(s: Stage): Game {
       if (nghi > 0) cau(c, X(giao, ng[giao].p) + (giao ? -1 : 1) * H() * 0.24, y - H() * 0.42, H() * 0.24, 0); else cau(c, p.x, p.y, H() * 0.24, p.a);
       if (manh && nghi <= 0) { c.strokeStyle = 'rgba(255,240,170,.8)'; c.lineWidth = 4; c.beginPath(); for (let i = 1; i < 6; i++) { const q = cho({ ...bay, t: Math.max(0, bay.t - i * 0.03) }); if (i === 1) c.moveTo(q.x, q.y); else c.lineTo(q.x, q.y); } c.stroke(); }
       const ten = ['Gần', 'Giữa', 'Xa'], hang = doi ? 2 : 1, W = w / hang; for (let i = 0; i < hang; i++) for (let o = 0; o < 3; o++) { const vt = i ? 2 - o : o; nutTo(c, i * W + 6 + (vt * (W - 8)) / 3, nutY(), (W - 8) / 3 - 7, nutH(), ten[o], toi === i && nghi <= 0 ? ng[i].mau : '#7a6a58', ng[i].lun[o], doi ? 16 : 22); }
-      chuThuong(c, doi ? 'Chọn chỗ cầu rơi bên sân bạn kia' : 'Đá sang chỗ nào bên sân bạn kia?', w / 2, nutY() - 15, 14, '#fffdf6'); if (!doi && !s.practice) chuVien(c, `${diem[0]} - ${diem[1]}`, w / 2, h * 0.2, 34, '#fffdf6');
+      s.tren(c, () => { chuThuong(c, doi ? 'Chọn chỗ cầu rơi bên sân bạn kia' : 'Đá sang chỗ nào bên sân bạn kia?', w / 2, nutY() - 15, 14, '#fffdf6'); if (!doi && !s.practice) chuVien(c, `${diem[0]} - ${diem[1]}`, w / 2, h * 0.2, 34, '#fffdf6'); });
       if (!over && !doi) s.prompt(s.fresh && luot < 5 && toi === 0 && nghi <= 0 ? 'Vòng sáng đổi vàng thì bấm một nút' : '');
     },
     down(px, py) { if (py < nutY() - 40) return; const i = doi && px > s.w / 2 ? 1 : 0, W = s.w / (doi ? 2 : 1), o = clamp(Math.floor(((px - i * W) / W) * 3), 0, 2); bam(i, i ? 2 - o : o); },
     space(d) { if (d) bam(0, 1); },
+    chamMan: true, tam: () => [doi ? s.w / 2 : lerp(s.w / 2, cho(bay).x, 0.35), dat() - H() * 0.8],
     soi: () => ({ toi, con: bay.T - bay.t, nghi, p1: ng[1].p, over, w: s.w, y: nutY() + 20 }),
   };
 }

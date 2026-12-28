@@ -12,10 +12,11 @@ import type { KhungDuong } from './khung-duong.ts';
 import { dep, type Nguoi } from './nguoi3d.ts';
 import { co, goc, trong, veNutTron, type Hinh, type Nut } from './nut-bam.ts';
 import { OngNhom, type CachNhom } from './ong-nhom.ts';
+import { veQue } from './que.ts';
 import { chuTo, chuVua } from './ve-tren.ts';
 
 const { sin, cos, max, hypot, atan2, abs, ceil } = Math;
-export type TenDoNem = 'dep' | 'dat' | 'bun' | 'sung' | 'xuong' | 'oi' | 'ngo' | 'giay' | 'cua';
+export type TenDoNem = 'dep' | 'dat' | 'bun' | 'sung' | 'xuong' | 'oi' | 'ngo' | 'giay' | 'cua' | 'que' | 'vong';
 /** v: bay nhanh mấy mét mỗi giây; g: rơi nặng hay nhẹ; ban: cách mục tiêu chừng này mét vẫn tính là trúng; nap: chờ mấy giây mới ném tiếp. */
 export interface LoaiDo { ten: string; hinh: Hinh; v: number; g: number; ban: number; nap: number; mau: string; ve: (c: Clay) => void }
 export const DO: Record<TenDoNem, LoaiDo> = {
@@ -24,6 +25,8 @@ export const DO: Record<TenDoNem, LoaiDo> = {
   bun: { ten: 'Bùn', hinh: 'bun', v: 9, g: 15, ban: 0.72, nap: 0.6, mau: '#6b4526', ve: (c) => { c.ball('#6b4526', 0, 0, 0, 0.17, 0.15, 0.17, 1); c.ball('#7a5432', 0.06, 0.05, 0.05, 0.1, 0.09, 0.1, 1); } },
   sung: { ten: 'Súng phốc', hinh: 'sung', v: 25, g: 7, ban: 0.42, nap: 0.36, mau: '#b7c94c', ve: (c) => { c.ball('#b7c94c', 0, 0, 0, 0.062, 0.062, 0.062, 1); c.ball('#e6ef9a', 0.02, 0.025, 0.02, 0.028, 0.028, 0.028, 0); } },
   xuong: { ten: 'Xương', hinh: 'xuong2', v: 8, g: 13, ban: 0.5, nap: 0.6, mau: '#fdf3dc', ve: (c) => QUY.xuong(c) },
+  vong: { ten: 'Vòng tre', hinh: 'vong', v: 7, g: 10, ban: 0.34, nap: 0.55, mau: '#e0a23c', ve: (c) => { const n = 18; for (let i = 0; i < n; i++) { const a = (i / n) * TAU, b = ((i + 1) / n) * TAU; c.bar(i % 3 ? '#e0a23c' : '#c9862a', [cos(a) * 0.21, 0, sin(a) * 0.21], [cos(b) * 0.21, 0, sin(b) * 0.21], 0.021, 0.021, 7); } } },
+  que: { ten: 'Que tre', hinh: 'que', v: 9, g: 9, ban: 0.5, nap: 0.3, mau: '#d6b25e', ve: veQue },
   ngo: { ten: 'Bắp ngô', hinh: 'qua', v: 10, g: 13, ban: 0.55, nap: 0.45, mau: '#f2c14a', ve: (c) => NHO.ngo(c) },
   giay: { ten: 'Giấy màu', hinh: 'giay', v: 8, g: 9, ban: 0.8, nap: 0.6, mau: '#ff5a7a', ve: (c) => NHO.giay(c) },
   cua: { ten: 'Con cua', hinh: 'cua', v: 8, g: 13, ban: 0.6, nap: 0.6, mau: '#c9602f', ve: (c) => NHO.cua(c) },
@@ -52,7 +55,7 @@ export class DanBay {
   /** `trung` trả về true khi viên đó đã chạm một thứ; `roi` được gọi khi nó chạm đất. */
   buoc(dt: number, trung: (q: Vien) => boolean, roi: (q: Vien) => void) {
     for (const q of this.ds) { if (!q.song) continue; const L = DO[q.k], n = q.k === 'sung' ? 3 : 2; for (let i = 0; i < n && q.song; i++) { q.t += dt / n; q.x = q.a[0] + q.v[0] * q.t; q.y = q.a[1] + q.v[1] * q.t - (L.g * q.t * q.t) / 2; q.z = q.a[2] + q.v[2] * q.t; if (trung(q)) q.song = false; else if (q.y <= 0.05) { q.y = 0.05; q.song = false; roi(q); } else if (q.t > 3) q.song = false; }
-      q.o.position.set(q.x, q.y, q.z); q.o.rotation.set(q.t * (q.k === 'dep' ? 15 : 9), q.t * 7, 0); q.o.visible = q.song; if (q.song && q.k !== 'sung' && Math.random() < dt * 24) this.K.tron.them(q.x, q.y, q.z, 0, 0, 0, 0.035, L.mau, 0.3, 3); if (q.song && q.k === 'sung') this.K.tron.them(q.x, q.y, q.z, 0, 0.1, 0, 0.026, '#fffdf6', 0.16, 0); }
+      q.o.position.set(q.x, q.y, q.z); if (q.k === 'vong') q.o.rotation.set(sin(q.t * 9) * 0.28, q.t * 8, 0); else q.o.rotation.set(q.t * (q.k === 'dep' ? 15 : 9), q.t * 7, 0); q.o.visible = q.song; if (q.song && q.k !== 'sung' && Math.random() < dt * 24) this.K.tron.them(q.x, q.y, q.z, 0, 0, 0, 0.035, L.mau, 0.3, 3); if (q.song && q.k === 'sung') this.K.tron.them(q.x, q.y, q.z, 0, 0.1, 0, 0.026, '#fffdf6', 0.16, 0); }
   }
   xoa() { for (const q of this.ds) { q.song = false; q.o.visible = false; } }
   don() { for (const o of this.ho) this.K.bo(o); this.ho = []; this.ds.length = 0; this.goc.clear(); }
@@ -88,14 +91,14 @@ export class Ngam {
 export class CamTay {
   private K: KhungDuong; private ng: Nguoi; private o: Partial<Record<TenDoNem, Object3D>> = {};
   constructor(K: KhungDuong, ng: Nguoi) { this.K = K; this.ng = ng; }
-  cam(k: TenDoNem | null) { for (const t in this.o) this.o[t as TenDoNem]!.visible = t === k; if (!k || this.o[k]) return; const m = k === 'sung' ? this.K.bay(veSung) : taoDo(this.K, k); if (k !== 'sung') m.scale.setScalar(0.8); this.ng.cam.add(m); this.o[k] = m; }
+  cam(k: TenDoNem | null) { for (const t in this.o) this.o[t as TenDoNem]!.visible = t === k; if (!k || this.o[k]) return; const m = k === 'sung' ? this.K.bay(veSung) : taoDo(this.K, k); if (k !== 'sung' && k !== 'que') m.scale.setScalar(0.8); this.ng.cam.add(m); this.o[k] = m; }
   don() { for (const t in this.o) this.K.bo(this.o[t as TenDoNem]!); this.o = {}; this.ng.cam.rotation.set(0, 0, 0); }
 }
 
 /** Cột ô nhỏ để đổi món, số ở góc là còn mấy viên. */
-export function oDo(i: number, n: number, nem: Nut, r: number): Nut { const q = r * 0.66; return { x: nem.x + nem.r - q, y: nem.y - nem.r - 14 - q - (n - 1 - i) * (q * 2 + 7), r: q }; }
+export function oDo(i: number, n: number, nem: Nut, r: number): Nut { const q = r * 0.66, day = nem.y - nem.r - 14, k = n - 1 - i, hang = max(2, Math.floor((day - 62) / (q * 2 + 7))); return { x: nem.x + nem.r - q - Math.floor(k / hang) * (q * 2 + 8), y: day - q - (k % hang) * (q * 2 + 7), r: q }; }
 export function veODo(c: Ctx, ds: { k: TenDoNem; con: number }[], chon: number, nem: Nut, r: number, t: number) {
-  ds.forEach((d, i) => { const b = oDo(i, ds.length, nem, r), on = i === chon; veNutTron(c, b, { hinh: DO[d.k].hinh, bam: on, mo: !d.con, mauHinh: DO[d.k].mau }, t); c.fillStyle = d.con ? '#c23a24' : '#8a7a68'; c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(b.x + b.r * 0.76, b.y - b.r * 0.72, 9, 0, TAU); c.fill(); c.stroke(); chuVua(c, d.con > 98 ? '∞' : String(d.con), b.x + b.r * 0.76, b.y - b.r * 0.72 + 0.5, 11.5, '#fffdf6'); if (on) chuTo(c, DO[d.k].ten, b.x - b.r - 8 - DO[d.k].ten.length * 4.4, b.y, 13, '#ffd23f'); });
+  ds.forEach((d, i) => { const b = oDo(i, ds.length, nem, r), on = i === chon; veNutTron(c, b, { hinh: DO[d.k].hinh, bam: on, mo: !d.con, mauHinh: DO[d.k].mau }, t); c.fillStyle = d.con ? '#c23a24' : '#8a7a68'; c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.arc(b.x + b.r * 0.76, b.y - b.r * 0.72, 9, 0, TAU); c.fill(); c.stroke(); chuVua(c, d.con > 98 ? '∞' : String(d.con), b.x + b.r * 0.76, b.y - b.r * 0.72 + 0.5, 11.5, '#fffdf6'); if (on) { const trai = Math.min(...ds.map((_, j) => oDo(j, ds.length, nem, r)).filter((o) => abs(o.y - b.y) < 3).map((o) => o.x)); chuTo(c, DO[d.k].ten, trai - b.r - 8 - DO[d.k].ten.length * 4.4, b.y, 13, '#ffd23f'); } });
 }
 export const chamODo = (n: number, nem: Nut, r: number, x: number, y: number) => { for (let i = 0; i < n; i++) if (trong(oDo(i, n, nem, r), x, y, 4)) return i; return -1; };
 /** Một chớp nổ nhỏ ở chỗ trúng. */
@@ -111,6 +114,8 @@ export class TayNem {
   nut(): Nut { const g = goc(this.s.w, this.s.h), q = this.R * 1.28; return { x: g.phai.x + g.phai.r - q, y: g.phai.y + g.phai.r - q, r: q }; }
   /** Nút phụ nằm bên trái nút Ném. */
   nutPhu(): Nut { const n = this.nut(), q = this.R * 0.94; return { x: n.x - n.r - q - 12, y: n.y + n.r - q, r: q }; }
+  /** Nút phụ thứ hai, nằm trên nút phụ thứ nhất. */
+  nutPhu2(): Nut { const n = this.nutPhu(); return { x: n.x, y: n.y - n.r * 2 - (this.coPhim ? 26 : 12), r: n.r }; }
   /** Gắn ống nhòm vào súng. */
   ganNhom(o: Omit<CachNhom, 'bay' | 'con'>) { this.on = new OngNhom(this.K, this.s, this.ngam, { ...o, bay: DO.sung.v, con: () => this.con.sung }); }
   /** Đang nhìn qua ống nhòm. */

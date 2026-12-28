@@ -1,5 +1,6 @@
 // Cần điều khiển vẽ trên màn hình, dùng chung cho mọi trò phải dắt nhân vật đi.
 import { INK, type Ctx } from '../art/figures.ts';
+import { ghim } from './ghim.ts';
 import { TAU, type Joy } from './util.ts';
 
 const { PI, max, min, sin } = Math;
@@ -15,7 +16,8 @@ export interface O { x: number; y: number; r: number }
 export function choCan(w: number, h: number, nang = 0): O { const r = co(w, h) * 1.62; return { x: le(w) + r + 4, y: h - r - 22 - nang, r }; }
 
 /** Vẽ cần ở `o`, núm lệch theo `jx`, `jy`. `moi`: chưa ai chạm thì vòng nhấp nháy mời bé kéo. */
-export function veCan(c: Ctx, o: O, jx: number, jy: number, dung: boolean, moi = false, t = 0) {
+export function veCan(c: Ctx, o: O, jx: number, jy: number, dung: boolean, moi = false, t = 0) { ghim(c, () => ve(c, o, jx, jy, dung, moi, t)); }
+function ve(c: Ctx, o: O, jx: number, jy: number, dung: boolean, moi: boolean, t: number) {
   const { x, y, r } = o; c.save(); c.globalAlpha = dung ? 0.6 : 0.5; c.fillStyle = '#fffdf6'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); if (moi && !dung) { c.globalAlpha = 0.5 + 0.5 * sin(t * 7); c.strokeStyle = '#ffd23f'; c.lineWidth = 7; c.beginPath(); c.arc(x, y, r + 6, 0, TAU); c.stroke(); }
   c.globalAlpha = 0.85; c.fillStyle = '#1f6f63'; for (let i = 0; i < 4; i++) { c.save(); c.translate(x, y); c.rotate((i * PI) / 2); c.beginPath(); c.moveTo(r - 6, 0); c.lineTo(r - 17, -8); c.lineTo(r - 17, 8); c.closePath(); c.fill(); c.restore(); }
   c.strokeStyle = INK; c.lineWidth = 3; c.globalAlpha = 0.95; c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x + jx * r * 0.62, y + jy * r * 0.62, r * 0.42, 0, TAU); c.fill(); c.stroke(); c.restore();

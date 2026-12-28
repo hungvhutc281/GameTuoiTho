@@ -1,5 +1,6 @@
 // Sân khấu 3D: một bộ vẽ duy nhất, mỗi trang dựng cảnh mới, máy quay tự canh theo diễn viên.
-import { Mesh, Color, DirectionalLight, Fog, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
+import { Color, DirectionalLight, Fog, HemisphereLight, PCFShadowMap, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
+import { batBong, datCo, khoiSoat } from '../engine/do-hoa.ts';
 import { createLoop, mayYeu, nacVe, net3D } from '../engine/loop.ts';
 import { clamp } from '../engine/util.ts';
 import { CANH } from './canh.ts';
@@ -25,7 +26,7 @@ export interface SanKhau { mo(c: Chuyen, trang: number, sa?: (k: Kit) => Cam[], 
 export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const gl = new WebGLRenderer({ canvas, antialias: still || !mayYeu(), alpha: true, powerPreference: 'low-power' });
-  gl.shadowMap.enabled = still || nacVe() < 2; gl.shadowMap.type = PCFShadowMap; gl.shadowMap.autoUpdate = false;
+  khoiSoat(gl); gl.shadowMap.enabled = still || nacVe() < 2; gl.shadowMap.type = PCFShadowMap; gl.shadowMap.autoUpdate = false;
   ink.visible = still || nacVe() < 3;
   const scene = new Scene(), cam = new PerspectiveCamera(30, 1, 0.3, 80), fog = new Fog('#fff', 20, 40), at = new Vector3(), p = new Vector3();
   const sun = new DirectionalLight('#fff', 2), air = new HemisphereLight('#fff', '#ccc', 1.6);
@@ -33,7 +34,7 @@ export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
   let kit: Kit | null = null, ai: DienVien[] = [], sky: Sky = GIO.sang, beat = 0, dio = false;
   let base: Cam = [0, 9, 7, 0, 0.8, 0], now: Cam = [...base], turn = 0, tilt = 0, zoom = 1, t = 0, n = 0, idle = 0, who: DienVien | null = null, rong = 3, caoNhat = 1.2, gan = false, dirty = true, W = 1, H = 1;
 
-  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; W = w; H = h; gl.setPixelRatio(net3D(w, h)); gl.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; W = w; H = h; datCo(gl, w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   const xa = (w: number, a: number) => { const tan = Math.tan((cam.fov * Math.PI) / 360); return Math.max(w / 2 / (tan * a), (gan ? Math.max(1.58, caoNhat * 1.4) : Math.max(1.7, caoNhat * 1.38)) / 2 / tan); };
   const aim = (dt: number) => {
     const to = [...base] as Cam; if (!dio && gan) { // ai nói thì máy quay tiến lại người đó; màn hình dọc thì ngước lên một chút, bớt khoảng đất trống
@@ -47,8 +48,8 @@ export function sanKhau(canvas: HTMLCanvasElement, still = false): SanKhau {
     fog.near = d + (dio ? 5 : 4); fog.far = d + (dio ? 25 : 19); ink.uniforms.near.value = fog.near; ink.uniforms.far.value = fog.far;
   };
   const tick = (dt: number) => { t += dt; idle += dt; if (!kit) return; for (const { o, f } of kit.ticks) f(o, t, beat, dt); for (const [i, a] of ai.entries()) { const kia = who && who !== a ? who : ai.length > 1 ? ai[(i + 1 + (Math.floor(t / 7) % (ai.length - 1))) % ai.length] : null; a.nhin?.(kia && kia !== a && !(a === who && Math.sin(t * 0.9) > 0.35) ? kia.dau : cam.position); a.tick(t, dt); } };
-  const draw = (dt: number) => { tick(dt); if (dirty || n++ % 3 === 0) { gl.shadowMap.needsUpdate = true; dirty = false; } aim(dt); gl.render(scene, cam); api.onFrame(); };
-  const loop = createLoop((dt) => draw(dt), () => { if (net3D(W, H) !== gl.getPixelRatio()) size(); ink.visible = nacVe() < 3; if (nacVe() > 1 && gl.shadowMap.enabled) { gl.shadowMap.enabled = false; scene.traverse((m) => { if (m instanceof Mesh) for (const x of [m.material].flat()) x.needsUpdate = true; }); } });
+  const draw = (dt: number) => { tick(dt); if (dirty || n++ % 3 === 0) { gl.shadowMap.needsUpdate = sun.shadow.intensity > 0; dirty = false; } aim(dt); gl.render(scene, cam); api.onFrame(); };
+  const loop = createLoop((dt) => draw(dt), () => { if (net3D(W, H) !== gl.getPixelRatio()) size(); ink.visible = nacVe() < 3; batBong(gl, sun, nacVe() < 2, false); });
 
   function mo(c: Chuyen, i: number, sa?: (k: Kit) => Cam[], them?: Them) {
     const g: Trang = c.trang[i], k = new Kit(), the = g.the, dem = the.includes('dem'); if (kit) { scene.remove(kit.root); kit.drop(); }

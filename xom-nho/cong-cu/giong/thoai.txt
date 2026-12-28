@@ -89,6 +89,11 @@ ong do: Quái, chẳng có ai? => Quái... chẳng có ai?
 ong gian: Con chó này sủa linh tinh!
 ong goi: Vàng! Vào đây!
 ong goi: Mực! Vào đây!
+be goi: Lùi ra, nó chui ra đấy! => Á! Lùi ra! Nó chui ra đấy!
+be goi: Ra đống củi lấy que khác!
+be goi: Cầm que mà vụt nó kìa!
+be vui: Khua que vào rào đi!
+be lo: Rào sắp thủng rồi kìa! => Ối... rào sắp thủng rồi kìa!
 
 == trom-oi
 be ngac: Ổi nhà ông Nhâm chín vàng kìa! => Trời ơi... ổi nhà ông Nhâm chín vàng kìa!
@@ -149,6 +154,16 @@ ong gian: Đứng lại! Trả ổi đây! => Đứng lại! Đứng lại! Tr�
 ong gian: Ông mách mẹ chúng mày!
 ong khoc: Cây ổi của tôi! => Ối giời ơi... cây ổi của tôi!
 ong gian: Chạy đi đâu hả? => Chạy đi đâu? Chạy đi đâu hả?
+be ngac: Quả to bằng cái bát! => Ôi! Quả to bằng cái bát!
+be vui: Trúng rọ rồi, giỏi thế! => A! Trúng rọ rồi! Giỏi thế!
+be goi: Kiến lửa bò lên kìa! => Ối! Kiến lửa bò lên kìa!
+be lo: Ngứa quá! => Ối ối... ngứa quá!
+be goi: Ối! Kiến đốt! => Ối! Kiến đốt! Kiến đốt!
+ong do: Để ông chọc thử xem nào! => Hừm... để ông chọc thử xem nào!
+ong ngac: Ơ, cái gì mềm mềm thế này? => Ơ... cái gì... mềm mềm thế này?
+ong do: Mèo gì mà kêu như người thế? => Mèo gì... mà kêu như người thế nhỉ?
+ong ke: Chắc con mèo thôi… => Hừm... chắc con mèo thôi.
+ong ke: Chẳng có ai, gió đấy mà. => Chẳng có ai... gió đấy mà.
 
 == be-ngo
 be vui: Ngô non kìa, nướng lên thơm phải biết!
@@ -196,6 +211,13 @@ chu gian: Đứng lại! Ngô của tao! => Đứng lại! Ngô của tao! Đứ
 chu khoc: Giẫm nát ruộng rồi! => Ối giời ơi là giời! Giẫm nát ruộng rồi!
 chu gian: Con cái nhà ai đấy?
 chu gian: Tao nhớ mặt rồi đấy!
+be ngac: Hắt… hắt xì! => Hắt xì! Hắt xì!
+chu do: Ơ, bù nhìn dựng ở đây bao giờ nhỉ? => Ơ... bù nhìn dựng ở đây bao giờ nhỉ?
+chu ngac: Con bù nhìn này lạ thế? => Ơ kìa... con bù nhìn này lạ thế?
+chu do: Ai dựng bù nhìn giữa ruộng thế này? => Ai... dựng bù nhìn giữa ruộng thế này?
+chu cuoi: Bù nhìn nhà mình trông y như thật! => Ha ha! Bù nhìn nhà mình, trông y như thật!
+chu ke: Thôi, đi thăm đầu ruộng đằng kia vậy. => Thôi... đi thăm đầu ruộng đằng kia vậy.
+chu vui: Khéo tay thật, quạ sợ là phải! => Chà! Khéo tay thật! Quạ sợ là phải!
 
 == tam-song
 be vui: Nóng quá, xuống tắm thôi! => Nóng quá trời ơi... xuống tắm thôi!
@@ -252,6 +274,17 @@ me gian: Tắm gì mà tắm cả buổi!
 me gian: Đứng lại cho mẹ!
 me gian: Cơm canh nguội hết rồi!
 me gian: Đếm đến ba đấy! Một… hai… => Mẹ đếm đến ba đấy! Một... hai...
+be cuoi: Phụt! Ướt hết mặt rồi! => Phụt! Ha ha! Ướt hết mặt rồi!
+be ngac: Ê, nó có ống thụt! => Ê! Nó có ống thụt!
+be vui: Cho tao mượn bắn với!
+be goi: Nó trèo lên bè kìa, lật nó xuống! => Nó trèo lên bè kìa! Lật nó xuống!
+be goi: Lắc bè cho nó ngã đi!
+be cuoi: Ha ha, ngã rồi! => Ha ha! Ngã rồi!
+be goi: Lật được rồi chúng mày ơi!
+be ngac: Ơ, nó trụ dai thế! => Ơ... nó trụ dai thế!
+be goi: Lắc mạnh lên!
+be goi: Hai, ba, đẩy! => Hai! Ba! Đẩy!
+be vui: Sắp ngã rồi kìa!
 
 == phao-giay
 be vui: Hội làng mình đông vui ghê! => Ôi... hội làng mình đông vui ghê!
@@ -281,6 +314,15 @@ chu vui: Ném dép vào chồng lon!
 chu cuoi: Trượt rồi, hì hì!
 chu ke: Ngắm kỹ rồi hãy bắn!
 bac gian: Ai xả giấy đầy sân thế này? => Ối giời ơi! Ai xả giấy đầy sân thế này?
+chu vui: Ba con dính vòng, thưởng cháu con vịt! => Chà! Ba con dính vòng! Thưởng cháu con vịt!
+be vui: Trúng cổ nó rồi! => A! Trúng cổ nó rồi!
+be cuoi: Con vịt đeo vòng xinh chưa kìa! => Hi hi! Con vịt đeo vòng, xinh chưa kìa!
+be goi: Ném con đứng yên ấy!
+be vui: Ném cao lên chút nữa!
+be goi: Vịt chạy kìa, đón đầu nó! => Vịt chạy kìa! Đón đầu nó!
+chu vui: Ném con đứng yên ấy!
+chu ke: Ném cao lên chút nữa!
+chu goi: Vịt chạy kìa, đón đầu nó! => Vịt chạy kìa! Đón đầu nó!
 
 == nem-bun
 be vui: Ruộng ngập bùn rồi, đánh trận nhé!
@@ -326,6 +368,9 @@ be vui: May có mày! => Hú vía... may có mày!
 be ngac: Ối, dép của tớ! => Ối! Dép của tớ!
 be goi: Á, vấp rồi! Kéo tao với!
 be goi: Cứu tao với!
+be goi: Đợi tí, tao chạy lấy cái mẹt khác! => Đợi tí! Tao chạy lấy cái mẹt khác!
+be goi: Nó tát cả gầu chúng mày ơi! => Á! Nó tát cả gầu chúng mày ơi!
+be cuoi: Ướt hết quần áo rồi! => Ha ha! Ướt hết quần áo rồi!
 
 == san-dinh
 trai vui: Hay quá!

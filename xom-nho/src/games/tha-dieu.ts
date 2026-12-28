@@ -8,6 +8,7 @@ import { BI, INK, type Ctx } from '../art/figures.ts';
 import { bird, kite, stormCloud, shade } from '../art/props.ts';
 import { cloud, sky } from '../art/scenery.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import { ghim } from '../engine/ghim.ts';
 import { TAU, clamp, lerp, rand } from '../engine/util.ts';
 import { CHAN, MAY, NOI, PHIEN_DIEU } from './canh-dieu.ts';
 
@@ -215,17 +216,18 @@ export function create(s: Stage): Game {
       for (const t of things) { if (!t.on) continue; const y = yOf(t.alt); if (y < -U * 0.2) continue; if (t.kind === 'chim') bird(c, t.x, y, U * 0.115, sign(t.vx), clock + t.alt); else if (t.kind === 'giong') set(c, t, y); }
       for (const k of nhac) if (k.t < 1.9) nota(c, k);
       if (gust > 0) { const m = min(1, gust * 2, (2.4 - gust) * 4); c.lineCap = 'round'; for (let i = 0; i < 9; i++) { const k = (clock * (0.9 + bam(i) * 0.6) + i * 0.29) % 1, d = U * (0.16 + bam(i + 20) * 0.16), gx = gustDir > 0 ? k * (w + d * 2) - d : w + d - k * (w + d * 2), yy = h * (0.16 + i * 0.075), q = gustDir * d; c.strokeStyle = `rgba(255,255,255,${0.55 * m * sin(k * Math.PI)})`; c.lineWidth = 1.4 + bam(i + 9) * 1.8; c.beginPath(); c.moveTo(gx - q / 2, yy); c.bezierCurveTo(gx - q / 6, yy - U * 0.024, gx + q / 6, yy + U * 0.02, gx + q / 2, yy); c.stroke(); } }
-      // Thước đo độ căng dây
+      ghim(c, () => { // Thước đo độ căng dây, phóng to vẫn nằm yên một chỗ
       const bx = w - 30, by = h * 0.3, bh = h * 0.32;
       c.fillStyle = INK; c.beginPath(); c.roundRect(bx - 3, by - 3, 20, bh + 6, 10); c.fill();
       c.fillStyle = '#f4e8cc'; c.beginPath(); c.roundRect(bx, by, 14, bh, 7); c.fill();
       const k = tension / 100;
       if (k > 0.03) { c.fillStyle = k > 0.72 ? '#e5482f' : k > 0.45 ? '#f3b52f' : '#7cc04f'; c.beginPath(); c.roundRect(bx, by + bh * (1 - k), 14, bh * k, 7); c.fill(); }
       c.font = '700 13px "Be Vietnam Pro", sans-serif'; c.textAlign = 'right'; c.textBaseline = 'middle';
-      c.fillStyle = night > 0.35 ? '#fff' : INK; c.fillText('Căng dây', w - 12, by + bh + 17);
+      c.fillStyle = night > 0.35 ? '#fff' : INK; c.fillText('Căng dây', w - 12, by + bh + 17); });
       s.prompt(over ? '' : !started ? 'Giữ để kéo diều lên, kéo ngang để lái' : tension > 72 ? 'Thả tay! Dây sắp đứt' : s.fresh && best < 40 && !hold ? 'Giữ tiếp để lên cao' : '', !over && tension > 72);
     },
     bu: step,
+    tam: () => [s.w / 2 + (x - s.w / 2) * 0.8, min(s.h * 0.66, ky() + U * 0.22)],
     down(px) { aimX = px; giu = true; keoDay(); },
     move(px) { aimX = px; },
     up() { giu = false; keoDay(); },

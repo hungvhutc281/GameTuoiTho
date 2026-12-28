@@ -1,10 +1,10 @@
-// Nhảy dây theo trống: chạm để nhảy đúng lúc dây quét qua chân.
+// Nhảy dây theo trống: chạm để nhảy đúng lúc dây quét qua chân. Đang bay chạm lần nữa thì xoay một vòng, có sỏi dưới chân thì cúi nhặt, bạn chạy vào thì nhảy đôi.
 import { deo } from '../art/nguoi-deo.ts';
 import { tayO } from '../art/nguoi-that.ts';
 import { thung } from '../art/vat-that.ts';
 import { phat, sfx } from '../audio.ts';
 import { BI, FRIENDS, HOA, TEO, kid, type Ctx } from '../art/figures.ts';
-import { drum, paintCourt, shade } from '../art/props.ts';
+import { drum, paintCourt, shade, vienSoi } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
 import { TAU, clamp } from '../engine/util.ts';
 
@@ -16,13 +16,20 @@ export function create(s: Stage): Game {
   let beats = 0, score = 0, lives = 3, clean = 0;
   let angle = Math.PI, air = -1, queued = 0, tripped = 0, over = false, clock = 0, tapped = false;
   let rush = 0, beatHit = 0;           // rush: số nhịp nhanh còn lại
+  let xoay = -1, daXoay = 0;            // đang xoay tới đâu, đã xoay mấy lần
+  let soi: { x: number; con: number; t: number } | null = null, nhat = 0, daNhat = 0; // hòn sỏi dưới đất, còn mấy nhịp thì mất
+  let doi = 0, doiT = 0;                // còn mấy nhịp nhảy đôi, bạn đã chạy vào được bao nhiêu
   let turned = false;                  // đã báo nhịp phách nhẹ ở đỉnh dây
 
   /** Thời gian một vòng dây, ngắn dần theo số nhịp đã nhảy. */
   const period = () => Math.max(0.46 - Math.min(0.1, Math.max(0, beats + skip - 95) * 0.0006), 1.2 - (beats + skip) * 0.0078) * cham * (rush > 0 ? 0.78 : 1);
   const hang = () => Math.min(0.5, period() * Math.max(0.58, 0.74 - (beats + skip) * 0.0009));
+  const coNguoi = () => Math.min(s.h * 0.2, s.w * 0.42);
+  /** Chạm trúng hòn sỏi lúc chân đang đứng đất thì cúi xuống nhặt. */
+  const nhatSoi = (x: number, y: number) => { if (!soi || over || tripped > 0 || Math.hypot(x - soi.x, y - s.h * 0.72) > Math.max(38, coNguoi() * 0.3)) return false; if (air >= 0 || nhat > 0) return true; nhat = 0.32; daNhat++; score += 15; sfx.pickup(); s.float('Nhặt được sỏi! +15', soi.x, s.h * 0.6, '#b9f07c', 22, 0.9); s.stat(1, score); soi = null; return true; };
   const jump = () => {
-    if (over || tripped > 0) return;
+    if (over || tripped > 0) return; nhat = 0;
+    if (air >= 0 && xoay < 0 && air / hang() < 0.62 && beats > 2) { xoay = 0; if (!phat('vut', { to: 0.6, cao: 5 })) sfx.whoosh(); return; }
     tapped = true;
     if (air < 0) { air = 0; sfx.whoosh(); } else queued = 0.14;
   };
@@ -32,6 +39,9 @@ export function create(s: Stage): Game {
     if (beats === 0 && !tapped) return; // chờ người mới nhìn quen nhịp
     const u = air < 0 ? -1 : air / hang();
     if (u > rong && u < 1.02 - rong) {
+      if (xoay >= 0) { daXoay++; score += 10; sfx.right(); s.float('Xoay một vòng! +10', s.w / 2, s.h * 0.34, '#a6e8f0', 24, 0.9); }
+      if (doi > 0) { score += 10; doi--; if (doi === 0) { sfx.clap(); s.float('Nhảy đôi hay quá!', s.w / 2, s.h * 0.3, '#ffd23f', 24, 1.1); } } else if (doiT <= 0 && beats > 8 && beats % 22 === 14) { doi = 8; sfx.reo(); s.float('Bạn vào nhảy đôi, điểm gấp đôi!', s.w / 2, s.h * 0.3, '#ffd23f', 22, 1.4); }
+      if (soi && --soi.con <= 0) soi = null; else if (!soi && beats > 5 && beats % 9 === 6) { soi = { x: s.w / 2 + (Math.random() < 0.5 ? -1 : 1) * coNguoi() * 0.62, con: 5, t: 0 }; if (daNhat < 2) s.float('Có hòn sỏi kìa, chạm vào để nhặt!', s.w / 2, s.h * 0.27, '#fffdf6', 20, 1.5); }
       const perfect = Math.abs(u - 0.5) < 0.2;
       beats++;
       clean = perfect ? clean + 1 : 0;
@@ -41,7 +51,7 @@ export function create(s: Stage): Game {
       if (rush > 0) rush--;
       else if (beats + skip >= 16 && beats % 12 === 4) { rush = 4; s.float('Nhanh lên!', s.w / 2, s.h * 0.27, '#ffb0a0', 32, 1.2); }
     } else {
-      lives--; clean = 0; rush = 0; tripped = 1.1;
+      lives--; clean = 0; rush = 0; tripped = 1.1; doi = 0; xoay = -1; nhat = 0;
       if (!phat('vatnga', { to: 0.6 })) sfx.slap(1); sfx.miss(); phat('oa', { to: 0.45, tre: 0.2 }); s.shake(0.2); s.lives(lives);
       s.float('Vướng dây!', s.w / 2, s.h * 0.4, '#ffb0a0', 32);
       if (lives <= 0) {
@@ -54,8 +64,8 @@ export function create(s: Stage): Game {
 
   const step = (dt: number) => {
     clock += dt;
-    beatHit = Math.max(0, beatHit - dt * 5);
-    if (air >= 0) { air += dt; if (air >= hang()) { air = -1; sfx.step(); s.puff(s.w / 2, s.h * 0.72, 3, 5); if (queued > 0) { queued = 0; air = 0; } } }
+    beatHit = Math.max(0, beatHit - dt * 5); nhat = Math.max(0, nhat - dt); if (soi) soi.t += dt; doiT = clamp(doiT + (doi > 0 ? dt * 1.8 : -dt * 1.5), 0, 1); if (xoay >= 0) { xoay += dt / Math.max(0.2, hang() * 0.5); if (xoay >= 1 && air < 0) xoay = -1; }
+    if (air >= 0) { air += dt; if (air >= hang()) { air = -1; if (xoay >= 0.8) xoay = -1; sfx.step(); s.puff(s.w / 2, s.h * 0.72, 3, 5); if (queued > 0) { queued = 0; air = 0; } } }
     queued = Math.max(0, queued - dt);
     if (over) return;
     if (tripped > 0) { tripped -= dt; if (tripped <= 0) { angle = Math.PI * 0.6; turned = false; } return; }
@@ -76,7 +86,7 @@ export function create(s: Stage): Game {
     paint: (c, w, h) => paintCourt(c, w, h, h * 0.46, 'gach', 40),
     frame(dt, c) {
       step(dt);
-      if (!over) s.prompt(beats === 0 && tripped <= 0 ? 'Chạm để nhảy khi dây sắp chạm đất' : '');
+      if (!over) s.prompt(beats === 0 && tripped <= 0 ? 'Chạm để nhảy khi dây sắp chạm đất' : s.fresh && !daXoay && beats > 3 && beats < 9 ? 'Đang bay mà chạm lần nữa là xoay một vòng!' : '');
       const { w, h } = s, gy = h * 0.72, size = Math.min(h * 0.2, w * 0.42);
       // Khán giả đông dần
       const crowd = Math.min(5, Math.floor(beats / 8));
@@ -91,7 +101,11 @@ export function create(s: Stage): Game {
       deo(c, w * 0.86, gy, size, HOA, { quay: -0.55, tay: [lo ? [-24, -42] : [-vx, vy], [19, -38]], siet: true, mood: 'vui', blink: clock % 3.7 < 0.1 }); d2 = tayO(w * 0.86, gy, size, 0);
       const front = angle > Math.PI; // dây xuống phía trước, lên phía sau
       if (!front) rope(c, size);
-      kid(c, w / 2, gy - lift, size, BI, { view: 'front', stride: 0, running: false, arm: lift > 4 ? 0.7 : 0.1, mood: tripped > 0 ? 'lo' : clean >= 5 ? 'cuoi' : 'vui' });
+      if (soi) { const e = Math.min(1, soi.t * 4), R = size * 0.075; shade(c, soi.x, gy + 2, R * 1.6); c.strokeStyle = '#ffd23f'; c.lineWidth = 3.5; c.beginPath(); c.arc(soi.x, gy - R * 0.4, R * 2 + Math.sin(clock * 8) * 2.5, 0, TAU); c.stroke(); vienSoi(c, soi.x, gy - R * 0.5 - Math.abs(Math.sin(Math.min(1, soi.t * 2.4) * Math.PI * 2)) * (1 - e) * 30, R, 2, 1); }
+      const lech = doiT * size * 0.3, bx = w / 2 - lech;
+      if (doiT > 0) { const px = w / 2 + lech + (1 - doiT) * w * 0.55, chay = doiT < 1; shade(c, px, gy, size * 0.24 * (1 - lift / size)); kid(c, px, gy - (chay ? 0 : lift), size * 0.95, FRIENDS[1], { view: 'front', stride: clock * 12, running: chay, arm: chay ? 0.4 : lift > 4 ? 0.75 : 0.1, mood: 'cuoi' }); }
+      c.save(); c.translate(bx, gy - lift); const goc = xoay >= 0 ? Math.min(1, xoay) * TAU : 0, cx = Math.cos(goc); c.scale(Math.abs(cx) < 0.12 ? 0.12 : Math.abs(cx), nhat > 0 ? 1 - Math.sin((nhat / 0.32) * Math.PI) * 0.34 : 1);
+      kid(c, 0, 0, size, BI, { view: cx < 0 ? 'back' : 'front', stride: 0, running: false, arm: nhat > 0 ? 0 : lift > 4 ? 0.7 : 0.1, mood: tripped > 0 ? 'lo' : clean >= 5 || xoay >= 0 ? 'cuoi' : 'vui' }); c.restore();
       if (front || tripped > 0) rope(c, size);
       if (beats === 0 && tripped <= 0) { // vòng báo thời điểm chạm cho người mới
         const left = clamp((TAU - angle) / TAU, 0, 1);
@@ -99,8 +113,9 @@ export function create(s: Stage): Game {
         c.beginPath(); c.arc(w / 2, gy - size * 0.5, size * (0.62 + left * 0.7), 0, TAU); c.stroke();
       }
     },
-    down: jump,
+    down: (x: number, y: number) => { if (!nhatSoi(x, y)) jump(); }, tam: () => [s.w / 2, s.h * 0.62],
     space: (d) => { if (d) jump(); },
+    soi: () => ({ air, hang: hang(), con: ((TAU - angle) / TAU) * period(), over, xoay, soi, doi, beats, lives }),
   };
 }
 

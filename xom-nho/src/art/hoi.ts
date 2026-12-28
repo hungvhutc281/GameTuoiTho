@@ -1,4 +1,5 @@
 // Đồ dùng của các trò hội làng: gậy tre, cà kheo, quả cầu, bao tải, lá cờ, bàn đu, khăng, phết, và vài nét dùng chung.
+import { ghim } from '../engine/ghim.ts';
 import { FRIENDS, INK, kid, type Ctx, type KidLook } from './figures.ts';
 import { bunting } from './que.ts';
 import { seeded } from './scenery.ts';
@@ -106,7 +107,8 @@ export function chuVien(c: Ctx, s: string, x: number, y: number, co = 20, mau = 
 export function chuThuong(c: Ctx, s: string, x: number, y: number, co = 16, mau = INK, can: CanvasTextAlign = 'center') { c.font = `700 ${co}px "Be Vietnam Pro", sans-serif`; c.textAlign = can; c.textBaseline = 'middle'; c.fillStyle = mau; c.fillText(s, x, y); }
 
 /** Nút to vẽ trên sân. `lun` từ 0 đến 1 là đang bị nhấn. */
-export function nutTo(c: Ctx, x: number, y: number, w: number, h: number, ten: string, mau: string, lun = 0, co = 22) {
+export function nutTo(c: Ctx, x: number, y: number, w: number, h: number, ten: string, mau: string, lun = 0, co = 22) { ghim(c, () => veNut(c, x, y, w, h, ten, mau, lun, co)); }
+function veNut(c: Ctx, x: number, y: number, w: number, h: number, ten: string, mau: string, lun: number, co: number) {
   c.fillStyle = INK; c.beginPath(); c.roundRect(x - 2, y + 5, w + 4, h, 18); c.fill();
   c.fillStyle = mau; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(x, y + lun * 4, w, h, 17); c.fill(); c.stroke();
   c.font = `400 ${co}px Bungee, "Be Vietnam Pro", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; const m = c.measureText(ten).width, k = Math.min(1, (w - 14) / m);
