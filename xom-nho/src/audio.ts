@@ -140,6 +140,8 @@ export function phatTep(url: string, k: Kieu = {}): () => void {
   }).catch(() => { /* mất mạng thì thôi */ });
   return tat;
 }
+/** Cửa nối cho tiếng tự trộn nhiều lớp như sáo diều: `nhac` theo thanh Nhạc và nhún xuống khi có lời đọc, `dong` theo thanh Tiếng động. */
+export const noiAm = () => (ctx ? { c: ctx, nhac: duong.nhac, dong: out } : null);
 /** Tiếng động đang tắt: bài nào phải nghe mới trả lời được thì hiện chữ thay. */
 export const dangIm = () => !ctx || !!imDong();
 

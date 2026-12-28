@@ -388,6 +388,14 @@ button.tinrow { width: 100%; text-align: left; }
 .kieu [aria-pressed=true] { box-shadow: 0 0 0 2.5px var(--ve); }
 .kieu:has(> :nth-child(3):last-child), .kieu:has(> :nth-child(5):last-child) { grid-template-columns: repeat(3, 1fr); }
 .may.canh button { font-size: .86rem; }
+/* Năm bản đồ trên màn hẹp thì xếp ba trên hai dưới, tên nào cũng đọc được trọn */
+@media (max-width: 560px) {
+  .may.canh:has(> :nth-child(5):last-child) { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); }
+  .may.canh:has(> :nth-child(5):last-child) button { grid-column: span 2; }
+  .may.canh:has(> :nth-child(5):last-child) button:nth-child(n + 4) { grid-column: span 3; border-top: 2.5px solid var(--ink); }
+  .may.canh:has(> :nth-child(5):last-child) button:nth-child(4) { border-left: 0; }
+  .may.canh:has(> :nth-child(5):last-child) button { padding-block: 5px; }
+}
 .so-ban { display: grid; grid-template-columns: 54px 1fr 54px; align-items: center; margin-bottom: 9px; overflow: hidden; background: var(--trang); border: 2.5px solid var(--ink); border-radius: 12px; }
 .so-ban button { height: 42px; font: var(--bien); font-size: 1.4rem; line-height: 1; color: #fff; background: var(--son); border: 0; }
 .so-ban button:disabled { opacity: .35; }

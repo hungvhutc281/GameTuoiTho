@@ -15,7 +15,7 @@ const TRO: Record<string, Phoi> = {
   'nhay-day': { nhac: 'hoi-lang', nen: 'san', im: true },
   'dap-nieu': { nhac: 'hoi-lang', nen: 'hoi', im: true, toNen: 0.3 },
   'ban-bi': { nhac: 'san-choi', nen: 'san' },
-  'tha-dieu': { nhac: 'dong-que', nen: 'gio' },
+  'tha-dieu': { nhac: 'dong-que', nen: 'gio', im: true }, // trong ván thì sáo diều tự hát, xem sao-dieu.ts
   'rong-ran': { nhac: 'san-choi', nen: 'san' },
   'danh-quay': { nhac: 'san-choi', nen: 'san' },
   'co-lau': { nhac: 'xuat-quan', nen: 'gio' },

@@ -49,6 +49,7 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | `src/am/thoai.ts` | Tiếng nói của nhân vật trong trò, theo bóng nói và chữ nổi trên sân |
 | `src/am/hieu.ts` | Tiếng hiệu riêng của từng khu: lúc bước vào, lúc thắng, lúc chưa qua |
 | `public/am/` | `nhac/`: 70 bản nhạc nền, mỗi trò, mỗi món đồ chơi, mỗi bài toán một bản trùng tên. `giong/`: giọng đọc. `nen/`: gió, mưa, chim, dế, chợ. `tieng/`: tiếng động. `vat/`: 60 tiếng thật của con vật, tàu xe, con người trong phần toán, có `NGUON.txt` riêng. `NGUON.txt`: nguồn và giấy phép từng tiếng |
+| `src/games/tha-dieu.ts`, `canh-dieu.ts` | Trò Thả diều: luật và hình vẽ; năm nơi thả (Trên đê, Ngoài đồng, Bụi tre, Bờ sông, Sân đình). Xem mục Thả diều |
 | `cong-cu/am-thanh/` | Mã soạn nhạc và cắt ghép tiếng động |
 | `cong-cu/giong/` | Gom chữ trong app, đọc thành tiếng, tự nghe lại để chấm |
 | `cong-cu/nguoi/` | Dựng người, tóc, da, con vật, chụp ảnh bìa chuyện. Xem mục Nhân vật |
@@ -125,6 +126,14 @@ Khai báo trong `info` của từng trò: `nguoi` là các số người cho ch�
 - **In lại tờ ảnh:** mở `npm run dev` ở một cửa sổ, rồi vào `cong-cu/nguoi` chạy `node vat.mjs`. Ảnh chụp đã cắt nền nằm ở `cong-cu/vat/anh/`.
 - **Bìa game 9x, 2k:** `node bia9x.mjs` dựng cảnh bằng nhân vật thật trong game rồi chụp. Đổi ảnh trong `public/img/9x/` thì tăng số `PHIEN` ở `src/art/anh.ts`, nếu không máy đã vào trước đó còn thấy ảnh cũ tới một ngày.
 - **Nhãn hiệu:** Coca-Cola và Red Bull là nhãn hiệu của hãng. Muốn bỏ thì thay `coca.webp`, `bohuc.webp` trong `public/vat/` bằng nhãn khác rồi in lại tờ ảnh.
+
+## Thả diều
+
+- **Con diều:** diều sáo dựng 3D ở `src/nguoi/dieu-3d.ts`, vải lấy từ ảnh con diều thật (`public/vat/dieu.webp`, cắt bằng `cong-cu/dieu/vai.py`). Máy khỏe thì vải phập phồng theo gió, máy yếu thì dùng lại tám tấm đã vẽ.
+- **Dây:** vẽ sau con diều, nối đúng nút buộc của chính khung hình đó, đầu kia ở bàn tay bạn nhỏ. Đừng đổi thứ tự này, không thì dây lại giật và rời khỏi diều.
+- **Tiếng sáo:** `src/am/sao-dieu.ts` trộn bốn lớp theo độ cao. Dưới thấp chỉ có ống sáo to vi vu; lên dần thì sáo trúc cất điệu Cò lả, ống sáo nhỏ réo rắt, rồi đàn tranh, tiêu và sáo bè đỡ bên dưới. Tới đích là to và đầy nhất, đứt dây thì tiếng sáo tụt dần. Không tải được tiếng sáo thì trò tự bật lại nhạc nền cũ.
+- **Dựng lại tiếng sáo:** `python cong-cu/am-thanh/sao-dieu.py <thư mục ra>`, chép hai tệp vào `public/am/sao/` rồi tăng `BAN` ở `src/am/sao-dieu.ts`.
+- **Thêm hay sửa một nơi thả:** khai báo ở `NOI` trong `src/games/canh-dieu.ts`, dựng cảnh 3D ở `cong-cu/dieu/canh.ts`. In ra ảnh: mở `npm run dev`, rồi chạy `node cong-cu/dieu/canh.mjs de dong tre song dinh` (chỉ in nơi nào có tên), thêm chữ `may` thì in lại tờ mây. Máy chủ chạy cổng khác 5173 thì đặt `CONG`. In xong thì tăng `PHIEN_DIEU` ở `canh-dieu.ts`, nếu không máy đã vào trước đó còn thấy ảnh cũ tới một ngày.
 
 ## Màn hình
 

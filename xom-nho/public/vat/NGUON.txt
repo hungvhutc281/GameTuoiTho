@@ -3,7 +3,7 @@
 Lấy từ Wikimedia Commons (commons.wikimedia.org):
 - Lon Coca: "A can of coke as taken with new camera... (432524220).jpg", tác giả Tom Coates, giấy phép CC BY 2.0.
 - Lon bò húc: "Red Bull (55048302245).jpg", tác giả Diane Scougall, thuộc phạm vi công cộng.
-- Con diều: "Thả Diều.jpg", tác giả Dieusao, giấy phép CC BY-SA 4.0.
+- Vải con diều sáo (dieu.webp, và hình con diều trong vat.webp): "Flute Kite.jpg", tác giả Dieusao, giấy phép CC BY-SA 4.0. Khung tre, chồng ống sáo tự dựng bằng mã ở src/nguoi/dieu-3d.ts.
 - Cái trống: "Trống đế.jpg", tác giả Trúc Đồng, giấy phép CC BY-SA 4.0.
 - Quả cầu: "彩毽.jpg", tác giả Davidzdh, giấy phép CC BY-SA 4.0.
 - Bi ve: "Canicas.jpg", tác giả Jorge Barrios, thuộc phạm vi công cộng.

@@ -1,0 +1,17 @@
+// Năm nơi thả diều. Màu trời ở đây dùng chung cho trò chơi và cho bộ dựng ảnh cong-cu/dieu, để chân trời khớp nhau.
+import type { TenNen } from '../audio.ts';
+
+export interface NoiTha { id: string; ten: string; /** Trời từ đỉnh xuống chân trời. */ troi: [number, string][]; /** Màu mây ngả theo nắng. */ may: number; nen: TenNen; /** Bạn nhỏ đứng lệch khỏi giữa màn bao nhiêu lần chiều cao vùng đất. */ dung: number }
+/** In lại ảnh trong public/img/dieu thì tăng số này, vì máy người chơi giữ ảnh cũ một ngày. */
+export const PHIEN_DIEU = 1;
+/** Chân trời nằm ở đâu trong ảnh cảnh (từ trên xuống), và ảnh cao gấp mấy lần khoảng từ đỉnh vùng đất tới đáy màn. */
+export const CHAN = 0.57;
+/** Các đám mây trong tờ may.webp. */
+export const MAY = { a: [0, 0, 640, 320], b: [642, 0, 520, 260], c: [0, 322, 560, 280], giong: [562, 322, 460, 230] } as const;
+export const NOI: NoiTha[] = [
+  { id: 'de', ten: 'Trên đê', troi: [[0, '#3f8ccb'], [0.5, '#8cc4e3'], [0.82, '#d8e6dc'], [1, '#fbe6bf']], may: 0, nen: 'gio', dung: -0.2 },
+  { id: 'dong', ten: 'Ngoài đồng', troi: [[0, '#2f86cf'], [0.5, '#7dbfe8'], [0.85, '#cfe8f0'], [1, '#eef4e6']], may: 1, nen: 'dong', dung: -0.16 },
+  { id: 'tre', ten: 'Bụi tre', troi: [[0, '#4396cf'], [0.5, '#96cfe6'], [0.85, '#dceee2'], [1, '#f4f3d6']], may: 2, nen: 'lang', dung: -0.19 },
+  { id: 'song', ten: 'Bờ sông', troi: [[0, '#4a6fb4'], [0.45, '#a59fc4'], [0.75, '#f0b497'], [1, '#ffdf9f']], may: 3, nen: 'suoi', dung: -0.24 },
+  { id: 'dinh', ten: 'Sân đình', troi: [[0, '#3c8dcc'], [0.5, '#8ec8e6'], [0.85, '#dcebe0'], [1, '#f8ecc8']], may: 0, nen: 'san', dung: -0.2 },
+];

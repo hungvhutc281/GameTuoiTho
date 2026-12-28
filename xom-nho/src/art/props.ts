@@ -42,7 +42,7 @@ export function shade(c: Ctx, x: number, y: number, r: number, a = 0.28) {
 }
 
 export function kite(c: Ctx, x: number, y: number, s: number, rot: number, t: number) {
-  if (hinh(c, 'dieu', x + Math.sin(rot) * -s * 0.05, y + s * 0.06, (s * 2) / tiLe('dieu'), rot * 0.9 + Math.sin(t * 2.3) * 0.02)) return;
+  if (hinh(c, 'dieu', x + Math.sin(rot) * s * 0.035, y - s * 0.035, (s * 2) / tiLe('dieu'), rot * 0.9 + Math.sin(t * 2.3) * 0.02)) return; // tâm ảnh cao hơn sống diều một chút vì có chồng sáo trên đỉnh
   c.save();
   c.translate(x, y); c.rotate(rot); c.scale(s / 100, s / 100);
   c.lineJoin = 'round'; c.lineCap = 'round';

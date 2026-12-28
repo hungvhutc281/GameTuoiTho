@@ -1,0 +1,5 @@
+import { moAnh } from '../../src/nguoi/anh2d.ts'; import { napDieu } from '../../src/nguoi/dieu-3d.ts';
+const v = (await moAnh())!; await napDieu(); const el = document.createElement('canvas'); el.width = 1500; el.height = 1100; document.body.append(el); const c = el.getContext('2d')!; const g = c.createLinearGradient(0, 0, 0, 1100); g.addColorStop(0, '#4f9fd6'); g.addColorStop(1, '#cfe6ea'); c.fillStyle = g; c.fillRect(0, 0, 1500, 1100);
+const o = [[380, 250, 320, 0, 0, -0.1, 0.5], [1120, 260, 320, 0.35, 0.25, -0.25, 1], [250, 640, 200, -0.3, -0.5, -0.1, 0.9], [760, 640, 240, 0.12, 0, -0.55, 0.2], [1250, 640, 200, 0.6, 0.5, 0.2, 1], [200, 950, 80, 0, 0, -0.1, 0.5], [450, 950, 80, 0.4, 0.3, -0.1, 1], [700, 950, 50, 0.1, 0, 0, 1]];
+for (const [x, y, s, n, q, a, gi] of o) { const p = v.dieu!(c, x, y, s, { nghieng: n, quay: q, ngua: a, gio: gi }); if (p) { c.strokeStyle = '#fff'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[0] - 60, p[1] + s * 1.1); c.stroke(); } }
+document.title = 'xong';

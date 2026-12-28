@@ -3,12 +3,13 @@
 import { DirectionalLight, DoubleSide, Euler, Group, HemisphereLight, Mesh, MeshLambertMaterial, MeshPhongMaterial, OrthographicCamera, Quaternion, Scene, SphereGeometry, Vector3, WebGLRenderer } from 'three';
 import { bam, hoaBong, noDo, veBan, veCoBong } from './ban-nho.ts';
 import type { CamTay, Ctx, KidLook, KidPose } from '../art/figures.ts';
-import { BONG, TAY_CUOI, baoCoNguoi, datTay, type ThuDang, type VeThat } from '../art/nguoi-that.ts';
+import { BONG, TAY_CUOI, baoCoNguoi, datTay, type DieuDang, type ThuDang, type VeThat } from '../art/nguoi-that.ts';
 import { coThu, taiThu } from '../thu/kho-thu.ts';
 import { ThuSong, type ViecThu } from '../thu/song.ts';
 import { LOAI, type TenThu } from '../thu/thu.ts';
 import { khongCard, nacVe } from '../engine/loop.ts';
 import { doiMu } from './mu.ts';
+import { Dieu3D, NUT, coDieu, napDieu } from './dieu-3d.ts';
 import { coVat, dungVat, taiVat, type TenVat } from './vat-3d.ts';
 import { sanNguoi, type Can } from './san.ts';
 import { datDang as cuChi } from './tu-the.ts';
@@ -93,7 +94,7 @@ interface Khung { x0: number; y0: number; x1: number; y1: number }
 const VUA: Khung = { x0: -46, y0: -121, x1: 46, y1: 11 }, RONG: Khung = { x0: -84, y0: -124, x1: 84, y1: 14 }, NON: Khung = { x0: -46, y0: -128, x1: 46, y1: 11 };
 function chup(m: Pick<Mau, 'goc' | 'u'>, k: Khung, q: number) {
   const w = ceil((k.x1 - k.x0) * q), h = ceil((k.y1 - k.y0) * q); if (w > W || h > H) { W = max(W, w); H = max(H, h); hinh!.setSize(W, H, false); }
-  may.left = k.x0 * m.u; may.right = may.left + (w / q) * m.u; may.top = -k.y0 * m.u; may.bottom = may.top - (h / q) * m.u; may.updateProjectionMatrix(); hinh!.setViewport(0, 0, w, h); hinh!.setScissor(0, 0, w, h); m.goc.visible = true; hinh!.render(canh, may); m.goc.visible = false; return [w, h] as const;
+  may.left = k.x0 * m.u; may.right = may.left + (w / q) * m.u; may.top = -k.y0 * m.u; may.bottom = may.top - (h / q) * m.u; may.updateProjectionMatrix(); hinh!.setViewport(0, 0, w, h); hinh!.setScissor(0, 0, w + 4, h + 4); /* xóa dư ra mấy điểm, không thì viền còn vệt của lần chụp trước */ m.goc.visible = true; hinh!.render(canh, may); m.goc.visible = false; return [w, h] as const;
 }
 
 /* ---- Cất ảnh và chia thời gian ---- */
@@ -159,9 +160,23 @@ function veThu(c: Ctx, x: number, y: number, h: number, dir: number, o: ThuDang)
 }
 const TRUC = new Vector3(0, 1, 0);
 
+/* ---- Con diều đang bay ---- */
+const KHUNG_DIEU: Khung = { x0: -112, y0: -92, x1: 112, y1: 84 }, SO_DIEU = 8; let dieu: { d: Dieu3D; m: { goc: Group; u: number } } | null = null;
+/** Máy khỏe thì dựng lại từng khung cho vải phập phồng, máy yếu thì dùng lại vài tấm đã cất rồi xoay theo độ nghiêng. */
+function veDieu(c: Ctx, x: number, y: number, s: number, o: DieuDang): [number, number] | null {
+  if (!hinh || hong || !(s > 2)) return null; if (!coDieu()) { void napDieu().then((ok) => ok && baoCoNguoi()); return null; }
+  const z = c.getTransform(), tl = (hypot(z.a, z.b) * s) / 100, k = KHUNG_DIEU, yeu = khongCard(), nhe = yeu || nacVe() > 0, t = performance.now() / 1000, gio = kep(o.gio ?? 0.5), e = s / 100, nay = luc(); if (nay !== khungNay) { khungNay = nay; ton = 0; demTruoc = dem; dem = 0; luot++; }
+  if (!dieu) { const d = new Dieu3D(yeu), goc = new Group(); goc.add(d.root); goc.visible = false; canh.add(goc); dieu = { d, m: { goc, u: 0.01 } }; }
+  const { d, m } = dieu, tr = min(1100 / (k.x1 - k.x0), 900 / (k.y1 - k.y0)), xoay = (n: number, q: number, a: number) => d.root.rotation.set(a, q, -n, 'ZYX'), dat = (tt: number, g: number, n: number, q: number, a: number) => { d.dat(tt, g); xoay(n, q, a); }, nut = (n: number): [number, number] => { V1.set(...NUT).applyEuler(d.root.rotation); const p = V1.x * 100, r = (V1.z * SN - V1.y * CS) * 100, C = cos(n), S = sin(n); return [x + (p * C - r * S) * e, y + (p * S + r * C) * e]; };
+  if (!nhe) { const q = min(tr, tl * (tl < 2 ? 1.6 : 1.15)); dat(t, gio, o.nghieng, o.quay ?? 0, o.ngua ?? 0); const [w, h] = chup(m, k, q); c.drawImage(hinh.domElement, 2, H - h + 2, w - 4, h - 4, x + (k.x0 + 2 / q) * e, y + (k.y0 + 2 / q) * e, ((w - 4) / q) * e, ((h - 4) / q) * e); return nut(0); } // chừa mép: nét của lần chụp trước còn nằm sát bên
+  const i = floor(t * SO_DIEU) % SO_DIEU, g = gio > 0.5 ? 0.85 : 0.3, q = min(tr, 2 ** (ceil(Math.log2(max(0.3, tl * (yeu ? 0.8 : 1))) * 2) / 2)), key = `dieu|${i}|${g}|${q.toFixed(2)}`; let a = kho.get(key); xoay(0, 0, -0.12);
+  if (!a) { dat((i / SO_DIEU) * TAU * 0.48, g, 0, 0, -0.12); const [w, h] = chup(m, k, q); a = cat(key, w, h, q, k); } a.dung = luot;
+  c.save(); c.translate(x, y); c.rotate(o.nghieng); c.scale(cos(o.quay ?? 0), 1); c.drawImage(a.el, k.x0 * e, k.y0 * e, (a.w / a.q) * e, (a.h / a.q) * e); c.restore(); return nut(o.nghieng);
+}
+
 const CO = { dang: 'nu', toc: 'duoi' } as const; let taiCo: Promise<void> | null = null;
 const V: VeThat = {
-  thu: veThu,
+  thu: veThu, dieu: veDieu,
   kid(c, x, y, h, look, p) {
     const back = p.view === 'back', up = p.arm, r = p.huong ?? 0, yaw = back ? PI - r * 1.25 : r * 1.25, tay = (g: number, k: number): P => [g * (17 + (1 - k) * 3.4), -38 - k * 48], vay = up > 0.7 && !p.running ? sin(performance.now() / 130) * 1.6 : 0;
     const P: P | null = !p.bam && up > (p.running ? 0.45 : 0.12) ? [tay(1, up)[0] + vay, tay(1, up)[1]] : null, reo = !p.running && p.mood === 'cuoi' && up >= 0.95;
@@ -170,7 +185,7 @@ const V: VeThat = {
   ong(c, x, y, h, t) {
     if (!hinh || hong) return false; const m = layOng(); if (!m) return false; const z = c.getTransform(), tl = (hypot(z.a, z.b) * h) / 80, q = max(0.5, min(5, tl * 1.4)), n = m.n; cuChi(n, 'ngoi', t, true, 'dung'); const v = n.voi.T; v.k = 1; v.p.set(0.2 * n.H, 0.42 * n.H, 0.2 * n.H); v.khuyu.set(0.8, -0.6, -0.2); n.dich[TAY.T + 7] = 1; n.dich[TAY.T + 4] = 0.8; n.mat = { cuoi: 0.8, ha: 0.12 + 0.3 * abs(sin(t * 6)) }; n.nhip(0);
     m.goc.visible = true; m.goc.updateMatrixWorld(true); n.long('T', m.quat.position); m.quat.rotation.set(-0.15, 0.25, -0.35 - sin(t * 2.4) * 0.25); const k: Khung = { x0: -48, y0: -86, x1: 48, y1: 14 }, w = ceil(96 * q), hh = ceil(100 * q); if (w > W || hh > H) { W = max(W, w); H = max(H, hh); hinh.setSize(W, H, false); }
-    may.left = k.x0 * m.u; may.right = may.left + (w / q) * m.u; may.top = -k.y0 * m.u; may.bottom = may.top - (hh / q) * m.u; may.updateProjectionMatrix(); hinh.setViewport(0, 0, w, hh); hinh.setScissor(0, 0, w, hh); hinh.render(canh, may); m.goc.visible = false; const s = h / 80; c.drawImage(hinh.domElement, 0, H - hh, w, hh, x + k.x0 * s, y + k.y0 * s, (w / q) * s, (hh / q) * s); return true;
+    may.left = k.x0 * m.u; may.right = may.left + (w / q) * m.u; may.top = -k.y0 * m.u; may.bottom = may.top - (hh / q) * m.u; may.updateProjectionMatrix(); hinh.setViewport(0, 0, w, hh); hinh.setScissor(0, 0, w + 4, hh + 4); hinh.render(canh, may); m.goc.visible = false; const s = h / 80; c.drawImage(hinh.domElement, 0, H - hh, w, hh, x + k.x0 * s, y + k.y0 * s, (w / q) * s, (hh / q) * s); return true;
   },
   co(c, x, y, h, o) {
     if (!sanSang(CO)) { taiCo ??= sanNguoi([[CO.dang, CO.toc]], 20000).then(baoCoNguoi); return false; } const n = o.nhin ?? 0;

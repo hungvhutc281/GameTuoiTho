@@ -6,6 +6,10 @@ Inh lả ơi, Cò lả, Đi cấy, Qua cầu gió bay, Xòe hoa, Lý cây bông,
 Bài của đèn ông sao là bài rước đèn tự soạn, không phải bài hát thiếu nhi đang còn bản quyền.
 Tiếng động và tiếng nền được cắt, ghép, chỉnh từ các bản thu dưới đây. Tất cả đều thuộc phạm vi công cộng (CC0 1.0).
 
+TIẾNG SÁO DIỀU (trò Thả diều, thư mục sao/)
+  vivu.mp3: tiếng ống sáo gắn trên diều, Xóm Nhỏ tự dựng bằng máy tính, không cắt từ bản thu nào.
+  co-la.mp3: điệu Cò lả, dân ca đồng bằng Bắc Bộ, Xóm Nhỏ tự phối cho sáo trúc, tiêu và đàn tranh, chơi bằng mẫu nhạc cụ thật ghi ở dưới.
+
 GIỌNG ĐỌC
   VieNeu-TTS v3 Turbo, giọng Ngọc Linh và các giọng miền Bắc đi kèm  |  https://github.com/pnnbao97/VieNeu-TTS  |  Apache 2.0
 

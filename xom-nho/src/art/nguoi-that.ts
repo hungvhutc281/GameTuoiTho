@@ -5,7 +5,9 @@ import type { ViecThu } from '../thu/song.ts';
 import type { TenThu } from '../thu/thu.ts';
 
 /** Vẽ được thì trả về true; false là để nét vẽ cũ lo. */
-export interface VeThat { kid(c: Ctx, x: number, y: number, h: number, look: KidLook, pose: KidPose): boolean; deo(c: Ctx, x: number, y: number, h: number, look: KidLook, o: Deo): boolean; /** Ông ngồi kể chuyện, tay cầm quạt mo. */ ong(c: Ctx, x: number, y: number, h: number, t: number): boolean; /** Cô Bống trong trò trốn tìm. */ co(c: Ctx, x: number, y: number, h: number, o: CoDang): boolean; /** Con vật cao `h`, bàn chân ở (x, y), quay sang phải khi `dir` dương. */ thu(c: Ctx, x: number, y: number, h: number, dir: number, o: ThuDang): boolean }
+export interface VeThat { kid(c: Ctx, x: number, y: number, h: number, look: KidLook, pose: KidPose): boolean; deo(c: Ctx, x: number, y: number, h: number, look: KidLook, o: Deo): boolean; /** Ông ngồi kể chuyện, tay cầm quạt mo. */ ong(c: Ctx, x: number, y: number, h: number, t: number): boolean; /** Cô Bống trong trò trốn tìm. */ co(c: Ctx, x: number, y: number, h: number, o: CoDang): boolean; /** Con vật cao `h`, bàn chân ở (x, y), quay sang phải khi `dir` dương. */ thu(c: Ctx, x: number, y: number, h: number, dir: number, o: ThuDang): boolean; /** Con diều sáo đang bay, nửa sải cánh dài `s`. Trả về chỗ buộc dây trên tranh, hoặc null khi chưa vẽ được. */ dieu?(c: Ctx, x: number, y: number, s: number, o: DieuDang): [number, number] | null }
+/** Diều đang bay ra sao: nghiêng cánh, quay sang bên, ngửa ra sau (rađian), gió căng từ 0 tới 1. */
+export interface DieuDang { nghieng: number; quay?: number; ngua?: number; gio?: number }
 /** Con vật đang làm gì. Không ghi `viec` thì tự đi khi bị dời chỗ, đứng yên thì ngó nghiêng, ăn. */
 export interface ThuDang { ten: TenThu; viec?: ViecThu; mau?: string; net?: string; /** Há miệng kêu. */ mieng?: number; gio?: number; nhay?: number; /** Xoay về phía người xem: 0 nhìn ngang, 1.57 nhìn thẳng. */ ngang?: number; /** Bạn nhỏ hay kỵ sĩ ngồi trên lưng. */ cuoi?: KidLook; /** Tranh tĩnh. */ tinh?: boolean; an?: boolean }
 export interface CoDang { che?: boolean; nhin?: number; do_?: boolean }
