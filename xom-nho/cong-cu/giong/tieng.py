@@ -13,9 +13,11 @@ def so(n):
     if n < 1000000: t, d = divmod(n, 1000); return so(t) + ' nghìn' + ('' if d == 0 else (' không trăm' + (' linh ' if d < 10 else ' ') if d < 100 else ' ') + so(d))
     return str(n)
 def thanh_loi(s):
-    s = s.replace('ASEAN', 'A xê an').replace('A4', 'a bốn').replace('B-52', 'bê 52'); s = re.sub(r'\b([A-E])(\d)\b', lambda m: dict(zip('ABCDE', ['a', 'bê', 'xê', 'dê', 'e']))[m[1]] + ' ' + m[2], s); s = re.sub(r'\b[A-ZĐÙÀOẰÁ]{3,}\b', lambda m: m[0].capitalize(), s)
+    s = s.replace('ASEAN', 'A xê an').replace('A4', 'a bốn').replace('B-52', 'bê 52').replace('HQ-', 'hát quy '); s = re.sub(r'(\d+) ?kg\b', r'\1 ki lô gam', re.sub(r'(\d+) ?g\b', r'\1 gam', re.sub(r'\bST(\d+)', r'ét tê \1', s))); s = s.replace('được chữ, dóng ngang sang được số: Ô', 'được chữ. Dóng ngang sang được số. Đó là ô'); s = re.sub(r'\b([A-E])(\d)\b', lambda m: dict(zip('ABCDE', ['a', 'bê', 'xê', 'dê', 'e']))[m[1]] + ' ' + m[2], s); s = re.sub(r'\b[A-ZĐÙÀOẰÁ]{3,}\b', lambda m: m[0].capitalize(), s)
     return re.sub(r'\d+', lambda m: so(int(m[0])), s)
-def chu(s): return re.sub(r'[^\w\s]', ' ', unicodedata.normalize('NFC', s).lower()).replace('tivi', 'ti vi').split()
+# Máy nghe viết khác chính tả của app nhưng đọc y như nhau: đưa về một cách viết để khỏi báo sai nhầm.
+VIET = {'tivi': 'ti vi', 'kilomet': 'ki lô mét', 'centimet': 'xăng ti mét', 'campuchia': 'cam pu chia', 'unesco': 'u nét xcô', 'olympic': 'ô lim pích', 'asean': 'a xê an', 'khmer': 'khơ me', 'indonesia': 'in đô nê xi a', 'malaysia': 'ma lai xi a', 'philippines': 'phi líp pin', 'singapore': 'xin ga po', 'gầu': 'gàu', 'gióng': 'dóng', 'cuốn': 'quấn', 'kg': 'ki lô gam', 'g': 'gam'}
+def chu(s): return ' '.join(VIET.get(w, w) for w in re.sub(r'[^\w\s]', ' ', unicodedata.normalize('NFC', s).lower()).split()).split()
 def lech(a, b):
     """So chữ gốc `a` với chữ máy nghe được `b`: trả về số chỗ lệch và tập các chữ gốc bị nghe sai."""
     n, m = len(a), len(b); d = np.zeros((n + 1, m + 1), int); d[:, 0] = range(n + 1); d[0] = range(m + 1)

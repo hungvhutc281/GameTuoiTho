@@ -26,7 +26,7 @@ if __name__ == '__main__':
     from vieneu import Vieneu
     R = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=f'{D}/encoder-epoch-12-avg-8.int8.onnx', decoder=f'{D}/decoder-epoch-12-avg-8.onnx', joiner=f'{D}/joiner-epoch-12-avg-8.int8.onnx', tokens=f'{D}/tokens.txt', num_threads=1)
     T = dien.Dien(Vieneu(precision='int8', threads=int(os.environ.get('LUONG', 2))), R); cu = so_cu(); chi = set(json.load(open(os.environ['CHI'], encoding='utf8'))) if os.environ.get('CHI') else None
-    lai = int(os.environ.get('LAI', 0)); chi = {i for i, y in cu.items() if y['q2'] >= lai and y['lan'] and y.get('vet', 0) < 2} if lai else chi
+    lai = int(os.environ.get('LAI', 0)); chi = {i for i, y in cu.items() if y.get('q2', 0) >= lai and y.get('lan') and y.get('vet', 0) < 2 and (chi is None or i in chi)} if lai else chi
     ghi = open(os.path.join(RA, f'so-{phan}.jsonl'), 'a', encoding='utf8'); t0 = time.time(); lam = giay = 0
     if os.environ.get('DOGIO'):   # đo xem khâu nào tốn thời gian
         gio = {}
