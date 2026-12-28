@@ -81,7 +81,7 @@ export function create(s: Stage): Game {
       });
       const bh = Math.min(84, h * 0.125), by = h - bh - Math.max(14, h * 0.022), n = di.length;
       di.forEach((p, i) => { const W = w / n; for (const g of [0, 1]) { const sang = !dau && l === 0 && (g ? 1 : -1) === Math.sign(p.a) && Math.abs(p.a) > 0.09; nutTo(c, i * W + 10 + g * (W / 2 - 4), by, W / 2 - 16, bh, g ? 'Phải' : 'Trái', sang || (dau && g) ? '#c23a24' : doi ? NGUOI[i].mau : '#1f6f66', p.nut[g], doi ? 17 : 24); } });
-      if (!over && !doi) s.prompt(dau && s.fresh ? 'Bạn đang ngả sang phải, chạm nút Phải!' : s.fresh && di[0].m < 6 ? 'Ngả bên nào, bước chân bên đó' : tron(di[0].m) ? 'Đất ướt, bước lẹ chân!' : '');
+      if (!over && !doi) s.prompt(dau && s.fresh ? 'Bạn đang ngả sang phải, chạm nút Phải!' : s.fresh && di[0].m < 6 ? 'Ngả bên nào, bước chân bên đó' : tron(di[0].m) ? 'Đất ướt, bước nhanh chân!' : '');
       else if (!over) { chuVien(c, `Đích ${DUA} mét`, w / 2, h * 0.31, 18, '#fffdf6'); }
     },
     down(x) { if (doi) { const i = x < s.w / 2 ? 0 : 1; buoc(i, x - (i * s.w) / 2 < s.w / 4 ? -1 : 1); } else buoc(0, x < s.w / 2 ? -1 : 1); },
@@ -91,7 +91,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'ca-kheo', stats: ['mét'], lives: 3, lead: 'Đứng trên cà kheo, tui đi được', unit: 'mét', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true,
+  id: 'ca-kheo', stats: ['mét'], lives: 3, lead: 'Đứng trên cà kheo, tớ đi được', unit: 'mét', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true,
   luatChung: () => 'Hai bạn đi song song, mỗi bạn hai nút ở nửa màn hình của mình. Ai tới vạch 25 mét trước thì thắng.', luotGiay: 75,
   goals: [30, 40, 50, 60], thu: 12, goalText: (g, l) => `Đi ${g} mét${['', ', có gió thổi', ', gió và đất ướt', ', gió to, đất trơn, đi rất gấp'][l]}`,
   titles: ['Ôm cột mà đứng', 'Bước vững ghê', 'Chân dài nhất xóm', 'Đi trên mây', 'Vua cà kheo'],

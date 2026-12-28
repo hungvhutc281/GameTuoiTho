@@ -1,27 +1,27 @@
 loai: Khoa học
 nguon: Wikipedia tiếng Việt: ST25 | https://vi.wikipedia.org/wiki/ST25
 nguon: Sách giáo khoa Lịch sử và Địa lí 4, Bài 23: Dân cư và hoạt động sản xuất ở vùng Nam Bộ | https://vietjack.com/lich-su-va-dia-li-4-kn/bai-23-le-hoi-cong-chieng-tay-nguyen.jsp
-luu: Bé Thơm, ngoại Tám và cô Hương là nhân vật kể chuyện, không có thật. Nhóm kĩ sư Hồ Quang Cua, giống lúa ST25 và các giải thưởng là có thật.
+luu: Bé Thơm, ông Tám và cô Hương là nhân vật kể chuyện, không có thật. Nhóm kĩ sư Hồ Quang Cua, giống lúa ST25 và các giải thưởng là có thật.
 nhac: dnddlvokvt
 tieng: 0 trau; 1 cuoi; 2 but; 3 cua; 4 songbien; 5 ech; 6 cuoi; 7 reo; 8 cho; 9 cuoi
 vai thom = Bé Thơm | be nu ao:#e8c03a quan:#26222a toc:bim
-vai tam = Ngoại Tám | gia raubac ao:#26222a quan:#26222a khan:#e8e4d8 mu:khan
+vai tam = Ông Tám | gia raubac ao:#26222a quan:#26222a khan:#e8e4d8 mu:khan
 vai huong = Cô Hương kĩ sư lúa | nu tre ao:#5a8a6a quan:#33302f mu:non
 vai gk = Ông giám khảo | gia ao:#f0f0f0 quan:#33302f toc:ngan da:#f2cda8
 
 == dong som
 @ thom 0 0.2 cuoi; tam 1 0 vui
 + cay-dua -1.9 -1.1; trau 1.9 -1.1 -40
-Sóc Trăng là đất của lúa, của chùa Khơ-me và hội đua ghe ngo. Bé Thơm sinh ra đúng mùa lúa trổ, nên ngoại đặt tên như thế.
-thom> Ngoại ơi, bông lúa thơm y như tên con nè!
+Sóc Trăng là đất của lúa, của chùa Khơ-me và hội đua ghe ngo. Bé Thơm sinh ra đúng mùa lúa trổ, nên ông ngoại đặt tên như thế.
+thom> Ông ơi, bông lúa thơm y như tên con này!
 ? Bé Thơm sống ở vùng nào? | Sóc Trăng, đồng bằng sông Cửu Long | Sa Pa | Hà Giang | Đảo Trường Sa | Đồng bằng sông Cửu Long là vựa lúa lớn nhất nước.
 
 == nha
 @ tam 0 0 nghi; thom 0.95 0.3 ngac
 + noi -1.7 0.3; hu-gao 1.8 0.3; mam-le 0.4 0.8 0 0.8
-Ngoại Tám bưng chén cơm, thở dài: nước mình bán gạo nhiều nhất nhì thế giới, mà người ta chỉ khen gạo mình... rẻ.
-tam> Chừng nào người ta khen gạo mình ngon hén con?
-? Ngoại Tám mong điều gì? | Gạo Việt được khen ngon | Gạo thật rẻ | Thôi trồng lúa | Mua gạo nước khác | Bán được nhiều đã giỏi, bán được ngon còn giỏi hơn.
+Ông Tám bưng bát cơm, thở dài: nước mình bán gạo nhiều nhất nhì thế giới, mà người ta chỉ khen gạo mình... rẻ.
+tam> Bao giờ người ta khen gạo mình ngon con nhỉ?
+? Ông Tám mong điều gì? | Gạo Việt được khen ngon | Gạo thật rẻ | Thôi trồng lúa | Mua gạo nước khác | Bán được nhiều đã giỏi, bán được ngon còn giỏi hơn.
 
 == dong
 @ huong 0 0 vui viet; thom -0.95 0.3 ngac
@@ -42,14 +42,14 @@ huong> Lại hỏng một vụ rồi. Mình gieo lại từ đầu thôi!
 + gio-ca -1.6 0.4; ho-nuoc 1.8 0.1; chum -1.9 -0.3
 * dan 3 0 -1.8 3
 Bà con nghĩ ra cách hay: mùa mưa trồng lúa, mùa khô nước mặn thì nuôi tôm ngay trên ruộng ấy. Gốc rạ nuôi tôm, tôm làm đất tốt cho lúa.
-thom> Lúa với tôm ở chung nhà, không cãi nhau ha ngoại!
+thom> Lúa với tôm ở chung nhà, không cãi nhau ông nhỉ!
 ? Trên cùng một ruộng, bà con vừa trồng lúa vừa nuôi gì? | Tôm | Voi | Gà | Ngựa | Vì có tôm nên không dùng thuốc trừ sâu, hạt gạo rất sạch.
 
 == san vang
 @ huong 0 0 cuoi; thom -0.95 0.3 cuoi; tam 1 0 ngac
 + noi -1.8 0.3; bao-gao 1.8 0.1; hu-gao 1.4 0.6
-Nồi cơm ST25 đầu tiên mở vung, mùi lá dứa bay khắp sân. Hạt cơm dẻo mà ráo, để nguội vẫn mềm. Ngoại Tám ăn không cần thức ăn.
-tam> Trời đất ơi, cơm gì mà ngon quá vậy nè!
+Nồi cơm ST25 đầu tiên mở vung, mùi lá dứa bay khắp sân. Hạt cơm dẻo mà ráo, để nguội vẫn mềm. Ông Tám ăn không cần thức ăn.
+tam> Trời đất ơi, cơm gì mà ngon thế này!
 ? Cơm ST25 có mùi thơm giống gì? | Lá dứa | Sầu riêng | Cà phê | Nước mắm | Chị em nhà lúa ST có từ ST1 tới ST25 đấy.
 
 == hoinghi
@@ -57,7 +57,7 @@ tam> Trời đất ơi, cơm gì mà ngon quá vậy nè!
 + noi -1.7 0.4; co-sao 1.9 -0.8
 * nguoi-tay 4 0 -1.8 3.8
 Tháng 11 năm 2019, ở Phi-líp-pin, gạo các nước tề tựu. Giám khảo nhắm mắt, ngửi, nhai thật chậm từng thìa cơm trắng không ghi tên.
-gk> Thìa này... của nước nào vậy?
+gk> Thìa này... của nước nào thế?
 ? Giám khảo chấm thi bằng cách nào? | Ngửi và nếm cơm | Đếm hạt | Cân gạo | Nhìn bao bì | Các đĩa cơm được giấu tên để chấm cho công bằng.
 
 == hoinghi vang
@@ -65,21 +65,21 @@ gk> Thìa này... của nước nào vậy?
 + cup -1.7 0.4; co-sao -1.9 -0.9; bao-gao 1.9 0.1
 * nguoi-tay 4 0 -1.8 3.8
 Và cái tên được xướng lên: ST25 của Việt Nam, gạo ngon nhất thế giới năm 2019! Lần đầu tiên hạt gạo Việt đứng ở bậc cao nhất.
-huong> Gọi về cho ngoại Tám liền đi!
+huong> Gọi về cho ông Tám ngay đi!
 ? Gạo ST25 đạt giải ngon nhất thế giới lần đầu năm nào? | 2019 | 1945 | 1986 | 1954 | Năm 2023, ST25 lại một lần nữa giành giải Nhất.
 
 == cho
 @ thom 0 0.2 cuoi reo; tam 1 0 khoc
 + bao-gao -1.8 0.1; hu-gao 1.8 0.3
 * ba-ba 4 0 -1.8 3.8
-Chợ quê hôm ấy ai cũng nói chuyện hạt gạo. Ngoại Tám vốc nắm gạo lên, nhìn hoài. Đôi mắt già cười mà ươn ướt.
+Chợ quê hôm ấy ai cũng nói chuyện hạt gạo. Ông Tám vốc nắm gạo lên, nhìn mãi. Đôi mắt già cười mà ươn ướt.
 tam> Người ta khen rồi con ơi. Khen gạo mình ngon!
-? Vì sao ngoại Tám xúc động? | Gạo Việt được khen ngon nhất | Vì gạo hết | Vì chợ đông | Vì trời mưa | Ước mong bao năm của người trồng lúa đã thành.
+? Vì sao ông Tám xúc động? | Gạo Việt được khen ngon nhất | Vì gạo hết | Vì chợ đông | Vì trời mưa | Ước mong bao năm của người trồng lúa đã thành.
 
 == dong hoa
 @ thom 0 0.2 vui chi; huong 1 0 vui
 + khay-lua -1.6 0.3; bao-gao 1.8 0
 * hoc-tro 4 0 -1.8 3.8
 Từ hạt lúa của ông Lương Định Của tới hạt ST25, bao người đã cặm cụi trên ruộng đồng. Bữa cơm tối nay, bé thử nhai thật chậm xem.
-thom> Nhai kĩ sẽ thấy ngọt. Ngọt vì mồ hôi đó!
+thom> Nhai kĩ sẽ thấy ngọt. Ngọt vì mồ hôi đấy!
 ? Ăn cơm, bé nên nhớ tới ai? | Người trồng lúa | Người máy | Phi hành gia | Vua nước Pháp | Ai ơi bưng bát cơm đầy, dẻo thơm một hạt đắng cay muôn phần.

@@ -50,7 +50,7 @@ vua> Đây là nơi hội tụ của bốn phương!
 * dan-reo 4 0 -1.6 4
 Mùa thu năm ấy, đoàn thuyền rời Hoa Lư, xuôi theo các dòng sông. Dân hai bên bờ ra đứng xem đông nghịt.
 quan> Tâu bệ hạ, sắp tới thành Đại La rồi ạ.
-? Đoàn dời đô đi bằng gì? | Thuyền | Xe lửa | Máy bay | Lạc đà | Đoàn thuyền đi theo đường sông tới thành Đại La.
+? Đoàn dời đô đi bằng gì? | Thuyền | Tàu hỏa | Máy bay | Lạc đà | Đoàn thuyền đi theo đường sông tới thành Đại La.
 
 == sa 1
 Thuyền vừa đậu dưới chân thành, tương truyền có con rồng vàng bay vút lên trời. Vua cho là điềm lành, đặt tên kinh đô là Thăng Long, nghĩa là rồng bay lên.

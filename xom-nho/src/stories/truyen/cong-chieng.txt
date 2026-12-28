@@ -22,7 +22,7 @@ bang> Tiếng cồng chạy vào tận trong bụng con, ama ơi!
 @ ama 0 0 vui om; rin 0.95 0.3 cuoi
 + cong-chieng -1.7 -0.5; chum 1.8 0; chum 1.9 -0.6 0 0.8
 Người Tây Nguyên tin rằng mỗi chiếc cồng có một vị thần ở trong. Em bé vừa sinh, buôn làng đã đánh một tiếng cồng bên tai để chào đón.
-ama> Tiếng cồng này đã chào con ra đời đó, H'Rin!
+ama> Tiếng cồng này đã chào con ra đời đấy, H'Rin!
 ? Khi có em bé chào đời, buôn làng làm gì? | Đánh tiếng cồng chào đón | Bắn pháo | Chèo thuyền | Thả diều | Từ lúc sinh ra tới lúc về với đất, đời người luôn có tiếng cồng.
 
 == taynguyen
@@ -30,7 +30,7 @@ ama> Tiếng cồng này đã chào con ra đời đó, H'Rin!
 + cong-chieng -1.8 -0.7
 Ama Loan biết "chữa bệnh" cho cồng. Chiếc nào kêu lạc giọng, ông áp tai nghe, rồi gõ nhẹ từng nhát búa, tới khi nó hát đúng trở lại.
 bang> Ama ơi, cồng bị đau ở đâu ạ?
-ama> Ở chỗ này. Nó đang hắt hơi đó!
+ama> Ở chỗ này. Nó đang hắt hơi đấy!
 ? Ama Loan có tài gì? | Chỉnh âm cho cồng chiêng | Lái xe | Vẽ tranh | Câu cá | Người chỉnh chiêng phải có đôi tai rất tinh.
 
 == rung chieu

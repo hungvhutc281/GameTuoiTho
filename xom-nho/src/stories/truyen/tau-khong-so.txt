@@ -9,7 +9,7 @@ vai mot = Thuyền trưởng Lê Văn Một | ao:#26222a quan:#26222a khan:#8a8a
 vai dia = Chính trị viên Bông Văn Dĩa | ao:#5a4a3a quan:#26222a toc:ngan
 vai hai = Thủy thủ Hải | tre ao:#4a6a8a quan:#26222a
 vai duoc = Bé Đước | be ao:#e0803a quan:#33302f
-vai ma = Má Sáu | nu gia ao:#4a3a5a quan:#26222a mu:van
+vai ma = Mẹ Sáu | nu gia ao:#4a3a5a quan:#26222a mu:van
 
 == cang dem
 @ hai 0 0 ngac chi; mot 0.95 0 binh
@@ -38,7 +38,7 @@ mot> Nếu không về, anh em mình sẽ thành sóng biển. Đi thôi!
 == thuyen
 @ hai -0.4 0 ngac chi y:0.32; mot 0.6 0 binh y:0.32
 + thuyen-cau 0 -0.1 90 1.5 y:-0.05; canh-quat-bay 0 -2.6 90 0.5
-Máy bay lạ sà xuống dòm ngó. Các chú vội cởi trần kéo lưới, phơi cá, vẫy tay như dân chài thật. Nó lượn mấy vòng rồi bỏ đi.
+Máy bay lạ sà xuống nhòm ngó. Các chú vội cởi trần kéo lưới, phơi cá, vẫy tay như dân chài thật. Nó lượn mấy vòng rồi bỏ đi.
 mot> Cười tươi vào! Dân chài thì có gì mà sợ!
 ? Các chú làm gì khi máy bay tới? | Giả làm dân đánh cá | Bơi đi trốn | Bắn pháo hoa | Đi ngủ | Bình tĩnh và mưu trí là vũ khí lợi hại.
 
@@ -54,7 +54,7 @@ mot> Giữ chặt tay lái! Sóng này qua rồi là tới Nam!
 + cay -1.9 -1; tau-khong-so 1.7 -1.8 -40 0.7
 * ba-ba 4 0 -1.8 3.6
 Sau nhiều ngày đêm, tàu lách vào cửa Vàm Lũng giữa rừng đước Cà Mau. Bà con đứng chờ, người cười, người khóc, ôm lấy các chú.
-ma> Trời ơi, người ngoài Bắc vô thiệt rồi bà con ơi!
+ma> Trời ơi, người ngoài Bắc vào thật rồi bà con ơi!
 ? Tàu Phương Đông 1 cập bến ở vùng nào? | Cà Mau | Hạ Long | Huế | Hà Nội | Cà Mau là mảnh đất tận cùng phía Nam Tổ quốc.
 
 == rung
@@ -62,7 +62,7 @@ ma> Trời ơi, người ngoài Bắc vô thiệt rồi bà con ơi!
 + hom-dan 1.8 0; hom-dan -1.8 0.2; tau-khong-so -1.7 -1.9 40 0.6
 * giai-phong 5 0 -1.8 4
 Bà con chặt lá đước phủ kín con tàu, từ trên trời nhìn xuống chỉ thấy rừng xanh. Súng đạn chuyền tay nhau vào sâu trong căn cứ.
-duoc> Tàu biến thành cái cây rồi! Tụi giặc có tìm tới Tết!
+duoc> Tàu biến thành cái cây rồi! Bọn giặc có tìm đến Tết!
 ? Bà con giấu con tàu bằng cách nào? | Phủ lá đước lên tàu | Sơn vàng | Đốt đi | Chôn xuống đất | Không có dân che chở thì không con tàu nào tới bến.
 
 == bien am
@@ -85,5 +85,5 @@ hai> Hết mây, sao Bắc Đẩu kia rồi! Giữ lái cho thẳng!
 + bia -1.8 -0.7; tau-khong-so 1.7 -1.8 -40 0.7; co-sao -1.4 -1.4
 * hoc-tro 5 0 -1.8 4.2
 Ở Vàm Lũng, Đồ Sơn, ngày nay có bia ghi công những con tàu ấy. Tàu không tên, nhưng Tổ quốc ghi tên từng người đi trên tàu.
-duoc> Tàu không số, mà em nhớ hoài luôn!
+duoc> Tàu không số, mà em nhớ mãi!
 ? Ta nhớ ơn ai qua câu chuyện này? | Các chiến sĩ đoàn tàu không số | Cướp biển | Người bán cá | Nhà buôn | Ngày 23 tháng 10 là ngày truyền thống của đoàn tàu.

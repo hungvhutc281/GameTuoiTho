@@ -23,7 +23,7 @@ const treo = (c: Ctx, ds: typeof doNeu, i: number, p: XY | null) => dat(c, p ?? 
 
 export const TOYS_TET: Toy[] = [
   {
-    id: 'banh-chung', lead: 'Tui gói bánh chưng được',
+    id: 'banh-chung', lead: 'Tớ gói bánh chưng được',
     steps: [
       { say: 'Đặt lá dong vào khuôn', kind: 'keo', from: [0.78, -0.72], to: [0, 0] },
       { say: 'Rải gạo nếp đều khắp khuôn', kind: 'quan', at: [0, 0], r: 0.42, turns: 3 },
@@ -48,7 +48,7 @@ export const TOYS_TET: Toy[] = [
     why: 'Gạo nếp chín thì nở ra và dính vào nhau. Lá và lạt giữ chặt bên ngoài nên hạt gạo nở đầy khuôn, thành chiếc bánh vuông.',
   },
   {
-    id: 'bao-li-xi', lead: 'Tui gấp bao lì xì được',
+    id: 'bao-li-xi', lead: 'Tớ gấp bao lì xì được',
     steps: [
       { say: 'Kéo góc trái vào giữa', kind: 'keo', from: GOC[0], to: [0, 0] },
       { say: 'Kéo góc phải vào giữa', kind: 'keo', from: GOC[1], to: [0, 0] },
@@ -67,7 +67,7 @@ export const TOYS_TET: Toy[] = [
     why: 'Bốn góc của hình vuông gập vào tâm thì vừa khít che kín phần giữa, nên một tờ giấy thành chiếc bao mà không cần cắt.',
   },
   {
-    id: 'canh-dao', lead: 'Tui làm cành đào giấy được',
+    id: 'canh-dao', lead: 'Tớ làm cành đào giấy được',
     steps: [
       { say: 'Cắt bông hoa năm cánh theo nét', kind: 've', path: PHOA, tool: 'keo' },
       { say: 'Vặn nhẹ giữa bông cho cánh cong lên', kind: 'quan', at: [0, 0], r: 0.5, turns: 3 },
@@ -87,7 +87,7 @@ export const TOYS_TET: Toy[] = [
     why: 'Giấy bị vặn thì thớ giấy gãy nhẹ và giữ nếp, nên cánh hoa cong lên thay vì nằm bẹt. Miền Bắc hay chơi hoa đào, miền Nam hay chơi hoa mai.',
   },
   {
-    id: 'day-phao', lead: 'Tui làm dây pháo giấy được',
+    id: 'day-phao', lead: 'Tớ làm dây pháo giấy được',
     steps: [
       { say: 'Cuốn giấy đỏ quanh lõi giấy', kind: 'quan', at: [0, 0], r: 0.52, turns: 3 },
       { say: 'Dán tấm giấy tròn bịt đầu pháo', kind: 'keo', from: [0.72, 0.62], to: [0, -0.66] },
@@ -106,7 +106,7 @@ export const TOYS_TET: Toy[] = [
     why: 'Ống giấy tròn chịu lực tốt hơn tờ giấy phẳng, nên cuộn lại là đứng vững dù rất nhẹ. Nhờ vậy cả dây dài treo lên vẫn không nặng.',
   },
   {
-    id: 'dau-lan', lead: 'Tui làm đầu lân được',
+    id: 'dau-lan', lead: 'Tớ làm đầu lân được',
     steps: [
       { say: 'Rạch miệng lân theo nét', kind: 've', path: MIENG, tool: 'keo' },
       { say: 'Dán con mắt thứ nhất', kind: 'keo', from: [-0.76, 0.82], to: boPhan[3].den },
@@ -126,7 +126,7 @@ export const TOYS_TET: Toy[] = [
     why: 'Bìa thùng có lớp giấy gợn sóng ở giữa nên rất nhẹ mà vẫn cứng, đội lâu không mỏi cổ.',
   },
   {
-    id: 'qua-con', lead: 'Tui khâu quả còn được',
+    id: 'qua-con', lead: 'Tớ khâu quả còn được',
     steps: [
       { say: 'Cắt miếng vải hình múi bưởi', kind: 've', path: VAI, tool: 'keo' },
       { say: 'Khâu theo đường chỉ', kind: 've', path: KHAU, tool: 'day' },
@@ -147,7 +147,7 @@ export const TOYS_TET: Toy[] = [
     why: 'Quay sợi dây thì quả còn chạy nhanh dần. Buông tay, nó bay thẳng theo hướng đang chạy, và chùm tua kéo phía sau giữ cho nó không lộn vòng.',
   },
   {
-    id: 'neu-nho', lead: 'Tui dựng cây nêu được',
+    id: 'neu-nho', lead: 'Tớ dựng cây nêu được',
     steps: [
       { say: 'Cắm cành tre vào chậu', kind: 'keo', from: [0.72, 0.1], to: [0, 0] },
       { say: 'Uốn nan tre thành vòng tròn', kind: 'quan', at: [-0.09, -0.4], r: 0.36, turns: 3 },
@@ -166,7 +166,7 @@ export const TOYS_TET: Toy[] = [
     why: 'Gió đẩy khánh và chuông chạm vào nhau nên phát ra tiếng. Người xưa tin tiếng leng keng ấy nhắc ma quỷ tránh xa nhà mình.',
   },
   {
-    id: 'mam-ngu-qua', lead: 'Tui nặn mâm ngũ quả được',
+    id: 'mam-ngu-qua', lead: 'Tớ nặn mâm ngũ quả được',
     steps: [
       { say: 'Nhào đất nặn cho mềm', kind: 'quan', at: [0, 0], r: 0.5, turns: 4 },
       { say: 'Đặt nải chuối xuống dưới cùng', kind: 'keo', from: [-0.74, -0.62], to: [0, 0.2] },

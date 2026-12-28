@@ -72,7 +72,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'nhay-sap', stats: ['nhịp'], lives: 3, lead: 'Nhảy sạp, tui nhảy đúng', unit: 'nhịp', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true,
+  id: 'nhay-sap', stats: ['nhịp'], lives: 3, lead: 'Nhảy sạp, tớ nhảy đúng', unit: 'nhịp', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true,
   luatChung: () => 'Mỗi bạn một dãy sạp ở nửa màn hình của mình, cùng nhảy 45 giây. Ai nhảy đúng nhiều nhịp hơn thì thắng.',
   goals: [25, 40, 45, 50], thu: 10, goalText: (g, l) => `Nhảy đúng ${g} nhịp${['', ', sào gõ nhanh hơn', ', các cặp sào mở so le', ', so le và rất nhanh'][l]}`,
   titles: ['Sào khép nhanh quá', 'Chân nhẹ ghê', 'Bước theo tiếng tre', 'Múa giữa rừng tre', 'Ngôi sao đêm hội'],

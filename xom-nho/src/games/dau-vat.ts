@@ -29,7 +29,7 @@ export function create(s: Stage): Game {
   const vuot = (h: number, i: number) => { // người chơi vuốt theo hướng h
     if (over || pha !== 'the' || da[i]) return; da[i] = true; const g = i ? -1 : 1;
     if (h === huong && (huongGia < 0 || the > T * 0.34)) { const nhanh = 1 - the / T, k = duoc * (0.75 + nhanh * 0.6); lien = i ? 0 : lien + 1; trungT = 1; phat('khep', { to: 0.4 }); phat('bat', { to: 0.35 }); sfx.drum(0.7); nga = 1.25; s.puff(X(), Y(), 6, 5); s.float(nhanh > 0.55 ? 'Nhanh như cắt!' : 'Đúng thế!', X(), s.h * 0.36, doi ? NGUOI[i].mau : '#b9f07c', 24, 0.6); nghi(rand(0.35, 0.7)); day(k * g * (!i && lien >= 4 ? 1.35 : 1)); }
-    else { s.float(huongGia >= 0 && h === huongGia ? 'Thế lừa đó!' : `Bạn kia ngả ${TEN[huong]} mà`, X(), s.h * 0.36, '#ffb0a0', 21, 0.8); phat('truot', { to: 0.5 }); if (!doi) lien = 0; if (doi) { day(-mat * g * 0.7); } else { nghi(0.6); day(-mat); } }
+    else { s.float(huongGia >= 0 && h === huongGia ? 'Thế lừa đấy!' : `Bạn kia ngả ${TEN[huong]} mà`, X(), s.h * 0.36, '#ffb0a0', 21, 0.8); phat('truot', { to: 0.5 }); if (!doi) lien = 0; if (doi) { day(-mat * g * 0.7); } else { nghi(0.6); day(-mat); } }
   };
   const step = (dt: number) => {
     if (!clock) viet(); clock += dt; vui = Math.max(0, vui - dt); trungT = Math.max(0, trungT - dt * 2.4); if ((trongT -= dt) < 0) { trongT = pha === 'the' ? 0.32 : 0.62; if (!over) sfx.drum(pha === 'the' ? 0.34 : 0.22); }
@@ -70,7 +70,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'dau-vat', stats: ['keo thắng', 'keo thua'], auto: false, lead: 'Đấu vật, tui thắng', unit: 'keo', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 0,
+  id: 'dau-vat', stats: ['keo thắng', 'keo thua'], auto: false, lead: 'Đấu vật, tớ thắng', unit: 'keo', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 0,
   luatChung: () => 'Mỗi bạn vuốt ở nửa màn hình của mình. Thấy mũi tên thì vuốt theo, ai nhanh và đúng hơn thì đẩy được bạn kia. Thắng hai keo là thắng.',
   luatMot: 'Bạn áo xanh nghiêng về đâu thì vuốt về đó thật nhanh. Đẩy hết thanh đỏ là thắng một keo, thắng hai keo là thắng.',
   goals: [2, 2, 2, 2], goalText: (_g, l) => `Thắng 2 trong 3 keo${['', ', có đủ bốn hướng', ', nhanh hơn, có thế lừa', ', rất nhanh, hay lừa'][l]}`, nhuongText: () => 'Ván sau bạn áo xanh ra thế chậm lại một chút',

@@ -23,7 +23,7 @@ me> Nhỏ hơn cả nghìn lần, con ạ!
 @ na 0 0.2 buon; bo 1 0 vui chi
 + hop-khau-trang -1.6 0.5; tivi 1.8 0.3; may-tinh 0.4 0.8 0 0.8
 Trường đóng cửa, bạn bè ai ở nhà nấy. Na học bài qua màn hình. Bố dán lên tủ lạnh tờ giấy: đeo khẩu trang, rửa tay, giữ khoảng cách.
-na> Rửa tay đủ hai mươi giây, em hát hết một bài luôn!
+na> Rửa tay đủ hai mươi giây, em hát hết cả một bài!
 ? Để phòng bệnh, bé cần làm gì? | Rửa tay, đeo khẩu trang | Bốc tay ăn | Dùng chung cốc | Ho vào bạn | Rửa tay bằng xà phòng phòng được rất nhiều bệnh.
 
 == phomoi am
@@ -46,7 +46,7 @@ na> Bố ơi, thành phố đang ngủ hả bố?
 + bao-gao -1.8 0.1; hu-gao 1.7 0.4; chum 0.4 -0.6 0 0.8
 * dan-pho 3 0 -1.8 3.4
 Nhiều người mất việc, hết gạo. Ở Sài Gòn, có người chế ra cái máy bấm nút là gạo chảy ra, cho không ai cũng được lấy. Người ta gọi là "ATM gạo".
-sau> Bấm một cái mà ra gạo! Bà tưởng Bụt hiện lên chớ!
+sau> Bấm một cái mà ra gạo! Bà cứ tưởng Bụt hiện lên!
 ? "ATM gạo" dùng để làm gì? | Phát gạo miễn phí cho người khó khăn | Rút tiền | Bán vé | Nấu cơm | Ai cần thì đến lấy, ai có thì mang đến.
 
 == phu dem
@@ -77,7 +77,7 @@ na> Con thắp một ngọn cho ông của bạn Tí ạ.
 + tui-thuoc -1.7 0.4; ong-nghiem 1.7 0.4 0 0.7; co-sao 1.9 -0.9
 * dan-pho 4 0 -1.8 3.6
 Rồi vắc-xin về! Từng xóm, từng bản xếp hàng đi tiêm. Mẹ Na đi tiêm cho cả các cụ ở tận trong hẻm nhỏ.
-sau> Đau như kiến cắn thôi à! Mấy đứa nhỏ đừng sợ!
+sau> Đau như kiến cắn thôi! Các cháu đừng sợ!
 ? Vắc-xin giúp cơ thể làm gì? | Tập nhận mặt và chống lại vi-rút | Cao lên ngay | Bay được | Ngủ cả ngày | Việt Nam là một trong những nước tiêm được rất nhiều vắc-xin.
 
 == lop hoa

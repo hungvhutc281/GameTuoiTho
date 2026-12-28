@@ -27,7 +27,7 @@ cat> Mẹ Suốt ơi, cho con qua sông với!
 @ chi 0 0 lo; suot 0.95 0 quyet; cat -0.95 0.3 lo
 + khoi 1.9 -1.6; khoi -1.9 -1.8; mig-bay 0 -2.8 90 0.5
 Từ năm 1964, bom Mỹ rơi xuống Quảng Bình. Bộ đội, đạn dược cần qua sông gấp mà bến không có người chèo. Mẹ Suốt bước lên trước.
-suot> Để tui! Tui chèo được!
+suot> Để tôi! Tôi chèo được!
 ? Vì sao cần người chèo đò gấp? | Để chở bộ đội, đạn dược qua sông | Để đi chơi | Để thả diều | Để câu cá | Khi ấy mẹ đã ngoài năm mươi tuổi rồi.
 
 == song dem
@@ -36,7 +36,7 @@ suot> Để tui! Tui chèo được!
 * bo-doi 3 0.2 -1.8 3
 Người ta lo mẹ tuổi cao. Mẹ chỉ cười, vấn lại khăn, cầm chắc mái chèo. Con đò rời bến, nước vỗ mạn thuyền óc ách.
 bd> Mẹ không sợ ạ?
-suot> Con đi đánh giặc còn không sợ, mẹ sợ chi!
+suot> Con đi đánh giặc còn không sợ, mẹ sợ gì!
 ? Mẹ Suốt trả lời chú bộ đội thế nào? | Mẹ không sợ | Mẹ sợ lắm | Mẹ buồn ngủ | Mẹ muốn về | Lòng thương con làm mẹ thêm can đảm.
 
 == song chieu
@@ -67,7 +67,7 @@ bd> Mai thắng trận, con về lại ngồi đò của mẹ!
 + huy-chuong -1.6 0.4; co-sao 1.9 -0.8; hoa-sen -1.9 0
 * bo-doi 4 0 -1.8 3.8
 Ngày 1 tháng 1 năm 1967, mẹ Suốt được phong danh hiệu Anh hùng. Nhà thơ Tố Hữu viết hẳn một bài thơ về mẹ.
-suot> Tui chỉ biết chèo đò thôi mà!
+suot> Tôi chỉ biết chèo đò thôi mà!
 ? Mẹ Suốt được phong danh hiệu gì? | Anh hùng | Hoa hậu | Kiện tướng bơi | Vua đầu bếp | Việc bình thường làm giữa lúc hiểm nguy là việc phi thường.
 
 == bien chieu

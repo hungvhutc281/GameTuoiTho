@@ -36,7 +36,7 @@ ong> Thuốc của rừng đấy, ông Ké uống đi cho mau khỏe!
 + ba-lo -1.3 0.2
 * dan 4 0 -1.8 3.6
 Giữa tháng 8, tin Nhật đầu hàng Đồng minh bay tới. Đại biểu khắp Bắc, Trung, Nam vượt núi băng rừng về Tân Trào. Có người từ Nam Bộ đi bộ mấy tháng trời.
-dai> Tới rồi hả con? Bàn chân má mòn mấy đôi dép rồi!
+dai> Tới rồi hả con? Bàn chân mẹ mòn mấy đôi dép rồi!
 ? Đại biểu từ đâu về Tân Trào? | Khắp Bắc, Trung, Nam | Chỉ từ Hà Nội | Từ nước Pháp | Từ Nhật | Cả nước cùng về họp ở ngôi làng nhỏ giữa rừng.
 
 == san chieu

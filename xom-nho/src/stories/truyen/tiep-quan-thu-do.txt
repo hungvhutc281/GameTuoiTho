@@ -70,7 +70,7 @@ me> Nghiêm nào con. Quốc ca của mình đấy!
 + den-dien -1.8 -0.5; den-sao 1.8 0.1; co-sao -1.9 -1
 * dan-pho 6 0 -1.8 4.4
 Tối ấy, đèn các phố sáng trưng. Bộ đội không vào nhà dân, trải chiếu ngủ ngoài hiên cho khỏi phiền. Các bà bưng nước chè, bưng xôi ra ép ăn cho bằng được.
-hoa> Chú ăn xôi lúa của bà cháu đi, ngon nhất Hà Nội luôn!
+hoa> Chú ăn xôi lúa của bà cháu đi, ngon nhất Hà Nội đấy!
 ? Vì sao bộ đội ngủ ngoài hiên? | Để không làm phiền dân | Vì thích ngắm trăng | Vì bị đuổi | Vì nóng | Bộ đội của dân thì không lấy của dân cái kim sợi chỉ.
 
 == lop sang

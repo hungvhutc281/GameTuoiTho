@@ -76,7 +76,7 @@ buoi> Từ con ốc tới cánh buồm, thợ mình làm cả!
 + den-long -1.8 -0.5; hoa-sen 1.8 0.2
 * dan-pho 6 0 -1.8 4.4
 Tàu Bình Chuẩn cập bến Sài Gòn, đồng bào miền Nam tặng ông tấm biển đồng ghi: cho tàu Bình Chuẩn đầu tiên ở bến Sài Gòn. Bắc Nam vui như một nhà.
-khach> Tàu của người mình đó! Tự hào quá trời!
+khach> Tàu của người mình đấy! Tự hào quá!
 ? Đồng bào Sài Gòn tặng tàu Bình Chuẩn vật gì? | Tấm biển đồng | Một con cá | Một giỏ xoài | Một cây dừa | Con tàu nối tình cảm hai miền.
 
 == nhamay vang

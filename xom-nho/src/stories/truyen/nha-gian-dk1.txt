@@ -35,7 +35,7 @@ dao> Nó chỉ hát ru em thôi!
 @ loc 0 0 vui viet; dao 1 0 vui
 + den-pin -1.4 0.5; dan-kim 1.6 0.3; to-roi -1.6 0.2
 Thư nhà mấy tháng mới tới một lần. Cả nhà giàn chuyền tay nhau đọc chung. Có người thuộc lòng cả thư của vợ... anh bên cạnh.
-dao> Con gái chú viết được chữ "Ba" rồi này!
+dao> Con gái chú viết được chữ "Bố" rồi này!
 ? Các chú trên nhà giàn mong nhất điều gì? | Thư nhà | Tuyết rơi | Tàu hỏa | Xe đạp | Bây giờ các chú đã gọi được điện thoại về nhà.
 
 == nhagian mua
@@ -79,5 +79,5 @@ dao> Bà con cần gì cứ gọi, nhà giàn luôn có người thức!
 + co-sao -1.8 -0.8; to-roi 1.6 0.5; hoa-sen -1.5 0.4
 * hoc-tro 3 0 -1.6 3
 Mùa xuân, tàu chở quà Tết ra: bánh chưng, cành đào, và những lá thư của học sinh cả nước. Có năm sóng to, quà phải thả dây kéo lên.
-na> Con vẽ nhà giàn tặng ba, có cả con gà trống nữa!
+na> Con vẽ nhà giàn tặng bố, có cả con gà trống nữa!
 ? Học sinh cả nước gửi gì cho các chú nhà giàn? | Những lá thư | Xe tăng | Con voi | Hòn đá | Bé có muốn viết một lá thư gửi các chú không?

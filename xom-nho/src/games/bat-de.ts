@@ -41,7 +41,7 @@ export function create(s: Stage): Game {
       if (Math.abs(joy.x) > 0.2) me.dir = Math.sign(joy.x);
       if (trong({ x: nx, y: ny }, 0.93)) { me.x = nx; me.y = ny; } else { // chạm vòng người thì các bạn đẩy vào
         me.x += (O.x - me.x) * 0.05; me.y += (O.y - me.y) * 0.05;
-        if (dem <= 0) { dem = 1.4; sfx.tick(); s.float('Vô trong này!', me.x, me.y - 70 * u, '#fff3c4', 20, 0.8); }
+        if (dem <= 0) { dem = 1.4; sfx.tick(); s.float('Vào trong này!', me.x, me.y - 70 * u, '#fff3c4', 20, 0.8); }
       }
       me.nhip += v * dt * 0.11;
       if ((buoc += dt) > 0.24) { buoc = 0; sfx.step(); }
@@ -119,7 +119,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'bat-de', stats: ['dê', 'giây'], lead: 'Bịt mắt mà tui bắt được', unit: 'con dê',
+  id: 'bat-de', stats: ['dê', 'giây'], lead: 'Bịt mắt mà tớ bắt được', unit: 'con dê',
   luotGiay: 0,
   goals: [12, 18, 18, 23], thu: 3, goalText: (n, l) => `Bắt ${n} con dê trong ${GIAY} giây${['', '', ', Tèo giả tiếng dê', ', khăn dày, dê nhanh'][l]}`,
   titles: ['Ôm nhầm không khí', 'Nghe ra tiếng dê', 'Tai thính chân nhanh', 'Dê nào cũng sợ', 'Vua bắt dê hội làng'],

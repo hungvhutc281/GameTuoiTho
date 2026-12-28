@@ -42,7 +42,7 @@ than> Trong trời đất, không gì quý bằng hạt gạo. Hãy lấy gạo 
 + gao -0.4 0.9 0 0.8; la-dong 0.55 0.95 30 0.9
 Tỉnh dậy, chàng mừng rỡ. Vợ chồng con cái chọn gạo nếp thơm, đậu xanh, thịt lợn, ra vườn hái lá dong về rửa sạch.
 be> Cha ơi, con vo gạo nhé!
-lieu> Ừ, vo thật sạch, nhặt hết sạn nghe con.
+lieu> Ừ, vo thật sạch, nhặt hết sạn con nhé.
 ? Lá gì được dùng để gói bánh? | Lá dong | Lá bàng | Lá khoai | Lá tre khô | Lá dong xanh hái ngoài vườn, gói bánh vừa thơm vừa đẹp.
 
 == nha

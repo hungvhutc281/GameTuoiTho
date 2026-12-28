@@ -30,7 +30,7 @@ sau> Em nín đi. Chị đi, rồi chị về, xóm mình lại có hoa!
 + gio-ca -1.7 0.2; bao-gao 1.8 0
 * dan 4 0 -1.8 3.6
 Chị nhỏ nhắn, nhanh như sóc, giả làm người bán hàng để vào chợ dò la tin tức. Nhiều lần chị báo trước cho cán bộ thoát khỏi vòng vây.
-dan> Bưởi ngọt đây! Bữa nay lính đi càn hướng rẫy đó con!
+dan> Bưởi ngọt đây! Hôm nay lính đi càn phía nương đấy con!
 ? Chị Sáu giả làm gì để lấy tin? | Người bán hàng | Lính gác | Cô giáo | Thợ may | Mưu trí giúp chị nhiều lần qua mắt giặc.
 
 == san

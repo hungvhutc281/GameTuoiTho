@@ -102,7 +102,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'nhay-day', stats: ['nhịp', 'điểm'], lives: 3, lead: 'Tui nhảy dây được', unit: 'nhịp',
+  id: 'nhay-day', stats: ['nhịp', 'điểm'], lives: 3, lead: 'Tớ nhảy dây được', unit: 'nhịp',
   goals: [12, 34, 55, 82], thu: 5, goalText: (n) => `Nhảy đủ ${n} nhịp`,
   titles: ['Còn vướng dây', 'Bắt được nhịp rồi', 'Dẻo như dây thun', 'Nhịp trống Mê Linh', 'Chân có lò xo'],
 };

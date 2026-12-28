@@ -16,7 +16,7 @@ Cách đây hơn hai nghìn năm, bên những dòng sông lớn, người Việ
 + nha-san 0 -1.9 0 1.15; cho 1.5 0.6 -30
 Bé Lạc sống trong ngôi nhà sàn mái cong như con thuyền. Nhà cao chân để tránh thú dữ và nước lũ, muốn lên phải leo cầu thang.
 lac> Mẹ ơi, sao nhà mình lại có chân?
-me> Để nước lên không ướt, cọp đến không vào được con ạ.
+me> Để nước lên không ướt, hổ đến không vào được con ạ.
 ? Vì sao người Văn Lang ở nhà sàn? | Tránh thú dữ và nước lũ | Để phơi cá | Để ngắm sao | Vì thiếu đất | Sàn cao giúp tránh ẩm, tránh lũ và thú dữ.
 
 == dong

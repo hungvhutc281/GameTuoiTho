@@ -54,7 +54,7 @@ ky> Đội cô Tơ thắng rồi, thưởng một nồi khoai!
 * dan-cong 5 0 -1.8 4
 Một sáng, có ông cụ quần xắn cao, đi chân đất lội bùn tới, cầm xẻng xúc đất. Cả công trường reo ầm: Bác Hồ! Bác đã về thăm nơi đây tới bốn lần.
 bac> Cô chú làm khỏe, Bác cũng phải làm cho kịp chứ!
-? Bác Hồ làm gì khi tới công trường? | Xắn quần xúc đất cùng mọi người | Ngồi trong nhà | Đi xe hơi qua | Bắn pháo | Bác luôn gần gũi với người lao động.
+? Bác Hồ làm gì khi tới công trường? | Xắn quần xúc đất cùng mọi người | Ngồi trong nhà | Đi ô tô qua | Bắn pháo | Bác luôn gần gũi với người lao động.
 
 == song
 @ ky 0 0 quyet chi; to 0.95 0 vui; ong -0.95 0 ngac

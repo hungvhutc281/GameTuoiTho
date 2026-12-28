@@ -24,14 +24,14 @@ tram> Em muốn làm bác sĩ ở nơi người ta cần em nhất!
 + ba-lo -1.6 0.3; tui-thuoc 0.5 0.7; cay -1.9 -1.2
 * bo-doi 3 0 -1.8 3
 Tốt nghiệp xong, chị xin vào chiến trường. Đi bộ mấy tháng vượt Trường Sơn, tháng 3 năm 1967 chị tới Đức Phổ, Quảng Ngãi.
-tb> Cô bác sĩ nhỏ xíu vầy mà đi bộ từ Hà Nội vô à?
+tb> Cô bác sĩ bé nhỏ thế này mà đi bộ từ Hà Nội vào à?
 ? Chị Trâm vào làm việc ở đâu? | Đức Phổ, Quảng Ngãi | Đà Lạt | Cần Thơ | Sa Pa | Chị phụ trách bệnh xá của cả huyện.
 
 == chienkhu
 @ tram 0 0 vui om; tb 1 0 vui; be -0.95 0.3 vui
 + giuong-benh 1.9 -1.1; bang-ca -1.8 -0.9; tui-thuoc -1.5 0.5
 Bệnh xá là mấy mái lá giữa rừng. Thiếu thuốc, thiếu đèn, thiếu cả bông băng. Chị vẫn mổ, vẫn băng bó, đêm thức canh từng người.
-tb> Cô hát cho tụi tui nghe, hết đau liền!
+tb> Cô hát cho chúng tôi nghe, hết đau ngay!
 ? Bệnh xá của chị Trâm ở đâu? | Trong rừng | Trong nhà cao tầng | Trên tàu | Ngoài đảo | Chị coi mỗi thương binh như anh em ruột thịt.
 
 == rung am

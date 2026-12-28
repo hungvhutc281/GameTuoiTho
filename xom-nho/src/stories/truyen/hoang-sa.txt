@@ -14,7 +14,7 @@ vai lai = Bạn lái thuyền | kho quan:#4b3a34 mu:non
 + thuyen-cau 1.2 -3.2 60 1
 Ngoài khơi Quảng Ngãi có đảo Lý Sơn, quê hương của những người đi biển gan dạ. Từ thời các chúa Nguyễn, trai làng An Vĩnh đã được giao một việc rất lớn.
 be> Ông ơi, xa kia nữa là gì ạ?
-ong> Là Hoàng Sa, vùng đảo của nước mình đó cháu.
+ong> Là Hoàng Sa, vùng đảo của nước mình đấy cháu.
 ? Đảo Lý Sơn thuộc tỉnh nào? | Quảng Ngãi | Hà Nội | Lạng Sơn | Cần Thơ | Lý Sơn là hòn đảo ngoài khơi Quảng Ngãi.
 
 == cung
@@ -28,8 +28,8 @@ quan> Lệnh cho đội Hoàng Sa ra khơi, làm việc cho nước.
 @ me -0.6 0 lo dua; linh 0.6 0.1 vui
 + bao-gao 1.7 0.4; chum -1.7 0.2
 Đến kỳ, mỗi người mang theo lương ăn đủ sáu tháng, mắm muối, nước ngọt, dây lưới. Cả nhà bịn rịn tiễn đưa.
-me> Con đi chân cứng đá mềm nghe con.
-linh> Má yên tâm, xong việc nước con về.
+me> Con đi chân cứng đá mềm con nhé.
+linh> Mẹ yên tâm, xong việc nước con về.
 ? Người lính mang lương ăn đủ bao lâu? | Sáu tháng | Một ngày | Một tuần | Mười năm | Sách chép họ mang lương đủ sáu tháng cho cả chuyến đi.
 
 == bien
@@ -64,7 +64,7 @@ doi> Ghi lại đi: bãi này sâu ba sải, có nước ngọt.
 @ linh 0.5 0.1 vui vay; me -0.7 0 cuoi; be -1.4 0.4 cuoi reo
 + thuyen-cau 1.2 -2.6 -120 1
 Khoảng tháng Tám, thuyền xuôi gió trở về. Cả làng ra bến đón. Có tiếng cười, và có cả những giọt nước mắt thương người còn ở lại với biển.
-linh> Má ơi, con về rồi!
+linh> Mẹ ơi, con về rồi!
 ? Đội Hoàng Sa trở về vào khoảng tháng nào? | Tháng Tám | Tháng Giêng | Tháng Chạp | Tháng Hai | Họ đi từ đầu năm, mang lương sáu tháng, tới khoảng tháng Tám thì về.
 
 == san

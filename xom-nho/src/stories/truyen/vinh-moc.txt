@@ -4,7 +4,7 @@ nguon: Sách giáo khoa Lịch sử và Địa lí 9, Bài 17: Việt Nam kháng
 luu: Gia đình bé Mốc là nhân vật kể chuyện. Địa đạo Vịnh Mốc, ba tầng hầm, mười ba cửa và mười bảy em bé chào đời dưới lòng đất là có thật.
 nhac: dlxhrrvkbt
 tieng: 0 songbien; 1 no; 2 dap; 3 go2; 4 cho; 5 chuong72; 6 cuoi; 7 songbien; 8 troi; 9 songbien
-vai ba = Ba của Mốc | tre ao:#5a4a3a quan:#26222a toc:ngan
+vai ba = Bố của Mốc | tre ao:#5a4a3a quan:#26222a toc:ngan
 vai me = Mẹ của Mốc | nu tre ao:#7a5a48 quan:#26222a
 vai on = Ông nội | gia ao:#4a3a2a quan:#33302f khan:#26222a mu:khan rau
 vai si = Cô y sĩ | nu ao:#e8ecec quan:#33475c mu:luc mau:#ffffff
@@ -14,7 +14,7 @@ vai moc = Bé Mốc | be ao:#e0803a quan:#33475c
 @ ba 0 0 vui; me 0.95 0 vui; on -0.95 0 vui
 + thuyen-nho -1.8 -1.3 60; gio-ca 1.7 0.4
 Vịnh Mốc là làng chài nhỏ của Vĩnh Linh, Quảng Trị, sát bên bờ Bắc sông Bến Hải. Sáng ra khơi, chiều phơi lưới, cuộc sống êm đềm.
-on> Biển hôm nay lặng, đi sớm về sớm nghe con!
+on> Biển hôm nay lặng, đi sớm về sớm con nhé!
 ? Người Vịnh Mốc sống bằng nghề gì? | Đánh cá | Làm vàng | Trồng nho | Lái tàu hỏa | Làng nằm sát bên vĩ tuyến 17.
 
 == lang am
@@ -22,7 +22,7 @@ on> Biển hôm nay lặng, đi sớm về sớm nghe con!
 + khoi -1.9 -1.4; khoi 1.9 -1.6; b52-bay 0 -2.8 90 0.5
 Rồi bom đạn trút xuống, ngoài biển bắn vào, trên trời thả xuống. Nhà cháy, vườn cháy. Cả làng không còn chỗ nào yên.
 me> Mình ở đâu bây giờ, khi em bé sắp chào đời?
-? Vì sao làng Vịnh Mốc không còn yên ổn? | Vì bom đạn | Vì động đất | Vì cọp về | Vì nắng to | Vĩnh Linh là nơi hứng chịu bom đạn dữ dội nhất.
+? Vì sao làng Vịnh Mốc không còn yên ổn? | Vì bom đạn | Vì động đất | Vì hổ về | Vì nắng to | Vĩnh Linh là nơi hứng chịu bom đạn dữ dội nhất.
 
 == doi dem
 @ on 0 0 quyet chi; ba 0.95 0 quyet keo

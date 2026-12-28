@@ -59,9 +59,9 @@ vai> Bảy mươi tuổi, hôm nay bà mới được làm chủ đất nước!
 == song am
 @ bay 0 0 quyet cheo
 + thuyen-nho -1.7 -1.2; cay-dua 1.7 -1.1; hom-phieu 1.2 0.3; khoi -2 -1.3
-Ở Nam Bộ, giặc Pháp ném bom, bắn phá các điểm bầu cử. Chú Bảy ôm hòm phiếu chèo xuồng qua từng con rạch. Nhiều người đã ngã xuống để giữ lá phiếu.
+Ở Nam Bộ, giặc Pháp ném bom, bắn phá các điểm bầu cử. Chú Bảy ôm hòm phiếu chèo thuyền qua từng con rạch. Nhiều người đã ngã xuống để giữ lá phiếu.
 bay> Bom rơi thì rơi, phiếu này phải tới tay bà con!
-? Ở Nam Bộ, hòm phiếu được chở bằng gì? | Xuồng nhỏ | Máy bay | Tàu hỏa | Xe buýt | Có người đã hi sinh để bảo vệ hòm phiếu.
+? Ở Nam Bộ, hòm phiếu được chở bằng gì? | Thuyền nhỏ | Máy bay | Tàu hỏa | Xe buýt | Có người đã hi sinh để bảo vệ hòm phiếu.
 
 == quangtruong
 @ lua 0 0 cuoi vay; bong 0.9 0.3 cuoi reo
@@ -75,7 +75,7 @@ lua> Quốc hội của mình, do chính tay mình bầu ra!
 + co-sao -1.9 -0.8; sach 1.8 0
 * dan-pho 5 0 -1.8 4.4
 Tháng 11 năm 1946, tại Nhà hát Lớn Hà Nội, Quốc hội thông qua bản Hiến pháp đầu tiên: tất cả quyền bính trong nước là của toàn thể nhân dân Việt Nam.
-to> Đàn bà ngang quyền đàn ông! Hiến pháp ghi rõ thế đó cụ!
+to> Đàn bà ngang quyền đàn ông! Hiến pháp ghi rõ thế đấy cụ!
 ? Hiến pháp đầu tiên của nước ta ra đời năm nào? | 1946 | 1010 | 1858 | 2020 | Hiến pháp là bộ luật quan trọng nhất của đất nước.
 
 == lop

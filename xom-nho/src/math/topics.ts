@@ -32,7 +32,7 @@ export const rules = (tb: number, hk: number, sk: number): Topic['rules'] => [
 ];
 
 const KEO: Topic = {
-  id: 'keo-gau', lead: 'Tui kéo gàu giếng làng được', rules: rules(18, 13, 9),
+  id: 'keo-gau', lead: 'Tớ kéo gàu giếng làng được', rules: rules(18, 13, 9),
   titles: ['Gàu còn tuột tay', 'Múc được lưng chum', 'Chum đã đầy', 'Tay kéo cừ nhất xóm', 'Thần tính giếng làng'],
   one(l) {
     const plus = Math.random() < 0.5;
@@ -59,7 +59,7 @@ const KEO: Topic = {
 
 export const TEN: Record<Beast, string> = { vit: 'vịt', ga: 'gà', trau: 'trâu', cho: 'chó' };
 const DAN: Topic = {
-  id: 'dem-dan', lead: 'Tui đếm đàn trên đồng đúng', rules: rules(20, 17, 16),
+  id: 'dem-dan', lead: 'Tớ đếm đàn trên đồng đúng', rules: rules(20, 17, 16),
   titles: ['Đàn chạy lung tung', 'Biết đếm vịt rồi', 'Mục đồng nhanh mắt', 'Đếm chân không sót', 'Vừa gà vừa chó, đếm cái ra ngay'],
   one(l) {
     if (l === 0) {
@@ -89,7 +89,7 @@ const dong = (n: number) => `${n}.000đ`;
 const money = (ask: string, n: number, why: string, pic: ChoPic, slips: number[] = []) => mix(ask, dong(n), near(n, slips, 1).map(dong), why, pic);
 const goods = (max: number, k: number) => shuffle(HANG.filter(([, p]) => p <= max)).slice(0, k).map(([ten, gia]) => ({ ten, gia, sl: 1 }));
 const CHO: Topic = {
-  id: 'di-cho', lead: 'Tui đi chợ tính đúng', rules: rules(22, 18, 15),
+  id: 'di-cho', lead: 'Tớ đi chợ tính đúng', rules: rules(22, 18, 15),
   titles: ['Bà hàng phải tính lại', 'Mua rau không nhầm', 'Đi chợ giúp mẹ', 'Tính tiền thoăn thoắt', 'Trạng tính chợ quê'],
   one(l) {
     if (l === 0) { const [a, b] = goods(10, 2), s = a.gia + b.gia; return money(`Mua ${a.ten.toLowerCase()} và ${b.ten.toLowerCase()} hết bao nhiêu tiền?`, s, `${a.gia} + ${b.gia} = ${s}, là ${dong(s)}.`, { goods: [a, b] }, [Math.abs(a.gia - b.gia), a.gia]); }
@@ -111,7 +111,7 @@ const CHO: Topic = {
 const seq = (all: number[], miss: number, rule: string, slips: number[] = []) =>
   num('Tấm ván còn thiếu ghi số mấy?', all[miss], rule, { nums: all.map((n, i) => (i === miss ? null : n)) }, slips);
 const CAU: Topic = {
-  id: 'cau-tre', lead: 'Tui qua cầu tre được', rules: rules(18, 16, 13),
+  id: 'cau-tre', lead: 'Tớ qua cầu tre được', rules: rules(18, 16, 13),
   titles: ['Cầu tre lắt lẻo', 'Qua được cầu ngắn', 'Đi cầu vững chân', 'Chạy băng qua cầu', 'Đi cầu khỉ như trạng'],
   one(l) {
     if (l === 0) {
@@ -129,7 +129,7 @@ const CAU: Topic = {
 };
 
 const BANH: Topic = {
-  id: 'chia-banh', lead: 'Tui chia bánh Tết đúng', rules: rules(18, 13, 14),
+  id: 'chia-banh', lead: 'Tớ chia bánh Tết đúng', rules: rules(18, 13, 14),
   titles: ['Bánh chia chưa đều', 'Chia đều cho bạn', 'Thuộc bảng nhân nhỏ', 'Bảng cửu chương trong tay', 'Chia bánh không sai một góc'],
   one(l) {
     if (l === 0) { const k = int(2, 4), n = int(1, 4); return num(`${k * n} cái bánh chia đều cho ${k} bạn. Mỗi bạn mấy cái?`, n, `${k} bạn, mỗi bạn ${n} cái, vừa hết ${k * n} cái.`, { cakes: k * n, kids: k }, [k * n, k], '', 1); }
@@ -154,14 +154,14 @@ const BANH: Topic = {
 
 export const gio = (h: number, m: number) => { const H = ((h + Math.floor(m / 60) - 1 + 120) % 12) + 1, M = ((m % 60) + 60) % 60; return M ? `${H} giờ ${M}` : `${H} giờ`; };
 const GIO: Topic = {
-  id: 'ga-gay', lead: 'Tui xem giờ gà gáy đúng', rules: rules(18, 14, 15),
-  titles: ['Dậy trễ mất rồi', 'Biết xem giờ chẵn', 'Đúng giờ tới lớp', 'Xem từng phút', 'Đồng hồ sống của xóm'],
+  id: 'ga-gay', lead: 'Tớ xem giờ gà gáy đúng', rules: rules(18, 14, 15),
+  titles: ['Dậy muộn mất rồi', 'Biết xem giờ chẵn', 'Đúng giờ tới lớp', 'Xem từng phút', 'Đồng hồ sống của xóm'],
   one(l) {
     const h = int(1, 12);
     if (l === 0) return mix('Gà gáy. Đồng hồ chỉ mấy giờ?', gio(h, 0), shuffle([1, -1, 2, 3, -2, 6]).map((d) => gio(h + d, 0)), `Kim ngắn chỉ số ${h}, kim dài chỉ số 12: ${gio(h, 0)}.`, { h, m: 0 });
     if (l === 1) { const m = one([0, 15, 30, 30, 45]); return mix('Đồng hồ chỉ mấy giờ?', gio(h, m), [gio(h + 1, m), gio(h, (m + 30) % 60), gio(h + 11, m), gio(h, (m + 15) % 60), gio(h + 2, m)], m ? `Kim dài chỉ số ${m / 5} là ${m} phút, kim ngắn đã qua số ${h}: ${gio(h, m)}.` : `Kim ngắn chỉ số ${h}, kim dài chỉ số 12: ${gio(h, 0)}.`, { h, m }); }
     if (l === 2) { const m = int(1, 11) * 5, swap = Math.round(m / 5) || 12; return mix('Đồng hồ chỉ mấy giờ?', gio(h, m), [gio(swap, (h * 5) % 60), gio(h + 1, m), gio(h, (m + 5) % 60), gio(h, (m + 55) % 60), gio(h + 11, m)], `Kim dài chỉ số ${m / 5} là ${m} phút: ${gio(h, m)}.`, { h, m }); }
-    const m = int(0, 11) * 5, d = one([25, 35, 40, 45, 50, 55, 70, 80, 95]), back = Math.random() < 0.4, t = back ? m - d : m + d, ask = back ? `Đã đi bộ ${d} phút mới tới lớp lúc này. Hồi nãy ra khỏi nhà lúc mấy giờ?` : `Bây giờ ra khỏi nhà, đi ${d} phút thì tới lớp. Tới lúc mấy giờ?`;
+    const m = int(0, 11) * 5, d = one([25, 35, 40, 45, 50, 55, 70, 80, 95]), back = Math.random() < 0.4, t = back ? m - d : m + d, ask = back ? `Đã đi bộ ${d} phút mới tới lớp lúc này. Lúc nãy ra khỏi nhà lúc mấy giờ?` : `Bây giờ ra khỏi nhà, đi ${d} phút thì tới lớp. Tới lúc mấy giờ?`;
     return mix(ask, gio(h, t), [gio(h, t + 60), gio(h, t - 60), gio(h, t + 10), gio(h, t - 10), gio(h, back ? m + d : m - d)], `${gio(h, m)} ${back ? 'lùi lại' : 'thêm'} ${d} phút là ${gio(h, t)}.`, { h, m });
   },
 };

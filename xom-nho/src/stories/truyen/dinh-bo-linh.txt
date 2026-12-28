@@ -11,7 +11,7 @@ vai lao = Bác nông dân | ao:#7a5a48 mu:non dat
 == nha
 @ me -0.6 0 vui dua; linh 0.6 0.2 vui
 Đinh Bộ Lĩnh quê ở Hoa Lư, Ninh Bình. Cha mất sớm, cậu theo mẹ về quê, hằng ngày đi chăn trâu cho chú.
-me> Đi chăn trâu nhớ về trước tối nghe con.
+me> Đi chăn trâu nhớ về trước tối con nhé.
 linh> Dạ, hôm nay con còn phải tập trận nữa ạ!
 ? Hồi nhỏ, Đinh Bộ Lĩnh làm việc gì? | Chăn trâu | Bán bánh | Đi học ở kinh đô | Đóng thuyền | Cậu chăn trâu cùng bạn bè trong thung lũng Hoa Lư.
 

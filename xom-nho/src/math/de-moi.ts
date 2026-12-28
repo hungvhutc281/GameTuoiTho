@@ -24,7 +24,7 @@ export interface TauPic { toa: Mau[]; be?: number; soToa?: boolean }
 export interface XePic { co?: number; len?: number; xuong?: number; so?: boolean }
 
 const NGHE: Topic = {
-  id: 'nghe-dem', lead: 'Tui nghe tiếng đoán số đúng', rules: rules(16, 13, 11),
+  id: 'nghe-dem', lead: 'Tớ nghe tiếng đoán số đúng', rules: rules(16, 13, 11),
   titles: ['Tai còn lơ đãng', 'Nghe ra cả chuồng', 'Tai thính như thỏ', 'Nghe một lần nhớ liền', 'Thần tai của xóm'],
   one(l) {
     if (l === 0) { const con = one(MOI_CON), n = int(1, con === 'gagay' || con === 'trau' ? 3 : 5); return num('Nghe kỹ nhé. Có mấy tiếng kêu?', n, `Con ${CON[con][0]} kêu ${n} tiếng.`, { chuoi: Array(n).fill(con), cach: 0.5 }, [], '', 1); }
@@ -47,7 +47,7 @@ const NGHE: Topic = {
 };
 
 const LON: Topic = {
-  id: 'cho-lon', lead: 'Tui cho lợn ăn đủ phần', rules: rules(18, 15, 14),
+  id: 'cho-lon', lead: 'Tớ cho lợn ăn đủ phần', rules: rules(18, 15, 14),
   titles: ['Lợn còn kêu đói', 'Đếm đủ cả đàn', 'Máng nào cũng đầy', 'Chủ trại mát tay', 'Vua chăn nuôi của xóm'],
   one(l) {
     if (l === 0) { const tong = int(3, 9), an = int(1, tong - 1); return num('Biển ghi số lợn của cả đàn. Còn mấy con ở trong chuồng?', tong - an, `Cả đàn ${tong} con, ${an} con đang ăn, còn ${tong - an} con.`, { tong, an }, [tong + an, an], '', 0); }
@@ -66,7 +66,7 @@ const LON: Topic = {
 
 const LUAT_CHAN = 'Số chẵn có chữ số cuối là 0, 2, 4, 6, 8.', LUAT_LE = 'Số lẻ có chữ số cuối là 1, 3, 5, 7, 9.';
 const MEO: Topic = {
-  id: 'meo-ca', lead: 'Tui xếp cá cho mèo đúng đôi', rules: rules(14, 14, 13),
+  id: 'meo-ca', lead: 'Tớ xếp cá cho mèo đúng đôi', rules: rules(14, 14, 13),
   titles: ['Mèo ăn mất cá rồi', 'Xếp cá đúng đôi', 'Chẵn lẻ rành mạch', 'Nhìn là biết chẵn lẻ', 'Quản kho cá của mèo'],
   one(l) {
     if (l === 0) {
@@ -90,7 +90,7 @@ const MEO: Topic = {
 };
 
 const SE: Topic = {
-  id: 'chim-se', lead: 'Tui đếm chim sẻ sân đình đúng', rules: rules(17, 16, 15),
+  id: 'chim-se', lead: 'Tớ đếm chim sẻ sân đình đúng', rules: rules(17, 16, 15),
   titles: ['Chim bay mất rồi', 'Đếm kịp đàn sẻ', 'Mắt tinh như chim', 'Tính nhanh hơn chim bay', 'Bạn thân của đàn sẻ'],
   one(l) {
     if (l === 0) {
@@ -110,7 +110,7 @@ const SE: Topic = {
 };
 
 const TRUNG: Topic = {
-  id: 'nhat-trung', lead: 'Tui nhặt trứng xếp đúng vỉ', rules: rules(16, 14, 13),
+  id: 'nhat-trung', lead: 'Tớ nhặt trứng xếp đúng vỉ', rules: rules(16, 14, 13),
   titles: ['Vỡ mất mấy quả', 'Đếm chục đếm lẻ', 'Xếp trứng gọn gàng', 'Thuộc hàng trăm hàng chục', 'Thủ kho trứng của xóm'],
   one(l) {
     if (l === 0) { const c = int(1, 3), d = int(1, 9), n = c * 10 + d; return num('Mỗi vỉ có một chục quả. Có tất cả mấy quả trứng?', n, `${c} chục và ${d} quả lẻ là ${n} quả.`, { chuc: c, le: d }, [c + d, n + 10, n - 10], '', 1); }
@@ -134,7 +134,7 @@ const TRUNG: Topic = {
 
 const DAU = ['>', '<', '='] as const, HAI_DE = ['Dê đen', 'Dê trắng', 'Bằng nhau'] as const;
 const DE: Topic = {
-  id: 'de-qua-cau', lead: 'Tui phân xử hai chú dê đúng', rules: rules(12, 13, 13),
+  id: 'de-qua-cau', lead: 'Tớ phân xử hai chú dê đúng', rules: rules(12, 13, 13),
   titles: ['Hai dê vẫn húc nhau', 'Phân được hơn kém', 'Trọng tài trên cầu', 'So số trong chớp mắt', 'Quan tòa của xóm dê'],
   one(l) {
     const so = (a: string | number, b: string | number, x: number, y: number, why: string) => chon('Điền dấu nào vào giữa hai chú dê?', DAU, x > y ? '>' : x < y ? '<' : '=', why, { a: String(a), b: String(b), dau: true });
@@ -153,7 +153,7 @@ const DE: Topic = {
 
 const bcnn = (a: number, b: number) => { let x = Math.max(a, b); while (x % a || x % b) x++; return x; };
 const ECH: Topic = {
-  id: 'ech-nhay', lead: 'Tui giúp ếch nhảy đúng lá sen', rules: rules(15, 15, 15),
+  id: 'ech-nhay', lead: 'Tớ giúp ếch nhảy đúng lá sen', rules: rules(15, 15, 15),
   titles: ['Ếch rơi tõm xuống ao', 'Nhảy đúng lá rồi', 'Ếch con nhanh chân', 'Nhảy cách không trượt', 'Ếch vương của ao làng'],
   one(l) {
     if (l === 0) {
@@ -173,7 +173,7 @@ const ECH: Topic = {
 };
 
 const ONG: Topic = {
-  id: 'ong-hoa', lead: 'Tui giúp ong lấy đủ mật', rules: rules(17, 13, 14),
+  id: 'ong-hoa', lead: 'Tớ giúp ong lấy đủ mật', rules: rules(17, 13, 14),
   titles: ['Ong còn bay lạc', 'Mật đầy một giọt', 'Thuộc bảng nhân nhỏ', 'Nhân nhanh như ong bay', 'Ong chúa môn toán'],
   one(l) {
     if (l === 0) { const k = int(2, 4), n = int(2, k === 4 ? 3 : 5); return num(`Bông hoa nào cũng có ${k} con ong. Có tất cả mấy con ong?`, n * k, `${n} bông, mỗi bông ${k} con, là ${n * k} con.`, { hoa: n, moi: k, kieu: 'ong' }, [n + k, n, n * k + k], '', 1); }
@@ -195,7 +195,7 @@ export type Mau = 'đỏ' | 'vàng' | 'xanh lá' | 'xanh dương' | 'tím';
 export const MAU: Record<Mau, string> = { 'đỏ': '#c23a24', 'vàng': '#f6c343', 'xanh lá': '#4f9d4a', 'xanh dương': '#3f86c4', 'tím': '#7a5ba6' };
 const MOI_MAU = Object.keys(MAU) as Mau[], THU_TU = ['thứ nhất', 'thứ hai', 'thứ ba', 'thứ tư', 'thứ năm'];
 const TAU: Topic = {
-  id: 'tau-hoa', lead: 'Tui tìm đúng toa tàu', rules: rules(16, 15, 14),
+  id: 'tau-hoa', lead: 'Tớ tìm đúng toa tàu', rules: rules(16, 15, 14),
   titles: ['Lỡ mất chuyến tàu', 'Tìm đúng toa rồi', 'Soát vé nhanh nhẹn', 'Trưởng tàu nhí', 'Trưởng ga của xóm'],
   one(l) {
     const toa = shuffle(MOI_MAU), i = int(0, 4), m = toa[i], ten = (x: Mau) => `Màu ${x}`;
@@ -220,7 +220,7 @@ const TAU: Topic = {
 };
 
 const XE: Topic = {
-  id: 'xe-khach', lead: 'Tui xếp khách lên xe đúng', rules: rules(17, 16, 15),
+  id: 'xe-khach', lead: 'Tớ xếp khách lên xe đúng', rules: rules(17, 16, 15),
   titles: ['Xe chạy sót khách', 'Đếm đủ khách rồi', 'Lơ xe nhanh nhẹn', 'Xếp xe không thừa ai', 'Bác tài giỏi toán nhất'],
   one(l) {
     if (l === 0) { const co = int(1, 5), len = int(1, 4); return num('Khách ở bến lên xe hết. Trên xe có mấy người?', co + len, `${co} người thêm ${len} người là ${co + len} người.`, { co, len }, [co, len], '', 1); }

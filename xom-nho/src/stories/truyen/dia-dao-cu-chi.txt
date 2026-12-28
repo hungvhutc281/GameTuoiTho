@@ -7,14 +7,14 @@ tieng: 0 chimhot; 1 dap; 2 buoc; 3 lua; 4 go2; 5 no; 6 cuoi; 7 trong; 8 songbien
 vai tam = Bác Tám | ao:#26222a quan:#26222a khan:#e8e4d8 mu:khan rau
 vai ut = Chị Út | nu tre ao:#3a3a40 quan:#26222a khan:#e8e4d8
 vai hot = Bé Hột | be ao:#e08a3a quan:#26222a
-vai ma = Má Bảy | nu gia ao:#4a3a5a quan:#26222a mu:van
+vai ma = Mẹ Bảy | nu gia ao:#4a3a5a quan:#26222a mu:van
 vai my = Lính Mỹ | ao:#7a8a5a quan:#5a6a42 da:#f2cda8 mu:coi mau:#6a7a4a
 
 == dong som
 @ hot 0 0.2 vui chi; ma 0.95 0 vui
 + tre -1.9 -1.2; trau 1.9 -0.9 -40; rom -1.5 -0.3
 Củ Chi là vùng đất phía tây bắc Sài Gòn. Đất ở đây chắc như gạch nung, đào hầm không sợ sập. Nhà nào cũng có một căn hầm nhỏ.
-hot> Má Bảy ơi, sao nhà mình có cái lỗ dưới gầm giường?
+hot> Mẹ Bảy ơi, sao nhà mình có cái lỗ dưới gầm giường?
 ? Đất Củ Chi có gì đặc biệt? | Chắc, đào hầm không sập | Toàn cát | Toàn nước | Toàn đá quý | Thời chống Pháp, bà con đã đào hầm để cất giấu tài liệu.
 
 == diadao
@@ -28,7 +28,7 @@ tam> Một tấc không đi, một li không rời!
 @ hot -0.5 0.2 ngac; ut 0.6 0 vui chi
 + den-pin 1.6 0.4; bang-ca -1.8 -0.2; tui-thuoc -1.4 0.5
 Hầm nối hầm, dài tới khoảng hai trăm năm mươi cây số! Dưới ấy có phòng họp, có trạm cứu thương, giếng nước, kho gạo, cả xưởng làm vũ khí.
-hot> Y như một thành phố của kiến, chị Út ha!
+hot> Y như một thành phố của kiến, chị Út nhỉ!
 ? Địa đạo Củ Chi dài khoảng bao nhiêu? | 250 cây số | 2 cây số | 25 mét | 1 cây số | Có chỗ sâu tới mười hai mét dưới mặt đất.
 
 == diadao
@@ -41,8 +41,8 @@ ma> Máy bay bay ngay trên đầu mà có thấy khói đâu!
 == lang chieu
 @ ut 0 0 binh; my 1.1 0 nghi chi; ma -0.95 0 binh
 + cuoc-xeng -1.8 0.2; khoi 1.9 -1.6
-Địch canh gác, không cho mang gạo vào căn cứ. Các chị độn nửa lon gạo vào búi tóc, các má khoét rỗng cán cuốc rồi đổ gạo vào trong.
-ut> Dạ, tui đi làm đồng thôi mà!
+Địch canh gác, không cho mang gạo vào căn cứ. Các chị độn nửa lon gạo vào búi tóc, các mẹ khoét rỗng cán cuốc rồi đổ gạo vào trong.
+ut> Dạ, tôi đi làm đồng thôi mà!
 ? Các chị giấu gạo ở đâu? | Trong búi tóc | Trong giày | Dưới sông | Trên mây | Mỗi nắm gạo nhỏ là cả tấm lòng của dân.
 
 == rung chieu
@@ -58,7 +58,7 @@ my> Họ ở đâu? Trên trời, hay dưới chân chúng ta?
 + sach -1.7 0.4; den-dau 0.5 0.9; dan-kim 1.8 0.2
 * hoc-tro 3 0 -1.8 2.8
 Dưới lòng đất vẫn có tiếng hát, tiếng ê a học bài. Khoai mì chấm muối mà ai cũng khen ngon. Có cả đám cưới nhỏ giữa đường hầm.
-hot> Con học thuộc bảng nhân bảy rồi nè, bác Tám!
+hot> Con học thuộc bảng nhân bảy rồi này, bác Tám!
 ? Dưới địa đạo trẻ em vẫn làm gì? | Học bài | Trượt tuyết | Tắm biển | Lái xe | Khổ mấy cũng không để các em quên chữ.
 
 == diadao dem
@@ -72,9 +72,9 @@ tam> Lòng đất che chở mình, lòng dân cũng vậy!
 == nha am
 @ ma 0 0 buon; hot 0.95 0.3 buon om
 + hoa-sen -1.6 0.4; den-dau 1.7 0.3
-Bom cày đi xới lại, nhiều người Củ Chi đã nằm lại dưới những hàng cây. Có má mất cả chồng, cả con, vẫn nhường hầm tốt cho bộ đội.
-ma> Tụi nhỏ còn sống là má vui rồi.
-? Má Bảy nhường gì cho bộ đội? | Căn hầm tốt | Con trâu | Chiếc xe | Cái ao | Nước ta có hàng vạn Bà mẹ Việt Nam anh hùng.
+Bom cày đi xới lại, nhiều người Củ Chi đã nằm lại dưới những hàng cây. Có mẹ mất cả chồng, cả con, vẫn nhường hầm tốt cho bộ đội.
+ma> Bọn trẻ còn sống là mẹ vui rồi.
+? Mẹ Bảy nhường gì cho bộ đội? | Căn hầm tốt | Con trâu | Chiếc xe | Cái ao | Nước ta có hàng vạn Bà mẹ Việt Nam anh hùng.
 
 == rung hoa
 @ hot 0 0.2 vui chi; ut 0.95 0 vui

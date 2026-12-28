@@ -86,5 +86,5 @@ hung> Bắc, Trung, Nam, đâu cũng rợp cờ đỏ sao vàng!
 @ com 0 0.2 vui chap; me 0.95 0 vui
 + co-sao -1.9 -0.8; hoa-sen 1.8 0
 Ngày nay Hà Nội có quảng trường Cách mạng tháng Tám trước Nhà hát Lớn. Ngày 19 tháng 8 cũng là ngày truyền thống của các cô chú công an.
-com> Con kể cho cháu con nghe: bà ngày bé đã đi khởi nghĩa đó!
+com> Con kể cho cháu con nghe: bà ngày bé đã đi khởi nghĩa đấy!
 ? Quảng trường trước Nhà hát Lớn nay tên là gì? | Quảng trường Cách mạng tháng Tám | Quảng trường Mùa Xuân | Chợ Bến Thành | Phố Hàng Mã | Tên gọi nhắc ta nhớ ngày hội lớn của dân tộc.

@@ -55,7 +55,7 @@ export function create(s: Stage): Game {
   const nghi = (lau: number) => { pha = 'xong'; t = lau; if (doi && Math.random() < (l === 3 ? 0.9 : 0.6)) { cho.forEach((v, j) => (cu[j] = v)); const a = Math.floor(Math.random() * 4), b = (a + 1 + Math.floor(Math.random() * 3)) % 4;[cho[a], cho[b]] = [cho[b], cho[a]]; if (l === 3) { const d = (b + 1 + Math.floor(Math.random() * 3)) % 4;[cho[d], cho[b]] = [cho[b], cho[d]]; } dao = 1; t += 0.5; phat('ne', { to: 0.3 }); } };
   const hong = (loi: string) => { mang--; s.lives(mang); sfx.wrong(); phat('coi', { to: 0.6 }); s.float(loi, s.w / 2, s.h * 0.36, '#ffb0a0', 28, 1.1); if (mang <= 0) { over = true; s.finish(diem, 'câu nhạc nhớ đúng', 1.2, !dich || diem >= s.goal); return; } if (!doi) { pha = 'xong'; t = 1.3; bai = bai.slice(0, Math.max(2, bai.length - 1)); } else nghi(1.3); };
   const xongCau = () => { diem++; cau++; vui = 1.2; s.stat(0, diem); sfx.right(); s.float(['Đúng rồi!', 'Nhớ giỏi ghê!', 'Hay quá!', 'Tai thính thật!'][diem % 4], s.w / 2, s.h * 0.36, '#ffd23f', 28, 0.9); KIM_THANG[(diem - 1) % KIM_THANG.length].replace(',', '').split(' ').slice(0, 6).forEach((chu, j) => hatChu(chu, 'tranh', { to: 0.32, tre: 0.35 + j * 0.17 })); if (diem >= s.goal) { over = true; return; } nghi(1.75); };
-  const cham = (v: number) => { if (pha !== 'nhac' || over) { if (pha === 'nghe') s.float('Nghe hết đã nha', s.w / 2, s.h * 0.36, '#fff', 20, 0.6); return; } keu(v, 0.9); han = 5; if (v !== bai[i]) { sai = bai[i]; return hong(`Phải là ${VAI[sai].ten}!`); } if (++i >= bai.length) xongCau(); };
+  const cham = (v: number) => { if (pha !== 'nhac' || over) { if (pha === 'nghe') s.float('Nghe hết đã nhé', s.w / 2, s.h * 0.36, '#fff', 20, 0.6); return; } keu(v, 0.9); han = 5; if (v !== bai[i]) { sai = bai[i]; return hong(`Phải là ${VAI[sai].ten}!`); } if (++i >= bai.length) xongCau(); };
   return {
     paint(c, w, h) {
       sky(c, w, h * 0.4, [[0, '#8fd3ea'], [1, '#f7efc8']]); cloud(c, w * 0.22, h * 0.15, w * 0.24); cloud(c, w * 0.8, h * 0.13, w * 0.2); hills(c, w, h * 0.36, h * 0.05, '#7fb07a', seeded(2)); house(c, w * 0.78, h * 0.385, w * 0.32); banana(c, w * 0.1, h * 0.4, h * 0.13); banana(c, w * 0.5, h * 0.385, h * 0.09);
@@ -74,7 +74,7 @@ export function create(s: Stage): Game {
         chuVien(c, VAI[v].ten, p.x, p.y + h * 0.021, Math.min(18, w * 0.046), '#fffdf6');
       });
       const n = bai.length, r = Math.min(9, (w * 0.7) / Math.max(6, n) / 2.6); if (pha !== 'mo') for (let j = 0; j < n; j++) { const co = pha === 'xong' ? !over && false : j < i; c.fillStyle = co ? VAI[bai[j]].mau : '#fdf3dc'; if (pha === 'nghe' && l > 1) c.fillStyle = j < i ? '#ffd23f' : '#fdf3dc'; c.strokeStyle = INK; c.lineWidth = 2.5; c.beginPath(); c.arc(w / 2 + (j - (n - 1) / 2) * r * 2.9, h * 0.285, r, 0, TAU); c.fill(); c.stroke(); }
-      chuVien(c, pha === 'nghe' ? 'Lắng nghe…' : pha === 'nhac' ? 'Tới bạn!' : pha === 'mo' ? 'Chuẩn bị' : dao > 0 ? 'Đổi chỗ nè!' : '', w / 2, h * 0.24, 24, pha === 'nhac' ? '#ffd23f' : '#fffdf6'); if (pha === 'nhac' && han < 3) chuThuong(c, `còn ${Math.ceil(han)}`, w / 2, h * 0.315, 15, INK);
+      chuVien(c, pha === 'nghe' ? 'Lắng nghe…' : pha === 'nhac' ? 'Đến lượt bạn!' : pha === 'mo' ? 'Chuẩn bị' : dao > 0 ? 'Đổi chỗ nào!' : '', w / 2, h * 0.24, 24, pha === 'nhac' ? '#ffd23f' : '#fffdf6'); if (pha === 'nhac' && han < 3) chuThuong(c, `còn ${Math.ceil(han)}`, w / 2, h * 0.315, 15, INK);
       if (!over) s.prompt(s.fresh && cau < 1 ? (pha === 'nhac' ? 'Chạm lại các bạn theo đúng thứ tự' : 'Nhớ xem bạn nào kêu trước, bạn nào kêu sau') : '');
     },
     down(x, y) { let g = -1, d0 = s.w * 0.3; for (let v = 0; v < 4; v++) { const p = choCua(v), d = Math.hypot(x - p.x, (y - p.y + H() * 0.45) * 0.8); if (d < d0) { d0 = d; g = v; } } if (g >= 0) cham(g); },
@@ -83,7 +83,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'bac-kim-thang', stats: ['câu'], lives: 3, lead: 'Bắc kim thang, tui nhớ được', unit: 'câu nhạc', nguoi: [1, 2, 3, 4], luotGiay: 90,
+  id: 'bac-kim-thang', stats: ['câu'], lives: 3, lead: 'Bắc kim thang, tớ nhớ được', unit: 'câu nhạc', nguoi: [1, 2, 3, 4], luotGiay: 90,
   goals: [5, 7, 8, 9], thu: 2, goalText: (g, l) => `Nhắc đúng ${g} câu nhạc${['', ', câu dài dần', ', mỗi câu một khác, các bạn đổi chỗ', ', câu dài, đổi chỗ liên tục'][l]}`,
   titles: ['Bìm bịp hát lộn bài', 'Tai thính ghê', 'Nhớ như in', 'Nhạc trưởng xóm vườn', 'Trùm đồng dao'],
 };

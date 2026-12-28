@@ -148,7 +148,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'tha-dieu', stats: ['mét'], lives: 3, lead: 'Diều của tui lên cao', unit: 'mét',
+  id: 'tha-dieu', stats: ['mét'], lives: 3, lead: 'Diều của tớ lên cao', unit: 'mét',
   goals: [150, 230, 350, 540], thu: 50, goalText: (n) => `Đưa diều lên cao ${n} mét`,
   titles: ['Mới rời bờ đê', 'Diều đã no gió', 'Sáo diều vang xa', 'Diều chạm mây', 'Trạng nguyên thả diều'],
 };

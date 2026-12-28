@@ -3,12 +3,11 @@ import hashlib, importlib.util, json, os, re, sys
 O = os.path.dirname(os.path.abspath(__file__)); APP = os.path.abspath(os.path.join(O, '..', '..'))
 def _nap(ten, p): sp = importlib.util.spec_from_file_location(ten, p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 ck = _nap('chuyen_ke', os.path.join(O, '..', 'giong-doc', 'vai.py'))
-NAM9X = {'trai': 'Cu Nam', 'gai': 'Cô Út', 'ong': 'Ông Năm', 'chu': 'Chú Ba', 'me': 'Mẹ Tôm', 'bac': 'Bác trưởng'}   # trò 9x viết theo lời miền Nam nên người nói giọng Nam
-BAC = {'trai': 'Bé trai', 'gai': 'Bé gái'}                                                                          # trò sân đình thì trẻ con giọng Bắc
+VAI = {'trai': 'Bé trai', 'gai': 'Bé gái', 'ong': 'Ông Nhâm', 'chu': 'Chú Bính', 'me': 'Mẹ gọi', 'bac': 'Bác trưởng ban'}   # người nói trong các trò, ai cũng giọng Bắc
 
 # Lời của cô chủ nhà: (cảm xúc, lời diễn)
 CO = {
-    'A, bé tới chơi rồi! Mừng bé đến với Xóm Nhỏ. Hôm nay mình chơi gì nào?': ('vui', 'A! Bé tới chơi rồi! Mừng bé đến với Xóm Nhỏ. Hôm nay... mình chơi gì nào?'),
+    'A, bé đến chơi rồi! Mừng bé đến với Xóm Nhỏ. Hôm nay mình chơi gì nào?': ('vui', 'A! Bé đến chơi rồi! Mừng bé đến với Xóm Nhỏ. Hôm nay... mình chơi gì nào?'),
     'Sân đình đông vui quá! Bé chọn một trò chơi dân gian nhé.': ('vui', 'Ôi! Sân đình đông vui quá! Bé chọn một trò chơi dân gian nhé.'),
     'Buổi trưa, cả bọn rủ nhau ra đường làng nghịch. Bé chọn trò nào?': ('ke-vui', 'Buổi trưa... cả bọn rủ nhau ra đường làng nghịch. Bé... chọn trò nào?'),
     'Ông đang ngồi ngoài hiên, giấy màu và hồ dán đã sẵn sàng. Bé muốn làm món đồ chơi nào?': ('ke-vui', 'Ông đang ngồi ngoài hiên... giấy màu và hồ dán đã sẵn sàng. Bé muốn làm món đồ chơi nào?'),
@@ -18,7 +17,7 @@ CO = {
     'Bé nghe rõ chưa nào?': ('do', ''), 'Thắng rồi! Bé giỏi quá!': ('vui', 'A! Thắng rồi! Bé giỏi quá!'), 'Hay quá! Cả xóm vỗ tay khen bé kìa.': ('vui', 'Hay quá! Cả xóm vỗ tay khen bé kìa!'),
     'Tuyệt vời! Mình chơi mức khó hơn nhé?': ('vui', 'Tuyệt vời! Mình... chơi mức khó hơn nhé?'), 'Bé làm được rồi! Giỏi lắm!': ('vui', 'A! Bé làm được rồi! Giỏi lắm!'),
     'Suýt được rồi! Mình thử lại lần nữa nhé.': ('diu', 'Ôi... suýt được rồi! Mình thử lại lần nữa nhé.'), 'Không sao đâu, chơi lại là quen tay ngay.': ('diu', 'Không sao đâu... chơi lại là quen tay ngay.'),
-    'Tiếc quá! Bé làm lại nào, cố lên!': ('diu', 'Ôi... tiếc quá! Bé làm lại nào. Cố lên!'), 'Gần tới đích rồi đó, thử thêm một ván nhé.': ('diu', 'Gần tới đích rồi đó... thử thêm một ván nhé.'),
+    'Tiếc quá! Bé làm lại nào, cố lên!': ('diu', 'Ôi... tiếc quá! Bé làm lại nào. Cố lên!'), 'Gần đến đích rồi đấy, thử thêm một ván nhé.': ('diu', 'Gần đến đích rồi đấy... thử thêm một ván nhé.'),
     'Chưa đúng rồi. Bé nhìn hình phía trên rồi chọn lại nhé!': ('diu', 'Ừm... chưa đúng rồi. Bé nhìn hình phía trên, rồi chọn lại nhé!'),
     'Bé nhớ hết cả chuyện!': ('ngac', 'Ôi! Bé nhớ hết cả chuyện!'), 'Bé nghe chuyện giỏi quá!': ('vui', ''), 'Bé đọc hết chuyện rồi!': ('vui', 'A! Bé đọc hết chuyện rồi!'),
     'Bạn chơi cùng tên gì nào?': ('do', 'Bạn chơi cùng... tên gì nào?'), 'Mời bạn chơi trước nhé': ('vui', ''), 'Đưa máy cho bạn tiếp theo nhé': ('vui', ''),
@@ -26,7 +25,7 @@ CO = {
 def cam_app(loai, s, chu):
     """Cảm xúc của lời đọc ngoài phần chuyện, theo loại câu và chữ trong câu."""
     if s in CO: return CO[s]
-    if re.search(r'\b(Suỵt|khẽ|Khẽ|rón rén|núp|Núp)\b', s) and loai in ('nhac', 'cach'): return 'khe' if loai == 'nhac' else 'ke-hoi', ''
+    if re.search(r'\b(Suỵt|khẽ|Khẽ|rón rén|nấp|Nấp)\b', s) and loai in ('nhac', 'cach'): return 'khe' if loai == 'nhac' else 'ke-hoi', ''
     if loai in ('khen', 'luot'): return 'vui', ''
     if loai in ('toan', 'hoi'): return ('do' if '?' in s else 'ke-vui' if loai == 'toan' else 'ke'), ''
     if re.match(r'(An toàn|Nhớ):', s) or re.search(r'coi chừng|cẩn thận|nguy hiểm|Không được|kẻo', s): return 'ke-hoi', ''
@@ -95,12 +94,15 @@ def bang_thoai():
         m = re.match(r'(be|trai|gai|ong|chu|me|bac) ([\w-]+): (.+)$', l)
         if not m: continue
         chu, _, dien = m[3].partition(' => '); dien = dien or chu
-        for v in (('trai', 'gai') if m[1] == 'be' else (m[1],)): ai = (BAC if tro == 'san-dinh' else NAM9X)[v]; yield tro, v, m[2], chu, dien, ma(f'{ai}|{m[2]}|{dien}'), ai
+        for v in (('trai', 'gai') if m[1] == 'be' else (m[1],)): ai = VAI[v]; yield tro, v, m[2], chu, dien, ma(f'{ai}|{m[2]}|{dien}'), ai
 def thoai():
     da = set()
     for tro, v, cam, chu, dien, id, ai in bang_thoai():
         if id not in da: da.add(id); yield dict(id='thoai/' + id, loai='thoai', chu=chu, dien=dien, ai=ai, cam=cam, toc=None, hung=False)
 THU_TU = 'thoai chao khen luot nhac ten ban noi ke cach lam that hoi toan'.split()
-def tat(): return sorted([*thoai(), *loi_app(), *chuyen()], key=lambda x: THU_TU.index(x['loai']))
+def tat():
+    d = sorted([*thoai(), *loi_app(), *chuyen()], key=lambda x: THU_TU.index(x['loai'])); from dien import la_bac; la = {x['ai'] for x in d if not la_bac(x['ai'])}
+    if la: raise SystemExit(f'Giọng không phải miền Bắc: {la}')
+    return d
 if __name__ == '__main__':
     import collections; sys.stdout.reconfigure(encoding='utf8'); d = tat(); print(len(d), 'câu', collections.Counter(x['loai'] for x in d)); print('người kể', collections.Counter(x['cam'] for x in d if x['loai'] == 'ke')); print('nhân vật', collections.Counter(x['cam'] for x in d if x['loai'] == 'noi')); print('trong app', collections.Counter(x['cam'] for x in d if x['loai'] not in ('ke', 'noi', 'thoai'))); print('giọng mẫu', len({(x['ai'], x['cam']) for x in d}))

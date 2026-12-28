@@ -59,7 +59,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'day-gay', stats: ['hiệp thắng', 'hiệp thua'], auto: false, lead: 'Đẩy gậy, tui thắng', unit: 'hiệp', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 0,
+  id: 'day-gay', stats: ['hiệp thắng', 'hiệp thua'], auto: false, lead: 'Đẩy gậy, tớ thắng', unit: 'hiệp', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 0,
   luatChung: () => 'Mỗi bạn giữ nút tròn ở nửa màn hình của mình và kéo theo vệt xanh. Ai giữ thẳng hơn và khéo dành hơi thì đẩy được bạn kia. Thắng hai hiệp là thắng.',
   luatMot: 'Giữ nút tròn trong vệt xanh để đẩy cho thẳng. Bạn kia gồng thì thả tay lấy hơi, bạn kia lấy hơi thì đẩy.',
   goals: [2, 2, 2, 2], goalText: (_g, l) => `Thắng 2 trong 3 hiệp${['', ', bạn kia đảo người nhanh hơn', ', bạn kia khỏe', ', bạn kia rất khỏe và đảo liên tục'][l]}`, nhuongText: () => 'Ván sau bạn kia đẩy nhẹ tay hơn một chút',

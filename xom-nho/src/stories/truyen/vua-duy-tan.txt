@@ -75,7 +75,7 @@ lon> Ta thà làm người dân tự do, không làm ông vua bù nhìn!
 + vali -0.8 0.3
 * linh-tay 3 -0.8 -1.9 2
 Vua bị đày sang đảo Rê-u-ni-ông, tận châu Phi, xa quê hàng vạn dặm. Các ông Trần Cao Vân, Thái Phiên nhận hết tội về mình để cứu vua và đã hi sinh.
-lua> Anh vua ơi, nhớ về nghe anh!
+lua> Anh vua ơi, nhớ về anh nhé!
 ? Vua Duy Tân bị đày đi đâu? | Đảo Rê-u-ni-ông ở châu Phi | Côn Đảo | Phú Quốc | Cát Bà | Cha của vua là vua Thành Thái cũng bị đày ở đó.
 
 == thanh vang

@@ -89,7 +89,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'bao-bo', stats: ['mét', 'thứ hạng'], auto: false, lead: 'Nhảy bao bố, tui nhảy được', unit: 'mét', nguoi: [1, 2, 3, 4], chung: [2, 3, 4], chungMotMuc: true,
+  id: 'bao-bo', stats: ['mét', 'thứ hạng'], auto: false, lead: 'Nhảy bao bố, tớ nhảy được', unit: 'mét', nguoi: [1, 2, 3, 4], chung: [2, 3, 4], chungMotMuc: true,
   luatMot: 'Đua với ba bạn trong xóm, nhảy tới cọc cờ rồi vòng về. Về nhất là thắng.', luatChung: () => 'Mỗi bạn một nút màu ở cuối màn hình. Nhảy tới cọc rồi vòng về, ai về trước thì thắng.',
   goals: [1, 1, 1, 1], goalText: (_g, l) => `Về nhất${['', ', các bạn nhảy khá đều', ', các bạn nhảy nhanh', ', toàn tay đua giỏi'][l]}`,
   nhuongText: () => 'Ván sau các bạn nhảy chậm lại một chút',

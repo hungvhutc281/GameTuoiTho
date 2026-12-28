@@ -79,7 +79,7 @@ dien> Dòng điện đang chạy... Đã tới... Thành công rồi!
 + den-dien -1.8 0.2; den-dien 1.8 0; phao-sang 0.8 -2.6
 * dan-pho 5 0 -1.8 4.2
 Sài Gòn bừng sáng! Quạt quay, máy chạy, ti vi reo. Trẻ con ùa ra ngõ hét vang. Người ta ôm nhau như đêm giao thừa.
-nhim> Điện miền Bắc vô tới nhà mình rồi bà ơi!
+nhim> Điện miền Bắc vào đến nhà mình rồi bà ơi!
 ? Bé Nhím vui vì điều gì? | Có điện từ miền Bắc vào | Được nghỉ học | Có bánh | Trời mưa | Điện của sông Đà thắp sáng những con hẻm Sài Gòn.
 
 == doi hoa

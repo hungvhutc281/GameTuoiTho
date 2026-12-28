@@ -7,7 +7,7 @@ tieng: 0 nuoc; 1 no; 3 trong; 4 cheo; 5 lua quanreo; 6 reo; 7 trong quanreo; 9 t
 vai truc = Nguyễn Trung Trực | ao:#3a3532 quan:#2b2522 khan:#a8432e mu:khan
 vai sau = Chú Sáu | tre ao:#5a4a3a quan:#33291f mu:non
 vai ti = Bé Tí | be ao:#5aa5d6 quan:#33302f toc:ngan
-vai me = Má anh Trực | gia nu ao:#5a3a4a mu:khan
+vai me = Mẹ anh Trực | gia nu ao:#5a3a4a mu:khan
 vai tay = Sĩ quan Pháp | ao:#2f4a7a quan:#e9e2d6 mu:coi mau:#2f4a7a da:#f2cda8 rau
 
 == song som
@@ -28,21 +28,21 @@ me> Tàu nó bằng sắt, súng nó bằng đồng, mình lấy gì mà chống
 @ truc 0 0 quyet gio; sau -0.95 0 quyet; ti 0.95 0.3 ngac
 + lua 0 0.9 0 0.6
 * ba-ba 6 0 -1.7 4.2
-Chàng trai chài lưới đứng lên gọi bà con cùng đánh giặc. Người góp ghe, người góp gạo, người góp mẻ lưới. Vũ khí chỉ là giáo, mác và lòng gan dạ.
+Chàng trai chài lưới đứng lên gọi bà con cùng đánh giặc. Người góp thuyền, người góp gạo, người góp mẻ lưới. Vũ khí chỉ là giáo, mác và lòng gan dạ.
 truc> Sông này là của mình. Không cho tàu nó nghênh ngang được!
 ? Bà con đánh giặc bằng vũ khí gì? | Giáo, mác thô sơ | Máy bay | Xe tăng | Tên lửa | Vũ khí thô sơ nhưng lòng người thì rất mạnh.
 
 == nha dem
 @ truc -0.4 0 nghi chi; sau 0.6 0 vui
 + den-dau 0 0.8; ban 0 0.4 0 0.8
-Tàu Hi Vọng của Pháp hay đậu ở vàm Nhật Tảo, đe dọa cả vùng. Đánh thẳng thì không được. Trung Trực nghĩ ra một kế: giả làm đám ghe đi ăn cưới.
+Tàu Hi Vọng của Pháp hay đậu ở vàm Nhật Tảo, đe dọa cả vùng. Đánh thẳng thì không được. Trung Trực nghĩ ra một kế: giả làm đoàn thuyền đi ăn cưới.
 sau> Kèn trống linh đình thế này, giặc làm sao mà ngờ!
-? Nghĩa quân giả làm gì để đến gần tàu giặc? | Đám ghe rước dâu | Đàn cá | Đoàn xiếc | Đàn vịt trời | Kế ấy khiến lính trên tàu mất cảnh giác.
+? Nghĩa quân giả làm gì để đến gần tàu giặc? | Đoàn thuyền rước dâu | Đàn cá | Đoàn xiếc | Đàn vịt trời | Kế ấy khiến lính trên tàu mất cảnh giác.
 
 == song trua
 @ truc 0 0 vui; sau -0.95 0 cuoi; tay 1.3 -0.4 binh
 + tau-thuy 1.9 -2 -30 0.8; thuyen-mui -1.9 -1 20 0.9
-Trưa ngày 10 tháng 12 năm 1861, năm chiếc ghe thong thả cập vào mạn tàu. Một người bước lên chìa giấy xin đi buôn. Lính Pháp vừa thò đầu ra thì hiệu lệnh vang lên.
+Trưa ngày 10 tháng 12 năm 1861, năm chiếc thuyền thong thả cập vào mạn tàu. Một người bước lên chìa giấy xin đi buôn. Lính Pháp vừa thò đầu ra thì hiệu lệnh vang lên.
 truc> Bà con ơi, lên tàu!
 ? Trận Nhật Tảo diễn ra ngày nào? | 10 tháng 12 năm 1861 | 2 tháng 9 năm 1945 | 7 tháng 5 năm 1954 | 30 tháng 4 năm 1975 | Trận đánh diễn ra giữa trưa.
 
@@ -66,7 +66,7 @@ ti> Lửa hồng Nhật Tảo, trời đất cũng phải giật mình!
 + co -1.9 -0.8
 * ba-ba 6 -0.8 -1.7 3
 Bảy năm sau, rạng sáng 16 tháng 6 năm 1868, ông lại dẫn quân đánh úp đồn Kiên Giang ở Rạch Giá, làm chủ đồn được mấy ngày. Câu thơ sau viết: kiếm bạc Kiên Giang.
-tay> Lại là ông Trực đó! Không thể nào tin được!
+tay> Lại là ông Trực đấy! Không thể nào tin được!
 ? Năm 1868 ông đánh đồn nào? | Kiên Giang | Ngọc Hồi | Him Lam | Bạch Đằng | Đây là lần hiếm hoi nghĩa quân chiếm được cả một tỉnh lỵ.
 
 == nguc am

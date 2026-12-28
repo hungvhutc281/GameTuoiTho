@@ -42,7 +42,7 @@ export function create(s: Stage): Game {
   const thay = (b: Ban) => {
     const p = viTri(b); b.vai = 'thay'; b.dt = 0; b.x = p.x; b.y = p.y; got++;
     sfx.close(); phat('cuoi', { to: 0.65, tre: 0.35 }); navigator.vibrate?.(30); s.stat(0, got); s.puff(b.x, b.y - 20, 8, 6, '#fff3c4');
-    s.float(pick(['Thấy rồi nha!', 'Ra đây nào!', 'Bắt quả tang!']), b.x, b.y - co * 1.1, '#ffd23f', 26, 1);
+    s.float(pick(['Thấy rồi nhé!', 'Ra đây nào!', 'Bắt quả tang!']), b.x, b.y - co * 1.1, '#ffd23f', 26, 1);
   };
 
   const cham = (x: number, y: number) => {
@@ -157,7 +157,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'tron-tim', stats: ['bạn', 'giây'], lead: 'Tui tìm ra', unit: 'bạn',
+  id: 'tron-tim', stats: ['bạn', 'giây'], lead: 'Tớ tìm ra', unit: 'bạn',
   luotGiay: 0,
   goals: [15, 21, 36, 39], thu: 3, goalText: (n, l) => `Tìm ra ${n} bạn trong ${GIAY} giây${['', '', ', chỉ nhầm mất 2 giây', ', chỉ nhầm mất 3 giây'][l]}`,
   titles: ['Còn bạn chưa ra kìa', 'Mắt tinh ghê', 'Không ai trốn nổi', 'Thám tử xóm nhỏ', 'Mắt thần gốc đa'],

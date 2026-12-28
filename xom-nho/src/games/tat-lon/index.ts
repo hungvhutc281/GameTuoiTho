@@ -1,17 +1,18 @@
 import { sfx } from '../../audio.ts';
 import type { Ctx } from '../../art/figures.ts';
+import { thoai } from '../../am/thoai.ts';
 import { play, type Game, type Info, type Stage } from '../../engine/shell.ts';
 import { clamp, pick } from '../../engine/util.ts';
 import { MAX_ANGLE, MIN_POWER, TatLon, type GameEvent } from './logic.ts';
 import { View, type Aim } from './view.ts';
 
 const LINES = {
-  hello: ['Ném đi, tui canh lon cho!', 'Trúng được mới lạ nha!'],
-  hit: ['Ui da, cái lon tui!', 'Hên thôi nha!', 'Trời, trúng nữa hả?'],
-  miss: ['Trật lất rồi!', 'Ném gì kỳ vậy?', 'Hụt rồi nha!'],
-  near: ['Xém trúng!', 'Hú hồn cái lon!'],
-  caught: ['Bắt được rồi nha!', 'Chạy chậm quá!'],
-  home: ['Nhanh dữ vậy!', 'Lần sau biết tay tui!', 'Thua keo này thôi!'],
+  hello: ['Ném đi, tớ canh lon cho!', 'Trúng được mới là lạ nhé!'],
+  hit: ['Ối, cái lon của tớ!', 'May thôi nhé!', 'Ơ, lại trúng nữa à?'],
+  miss: ['Trượt xa rồi!', 'Ném gì lạ thế?', 'Hụt rồi nhé!'],
+  near: ['Suýt trúng!', 'Hú vía cái lon!'],
+  caught: ['Bắt được rồi nhé!', 'Chạy chậm quá!'],
+  home: ['Nhanh thế!', 'Lần sau biết tay tớ!', 'Thua keo này thôi!'],
 } as const;
 
 export function create(s: Stage): Game {
@@ -20,7 +21,9 @@ export function create(s: Stage): Game {
   const view = new View(s);
   const aim: Aim = { active: false, angle: 0, power: 0 };
   let holding = false, armed = false, startX = 0, startY = 0, step = 0, thrown = !s.fresh, hand = 0;
-  view.say(pick(LINES.hello), 2.4);
+  /** Nói thành tiếng, bóng nói hiện ít nhất đến khi nói xong. */
+  const noi = (c: string, giay: number) => view.say(c, Math.max(giay, thoai(c, 'trai') + 0.2));
+  noi(pick(LINES.hello), 2.4);
 
   const readAim = (x: number, y: number) => {
     let dx = startX - x, dy = y - startY; // kéo xuống dưới là ném lên trên
@@ -44,26 +47,26 @@ export function create(s: Stage): Game {
         view.puff(can.x, can.z, 9, 0.5 + e.force);
         view.float(e.double ? 'KENG! X2' : 'KENG!', can.x, 2.2, can.z, '#ffd23f', 38);
         view.float(`+${e.points}`, can.x + 0.9, 1.2, can.z);
-        view.say(pick(LINES.hit), 1.5);
+        noi(pick(LINES.hit), 1.5);
         break;
       case 'ring': view.float(`Văng xa +${e.points}`, game.homeX - 1.5, 0.9, game.homeZ, '#b9f07c', 19, 0.9); break;
-      case 'run': if (game.runner.on) view.float('Coi chừng gà!', 0, 2.4, game.runner.z, '#ffb0a0', 20, 1.4); break;
-      case 'pickup': sfx.pickup(); view.float('Về lẹ!', bi.x, 2.6, bi.z, '#fff', 24, 0.8); break;
+      case 'run': if (game.runner.on) view.float('Cẩn thận gà!', 0, 2.4, game.runner.z, '#ffb0a0', 20, 1.4); break;
+      case 'pickup': sfx.pickup(); view.float('Về nhanh!', bi.x, 2.6, bi.z, '#fff', 24, 0.8); break;
       case 'home':
         if (e.close) { sfx.close(); sfx.reo(); view.float(`Hú hồn! +${e.points}`, 0, 1.9, 0.6, '#ffd23f', 30, 1.2); } else sfx.home();
-        view.say(pick(LINES.home), 1.3);
+        noi(pick(LINES.home), 1.3);
         break;
       case 'miss':
         sfx.miss();
-        view.float(e.near ? 'Xém trúng!' : 'Trượt rồi!', 0, 2, game.homeZ, '#ffb0a0', 28);
-        view.say(pick(e.near ? LINES.near : LINES.miss), 1.4);
+        view.float(e.near ? 'Suýt trúng!' : 'Trượt rồi!', 0, 2, game.homeZ, '#ffb0a0', 28);
+        noi(pick(e.near ? LINES.near : LINES.miss), 1.4);
         s.lives(game.lives);
         break;
       case 'caught':
         sfx.caught();
         navigator.vibrate?.([40, 40, 70]);
         view.float('Bị bắt!', bi.x, 2.7, bi.z, '#ffb0a0', 32, 1.3);
-        view.say(pick(LINES.caught), 1.5);
+        noi(pick(LINES.caught), 1.5);
         s.lives(game.lives);
         break;
       case 'chicken': {
@@ -127,7 +130,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'tat-lon', stats: ['lon', 'điểm'], lives: 3, lead: 'Tui tạt trúng', unit: 'lon',
+  id: 'tat-lon', stats: ['lon', 'điểm'], lives: 3, lead: 'Tớ tạt trúng', unit: 'lon',
   luotGiay: 90,
   goals: [5, 9, 10, 14], thu: 2, goalText: (n, l) => `Tạt trúng ${n} lon${['', '', ', tay rung hơn, Tèo đuổi gấp', ', tay rung mạnh, Tèo đuổi sát'][l]}`,
   titles: ['Lính mới xóm Tèo', 'Dân tạt lon', 'Tay ném có nghề', 'Cao thủ sân đình', 'Vua tạt lon của xóm'],

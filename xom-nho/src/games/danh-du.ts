@@ -66,7 +66,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'danh-du', stats: ['gang tay', 'giây'], lead: 'Đánh đu, tui đu cao', unit: 'gang tay', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 0,
+  id: 'danh-du', stats: ['gang tay', 'giây'], lead: 'Đánh đu, tớ đu cao', unit: 'gang tay', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 0,
   luatChung: () => 'Mỗi bạn một cây đu ở nửa màn hình của mình, cùng đu 45 giây. Ai lên cao hơn thì thắng.',
   luatMot: 'Có 45 giây. Mỗi lần đu qua chỗ thấp nhất thì nhún một cái, lên tới vạch vàng là thắng.',
   goals: [9, 13, 15, 16], thu: 5, goalText: (g, l) => `Lên cao ${g} gang tay${['', ', đu mau mất đà hơn', ', có gió ngược', ', gió ngược, phải nhún thật chuẩn'][l]}`,

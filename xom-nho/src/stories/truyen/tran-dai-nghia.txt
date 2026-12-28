@@ -21,7 +21,7 @@ nho> Lớn lên mình sẽ làm ra súng thật tốt cho nước mình!
 @ nghia 0 0 vui
 + sach -1.8 0; vali 1 0.3
 * nguoi-tay 4 0 -1.8 4
-Được học bổng sang Pháp, anh Lễ thi đỗ liền mấy trường đại học danh tiếng, trở thành kỹ sư giỏi. Anh có nhà đẹp, lương cao, đi làm bằng xe hơi.
+Được học bổng sang Pháp, anh Lễ thi đỗ liền mấy trường đại học danh tiếng, trở thành kỹ sư giỏi. Anh có nhà đẹp, lương cao, đi làm bằng ô tô.
 nghia> Có tất cả rồi, mà sao đêm nào cũng nhớ tiếng ru của mẹ?
 ? Ở Pháp, anh Lễ trở thành người thế nào? | Kỹ sư giỏi | Đầu bếp | Họa sĩ | Lính gác | Anh học nhiều ngành cùng một lúc.
 
@@ -43,7 +43,7 @@ nghia> Thưa Bác, cháu đã sẵn sàng!
 == lo
 @ nghia 0 0 quyet chi; ca 0.95 0 vui danh; oc -1 0.3 ngac
 + dong-go -1.9 -0.5 0 0.7; no-than 1.9 -0.6 0 0.8
-Bác đặt cho anh tên mới là Trần Đại Nghĩa. Giữa rừng Thái Nguyên, không có máy móc, anh cùng thợ dùng đường ray xe lửa, vỏ bom, chảo gang để rèn súng.
+Bác đặt cho anh tên mới là Trần Đại Nghĩa. Giữa rừng Thái Nguyên, không có máy móc, anh cùng thợ dùng đường ray tàu hỏa, vỏ bom, chảo gang để rèn súng.
 oc> Chú ơi, đường ray mà cũng thành súng được ạ?
 ? Ông Nghĩa dùng gì làm nguyên liệu? | Đường ray, vỏ bom, chảo gang | Vàng bạc | Thủy tinh | Gỗ mít | Thiếu thốn nhưng cái đầu thì không thiếu.
 

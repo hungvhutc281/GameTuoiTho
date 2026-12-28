@@ -45,15 +45,15 @@ tu> Thầy không nhìn mà biết con viết sai chữ, hay ghê!
 + den-dau 0 0.9; nghien 0.7 0.9
 Ông đọc cho học trò chép truyện thơ Lục Vân Tiên, kể về chàng trai đánh cướp cứu người mà không cần trả ơn, và cô gái Kiều Nguyệt Nga thủy chung.
 chieu> Làm ơn há dễ trông người trả ơn.
-tu> Con thích Lục Vân Tiên nhất, bẻ cây làm gậy đánh cướp luôn!
+tu> Con thích Lục Vân Tiên nhất, bẻ cây làm gậy đánh cướp!
 ? Lục Vân Tiên là người thế nào? | Dũng cảm, giúp người không cần trả ơn | Ham tiền | Lười học | Hay khóc nhè | Câu chuyện dạy người ta sống tốt, sống có nghĩa.
 
 == cho
 @ tu 0 0.3 cuoi reo; lang -0.95 0 vui
 + bao-gao 1.9 -0.2 0 0.9
 * dan 6 0 -1.7 4.4
-Truyện Lục Vân Tiên lan đi khắp Nam Bộ. Người chèo ghe, người bán chợ, người gánh nước đều thuộc và ngân nga. Điệu ấy gọi là nói thơ Vân Tiên.
-lang> Nghe nói thơ Vân Tiên, chèo ghe suốt đêm chẳng mỏi!
+Truyện Lục Vân Tiên lan đi khắp Nam Bộ. Người chèo thuyền, người bán chợ, người gánh nước đều thuộc và ngân nga. Điệu ấy gọi là nói thơ Vân Tiên.
+lang> Nghe nói thơ Vân Tiên, chèo thuyền suốt đêm chẳng mỏi!
 ? Người dân yêu Lục Vân Tiên thế nào? | Thuộc lòng và ngâm nga | Cất vào tủ | Đốt đi | Không ai biết | Ngày xưa ít người biết chữ, thơ truyền nhau bằng miệng.
 
 == lang am

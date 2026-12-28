@@ -25,7 +25,7 @@ const DI: Record<Huong, [ten: string, dx: number, dy: number]> = { trai: ['Sang 
 const MOI_HUONG = Object.keys(DI) as Huong[], tenO = ([x, y]: O) => `Ô ${'ABCDEF'[x]}${y + 1}`, trong = ([x, y]: O, c: number, r: number) => x >= 0 && y >= 0 && x < c && y < r;
 const toHop = (n: number, k: number) => { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return Math.round(r); };
 const XUONG: Topic = {
-  id: 'cho-xuong', lead: 'Tui dắt chó con tìm xương đúng đường', rules: rules(17, 17, 16),
+  id: 'cho-xuong', lead: 'Tớ dắt chó con tìm xương đúng đường', rules: rules(17, 17, 16),
   titles: ['Chó con lạc đường', 'Đánh hơi thấy rồi', 'Dẫn đường rành rẽ', 'Thuộc hết lối xóm', 'Hoa tiêu của chó con'],
   one(l) {
     if (l === 0) {
@@ -59,7 +59,7 @@ export const TEN_HINH: Record<Hinh, [ten: string, canh: number]> = { tron: ['hì
 /** Hình vuông cũng là hình chữ nhật, nên hỏi hình này thì không bày hình kia ra cho lẫn. */
 const HINH_DE: Hinh[] = ['tron', 'vuong', 'tamgiac', 'chunhat'], MOI_MAU = Object.keys(MAU) as Mau[], hoaMau = (m: Mau) => `Diều ${m}`;
 const DIEU: Topic = {
-  id: 'dieu-hinh', lead: 'Tui thả diều đúng hình', rules: rules(16, 16, 16),
+  id: 'dieu-hinh', lead: 'Tớ thả diều đúng hình', rules: rules(16, 16, 16),
   titles: ['Diều còn vướng cây', 'Diều đã lên cao', 'Nhìn hình không lẫn', 'Mắt đếm hình siêu nhanh', 'Vua hình học trên trời'],
   one(l) {
     if (l === 0) {
@@ -84,7 +84,7 @@ const DIEU: Topic = {
 };
 
 const SAN: Topic = {
-  id: 'lat-san', lead: 'Tui lát sân đình đủ gạch', rules: rules(18, 16, 15),
+  id: 'lat-san', lead: 'Tớ lát sân đình đủ gạch', rules: rules(18, 16, 15),
   titles: ['Sân còn thủng lỗ chỗ', 'Lát được một góc', 'Thợ lát mát tay', 'Đo đâu trúng đó', 'Thợ cả của làng'],
   one(l) {
     if (l === 0) {
@@ -113,7 +113,7 @@ const SAN: Topic = {
 const quaCan = (n: number) => { const r: number[] = []; for (const q of [10, 5, 2, 1]) while (n >= q && r.length < 6) { r.push(q); n -= q; } return r; };
 const TEN_QUA = ['Quả dưa', 'Quả mít', 'Nặng bằng nhau'] as const;
 const CAN: Topic = {
-  id: 'can-dua', lead: 'Tui cân dưa ngoài chợ không sai', rules: rules(17, 16, 16),
+  id: 'can-dua', lead: 'Tớ cân dưa ngoài chợ không sai', rules: rules(17, 16, 16),
   titles: ['Cân còn lệch', 'Cân đã thăng bằng', 'Bán hàng thật thà', 'Nhấc lên là biết mấy cân', 'Tay cân vàng của chợ'],
   one(l) {
     if (l === 0) {
@@ -138,7 +138,7 @@ const CAN: Topic = {
 
 const BA_MAU: Mau[] = ['đỏ', 'vàng', 'xanh dương'], tenBinh = (m: Mau) => `Bình ${m}`;
 const VOI: Topic = {
-  id: 'voi-tam', lead: 'Tui đong nước cho voi con tắm', rules: rules(16, 16, 16),
+  id: 'voi-tam', lead: 'Tớ đong nước cho voi con tắm', rules: rules(16, 16, 16),
   titles: ['Voi con chưa ướt lưng', 'Voi con được tắm rồi', 'Đong nước không sánh', 'Đong đâu trúng đó', 'Quản tượng tí hon'],
   one(l) {
     if (l === 0) {
@@ -167,7 +167,7 @@ const VOI: Topic = {
 
 const tenNgua = (m: Mau) => `Ngựa áo ${m}`, THU = ['thứ nhất', 'thứ hai', 'thứ ba', 'thứ tư'];
 const NGUA: Topic = {
-  id: 'ngua-dua', lead: 'Tui đoán đúng chú ngựa về đích', rules: rules(17, 17, 17),
+  id: 'ngua-dua', lead: 'Tớ đoán đúng chú ngựa về đích', rules: rules(17, 17, 17),
   titles: ['Ngựa còn gặm cỏ', 'Ngựa đã chạy đà', 'Phi nước kiệu', 'Phi nước đại', 'Kỵ sĩ của đường làng'],
   one(l) {
     const m = shuffle(MOI_MAU).slice(0, 4);
@@ -196,7 +196,7 @@ const NGUA: Topic = {
 
 const phutChu = (p: number) => (p < 60 ? `${p} phút` : p % 60 ? `${Math.floor(p / 60)} giờ ${p % 60} phút` : `${p / 60} giờ`);
 const CU: Topic = {
-  id: 'cu-dem', lead: 'Tui canh giờ cho cú mèo đúng', rules: rules(18, 16, 16),
+  id: 'cu-dem', lead: 'Tớ canh giờ cho cú mèo đúng', rules: rules(18, 16, 16),
   titles: ['Cú mèo ngủ gật', 'Cú thức được nửa đêm', 'Canh giờ không sót', 'Thức trắng vẫn tính đúng', 'Bạn canh đêm của cú'],
   one(l) {
     if (l === 0) {
@@ -222,7 +222,7 @@ const CU: Topic = {
 export const TEN_THU = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
 const thu = (i: number) => TEN_THU[((i % 7) + 7) % 7], SO_NGAY = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], CON_GIAP = ['Tý, con chuột', 'Sửu, con trâu', 'Dần, con hổ', 'Mão, con mèo', 'Thìn, con rồng', 'Tỵ, con rắn', 'Ngọ, con ngựa', 'Mùi, con dê', 'Thân, con khỉ', 'Dậu, con gà', 'Tuất, con chó', 'Hợi, con lợn'];
 const LICH: Topic = {
-  id: 'boc-lich', lead: 'Tui đếm đúng ngày tới Tết', rules: rules(17, 17, 17),
+  id: 'boc-lich', lead: 'Tớ đếm đúng ngày tới Tết', rules: rules(17, 17, 17),
   titles: ['Bóc nhầm mấy tờ', 'Nhớ thứ nhớ ngày', 'Tính lịch rành rẽ', 'Cuốn lịch biết đi', 'Người giữ lịch của làng'],
   one(l) {
     const t = int(0, 6), thang = int(1, 12), ngay = int(1, 27), khac = (r: number) => shuffle([1, 2, 3, 4, 5, 6]).map((d) => thu(r + d));
@@ -252,7 +252,7 @@ const LICH: Topic = {
 export const TEN_DEN: Record<Den, string> = { sao: 'Đèn ông sao', ca: 'Đèn cá chép', keoquan: 'Đèn kéo quân', trang: 'Đèn mặt trăng' };
 const MOI_DEN = Object.keys(TEN_DEN) as Den[];
 const DEN: Topic = {
-  id: 'ruoc-den', lead: 'Tui xếp đèn rước Trung thu đúng', rules: rules(15, 16, 16),
+  id: 'ruoc-den', lead: 'Tớ xếp đèn rước Trung thu đúng', rules: rules(15, 16, 16),
   titles: ['Đèn còn chưa thắp', 'Đoàn rước vào hàng', 'Nhìn ra quy luật', 'Đoán trước được đèn', 'Trưởng đoàn rước đèn'],
   one(l) {
     const [a, b, d, e] = shuffle(MOI_DEN), hoi = (cau: string, r: Den, why: string, day: (Den | null)[]) => mix(cau, TEN_DEN[r], MOI_DEN.filter((x) => x !== r).map((x) => TEN_DEN[x]), why, { day });
@@ -273,7 +273,7 @@ const DEN: Topic = {
 const tenBi = (m: Mau) => `Màu ${m}`, KHA_NANG = ['Chắc chắn được', 'Có thể được', 'Không thể được'] as const;
 const phanSo = (t: number, m: number) => { let a = t, b = m; while (b) [a, b] = [b, a % b]; return `${t / a}/${m / a}`; };
 const BOC: Topic = {
-  id: 'boc-bi', lead: 'Tui đoán trúng màu bi trong túi', rules: rules(15, 16, 16),
+  id: 'boc-bi', lead: 'Tớ đoán trúng màu bi trong túi', rules: rules(15, 16, 16),
   titles: ['Bốc hú họa', 'Đoán được vài viên', 'Biết đường mà đoán', 'Tính trước khi bốc', 'Nhà tiên tri bi ve'],
   one(l) {
     const m = shuffle(MOI_MAU);

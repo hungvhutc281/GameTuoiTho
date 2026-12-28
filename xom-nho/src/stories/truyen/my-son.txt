@@ -17,7 +17,7 @@ vai co = Cô hướng dẫn | nu dai ao:#5aa5a0 vien:#fff2d0 toc:xoa
 Dọc dải đất miền Trung ngày xưa có vương quốc Chăm-pa. Người Chăm giỏi đi biển, giỏi trồng lúa, dệt vải và đặc biệt giỏi xây tháp gạch.
 kra> Ông ơi, hôm nay mình đi vào núi thật ạ?
 ong> Ừ, vào thung lũng thiêng, nơi các vị vua dựng đền tháp.
-? Người Chăm nổi tiếng giỏi việc gì? | Xây tháp gạch | Làm bánh chưng | Nặn tuyết | Đúc xe lửa | Tháp Chăm bằng gạch vẫn đứng vững hàng trăm năm.
+? Người Chăm nổi tiếng giỏi việc gì? | Xây tháp gạch | Làm bánh chưng | Nặn tuyết | Đúc tàu hỏa | Tháp Chăm bằng gạch vẫn đứng vững hàng trăm năm.
 
 == nui
 @ ong -0.5 0 vui; kra 0.5 0.3 ngac chi
@@ -61,7 +61,7 @@ vua> Cầu cho đồng xanh tốt, thuyền về đầy cá!
 @ mua -0.6 0 vui; kra 0.4 0.3 vui; ong 1.3 0 vui
 + gieng 2 -0.8; lau -2 -0.8
 Người Chăm còn trồng giống lúa ngắn ngày chịu hạn, đào những giếng nước trong vắt sát bờ biển, dệt thổ cẩm nhiều màu. Nhiều thứ hay ấy về sau cả nước cùng học.
-mua> Tấm vải này em dệt suốt một mùa trăng đó!
+mua> Tấm vải này em dệt suốt một mùa trăng đấy!
 ? Người Chăm có giống lúa thế nào? | Ngắn ngày, chịu hạn | Mọc trên cây dừa | Màu xanh biển | Nấu không chín | Lúa Chăm chín nhanh, chịu được khô hạn.
 
 == rung am

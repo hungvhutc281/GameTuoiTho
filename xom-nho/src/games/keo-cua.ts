@@ -67,7 +67,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'keo-cua', stats: ['tấm ván', 'giây'], lead: 'Kéo cưa lừa xẻ, tui xẻ được', unit: 'tấm ván', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 0,
+  id: 'keo-cua', stats: ['tấm ván', 'giây'], lead: 'Kéo cưa lừa xẻ, tớ xẻ được', unit: 'tấm ván', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 0,
   luatChung: () => 'Hai bạn cùng một phe. Mỗi bạn kéo nút ở nửa màn hình của mình, kéo cho đều nhau trong một phút xem xẻ được mấy tấm.',
   luatMot: 'Bạn kia kéo theo nhịp bài hát. Kéo cùng nhịp thì gỗ đứt, lệch nhịp thì cưa kẹt.',
   goals: [4, 6, 6, 6], thu: 1, goalText: (g, l) => `Xẻ ${g} tấm trong một phút${['', ', bạn kia hay đổi nhịp', ', nhịp nhanh và hay đổi', ', nhịp rất nhanh, đổi liên tục'][l]}`,

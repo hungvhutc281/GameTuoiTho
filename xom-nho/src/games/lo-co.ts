@@ -157,7 +157,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'lo-co', stats: ['ô', 'bước liền'], lives: 3, lead: 'Tui nhảy lò cò qua', unit: 'ô',
+  id: 'lo-co', stats: ['ô', 'bước liền'], lives: 3, lead: 'Tớ nhảy lò cò qua', unit: 'ô',
   luotGiay: 90,
   goals: [3, 4, 5, 9], goalText: (n, l) => l === 3 ? 'Nhảy trọn chín ô, đứng một chân rất mau mỏi' : `Nhảy xong ${n} ô ngói${['', '', ', không được giẫm vạch'][l]}`,
   titles: ['Chân còn run', 'Đứng một chân ngon ơ', 'Bước nào trúng bước đó', 'Nhẹ như chuồn chuồn', 'Nhảy tới cung trăng'],

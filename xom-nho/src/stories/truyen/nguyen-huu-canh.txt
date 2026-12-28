@@ -6,15 +6,15 @@ nhac: dlDndodkbV
 tieng: 0 nuoc; 1 ech; 2 songbien; 3 trong; 5 trau; 6 reo; 7 cheo; 9 cuoi
 vai canh = Nguyễn Hữu Cảnh | dai ao:#3a5a8a vien:#e8c98a mu:quan rau
 vai lua = Bé Lúa | be nu ao:#e8a530 quan:#3a332f toc:bim
-vai tia = Tía bé Lúa | ao:#3a3532 quan:#2b2522 khan:#b8b0a0 mu:non
-vai ma = Má bé Lúa | nu ao:#5a3a4a quan:#2b2522 toc:bui
+vai tia = Bố bé Lúa | ao:#3a3532 quan:#2b2522 khan:#b8b0a0 mu:non
+vai ma = Mẹ bé Lúa | nu ao:#5a3a4a quan:#2b2522 toc:bui
 vai linh = Chú lính | tre ao:#5a6a4a quan:#3a3a2f mu:non
 
 == thuyen am
 @ tia -0.75 0 quyet cheo y:0.32; lua 0 0.05 lo y:0.32; ma 0.7 0 lo om y:0.32
 + thuyen-cau 0 -0.1 90 1.7 y:-0.05; dan-chim 0 -1.8
-Ngày ấy miền Trung liên miên khói lửa, đất cằn, mùa thất. Gia đình bé Lúa cùng nhiều nhà khác dắt díu nhau lên ghe, xuôi về phương Nam tìm đất sống.
-lua> Tía ơi, trong đó có gì hả tía?
+Ngày ấy miền Trung liên miên khói lửa, đất cằn, mùa thất. Gia đình bé Lúa cùng nhiều nhà khác dắt díu nhau lên thuyền, xuôi về phương Nam tìm đất sống.
+lua> Bố ơi, trong ấy có gì hả bố?
 tia> Có đất, có nước, có trời. Còn lại thì mình làm!
 ? Gia đình bé Lúa đi về đâu? | Phương Nam | Phương Bắc | Lên núi tuyết | Sang châu Âu | Nhiều người dân miền Trung đã vào Nam khai hoang.
 
@@ -22,8 +22,8 @@ tia> Có đất, có nước, có trời. Còn lại thì mình làm!
 @ tia -0.4 0 lo chi; lua 0.5 0.3 lo; ma 1.2 0 lo
 + ho 2.2 -1.6 -60 0.8; ho-nuoc -1.9 -0.6
 Đất phương Nam rừng rậm, đầm lầy mênh mông. Người xưa than: tới đây xứ sở lạ lùng, con chim kêu cũng sợ, con cá vùng cũng kinh.
-ma> Dưới sông sấu lội, trên bờ cọp um, coi chừng nghe con!
-? Vùng đất mới khi ấy có gì đáng sợ? | Rừng rậm, cọp và cá sấu | Tuyết lở | Núi lửa | Bão cát | Những người đi mở đất thật gan dạ.
+ma> Dưới sông cá sấu bơi, trên bờ hổ gầm, cẩn thận con nhé!
+? Vùng đất mới khi ấy có gì đáng sợ? | Rừng rậm, hổ và cá sấu | Tuyết lở | Núi lửa | Bão cát | Những người đi mở đất thật gan dạ.
 
 == dong
 @ tia -0.5 0 vui; lua 0.4 0.3 vui; ma 1.2 0 vui
@@ -52,15 +52,15 @@ canh> Nhà anh tên gì, mấy người, để ta ghi vào sổ của nước m�
 + kho-lua -1.9 -0.9; trau 2.2 -0.9 -30 0.9
 * dan-cong 5 0 -1.8 4
 Ông kêu gọi thêm dân miền ngoài vào khẩn hoang, ai khai được đất thì được giữ làm của mình. Chẳng mấy năm, nơi đây có tới bốn vạn hộ dân.
-lua> Lúa cao hơn đầu con rồi nè má!
+lua> Lúa cao hơn đầu con rồi mẹ ơi!
 ? Ai khai hoang được đất thì sao? | Được giữ làm ruộng của mình | Phải nộp hết cho vua | Phải đi nơi khác | Bị phạt | Vì thế người dân rất hăng hái khai hoang.
 
 == cho
 @ ma -0.5 0 vui; canh 0.6 0 vui; lua -1.3 0.3 cuoi
 + gio-ca 1.9 0.1; bao-gao -2 -0.3 20 0.9
 * dan 6 0 -1.7 4.4
-Chợ búa mọc lên, ghe xuồng tấp nập. Cù lao Phố ở Biên Hòa, rồi Bến Nghé, Sài Gòn dần thành nơi buôn bán sầm uất nhất phương Nam.
-ma> Mời ngài ăn thử trái cây đất mới, ngọt lắm đó!
+Chợ búa mọc lên, thuyền bè tấp nập. Cù lao Phố ở Biên Hòa, rồi Bến Nghé, Sài Gòn dần thành nơi buôn bán sầm uất nhất phương Nam.
+ma> Mời ngài ăn thử hoa quả đất mới, ngọt lắm đấy!
 ? Nơi nào thành chỗ buôn bán sầm uất? | Cù lao Phố, Bến Nghé | Đỉnh Phan Xi Păng | Hồ Tây | Đảo hoang | Bến Nghé nay nằm ở trung tâm Thành phố Hồ Chí Minh.
 
 == song am
@@ -82,5 +82,5 @@ linh> Từ đây ra tới mũi đất cuối cùng, đâu cũng là nhà mình!
 + co-sao 1.9 -0.7
 * dan-pho 5 0 -1.8 4
 Sài Gòn - Gia Định nay là Thành phố Hồ Chí Minh, thành phố đông dân nhất nước. Năm 1998, cả thành phố mừng ba trăm năm tuổi, nhớ ơn người đi mở cõi.
-lua> Hồi xưa chỗ này toàn cọp, giờ toàn xe máy!
+lua> Ngày xưa chỗ này toàn hổ, giờ toàn xe máy!
 ? Năm 1998, Sài Gòn kỷ niệm bao nhiêu năm tuổi? | 300 năm | 50 năm | 1000 năm | 20 năm | Tính từ năm 1698, khi lập phủ Gia Định.

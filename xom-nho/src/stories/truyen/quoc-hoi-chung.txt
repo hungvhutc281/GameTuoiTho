@@ -79,7 +79,7 @@ can> Tên nước mình đây rồi, đẹp quá!
 + co-sao -1.9 -0.8; hoa-sen 1.7 0.4
 * dan-co 6 0 -1.8 4.4
 Cũng hôm ấy, Sài Gòn chính thức mang tên mới: Thành phố Hồ Chí Minh. Ước mong được vào thăm miền Nam của Bác đã thành tên của cả thành phố.
-hoa> Ông ơi, vậy là Bác vào tới nhà mình rồi!
+hoa> Ông ơi, thế là Bác vào đến nhà mình rồi!
 ? Sài Gòn được mang tên mới là gì? | Thành phố Hồ Chí Minh | Thăng Long | Phú Xuân | Hội An | Ngày nay người ta vẫn gọi thân thương cả hai tên.
 
 == ho hoa

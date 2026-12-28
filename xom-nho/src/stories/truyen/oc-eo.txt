@@ -21,7 +21,7 @@ sa> Ông ơi, chèo nhanh lên, hôm nay có thuyền lớn vào cảng đấy!
 @ mun -0.6 0 vui chi; sa 0.4 0.3 ngac; lai 1.4 0 vui vay
 + thuyen-buom -1.6 -1.6 20 1.1; thuyen-rong 1.9 -2 -20 0.8; hom-vang -1.8 -0.4 20 0.8; gom 2.3 0.1 0 0.8
 Cảng Óc Eo đông như hội. Thuyền từ Ấn Độ, từ Trung Hoa, từ những xứ rất xa ghé vào bán vải, bán gốm rồi mua gạo, mua gỗ thơm chở về.
-lai> Chào cháu bé! Chú đi biển ba tháng mới tới được đây đó.
+lai> Chào cháu bé! Chú đi biển ba tháng mới tới được đây đấy.
 ? Thuyền các nước ghé Óc Eo để làm gì? | Buôn bán | Đánh cá | Đua thuyền | Tránh bão | Óc Eo là một cảng buôn bán rất sầm uất thời cổ.
 
 == xuong

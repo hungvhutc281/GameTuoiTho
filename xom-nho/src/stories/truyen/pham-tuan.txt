@@ -58,7 +58,7 @@ Trong hành lí có một thứ rất Việt Nam: bèo hoa dâu! Ông nuôi th�
 @ thin 0 0 vui chi; mai -0.95 0.3 ngac chi; vinh 1 0 cuoi
 + den-dau 0.5 0.8
 Dưới quê, tối nào cả xóm cũng trải chiếu ra sân, ngẩng cổ tìm một chấm sáng trôi qua. Mỗi ngày con tàu bay hơn mười tám vòng quanh Trái Đất.
-thin> Tuân ơi, nhớ mặc ấm nghe con!
+thin> Tuân ơi, nhớ mặc ấm con nhé!
 ? Mỗi tối, cả xóm ngẩng lên trời tìm gì? | Chấm sáng của con tàu vũ trụ | Con diều | Đàn vịt | Cầu vồng | Trên ấy, một ngày có tới mười mấy lần Mặt Trời mọc.
 
 == dong vang

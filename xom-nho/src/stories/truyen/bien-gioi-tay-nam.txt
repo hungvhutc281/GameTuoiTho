@@ -15,7 +15,7 @@ vai sok = Bác Sóc | gia ao:#6a4a3a quan:#4a3a5a khan:#c03a3a mu:khan
 + tre -1.9 -1.2; trau 1.9 -1.2 -40
 * dan 3 0 -1.8 3.2
 Vùng biên giới An Giang, Tây Ninh có những cánh đồng thốt nốt. Bao đời nay, dân Việt và dân Cam-pu-chia vẫn qua lại đổi gạo, đổi cá.
-nam> Bên kia ruộng là nhà bác Sóc, bạn của má đó con!
+nam> Bên kia ruộng là nhà bác Sóc, bạn của mẹ đấy con!
 ? Dân hai bên biên giới Tây Nam vốn sống với nhau thế nào? | Qua lại thân thiết | Không quen nhau | Ghét nhau | Đua thuyền | Việt Nam và Cam-pu-chia là hai nước láng giềng.
 
 == lang am
@@ -23,7 +23,7 @@ nam> Bên kia ruộng là nhà bác Sóc, bạn của má đó con!
 + khoi -1.9 -1.4; khoi 1.9 -1.6
 * dan 3 0 -1.8 3
 Từ năm 1975, một nhóm cầm quyền tàn bạo ở Cam-pu-chia, gọi là Khơ-me Đỏ, cho quân tràn sang đốt làng, làm hại dân lành ở biên giới nước ta.
-nam> Sao họ nỡ làm vậy với người hiền?
+nam> Sao họ nỡ làm thế với người hiền?
 ? Ai đã gây ra chuyện đau thương ở biên giới? | Khơ-me Đỏ | Người buôn cá | Bác Sóc | Đàn voi | Xã Ba Chúc ở An Giang là nơi chịu mất mát lớn nhất.
 
 == rung am

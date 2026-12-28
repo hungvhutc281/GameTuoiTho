@@ -14,7 +14,7 @@ vai be = Bé Tre | be ao:#e8a530 dat
 @ tay 0.7 0 gian chi; be -0.8 0.3 lo
 * linh-tay 5 1 -0.9 3
 Cuối thế kỷ 19, thực dân Pháp đem tàu chiến, súng lớn đến chiếm dần nước ta. Triều đình Huế yếu thế, ký hết giấy này tới giấy khác.
-be> Mấy ông Tây kia đến đây làm gì vậy?
+be> Mấy ông Tây kia đến đây làm gì thế?
 ? Nước nào xâm chiếm nước ta cuối thế kỷ 19? | Pháp | Tống | Nguyên | Ngô | Thực dân Pháp đánh chiếm nước ta từ năm 1858.
 
 == cung

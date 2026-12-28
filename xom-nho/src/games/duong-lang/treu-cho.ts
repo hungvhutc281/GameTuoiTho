@@ -20,14 +20,14 @@ const kb: KichBan = {
   man1: (C) => sanCho(C, C.s.practice ? 130 : DE[C.muc].dai),
   chay: (C) => ({
     hieu: 'ỐI! CHÓ ĐUỔI KÌA!', ten: CON(C.muc), nho: 'xoan', moi: 'xuong', duoi: [], veDuoi: (c, x, y, r) => matCho(c, x, y, r, C.muc === 1 || C.muc === 3 ? '#4a3a34' : '#d9964a'), tenNho: 'quả xoan', lai: { k: 'sung', chu: 'Bắn', trung: ['Trúng mũi nó!', 'Bốp! Trúng tai!', 'Nó khựng lại rồi!'] }, tenMoi: 'khúc xương', choang: 'Chó mải gặm xương!',
-    la: ['GÂU! GÂU!', 'Grừ… gâu!', 'Gâu gâu gâu!'], ban: ['Chạy mau! Chó đuổi kìa!', 'Đợi tao với!', 'Tại mày đó, chọc nó chi!', 'Đừng quay lại nhìn!', 'Gần tới nhà rồi!', 'Dép tao đâu rồi?', 'Ha ha, chạy đi!', 'Mẹ ơi cứu con!'],
+    la: ['GÂU! GÂU!', 'Grừ… gâu!', 'Gâu gâu gâu!'], ban: ['Chạy mau! Chó đuổi kìa!', 'Đợi tao với!', 'Tại mày đấy, trêu nó làm gì!', 'Đừng quay lại nhìn!', 'Sắp về đến nhà rồi!', 'Dép tao đâu rồi?', 'Ha ha, chạy đi!', 'Mẹ ơi cứu con!'],
     bat: { chu: pick(['Chó tóm được rồi!', 'Bị liếm ướt cả mặt!', 'Hết đường chạy!']), loi: pick(['Nó liếm cho một mặt toàn nước miếng rồi ngồi vẫy đuôi', 'Nó ngoạm ống quần kéo lại đòi chơi tiếp', 'Nó nằm đè lên dép, chờ bạn xin lỗi']) },
-    ve: { chu: 'Về tới nhà rồi!', loi: pick(['Chó ngồi ngoài cổng vẫy đuôi, hóa ra nó chỉ giữ nhà thôi. Mai mang cục xương sang xin lỗi nó nha', 'Cả bọn ôm bụng cười, thở không ra hơi', 'Đứa nào cũng rớt mất một chiếc dép, mà vui ghê']) },
+    ve: { chu: 'Về tới nhà rồi!', loi: pick(['Chó ngồi ngoài cổng vẫy đuôi, hóa ra nó chỉ giữ nhà thôi. Mai mang cục xương sang xin lỗi nó nhé', 'Cả bọn ôm bụng cười, thở không ra hơi', 'Đứa nào cũng rơi mất một chiếc dép, mà vui ghê']) },
   }),
 };
 export const info = thongTin({
-  id: 'treu-cho', lead: 'Trêu chó quanh làng, tui được', titles: ['Chó tóm được ống quần', 'Chạy nhanh hơn chó con', 'Vua chạy đầu ngõ', 'Thoát cả đàn chó', 'Huyền thoại xuyên làng'],
-  goalText: (_, l) => ['Chó xích đầu ngõ, chạy 250 mét', 'Ông Sáu hay thả chó, 340 mét', 'Thêm chó chạy rông, 430 mét', 'Chạy xuyên làng, 560 mét'][l], luatMot: 'Ném dép, ném đất, bắn súng phốc tới khi chó giật đứt xích, rồi chạy về tới sân nhà trước khi bị tóm là thắng. Đứng càng gần mà trúng thì càng nhiều điểm.',
+  id: 'treu-cho', lead: 'Trêu chó quanh làng, tớ được', titles: ['Chó tóm được ống quần', 'Chạy nhanh hơn chó con', 'Vua chạy đầu ngõ', 'Thoát cả đàn chó', 'Huyền thoại xuyên làng'],
+  goalText: (_, l) => ['Chó xích đầu ngõ, chạy 250 mét', 'Ông Sửu hay thả chó, 340 mét', 'Thêm chó chạy rông, 430 mét', 'Chạy xuyên làng, 560 mét'][l], luatMot: 'Ném dép, ném đất, bắn súng phốc tới khi chó giật đứt xích, rồi chạy về tới sân nhà trước khi bị tóm là thắng. Đứng càng gần mà trúng thì càng nhiều điểm.',
 });
 export const mount = (root: HTMLElement) => moTro(root, info, kb, 'Trêu chó quanh làng');
 export { kb };

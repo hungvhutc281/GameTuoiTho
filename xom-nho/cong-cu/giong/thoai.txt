@@ -3,80 +3,80 @@
 # Sửa chữ trong trò thì sửa ở đây rồi chạy lại thoai.py; câu nào không có ở đây thì chỉ hiện chữ, không có tiếng.
 
 == treu-cho
-be lo: Con Vàng nhà ông Sáu bị xích kìa!
-be cuoi: Vô chọc nó chút coi! => Vô... chọc nó chút coi! Hi hi!
+be lo: Con Vàng nhà ông Sửu bị xích kìa!
+be cuoi: Vào trêu nó tí đi! => Vào... trêu nó tí đi! Hi hi!
 be khe: Đứng ngoài vòng xích là nó không với tới.
-be lo: Coi chừng ông Sáu nghe thấy đó!
-be lo: Con Mực này dữ nhất xóm nè!
-be ngac: Nó giật xích ầm ầm luôn!
-be goi: Tuột xích là leo lên ụ rơm liền nha!
+be lo: Cẩn thận kẻo ông Sửu nghe thấy đấy!
+be lo: Con Mực này dữ nhất xóm đấy!
+be ngac: Nó giật xích ầm ầm kìa!
+be goi: Tuột xích là trèo ngay lên đống rơm nhé!
 be ngac: Con Vàng bị xích, mà con Đốm thả rông kìa!
 be vui: Ném cho con Đốm khựng lại rồi chạy.
-be vui: Có cục xương thì để dành nghen!
-be do: Một con xích, hai con thả. Dám vô không? => Một con xích... hai con thả. Dám vô không?
+be vui: Có cục xương thì để dành nhé!
+be do: Một con xích, hai con thả. Dám vào không? => Một con xích... hai con thả. Dám vào không?
 be lo: Dây xích con Mực mòn lắm rồi… => Dây xích con Mực... mòn lắm rồi...
-be goi: Nó đứt là chạy thẳng về nhà nha!
-be khe: Vô khẽ thôi nha…
-be vui: Bữa nay ném trúng cho coi!
+be goi: Xích đứt là chạy thẳng về nhà nhé!
+be khe: Vào khẽ thôi nhé…
+be vui: Hôm nay ném trúng cho mà xem!
 be khe: Suỵt, con Vàng kìa! => Suỵt... con Vàng kìa!
 be khe: Suỵt, con Mực kìa! => Suỵt... con Mực kìa!
-be cuoi: Lêu lêu! Bắt được tui không? => Lêu lêu! Lêu lêu! Bắt được tui không?
+be cuoi: Lêu lêu! Bắt được tớ không? => Lêu lêu! Lêu lêu! Bắt được tớ không?
 be cuoi: Meo… méo o o! => Meo... meo... méo ô ô!
-be goi: Leo lên ụ rơm mau!
+be goi: Trèo lên đống rơm mau!
 be goi: Á! Nó ngoạm ống quần! => Á! Á! Nó ngoạm ống quần!
 be goi: Chạy mau! Chó đuổi kìa! => Chạy! Chạy mau! Chó đuổi kìa!
 be goi: Chạy vòng qua cái giếng!
 be goi: Ném dép cho nó sợ!
-be vui: Quẹo gấp là nó trượt!
+be vui: Rẽ gấp là nó trượt!
 be khe: Nấp đi, ông ra kìa! => Nấp đi... ông ra kìa!
 be vui: Trúng rồi, ném nữa đi!
-be vui: Lại gần nữa coi!
-be lo: Coi chừng cái vòng xích!
+be vui: Lại gần nữa đi!
+be lo: Cẩn thận cái vòng xích!
 be vui: Ngắm kỹ rồi hãy buông tay!
-be cuoi: Nhắm vô cái mông á! => Nhắm vô cái mông á! Hi hi!
+be cuoi: Nhắm vào mông nó ấy! => Nhắm vào mông nó ấy! Hi hi!
 be cuoi: Ha ha, nó tức lắm rồi!
 be goi: Đợi tao với!
-be gian: Tại mày đó, chọc nó chi! => Tại mày đó! Chọc nó chi!
+be gian: Tại mày đấy, trêu nó làm gì! => Tại mày đấy! Trêu nó làm gì!
 be goi: Đừng quay lại nhìn!
-be vui: Gần tới nhà rồi!
-be lo: Dép tao đâu rồi? => Ủa... dép tao đâu rồi?
+be vui: Sắp về đến nhà rồi!
+be lo: Dép tao đâu rồi? => Ơ... dép tao đâu rồi?
 be cuoi: Ha ha, chạy đi!
 be khoc: Mẹ ơi cứu con! => Mẹ ơi! Cứu con! Mẹ ơi!
-be cuoi: Ha ha, coi chừng chứ!
+be cuoi: Ha ha, cẩn thận chứ!
 be goi: Dậy, dậy mau! => Dậy! Dậy mau!
 be goi: Nhanh lên mày ơi!
-be vui: Cảm ơn nha!
-be vui: May có mày! => Hú hồn... may có mày!
-be ngac: Ối, dép của tui! => Ối! Dép của tui!
+be vui: Cảm ơn nhé!
+be vui: May có mày! => Hú vía... may có mày!
+be ngac: Ối, dép của tớ! => Ối! Dép của tớ!
 be goi: Á, vấp rồi! Kéo tao với!
 be goi: Cứu tao với!
-ong gian: Ui da! Cái thằng này! => Ui da! Cái thằng này!
-ong gian: Đứa nào phá chó tao! => Đứa nào? Đứa nào phá chó tao!
-ong gian: À, tụi bây đây rồi! => À... tụi bây đây rồi!
+ong gian: Ối giời! Cái thằng này!
+ong gian: Đứa nào trêu chó của ông! => Đứa nào? Đứa nào trêu chó của ông!
+ong gian: À, chúng mày đây rồi! => À... chúng mày đây rồi!
 ong goi: Vàng! Đuổi nó cho ông!
 ong goi: Mực! Đuổi nó cho ông!
-ong do: Chó sủa gì đó? => Hửm... chó sủa gì đó?
-ong do: Đứa nào ngoài sân?
-ong do: Ai đó? => Ai? Ai đó?
+ong do: Chó sủa gì đấy? => Hửm... chó sủa gì đấy?
+ong do: Đứa nào ngoài sân đấy?
+ong do: Ai đấy? => Ai? Ai đấy?
 ong ke: Chắc con mèo hoang… => Ừm... chắc con mèo hoang...
-ong do: Không có ai ta? => Ủa... không có ai ta?
-ong gian: Con chó này sủa bậy!
-ong goi: Vàng! Vô đây!
-ong goi: Mực! Vô đây!
+ong do: Quái, chẳng có ai? => Quái... chẳng có ai?
+ong gian: Con chó này sủa linh tinh!
+ong goi: Vàng! Vào đây!
+ong goi: Mực! Vào đây!
 
 == trom-oi
-be ngac: Ổi nhà ông Năm chín vàng kìa! => Trời ơi... ổi nhà ông Năm chín vàng kìa!
-be khe: Tao leo, tụi bây hứng giỏ nha!
-be khe: Ông mà ra thì núp vô lá, nghe chưa!
-be ngac: Bữa nay ổi còn sai hơn bữa trước!
-be vui: Trái xanh để dành, ném cho ông ngó chỗ khác.
-be lo: Ổi nhiều quá trời, mà ông mới nuôi chó! => Ổi nhiều quá trời... mà ông mới nuôi chó!
-be lo: Nó còn xích đó. Đừng để ông thả nó ra!
-be lo: Ông Năm dọa ai trộm nữa là mách mẹ đó!
-be vui: Hái đủ mười trái rồi dông thẳng nha!
-be khe: Nhanh tay lên nha!
+be ngac: Ổi nhà ông Nhâm chín vàng kìa! => Trời ơi... ổi nhà ông Nhâm chín vàng kìa!
+be khe: Tao trèo, chúng mày hứng giỏ nhé!
+be khe: Ông mà ra thì nấp vào lá, nghe chưa!
+be ngac: Hôm nay ổi còn sai hơn hôm trước!
+be vui: Quả xanh để dành, ném cho ông nhìn chỗ khác.
+be lo: Ổi nhiều ơi là nhiều, mà ông mới nuôi chó! => Ổi nhiều ơi là nhiều... mà ông mới nuôi chó!
+be lo: Nó còn xích đấy. Đừng để ông thả nó ra!
+be lo: Ông Nhâm dọa ai trộm nữa là mách mẹ đấy!
+be vui: Hái đủ mười quả rồi chuồn thẳng nhé!
+be khe: Nhanh tay lên nhé!
 be khe: Suỵt… ông ngáy kìa! => Suỵt... ông ngáy kìa... hi hi!
-be khe: Lựa trái vàng thôi đó!
+be khe: Chọn quả vàng thôi đấy!
 be ngac: Rắc! Gãy cành rồi! => Rắc! Chết rồi... gãy cành rồi!
 be vui: Đủ rồi, chuồn thôi!
 be goi: Á! Con sâu! => Á! Á! Con sâu!
@@ -84,135 +84,135 @@ be khoc: Eo ơi, sâu bò lên tay! => Eo ơi... sâu... sâu bò lên tay!
 be khe: Suỵt! Đừng thở! => Suỵt... đừng thở!
 be khe: Ông ngay dưới gốc kìa! => Ông... ông ngay dưới gốc kìa!
 be khe: Ném cái chum đi mày!
-be khe: Nằm im, ông ngó kìa! => Nằm im... ông ngó kìa!
+be khe: Nằm im, ông nhìn kìa! => Nằm im... ông nhìn kìa!
 be lo: Đi thôi, tham quá!
 be vui: Đủ ăn cả tuần rồi!
 be khe: Bên trái kìa!
-be ngac: Trái đó vàng ươm!
+be ngac: Quả kia vàng ươm!
 be lo: Khẽ thôi, rung cây kìa! => Khẽ thôi... rung cây kìa!
 be vui: Tao hứng được hết!
-be vui: Chừa cho ông mấy trái! => Ê... chừa cho ông mấy trái!
-be goi: Ôm chặt giỏ vô!
-be goi: Rớt ổi kìa mày ơi!
+be vui: Để lại cho ông mấy quả! => Ê... để lại cho ông mấy quả!
+be goi: Ôm chặt giỏ vào!
+be goi: Rơi ổi kìa mày ơi!
 be goi: Đợi tao với!
 be goi: Chui qua hàng rào mau!
-be ngac: Ông chạy nhanh dữ thần! => Trời đất ơi! Ông chạy nhanh dữ thần!
+be ngac: Ông chạy nhanh thế! => Ối giời ơi! Ông chạy nhanh thế!
 be cuoi: Đừng có cười, chạy đi! => Ha ha! Đừng có cười, chạy đi!
 be goi: Dậy, dậy mau! => Dậy! Dậy mau!
-be cuoi: Ha ha, coi chừng chứ!
+be cuoi: Ha ha, cẩn thận chứ!
 be goi: Nhanh lên mày ơi!
-be vui: Cảm ơn nha!
-be vui: May có mày! => Hú hồn... may có mày!
-be ngac: Ối, dép của tui! => Ối! Dép của tui!
+be vui: Cảm ơn nhé!
+be vui: May có mày! => Hú vía... may có mày!
+be ngac: Ối, dép của tớ! => Ối! Dép của tớ!
 be goi: Á, vấp rồi! Kéo tao với!
 be goi: Cứu tao với!
-ong gian: Đứa nào trên cây đó?! => Đứa nào? Đứa nào trên cây đó?
-ong ngac: Cây rung ầm ầm vậy kìa! => Hả? Cây rung ầm ầm vậy kìa!
-ong gian: Ui da! Ổi rụng trúng đầu!
-ong ngac: Trái nào rớt cái bốp vậy? => Ủa? Trái nào rớt cái bốp vậy?
+ong gian: Đứa nào trên cây đấy?! => Đứa nào? Đứa nào trên cây đấy?
+ong ngac: Cây rung ầm ầm thế kia! => Hả? Cây rung ầm ầm thế kia!
+ong gian: Ối giời! Ổi rụng trúng đầu!
+ong ngac: Quả nào rơi cái bốp thế? => Ơ? Quả nào rơi cái bốp thế?
 ong do: Trời lặng gió mà cây rung… => Trời lặng gió... mà cây rung...
-ong do: Mèo hay đứa nào trên đó? => Mèo... hay đứa nào trên đó?
-ong ke: Để coi mấy trái chín đâu rồi… => Để coi... mấy trái chín đâu rồi...
-ong goi: Vàng! Ra canh cây cho tao!
-ong ngu: Ra coi cây ổi cái đã… => Hờ... ra coi cây ổi cái đã...
-ong gian: Mèo nhà ai đụng cái chum?
-ong ngac: Bể chum tui rồi hả trời! => Trời ơi! Bể chum tui rồi hả trời!
-ong ngac: Cáo bắt gà hả?
-ong do: Con gà la gì vậy cà? => Ủa... con gà la gì vậy cà?
+ong do: Mèo hay đứa nào trên đấy? => Mèo... hay đứa nào trên đấy?
+ong ke: Để xem mấy quả chín đâu rồi… => Để xem... mấy quả chín đâu rồi...
+ong goi: Vàng! Ra canh cây cho ông!
+ong ngu: Ra xem cây ổi cái đã… => Hờ... ra xem cây ổi cái đã...
+ong gian: Mèo nhà ai động vào chum thế?
+ong ngac: Vỡ chum của tôi rồi! => Ối giời ơi! Vỡ chum của tôi rồi!
+ong ngac: Cáo bắt gà à?
+ong do: Con gà kêu gì thế nhỉ? => Ơ... con gà kêu gì thế nhỉ?
 ong gian: Đứng lại! Trả ổi đây! => Đứng lại! Đứng lại! Trả ổi đây!
-ong gian: Tao mách mẹ tụi bây!
-ong khoc: Cây ổi của tao! => Trời ơi... cây ổi của tao!
-ong gian: Chạy đi đâu mậy? => Chạy đi đâu? Chạy đi đâu mậy?
+ong gian: Ông mách mẹ chúng mày!
+ong khoc: Cây ổi của tôi! => Ối giời ơi... cây ổi của tôi!
+ong gian: Chạy đi đâu hả? => Chạy đi đâu? Chạy đi đâu hả?
 
 == be-ngo
 be vui: Ngô non kìa, nướng lên thơm phải biết!
-be khe: Chú Ba đi thăm ruộng, bò thấp xuống nha!
-be khe: Ném cục đất ra xa, chú chạy lại coi liền!
-be lo: Coi chừng bầy quạ, nó bay lên là chú ngó!
-be khe: Chờ gió lên hãy bẻ, khỏi ai nghe. => Chờ gió lên... hãy bẻ... khỏi ai nghe.
-be lo: Chú Ba tinh mắt lắm nha!
-be cuoi: Bị nhìn thì đứng im như cây ngô á. => Bị nhìn thì... đứng im như cây ngô á. Hi hi!
-be vui: Tám bắp! Bẻ xong là phải bay luôn.
+be khe: Chú Bính đi thăm ruộng, bò thấp xuống nhé!
+be khe: Ném cục đất ra xa, chú chạy lại xem ngay!
+be lo: Cẩn thận đàn quạ, nó bay lên là chú nhìn đấy!
+be khe: Chờ gió lên hãy bẻ, không ai nghe thấy đâu. => Chờ gió lên... hãy bẻ... không ai nghe thấy đâu.
+be lo: Chú Bính tinh mắt lắm đấy!
+be cuoi: Bị nhìn thì đứng im như cây ngô ấy. => Bị nhìn thì... đứng im như cây ngô ấy. Hi hi!
+be vui: Tám bắp! Bẻ xong là phải chuồn ngay.
 be lo: Chú mà bắt được là quét sân cả tuần!
 be khe: Canh lúc gió lên hãy bẻ!
-be khe: Chú quay lưng kìa, vô lẹ! => Chú quay lưng kìa... vô lẹ!
-be khe: Khom người xuống nha!
-be khe: Đủ rồi, ra đây lẹ lên!
-be khe: Đứng im! Chú ngó kìa! => Đứng im... chú ngó kìa!
-be khe: Khẽ thôi nha…
-be ngac: Rớt bắp ngô rồi! => Ối! Rớt bắp ngô rồi!
+be khe: Chú quay lưng kìa, vào nhanh! => Chú quay lưng kìa... vào nhanh!
+be khe: Khom người xuống nhé!
+be khe: Đủ rồi, ra đây nhanh lên!
+be khe: Đứng im! Chú nhìn kìa! => Đứng im... chú nhìn kìa!
+be khe: Khẽ thôi nhé…
+be ngac: Rơi bắp ngô rồi! => Ối! Rơi bắp ngô rồi!
 be goi: Chạy ra đường cái đi!
 be goi: Đợi tao với!
-be ngac: Chú chạy khỏe quá trời!
+be ngac: Chú chạy khỏe thế!
 be goi: Nhảy qua mương mau!
-be cuoi: Tối nay nướng ngô nha! => Hi hi! Tối nay nướng ngô nha!
+be cuoi: Tối nay nướng ngô nhé! => Hi hi! Tối nay nướng ngô nhé!
 be goi: Dậy, dậy mau! => Dậy! Dậy mau!
-be cuoi: Ha ha, coi chừng chứ!
+be cuoi: Ha ha, cẩn thận chứ!
 be goi: Nhanh lên mày ơi!
-be vui: Cảm ơn nha!
-be vui: May có mày! => Hú hồn... may có mày!
-be ngac: Ối, dép của tui! => Ối! Dép của tui!
+be vui: Cảm ơn nhé!
+be vui: May có mày! => Hú vía... may có mày!
+be ngac: Ối, dép của tớ! => Ối! Dép của tớ!
 be goi: Á, vấp rồi! Kéo tao với!
 be goi: Cứu tao với!
-chu gian: Đứa nào bẻ ngô đó?! => Ê! Đứa nào bẻ ngô đó?
-chu ngac: Ủa, ngô của tui đâu rồi? => Ủa... ngô của tui đâu rồi?
-chu gian: Ui da! Đứa nào ném tao?
+chu gian: Đứa nào bẻ ngô đấy?! => Ê! Đứa nào bẻ ngô đấy?
+chu ngac: Ơ, ngô của tôi đâu rồi? => Ơ kìa... ngô của tôi đâu rồi?
+chu gian: Ối giời! Đứa nào ném tao?
 chu ngac: Á! Cục đất ở đâu ra? => Á! Cục đất... ở đâu ra?
-chu do: Tiếng gì đó? => Hửm? Tiếng gì đó?
-chu do: Ai ngoài ruộng vậy?
-chu do: Rắc? Chuột hả ta? => Rắc? Ủa... chuột hả ta?
-chu do: Quạ bay, có đứa nào đó? => Quạ bay... có đứa nào đó?
-chu ngac: Ê, cái gì làm quạ bay vậy?
-chu do: Tiếng gì bên đó?
-chu goi: Ai ngoài kia vậy? => Ai? Ai ngoài kia vậy?
-chu do: Chuột phá ngô hả?
+chu do: Tiếng gì đấy? => Hửm? Tiếng gì đấy?
+chu do: Ai ngoài ruộng thế?
+chu do: Rắc? Hay là chuột? => Rắc? Ơ... hay là chuột?
+chu do: Quạ bay, có đứa nào đấy? => Quạ bay... có đứa nào đấy?
+chu ngac: Ơ, cái gì làm quạ bay thế?
+chu do: Tiếng gì bên kia?
+chu goi: Ai ngoài kia thế? => Ai? Ai ngoài kia thế?
+chu do: Chuột phá ngô à?
 chu gian: Đứng lại! Ngô của tao! => Đứng lại! Ngô của tao! Đứng lại!
-chu khoc: Giẫm nát ruộng rồi! => Trời ơi là trời! Giẫm nát ruộng rồi!
-chu gian: Con cái nhà ai đó?
-chu gian: Tao nhớ mặt rồi nha!
+chu khoc: Giẫm nát ruộng rồi! => Ối giời ơi là giời! Giẫm nát ruộng rồi!
+chu gian: Con cái nhà ai đấy?
+chu gian: Tao nhớ mặt rồi đấy!
 
 == tam-song
 be vui: Nóng quá, xuống tắm thôi! => Nóng quá trời ơi... xuống tắm thôi!
-be vui: Có chú Tư ngồi canh rồi, xuống đi!
-be vui: Té nước cho tụi nó khựng lại rồi bắt!
-be cuoi: Tới gần là tao té nước lại đó!
-be vui: Leo lên cầu nhảy cái ùm mới đã!
+be vui: Có chú Tuất ngồi canh rồi, xuống đi!
+be vui: Té nước cho chúng nó khựng lại rồi bắt!
+be cuoi: Đến gần là tao té nước lại đấy!
+be vui: Trèo lên cầu nhảy cái ùm mới sướng!
 be cuoi: Đố mày bắt được tao! => Lêu lêu! Đố mày bắt được tao!
-be lo: Mẹ dặn tắm một chút thôi đó… => Mà... mẹ dặn tắm một chút thôi đó...
+be lo: Mẹ dặn tắm một tí thôi đấy… => Mà... mẹ dặn tắm một tí thôi đấy...
 be vui: Chơi trận cuối, ai thua gánh nước!
-be ke: Nghe mẹ gọi là phải lên liền.
+be ke: Nghe mẹ gọi là phải lên ngay.
 be vui: Bơi thôi, nước mát ghê! => Ôi... nước mát ghê! Bơi thôi!
-be cuoi: Bữa nay tao không để mày bắt đâu!
-be vui: Chú Tư canh rồi, xuống đi!
-be ngac: Ụa, nước vô mắt! => Ụa! Nước vô mắt!
-be gian: Ê, chơi kỳ! => Ê! Chơi kỳ!
+be cuoi: Hôm nay tao không để mày bắt đâu!
+be vui: Chú Tuất canh rồi, xuống đi!
+be ngac: Ối, nước vào mắt! => Ối! Nước vào mắt!
+be gian: Ê, chơi xấu! => Ê! Chơi xấu!
 be ngac: Trời ơi, trúng rồi!
-be vui: Hên thôi nha!
-be cuoi: Thả tao ra, bắt lại nè! => Ha ha! Thả tao ra, bắt lại nè!
+be vui: May thôi nhé!
+be cuoi: Thả tao ra, tao bắt lại cho xem! => Ha ha! Thả tao ra, tao bắt lại cho xem!
 be cuoi: Lêu lêu, bắt không được! => Lêu lêu! Bắt không được!
 be vui: Nước mát ghê!
-be goi: Nó tới kìa, lặn! => Nó tới kìa! Lặn! Lặn!
+be goi: Nó đến kìa, lặn! => Nó đến kìa! Lặn! Lặn!
 be goi: Ê, đừng có té nước! => Ê ê! Đừng có té nước!
-be vui: Bơi ếch nè!
-be lo: Mẹ mày dữ quá trời!
-be goi: Chạy lẹ, còn kịp ăn cơm!
-be cuoi: Quần áo ướt nhẹp luôn! => Ha ha! Quần áo ướt nhẹp luôn!
+be vui: Bơi ếch này!
+be lo: Mẹ mày dữ thế!
+be goi: Chạy nhanh, còn kịp ăn cơm!
+be cuoi: Quần áo ướt sũng rồi! => Ha ha! Quần áo ướt sũng rồi!
 be goi: Đợi tao với, tuột dép!
-be ngac: Bắt cua đi kìa!
-be vui: Mai tắm nữa nha!
+be ngac: Cua kìa, bắt đi!
+be vui: Mai lại tắm nhé!
 be goi: Dậy, dậy mau! => Dậy! Dậy mau!
-be cuoi: Ha ha, coi chừng chứ!
+be cuoi: Ha ha, cẩn thận chứ!
 be goi: Nhanh lên mày ơi!
-be vui: Cảm ơn nha!
-be vui: May có mày! => Hú hồn... may có mày!
-be ngac: Ối, dép của tui! => Ối! Dép của tui!
+be vui: Cảm ơn nhé!
+be vui: May có mày! => Hú vía... may có mày!
+be ngac: Ối, dép của tớ! => Ối! Dép của tớ!
 be goi: Á, vấp rồi! Kéo tao với!
 be goi: Cứu tao với!
 be goi: Đợi tao với!
-chu vui: Chỗ đó vừa tầm, nhảy đi con!
-chu lo: Coi chừng trúng bạn nha!
-chu goi: Quay vô! Đừng qua dây phao! => Quay vô! Quay vô con ơi! Đừng qua dây phao!
-me vui: Bắt được một đứa nè! => A! Bắt được một đứa nè!
+chu vui: Chỗ đấy vừa tầm, nhảy đi cháu!
+chu lo: Cẩn thận kẻo trúng bạn nhé!
+chu goi: Quay vào! Đừng qua dây phao! => Quay vào! Quay vào cháu ơi! Đừng qua dây phao!
+me vui: Bắt được một đứa rồi! => A! Bắt được một đứa rồi!
 me gian: Đứng lại! Về ăn cơm!
 me gian: Tắm lâu quá rồi! Về ăn cơm! => Trời ơi, tắm lâu quá rồi! Về ăn cơm!
 me goi: Tôm ơi! Về!
@@ -225,79 +225,79 @@ me gian: Lên bờ ngay cho mẹ!
 me gian: Tắm gì mà tắm cả buổi!
 me gian: Đứng lại cho mẹ!
 me gian: Cơm canh nguội hết rồi!
-me gian: Đếm tới ba nha! Một… hai… => Mẹ đếm tới ba nha! Một... hai...
+me gian: Đếm đến ba đấy! Một… hai… => Mẹ đếm đến ba đấy! Một... hai...
 
 == phao-giay
 be vui: Hội làng mình đông vui ghê! => Ôi... hội làng mình đông vui ghê!
-be vui: Bắn bong bóng cái đã rồi lên diễn!
+be vui: Bắn bóng bay cái đã rồi lên diễn!
 be ke: Súng phốc bắn quả xoan thôi, không có thuốc đâu.
-be goi: Bong bóng trôi rồi kìa, ngắm đón đầu nha!
-be lo: Lát lên diễn trống đánh nhanh hơn đó!
+be goi: Bóng bay trôi kìa, ngắm đón đầu nhé!
+be lo: Lát lên diễn trống đánh nhanh hơn đấy!
 be ngac: Đứa nào ném dép đổ hết chồng lon?
-be vui: Lát có lúc phải nổ hai cái một lượt nha!
+be vui: Lát có đoạn phải nổ hai cái cùng lúc nhé!
 be vui: Màn cuối của đêm hội, cố lên!
-be khe: Nổ xong nhớ dọn, bác trưởng ban khó lắm.
-be vui: Ghé bắn bong bóng cái đã!
-be do: Coi ai bắn trúng nhiều hơn nè!
-be goi: Bắn lẹ rồi còn lên diễn!
+be khe: Nổ xong nhớ dọn, bác trưởng ban khó tính lắm.
+be vui: Vào bắn bóng bay cái đã!
+be do: Xem ai bắn trúng nhiều hơn nào!
+be goi: Bắn nhanh rồi còn lên diễn!
 be vui: Hay quá!
 be vui: Đúng nhịp ghê!
 be goi: Nổ nữa đi!
 be goi: Bên trái kìa!
-be vui: Bắn cái vàng đi!
-be vui: Ném dép vô chồng lon!
-be cuoi: Trật rồi, hì hì!
+be vui: Bắn quả vàng đi!
+be vui: Ném dép vào chồng lon!
+be cuoi: Trượt rồi, hì hì!
 be vui: Ngắm kỹ rồi hãy bắn!
-chu vui: Bắn hay dữ! Thêm quà nè! => Chà! Bắn hay dữ! Thêm quà nè!
+chu vui: Bắn giỏi ghê! Thêm quà này! => Chà! Bắn giỏi ghê! Thêm quà này!
 chu goi: Bên trái kìa!
-chu vui: Bắn cái vàng đi!
-chu vui: Ném dép vô chồng lon!
-chu cuoi: Trật rồi, hì hì!
+chu vui: Bắn quả vàng đi!
+chu vui: Ném dép vào chồng lon!
+chu cuoi: Trượt rồi, hì hì!
 chu ke: Ngắm kỹ rồi hãy bắn!
-bac gian: Ai xả giấy đầy sân vầy nè? => Trời đất ơi! Ai xả giấy đầy sân vầy nè?
+bac gian: Ai xả giấy đầy sân thế này? => Ối giời ơi! Ai xả giấy đầy sân thế này?
 
 == nem-bun
-be vui: Ruộng ngập bùn rồi, chơi trận nha!
+be vui: Ruộng ngập bùn rồi, đánh trận nhé!
 be vui: Chạy lại gần mà ném, trúng là điểm nhân đôi!
-be lo: Thấy tụi nó giơ tay thì né qua một bên nghen!
+be lo: Thấy chúng nó giơ tay thì né sang một bên nhé!
 be gian: Phe xóm Trên thách mình kìa!
-be khe: Tụi nó chạy từ ụ này qua ụ kia, ngắm đón đầu nha.
-be ngac: Tụi nó ném lẹ hơn bữa trước!
-be lo: Đừng ném trúng gà của bà Tư nha!
-be quyet: Trận chung kết! Thua là giặt đồ cho tụi nó.
-be goi: Vốc bùn đầy tay chưa? Vô! => Vốc bùn đầy tay chưa? Vô!
+be khe: Chúng nó chạy từ đống này sang đống kia, ngắm đón đầu nhé.
+be ngac: Chúng nó ném nhanh hơn hôm trước!
+be lo: Đừng ném trúng gà của bà Tý nhé!
+be quyet: Trận chung kết! Thua là phải giặt quần áo cho chúng nó.
+be goi: Vốc bùn đầy tay chưa? Xông lên!
 be goi: Vốc bùn lên, chuẩn bị!
-be vui: Lần này nhắm kỹ nha!
-be khe: Bên kia đang núp kìa!
+be vui: Lần này ngắm kỹ nhé!
+be khe: Bên kia đang nấp kìa!
 be ngac: Á, trúng rồi! => Á! Trúng rồi!
-be vui: Hên thôi!
-be khoc: Bùn bay vô tóc! => Eo ơi! Bùn bay vô tóc!
-be gian: Đỡ nè!
+be vui: May thôi!
+be khoc: Bùn bay vào tóc! => Eo ơi! Bùn bay vào tóc!
+be gian: Đỡ này!
 be cuoi: Nhận bùn đi! => Nhận bùn đi! Ha ha!
 be gian: Trúng cho biết!
-be goi: Xáp lại gần nữa đi!
+be goi: Áp sát vào nữa đi!
 be goi: Ném cái xô đi!
 be goi: Nó giơ tay kìa, né! => Nó giơ tay kìa! Né!
 be vui: Trúng phóc!
-be vui: Ngắm đón đầu nó á!
-be lo: Đừng ném trúng gà nha!
-be quyet: Xông lên! Bắt tụi nó!
-be gian: Đứng lại coi!
-be cuoi: Cho tụi bây tắm bùn luôn! => Ha ha! Cho tụi bây tắm bùn luôn!
+be vui: Ngắm đón đầu nó ấy!
+be lo: Đừng ném trúng gà nhé!
+be quyet: Xông lên! Bắt chúng nó!
+be gian: Đứng lại xem nào!
+be cuoi: Cho chúng mày tắm bùn này! => Ha ha! Cho chúng mày tắm bùn này!
 be gian: Chạy đâu cho thoát!
-be cuoi: Còn một cục nè!
-be cuoi: Tắm bùn hết trơn rồi! => Ha ha! Tắm bùn hết trơn rồi!
+be cuoi: Còn một cục này!
+be cuoi: Tắm bùn hết cả rồi! => Ha ha! Tắm bùn hết cả rồi!
 be goi: Nhảy qua vũng nước!
 be goi: Đợi tao với!
-be ngac: Nó ném trúng lưng tao! => Ui da! Nó ném trúng lưng tao!
-be vui: Về tới giếng là thắng!
-be cuoi: Ha ha, coi mặt mày kìa!
+be ngac: Nó ném trúng lưng tao! => Ối! Nó ném trúng lưng tao!
+be vui: Về đến giếng là thắng!
+be cuoi: Ha ha, nhìn mặt mày kìa!
 be goi: Dậy, dậy mau! => Dậy! Dậy mau!
-be cuoi: Ha ha, coi chừng chứ!
+be cuoi: Ha ha, cẩn thận chứ!
 be goi: Nhanh lên mày ơi!
-be vui: Cảm ơn nha!
-be vui: May có mày! => Hú hồn... may có mày!
-be ngac: Ối, dép của tui! => Ối! Dép của tui!
+be vui: Cảm ơn nhé!
+be vui: May có mày! => Hú vía... may có mày!
+be ngac: Ối, dép của tớ! => Ối! Dép của tớ!
 be goi: Á, vấp rồi! Kéo tao với!
 be goi: Cứu tao với!
 
@@ -306,7 +306,7 @@ trai vui: Hay quá!
 gai vui: Nhớ giỏi ghê!
 trai ngac: Tai thính thật! => Ơ! Tai thính thật!
 gai vui: Đúng rồi!
-gai diu: Nghe hết đã nha
+gai diu: Nghe hết đã nhé
 trai vui: Mắc cọc! => A! Mắc cọc rồi!
 trai lo: Sát quá! Bị lộ => Chết... sát quá! Bị lộ rồi!
 trai lo: Vướng cồn cát!
@@ -320,7 +320,7 @@ gai vui: Đúng nhịp!
 trai vui: Bắt được dê! => A! Bắt được dê rồi!
 gai cuoi: Dê đây này! => Be be! Dê đây này!
 gai vui: Trúng rồi!
-trai goi: Vô trong này!
+trai goi: Vào trong này!
 trai ngac: Gió thổi! => Ối! Gió thổi!
 gai ngac: Ngã rồi! => Ối! Ngã rồi!
 gai lo: Đang ngả sang phải!
@@ -369,7 +369,7 @@ trai diu: Chậm rồi! => Ôi... chậm rồi!
 trai ngac: Nhanh như cắt! => Chà! Nhanh như cắt!
 trai vui: Thua keo này, bày keo khác!
 trai vui: Thắng keo này!
-trai cuoi: Thế lừa đó! => Hì hì! Thế lừa đó!
+trai cuoi: Thế lừa đấy! => Hì hì! Thế lừa đấy!
 trai vui: Đúng thế!
 trai buon: Hết giờ, bạn lấn hơn!
 trai ngac: Trượt gậy! => Ối! Trượt gậy!
@@ -408,29 +408,43 @@ gai goi: Bạn ấy vùng chạy kìa! => Ơ kìa! Bạn ấy vùng chạy kìa!
 trai cuoi: Bắt quả tang! => A ha! Bắt quả tang!
 gai do: Không có ai! => Ơ... không có ai!
 trai goi: Ra đây nào!
-gai cuoi: Thấy rồi nha! => A! Thấy rồi nha!
+gai cuoi: Thấy rồi nhé! => A! Thấy rồi nhé!
 gai vui: Tìm hết rồi!
 trai cuoi: Ù! Về tới gốc cây => Ù! Về tới gốc cây rồi!
 gai goi: Đi tìm nào! => Xong chưa? Đi tìm nào!
 trai vui: Bi chúa! +2 => Bi chúa! Bi chúa!
 trai ngac: Có quyền bắn bi bạn!
-gai vui: Tới lượt bạn!
+gai vui: Đến lượt bạn!
 trai vui: Vào lỗ! +1 => Vào lỗ rồi!
 trai vui: Được bắn tiếp!
-trai vui: Đủ 3 cú, nhường bạn nha! => Đủ ba cú rồi, nhường bạn nha!
+trai vui: Đủ 3 cú, nhường bạn nhé! => Đủ ba cú rồi, nhường bạn nhé!
 gai ke: Hết quan, tàn dân, thu quân, kéo về!
 trai ngac: Bị bắt! => Ối! Bị bắt rồi!
-gai lo: Coi chừng gà!
+gai lo: Cẩn thận gà!
 trai lo: Trúng gà! Ném lại => Ối! Trúng gà rồi! Ném lại!
 trai diu: Trượt rồi! => Ôi... trượt rồi!
 gai ngac: Vấp gà! => Ối! Vấp gà!
-gai goi: Về lẹ!
-trai ngac: Xém trúng! => Ôi! Xém trúng!
+gai goi: Về nhanh!
+trai ngac: Suýt trúng! => Ôi! Suýt trúng!
 gai goi: Chạy kìa!
-gai khe: Chỗ này chật rồi, chọn chỗ khác nha!
+gai khe: Chỗ này chật rồi, chọn chỗ khác nhé!
 gai khe: Còn mỗi mình bạn! => Suỵt... còn mỗi mình bạn!
 gai goi: Cô Bống thấy bạn rồi! => Ối! Cô Bống thấy bạn rồi!
 gai khe: Cô Bống úp mặt đếm lại!
 gai khe: Cô Bống đi tìm! => Suỵt... cô Bống đi tìm!
 gai vui: Hết giờ, trốn giỏi quá! => Hết giờ rồi! Trốn giỏi quá!
 gai goi: ĐỨNG IM! => Đứng im!
+trai vui: Ném đi, tớ canh lon cho! => Nào! Ném đi, tớ canh lon cho!
+trai cuoi: Trúng được mới là lạ nhé! => Hì hì! Trúng được mới là lạ nhé!
+trai ngac: Ối, cái lon của tớ! => Ối! Cái lon của tớ!
+trai vui: May thôi nhé!
+trai ngac: Ơ, lại trúng nữa à? => Ơ... lại trúng nữa à?
+trai cuoi: Trượt xa rồi! => Ha ha! Trượt xa rồi!
+trai do: Ném gì lạ thế?
+trai cuoi: Hụt rồi nhé! => Hì hì! Hụt rồi nhé!
+trai lo: Hú vía cái lon! => Phù... hú vía cái lon!
+trai vui: Bắt được rồi nhé! => A ha! Bắt được rồi nhé!
+trai cuoi: Chạy chậm quá! => Ha ha! Chạy chậm quá!
+trai ngac: Nhanh thế! => Ơ! Nhanh thế!
+trai quyet: Lần sau biết tay tớ!
+trai buon: Thua keo này thôi! => Ôi... thua keo này thôi!

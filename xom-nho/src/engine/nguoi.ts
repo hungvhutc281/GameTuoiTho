@@ -41,7 +41,7 @@ export function moiLuot(el: HTMLElement, o: { mon: string; n: number; luot: numb
   const v = NGUOI[o.luot], tuoi = save.nguoi[o.luot]?.tuoi, cau = LUOT(v.ten, !o.luot);
   el.hidden = false;
   el.innerHTML = `
-    <div class="panel luot-moi" role="dialog" aria-label="Tới lượt ${v.ten}" style="--m:${v.mau}">
+    <div class="panel luot-moi" role="dialog" aria-label="Đến lượt ${v.ten}" style="--m:${v.mau}">
       <p class="rank">${o.mon}, lượt ${o.luot + 1} trên ${o.n}${tuoi ? `<br>${v.ten}, ${tuoi} tuổi` : ''}</p>
       <canvas class="vai" aria-hidden="true"></canvas>
       <h3>${o.luot ? `Đưa máy cho ${v.ten}` : `${v.ten} chơi trước`}</h3>

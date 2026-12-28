@@ -10,7 +10,7 @@ export function maGiong(chu: string) {
 
 /** Vào khu nào lần đầu trong buổi chơi thì nghe lời chào của khu đó. */
 export const CHAO: Record<string, string> = {
-  '': 'A, bé tới chơi rồi! Mừng bé đến với Xóm Nhỏ. Hôm nay mình chơi gì nào?',
+  '': 'A, bé đến chơi rồi! Mừng bé đến với Xóm Nhỏ. Hôm nay mình chơi gì nào?',
   'san-dinh': 'Sân đình đông vui quá! Bé chọn một trò chơi dân gian nhé.',
   'duong-lang': 'Buổi trưa, cả bọn rủ nhau ra đường làng nghịch. Bé chọn trò nào?',
   'hien-nha': 'Ông đang ngồi ngoài hiên, giấy màu và hồ dán đã sẵn sàng. Bé muốn làm món đồ chơi nào?',
@@ -23,7 +23,7 @@ export const loiMoi = (p: Part, m: Mon) => (p === 'choi' || p === 'tho' ? `${m.t
 
 export const THU_GIONG = 'Bé nghe rõ chưa nào?';
 export const KHEN = ['Thắng rồi! Bé giỏi quá!', 'Hay quá! Cả xóm vỗ tay khen bé kìa.', 'Tuyệt vời! Mình chơi mức khó hơn nhé?', 'Bé làm được rồi! Giỏi lắm!'];
-export const DONG_VIEN = ['Suýt được rồi! Mình thử lại lần nữa nhé.', 'Không sao đâu, chơi lại là quen tay ngay.', 'Tiếc quá! Bé làm lại nào, cố lên!', 'Gần tới đích rồi đó, thử thêm một ván nhé.'];
+export const DONG_VIEN = ['Suýt được rồi! Mình thử lại lần nữa nhé.', 'Không sao đâu, chơi lại là quen tay ngay.', 'Tiếc quá! Bé làm lại nào, cố lên!', 'Gần đến đích rồi đấy, thử thêm một ván nhé.'];
 export const DUNG = ['Đúng rồi!', 'Giỏi quá!', 'Chính xác!'];
 export const SAI = 'Chưa đúng rồi. Bé nhìn hình phía trên rồi chọn lại nhé!';
 export const HET_CHUYEN = ['Bé nhớ hết cả chuyện!', 'Bé nghe chuyện giỏi quá!', 'Bé đọc hết chuyện rồi!'];

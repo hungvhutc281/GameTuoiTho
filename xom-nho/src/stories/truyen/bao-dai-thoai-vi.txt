@@ -61,7 +61,7 @@ lieu> Từ nay, ấn kiếm này thuộc về nhân dân.
 + cot-co -1.8 -0.9; co-sao 1.9 -0.8
 * dan-co 7 0 -1.8 4.6
 Trên kỳ đài cao vút, lá cờ vàng của nhà vua từ từ hạ xuống, lá cờ đỏ sao vàng được kéo lên. Tiếng reo như sóng vỗ.
-ba> Bà khóc vì mừng đó con. Cả đời bà mới thấy ngày này.
+ba> Bà khóc vì mừng đấy con ạ. Cả đời bà mới thấy ngày này.
 ? Trên kỳ đài, lá cờ nào được kéo lên? | Cờ đỏ sao vàng | Cờ trắng | Cờ Pháp | Cờ hội | Kỳ đài Huế nằm trước cửa Ngọ Môn.
 
 == san

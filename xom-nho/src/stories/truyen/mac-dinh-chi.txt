@@ -55,7 +55,7 @@ vua> Trẫm suýt nữa đánh mất một viên ngọc. Khanh đáng đứng đ
 == thanh am
 @ trang -0.5 0 binh; quan 0.7 0 gian chi
 + ngua -1.9 -0.9 30 0.9; co 1.9 -0.8
-Sau đó ông được cử đi sứ nhà Nguyên. Truyện kể rằng hôm ấy đường xa mưa gió, đoàn đến trễ, quan gác cửa ải ra một câu đối rất khó, đối được mới cho qua.
+Sau đó ông được cử đi sứ nhà Nguyên. Truyện kể rằng hôm ấy đường xa mưa gió, đoàn đến muộn, quan gác cửa ải ra một câu đối rất khó, đối được mới cho qua.
 quan> Đối được thì mở cửa, không đối được thì ngủ ngoài trời!
 trang> Ra câu đối thì dễ, đối câu đối mới khó. Xin mời ngài ra trước ạ!
 ? Mạc Đĩnh Chi được cử đi đâu? | Đi sứ sang nhà Nguyên | Đi đánh cá | Đi trồng rừng | Đi thi hát | Đi sứ là thay mặt nước mình sang nước khác.

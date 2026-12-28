@@ -14,8 +14,8 @@ vai tay = Chỉ huy Pháp | ao:#2f4a7a quan:#e9e2d6 mu:coi mau:#2f4a7a da:#f2cda
 @ dinh -0.4 0 vui; ba 0.7 0 vui; be 1.4 0.3 vui
 + trau -2 -0.8 40 0.9; bo-cui 2.1 0.1
 Trương Định quê ở Quảng Ngãi, theo cha vào Nam. Ông bỏ tiền của nhà, chiêu mộ dân nghèo khai hoang, lập đồn điền ở vùng Gò Công. Dân quý ông như người trong nhà.
-ba> Nhờ ông Định mà nhà tôi có ruộng, có cơm ăn đó!
-? Trương Định giúp dân nghèo việc gì? | Khai hoang, lập đồn điền | Đi buôn vàng | Xây lâu đài | Đi săn cọp | Vì thế dân rất tin yêu ông.
+ba> Nhờ ông Định mà nhà tôi có ruộng, có cơm ăn đấy!
+? Trương Định giúp dân nghèo việc gì? | Khai hoang, lập đồn điền | Đi buôn vàng | Xây lâu đài | Đi săn hổ | Vì thế dân rất tin yêu ông.
 
 == thanh am
 @ dinh -0.4 0 quyet chi; ba 0.6 0 quyet
@@ -30,7 +30,7 @@ dinh> Ruộng mình khai, mồ mả ông bà mình đây, không thể để m�
 + trong 1.9 -0.6; co -1.9 -0.8
 * ba-ba 6 0 -1.8 4.4
 Nghĩa quân đánh đâu thắng đó, có lúc đông tới sáu nghìn người. Giặc Pháp vô cùng lo sợ. Bà con giấu gạo, đan lưới, làm chông để giúp nghĩa quân.
-be> Con vót được mười cây chông rồi nè bác!
+be> Con vót được mười cây chông rồi này bác!
 ? Người dân giúp nghĩa quân bằng cách nào? | Giấu gạo, làm chông | Đóng cửa | Báo cho giặc | Không làm gì | Cả làng cùng đánh giặc thì giặc phải sợ.
 
 == cung am

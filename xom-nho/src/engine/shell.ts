@@ -106,7 +106,7 @@ export interface Info {
   part?: Part; id: string;
   stats: [string, string?];
   lives?: number;
-  /** Dùng ở bảng kết quả và khi khoe: "Tui nhảy dây được 20 nhịp". */
+  /** Dùng ở bảng kết quả và khi khoe: "Tớ nhảy dây được 20 nhịp". */
   lead: string; unit: string;
   /** Danh hiệu: khi thua, rồi khi thắng từng mức. */
   titles: [string, string, string, string, string];

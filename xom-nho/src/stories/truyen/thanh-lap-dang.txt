@@ -30,7 +30,7 @@ quoc> Bó đũa rời thì bẻ gãy, bó lại thì không ai bẻ nổi.
 @ bac -0.4 0 lo; nam 0.6 0 binh
 + vali -1.5 0.3; vali 1.6 0.3
 Các đại biểu đi tàu thủy bí mật, đóng giả lái buôn, giả làm người say sóng nằm lì trong khoang. Tới nơi, họ được đón về một căn nhà nhỏ ở khu Cửu Long.
-nam> Anh ở Bắc hả? Tui ở Nam. Gặp nhau là quý rồi!
+nam> Anh ở Bắc à? Tôi ở Nam. Gặp nhau là quý rồi!
 ? Các đại biểu đi bằng gì tới Hương Cảng? | Tàu thủy | Máy bay | Xe đạp | Ngựa | Họ phải giữ bí mật tuyệt đối trên đường đi.
 
 == pho

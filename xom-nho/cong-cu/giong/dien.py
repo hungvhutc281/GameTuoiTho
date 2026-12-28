@@ -46,10 +46,13 @@ LOI_MAU = {
 # Giọng dựng thêm từ giọng gốc: trẻ con, ông bà. co là độ nhỏ của cổ họng: trẻ con lớn hơn 1, người to cao nhỏ hơn 1.
 NGUOI = {
     'Bé trai': dict(goc='Trúc Ly', cao=1.16, co=1.13, nhanh=1.02), 'Bé gái': dict(goc='Trúc Ly', cao=1.30, co=1.17, nhanh=1.02),
-    'Cu Nam': dict(goc='Mỹ Duyên', cao=1.16, co=1.13, nhanh=1.04), 'Cô Út': dict(goc='Mỹ Duyên', cao=1.30, co=1.18, nhanh=1.04),
     'Bà': dict(goc='Mai Anh', cao=.90, co=.97, nhanh=.90), 'Ông': dict(goc='Thiền Tâm Đức', cao=.97, co=.98, nhanh=.92),
-    'Ông Năm': dict(goc='Thái Sơn', cao=.96, co=.97, nhanh=.98), 'Chú Ba': dict(goc='Đức Trí', cao=1., co=1., nhanh=1.), 'Mẹ Tôm': dict(goc='Kim Thanh', cao=1., co=1., nhanh=1.), 'Bác trưởng': dict(goc='Minh Triết', cao=.96, co=.97, nhanh=.98),
+    'Ông Nhâm': dict(goc='Thanh Bình', cao=.95, co=.97, nhanh=.98), 'Chú Bính': dict(goc='Quốc Tuấn', cao=1., co=1., nhanh=1.), 'Mẹ gọi': dict(goc='Ngọc Huyền', cao=1., co=1., nhanh=1.), 'Bác trưởng ban': dict(goc='Minh Đức', cao=.97, co=.98, nhanh=.98),
 }
+
+# Cả app chỉ dùng giọng miền Bắc. Bộ đọc còn có giọng Nam và giọng Trung, viec.py báo lỗi nếu lỡ chọn phải.
+GIONG_BAC = set('Trúc Ly,Mai Anh,Ngọc Huyền,Ngọc Linh,Đoan Trang,Quỳnh Anh,Adam bựa,Thiện Minh,Hải Đăng,Thiền Tâm Đức,Minh Đức,Phạm Tuyên,Xuân Vĩnh,Thanh Bình,Quốc Tuấn'.split(','))
+def la_bac(ai): return NGUOI.get(ai, {'goc': ai})['goc'] in GIONG_BAC
 
 def cao_do(a, san):
     p = parselmouth.Sound(a.astype(np.float64), SR).to_pitch_ac(0.01, san[0], pitch_ceiling=san[1]); f = p.selected_array['frequency']; return p.xs(), f

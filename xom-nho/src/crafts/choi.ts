@@ -164,7 +164,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
     };
   },
   'dien-thoai-ong-bo'(n) {
-    let u = 9, chieu = 1; const NOI: [string, string][] = [['be', 'A lô, bạn nghe rõ không?'], ['ban', 'Nghe rõ! Tớ ở tít bên này nè!'], ['be', 'Chiều nay ra đồng thả diều nhé!'], ['ban', 'Ừ, nhớ rủ cả bạn Tèo nữa!'], ['be', 'Bí mật nha: ông vừa cho tớ quả ổi!'], ['ban', 'Chia tớ một nửa với!']]; let i = -1;
+    let u = 9, chieu = 1; const NOI: [string, string][] = [['be', 'A lô, bạn nghe rõ không?'], ['ban', 'Nghe rõ! Tớ ở tận bên này cơ!'], ['be', 'Chiều nay ra đồng thả diều nhé!'], ['ban', 'Ừ, nhớ rủ cả bạn Tèo nữa!'], ['be', 'Bí mật nhé: ông vừa cho tớ quả ổi!'], ['ban', 'Chia tớ một nửa với!']]; let i = -1;
     return {
       kich: '== san chieu\n@ be -1.12 0.2 vui nghi q:38; ban 1.12 0.2 vui nghi q:-38\n',
       them(k, ai) {
@@ -203,7 +203,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
     };
   },
   'mat-na'(n) {
-    let u = 9; const ten: Record<string, string[]> = { teu: ['Tễu tôi chào bà con!', 'Hi hi, đố ai biết tớ là ai?'], tho: ['Thỏ ngọc xuống trần chơi đây!', 'Cho thỏ củ cà rốt với!'], ho: ['Gầm gừ! Hổ con đây!', 'Hù! Có sợ không?'], meo: ['Meo meo! Chuột đâu rồi?', 'Mèo mướp múa cho xem nè!'], trau: ['Ò ọ! Trâu đi hội làng!', 'Ai muốn cưỡi trâu nào?'] }, loi = lan(ten[n.b.o.na] ?? ten.teu);
+    let u = 9; const ten: Record<string, string[]> = { teu: ['Tễu tôi chào bà con!', 'Hi hi, đố ai biết tớ là ai?'], tho: ['Thỏ ngọc xuống trần chơi đây!', 'Cho thỏ củ cà rốt với!'], ho: ['Gầm gừ! Hổ con đây!', 'Hù! Có sợ không?'], meo: ['Meo meo! Chuột đâu rồi?', 'Mèo mướp múa cho xem này!'], trau: ['Ò ọ! Trâu đi hội làng!', 'Ai muốn cưỡi trâu nào?'] }, loi = lan(ten[n.b.o.na] ?? ten.teu);
     return {
       kich: '== dinh chieu hoa\n@ be 0 0.55 cuoi reo; ban 0.82 -0.1 cuoi chi; ong -0.86 -0.25 cuoi\n',
       them(k, ai) {
@@ -215,7 +215,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
     };
   },
   'tranh-dong-ho'(n) {
-    const Y: Record<string, string[]> = { lon: ['Ông: Tranh lợn chúc nhà mình no đủ, đông vui.', 'Ông: Hai xoáy tròn trên mình lợn là xoáy âm dương.'], ga: ['Ông: Gà gáy gọi mặt trời, chúc ngày mới tốt lành.', 'Ông: Tranh gà hay được treo vào dịp Tết.'], ca: ['Ông: Cá chép trông trăng, mong các cháu học giỏi.', 'Ông: Cá đang ngắm bóng trăng dưới nước đấy.'] }, loi = lan([...(Y[n.b.o.tranh] ?? Y.lon), 'Bé: Tranh cháu tự in, tự tô đó ông!']); let u = 9;
+    const Y: Record<string, string[]> = { lon: ['Ông: Tranh lợn chúc nhà mình no đủ, đông vui.', 'Ông: Hai xoáy tròn trên mình lợn là xoáy âm dương.'], ga: ['Ông: Gà gáy gọi mặt trời, chúc ngày mới tốt lành.', 'Ông: Tranh gà hay được treo vào dịp Tết.'], ca: ['Ông: Cá chép trông trăng, mong các cháu học giỏi.', 'Ông: Cá đang ngắm bóng trăng dưới nước đấy.'] }, loi = lan([...(Y[n.b.o.tranh] ?? Y.lon), 'Bé: Tranh cháu tự in, tự tô đấy ông ạ!']); let u = 9;
     return {
       kich: '== nha\n@ be -1.0 0.25 cuoi chi q:20; ban 1.05 0.2 ngac; ong 1.65 -0.35 vui q:-20\n',
       them(k) {

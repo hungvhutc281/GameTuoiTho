@@ -8,28 +8,28 @@ tieng: 0 song; 1 buoc; 2 but; 3 go2; 4 votay; 5 but; 6 no; 7 sam; 8 reo; 9 chimh
 vai hien = Bé Hiền | be nu ao:#5aa5d6 quan:#33475c toc:bim
 vai luong = Chú Lương công an | ao:#b9a56a quan:#8a7a4a mu:coi mau:#b9a56a
 vai me = Mẹ Diệm | gia nu ao:#5a3a3a quan:#26222a mu:van
-vai ba = Ba của Hiền | ao:#4a5a4a quan:#33302f toc:ngan
+vai ba = Bố của Hiền | ao:#4a5a4a quan:#33302f toc:ngan
 vai ngoai = Bà ngoại bờ Nam | gia nu ao:#7a4a5a quan:#26222a mu:non
 
 == song som
 @ hien -0.4 0.3 buon chi; ba 0.6 0 buon
 + cot-moc 1.8 -0.5; thuyen-nho -1.8 -1.3
 Sông Bến Hải ở Quảng Trị hẹp thôi, đứng bên này gọi, bên kia nghe tiếng. Vậy mà từ năm 1954, nó chia nước mình thành hai miền.
-hien> Ba ơi, bà ngoại ngay bên kia sông, sao mình không qua được?
+hien> Bố ơi, bà ngoại ngay bên kia sông, sao mình không qua được?
 ? Dòng sông nào chia đôi đất nước năm ấy? | Bến Hải | Sông Hồng | Sông Hương | Sông Tiền | Sông nằm ở vĩ tuyến 17.
 
 == cau
 @ luong 0 0 binh; hien 0.9 0.3 ngac chi
 + cot-moc -1.8 -0.4; co-sao -1.9 -1
 Bắc qua sông có cầu Hiền Lương dài 178 mét. Giữa cầu có một vạch trắng. Người ta sơn nửa cầu màu xanh, nửa cầu màu vàng.
-hien> Một cây cầu mà mặc hai màu áo, kỳ quá chú ơi!
+hien> Một cây cầu mà mặc hai màu áo, lạ quá chú ơi!
 ? Cầu Hiền Lương có gì đặc biệt? | Sơn hai màu khác nhau | Làm bằng kính | Bay được | Không có lan can | Phía Bắc nhiều lần sơn lại cả cầu một màu, vì mong đất nước là một.
 
 == nha dem
 @ ba -0.4 0 buon viet; hien 0.6 0.2 nghi
 + den-dau 0.2 0.9; to-roi -1.6 0.2; hom-thu 1.8 -0.2
 Ba của Hiền quê bờ Nam, vợ con bờ Bắc. Mỗi tháng chỉ được gửi một tấm bưu thiếp in sẵn, viết vài chữ. Thư tới nơi có khi mất cả năm.
-hien> Ba viết là Hiền cao bằng cái chum rồi ba nhé!
+hien> Bố viết là Hiền cao bằng cái chum rồi bố nhé!
 ? Hai miền liên lạc với nhau bằng gì? | Bưu thiếp nhỏ | Điện thoại di động | Máy tính | Ti vi | Bao gia đình phải xa nhau vì đất nước bị chia cắt.
 
 == song chieu
@@ -51,7 +51,7 @@ luong> Cờ phải thật cao, để bà con bờ Nam ngày nào cũng nhìn th�
 @ me 0 0.1 quyet viet; hien 0.9 0.2 vui
 + den-dau 0.2 0.9; co-sao -1.8 -0.6
 Gió biển, rồi bom đạn làm cờ rách liên miên. Mẹ Diệm ở thôn bên sông thức đêm vá cờ. Rách chỗ nào vá chỗ ấy, dưới hầm, bên ngọn đèn dầu.
-me> Cờ rách thì vá, chớ cờ không được hạ, con ạ.
+me> Cờ rách thì vá, chứ cờ không được hạ, con ạ.
 ? Mẹ Diệm làm việc gì hằng đêm? | Vá cờ | Đan lưới | Nấu rượu | Làm nón | Mẹ vá đi vá lại lá cờ suốt nhiều năm trời.
 
 == song am

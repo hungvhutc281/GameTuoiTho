@@ -69,11 +69,11 @@ export function create(s: Stage): Game {
       for (let i = 0; i < 2; i++) for (let n = 1; n <= 5; n++) { if (n === q[i].so) continue; const x = w * (0.17 + 0.165 * (n - 1)), y = i ? tren() - hk * 0.08 : duoi() + hk * 0.42, nh = vui[i] > 0 ? Math.abs(Math.sin(clock * 8 + n)) * hk * 0.16 : 0, L = NGUOI[4 + i * 5 + n - 1].look; kid(c, x, y - nh, hk, L, { view: i ? 'front' : 'back', stride: 0, running: false, arm: vui[i] > 0 ? 1 : 0.1, mood: vui[i] > 0 ? 'cuoi' : 'vui' }); so(c, x, y - nh - hk * 0.4, hk * 0.13, n, q[i].mau); }
       if (!q.some((p) => p.co)) laCo(c, co.x, co.y, H() * 1.02, '#d3262f', clock);
       [...q.keys()].sort((a, b) => q[a].y - q[b].y).forEach((i) => ve(c, q[i], i));
-      if (!doi && pha === 'chay' && !q[0].co && !q[1].co && dem > 0.6) { const p = q[1], ngo = loT > 0; chuVien(c, ngo ? 'ngó lơ…' : '👀', p.x, p.y - H() * 1.3, ngo ? 17 : 20, ngo ? '#b9f07c' : '#fff'); if (ngo && dist(p, co) < H() * 1.6) { c.strokeStyle = '#b9f07c'; c.lineWidth = 5; c.beginPath(); c.ellipse(co.x, co.y, H() * 0.5, H() * 0.2, 0, 0, TAU); c.stroke(); } }
+      if (!doi && pha === 'chay' && !q[0].co && !q[1].co && dem > 0.6) { const p = q[1], ngo = loT > 0; chuVien(c, ngo ? 'lơ đãng…' : '👀', p.x, p.y - H() * 1.3, ngo ? 17 : 20, ngo ? '#b9f07c' : '#fff'); if (ngo && dist(p, co) < H() * 1.6) { c.strokeStyle = '#b9f07c'; c.lineWidth = 5; c.beginPath(); c.ellipse(co.x, co.y, H() * 0.5, H() * 0.2, 0, 0, TAU); c.stroke(); } }
       if (pha === 'goi' && dang > 0) { const x = goi[dang - 1], k = clamp((0.95 - goiT) * 8, 0, 1); chuVien(c, `Số ${x}!`, w / 2, h * 0.43, lerp(20, 50, k), '#fffdf6'); } else if (pha === 'chay' && dem < 0.9) { chuVien(c, `Số ${q[0].so}! Chạy!`, w / 2, h * 0.43, 42, '#ffd23f'); if (!doi && l && toc * suc > 1.07) chuVien(c, 'Bạn kia chạy nhanh lắm!', w / 2, h * 0.49, 17, '#fffdf6'); }
       if (doi) for (const i of [0, 1]) if (!joy[i].on && pha !== 'nghi') { c.globalAlpha = 0.75; chuVien(c, `${q[i].ten}: kéo ở nửa ${i ? 'trên' : 'dưới'}`, w / 2, i ? h * 0.22 : h * 0.955, 15, '#fffdf6'); c.globalAlpha = 1; }
       if (!over && !doi) veJoy(c, w, h, joy[0], luot === 1 && pha === 'chay', clock);
-      if (!over && !doi) s.prompt(luot === 1 || s.practice ? (pha === 'goi' ? `Bạn mang số ${q[0].so}, chờ gọi đúng số` : q[0].co ? 'Chạy về vạch của mình!' : loT > 0 ? 'Bạn kia ngó lơ, lấy cờ đi!' : pha === 'chay' ? 'Kéo ngón tay để chạy tới gần cờ' : '') : '');
+      if (!over && !doi) s.prompt(luot === 1 || s.practice ? (pha === 'goi' ? `Bạn mang số ${q[0].so}, chờ gọi đúng số` : q[0].co ? 'Chạy về vạch của mình!' : loT > 0 ? 'Bạn kia lơ đãng, lấy cờ đi!' : pha === 'chay' ? 'Kéo ngón tay để chạy tới gần cờ' : '') : '');
     },
     down(x, y, id) { const i = doi && y < s.h / 2 ? 1 : 0; if (ngon[i] >= 0) return; ngon[i] = id; joy[i].down(x, y); },
     move(x, y, id) { const i = ngon.indexOf(id); if (i >= 0) joy[i].move(x, y); },
@@ -84,10 +84,10 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'cuop-co', stats: ['điểm', 'đội kia'], auto: false, lead: 'Cướp cờ, tui ghi được', unit: 'điểm', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 75,
+  id: 'cuop-co', stats: ['điểm', 'đội kia'], auto: false, lead: 'Cướp cờ, tớ ghi được', unit: 'điểm', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 75,
   luatChung: () => 'Mỗi bạn điều khiển một đội ở nửa màn hình của mình. Mang được cờ về vạch, hoặc chạm trúng bạn đang cầm cờ, thì được 1 điểm. Tới 5 là thắng.',
   luatMot: 'Lấy cờ mang về vạch thì được điểm. Đang cầm cờ mà bị chạm thì đội kia được điểm.',
   goals: [3, 4, 4, 5], goalText: (g, l) => `Tới ${g} điểm trước đội kia${['', ', bạn kia chạy khá nhanh', ', bạn kia nhanh ngang bạn', ', bạn kia rất nhanh và tinh mắt'][l]}`, nhuongText: () => 'Ván sau bạn kia chạy chậm lại một chút',
-  titles: ['Suýt lấy được cờ', 'Nhanh chân ghê', 'Lấy cờ như chớp', 'Mưu cao chân lẹ', 'Tướng giữ cờ'],
+  titles: ['Suýt lấy được cờ', 'Nhanh chân ghê', 'Lấy cờ như chớp', 'Mưu cao chân nhanh', 'Tướng giữ cờ'],
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

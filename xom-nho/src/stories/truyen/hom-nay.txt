@@ -51,7 +51,7 @@ dan> Gạo này mai lên tàu sang tận châu Phi đấy cháu!
 @ ks -0.5 0 vui chi; an 0.6 0.3 ngac
 + quat-gio -1.5 -5 10 0.66; quat-gio 0.5 -6 10 0.66; quat-gio 2.5 -5.4 10 0.66; pin-mat-troi 1.9 -0.6 -20 0.9
 Người trẻ làm phần mềm, làm chíp, dựng quạt gió khổng lồ để lấy điện từ gió, lấy điện từ nắng.
-ks> Gió thổi, cánh quạt quay là có điện thắp sáng nhà em đó.
+ks> Gió thổi, cánh quạt quay là có điện thắp sáng nhà em đấy.
 an> Lớn lên em cũng làm kỹ sư!
 ? Quạt gió khổng lồ dùng để làm gì? | Làm ra điện | Quạt mát cho trâu | Đuổi chim | Làm cảnh | Điện gió là nguồn điện sạch.
 

@@ -46,7 +46,7 @@ gac> Ơ kìa! Xe của ta! Đứng lại!
 + den-dau 0.4 0.9; to-roi -1.6 0.2; may-chu 1.8 -0.4
 Tới bữa, anh nhường cơm cho trẻ em bến tàu, tối dạy các em học chữ. Bé Tám hỏi anh lớn lên muốn làm gì, anh chỉ cười.
 tam> Anh Trọng ơi, chữ này là chữ gì?
-trong> Là chữ Nước, em ạ. Đất nước của mình đó!
+trong> Là chữ Nước, em ạ. Đất nước của mình đấy!
 ? Buổi tối anh Trọng làm gì cho trẻ em bến tàu? | Dạy chữ | Dạy bơi | Bán báo | Kể chuyện ma | Anh hơn các em vài tuổi mà như người anh cả.
 
 == phosaigon vang

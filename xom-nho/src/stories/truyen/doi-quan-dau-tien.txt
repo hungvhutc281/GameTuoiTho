@@ -45,7 +45,7 @@ sam> Xin thề! Xin thề! Xin thề!
 + lua 0 0.9 0 0.6; noi 1.7 -0.2
 Tối ấy, đội ăn bữa cơm nhạt, không muối, không rau. Không phải vì hết muối, mà để nhớ rằng đời người lính còn nhiều gian khổ phía trước.
 bao> Cơm nhạt mà sao ai cũng cười ạ?
-linh> Vì tụi chị có nhau, em à!
+linh> Vì các chị có nhau, em ạ!
 ? Vì sao đội ăn bữa cơm nhạt? | Để nhắc nhau quen gian khổ | Vì quên muối | Vì nấu dở | Vì không thích ăn mặn | Bữa cơm nhạt ấy thành kỷ niệm thiêng liêng.
 
 == duongrung chieu

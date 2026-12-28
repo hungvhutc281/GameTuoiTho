@@ -42,7 +42,7 @@ export function create(s: Stage): Game {
 
   const ghiBang = () => s.bang(vai.slice(0, s.practice ? 1 : vai.length).map((v, i) => ({ ten: v.ten, mau: v.mau, diem: V.nguoi[i].diem })), V.toi);
   ghiBang();
-  const goi = (truoc = '') => { const v = vai[V.toi]; s.float(`${truoc}${nhieu || !V.toi ? `Tới lượt ${v.ten}!` : `${v.ten} bắn nhé!`}`, s.w / 2, s.h * 0.62, '#fff', 25, 1.25); };
+  const goi = (truoc = '') => { const v = vai[V.toi]; s.float(`${truoc}${nhieu || !V.toi ? `Đến lượt ${v.ten}!` : `${v.ten} bắn nhé!`}`, s.w / 2, s.h * 0.62, '#fff', 25, 1.25); };
   if (!s.practice) goi();
 
   const ket = () => {
@@ -58,13 +58,13 @@ export function create(s: Stage): Game {
     if (e.t === 'cham') sfx.clack(e.luc);
     else if (e.t === 'doi') sfx.slap(0.15);
     else if (e.t === 'an') { sfx.pickup(); vui[i] = 1.4; s.float(e.bi.chua ? 'Bi chúa! +2' : '+1', e.bi.x, e.bi.y - 16, '#ffd23f', e.bi.chua ? 28 : 23, 0.85); ghiBang(); }
-    else if (e.t === 'lo') { sfx.home(); phat('soi', { to: 0.6, cao: -6 }); vui[e.i] = 1.6; s.puff(V.lo.x, V.lo.y, 9, 5 * u, '#e6bd86'); s.float(e.giup ? `Đẩy giùm bi ${vai[e.i].ten} vào lỗ rồi!` : 'Vào lỗ! +1', giua, V.lo.y - 50 * u, '#ffd23f', e.giup ? 20 : 28, 1.3); ghiBang(); }
+    else if (e.t === 'lo') { sfx.home(); phat('soi', { to: 0.6, cao: -6 }); vui[e.i] = 1.6; s.puff(V.lo.x, V.lo.y, 9, 5 * u, '#e6bd86'); s.float(e.giup ? `Đẩy hộ bi ${vai[e.i].ten} vào lỗ rồi!` : 'Vào lỗ! +1', giua, V.lo.y - 50 * u, '#ffd23f', e.giup ? 20 : 28, 1.3); ghiBang(); }
     else if (e.t === 'trung') { sfx.right(); vui[i] = 1.5; buon[e.ke] = 1.4; const q = V.nguoi[e.ke].bi; s.puff(q.x, q.y, 7, 4 * u); s.float(`Trúng bi ${vai[e.ke].ten}! +${e.diem}`, q.x, q.y - 20, '#ffd23f', 24, 1.1); ghiBang(); }
     else {
       if (e.so >= 3) { sfx.clap(); sfx.reo(); s.float(`${e.so} viên một cú!`, giua, y - 40 * u, '#b9f07c', 28, 1.4); }
       if (e.het) { ghiBang(); ket(); return; }
       if (e.tiep) { s.float(kieu === 1 && V.nguoi[i].quyen ? 'Có quyền bắn bi bạn!' : 'Được bắn tiếp!', giua, y, '#b9f07c', 23, 1.1); cho = 0.35; }
-      else if (e.du) s.float('Đủ 3 cú, nhường bạn nha!', giua, y - 34 * u, '#b9f07c', 20, 1.1);
+      else if (e.du) s.float('Đủ 3 cú, nhường bạn nhé!', giua, y - 34 * u, '#b9f07c', 20, 1.1);
       else if (!e.so) { sfx.miss(); buon[i] = 1; }
       if (kieu === 1 && !e.tiep && !e.so && !e.du) s.float('Chưa vào', giua, y - 34 * u, '#ffb0a0', 19, 0.9);
     }
@@ -191,20 +191,20 @@ const nen = (c: Ctx, w: number, h: number) => { c.fillStyle = '#cf9659'; c.fillR
 const vien = (c: Ctx, x: number, y: number, r: number, i: number, mau?: string) => { bongDo(c, x, y, r, '#fff'); c.save(); c.translate(x, y); c.rotate(i); thanBi(c, r, mau ? biCai(mau) : RUOT[i % 8]); c.rotate(-i); bongBi(c, r); c.restore(); };
 
 export const info: Info = {
-  id: 'ban-bi', stats: ['viên', 'điểm'], auto: false, lead: 'Tui ăn được', unit: 'viên bi',
+  id: 'ban-bi', stats: ['viên', 'điểm'], auto: false, lead: 'Tớ ăn được', unit: 'viên bi',
   goals: [1, 1, 1, 1], goalText: (_n, l) => `Thắng ${MAY[l].ten}, ${MAY[l].note}`, titles: AN,
   chung: [2, 3, 4], luatMot: 'Đấu với một bạn trong xóm do máy điều khiển. Mức càng cao, bạn ấy bắn càng chuẩn. Hơn điểm là thắng.',
   luatChung: (n) => `${n === 2 ? 'Hai bạn' : 'Cả nhóm'} chơi chung một sân, thay phiên nhau búng. Máy bốc thăm ai bắn trước.`,
   mucNhom: (l) => ['Bi to, sân phẳng', 'Có một hòn đá', 'Thêm vũng nước', 'Bi nhỏ, nhiều đá'][l],
   nhuongText: (l) => `Ván sau ${MAY[l].ten} nhường bạn một chút`,
   kieu: [
-    { ten: 'Ăn bi', loi: 'Bắn viên nào văng khỏi vòng thì ăn viên đó và được bắn tiếp, mỗi lượt nhiều nhất 3 cú. Hết bi thì đếm.', lead: 'Bắn bi trong vòng, tui ăn được', unit: 'viên bi',
+    { ten: 'Ăn bi', loi: 'Bắn viên nào văng khỏi vòng thì ăn viên đó và được bắn tiếp, mỗi lượt nhiều nhất 3 cú. Hết bi thì đếm.', lead: 'Bắn bi trong vòng, tớ ăn được', unit: 'viên bi',
       hinh: (c, w, h) => { nen(c, w, h); ranh(c, () => c.ellipse(w * 0.52, h * 0.46, w * 0.3, h * 0.36, 0, 0, TAU), 4); [[0.44, 0.36], [0.6, 0.34], [0.52, 0.6]].forEach(([x, y], i) => vien(c, w * x, h * y, h * 0.11, i)); vien(c, w * 0.17, h * 0.8, h * 0.14, 0.5, '#1f8f8a'); } },
-    { ten: 'Vào lỗ', loi: 'Đưa bi vào lỗ được 1 điểm và có quyền bắn. Bắn trúng bi bạn được 2 điểm, rồi lại đi tìm lỗ.', lead: 'Bắn bi vào lỗ, tui được', unit: 'điểm', titles: ['Lỗ ở đâu ta', 'Vào lỗ ngọt xớt', 'Lỗ nào cũng vào', 'Tay búng êm ru', 'Trạng bi cả làng'],
+    { ten: 'Vào lỗ', loi: 'Đưa bi vào lỗ được 1 điểm và có quyền bắn. Bắn trúng bi bạn được 2 điểm, rồi lại đi tìm lỗ.', lead: 'Bắn bi vào lỗ, tớ được', unit: 'điểm', titles: ['Lỗ ở đâu ta', 'Vào lỗ ngọt xớt', 'Lỗ nào cũng vào', 'Tay búng êm ru', 'Trạng bi cả làng'],
       hinh: (c, w, h) => { nen(c, w, h); loDat(c, w * 0.62, h * 0.42, h * 0.2); vien(c, w * 0.62, h * 0.45, h * 0.12, 0); vien(c, w * 0.26, h * 0.7, h * 0.14, 0.8, '#e0567a'); } },
-    { ten: 'Tam giác', loi: 'Xếp bi vào tam giác. Mỗi lượt bắn một cú từ vạch, viên nào văng ra là của mình.', lead: 'Đánh tam giác, tui ăn được', unit: 'viên bi',
+    { ten: 'Tam giác', loi: 'Xếp bi vào tam giác. Mỗi lượt bắn một cú từ vạch, viên nào văng ra là của mình.', lead: 'Đánh tam giác, tớ ăn được', unit: 'viên bi',
       hinh: (c, w, h) => { nen(c, w, h); ranh(c, () => { c.moveTo(w * 0.5, h * 0.07); c.lineTo(w * 0.8, h * 0.76); c.lineTo(w * 0.2, h * 0.76); c.closePath(); }, 4); [[0.5, 0.32], [0.43, 0.5], [0.57, 0.5], [0.36, 0.67], [0.5, 0.67], [0.64, 0.67]].forEach(([x, y], i) => vien(c, w * x, h * y, h * 0.088, i)); } },
-    { ten: 'Chạm bi', loi: 'Mỗi người một viên trên sân. Chạm bi bạn được 1 điểm và bắn tiếp, mỗi lượt nhiều nhất 3 cú. Đủ điểm trước thì thắng.', lead: 'Bắn chạm bi, tui được', unit: 'điểm', titles: ['Bi bạn né hay quá', 'Chạm cái cốp', 'Ngắm đâu dính đó', 'Không ai thoát', 'Trạng bi cả làng'],
+    { ten: 'Chạm bi', loi: 'Mỗi người một viên trên sân. Chạm bi bạn được 1 điểm và bắn tiếp, mỗi lượt nhiều nhất 3 cú. Đủ điểm trước thì thắng.', lead: 'Bắn chạm bi, tớ được', unit: 'điểm', titles: ['Bi bạn né hay quá', 'Chạm cái cốp', 'Ngắm đâu dính đó', 'Không ai thoát', 'Trạng bi cả làng'],
       hinh: (c, w, h) => { nen(c, w, h); vien(c, w * 0.3, h * 0.66, h * 0.16, 0.4, '#1f8f8a'); vien(c, w * 0.66, h * 0.36, h * 0.16, 1.2, '#e8a530'); c.strokeStyle = '#fff3c4'; c.lineWidth = 3; c.lineCap = 'round'; c.setLineDash([1, 7]); c.beginPath(); c.moveTo(w * 0.4, h * 0.58); c.lineTo(w * 0.56, h * 0.45); c.stroke(); c.setLineDash([]); } },
   ],
 };

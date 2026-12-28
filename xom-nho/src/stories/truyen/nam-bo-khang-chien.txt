@@ -15,7 +15,7 @@ vai tay = Lính Pháp | ao:#c9b88a quan:#c9b88a mu:coi mau:#e9e2d6 da:#f2cda8
 + co-sao -1.9 -0.8; co-sao 1.9 -0.8
 * dan-co 7 0 -1.8 4.6
 Sài Gòn mùa thu năm 1945 rợp cờ đỏ sao vàng. Bé Sen lần đầu được đi học, lần đầu được hát to giữa phố mà không sợ ai.
-sen> Chị Tư ơi, nước mình độc lập rồi, vui quá trời!
+sen> Chị Tư ơi, nước mình độc lập rồi, vui quá!
 ? Mùa thu năm 1945, vì sao người Sài Gòn vui? | Nước nhà vừa độc lập | Có tuyết rơi | Được nghỉ Tết | Có xiếc | Niềm vui ấy mới được chưa đầy một tháng.
 
 == phosaigon dem
@@ -38,7 +38,7 @@ lua> Tầm vông vạt nhọn, đi thôi bà con!
 @ tu 0 0 quyet keo; sen 0.9 0.3 quyet; lua -0.95 0 quyet
 + ban -1.8 -0.4 20; xe-dap 1.8 -0.4 40 0.9; giuong 0 -1.6 0 1
 Cả thành phố bãi công, chợ đóng cửa, điện nước ngừng. Người dân khiêng bàn, giường, tủ ra chặn đường. Quân Pháp bị vây giữa một thành phố im lìm.
-sen> Con góp cái ghế của con nè chị!
+sen> Em góp cái ghế của em này chị!
 ? Người dân lấy gì chặn đường quân giặc? | Bàn, giường, tủ | Bánh mì | Hoa | Sách | Mỗi nhà góp một món thành chiến lũy.
 
 == ga som
@@ -52,24 +52,24 @@ bac> Miền Nam gọi, chúng tôi có mặt!
 == song chieu
 @ lua -0.4 0 quyet cheo; tu 0.6 0 vui; sen 1.4 0.3 vui
 + thuyen-nho -1.7 -1.2; cay-dua 1.7 -1.1; cay-dua -2.2 -1.4 180
-Giặc mạnh, quân ta rút về bưng biền, kênh rạch. Ở đó có Đồng Tháp Mười mênh mông lau sậy, có rừng tràm U Minh, có bà con giấu gạo nuôi quân.
-lua> Tàu to không vô được rạch nhỏ đâu!
-? Quân ta rút về đâu để kháng chiến lâu dài? | Kênh rạch, bưng biền | Nước Pháp | Đỉnh núi tuyết | Hà Nội | Sông nước Nam Bộ che chở cho người Nam Bộ.
+Giặc mạnh, quân ta rút về đầm lầy, kênh rạch. Ở đó có Đồng Tháp Mười mênh mông lau sậy, có rừng tràm U Minh, có bà con giấu gạo nuôi quân.
+lua> Tàu to không vào được rạch nhỏ đâu!
+? Quân ta rút về đâu để kháng chiến lâu dài? | Kênh rạch, đầm lầy | Nước Pháp | Đỉnh núi tuyết | Hà Nội | Sông nước Nam Bộ che chở cho người Nam Bộ.
 
 == rung
 @ lua 0 0 quyet gio; bac 0.95 0 vui
 + co-sao -1.9 -0.8; cay-dua 1.8 -1.2
 * ba-ba 6 0 -1.8 4.4
 Người Nam Bộ hát vang bài ca: mùa thu rồi, ngày hăm ba, ta đi theo tiếng kêu sơn hà nguy biến. Câu hát theo họ suốt chín năm.
-lua> Đêm nằm nhớ nhà thì hát một câu, là thấy khỏe liền!
+lua> Đêm nằm nhớ nhà thì hát một câu, là thấy khỏe ngay!
 ? "Ngày hăm ba" trong bài hát là ngày nào? | 23 tháng 9 | 23 tháng Chạp | 23 tháng 5 | 23 tháng 1 | Bài hát tên là Nam Bộ kháng chiến của nhạc sĩ Tạ Thanh Sơn.
 
 == nha dem
 @ tu -0.4 0 vui viet; sen 0.6 0.2 cuoi viet
 + den-dau 0.2 0.9; sach 1.8 -0.2
-Trong bưng, thiếu giấy thì viết lên lá chuối, thiếu mực thì lấy trái mồng tơi. Bé Sen vẫn học, vì ngày độc lập đã dạy em rằng mình được quyền đi học.
+Trong chiến khu, thiếu giấy thì viết lên lá chuối, thiếu mực thì lấy quả mồng tơi. Bé Sen vẫn học, vì ngày độc lập đã dạy em rằng mình được quyền đi học.
 sen> Mực tím mồng tơi viết đẹp quá chị ơi!
-? Thiếu mực, bé Sen viết bằng gì? | Nước trái mồng tơi | Nước mắm | Nước dừa | Sơn | Khó khăn mấy cũng không bỏ học.
+? Thiếu mực, bé Sen viết bằng gì? | Nước quả mồng tơi | Nước mắm | Nước dừa | Sơn | Khó khăn mấy cũng không bỏ học.
 
 == chienkhu vang
 @ lua 0 0 vui; bac -0.95 0 vui; tu 1 0 cuoi

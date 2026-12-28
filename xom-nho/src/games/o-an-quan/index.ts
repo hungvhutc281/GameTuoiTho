@@ -154,7 +154,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'o-an-quan', stats: ['điểm'], auto: false, lead: 'Chơi ô ăn quan tui được', unit: 'điểm',
+  id: 'o-an-quan', stats: ['điểm'], auto: false, lead: 'Chơi ô ăn quan tớ được', unit: 'điểm',
   goals: [1, 1, 1, 1], goalText: (_n, l) => `Thắng ${FOES[l].ten}, ${FOES[l].note}`,
   titles: ['Thua keo này bày keo khác', 'Thắng ván đầu tay', 'Tay rải sỏi cừ', 'Kỳ thủ sân gạch', 'Trạng ô ăn quan'],
   nguoi: [1, 2], chung: [2], chungMotMuc: true, luatMot: 'Đấu với bạn trong xóm. Mức càng cao, bạn máy càng biết tính trước.',

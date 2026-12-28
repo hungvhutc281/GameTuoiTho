@@ -138,7 +138,7 @@ export function create(s: Stage): Game {
         c.fillStyle = '#ffe9cf'; c.font = '700 15px "Be Vietnam Pro", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(k >= 1 ? 'Tới tầm rồi!' : 'Đang bước tới…', w / 2, y - 17);
         caller(c); buttons(c);
       }
-      if (!over) s.prompt(phase === 'nhin' ? 'Nhớ chỗ niêu có kẹo!' : phase === 'di' && round === from + 1 && round < 4 ? 'Nghe Hoa chỉ, bước trái phải' : phase === 'di' && round === 4 ? 'Coi chừng Tèo chỉ bậy!' : '');
+      if (!over) s.prompt(phase === 'nhin' ? 'Nhớ chỗ niêu có kẹo!' : phase === 'di' && round === from + 1 && round < 4 ? 'Nghe Hoa chỉ, bước trái phải' : phase === 'di' && round === 4 ? 'Cẩn thận Tèo chỉ sai!' : '');
     },
     down(px, py) {
       if (phase !== 'di') return;
@@ -152,7 +152,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'dap-nieu', stats: ['niêu'], lives: 3, lead: 'Bịt mắt mà tui đập trúng', unit: 'niêu',
+  id: 'dap-nieu', stats: ['niêu'], lives: 3, lead: 'Bịt mắt mà tớ đập trúng', unit: 'niêu',
   luotGiay: 90,
   goals: [5, 5, 6, 9], thu: 2, goalText: (n, l) => `Đập trúng ${n} niêu kẹo${['', ', Tèo hay chỉ bậy', ', bịt mắt đi rất lảo đảo', ', lảo đảo và ít thời gian'][l]}`,
   titles: ['Đập vào không khí', 'Trúng niêu có quà', 'Đập đâu trúng đó', 'Tai thính nhất hội', 'Bịt mắt như không'],

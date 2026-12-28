@@ -178,7 +178,7 @@ export async function storyQuiz(root: HTMLElement, id: string) {
     c.drawImage(img, (w - img.width * s) / 2, (h - img.height * s) / 2, img.width * s, img.height * s);
   };
   return playQuiz(root, {
-    part: 'chuyen', id, lead: `Tui đố chuyện ${m.ten} được`, rules: RULES,
+    part: 'chuyen', id, lead: `Tớ đố chuyện ${m.ten} được`, rules: RULES,
     titles: ['Đọc lại rồi thử tiếp nhé', 'Tai thính lắm', 'Nhớ chuyện dai', 'Thuộc sử làu làu', 'Trạng Sử của xóm'],
     make: (l, n) => makeStory(id, chuyen, l, n), back,
     draw(c, w, h, _q, k) {

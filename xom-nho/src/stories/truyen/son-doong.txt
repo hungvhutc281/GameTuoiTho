@@ -20,7 +20,7 @@ reu> Trong hang có người khổng lồ ở không bà?
 @ ti 0 0 ngac chi; reu 0.95 0.3 ngac
 + da -1.8 -0.5 0 1.4; da 1.9 -1 0 1.5
 Khoảng năm 1991, ông Hồ Khanh, người trong vùng, đi rừng gặp mưa, nép vào một vách đá. Từ khe tối, gió lạnh phả ra, sương bay mù mịt, nước gầm như sấm.
-ti> Nghe đâu ông ấy sợ quá, không dám vào, rồi quên luôn lối!
+ti> Nghe đâu ông ấy sợ quá, không dám vào, rồi quên mất lối!
 ? Ông Hồ Khanh thấy gì ở cửa hang? | Gió lạnh, sương mù và tiếng nước gầm | Vàng bạc | Con rồng | Chiếc ô tô | Rừng rậm mênh mông, tìm lại một cửa hang khó như tìm kim.
 
 == lang

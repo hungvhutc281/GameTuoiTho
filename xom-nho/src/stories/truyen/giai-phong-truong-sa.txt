@@ -23,7 +23,7 @@ chi> Biển đảo là máu thịt của Tổ quốc. Đi ngay trong đêm nay!
 * hai-quan 4 0 -1.8 3.6
 Rạng sáng 11 tháng 4, ba con tàu nhỏ rời cảng Đà Nẵng. Vẫn là những con tàu không số, giả làm tàu đánh cá, chở đầy đặc công nước.
 song> Tàu mình bé tí thế này mà ra tận Trường Sa hả anh?
-? Đoàn quân đi bằng phương tiện gì? | Tàu nhỏ giả tàu đánh cá | Tàu ngầm lớn | Máy bay | Xe lửa | Bao năm chở vũ khí vào Nam, nay tàu lại làm nhiệm vụ mới.
+? Đoàn quân đi bằng phương tiện gì? | Tàu nhỏ giả tàu đánh cá | Tàu ngầm lớn | Máy bay | Tàu hỏa | Bao năm chở vũ khí vào Nam, nay tàu lại làm nhiệm vụ mới.
 
 == thuyen
 @ khoi -0.5 0 binh chi y:0.32; song 0.6 0 lo y:0.32

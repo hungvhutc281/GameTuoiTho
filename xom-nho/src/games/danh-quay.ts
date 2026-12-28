@@ -157,7 +157,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'danh-quay', stats: ['giây', 'hạ'], lead: 'Quay của tui đứng', unit: 'giây',
+  id: 'danh-quay', stats: ['giây', 'hạ'], lead: 'Quay của tớ đứng', unit: 'giây',
   luotGiay: 90,
   goals: [14, 20, 41, 48], thu: 8, goalText: (n) => `Giữ quay đứng ${n} giây`,
   titles: ['Quay còn lảo đảo', 'Quay đã êm', 'Quay tít mù', 'Chúa tể vòng quay', 'Quay thần không đổ'],

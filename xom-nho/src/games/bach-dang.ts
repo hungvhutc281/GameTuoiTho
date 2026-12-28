@@ -64,7 +64,7 @@ export function create(s: Stage): Game {
     beat = 1; sfx.drum(1); s.shake(0.3); navigator.vibrate?.(50);
     const off = Math.abs(tide - good);
     quality = off < span * 0.45 ? 1 : off < span ? 0.85 : clamp(0.75 - (off - span) * 1.6, 0.3, 0.75);
-    s.float(off < span * 0.45 ? 'Đúng con nước!' : off < span ? 'Được rồi!' : tide > good ? 'Hơi sớm, cọc còn chìm' : 'Hơi trễ, thuyền kịp chạy', s.w / 2, s.h * 0.24, off < span ? '#ffd23f' : '#ffb0a0', 26, 1.6);
+    s.float(off < span * 0.45 ? 'Đúng con nước!' : off < span ? 'Được rồi!' : tide > good ? 'Hơi sớm, cọc còn chìm' : 'Hơi muộn, thuyền kịp chạy', s.w / 2, s.h * 0.24, off < span ? '#ffd23f' : '#ffb0a0', 26, 1.6);
     flee(); enter('rut'); intro = 0;
   };
 
@@ -187,7 +187,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'bach-dang', stats: ['thuyền', 'cọc'], auto: false, lead: 'Tui giữ được', unit: 'thuyền',
+  id: 'bach-dang', stats: ['thuyền', 'cọc'], auto: false, lead: 'Tớ giữ được', unit: 'thuyền',
   luotGiay: 0,
   goals: [6, 7, 8, 9], thu: 4, goalText: (n, l) => `Cắm cọc ${PLANTS[l]} giây, giữ ${n} trên ${SHIPS} thuyền`,
   titles: ['Mới học con nước', 'Cắm cọc có nghề', 'Tướng giỏi bày mưu', 'Thuộc từng con nước', 'Danh tướng Bạch Đằng'],

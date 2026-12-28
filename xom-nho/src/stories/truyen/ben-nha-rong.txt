@@ -53,7 +53,7 @@ thanh> Đây, tiền đây! Chúng ta sẽ làm việc. Làm bất cứ việc g
 + vali -0.7 0.3
 * dan-pho 4 0.4 -1.9 3
 Ngày 5 tháng 6 năm 1911, trên bến Nhà Rồng, chàng trai hai mươi mốt tuổi bước lên con tàu buôn Pháp La-tu-sơ Tơ-rê-vin, lấy tên mới là Văn Ba.
-be> Anh ơi, chừng nào anh về?
+be> Anh ơi, bao giờ anh về?
 ? Anh Thành rời bến Nhà Rồng ngày nào? | 5 tháng 6 năm 1911 | 2 tháng 9 năm 1945 | 7 tháng 5 năm 1954 | 1 tháng 1 năm 2000 | Bến Nhà Rồng ở bên sông Sài Gòn.
 
 == lo
@@ -83,5 +83,5 @@ thanh> Thì ra ở đâu cũng có người bị áp bức như dân mình.
 + co-sao -1.9 -0.8; hoa-sen 1.9 0.2
 * dan-pho 5 0 -1.9 4.2
 Ba mươi năm sau, người ra đi ấy trở về, đem theo con đường cứu nước. Đó là Chủ tịch Hồ Chí Minh. Bến Nhà Rồng ngày nay là bảo tàng, ngày nào cũng đông khách.
-be> Hai bàn tay mình cũng làm được nhiều việc lắm đó!
+be> Hai bàn tay mình cũng làm được nhiều việc lắm đấy!
 ? Người thanh niên năm ấy sau này là ai? | Chủ tịch Hồ Chí Minh | Phan Bội Châu | Vua Duy Tân | Trần Phú | Người ra đi năm 1911 và trở về nước năm 1941.

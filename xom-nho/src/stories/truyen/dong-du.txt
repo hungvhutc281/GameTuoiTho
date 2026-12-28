@@ -82,5 +82,5 @@ chau> Ta như con chim gãy cánh, nhưng các con sẽ bay tiếp.
 + sach 1.7 -0.2; co-sao -1.9 -0.8; hoa-dao 1.9 -0.9
 * hoc-tro 6 0 -1.8 4.4
 Phong trào Đông Du dừng lại, nhưng đã thắp lên một ý nghĩ mới: muốn cứu nước thì phải mở mắt nhìn ra thế giới mà học. Ngày nay bạn trẻ Việt Nam đi học khắp năm châu.
-tam> Học để về xây nước mình, vẫn là Đông Du đó thôi!
+tam> Học để về xây nước mình, vẫn là Đông Du đấy thôi!
 ? Phong trào Đông Du dạy ta điều gì? | Học cái hay của thế giới để giúp nước | Đi xa là vui | Không cần học | Chỉ nên ở nhà | Ý chí học tập ấy vẫn còn đến hôm nay.

@@ -130,7 +130,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'chuyen', stats: ['que', 'bàn'], lives: 3, lead: 'Chơi chuyền tui nhặt được', unit: 'que',
+  id: 'chuyen', stats: ['que', 'bàn'], lives: 3, lead: 'Chơi chuyền tớ nhặt được', unit: 'que',
   luotGiay: 90,
   goals: [20, 30, 50, 60], thu: 5, goalText: (n, l) => `Nhặt ${n} que${[': xong bàn mốt, bàn đôi', ', phải tự tay bắt bóng', ', vào từ bàn đôi, bóng rơi nhanh', ', vào từ bàn đôi, bóng rơi rất nhanh'][l]}`,
   titles: ['Bóng lăn mất rồi', 'Tay nhặt tay bắt', 'Lên bàn đều đều', 'Tay nhanh như chớp', 'Cao thủ chơi chuyền'],

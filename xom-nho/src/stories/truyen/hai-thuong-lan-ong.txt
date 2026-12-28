@@ -22,7 +22,7 @@ trac> Cầm gươm chẳng cứu được ai cả. Ta phải tìm con đường 
 @ trac -0.4 0 vui; cun 0.7 0.3 vui chi
 + cay 1.9 -0.9; noi -1.7 0 0 0.8
 Chàng bị ốm nặng, được một thầy thuốc giỏi chữa khỏi. Từ đó chàng mê nghề thuốc, ngày đêm đọc sách, lên núi hái lá, nếm thử từng vị đắng, cay.
-cun> Anh ơi, lá này đắng nghét, sao anh cứ nhấm hoài vậy?
+cun> Anh ơi, lá này đắng nghét, sao anh cứ nhấm mãi thế?
 ? Vì sao chàng mê nghề thuốc? | Được thầy thuốc chữa khỏi bệnh | Vì thích màu xanh | Vì muốn giàu | Vì sợ kim | Người từng ốm hiểu người ốm cần gì.
 
 == nha
@@ -79,5 +79,5 @@ ong> Về với mùi lá thuốc, sướng hơn ở lầu son gác tía!
 @ cun -0.4 0.3 vui chap; bac 0.6 0 vui chap
 + co-theu 1.9 -0.8; hoa-dao -1.8 -0.7
 Ông mất năm 1791. Ngày nay ngành y nước ta tôn ông là ông tổ của nghề thuốc cổ truyền. Lời dạy của ông vẫn được treo trong nhiều bệnh viện.
-cun> Lương y như từ mẫu, nghĩa là thầy thuốc như mẹ hiền đó!
+cun> Lương y như từ mẫu, nghĩa là thầy thuốc như mẹ hiền đấy!
 ? "Lương y như từ mẫu" nghĩa là gì? | Thầy thuốc như mẹ hiền | Thuốc rất đắng | Mẹ biết nấu ăn | Bác sĩ rất cao | Ông Lười để lại tấm gương chăm chỉ và nhân hậu.

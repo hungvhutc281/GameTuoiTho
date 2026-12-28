@@ -60,5 +60,5 @@ export function thongTin(o: Omit<Info, 'part' | 'stats' | 'auto' | 'goals' | 'ki
 }
 /** Mở trò; máy không vẽ được 3D thì mời sang trò khác thay vì để trang trắng. */
 export function moTro(root: HTMLElement, info: Info, kb: KichBan, ten: string) {
-  try { const off = play(root, info, taoTro(kb)); return () => { off(); san?.K.stop(); san = null; }; } catch (e) { console.warn(e); san = null; root.innerHTML = `<main class="page"><h1>${ten}</h1><p class="lead">Máy này chưa mở được cảnh 3D. Mình ra sân đình chơi trò khác nha, vui không kém!</p><a class="btn main" href="#/san-dinh">Ra sân đình</a></main>`; }
+  try { const off = play(root, info, taoTro(kb)); return () => { off(); san?.K.stop(); san = null; }; } catch (e) { console.warn(e); san = null; root.innerHTML = `<main class="page"><h1>${ten}</h1><p class="lead">Máy này chưa mở được cảnh 3D. Mình ra sân đình chơi trò khác nhé, vui không kém!</p><a class="btn main" href="#/san-dinh">Ra sân đình</a></main>`; }
 }

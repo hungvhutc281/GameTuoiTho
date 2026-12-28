@@ -21,7 +21,7 @@ mit> Mẹ ơi, ông kia tóc xoăn, mũi cao ghê!
 @ rhodes -0.4 0 ngac nghi; me 0.6 0 cuoi; mit 1.3 0.3 cuoi
 + gieng -1.9 -0.8; gio-ca 2.2 0
 Ông mới tới, nghe người Việt nói chuyện mà cứ tưởng chim hót líu lo. Cùng một tiếng, đổi giọng một chút là sang nghĩa khác, khó ơi là khó!
-rhodes> Ma, má, mà, mạ… Trời ơi, tôi vừa gọi ai vậy?
+rhodes> Ma, má, mà, mạ… Trời ơi, tôi vừa gọi ai thế?
 ? Ông Đắc Lộ thấy tiếng Việt giống gì? | Tiếng chim hót | Tiếng sấm | Tiếng trống | Tiếng xe | Tiếng Việt có sáu thanh, nghe trầm bổng như hát.
 
 == san
@@ -63,7 +63,7 @@ rhodes> Từ nay, tiếng nói của xứ ấy đã nằm trên trang giấy.
 @ ky 0 0 vui dua; mit -0.9 0.3 vui; me 0.95 0 ngac
 + bao-giay -1.8 0; bao-giay 1.8 0.1
 Hơn hai trăm năm sau, năm 1865, tờ Gia Định báo ra đời ở Sài Gòn, in bằng chữ Quốc ngữ. Người dân lần đầu được đọc báo viết đúng tiếng mình nói hằng ngày.
-ky> Báo đây! Biết hai mươi mấy chữ cái là đọc được liền!
+ky> Báo đây! Biết hai mươi mấy chữ cái là đọc được ngay!
 ? Tờ báo chữ Quốc ngữ đầu tiên tên là gì? | Gia Định báo | Báo Thiếu nhi | Báo Mặt Trăng | Báo Thể thao | Ông Trương Vĩnh Ký là người có công lớn với tờ báo này.
 
 == san chieu

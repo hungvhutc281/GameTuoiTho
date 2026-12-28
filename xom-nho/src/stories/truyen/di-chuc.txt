@@ -46,7 +46,7 @@ hoa> Bác ơi, cháu ăn kẹo rồi, còn cái này cháu để dành cho em!
 * dan 5 0 -1.8 4.2
 Trong thư, Bác dặn phải chăm lo cho dân, cho đồng bào nghèo, cho người thương binh; chiến tranh xong thì miễn thuế nông nghiệp một năm cho bà con.
 bac> Đầu tiên là công việc đối với con người.
-? Bác dặn sau chiến tranh phải lo điều gì trước tiên? | Con người | Lâu đài | Xe hơi | Vàng bạc | Bác luôn nghĩ tới người dân trước.
+? Bác dặn sau chiến tranh phải lo điều gì trước tiên? | Con người | Lâu đài | Ô tô | Vàng bạc | Bác luôn nghĩ tới người dân trước.
 
 == rung am
 @ bac 0 0 buon nghi; chu 0.95 0 buon

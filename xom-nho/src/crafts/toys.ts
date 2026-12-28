@@ -61,7 +61,7 @@ const bulb = (c: Ctx, x: number, y: number, on: boolean) => { if (on) { const g 
 
 export const TOYS: Toy[] = [
   {
-    id: 'qua-cau-giay', lead: 'Tui làm quả cầu giấy được',
+    id: 'qua-cau-giay', lead: 'Tớ làm quả cầu giấy được',
     steps: [
       { say: 'Cắt giấy thành tua theo nét đứt', kind: 've', path: TUA, tool: 'keo' },
       { say: 'Kéo long đền vào giữa tờ giấy', kind: 'keo', from: [0.72, 0.72], to: [0, 0.24] },
@@ -87,7 +87,7 @@ export const TOYS: Toy[] = [
     why: 'Long đền nặng nên luôn rơi xuống trước. Tua giấy cản gió giữ cho cầu đứng thẳng.',
   },
   {
-    id: 'thuyen-giay', lead: 'Tui gấp thuyền giấy được',
+    id: 'thuyen-giay', lead: 'Tớ gấp thuyền giấy được',
     steps: [
       { say: 'Kéo mép trên xuống để gấp đôi', kind: 'keo', from: [0, -0.7], to: [0, 0.66] },
       { say: 'Gấp góc trái vào giữa', kind: 'keo', from: [-0.74, -0.04], to: [-0.03, 0.5] },
@@ -121,7 +121,7 @@ export const TOYS: Toy[] = [
     why: 'Lòng thuyền rỗng đẩy được nhiều nước hơn sức nặng của giấy, nên thuyền nổi. Tô sáp màu dưới đáy thì lâu ngấm.',
   },
   {
-    id: 'dien-thoai-ong-bo', lead: 'Tui làm điện thoại ống bơ được',
+    id: 'dien-thoai-ong-bo', lead: 'Tớ làm điện thoại ống bơ được',
     steps: [
       { say: 'Nhờ người lớn đục đáy: chạm đúng vạch xanh', kind: 'canh', times: 2, hit: 'Cộc!' },
       { say: 'Luồn dây từ ống này sang ống kia', kind: 've', path: WIRE, tool: 'day' },
@@ -145,7 +145,7 @@ export const TOYS: Toy[] = [
     why: 'Tiếng nói làm đáy cốc rung. Dây căng truyền rung sang cốc bên kia. Dây chùng thì rung bị tắt giữa đường.',
   },
   {
-    id: 'con-quay-bia', lead: 'Tui làm con quay được',
+    id: 'con-quay-bia', lead: 'Tớ làm con quay được',
     steps: [
       { say: 'Cắt hình tròn cho thật tròn', kind: 've', path: CIRCLE, tool: 'keo' },
       { say: 'Tô một vòng xoắn ốc từ trong ra', kind: 've', path: SPIRAL, tool: 'but' },
@@ -170,7 +170,7 @@ export const TOYS: Toy[] = [
     why: 'Đang quay nhanh thì con quay cố giữ nguyên trục nên không đổ. Quay bị lắc là do lỗ lệch tâm.',
   },
   {
-    id: 'trong-lon', lead: 'Tui làm trống lon được',
+    id: 'trong-lon', lead: 'Tớ làm trống lon được',
     steps: [
       { say: 'Cắt bỏ cổ quả bóng', kind: 've', path: arc(0, 0.02, 0.5, 0.5, Math.PI * 0.86, Math.PI * 0.14, 0.7, 30), tool: 'keo' },
       { say: 'Kéo bóng trùm lên miệng lon', kind: 'keo', from: [0, -0.8], to: [0, -0.34] },
@@ -193,7 +193,7 @@ export const TOYS: Toy[] = [
     why: 'Gõ vào mặt trống làm không khí trong lon rung theo. Mặt càng căng thì tiếng càng cao.',
   },
   {
-    id: 'phao-dat', lead: 'Tui nặn pháo đất được',
+    id: 'phao-dat', lead: 'Tớ nặn pháo đất được',
     steps: [
       { say: 'Nhào đất cho dẻo, xoay đều tay', kind: 'quan', at: [0, 0.05], r: 0.56, turns: 4 },
       { say: 'Nặn miệng bát thật tròn', kind: 've', path: arc(0, 0.05, 0.62, 0.62, -Math.PI / 2, Math.PI * 1.5, 0.72, 80), tool: 'tay' },
@@ -216,7 +216,7 @@ export const TOYS: Toy[] = [
     why: 'Không khí bị nhốt trong lòng bát, ép mạnh thì bục ra ở chỗ mỏng nhất là đáy. Miệng bát phải bằng để hơi không thoát ra ngoài.',
   },
   {
-    id: 'trau-la', lead: 'Tui làm trâu lá được',
+    id: 'trau-la', lead: 'Tớ làm trâu lá được',
     steps: [
       { say: 'Xé mép lá bên trái làm sừng', kind: 've', path: [[-0.14, -0.7], [-0.27, -0.45], [-0.34, -0.15], [-0.34, 0.15]], tool: 'tay' },
       { say: 'Xé mép lá bên phải', kind: 've', path: [[0.14, -0.7], [0.27, -0.45], [0.34, -0.15], [0.34, 0.15]], tool: 'tay' },
@@ -245,7 +245,7 @@ export const TOYS: Toy[] = [
     why: 'Lá để hơi héo thì mất bớt nước nên dẻo, cuộn không gãy. Mỗi vùng làm trâu lá một kiểu, hỏi ông bà xem quê mình làm thế nào nhé.',
   },
   {
-    id: 'dieu-giay', lead: 'Tui làm diều giấy được',
+    id: 'dieu-giay', lead: 'Tớ làm diều giấy được',
     steps: [
       { say: 'Đặt nan ngang lên nan dọc', kind: 'keo', from: [0, 0.86], to: [0, -0.32] },
       { say: 'Quấn dây chỗ hai nan giao nhau', kind: 'quan', at: [0, -0.32], r: 0.42, turns: 3 },
@@ -272,7 +272,7 @@ export const TOYS: Toy[] = [
     why: 'Dây lèo giữ diều nghiêng để gió đẩy lên. Diều chao đảo thì nối dài đuôi; diều không lên thì dịch nút buộc trên dây lèo.',
   },
   {
-    id: 'den-lon', lead: 'Tui làm đèn lon được',
+    id: 'den-lon', lead: 'Tớ làm đèn lon được',
     steps: [
       { say: 'Vẽ bông hoa lên thân lon', kind: 've', path: FLOWER, tool: 'but' },
       { say: 'Người lớn đục lỗ theo nét: chạm đúng vạch', kind: 'canh', times: 3, hit: 'Cộc!' },
@@ -296,7 +296,7 @@ export const TOYS: Toy[] = [
     why: 'Ánh sáng đi thẳng qua từng lỗ nhỏ nên in nguyên hình bông hoa lên tường. Đưa đèn ra xa tường thì hoa to ra.',
   },
   {
-    id: 'den-ong-sao', lead: 'Tui làm đèn ông sao được',
+    id: 'den-ong-sao', lead: 'Tớ làm đèn ông sao được',
     steps: [
       { say: 'Nối năm que tre thành ngôi sao', kind: 've', path: PENTA, tool: 'day' },
       { say: 'Chồng ngôi sao thứ hai lên', kind: 'keo', from: [0.5, 0.62], to: [0, 0] },

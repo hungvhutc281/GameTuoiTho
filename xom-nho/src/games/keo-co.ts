@@ -46,7 +46,7 @@ export function create(s: Stage): Game {
     if (k === da) return;
     da = k; tong++; mo = 1;
     if (Math.abs(o) < d.dep) { pos += 0.13; dung++; ghiDat(1); s.float('Dô ta!', s.w * 0.5, y, '#ffd23f', 30, 0.6); if (dung % 6 === 0) { pos += 0.08; sfx.reo(); s.float('Cả đội đều tay!', s.w / 2, s.h * 0.3, '#b9f07c', 24, 1); } }
-    else if (Math.abs(o) < d.duoc) { pos += 0.075; dung = 0; ghiDat(0.55); s.float(o < 0 ? 'Hơi sớm' : 'Hơi trễ', s.w * 0.5, y, '#fff', 21, 0.5); }
+    else if (Math.abs(o) < d.duoc) { pos += 0.075; dung = 0; ghiDat(0.55); s.float(o < 0 ? 'Hơi sớm' : 'Hơi muộn', s.w * 0.5, y, '#fff', 21, 0.5); }
     else { pos -= 0.03; dung = 0; sfx.miss(); s.float('Lệch nhịp!', s.w * 0.5, y, '#ffb0a0', 22, 0.6); }
     s.stat(1, dung);
   };
@@ -59,7 +59,7 @@ export function create(s: Stage): Game {
     if (q.so >= tayMoi) return;
     q.so++; q.mo = 1; mo = 1;
     if (Math.abs(o) < d.dep) { pos += 0.15 * luc * (1.3 - (0.6 * Math.abs(o)) / d.dep); q.dung++; ghiDat(1); s.float('Dô ta!', x, y, '#ffd23f', 26, 0.6); if (q.dung % (5 * tayMoi) === 0) { pos += 0.07 * phe; sfx.clap(); } }
-    else if (Math.abs(o) < d.duoc) { pos += 0.075 * luc; q.dung = 0; ghiDat(0.55); s.float(o < 0 ? 'Hơi sớm' : 'Hơi trễ', x, y, '#fff', 19, 0.5); }
+    else if (Math.abs(o) < d.duoc) { pos += 0.075 * luc; q.dung = 0; ghiDat(0.55); s.float(o < 0 ? 'Hơi sớm' : 'Hơi muộn', x, y, '#fff', 19, 0.5); }
     else { pos -= 0.03 * luc; q.dung = 0; s.float('Lệch nhịp!', x, y, '#ffb0a0', 19, 0.6); }
   };
 
@@ -163,7 +163,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'keo-co', stats: ['keo thắng', 'nhịp đều'], auto: false, lead: 'Đội tui kéo co thắng', unit: 'keo',
+  id: 'keo-co', stats: ['keo thắng', 'nhịp đều'], auto: false, lead: 'Đội tớ kéo co thắng', unit: 'keo',
   goals: [2, 2, 2, 2], goalText: (_n, l) => `Thắng ${DOI[l].ten} hai keo${['', '', ', trống dồn nhanh hơn', ', toàn đô vật nhí'][l]}`,
   nguoi: [1, 2, 4], chung: [2, 4], luotGiay: 0, luatMot: 'Đội bạn kéo với đội xóm khác, ai được hai keo trước là thắng.',
   luatChung: (n) => (n === 4 ? `${NGUOI[0].ten} với ${NGUOI[2].ten} giữ nửa trái, ${NGUOI[1].ten} với ${NGUOI[3].ten} giữ nửa phải. Mỗi nhịp trống phải đủ hai tay cùng chạm. Hai keo là thắng.` : 'Mỗi bạn giữ một nửa màn hình, cùng chạm theo nhịp trống. Ai đúng nhịp hơn thì dây về bên đó. Hai keo là thắng.'),

@@ -90,7 +90,7 @@ function motMinh(s: Stage): Game {
         ban.forEach((b, i) => {
           const X = bx(i), Y = by(i), g = giu < 0 && roi <= 0 && goi === i && bay.t > 0.06 && !over; if (g) { c.strokeStyle = '#ffd23f'; c.lineWidth = 6; c.beginPath(); c.ellipse(X, Y, bh() * (0.36 + 0.03 * Math.sin(clock * 12)), bh() * 0.12, 0, 0, TAU); c.stroke(); }
           if (chon === i) { c.fillStyle = 'rgba(185,240,124,.55)'; c.beginPath(); c.ellipse(X, Y, bh() * 0.34, bh() * 0.11, 0, 0, TAU); c.fill(); }
-          daCau(c, X, Y, bh() * (g ? 1.06 : 1), b.look, b.k, i < 2 ? 1 : -1, clock * 3 + i, { quay: i < 2 ? 0.5 : -0.5, tay: g, mood: g ? 'cuoi' : 'vui' }); chuThuong(c, g ? 'Đây nè!' : b.ten, X, Y + 14, g ? 17 : 14, '#fffdf6');
+          daCau(c, X, Y, bh() * (g ? 1.06 : 1), b.look, b.k, i < 2 ? 1 : -1, clock * 3 + i, { quay: i < 2 ? 0.5 : -0.5, tay: g, mood: g ? 'cuoi' : 'vui' }); chuThuong(c, g ? 'Đây này!' : b.ten, X, Y + 14, g ? 17 : 14, '#fffdf6');
         });
       }
       if (!roi && !over) { // vòng sáng thu lại quanh chỗ chân sẽ chạm cầu
@@ -171,14 +171,14 @@ export const create = (s: Stage): Game => (s.kieu === 2 ? quaLuoi(s) : motMinh(s
 
 const nen = (c: Ctx, w: number, h: number) => { c.fillStyle = '#bfe0d6'; c.fillRect(0, 0, w, h); c.fillStyle = '#d98d5c'; c.fillRect(0, h * 0.72, w, h * 0.28); };
 export const info: Info = {
-  id: 'da-cau', stats: ['điểm', 'đối thủ'], lives: 3, lead: 'Đá cầu, tui được', unit: 'điểm', auto: false, nguoi: [1, 2, 3, 4], luotGiay: 70,
+  id: 'da-cau', stats: ['điểm', 'đối thủ'], lives: 3, lead: 'Đá cầu, tớ được', unit: 'điểm', auto: false, nguoi: [1, 2, 3, 4], luotGiay: 70,
   luatChung: () => 'Mỗi bạn một bên lưới, ba nút ở nửa màn hình của mình. Để cầu rơi thì bạn kia được điểm. Ai được 5 điểm trước thì thắng.',
   goals: [1, 1, 1, 1], goalText: () => '', nhuongText: () => 'Ván sau cầu rơi chậm lại một chút',
   titles: ['Cầu bay lạc rồi', 'Chân khéo ghê', 'Cầu không chạm đất', 'Đôi chân có mắt', 'Vua đá cầu'],
   kieu: [
-    { ten: 'Tâng cầu', stats: ['lần'], loi: 'Cầu xuống tới chân thì chạm. Tâng càng nhiều càng tốt, rơi 3 lần là hết.', lead: 'Tâng cầu, tui được', unit: 'lần', dich: (l) => `Tâng ${DICH[0][l]} lần${['', ', cầu rơi nhanh hơn', ', cầu rơi nhanh', ', nhanh và chỉ hở chút xíu'][l]}`, hinh: (c, w, h) => { nen(c, w, h); daCau(c, w * 0.45, h * 0.92, h * 0.72, BI, 1, 1, 0); cau(c, w * 0.66, h * 0.3, h * 0.24, 0); } },
-    { ten: 'Chuyền vòng', stats: ['lần'], loi: 'Bạn nào giơ tay gọi thì chạm vào bạn ấy trước khi cầu tới chân mình.', lead: 'Chuyền cầu cả vòng, tui được', unit: 'đường chuyền', dich: (l) => `Chuyền trúng ${DICH[1][l]} lần${['', ', có lúc bạn khác gọi chen vào', ', hay đổi người gọi', ', nhanh và đổi người liên tục'][l]}`, hinh: (c, w, h) => { nen(c, w, h); NGUOI.slice(1, 4).forEach((p, i) => daCau(c, w * (0.2 + i * 0.3), h * (i === 1 ? 0.8 : 0.94), h * 0.62, p.look, 0, 1, 0, { tay: i === 2 })); cau(c, w * 0.5, h * 0.22, h * 0.2, 1.2); } },
-    { ten: 'Qua lưới', khongMang: true, chung: [2], loi: 'Đá sang chỗ trống bên kia lưới. Ai để cầu rơi thì mất điểm, tới 5 là thắng.', lead: 'Đá cầu qua lưới, tui được', unit: 'điểm', dich: (l) => `Tới 5 điểm trước Tèo${['', ', Tèo đá khá', ', Tèo đá hay', ', Tèo hôm nay bao sân'][l]}`, hinh: (c, w, h) => { nen(c, w, h); c.strokeStyle = '#fffdf6'; c.lineWidth = 3; c.beginPath(); c.moveTo(w / 2, h * 0.9); c.lineTo(w / 2, h * 0.4); c.stroke(); daCau(c, w * 0.22, h * 0.93, h * 0.6, BI, 1, 1, 0, { quay: 0.6 }); daCau(c, w * 0.78, h * 0.93, h * 0.6, NGUOI[2].look, 0, -1, 0, { quay: -0.6 }); cau(c, w * 0.55, h * 0.2, h * 0.2, -1.2); } },
+    { ten: 'Tâng cầu', stats: ['lần'], loi: 'Cầu xuống tới chân thì chạm. Tâng càng nhiều càng tốt, rơi 3 lần là hết.', lead: 'Tâng cầu, tớ được', unit: 'lần', dich: (l) => `Tâng ${DICH[0][l]} lần${['', ', cầu rơi nhanh hơn', ', cầu rơi nhanh', ', nhanh và chỉ hở chút xíu'][l]}`, hinh: (c, w, h) => { nen(c, w, h); daCau(c, w * 0.45, h * 0.92, h * 0.72, BI, 1, 1, 0); cau(c, w * 0.66, h * 0.3, h * 0.24, 0); } },
+    { ten: 'Chuyền vòng', stats: ['lần'], loi: 'Bạn nào giơ tay gọi thì chạm vào bạn ấy trước khi cầu tới chân mình.', lead: 'Chuyền cầu cả vòng, tớ được', unit: 'đường chuyền', dich: (l) => `Chuyền trúng ${DICH[1][l]} lần${['', ', có lúc bạn khác gọi chen vào', ', hay đổi người gọi', ', nhanh và đổi người liên tục'][l]}`, hinh: (c, w, h) => { nen(c, w, h); NGUOI.slice(1, 4).forEach((p, i) => daCau(c, w * (0.2 + i * 0.3), h * (i === 1 ? 0.8 : 0.94), h * 0.62, p.look, 0, 1, 0, { tay: i === 2 })); cau(c, w * 0.5, h * 0.22, h * 0.2, 1.2); } },
+    { ten: 'Qua lưới', khongMang: true, chung: [2], loi: 'Đá sang chỗ trống bên kia lưới. Ai để cầu rơi thì mất điểm, tới 5 là thắng.', lead: 'Đá cầu qua lưới, tớ được', unit: 'điểm', dich: (l) => `Tới 5 điểm trước Tèo${['', ', Tèo đá khá', ', Tèo đá hay', ', Tèo hôm nay bao sân'][l]}`, hinh: (c, w, h) => { nen(c, w, h); c.strokeStyle = '#fffdf6'; c.lineWidth = 3; c.beginPath(); c.moveTo(w / 2, h * 0.9); c.lineTo(w / 2, h * 0.4); c.stroke(); daCau(c, w * 0.22, h * 0.93, h * 0.6, BI, 1, 1, 0, { quay: 0.6 }); daCau(c, w * 0.78, h * 0.93, h * 0.6, NGUOI[2].look, 0, -1, 0, { quay: -0.6 }); cau(c, w * 0.55, h * 0.2, h * 0.2, -1.2); } },
   ],
 };
 export const mount = (root: HTMLElement) => play(root, info, create);

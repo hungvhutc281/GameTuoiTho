@@ -55,7 +55,7 @@ export function create(s: Stage): Game {
           <p class="rank">${xong ? 'Trốn xong hết rồi' : `Trốn tìm, ${n} người, bạn trốn ${k + 1} trên ${ai.length}`}</p>
           <canvas class="vai" aria-hidden="true"></canvas>
           <h3>${xong ? `${v.ten} đi tìm!` : `${k ? 'Đưa máy cho' : 'Mời'} ${v.ten}`}</h3>
-          <p class="sub">${xong ? `Đưa máy cho ${v.ten}. ${v.ten} làm cô Bống, có ${V.T} giây để tìm ${ai.length} bạn.` : k ? 'Mấy bạn khác quay mặt đi, đừng nhìn trộm nha.' : `Bốc thăm xong rồi: ${NGUOI[tim].ten} đi tìm. ${NGUOI[tim].ten} và mấy bạn khác quay mặt đi nha.`}</p>
+          <p class="sub">${xong ? `Đưa máy cho ${v.ten}. ${v.ten} làm cô Bống, có ${V.T} giây để tìm ${ai.length} bạn.` : k ? 'Mấy bạn khác quay mặt đi, đừng nhìn trộm nhé.' : `Bốc thăm xong rồi: ${NGUOI[tim].ten} đi tìm. ${NGUOI[tim].ten} và mấy bạn khác quay mặt đi nhé.`}</p>
           <button class="btn main" data-a>${v.ten} sẵn sàng</button>
         </div>`;
       paintInto(el.querySelector('.vai')!, (c, w, h) => { c.clearRect(0, 0, w, h); if (xong) { coBong2(c, w * 0.64, h * 0.98, h * 0.98, { che: true }); kid(c, w * 0.34, h * 0.95, h * 0.72, v.look, { view: 'front', stride: 0, running: false, arm: 0.9, mood: 'cuoi' }); } else kid(c, w / 2, h * 0.95, h * 0.88, v.look, { view: 'front', stride: 0, running: false, arm: 0.9, mood: 'cuoi' }); });
@@ -69,7 +69,7 @@ export function create(s: Stage): Game {
     const b = nutChon();
     if (dangChon >= 0 && x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) { chon.push(dangChon); dangChon = -1; sfx.right(); buoc = 'moi'; return; }
     let d0 = 36; for (const c of san.cho) { const [px, py] = cham1(c), d = hypot(px - x, py - y); if (d < d0) { d0 = d; dangChon = c.i; } }
-    if (d0 >= 36) return; const c = san.cho[dangChon]; if (chon.filter((k) => k === c.i).length >= c.suc) { sfx.wrong(); s.float('Chỗ này chật rồi, chọn chỗ khác nha!', s.w / 2, s.h * 0.2, '#ffb0a0', 19, 1.3); dangChon = -1; } else sfx.tap();
+    if (d0 >= 36) return; const c = san.cho[dangChon]; if (chon.filter((k) => k === c.i).length >= c.suc) { sfx.wrong(); s.float('Chỗ này chật rồi, chọn chỗ khác nhé!', s.w / 2, s.h * 0.2, '#ffb0a0', 19, 1.3); dangChon = -1; } else sfx.tap();
   };
 
   // ---------- Chuyện xảy ra trong ván ----------
@@ -162,11 +162,11 @@ export function create(s: Stage): Game {
     if (over) return ''; const B = V.bong, toi = V.be[0];
     if (kieu === 0) {
       if (B.pha === 'quet') return toi.o >= 0 ? 'Trong chỗ nấp thì an toàn' : 'Buông tay, đứng im!';
-      if (B.pha === 'demlai') return 'Đổi chỗ được rồi, chạy lẹ!';
+      if (B.pha === 'demlai') return 'Đổi chỗ được rồi, chạy nhanh!';
       if (B.pha === 'dem') return toi.o >= 0 ? (s.fresh ? 'Nấp im ở đây, hoặc tìm chỗ xa hơn' : '') : daChay < 1.2 ? 'Kéo ngón tay để chạy đi trốn' : s.fresh ? 'Chui vào vòng trắng để nấp' : '';
       if (toi.o < 0) return s.fresh || V.t < 6 ? 'Đang hở! Tìm chỗ nấp ngay' : ''; return s.fresh && V.t < 9 ? 'Đừng để ánh mắt vàng chiếu trúng' : '';
     }
-    if (B.pha === 'dem') return kieu === 1 ? 'Úp mặt vào gốc cây, không được hé mắt nha!' : 'Chuẩn bị…'; return s.fresh && V.t < 7 ? 'Kéo để đi, tới sát chỗ nấp để soi' : '';
+    if (B.pha === 'dem') return kieu === 1 ? 'Úp mặt vào gốc cây, không được hé mắt nhé!' : 'Chuẩn bị…'; return s.fresh && V.t < 7 ? 'Kéo để đi, tới sát chỗ nấp để soi' : '';
   };
 
   const buocChoi = (dt: number, c: Ctx) => {
@@ -201,7 +201,7 @@ export function create(s: Stage): Game {
 
 const dongQue = (c: Ctx, w: number, h: number) => { c.fillStyle = '#9fd6c4'; c.fillRect(0, 0, w, h); c.fillStyle = '#98bd5c'; c.fillRect(0, h * 0.4, w, h); };
 export const info: Info = {
-  id: 'tron-tim-xom', stats: ['giây', 'còn trốn'], auto: false, lead: 'Trốn cô Bống, tui trốn được', unit: 'giây',
+  id: 'tron-tim-xom', stats: ['giây', 'còn trốn'], auto: false, lead: 'Trốn cô Bống, tớ trốn được', unit: 'giây',
   goals: [1, 1, 1, 1], goalText: () => '', titles: ['Lộ mất rồi', 'Trốn khéo ghê', 'Im như cục đất', 'Có mà tìm đằng trời', 'Tàng hình cả xóm'],
   nguoi: [1], canh: BAN_DO.map((b) => b.ten), nen: (k) => (['dong', 'lang', 've', 'hoi'] as const)[k],
   soBan: { tu: 2, den: 15, dau: 8, loi: (n, k) => (k === 0 ? `Cô Bống đi tìm, bạn${n > 2 ? ` và ${n - 2} bạn nữa` : ''} đi trốn.` : k === 1 ? `Bạn làm cô Bống, ${n - 1} bạn đi trốn.` : `${n} người thật chung một máy: ${n - 1} người trốn, 1 người tìm.`) },
@@ -215,9 +215,9 @@ export const info: Info = {
   kieu: [
     { ten: 'Đi trốn', loi: 'Cô Bống đếm thì chạy đi nấp. Hết giờ chưa bị thấy, hoặc là người trốn cuối cùng thì thắng.', dich: (l) => `Trốn ${SO[l].giay} giây, ${['cô Bống đi chậm', 'cô Bống tinh mắt', 'cô Bống nhìn xa', 'cô Bống rất tinh'][l]}`,
       hinh: (c, w, h) => { dongQue(c, w, h); anhMat(c, w * 0.74, h * 0.92, w * 0.52, PI * 0.96, 0.32); coBong2(c, w * 0.78, h * 1.02, h * 0.98); haystack(c, w * 0.26, h * 0.98, h * 0.78, seeded(6)); kid(c, w * 0.12, h * 1.02, h * 0.58, TEO, { view: 'front', stride: 0, running: false, arm: 0.2, mood: 'lo' }); } },
-    { ten: 'Đi tìm', loi: 'Bạn làm cô Bống. Đếm xong thì đi soi từng chỗ nấp, nghe tiếng cười mà tìm cho hết.', lead: 'Làm cô Bống, tui tìm ra', unit: 'bạn', titles: ['Còn bạn chưa ra kìa', 'Mắt tinh ghê', 'Không ai trốn nổi', 'Thám tử xóm nhỏ', 'Mắt thần cả xóm'], dich: (l, n) => `Tìm ${n - 1} bạn trong ${gio(SO[l], n - 1)} giây`,
+    { ten: 'Đi tìm', loi: 'Bạn làm cô Bống. Đếm xong thì đi soi từng chỗ nấp, nghe tiếng cười mà tìm cho hết.', lead: 'Làm cô Bống, tớ tìm ra', unit: 'bạn', titles: ['Còn bạn chưa ra kìa', 'Mắt tinh ghê', 'Không ai trốn nổi', 'Thám tử xóm nhỏ', 'Mắt thần cả xóm'], dich: (l, n) => `Tìm ${n - 1} bạn trong ${gio(SO[l], n - 1)} giây`,
       hinh: (c, w, h) => { dongQue(c, w, h); coBong2(c, w * 0.26, h * 1.02, h, { nhin: 1 }); haystack(c, w * 0.7, h * 0.98, h * 0.72, seeded(9)); kid(c, w * 0.9, h * 1.02, h * 0.56, HOA, { view: 'front', stride: 0, running: false, arm: 0.8, mood: 'cuoi' }); } },
-    { ten: 'Chuyền máy', loi: 'Người thật chơi với nhau trên một máy. Từng người chọn chỗ trốn, rồi một người đi tìm.', chuyen: true, dich: (l) => ['Nhiều giờ để tìm', 'Giờ vừa đủ', 'Phải tìm thật lẹ', 'Chỉ dành cho mắt thần'][l],
+    { ten: 'Chuyền máy', loi: 'Người thật chơi với nhau trên một máy. Từng người chọn chỗ trốn, rồi một người đi tìm.', chuyen: true, dich: (l) => ['Nhiều giờ để tìm', 'Giờ vừa đủ', 'Phải tìm thật nhanh', 'Chỉ dành cho mắt thần'][l],
       hinh: (c, w, h) => { dongQue(c, w, h); [0, 1, 2].forEach((i) => kid(c, w * (0.2 + i * 0.3), h * 0.98, h * 0.7, NGUOI[[3, 0, 5][i]].look, { view: 'front', stride: 0, running: false, arm: i === 1 ? 0.7 : 0.2, mood: 'cuoi' })); c.fillStyle = INK; c.beginPath(); c.roundRect(w * 0.58, h * 0.34, h * 0.24, h * 0.38, 4); c.fill(); c.fillStyle = '#ffd23f'; c.fillRect(w * 0.58 + 3, h * 0.34 + 4, h * 0.24 - 6, h * 0.38 - 10); } },
   ],
 };
@@ -227,6 +227,6 @@ export function mount(root: HTMLElement) {
     const off = play(root, info, create);
     return () => { off(); khung3d?.stop(); khung3d = null; };
   } catch (e) { // máy không mở được cảnh 3D thì mời sang trò trốn tìm bản phẳng
-    console.warn(e); khung3d = null; root.innerHTML = '<main class="page"><h1>Trốn tìm cả xóm</h1><p class="lead">Máy này chưa mở được cảnh 3D. Mình chơi trò Trốn tìm ở sân nhà nha, vui không kém!</p><a class="btn main" href="#/choi/tron-tim">Chơi Trốn tìm</a></main>';
+    console.warn(e); khung3d = null; root.innerHTML = '<main class="page"><h1>Trốn tìm cả xóm</h1><p class="lead">Máy này chưa mở được cảnh 3D. Mình chơi trò Trốn tìm ở sân nhà nhé, vui không kém!</p><a class="btn main" href="#/choi/tron-tim">Chơi Trốn tìm</a></main>';
   }
 }

@@ -82,7 +82,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'danh-phet', stats: ['điểm', 'phe kia'], auto: false, lead: 'Đánh phết, phe tui được', unit: 'điểm', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 0,
+  id: 'danh-phet', stats: ['điểm', 'phe kia'], auto: false, lead: 'Đánh phết, phe tớ được', unit: 'điểm', nguoi: [1, 2, 3, 4], chung: [2], chungMotMuc: true, luotGiay: 0,
   luatChung: () => 'Mỗi bạn dẫn một phe ở nửa màn hình của mình. Phe nào đưa phết vào lỗ bên kia 3 lần trước thì thắng.',
   luatMot: 'Đưa phết vào lỗ phía trên thì được điểm. Tới 3 điểm trước, hoặc hơn điểm khi hết giờ, là thắng.',
   goals: [3, 3, 3, 3], goalText: (_g, l) => `Tới 3 điểm trước phe kia${['', ', phe kia chạy khá', ', phe kia nhanh và vụt chuẩn', ', phe kia toàn tay cừ'][l]}`, nhuongText: () => 'Ván sau phe kia chạy chậm lại một chút',

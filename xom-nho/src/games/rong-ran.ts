@@ -134,7 +134,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'rong-ran', stats: ['người', 'giây'], lead: 'Đoàn rồng rắn của tui có', unit: 'người',
+  id: 'rong-ran', stats: ['người', 'giây'], lead: 'Đoàn rồng rắn của tớ có', unit: 'người',
   luotGiay: 0,
   goals: [17, 20, 22, 27], thu: 8, goalText: (n) => `Đoàn dài ${n} người trong ${TOTAL} giây`,
   titles: ['Lạc mất đuôi', 'Rắn con lên núi', 'Đoàn đông vui', 'Đầu rồng chỉ huy', 'Rồng bay lên mây'],

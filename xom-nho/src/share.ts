@@ -26,7 +26,7 @@ function card(bg: HTMLCanvasElement, r: Result) {
   c.font = `400 ${Math.min(170, (170 * 940) / c.measureText(big).width)}px Bungee, sans-serif`;
   c.fillStyle = '#c23a24'; c.fillText(big, 540, 1115);
   c.fillStyle = INK; c.font = '700 46px "Be Vietnam Pro", sans-serif'; c.fillText(r.rank, 540, 1195);
-  c.font = '700 40px "Be Vietnam Pro", sans-serif'; c.fillText('Tới lượt bạn! Chơi ở Xóm Nhỏ', 540, 1285);
+  c.font = '700 40px "Be Vietnam Pro", sans-serif'; c.fillText('Đến lượt bạn! Chơi ở Xóm Nhỏ', 540, 1285);
   return el.toDataURL('image/jpeg', 0.88);
 }
 
@@ -44,7 +44,7 @@ export function copy(text: string, trong: Element = document.body) {
 }
 
 export async function shareResult(btn: HTMLButtonElement, bg: HTMLCanvasElement, r: Result, link: string) {
-  const text = `${line(r)} ở Xóm Nhỏ (${r.rank}). Tới lượt bạn!`;
+  const text = `${line(r)} ở Xóm Nhỏ (${r.rank}). Đến lượt bạn!`;
   const url = `${location.href.split('#')[0]}${link}`;
   btn.disabled = true;
   try {

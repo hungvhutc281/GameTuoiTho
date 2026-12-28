@@ -77,7 +77,7 @@ bo> Còn người là còn cầu!
 + den-pin 0 0.8; thang -1.8 -0.5
 * cong-nhan 5 0 -1.8 4
 Bom vừa ngớt, công nhân cầu đường lại ra nối nhịp, hàn thép ngay trong đêm. Cầu gãy, rồi cầu lại liền. Sáng ra, tàu lại chạy.
-trai> Mai đoàn tàu phải qua được, bà con ráng lên!
+trai> Mai đoàn tàu phải qua được, bà con cố lên!
 ? Khi cầu bị bom đánh gãy, công nhân làm gì? | Sửa cầu ngay trong đêm | Bỏ đi | Xây nhà | Đi xem phim | Vì thế trên cầu ngày nay có nhiều nhịp khác nhau.
 
 == cau vang

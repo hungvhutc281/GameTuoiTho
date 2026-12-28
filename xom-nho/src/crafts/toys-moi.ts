@@ -15,7 +15,7 @@ const DUOI: XY[] = Array.from({ length: 30 }, (_, i) => { const k = i / 29; retu
 
 export const TOYS_MOI: Toy[] = [
   {
-    id: 'chong-chong', lead: 'Tui làm chong chóng được',
+    id: 'chong-chong', lead: 'Tớ làm chong chóng được',
     steps: [
       { say: 'Cắt tờ giấy hình vuông', kind: 've', path: VUONG, tool: 'keo' },
       { say: 'Kéo góc trên vào giữa', kind: 'keo', from: [-0.82, -0.82], to: [0, 0] },
@@ -36,7 +36,7 @@ export const TOYS_MOI: Toy[] = [
     why: 'Bốn cánh cong hứng gió về cùng một phía nên bị đẩy thành vòng tròn. Cánh cong đều thì quay êm.',
   },
   {
-    id: 'mat-na', lead: 'Tui bồi mặt nạ được',
+    id: 'mat-na', lead: 'Tớ bồi mặt nạ được',
     steps: [
       { say: 'Quét hồ đều tay khắp khuôn', kind: 'quan', at: [0, 0.08], r: 0.6, turns: 3 },
       { say: 'Đắp lớp giấy báo lên khuôn', kind: 'keo', from: [0.76, 0.76], to: [0, 0.08] },
@@ -57,7 +57,7 @@ export const TOYS_MOI: Toy[] = [
     why: 'Hồ khô lại thì dính các lớp giấy thành một tấm cứng. Các miếng giấy xé đè chéo lên nhau nên mặt nạ khó rách.',
   },
   {
-    id: 'tranh-dong-ho', lead: 'Tui in tranh Đông Hồ được',
+    id: 'tranh-dong-ho', lead: 'Tớ in tranh Đông Hồ được',
     steps: [
       { say: 'Quét điệp đều tay lên giấy', kind: 'quan', at: [0, 0], r: 0.6, turns: 3 },
       { say: 'Úp ván màu thứ nhất cho khớp khung', kind: 'keo', from: [0.72, 0.8], to: [0, 0] },
@@ -77,7 +77,7 @@ export const TOYS_MOI: Toy[] = [
     why: 'Mỗi màu cần một ván riêng nên tranh có mấy màu thì in mấy lần. Nét đen in sau cùng để che những chỗ màu lệch.',
   },
   {
-    id: 'to-he', lead: 'Tui nặn tò he được',
+    id: 'to-he', lead: 'Tớ nặn tò he được',
     steps: [
       { say: 'Nhào bột cho dẻo', kind: 'quan', at: [0, 0], r: 0.5, turns: 4 },
       { say: 'Gắn mình gà lên que', kind: 'keo', from: [0.7, 0.8], to: [0.07, 0.11] },

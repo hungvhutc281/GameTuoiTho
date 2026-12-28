@@ -15,21 +15,21 @@ bac-son/6-1 lo | Vào rừng thôi con. Còn rừng... là còn mình!
 bach-thai-buoi/0-1 diu |
 ban-yeu-sach/5-1 quyet | Tự do không ai đem cho. Phải... tự mình giành lấy!
 bao-dai-thoai-vi/3-1 lo | Bệ hạ... hai mươi vạn người ngoài kia... đang chờ câu trả lời.
-bao-dai-thoai-vi/6-1 khoc | Bà khóc... vì mừng đó con. Cả đời bà... mới thấy ngày này.
+bao-dai-thoai-vi/6-1 khoc | Bà khóc... vì mừng đấy con ạ. Cả đời bà... mới thấy ngày này.
 ben-nha-rong/7-1 quyet |
-bien-gioi-tay-nam/1-1 khoc | Sao... sao họ nỡ làm vậy với người hiền?
+bien-gioi-tay-nam/1-1 khoc | Sao... sao họ nỡ làm thế với người hiền?
 bien-gioi-tay-nam/2-1 khoc | Bác ơi... con đói. Con... con quên mất chữ rồi...
 bien-gioi-tay-nam/4-1 khoc | Bộ đội Việt Nam tới rồi! Chúng tôi... chúng tôi sống rồi!
 bien-gioi-tay-nam/8-1 khoc | Anh Lúa ơi... em biết viết tên anh rồi!
 binh-dan-hoc-vu/0-1 ke | Chắc... nó bảo nó khỏe. Bà đoán vậy.
 binh-dan-hoc-vu/7-1 khoc | Nó bảo nó khỏe thật này! Bà đọc được rồi... bà đọc được rồi!
-cau-hien-luong/0-1 buon | Ba ơi... bà ngoại ngay bên kia sông... sao mình không qua được?
+cau-hien-luong/0-1 buon | Bố ơi... bà ngoại ngay bên kia sông... sao mình không qua được?
 cau-hien-luong/7-1 khoc | Chắc chắn là bà ngoại! Con... con nhận ra cái nón mà!
 cau-hien-luong/8-1 khoc | Cái Hiền... Cái Hiền đây à? Bà đợi con... hơn hai mươi năm rồi!
 cau-long-bien/3-1 buon | Trụ nào... cũng có anh em mình ở đó, con ạ.
-cau-my-thuan/1-1 goi | Trời ơi, ráng lên! Tui cho phà quay lại liền đây!
+cau-my-thuan/1-1 goi | Trời ơi, cố lên! Tôi cho phà quay lại ngay đây!
 cau-my-thuan/6-1 buon | Bác Tư ơi... có cầu rồi... bác có buồn không?
-cau-my-thuan/6-2 diu | Buồn... chút xíu thôi con. Mà mừng nhiều hơn!
+cau-my-thuan/6-2 diu | Buồn... một tí thôi con. Mà mừng nhiều hơn!
 cau-my-thuan/8-1 khoc | Phà ơi... nghỉ thôi. Có người gánh thay mình rồi!
 cay-neu/1-2 buon | Con ơi... hôm nay... nhà mình lại nhịn rồi.
 cay-neu/3-1 gian | Hừ! Mùa sau ta đổi luật: ăn gốc, cho ngọn!
@@ -65,7 +65,7 @@ dinh-bo-linh/8-1 quyet | Từ nay... nước ta là Đại Cồ Việt!
 doi-moi/2-1 buon | Ruộng của tất cả... mà hóa ra... chẳng của ai!
 dong-du/2-1 khoc | Con đi cho ngoan... Bao giờ nước mình tự do... thì về với mẹ.
 dong-du/5-1 khoc | Thầy ơi... chúng con... chúng con không muốn dở dang!
-dong-khoi/5-1 goi | Quân ở đâu... mà đông dữ vậy trời? Mở cửa! Chạy thôi!
+dong-khoi/5-1 goi | Quân ở đâu... mà đông thế này? Mở cửa! Chạy thôi!
 dong-kinh-nghia-thuc/0-1 diu | Chị ơi... chữ to này... đọc là gì hả chị?
 dong-loc/6-1 khoc | Các em ơi... xe qua được rồi... Dậy đi... dậy đi các em!
 duong-day-500kv/0-1 buon | Bà ơi... bao giờ mới có điện lại hả bà?
@@ -81,7 +81,7 @@ hai-ba-trung/3-1 diu | Chị ơi... em luôn ở bên chị.
 hai-ba-trung/7-1 goi | Chạy thôi! Bỏ lại hết! Chạy thôi!
 hai-thuong-lan-ong/0-1 buon | Cầm gươm... chẳng cứu được ai cả. Ta phải... tìm con đường khác.
 hai-thuong-lan-ong/3-1 khoc | Nhà con nghèo lắm... chẳng có gì trả ơn cụ đâu ạ.
-ham-nghi/0-1 lo | Mấy ông Tây kia... đến đây làm gì vậy?
+ham-nghi/0-1 lo | Mấy ông Tây kia... đến đây làm gì thế?
 ham-nghi/1-1 quyet | Ta còn nhỏ... nhưng ta biết... đây là nước của ta.
 ham-nghi/3-1 diu |
 ham-nghi/8-1 buon | Nắng chiều ở đây... sao giống nắng quê mình thế.
@@ -89,7 +89,7 @@ hoa-dao/5-1 lo | Cao thế kia... thì đến chim cũng chẳng bay tới đư�
 hoa-dao/5-2 buon | Thôi... ta về tâu lại với nhà vua vậy.
 hoa-dao/7-1 khoc | Ở nhà tôi có bao nhiêu bông... là con tôi đã xa nhà... bấy nhiêu mùa hoa.
 hoa-mai/5-1 buon | Con mặc áo vàng... để mẹ đứng ở cổng... cũng nhìn thấy con.
-hoang-sa/2-1 diu | Con đi... chân cứng đá mềm nghe con.
+hoang-sa/2-1 diu | Con đi... chân cứng đá mềm con nhé.
 hoang-sa/8-1 buon | Hoàng Sa trời nước mênh mông... người đi thì có... mà không thấy về.
 hoang-xuan-vinh/0-1 do |
 hoang-xuan-vinh/4-1 lo | Trời Phật... phù hộ cho cháu nó...
@@ -132,8 +132,8 @@ nguyen-dinh-chieu/1-1 khoc | Mẹ ơi... đường về nhà... sao tối thế 
 nguyen-dinh-chieu/7-1 quyet |
 nguyen-du/1-1 khoc | Nhà mình... nhà mình ở đâu bây giờ hả mẹ ơi?
 nguyen-du/8-1 buon | Ba trăm năm nữa... còn ai nhớ Tố Như không nhỉ?
-nguyen-huu-canh/0-1 lo | Tía ơi... trong đó... có gì hả tía?
-nguyen-huu-canh/1-1 lo | Dưới sông sấu lội... trên bờ cọp um... coi chừng nghe con!
+nguyen-huu-canh/0-1 lo | Bố ơi... trong ấy... có gì hả bố?
+nguyen-huu-canh/1-1 lo | Dưới sông cá sấu bơi... trên bờ hổ gầm... cẩn thận con nhé!
 nguyen-huu-canh/7-1 buon |
 nguyen-ngoc-ky/1-1 buon | Tay con... ngủ quên rồi hả mẹ?
 nguyen-ngoc-ky/4-1 khoc | Thôi... em không học nữa đâu!
@@ -142,7 +142,7 @@ nguyen-trai/1-1 quyet | Đừng khóc theo cha... Con hãy về lo rửa nhục 
 nguyen-trai/6-1 buon |
 nguyen-trai/8-1 diu |
 nguyen-trung-truc/1-1 lo | Tàu nó bằng sắt... súng nó bằng đồng... mình lấy gì mà chống?
-nguyen-trung-truc/7-1 lo | Lại... lại là ông Trực đó! Không thể nào tin được!
+nguyen-trung-truc/7-1 lo | Lại... lại là ông Trực đấy! Không thể nào tin được!
 nha-gian-dk1/2-1 lo | Chú ơi... nhà mình... đang đi đâu thế ạ?
 nha-gian-dk1/5-1 khoc | Các anh... vẫn canh biển... ở dưới đó.
 nhu-nguyet/3-1 diu |
@@ -170,7 +170,7 @@ son-tinh-thuy-tinh/7-1 khoc | Nước... nước ngập hết ruộng nhà mình
 son-tinh-thuy-tinh/7-2 goi | Mau! Mau lên đồi cao, cháu!
 tan-trao/1-1 quyet | Dù phải đốt cháy cả dãy Trường Sơn... cũng phải giành cho được... độc lập!
 tan-trao/6-1 diu |
-tau-khong-so/5-1 khoc | Trời ơi... người ngoài Bắc vô thiệt rồi bà con ơi!
+tau-khong-so/5-1 khoc | Trời ơi... người ngoài Bắc vào thật rồi bà con ơi!
 tau-khong-so/7-1 buon | Các anh ở lại với biển... để những chuyến sau... được đi.
 tau-thong-nhat/1-1 buon | Hơn hai mươi năm rồi... còi tàu của bác... chưa kêu tới Sài Gòn.
 tau-thong-nhat/7-1 khoc |
@@ -180,12 +180,12 @@ thanh-co-quang-tri/7-1 khoc | Bách ơi... tao... tao mang thư về cho mẹ m�
 thanh-giong/1-1 buon | Gióng ơi... con gọi mẹ một tiếng... cho mẹ vui nào.
 thanh-giong/2-1 goi | Loa loa loa! Ai có tài đánh giặc, xin ra giúp nước!
 thanh-lap-dang/0-1 lo |
-thong-nhat/0-2 buon | Bà nhìn... quê ngoại của con đó.
+thong-nhat/0-2 buon | Bà nhìn... quê ngoại của con đấy.
 thong-nhat/1-1 diu |
-thong-nhat/1-2 khoc | Đọc lại... đọc lại cho má nghe lần nữa đi con.
+thong-nhat/1-2 khoc | Đọc lại... đọc lại cho mẹ nghe lần nữa đi con.
 thong-nhat/5-1 goi | Tới rồi! Dinh Độc Lập... đây rồi!
-thong-nhat/8-1 khoc | Hai... Hai đó phải không con?
-thong-nhat/8-2 khoc | Má ơi... con... con về rồi đây!
+thong-nhat/8-1 khoc | Hai... Hai đấy phải không con?
+thong-nhat/8-2 khoc | Mẹ ơi... con... con về rồi đây!
 thuy-dien-hoa-binh/0-1 lo |
 thuy-dien-hoa-binh/5-1 buon |
 tien-quan-ca/0-1 buon | Chú ơi... chú có gì ăn được không ạ?
@@ -216,7 +216,7 @@ vo-thi-sau/1-1 diu | Em nín đi... Chị đi, rồi chị về... xóm mình l�
 vo-thi-sau/5-1 buon |
 vo-thi-sau/8-1 quyet |
 vua-duy-tan/2-1 do |
-vua-duy-tan/8-1 khoc | Anh vua ơi... nhớ về nghe anh!
+vua-duy-tan/8-1 khoc | Anh vua ơi... nhớ về anh nhé!
 xo-viet-nghe-tinh/0-1 buon | Cha ơi... hôm nay nhà mình... lại ăn cháo ngô ạ?
 xo-viet-nghe-tinh/4-1 diu | Nín đi con... Mình còn sống... thì mình còn đi tiếp.
 xom-nho/4-1 do |
@@ -235,18 +235,18 @@ ban-yeu-sach/4-1 do | Anh là ai? Nguyễn Ái Quốc... là ai?
 ban-yeu-sach/6-1 ngac | Ôi trời... hóa ra là cậu trọ nhà tôi!
 bien-gioi-tay-nam/6-1 khoc | Con... con để dành cho bà con với...
 cau-ham-rong/4-1 ngac | Trời ơi, nặng lắm! Để tôi... để tôi đỡ một hòm!
-cau-hien-luong/1-1 ngac | Một cây cầu... mà mặc hai màu áo? Kỳ quá chú ơi!
+cau-hien-luong/1-1 ngac | Một cây cầu... mà mặc hai màu áo? Lạ quá chú ơi!
 cay-neu/2-2 vui | Khoai lang ạ? À... con hiểu rồi!
 cay-neu/4-1 gian | Lại bị lừa rồi! Tức quá đi mất!
 cay-neu/7-1 goi | Hết đất rồi! Chạy ra biển mau!
-chu-quoc-ngu/1-1 ngac | Ma... má... mà... mạ... Trời ơi! Tôi vừa gọi ai vậy?
+chu-quoc-ngu/1-1 ngac | Ma... má... mà... mạ... Trời ơi! Tôi vừa gọi ai thế?
 con-rong-chau-tien/6-2 vui | Để ta đếm lại xem... Đúng một trăm!
 dien-hong/2-2 ngac |
 dinh-bo-linh/5-1 ngac | Cháu ta... được rồng cõng! Sau này ắt là người khác thường!
 dong-du/6-1 buon |
 dong-khoi/3-1 do | Bác ơi... súng này bắn ra nước dừa hả bác?
-gao-st25/5-1 ngac | Trời đất ơi... cơm gì mà ngon quá vậy nè!
-gao-st25/6-1 ngac | Thìa này... của nước nào vậy?
+gao-st25/5-1 ngac | Trời đất ơi... cơm gì mà ngon thế này!
+gao-st25/6-1 ngac | Thìa này... của nước nào thế?
 gio-ne-vo/5-1 ngac | Ơ... kim đồng hồ đứng im rồi kìa!
 hiep-dinh-pa-ri/0-2 vui |
 hoa-dao/1-1 cuoi | Lão già lắm rồi... nhưng già từ bao giờ... thì lão quên mất!
@@ -268,10 +268,10 @@ ong-tao/6-1 goi | Nhi ơi! Chờ tôi với!
 pac-bo/0-1 buon | Ông ơi... sao ông ôm nắm đất... mà mắt ông ướt?
 phung-hung/1-1 goi | Cẩn thận! Trâu húc đấy!
 son-doong/0-1 lo | Trong hang... có người khổng lồ ở không bà?
-son-doong/1-1 khe | Nghe đâu... ông ấy sợ quá, không dám vào... rồi quên luôn lối!
+son-doong/1-1 khe | Nghe đâu... ông ấy sợ quá, không dám vào... rồi quên mất lối!
 thanh-giong/0-1 ngac | Ôi... chân ai mà to thế này? Bằng mấy bàn chân mình cộng lại!
-thong-nhat/0-1 diu | Bà nhìn gì... bên kia sông vậy bà?
-thong-nhat/4-1 goi | Má ơi! Xe tăng! Trên xe có cắm cờ!
+thong-nhat/0-1 diu | Bà nhìn gì... bên kia sông thế ạ?
+thong-nhat/4-1 goi | Mẹ ơi! Xe tăng! Trên xe có cắm cờ!
 toan-quoc-khang-chien/7-1 khe | Suỵt! Cháu... cháu nín thở luôn rồi đây!
 ton-that-tung/3-1 ngac | Hai trăm lá gan ư? Tôi... tôi chưa từng thấy ai kiên nhẫn như thế!
 tran-quoc-toan/5-1 ngac | Ôi... quả cam vua ban... sao lại nát thế này?

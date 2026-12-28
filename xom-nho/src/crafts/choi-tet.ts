@@ -18,7 +18,7 @@ const noi = (n: Nghe, s: string) => { const ai = s.startsWith('Ông') ? 'ong' : 
 
 export const CHOI_TET: Record<string, (n: Nghe) => Canh> = {
   'banh-chung'(n) {
-    let u = 9; const loi = lan(['Ông: Bánh rền rồi, thơm quá cháu ơi!', 'Bé: Chiếc này cháu tự tay gói đó ông!', 'Ông: Bánh đầu tiên để dâng lên bàn thờ nhé.', 'Bé: Cho cháu thức canh nồi bánh với ông nha!']);
+    let u = 9; const loi = lan(['Ông: Bánh rền rồi, thơm quá cháu ơi!', 'Bé: Chiếc này cháu tự tay gói đấy ông ạ!', 'Ông: Bánh đầu tiên để dâng lên bàn thờ nhé.', 'Bé: Cho cháu thức canh nồi bánh với ông nhé!']);
     return {
       kich: '== san dem domdom\n@ be -0.95 0.25 cuoi dua q:26; ong 0.98 0.12 cuoi q:-26\n+ khoi 0 0.2 0 0.6 y:0.85\n',
       them(k) {
@@ -127,7 +127,7 @@ export const CHOI_TET: Record<string, (n: Nghe) => Canh> = {
     };
   },
   'mam-ngu-qua'(n) {
-    let quay = 0; const nam = n.b.o.mien === 'nam', loi = lan(nam ? ['Ông: Mãng cầu, dừa, đu đủ, xoài: cầu vừa đủ xài!', 'Bé: Sung nhỏ xíu mà sum suê nè ông!', 'Ông: Mâm miền Nam ít bày chuối lắm cháu ạ.', 'Bạn: Quả nào cũng tròn, thích quá!'] : ['Ông: Nải chuối như bàn tay nâng các quả khác.', 'Bé: Quả bưởi to nhất cháu đặt ở giữa!', 'Ông: Năm quả, năm màu, mong nhà mình đủ đầy.', 'Bé: Quất nhỏ xíu cháu nặn mỏi cả tay!']);
+    let quay = 0; const nam = n.b.o.mien === 'nam', loi = lan(nam ? ['Ông: Mãng cầu, dừa, đu đủ, xoài: trong Nam ước cầu vừa đủ xài!', 'Bé: Sung bé tí mà sum suê ông ạ!', 'Ông: Mâm miền Nam ít bày chuối lắm cháu ạ.', 'Bạn: Quả nào cũng tròn, thích quá!'] : ['Ông: Nải chuối như bàn tay nâng các quả khác.', 'Bé: Quả bưởi to nhất cháu đặt ở giữa!', 'Ông: Năm quả, năm màu, mong nhà mình đủ đầy.', 'Bé: Quất bé tí cháu nặn mỏi cả tay!']);
     return {
       kich: `== nha sang\n@ be -1.0 0.25 cuoi chi q:22; ${nam ? 'ban 1.62 -0.3 cuoi q:-24; ' : ''}ong 1.02 0.15 vui q:-22\n`,
       them(k) {

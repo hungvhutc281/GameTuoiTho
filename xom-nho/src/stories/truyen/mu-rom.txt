@@ -20,7 +20,7 @@ me> Mẹ ở lại làm việc. Cuối tuần mẹ đạp xe về thăm con.
 + ga -1.7 0.6 40 1.4; ga 2.1 0.5 -60 1.2
 Hòa về ở nhà bà Bủ. Bà nhường cho em chiếc giường tre, bát cơm nhiều nhất. Cu Lâm nhà bên đứng nhìn, chìa ra củ khoai nóng.
 ba> Vào đây con, từ nay đây là nhà con.
-lam> Cho cậu nửa củ khoai nè!
+lam> Cho cậu nửa củ khoai này!
 ? Người dân quê đối xử với Hòa thế nào? | Đùm bọc như người nhà | Xua đuổi | Bắt làm việc | Không nói chuyện | Bà con nhường cơm, nhường chỗ ngủ cho trẻ sơ tán.
 
 == san

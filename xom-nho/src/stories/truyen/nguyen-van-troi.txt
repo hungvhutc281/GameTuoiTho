@@ -21,7 +21,7 @@ troi> Có nghề trong tay, đi đâu mình cũng sống được!
 @ troi 0 0 vui; bi 0.9 0.3 ngac; tho -1 0 cuoi
 + cot-dien 1.9 -1; den-dien -1.8 0.2
 Anh sửa điện khéo lắm. Bóng đèn nhà ai tắt, chỉ cần gọi anh một tiếng. Lũ trẻ trong hẻm cứ bám theo xem anh nối dây.
-bi> Anh Trỗi ơi, sao anh bắt được điện vậy?
+bi> Anh Trỗi ơi, sao anh bắt được điện thế?
 ? Vì sao lũ trẻ quý anh Trỗi? | Anh vui vẻ, hay giúp mọi người | Anh có nhiều kẹo | Anh biết bay | Anh có ngựa | Người thợ giỏi mang ánh sáng tới từng nhà.
 
 == nha dem

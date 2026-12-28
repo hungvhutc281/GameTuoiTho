@@ -34,7 +34,7 @@ export function create(s: Stage): Game {
     if (viec === 2) { if (g?.loai === 2) return trung(g, t - g.t); ngoiDich = 0.8; for (const k of ds) if (k.loai === 3 && !k.xong && Math.abs(k.t - t) < D * 1.6) { k.xong = -1; return mat('Chưa mà!'); } const sap = ds.find((k) => k.loai === 2 && !k.xong && k.t - t > 0 && k.t - t < D * 1.2); if (sap) { sap.xong = -1; return mat('Ngồi sớm quá!'); } return mat('Chưa tới chữ đây!'); }
     if (g && g.loai === 1) return trung(g, t - g.t);
     if (g) return; // sắp ngồi mà lỡ vung tay thì bỏ qua, vẫn kịp bấm nút ngồi
-    vungDich *= 0.4; s.float('Lệch nhịp', s.w / 2, s.h * 0.49, '#ffe0b0', 19, 0.45); if (++lac >= (l ? 3 : 5)) { lac = 0; mat('Vung theo vòng sáng nha!'); }
+    vungDich *= 0.4; s.float('Lệch nhịp', s.w / 2, s.h * 0.49, '#ffe0b0', 19, 0.45); if (++lac >= (l ? 3 : 5)) { lac = 0; mat('Vung theo vòng sáng nhé!'); }
   };
   const step = (dt: number) => {
     clock += dt; vui = Math.max(0, vui - dt); cuoi = Math.max(0, cuoi - dt); lun[0] = Math.max(0, lun[0] - dt * 5); lun[1] = Math.max(0, lun[1] - dt * 5); vung = lerp(vung, vungDich, Math.min(1, dt * 11)); ngoi = lerp(ngoi, ngoiDich, Math.min(1, dt * 13)); if (ngoiDich && (lech += dt) > 0.75) { ngoiDich = 0; lech = 0; } if (!ngoiDich) lech = 0;
@@ -78,7 +78,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'dung-dang', stats: ['nhịp'], lives: 5, lead: 'Dung dăng dung dẻ, tui vung đúng', unit: 'nhịp', nguoi: [1, 2, 3, 4], luotGiay: 60,
+  id: 'dung-dang', stats: ['nhịp'], lives: 5, lead: 'Dung dăng dung dẻ, tớ vung đúng', unit: 'nhịp', nguoi: [1, 2, 3, 4], luotGiay: 60,
   goals: [36, 50, 66, 84], thu: 14, goalText: (g, l) => `Đúng ${g} nhịp${['', ', có câu lừa "chưa!"', ', hát nhanh, hay lừa', ', hát rất nhanh, lừa liên tục'][l]}`,
   titles: ['Vừa đi vừa cười', 'Vung tay đều ghê', 'Nhịp chân cả xóm', 'Ngồi thụp như chớp', 'Trưởng đoàn dung dăng'],
 };

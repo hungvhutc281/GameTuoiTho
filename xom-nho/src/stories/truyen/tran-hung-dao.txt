@@ -42,7 +42,7 @@ ma> Gạo đâu? Thuyền lương đâu hết rồi?
 + banyan -2.4 -1.4 0 0.7; ban 1.8 0 0 0.7
 Trần Hưng Đạo đi xem địa thế sông Bạch Đằng. Tương truyền bà hàng nước đã kể cho ông nghe thật rõ giờ nước triều lên xuống.
 ba> Đến trưa thì nước rút nhanh lắm, thưa ông.
-dao> Cụ vừa cho ta kế phá giặc rồi đó!
+dao> Cụ vừa cho ta kế phá giặc rồi đấy!
 ? Bà hàng nước mách điều gì? | Giờ nước triều lên xuống | Chỗ bán trà ngon | Đường lên núi | Giá gạo | Biết giờ nước rút mới bày được trận cọc.
 
 == rung

@@ -154,7 +154,7 @@ export function create(s: Stage): Game {
 }
 
 export const info: Info = {
-  id: 'co-lau', stats: ['cờ', 'giây'], lives: 3, lead: 'Đội tui cướp được', unit: 'lá cờ',
+  id: 'co-lau', stats: ['cờ', 'giây'], lives: 3, lead: 'Đội tớ cướp được', unit: 'lá cờ',
   luotGiay: 90,
   goals: [2, 2, 3, 3], thu: 1, goalText: (n, l) => `Cướp ${n} lá cờ${['', '', ', đội xanh nhanh chân', ', đội xanh vừa đông vừa nhanh'][l]}`,
   titles: ['Quân còn non', 'Cướp được cờ rồi', 'Chỉ huy có mưu', 'Tướng nhí Hoa Lư', 'Thủ lĩnh cờ lau'],
