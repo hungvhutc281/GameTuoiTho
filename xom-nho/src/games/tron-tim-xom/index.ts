@@ -139,7 +139,7 @@ export function create(s: Stage): Game {
     }
     if (kieu === 0 && !over) {
       const [x, y] = K.chieu(toi.x, 1.42, toi.z);
-      if (toi.lo > 0.02) conMat(c, x, y - 14, 17, toi.lo); else if (daChay < 2.6) { chuTo(c, 'Bạn', x, y - 22 + sin(clock * 6) * 3, 17, '#fff'); tamGiac(c, x, y - 6 + sin(clock * 6) * 3, PI / 2, 9, '#ffd23f'); }
+      if (toi.lo > 0.02) conMat(c, x, y - 14, 17, toi.lo); else if (daChay < 2.6) { chuTo(c, s.ten, x, y - 22 + sin(clock * 6) * 3, 17, '#fff'); tamGiac(c, x, y - 6 + sin(clock * 6) * 3, PI / 2, 9, '#ffd23f'); }
       mep(c, B.x, B.z, (ex, ey, a) => { const nguy = d < 9; tamGiac(c, ex + cos(a) * 26, ey + sin(a) * 26, a, 13, nguy ? '#ff7a5c' : '#ffd23f'); c.fillStyle = nguy ? '#ff7a5c' : '#fff3c4'; c.strokeStyle = INK; c.lineWidth = 2.6; c.beginPath(); c.arc(ex, ey, 20, 0, TAU); c.fill(); c.stroke(); c.save(); c.beginPath(); c.arc(ex, ey, 18.6, 0, TAU); c.clip(); coBong2(c, ex, ey + 62, 78, { che: B.pha === 'dem' || B.pha === 'demlai' }); c.restore(); });
       if (B.pha === 'di' || B.pha === 'soi') { const k = clamp((5.4 - d) / 3.6, 0, 1); if (k > 0) { const q = c.createRadialGradient(s.w / 2, s.h / 2, min(s.w, s.h) * 0.36, s.w / 2, s.h / 2, max(s.w, s.h) * 0.62); q.addColorStop(0, 'rgba(194,58,36,0)'); q.addColorStop(1, `rgba(194,58,36,${0.5 * k * (0.75 + 0.25 * sin(clock * 8))})`); c.fillStyle = q; c.fillRect(0, 0, s.w, s.h); if ((nhacTim -= dt) <= 0) { nhacTim = 0.95 - k * 0.5; sfx.drum(0.24 + k * 0.2); } } }
     }

@@ -3,6 +3,8 @@ import { CanvasTexture, Group, Mesh, SRGBColorSpace, SphereGeometry, Vector3, ty
 import { Clay, toon, type V3, dungChung } from './clay.ts';
 import { CAO_CON, CON, type TenCon } from './con-giap.ts';
 import * as M from './models.ts';
+import { nguoiChuyen } from './nguoi-chuyen.ts';
+import { thuChuyen } from './thu-chuyen.ts';
 import { DA, SON, TOC, VANG, type Cam, type Mu } from './models.ts';
 
 const { PI, sin, cos, abs, max, min, hypot } = Math;
@@ -13,7 +15,7 @@ export const VOI = ['ngua', 'voi', 'trau', 'ho', 'rong', 'rua', 'chim', 'ca', 'c
 export type Thu = (typeof VOI)[number];
 
 /** Vai diễn, đọc từ dòng `vai` đầu mỗi chuyện. */
-export interface Vai { ten: string; be?: boolean; tre?: boolean; gia?: boolean; nu?: boolean; dai?: boolean; giap?: boolean; kho?: boolean; yem?: boolean; dat?: boolean; toc?: string; bac?: boolean; rau?: string; mu?: Mu; mau?: string; cam?: Cam; ao?: string; quan?: string; vien?: string; da?: string; choang?: string; khan?: string; h?: number; thu?: Thu }
+export interface Vai { ten: string; be?: boolean; tre?: boolean; gia?: boolean; nu?: boolean; dai?: boolean; giap?: boolean; kho?: boolean; yem?: boolean; dat?: boolean; /** Vẫn mặc áo thụng kiểu xưa dù chuyện đời sau. */ xua?: boolean; toc?: string; bac?: boolean; rau?: string; mu?: Mu; mau?: string; cam?: Cam; ao?: string; quan?: string; vien?: string; da?: string; choang?: string; khan?: string; h?: number; thu?: Thu }
 
 // ---------- Mặt vẽ bằng nét, đơn vị là radian trên quả đầu ----------
 const NOI: Record<Net, [number, number]> = { vui: [0.13, 0.1], cuoi: [0.17, 0.15], binh: [0.1, 0.075], buon: [0.09, 0.07], lo: [0.1, 0.08], gian: [0.14, 0.12], ngac: [0.1, 0.13], quyet: [0.13, 0.09], ngu: [0.05, 0.05], khoc: [0.13, 0.13] };
@@ -72,7 +74,7 @@ const TAY: Record<string, [Hand, Hand]> = {
 };
 const VAI: V3 = [0.118, 0.535, 0], L1 = 0.155, L2 = 0.15;
 
-export interface DienVien { root: Group; id: string; ten: string; net: Net; noi: boolean; cao: number; dau: Vector3; tick(t: number, dt: number): void; /** Khớp để gắn đồ của bé: nhóm đầu và bàn tay phải. */ nhomDau?: Group; tay?: { g: Group; p: V3 } }
+export interface DienVien { /** Người, con vật thật chiếm bao nhiêu về mỗi bên, để máy quay đứng cho gần. */ be?: number; root: Group; id: string; ten: string; net: Net; noi: boolean; cao: number; dau: Vector3; tick(t: number, dt: number): void; /** Đọc câu này, miệng chạy theo từng tiếng trong bấy nhiêu giây. */ doc?(chu: string, giay?: number, song?: Float32Array): void; /** Nhìn về một chỗ trong cảnh. */ nhin?(v: Vector3 | null): void; don?(): void; /** Khớp để gắn đồ của bé: nhóm đầu và bàn tay phải. */ nhomDau?: Group; tay?: { g: Group; p: V3 } }
 
 /** Con vật biết nói: thân là mô hình sẵn, chỉ gật gù. */
 function thu(v: Vai, id: string): DienVien {
@@ -94,7 +96,7 @@ export function tiger(c: Clay) {
 }
 
 export function dienVien(id: string, v: Vai, net: Net, dang: string[]): DienVien {
-  if (v.thu) return thu(v, id);
+  if (v.thu) return thuChuyen(id, v, net, dang) ?? thu(v, id); const that = nguoiChuyen(id, v, net, dang); if (that) return that;
   const root = new Group(), than = new Group(), dau = new Group(), s = (v.h ?? 1) * (v.be ? 0.7 : v.tre ? 0.86 : 1), k = v.be ? 1.24 : v.tre ? 1.1 : 1;
   const da = v.da ?? DA, ao = v.ao ?? '#8a5a3c', quan = v.quan ?? '#4b3a34', vien = v.vien ?? (v.dai ? VANG : '#5e3a26'), on = (x: string) => dang.includes(x), ngoi = on('ngoi'), ghe = on('ghe'), quy = on('quy'), chay = on('chay'), nam = on('nam');
   const c = new Clay();

@@ -12,6 +12,7 @@ export class Kit {
   readonly root = new Group();
   readonly clay = new Clay();
   readonly ticks: { o: Object3D; f: Tick }[] = [];
+  /** Việc dọn riêng khi rời cảnh. */ readonly don: (() => void)[] = [];
   night = false;
   indoor = false;
   sky: [string, string] = ['#7fc0d0', '#fbe6b4'];
@@ -57,7 +58,8 @@ export class Kit {
     return o;
   }
   drop() {
-    this.root.traverse((o) => { if (o instanceof Mesh || o instanceof Points || o instanceof Sprite) { o.geometry.dispose(); const m = o.material as Material; if (m !== ink && m !== material) m.dispose(); } });
+    for (const f of this.don) f(); this.don.length = 0;
+    this.root.traverse((o) => { if (o instanceof Mesh || o instanceof Points || o instanceof Sprite) { o.geometry.dispose(); for (const m of [o.material].flat() as Material[]) if (m !== ink && m !== material) m.dispose(); } });
   }
 }
 

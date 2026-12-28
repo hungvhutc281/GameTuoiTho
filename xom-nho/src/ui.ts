@@ -1,4 +1,5 @@
 import { INK, type Ctx } from './art/figures.ts';
+import { khiCoNguoi } from './art/nguoi-that.ts';
 import { MUC, type Part } from './content.ts';
 import { wonAt } from './store.ts';
 
@@ -48,5 +49,6 @@ export function paintInto(el: HTMLCanvasElement, paint: (c: Ctx, w: number, h: n
   };
   const ro = new ResizeObserver(() => { if (el.getBoundingClientRect().top < innerHeight) draw(); else { hang.push(draw); dangVe ||= requestAnimationFrame(veDan); } });
   ro.observe(el);
-  return () => ro.disconnect();
+  const thoi = khiCoNguoi(draw); // người thật vừa tải xong thì vẽ lại
+  return () => { ro.disconnect(); thoi(); };
 }

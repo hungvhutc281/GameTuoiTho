@@ -10,7 +10,7 @@ import { DO, tiengNem, toe, type TenDoNem } from './do-nem.ts';
 import { GIA_NEM, LAN, NGHI_NEM, TAI, VAT, buocChay, congTai, cui, diem, doi, duocNem, nemLai, nhay, phanTram, taoChay, taoDuong, type Chay, type De, type Su } from './luat-chay.ts';
 import { Cho, Nguoi, type Dang } from './nguoi3d.ts';
 import { nutChay, trungNut, veNutTron, type Hinh, type Lenh } from './nut-bam.ts';
-import { nhacNho } from './man-chung.ts';
+import { catTieng, nhacNho } from './man-chung.ts';
 import { bangDuoi, bongNoi, chuTo, chuVua, doNguy, gioTat, hop, muiTenTo, vua } from './ve-tren.ts';
 
 const { PI, sin, cos, abs, min, max, random, floor } = Math, TAU = PI * 2;
@@ -52,7 +52,7 @@ export class CuocChay {
   private minh: number;
   /** Vẽ lại đúng cảnh đang đứng yên, khi có bảng che phía trên. */
   K_ve() { this.K.ve(this.c.s, 0); }
-  noiLoi(ai: Nguoi | Cho, chu: string, dai = 1.5) { this.noi = this.noi.filter((n) => n.ai !== ai).slice(-1); this.noi.push({ ai, chu, t: 0, dai }); }
+  noiLoi(ai: Nguoi | Cho, chu: string, dai = 1.5) { dai = max(dai, catTieng(ai, chu) + 0.1); this.noi = this.noi.filter((n) => n.ai !== ai).slice(-1); this.noi.push({ ai, chu, t: 0, dai }); if (!(ai instanceof Cho)) ai.that?.doc(chu, dai * 0.86); }
   private bao = (e: Su) => {
     const { s, c, K, o } = this, z = -c.s, W = s.w / 2, bui = (n: number, m: string, v = 2) => { for (let i = 0; i < n; i++) K.tron.them(c.x + (random() - 0.5) * 0.5, 0.1, z + random() * 0.4, (random() - 0.5) * v * 2, random() * v, random() * v, 0.08 + random() * 0.12, m, 0.5, 5); };
     if (e.t === 'nhay') { phat('ne', { to: 0.5, cao: 2 }); bui(5, '#dcb98a'); } else if (e.t === 'dat') { sfx.slap(0.3); bui(6, '#dcb98a'); } else if (e.t === 'cui') { phat('trot', { to: 0.45 }); bui(8, '#dcb98a', 2.6); } else if (e.t === 'lan') phat('ne', { to: 0.32, cao: 5 });

@@ -67,7 +67,7 @@ const demDan: Scene = {
     all.forEach((b, i) => {
       const id = `v${i}`, r = Math.floor(i / per), x = sx * ((i % per) + 0.78 + (r % 2) * 0.12), y0 = h * (rows > 2 ? 0.6 : 0.68) + r * sy * 1.02, hh = Math.min(sy * 1.05, sx * 0.82), y = y0 - j * ((i % 2) + 1) * 0.5 - nay(id, hh * 0.2);
       c.fillStyle = 'rgba(40,60,20,.22)'; c.beginPath(); c.ellipse(x, y + 1, hh * 0.45, hh * 0.1, 0, 0, TAU); c.fill();
-      if (b === 'vit') duck(c, x, y, hh * 0.84, 1, k.t + i, '#fffaf0', false); else if (b === 'ga') chicken(c, x, y, hh, 1, Math.floor(k.t * 2 + i) * 0.13, false); else if (b === 'trau') buffalo(c, x, y, hh * 0.86, 1, k.t + i); else dog(c, x, y, hh * 0.9, 1, k.t + i, i % 2 ? '#d99b52' : '#8a6a4c');
+      if (b === 'vit') duck(c, x, y, hh * 0.84, 1, k.t + i, '#fffaf0', false); else if (b === 'ga') chicken(c, x, y, hh, 1, Math.floor(k.t * 2 + i) * 0.13, false, true); else if (b === 'trau') buffalo(c, x, y, hh * 0.86, 1, k.t + i); else dog(c, x, y, hh * 0.9, 1, k.t + i, i % 2 ? '#d99b52' : '#8a6a4c');
       cho(c, id, x, y0 - hh * 0.4, Math.min(hh * 0.55, sx * 0.5), { dem: true, keu: () => keu(b === 'ga' ? 'gamai' : b, { to: 0.8, dai: 1.2 }) }); huyHieu(c, id, x, y - hh * 0.95, hh * 0.17);
     });
   },

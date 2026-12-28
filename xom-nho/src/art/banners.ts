@@ -30,7 +30,7 @@ export function sanDinh(c: Ctx, w: number, h: number, bare = false) {
   bunting(c, w * 0.02, h * 0.34, w * 0.42 - m * 0.27, h * 0.3, h * 0.055); bunting(c, w * 0.42 + m * 0.27, h * 0.3, w * 0.84, h * 0.36, h * 0.055);
   if (bare) return;
   // Nhảy dây, bắn bi giữa sân
-  const ky = h * 0.93, kh = h * 0.27, x1 = w * 0.1, x2 = w * 0.46;
+  const ky = h * 0.95, kh = h * 0.35, x1 = w * 0.1, x2 = w * 0.46;
   c.strokeStyle = '#f6c343'; c.lineWidth = 3; c.beginPath(); c.moveTo(x1 + kh * 0.2, ky - kh * 0.5); c.quadraticCurveTo((x1 + x2) / 2, ky - kh * 2.1, x2 - kh * 0.2, ky - kh * 0.5); c.stroke();
   kid(c, x1, ky, kh, HOA, pose({ arm: 0.4 })); kid(c, x2, ky, kh, FRIENDS[4], pose({ arm: 0.3 })); kid(c, (x1 + x2) / 2, ky - h * 0.05, kh, BI, pose({ arm: 1 }));
   kid(c, w * 0.68, h * 0.97, kh * 0.98, TEO, pose({ mood: 'vui', arm: 0.5 }));
@@ -59,7 +59,7 @@ export function hienNha(c: Ctx, w: number, h: number) {
   mat(c, w * 0.32, h * 0.86, w * 0.64, h * 0.2);
   // Đồ chơi bày trên chiếu
   lantern(c, w * 0.79, h * 0.84, h * 0.095, '#e5482f', false);
-  kid(c, w * 0.5, h * 0.99, h * 0.3, HOA, pose({ arm: 0.3 })); kid(c, w * 0.93, h * 1.0, h * 0.3, TEO, pose({ arm: 0.6 }));
+  kid(c, w * 0.5, h * 0.99, h * 0.37, HOA, pose({ arm: 0.3 })); kid(c, w * 0.93, h * 1.0, h * 0.37, TEO, pose({ arm: 0.6 }));
   poly(c, [w * 0.6, h * 0.93, w * 0.62, h * 0.97, w * 0.7, h * 0.97, w * 0.72, h * 0.93, w * 0.66, h * 0.93, w * 0.66, h * 0.86, w * 0.625, h * 0.93], '#fffdf6', 1.8);
 }
 
@@ -77,7 +77,7 @@ export function gocDa(c: Ctx, w: number, h: number) {
   c.fillStyle = dusk; c.fillRect(0, 0, w, h); // tán đa chìm trong đêm
   lantern(c, w * 0.52, h * 0.5, h * 0.075); lantern(c, w * 0.93, h * 0.48, h * 0.065, '#f6c343');
   bed(c, w * 0.72, h * 0.84, m * 0.3); elder(c, w * 0.72, h * 0.81, h * 0.33);
-  [[0.33, 0.98, BI], [0.46, 1.02, HOA], [0.6, 1.05, FRIENDS[2]], [0.86, 1.05, FRIENDS[3]], [0.98, 1.0, TEO]].forEach(([x, y, l]) => kid(c, w * (x as number), h * (y as number), h * 0.27, l as typeof BI, pose({ view: 'back' })));
+  [[0.33, 0.98, BI], [0.46, 1.02, HOA], [0.6, 1.05, FRIENDS[2]], [0.86, 1.05, FRIENDS[3]], [0.98, 1.0, TEO]].forEach(([x, y, l]) => kid(c, w * (x as number), h * (y as number), h * 0.32, l as typeof BI, pose({ view: 'back' })));
   for (let i = 0; i < 16; i++) { const x = rnd() * w, y = h * (0.5 + rnd() * 0.45); c.fillStyle = 'rgba(214,255,140,.25)'; c.beginPath(); c.arc(x, y, 4.5, 0, TAU); c.fill(); c.fillStyle = '#e6ff9c'; c.beginPath(); c.arc(x, y, 1.4, 0, TAU); c.fill(); }
 }
 
@@ -98,9 +98,9 @@ export function giengNuoc(c: Ctx, w: number, h: number, bare = false) {
   clothesline(c, w * 0.8, h * 0.44, w * 1.02, h * 0.47, h * 0.1);
   if (bare) return;
   banana(c, w * 0.42, h * 0.68, h * 0.34); jar(c, w * 0.53, h * 0.69, h * 0.12);
-  kid(c, w * 0.87, h * 0.92, h * 0.33, HOA, pose({ arm: 0.4 }));
+  kid(c, w * 0.87, h * 0.93, h * 0.4, HOA, pose({ arm: 0.4 }));
   well(c, w * 0.68, h * 0.94, h * 0.44);
-  kid(c, w * 0.47, h * 0.98, h * 0.33, BI, pose({ arm: 0.8 })); bucket(c, w * 0.56, h * 0.995, h * 0.13);
+  kid(c, w * 0.47, h * 0.98, h * 0.4, BI, pose({ arm: 0.8 })); bucket(c, w * 0.56, h * 0.995, h * 0.13);
   for (let i = 0; i < 14; i++) grass(c, rnd() * w * 0.45, h * (0.92 + rnd() * 0.08), h * 0.06, rnd);
 }
 

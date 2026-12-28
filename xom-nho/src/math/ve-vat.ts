@@ -1,5 +1,6 @@
 // Con vật, tàu xe, đồ đạc cho các trò toán thêm sau. Hàm nào cũng đặt chân hoặc đáy tại (x, y), `h` là chiều cao.
 import { INK, star, type Ctx } from '../art/figures.ts';
+import { THAT } from '../art/nguoi-that.ts';
 import { lantern } from '../art/que.ts';
 import { poly } from '../art/scenery.ts';
 
@@ -26,6 +27,7 @@ export function bien(c: Ctx, s: string, x: number, y: number, w: number, h: numb
 export const bong = (c: Ctx, x: number, y: number, r: number) => bau(c, x, y, r, r * 0.24, 'rgba(40,40,20,.22)', 0);
 
 export function lon(c: Ctx, x: number, y: number, h: number, dir: number, t = 0, an = false) {
+  if (THAT.v?.thu(c, x, y, h, dir, { ten: 'lon', viec: an ? 'an' : undefined, net: an ? undefined : 'vui' })) return;
   vao(c, x, y, h / 40, dir); const g = an ? 5 + sin(t * 9) * 1.6 : 0, H = '#f4aaa6', D = '#e58d8b';
   for (const px of [-13, -5, 7, 13]) chan(c, [px, -9, px, -1.5], D, 5);
   c.lineWidth = 1.8; c.strokeStyle = INK; c.beginPath(); c.moveTo(-21, -21); c.bezierCurveTo(-30, -25, -29, -14, -25, -17); c.bezierCurveTo(-22, -20, -28, -24, -31, -21); c.stroke();
@@ -37,6 +39,7 @@ export function lon(c: Ctx, x: number, y: number, h: number, dir: number, t = 0,
 }
 
 export function meo(c: Ctx, x: number, y: number, h: number, dir: number, t = 0, vui = false, mau = '#e9a23f') {
+  if (THAT.v?.thu(c, x, y, h * 0.92, dir, { ten: 'meo', mau: mau === '#e9a23f' ? undefined : mau, viec: 'ngoi', net: vui ? 'vui' : undefined, ngang: 0.95 })) return;
   vao(c, x, y, h / 46, dir); const V = '#c67a24', q = sin(t * 3) * 5;
   chan(c, [-11, -4, -19, -6, -23, -14 - q * 0.4, -19 + q * 0.3, -23], mau, 4.6);
   c.beginPath(); c.moveTo(-13, 0); c.bezierCurveTo(-17, -17, -8, -27, 1, -27); c.bezierCurveTo(9, -27, 13, -14, 11, 0); c.closePath(); c.fillStyle = mau; c.fill(); c.lineWidth = 2; c.strokeStyle = INK; c.stroke();
@@ -53,6 +56,7 @@ export function meo(c: Ctx, x: number, y: number, h: number, dir: number, t = 0,
 
 /** `nhay` từ 0 tới 1: đang ở đoạn nào của cú nhảy, 0 là ngồi. */
 export function ech(c: Ctx, x: number, y: number, h: number, dir: number, t = 0, nhay = 0) {
+  if (THAT.v?.thu(c, x, y, h * 0.84, dir, { ten: 'ech', viec: nhay > 0.02 && nhay < 0.98 ? 'nhay' : 'dung', nhay })) return;
   vao(c, x, y, h / 30, dir); const b = sin(nhay * PI), X = '#6fb345', D = '#4f8f35';
   if (b > 0.02) { c.rotate(-0.5 * cos(nhay * PI)); for (const o of [-1, 1]) chan(c, [-6, -6 + o, -15 - b * 4, -3 + o * 3, -21 - b * 6, 3 + o * 2], D, 3.6); } else for (const o of [-1, 1]) { c.save(); c.translate(o * 9 - 2, -4); bau(c, 0, 0, 6.4, 4.8, D, 1.7, o * 0.4); chan(c, [o * 2, 3, o * 7, 3.4], D, 2.4); c.restore(); }
   bau(c, 0, -9, 11, 8.6, X, 1.9); bau(c, 1, -6, 7.6, 5, '#d9edab', 0);
@@ -64,6 +68,7 @@ export function ech(c: Ctx, x: number, y: number, h: number, dir: number, t = 0,
 
 /** Chim sẻ; `bay` là đang vỗ cánh. */
 export function se(c: Ctx, x: number, y: number, h: number, dir: number, t = 0, bay = false) {
+  if (THAT.v?.thu(c, x, y, h * 0.92, dir, { ten: 'se', viec: bay ? 'bay' : undefined })) return;
   vao(c, x, y, h / 24, dir); const N = '#a86f3e', D = '#74451f', f = bay ? sin(t * 26) : 0;
   poly(c, [-9, -9, -20, -13 + (bay ? 0 : sin(t * 2 + x) * 1.4), -19, -8, -9, -5], D, 1.5);
   if (!bay) for (const o of [-1.6, 2]) net(c, [o, -3, o + 0.4, 0.4], '#c98a4a', 1.4);
@@ -77,6 +82,7 @@ export function se(c: Ctx, x: number, y: number, h: number, dir: number, t = 0, 
 
 /** Ong, (x, y) là giữa mình. */
 export function ong(c: Ctx, x: number, y: number, h: number, dir: number, t = 0) {
+  if (THAT.v?.thu(c, x, y + h * 0.42, h * 0.95, dir, { ten: 'ong', viec: 'bay' })) return;
   vao(c, x, y + sin(t * 5 + x) * h * 0.06, h / 20, dir);
   for (const o of [-1, 1]) { c.save(); c.translate(-1, -5); c.rotate(-0.5 + o * 0.35 + sin(t * 50) * 0.16); bau(c, 0, -5.6, 3.4, 6.6, 'rgba(226,244,250,.88)', 1.1); c.restore(); }
   poly(c, [-9.6, -1.4, -14, 0.4, -9.6, 2], INK); c.save(); c.beginPath(); c.ellipse(-0.6, 0.4, 9.6, 6.4, 0, 0, TAU); c.fillStyle = '#ffc928'; c.fill(); c.clip(); c.fillStyle = INK; for (const q of [-7.4, -2.6, 2.2]) c.fillRect(q, -8, 2.5, 17); c.restore();
@@ -85,6 +91,7 @@ export function ong(c: Ctx, x: number, y: number, h: number, dir: number, t = 0)
 
 /** Voi con; `voi` từ 0 tới 1 là giơ vòi lên. */
 export function voi(c: Ctx, x: number, y: number, h: number, dir: number, t = 0, gio = 0) {
+  if (THAT.v?.thu(c, x, y, h * 1.04, dir, { ten: 'voi', gio, net: gio > 0.3 ? 'vui' : undefined })) return;
   vao(c, x, y, h / 74, dir); const X = '#a3b3c4', D = '#8496aa';
   chan(c, [-30, -38, -36, -28 + sin(t * 3) * 3], D, 2.4); for (const px of [-18, 12]) chan(c, [px, -18, px, -4], D, 11);
   bau(c, -4, -36, 28, 22, X, 2.4); for (const px of [-10, 20]) { chan(c, [px, -20, px, -4], X, 12); for (const o of [-3, 0, 3]) bau(c, px + o, -2.6, 1.4, 1.2, '#f2e8da', 0); }
@@ -96,6 +103,7 @@ export function voi(c: Ctx, x: number, y: number, h: number, dir: number, t = 0,
 
 /** Ngựa đang phi, trên lưng là kỵ sĩ áo màu `ao`. */
 export function ngua(c: Ctx, x: number, y: number, h: number, dir: number, t: number, ao: string, long = '#9b6236') {
+  if (THAT.v?.thu(c, x, y, h * 0.94, dir, { ten: 'ngua', mau: long === '#9b6236' ? undefined : long, viec: 'chay', cuoi: { shirt: ao, shorts: '#efe6d2', skin: '#e9b486', hat: 'khan' } })) return;
   vao(c, x, y, h / 78, dir); const b = sin(t * 11), n = abs(b) * 3; c.translate(0, -n); const D = '#4a2c1a';
   for (const [px, k] of [[-17, 0.6], [15, 2.2], [-22, 0], [20, 1.6]] as const) { const a = sin(t * 11 + k * 2) * 0.75, x1 = px + sin(a) * 12, y1 = -20 + cos(a) * 11 - 0; chan(c, [px, -26, x1, y1 + 2, x1 + sin(a - 0.8) * 10, y1 + 11], px === -17 || px === 15 ? '#7d4c28' : long, 4.6); }
   chan(c, [-28, -36, -37, -36 + b * 3, -43, -26 + b * 4], D, 4); bau(c, -3, -34, 27, 12.6, long, 2.3);
@@ -109,6 +117,7 @@ export function ngua(c: Ctx, x: number, y: number, h: number, dir: number, t: nu
 
 /** Cú mèo; `keu` là đang rúc, `ngu` là nhắm mắt. */
 export function cu(c: Ctx, x: number, y: number, h: number, t = 0, keu = false, ngu = false) {
+  if (THAT.v?.thu(c, x, y, h * 1.02, 1, { ten: 'cu', mieng: keu ? 0.8 : undefined, net: ngu ? 'ngu' : undefined, ngang: 1.45 })) return;
   vao(c, x, y, h / 46); if (keu) c.scale(1 + sin(t * 16) * 0.02, 1 - sin(t * 16) * 0.02); const N = '#8f6239', D = '#6b4425';
   for (const o of [-1, 1]) poly(c, [o * 4, -36, o * 12, -45, o * 13, -32], D, 1.9); c.beginPath(); c.moveTo(-14, -26); c.bezierCurveTo(-15, -42, 15, -42, 14, -26); c.bezierCurveTo(17, -8, 9, -1, 0, -1); c.bezierCurveTo(-9, -1, -17, -8, -14, -26); c.closePath(); c.fillStyle = N; c.fill(); c.strokeStyle = INK; c.lineWidth = 2; c.stroke();
   bau(c, 0, -12, 8.6, 9.6, '#ecd3a4', 0); c.strokeStyle = D; c.lineWidth = 1.2; for (const [a, b] of [[-4, -17], [0, -17], [4, -17], [-2, -12.4], [2, -12.4], [-4, -8], [0, -8], [4, -8]]) { c.beginPath(); c.moveTo(a - 1.6, b); c.lineTo(a, b + 1.8); c.lineTo(a + 1.6, b); c.stroke(); }
@@ -117,6 +126,7 @@ export function cu(c: Ctx, x: number, y: number, h: number, t = 0, keu = false, 
 }
 
 export function ca(c: Ctx, x: number, y: number, s: number, dir: number, mau = '#7fb3c4', so = '', t = 0) {
+  if (THAT.v?.thu(c, x + s * 0.06 * dir, y + s * 0.22, s * 0.4, -dir, { ten: 'ca', mau, viec: 'boi', ngang: 0.12 })) { if (so) { const X = x + s * 0.07 * dir; c.fillStyle = 'rgba(255,253,246,.86)'; c.beginPath(); c.ellipse(X, y + s * 0.01, s * (so.length > 2 ? 0.21 : 0.17), s * 0.135, 0, 0, Math.PI * 2); c.fill(); chu(c, so, X, y + s * 0.01, s * 0.25, INK, s * 0.36); } return; }
   vao(c, x, y, s / 100, dir); const q = sin(t * 7 + x) * 5; poly(c, [24, 0, 50, -20 + q, 44, 0, 50, 20 + q], mau, 3); c.beginPath(); c.moveTo(-48, 0); c.bezierCurveTo(-34, -30, 10, -30, 30, 0); c.bezierCurveTo(10, 30, -34, 30, -48, 0); c.closePath(); c.fillStyle = mau; c.fill(); c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
   bau(c, -8, 10, 22, 7, 'rgba(255,255,255,.4)', 0); poly(c, [-14, -21, 0, -31, 8, -19], mau, 2.6); mat(c, -33, -4, 3.6); c.strokeStyle = 'rgba(43,29,21,.6)'; c.lineWidth = 2; c.beginPath(); c.arc(-34, 0, 12, -0.8, 0.8); c.stroke();
   if (so) { c.scale(dir, 1); chu(c, so, 2 * dir, 1, 27, INK, 38); } c.restore();

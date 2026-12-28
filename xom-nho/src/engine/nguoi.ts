@@ -1,23 +1,34 @@
 // Chơi nhiều người trên một máy: các vai, bảng chuyền máy và bục xếp hạng.
 import { hieuThang } from '../am/hieu.ts';
-import { KHEN, LUOT } from '../am/loi.ts';
+import { KHEN, LUOT, LUOT_CHUNG } from '../am/loi.ts';
 import { sfx, unlockAudio } from '../audio.ts';
 import { BI, FRIENDS, HOA, INK, TEO, kid, type KidLook } from '../art/figures.ts';
 import { KHU, linkOf, monOf, type Part } from '../content.ts';
-import { doc } from '../giong.ts';
+import { coGiong, doc } from '../giong.ts';
 import { shareResult } from '../share.ts';
+import { save } from '../store.ts';
 import { paintInto } from '../ui.ts';
 import { reo } from './reo.ts';
 
-export interface NguoiChoi { ten: string; look: KidLook; mau: string; nu?: boolean }
+interface Vai { ten: string; look: KidLook; mau: string; nu?: boolean }
+/** `ten` là tên người thật đang chơi, tự nhập; `may` là tên có sẵn trong xóm, dành cho bạn do máy đóng. */
+export interface NguoiChoi { readonly ten: string; readonly may: string; look: KidLook; mau: string; nu?: boolean }
 /** Mười lăm bạn trong xóm. Màu áo, màu bi và màu ô điểm giống nhau cho dễ nhận. Trò thường chỉ dùng bốn bạn đầu. */
-export const NGUOI: NguoiChoi[] = [
+const XOM: Vai[] = [
   { ten: 'Tôm', look: BI, mau: '#1f8f8a' }, { ten: 'Hoa', look: HOA, mau: '#e0567a', nu: true },
   { ten: 'Tèo', look: TEO, mau: '#2f57a4' }, { ten: 'Na', look: FRIENDS[2], mau: '#c98612', nu: true },
   ...([['Tí', '#5d9a3c', '#6b4a32', '#e3ae7e'], ['Mít', '#7a5bb5', '#e9e2d0', '#d9a273', true], ['Sóc', '#b5532a', '#2f4a63', '#c98a58'], ['Bưởi', '#3f9fc4', '#d9698a', '#f0c092', true], ['Ngô', '#d9b22c', '#5a4632', '#dba574'], ['Mận', '#8a2f56', '#3b3f63', '#e9b486', true],
     ['Nghé', '#4b5a6b', '#c9803a', '#c98a58'], ['Cốm', '#8fbf4d', '#fdf6e0', '#f0c092', true], ['Cún', '#c4452f', '#33506b', '#e3ae7e'], ['Sen', '#f09ab0', '#4d7a4a', '#e9b486', true], ['Bờm', '#2c3352', '#d9b061', '#d9a273']] as [string, string, string, string, boolean?][])
-    .map(([ten, shirt, shorts, skin, nu]): NguoiChoi => ({ ten, mau: shirt, nu, look: { shirt, shorts, skin, bow: nu } })),
+    .map(([ten, shirt, shorts, skin, nu]): Vai => ({ ten, mau: shirt, nu, look: { shirt, shorts, skin, bow: nu } })),
 ];
+/** Ván này có mấy người thật. Từ người đó trở đi là máy đóng nên giữ tên trong xóm. */
+let that = 1;
+export const coMat = (n: number) => { that = n; };
+export const NGUOI: NguoiChoi[] = XOM.map((p, i) => ({
+  look: p.look, mau: p.mau, nu: p.nu,
+  get may() { return save.nguoi.slice(0, that).some((q) => q?.ten.toLowerCase() === p.ten.toLowerCase()) ? `${p.ten} Nhí` : p.ten; }, // trùng tên người thật thì đổi, kẻo bảng điểm có hai bạn cùng tên
+  get ten() { return (i < that && save.nguoi[i]?.ten) || this.may; },
+}));
 
 const bam = (el: HTMLElement, s: string, f: (b: HTMLButtonElement) => void) => { const b = el.querySelector<HTMLButtonElement>(s); if (b) b.onclick = () => { unlockAudio(); f(b); }; };
 
@@ -27,11 +38,11 @@ export const hang = (diem: number[]) => diem.map((d) => 1 + diem.filter((x) => x
 
 /** Trước mỗi lượt: đưa máy cho ai, và người trước được bao nhiêu. */
 export function moiLuot(el: HTMLElement, o: { mon: string; n: number; luot: number; diem: number[]; don: string; luat: string }, choi: () => void, doi: () => void) {
-  const v = NGUOI[o.luot];
+  const v = NGUOI[o.luot], tuoi = save.nguoi[o.luot]?.tuoi, cau = LUOT(v.ten, !o.luot);
   el.hidden = false;
   el.innerHTML = `
     <div class="panel luot-moi" role="dialog" aria-label="Tới lượt ${v.ten}" style="--m:${v.mau}">
-      <p class="rank">${o.mon}, lượt ${o.luot + 1} trên ${o.n}</p>
+      <p class="rank">${o.mon}, lượt ${o.luot + 1} trên ${o.n}${tuoi ? `<br>${v.ten}, ${tuoi} tuổi` : ''}</p>
       <canvas class="vai" aria-hidden="true"></canvas>
       <h3>${o.luot ? `Đưa máy cho ${v.ten}` : `${v.ten} chơi trước`}</h3>
       ${o.luot ? `<ul class="so">${o.diem.map((d, i) => `<li style="--m:${NGUOI[i].mau}"><b>${NGUOI[i].ten}</b><span>${d} ${o.don}</span></li>`).join('')}</ul>` : `<p class="sub">${o.luat}</p>`}
@@ -43,7 +54,7 @@ export function moiLuot(el: HTMLElement, o: { mon: string; n: number; luot: numb
     NGUOI.slice(0, o.n).forEach((p, i) => { const ta = i === o.luot, x = w * ((i + 0.5) / o.n); c.globalAlpha = ta ? 1 : 0.45; if (ta) { c.fillStyle = p.mau; c.beginPath(); c.ellipse(x, h * 0.95, h * 0.33, h * 0.045, 0, 0, Math.PI * 2); c.fill(); } kid(c, x, h * 0.95, h * (ta ? 0.86 : 0.62), p.look, { view: 'front', stride: 0, running: false, arm: ta ? 0.9 : 0.1, mood: ta ? 'cuoi' : 'vui' }); });
     c.globalAlpha = 1;
   });
-  doc(LUOT(v.ten, !o.luot), { tre: 0.25 });
+  doc(coGiong(cau) ? cau : LUOT_CHUNG[o.luot ? 1 : 0], { tre: 0.25 });
   bam(el, '[data-a]', () => { sfx.close(); choi(); }); bam(el, '[data-b]', () => { sfx.tap(); doi(); });
 }
 

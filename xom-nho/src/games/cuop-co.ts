@@ -16,7 +16,7 @@ export function create(s: Stage): Game {
   const doi = s.nguoi === 2, l = doi ? 1 : s.level, thi = !Number.isFinite(s.goal) && !doi, can = doi ? 5 : s.practice ? 2 : [3, 4, 4, 5][l], nhe = s.nhuong * 0.07;
   // Bạn kia: tốc độ, phản xạ khi đang canh, thời gian ngó lơ, bao lâu thì tự lấy cờ, nhặt cờ mất bao lâu
   const toc = [0.9, 1.04, 1.068, 1.092][l] - nhe, px = [0.4, 0.27, 0.215, 0.2][l] + nhe, lo = [1.1, 0.72, 0.6, 0.54][l], kien = [6.5, 4.4, 3.8, 3.4][l], cui = [0.34, 0.26, 0.2, 0.17][l];
-  const moi = (i: number): Quan => ({ x: 0, y: 0, hx: 0, hy: 0, so: 3, look: doi ? NGUOI[i].look : i ? FRIENDS[0] : BI, mau: doi ? NGUOI[i].mau : i ? '#2f57a4' : '#c23a24', ten: doi ? NGUOI[i].ten : i ? 'Bạn kia' : 'Bạn', buoc: 0, co: false, nhat: 0, cham: 0, di: false });
+  const moi = (i: number): Quan => ({ x: 0, y: 0, hx: 0, hy: 0, so: 3, look: doi ? NGUOI[i].look : i ? FRIENDS[0] : BI, mau: doi ? NGUOI[i].mau : i ? '#2f57a4' : '#c23a24', ten: doi ? NGUOI[i].ten : i ? 'Bạn kia' : s.ten, buoc: 0, co: false, nhat: 0, cham: 0, di: false });
   const q = [moi(0), moi(1)], joy = [new Joy(40), new Joy(40)], ngon = [-1, -1], diem = [0, 0], chay = [chanChay(0.21, 0.32), chanChay(0.21, 0.22)];
   let clock = 0, over = false, pha: 'goi' | 'chay' | 'nghi' = 'goi', cho = 1.1, goi: number[] = [], goiT = 0, dang = 0, nhin = 1.5, loT = 0, phanXa = -1, kienT = kien, co = { x: 0, y: 0 }, vui = [0, 0], dem = 0, phatSom = 0, tranh = 0, luot = 0, suc = 1; // `suc`: mỗi bạn bên kia chạy nhanh chậm một khác
   const tren = () => s.h * 0.27, duoi = () => s.h * (doi ? 0.8 : 0.83), giua = () => (tren() + duoi()) / 2, H = () => Math.min(s.w * 0.2, s.h * 0.115, 92), V = () => s.h * 0.29, tay = () => H() * 0.62, nhatR = () => H() * 0.34;

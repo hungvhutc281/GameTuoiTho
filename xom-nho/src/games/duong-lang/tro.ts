@@ -32,8 +32,8 @@ export function taoTro(kb: KichBan) {
     for (const n of S.be) { n.hien(false); n.mangDep(true, true); n.root.rotation.set(0, 0, 0); n.thang(); } for (const n of S.khac.values()) n.hien(false);
     const C: Canh = { s, K, me: S.be[minh], minh, muc, lanDau: !S.xem.has(muc), ban: [0, 1, 2, 3].filter((i) => i !== minh).map((i) => ({ ng: S.be[i], i })),
       nguoi(k, d) { let n = S.khac.get(k) as Nguoi | undefined; if (!n) { n = K.nguoi(d); S.khac.set(k, n); } n.hien(true); return n; }, cho(k, g) { let n = S.khac.get(k) as Cho | undefined; if (!n) { n = K.cho(g); S.khac.set(k, n); } n.hien(true); return n; } };
-    C.me.hien(true); for (const b of C.ban) b.ng.hien(true); const m1 = kb.man1(C); S.don = () => m1.don?.(); let chay: CuocChay | null = null, truoc = 0, duHinh = false;
-    const vao = () => { const x = m1.xong!; if (!m1.donSau) { m1.don?.(); S.don = null; } K.anDuong = false; de.duoi *= x.nhanh ?? 1; const t = kb.chay(C, x); if (x.duoi) t.duoi = x.duoi; chay = new CuocChay(s, K, t, de, C.me, minh, C.ban, Math.max(3.4, de.cach + x.cach), x.dan); chay.c.diemThuong = x.thuong; chay.c.nho = x.nho ?? 0; S.xem.add(muc); };
+    C.me.hien(true); for (const b of C.ban) b.ng.hien(true); const m1 = kb.man1(C); S.don = () => { m1.don?.(); K.donThu(); }; let chay: CuocChay | null = null, truoc = 0, duHinh = false;
+    const vao = () => { const x = m1.xong!; if (!m1.donSau) { S.don?.(); S.don = null; } K.anDuong = false; de.duoi *= x.nhanh ?? 1; const t = kb.chay(C, x); if (x.duoi) t.duoi = x.duoi; chay = new CuocChay(s, K, t, de, C.me, minh, C.ban, Math.max(3.4, de.cach + x.cach), x.dan); chay.c.diemThuong = x.thuong; chay.c.nho = x.nho ?? 0; S.xem.add(muc); };
     const buoc = (dt: number, c: Ctx) => { if (!chay) { m1.frame(dt, c); if (m1.xong) vao(); return; } if (S.don && chay.c.s > (m1.donSau ?? 0)) { S.don(); S.don = null; } chay.frame(dt, c); };
     return {
       nhieuNgon: true,

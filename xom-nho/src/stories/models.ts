@@ -1,6 +1,8 @@
 // Các mô hình nặn sẵn: người, nhà, đình, thuyền, voi, ngựa, trâu, rồng, rùa, cây cối, xe cộ.
 // Quy ước: đứng tại gốc (0,0,0), mặt hướng về phía +z, người lớn cao khoảng 1.
 import type { Clay, V3 } from './clay.ts';
+import { nungThu } from '../thu/nung-thu.ts';
+import { nungWho } from './nguoi-chuyen.ts';
 
 const { PI, sin, cos, abs } = Math, TAU = PI * 2;
 export const DA = '#e3ae7e', TOC = '#2a1d19', GO = '#7a4a2c', TRE = '#c9a455', RA = '#4f8a45', LA = '#6fa84c', NGOI = '#a8432e', VANG = '#f2c14a', SON = '#c23a24', TUONG = '#ecc56a', DA_XAM = '#a39c90', NUOC = '#5fb3bd';
@@ -59,6 +61,7 @@ export function hold(c: Clay, w: Cam, x: number, y: number, z: number, mu?: stri
 }
 /** Người chibi. `tay` là góc hai tay: 0 buông, 0.5 đưa ra trước, 1 giơ cao. */
 export function person(c: Clay, w: Who = {}) {
+  if (nungWho(c, w)) return; // có người thật thì dùng người thật
   const ao = w.ao ?? '#8a5a3c', quan = w.quan ?? '#4b3a34', da = w.da ?? DA, [tl, tr] = w.tay ?? [0.12, 0.12];
   c.at(0, w.ngoi ? -0.2 : 0, 0, 0, w.h ?? 1, () => {
     if (w.dai) c.cyl(ao, 0.12, 0.2, 0.42, 0, 0.02, 0, 9);
@@ -161,6 +164,7 @@ export function boat(c: Clay, o: { l?: number; w?: number; col?: string; sail?: 
 export function stake(c: Clay, h = 0.9, lean = 0.22) { c.bar('#6b4a32', [0, -0.3, 0], [lean * 0.7, h * 0.72, 0], 0.075, 0.07, 6); c.bar('#c9cfcf', [lean * 0.7, h * 0.72, 0], [lean, h, 0], 0.07, 0.008, 6); }
 
 export function elephant(c: Clay, rider?: (c: Clay) => void, col = '#8b8a90') {
+  { const r = nungThu('voi', { cao: 1.82, yen: true, mau: col === '#8b8a90' ? undefined : col, gio: rider ? 0.8 : 0, pha: rider ? 0.6 : 0.2 }); if (r) { c.nap(r); if (rider) c.at(0, 1.4, -0.02, 0, 0.95, () => rider(c)); return; } }
   for (const [x, z] of [[-0.26, 0.36], [0.26, 0.36], [-0.26, -0.36], [0.26, -0.36]]) { c.cyl(col, 0.15, 0.14, 0.62, x, 0, z, 8); c.cyl('#e8ddc8', 0.142, 0.145, 0.06, x, 0, z, 8); }
   c.ball(col, 0, 0.98, 0, 0.5, 0.48, 0.72); c.ball(col, 0, 1.2, 0.76, 0.33, 0.35, 0.3);
   for (const s of [-1, 1]) { c.ball('#9d9aa0', s * 0.38, 1.2, 0.62, 0.2, 0.3, 0.06); c.rope('#fbf4e0', [[s * 0.16, 1.02, 1.0], [s * 0.2, 0.9, 1.18], [s * 0.18, 0.96, 1.36]], 0.05, 0.015); c.ball(TOC, s * 0.2, 1.28, 0.99, 0.03, 0.035, 0.02, 0); }
@@ -169,6 +173,7 @@ export function elephant(c: Clay, rider?: (c: Clay) => void, col = '#8b8a90') {
   if (rider) c.at(0, 1.36, 0.02, 0, 0.95, () => rider(c));
 }
 export function horse(c: Clay, col = '#8a5232', rider?: (c: Clay) => void, run = 0) {
+  { const r = nungThu('ngua', { cao: 1.46, viec: run ? 'chay' : 'dung', mau: col, yen: !!rider, pha: run ? 0.62 : 0.3 }); if (r) { c.nap(r); if (rider) c.at(0, 0.9, 0, 0, 0.95, () => rider(c)); return; } }
   for (const [x, z, k] of [[-0.12, 0.3, 1], [0.12, 0.3, -1], [-0.12, -0.32, -1], [0.12, -0.32, 1]]) c.rope(col, [[x, 0.62, z], [x, 0.32, z + run * k * 0.16], [x, 0, z + run * k * 0.22]], 0.065, 0.045);
   c.ball(col, 0, 0.72, 0, 0.21, 0.23, 0.46); c.bar(col, [0, 0.82, 0.34], [0, 1.2, 0.6], 0.14, 0.09); c.ball(col, 0, 1.22, 0.7, 0.095, 0.1, 0.2);
   c.rope(TOC, [[0, 1.34, 0.56], [0, 1.1, 0.4], [0, 0.94, 0.26]], 0.05); c.rope(TOC, [[0, 0.84, -0.44], [0, 0.7, -0.64], [0, 0.4, -0.7]], 0.05, 0.03);
@@ -176,6 +181,7 @@ export function horse(c: Clay, col = '#8a5232', rider?: (c: Clay) => void, run =
   c.box(SON, 0.44, 0.04, 0.34, 0, 0.92, 0); if (rider) c.at(0, 0.8, 0, 0, 0.95, () => rider(c));
 }
 export function buffalo(c: Clay, rider?: (c: Clay) => void) {
+  { const r = nungThu('trau', { cao: 1.06, viec: rider ? 'dung' : 'an', pha: rider ? 0.3 : 0.8 }); if (r) { c.nap(r); if (rider) c.at(0, 0.8, -0.02, 0, 0.85, () => rider(c)); return; } }
   const col = '#5f5652'; for (const [x, z] of [[-0.17, 0.32], [0.17, 0.32], [-0.17, -0.34], [0.17, -0.34]]) c.cyl(col, 0.085, 0.07, 0.42, x, 0, z, 6);
   c.ball(col, 0, 0.62, 0, 0.29, 0.27, 0.54); c.ball(col, 0, 0.7, 0.62, 0.17, 0.18, 0.24); for (const s of [-1, 1]) { c.rope('#d8cdb8', [[s * 0.1, 0.84, 0.54], [s * 0.38, 0.92, 0.46], [s * 0.42, 1.1, 0.34]], 0.05, 0.015); c.ball(TOC, s * 0.13, 0.76, 0.76, 0.02, 0.026, 0.02, 0); }
   c.rope(col, [[0, 0.7, -0.5], [0, 0.36, -0.6]], 0.025); if (rider) c.at(0, 0.7, -0.02, 0, 0.85, () => rider(c));
@@ -207,12 +213,13 @@ export function dragonHead(c: Clay, col = VANG) {
 export function dragonLink(c: Clay, col = VANG) { c.ball(col, 0, 0, 0, 0.23, 0.23, 0.28); c.cone(SON, 0.07, 0.2, 0, 0.18, 0, 4, -0.4); c.ball('#fbe3a0', 0, -0.09, 0, 0.17, 0.16, 0.24, 1); }
 export function turtle(c: Clay, s = 1, sword = false) {
   c.at(0, 0, 0, 0, s, () => {
+    const r = nungThu('rua', { cao: 0.84, viec: 'di', mieng: sword ? 0.3 : 0 }); if (r) { c.nap(r); if (sword) { c.box('#e6eef0', 0.07, 0.03, 1.15, 0.42, 0.56, 0.98, PI / 2); c.box(VANG, 0.05, 0.06, 0.26, -0.18, 0.55, 0.98); c.bar(GO, [-0.2, 0.57, 0.98], [-0.42, 0.57, 0.98], 0.035); } return; }
     c.ball('#6f8f4a', 0, 0.2, 0, 0.62, 0.36, 0.76); c.ball('#5a7a3f', 0, 0.3, 0, 0.46, 0.33, 0.58); c.cyl('#c9b47a', 0.6, 0.56, 0.12, 0, 0.06, 0, 14);
     c.bar('#9aa860', [0, 0.16, 0.66], [0, 0.44, 1.02], 0.13, 0.11); c.ball('#9aa860', 0, 0.5, 1.08, 0.17, 0.15, 0.2); for (const x of [-1, 1]) { c.ball(TOC, x * 0.13, 0.55, 1.16, 0.028, 0.034, 0.028, 0); for (const z of [0.42, -0.46]) c.ball('#9aa860', x * 0.6, 0.06, z, 0.24, 0.07, 0.16); }
     if (sword) { c.box('#e6eef0', 0.07, 0.03, 1.15, 0.42, 0.42, 1.26, PI / 2); c.box(VANG, 0.05, 0.06, 0.26, -0.18, 0.4, 1.26); c.bar(GO, [-0.2, 0.43, 1.26], [-0.42, 0.43, 1.26], 0.035); }
   });
 }
-export function crane(c: Clay, flap = 0) { c.ball('#fffaf0', 0, 0, 0, 0.12, 0.1, 0.26); c.rope('#fffaf0', [[0, 0.02, 0.22], [0, 0.12, 0.42], [0, 0.1, 0.56]], 0.04, 0.03); c.cone('#e8912b', 0.025, 0.16, 0, 0.02, 0.64, 4, PI / 2); c.ball(SON, 0, 0.14, 0.55, 0.035, 0.03, 0.04, 0); for (const s of [-1, 1]) c.sheet('#fffaf0', 3, 1, (u, v) => [s * u * 0.62, sin(u * PI * 0.5) * flap, (v - 0.5) * 0.26 * (1 - u * 0.6)], true); c.bar('#6b5a4a', [0, -0.03, -0.2], [0, -0.05, -0.55], 0.015); }
+export function crane(c: Clay, flap = 0) { const r = nungThu('chim', { cao: 0.7, viec: 'bay', pha: flap > 0.1 ? 0.05 : 0.62 }); if (r) { c.at(0, -0.42, 0, 0, 1, () => c.nap(r)); return; } c.ball('#fffaf0', 0, 0, 0, 0.12, 0.1, 0.26); c.rope('#fffaf0', [[0, 0.02, 0.22], [0, 0.12, 0.42], [0, 0.1, 0.56]], 0.04, 0.03); c.cone('#e8912b', 0.025, 0.16, 0, 0.02, 0.64, 4, PI / 2); c.ball(SON, 0, 0.14, 0.55, 0.035, 0.03, 0.04, 0); for (const s of [-1, 1]) c.sheet('#fffaf0', 3, 1, (u, v) => [s * u * 0.62, sin(u * PI * 0.5) * flap, (v - 0.5) * 0.26 * (1 - u * 0.6)], true); c.bar('#6b5a4a', [0, -0.03, -0.2], [0, -0.05, -0.55], 0.015); }
 
 /** Tường thành thẳng dài `l` theo trục x. */
 export function wall(c: Clay, l: number, h = 0.7, t = 0.3, col = '#b08a68', teeth = true) { c.box(col, l, h, t); if (teeth) for (let x = -l / 2 + 0.12; x < l / 2; x += 0.26) c.box(col, 0.14, 0.13, t, x, h); }

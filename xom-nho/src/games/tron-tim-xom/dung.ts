@@ -9,7 +9,12 @@ import { face, patch, type Net } from '../../stories/dien-vien.ts';
 import { SON, TOC, VANG } from '../../stories/models.ts';
 import { BAN_DO, S } from './ban-do.ts';
 import { TAM_QUET, goc, type Be, type Van } from './luat.ts';
+import { nhaChung } from '../../nguoi/kho.ts';
+import { BanThat, CoThat } from './nguoi-that.ts';
 import { MON, dat, hat, luy } from './mon.ts';
+import { coThu } from '../../thu/kho-thu.ts';
+import { ThuSong, TuDo, type ViecThu } from '../../thu/song.ts';
+import type { TenThu } from '../../thu/thu.ts';
 
 const { PI, sin, cos, abs, min, max, sqrt } = Math, TAU = PI * 2, SUON = 44;
 const XUONG = new Vector3(0, -1, 0), va = new Vector3(), vb = new Vector3(), qa = new Quaternion();
@@ -109,23 +114,26 @@ export interface Nhin { x: number; z: number; xa: number; nghieng: number; xoay?
 export class Khung {
   readonly canvas = document.createElement('canvas');
   private gl: WebGLRenderer; private scene = new Scene(); private cam = new PerspectiveCamera(42, 1, 1, 150); private fog = new Fog('#fff', 30, 60);
-  private sun = new DirectionalLight('#fff0d4', 2.35); private san: Group | null = null; private so = -1; private tre: Tre[] = []; private co: CoBong; private toi = xuyen('#7fe3dc'); private bongMau = xuyen('#ff8a70');
+  private sun = new DirectionalLight('#fff0d4', 2.35); private san: Group | null = null; private so = -1; private tre: (Tre | BanThat)[] = []; private co: CoBong | CoThat; private toi = xuyen('#7fe3dc'); private bongMau = xuyen('#ff8a70');
   private quat: Mesh; private quatP: Float32Array; private quatM: Float32Array; private now: Nhin | null = null; private w = 1; private h = 1; private p = new Vector3();
 
   constructor(khung: HTMLElement) {
     this.gl = new WebGLRenderer({ canvas: this.canvas, antialias: !mayYeu(), powerPreference: 'high-performance' }); khung.insertBefore(this.canvas, khung.lastElementChild);
     this.gl.shadowMap.enabled = nacVe() < 2; this.gl.shadowMap.type = PCFShadowMap; this.gl.shadowMap.autoUpdate = false; this.gl.outputColorSpace = SRGBColorSpace;
     ink.visible = nacVe() < 3; const s = this.sun; s.position.set(9, 24, 13); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0006; s.shadow.normalBias = 0.04; Object.assign(s.shadow.camera, { left: -25, right: 25, top: 25, bottom: -25, near: 2, far: 60 }); this.scene.add(s, new HemisphereLight('#eef7ff', '#d8ae80', 1.8)); this.scene.fog = this.fog;
-    this.co = new CoBong(this.bongMau); this.scene.add(this.co.root);
+    this.co = CoThat.san() ? new CoThat(this.bongMau) : new CoBong(this.bongMau); this.scene.add(this.co.root);
     this.quatP = new Float32Array((SUON + 2) * 3); this.quatM = new Float32Array((SUON + 2) * 4); const g = new BufferGeometry(), id: number[] = []; for (let i = 1; i <= SUON; i++) id.push(0, i, i + 1); g.setAttribute('position', new BufferAttribute(this.quatP, 3)); g.setAttribute('color', new BufferAttribute(this.quatM, 4)); g.setIndex(id);
     this.quat = new Mesh(g, new MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: DoubleSide, fog: false })); this.quat.frustumCulled = false; this.quat.renderOrder = 2; this.scene.add(this.quat);
   }
+  private dongVat: { s: ThuSong; td: TuDo }[] = []; private gio = 0;
+  private tha(ten: TenThu, cao: number, x: number, z: number, g: number, r: number, viec: ViecThu[]) { if (!coThu(ten)) return false; const s = new ThuSong(ten, { cao, nhe: true }).coBong(); s.root.position.set(x, 0, z); s.root.rotation.y = g; this.scene.add(s.root); this.dongVat.push({ s, td: new TuDo(s, { r, viec }) }); return true; }
   /** Dựng bản đồ, giữ lại nếu vẫn là bản đồ cũ. */
   doiMap(so: number) {
     if (so === this.so) return; this.so = so; this.xoaSan();
     const N = 4, o: Clay[] = Array.from({ length: N * N }, () => new Clay()), oCua = (x: number, z: number) => o[clamp(Math.floor(((z + S) / (S * 2)) * N), 0, N - 1) * N + clamp(Math.floor(((x + S) / (S * 2)) * N), 0, N - 1)], g = new Group();
     const dai = 26, b = 0.8; for (let z = -dai; z < dai - 0.01; z += b) for (let x = -dai; x < dai - 0.01; x += b) oCua(x, z).quad(dat(so, x + b / 2, z + b / 2), [x, 0, z], [x, 0, z + b], [x + b, 0, z + b], [x + b, 0, z]);
-    BAN_DO[so].vat.forEach(([k, x, z, q = 0, s = 1], i) => { const c = oCua(x, z); c.at(x, 0, z, (q * PI) / 180, s, () => MON[k](c, hat(i * 131 + so * 977 + 7), i)); });
+    for (const q of this.dongVat) { q.s.root.removeFromParent(); q.s.don(); } this.dongVat = [];
+    BAN_DO[so].vat.forEach(([k, x, z, q = 0, s = 1], i) => { const c = oCua(x, z), g = (q * PI) / 180; if (k === 'ga' && this.tha('gamai', 0.6 * s, x, z, g, 0.7, ['an', 'an', 'dung'])) { for (let j = 0; j < 3; j++) this.tha('gacon', 0.32 * s, x + [0.5, -0.35, 0.2][j], z + [0.3, 0.45, 0.62][j], j * 2, 0.8, ['an', 'dung', 'an']); return; } const song = k === 'trau' && this.tha('trau', 1.5 * s, x, z, g, 0, ['an', 'dung', 'an']); if (song) { c.at(x, 0, z, g, s, () => MON.trau(c, hat(i * 131 + so * 977 + 7), -1)); return; } c.at(x, 0, z, (q * PI) / 180, s, () => MON[k](c, hat(i * 131 + so * 977 + 7), i)); });
     const v = new Clay(); luy(v, S, so); o.push(v);
     for (const c of o) g.add(c.mesh()); this.san = g; this.scene.add(g); this.gl.shadowMap.needsUpdate = true;
     const [, chan] = TROI[so]; this.scene.background = new Color(chan); this.fog.color.set(chan); ink.uniforms.fog.value = new Color(chan); this.now = null;
@@ -133,8 +141,8 @@ export class Khung {
   private xoaSan() { if (!this.san) return; this.scene.remove(this.san); this.san.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); this.san = null; }
   /** `ai[i]` là số thứ tự trong xóm của bạn trốn thứ i. */
   doiBan(ai: number[], coBanToi: boolean) {
-    for (const t of this.tre) { this.scene.remove(t.root, t.bong); t.root.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); t.don(); }
-    this.tre = ai.map((a, i) => { const t = new Tre(a, coBanToi && i === 0 ? this.toi : undefined); this.scene.add(t.root, t.bong); return t; });
+    for (const t of this.tre) { this.scene.remove(t.root, t.bong); if (t instanceof Tre) t.root.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); t.don(); }
+    this.tre = ai.map((a, i) => { const x = coBanToi && i === 0 ? this.toi : undefined, t = BanThat.san(a) ? new BanThat(a, x) : new Tre(a, x); this.scene.add(t.root, t.bong); return t; });
   }
   /** Đang chạy bù cho máy chậm thì chỉ tính, không vẽ. */
   khongVe = false;
@@ -147,6 +155,7 @@ export class Khung {
   ve(V: Van, n: Nhin, t: number, dt: number, hien: (b: Be) => boolean, mat = true) {
     const a = this.now ?? (this.now = { ...n }), k = n.em ? 1 - Math.exp(-dt * n.em) : 1; a.x += (n.x - a.x) * k; a.z += (n.z - a.z) * k; a.xa += (n.xa - a.xa) * k; a.nghieng += (n.nghieng - a.nghieng) * k; a.y = (a.y ?? 0) + ((n.y ?? 0) - (a.y ?? 0)) * k; const x = n.xoay ?? 0;
     this.cam.position.set(a.x + sin(x) * cos(a.nghieng) * a.xa, a.y + sin(a.nghieng) * a.xa, a.z + cos(x) * cos(a.nghieng) * a.xa); this.cam.lookAt(a.x, a.y, a.z); this.fog.near = a.xa + 13; this.fog.far = a.xa + 38; ink.uniforms.near.value = this.fog.near; ink.uniforms.far.value = this.fog.far; ink.uniforms.k.value = 0.82;
+    if (!this.khongVe) { this.gio += dt; for (const q of this.dongVat) q.td.tick(this.gio, dt); }
     this.tre.forEach((q, i) => { const b = V.be[i]; if (b) q.ve(b, t, dt, hien(b), V.kieu === 0 && i === 0); }); this.co.ve(V, t, dt); this.veQuat(V, mat); if (!this.khongVe) this.gl.render(this.scene, this.cam); ink.uniforms.k.value = 1;
   }
   /** Vệt sáng trên mặt đất: đúng chỗ cô Bống nhìn thấy, vướng vật cản thì dừng. */
@@ -160,6 +169,6 @@ export class Khung {
   chieu(x: number, y: number, z: number): [number, number, boolean] { this.p.set(x, y, z).project(this.cam); return [((this.p.x + 1) / 2) * this.w, ((1 - this.p.y) / 2) * this.h, this.p.z < 1]; }
   get tam() { return this.gl.info.render; }
   chup(c: CanvasRenderingContext2D, w: number, h: number) { this.gl.render(this.scene, this.cam); c.drawImage(this.canvas, 0, 0, w, h); }
-  stop() { this.xoaSan(); this.doiBan([], false); this.scene.remove(this.co.root); this.co.root.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); this.co.don(); this.quat.geometry.dispose(); (this.quat.material as MeshBasicMaterial).dispose(); this.toi.dispose(); this.bongMau.dispose(); this.sun.dispose(); for (const x of dungChung) x.dispose(); this.gl.dispose(); this.gl.forceContextLoss(); this.canvas.remove(); }
+  stop() { for (const q of this.dongVat) q.s.don(); this.xoaSan(); this.doiBan([], false); this.scene.remove(this.co.root); if (this.co instanceof CoBong) this.co.root.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); this.co.don(); for (const x of nhaChung) x.dispose(); this.quat.geometry.dispose(); (this.quat.material as MeshBasicMaterial).dispose(); this.toi.dispose(); this.bongMau.dispose(); this.sun.dispose(); for (const x of dungChung) x.dispose(); this.gl.dispose(); this.gl.forceContextLoss(); this.canvas.remove(); }
 }
 

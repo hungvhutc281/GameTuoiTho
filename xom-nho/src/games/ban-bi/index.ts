@@ -15,11 +15,10 @@ const MAY: (Vai & { note: string })[] = [
   { ten: 'Hoa', note: 'ngắm kỹ rồi mới bắn', look: HOA, mau: '#e0567a' },
   { ten: 'Ông Ba', note: 'trạng bi của làng', look: DOCTOR, mau: '#7a5ba6' },
 ];
-const TA: Vai = { ten: 'Bạn', look: BI, mau: '#1f8f8a' };
 
 export function create(s: Stage): Game {
   const kieu = s.kieu as Kieu, nhieu = s.nguoi > 1, muc = s.practice ? 0 : s.level;
-  const vai: Vai[] = nhieu ? NGUOI.slice(0, s.nguoi) : [TA, MAY[muc]], tay = TAY_MAY[kieu][muc];
+  const vai: Vai[] = nhieu ? NGUOI.slice(0, s.nguoi) : [{ ten: s.ten, look: BI, mau: '#1f8f8a' }, MAY[muc]], tay = TAY_MAY[kieu][muc];
   const V = taoVan(s.w, s.h, kieu, muc, vai.length, s.practice), { u } = V;
   V.toi = s.practice ? 0 : Math.floor(Math.random() * vai.length); // bốc thăm ai bắn trước
 
@@ -43,7 +42,7 @@ export function create(s: Stage): Game {
 
   const ghiBang = () => s.bang(vai.slice(0, s.practice ? 1 : vai.length).map((v, i) => ({ ten: v.ten, mau: v.mau, diem: V.nguoi[i].diem })), V.toi);
   ghiBang();
-  const goi = (truoc = '') => { const v = vai[V.toi]; s.float(`${truoc}${v === TA ? 'Tới lượt bạn!' : nhieu ? `Tới lượt ${v.ten}!` : `${v.ten} bắn nhé!`}`, s.w / 2, s.h * 0.62, '#fff', 25, 1.25); };
+  const goi = (truoc = '') => { const v = vai[V.toi]; s.float(`${truoc}${nhieu || !V.toi ? `Tới lượt ${v.ten}!` : `${v.ten} bắn nhé!`}`, s.w / 2, s.h * 0.62, '#fff', 25, 1.25); };
   if (!s.practice) goi();
 
   const ket = () => {

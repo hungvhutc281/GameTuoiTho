@@ -1,4 +1,5 @@
 // Pháo giấy ngày hội: ghé gian hàng bắn bong bóng, ném dép đổ chồng lon, lên sân khấu bấm đúng nhịp trống cho ba cái pháo giấy bung màu, diễn xong thì dọn giấy trước khi bác trưởng ban tới.
+import { nhipThoai } from '../../am/thoai.ts';
 import { phat, sfx } from '../../audio.ts';
 import type { Ctx } from '../../art/figures.ts';
 import { clamp, lerp, pick, rand } from '../../engine/util.ts';
@@ -32,6 +33,7 @@ const THOAI = [['Hội làng mình đông vui ghê!', 'Bắn bong bóng cái đ�
 const PX = [-1.75, 0, 1.75];
 
 function man1(C: Canh): Man1 {
+  C.K.thaThu('cho', { cao: 0.72, mau: '#c98a4a', x: -6.4, z: 4.6, g: 1, r: 0.8, viec: ['dung', 'ngoi', 'dung', 'nam'] });
   const { s, K, me, ban, muc } = C, u = MUC[s.practice ? 0 : muc], giay = s.practice ? 12 : u.giay, r = hat(717); K.anDuong = true; const SAN = 0.55;
   const dat = K.bay((c) => {
     nenDat(c, -42, 42, -46, 18, 4, (x, z) => (abs(x) < 10 && z > -10 && z < 10 ? null : ['#93b858', '#8bb052', '#9bc060'][floor(r() * 3)]), -0.012); nenDat(c, -10, 10, -10, 12, 1, (x, z) => ((floor(x) + floor(z)) % 2 ? '#c9704c' : ['#c1694a', '#d07a54'][floor(r() * 2)]), 0);
@@ -77,7 +79,7 @@ function man1(C: Canh): Man1 {
   // Soạn bài: mỗi phách một nốt, có chỗ nghỉ, chỗ chen, chỗ hai pháo cùng nổ
   const P = 60 / u.nhip, not_: { t: number; l: number; kq: 0 | 1 | 2 | 3 }[] = []; { let l = 1; const n = floor(giay / P); for (let i = 4; i < n - 1; i++) { const manh = i % 4 === 0; if (!manh && random() < u.nghi) continue; const moi = random() < 0.32 ? l : (l + 1 + floor(random() * 2)) % 3; l = moi; not_.push({ t: i * P, l, kq: 0 }); if (random() < u.doi && i % 2 === 0) not_.push({ t: i * P, l: (l + 1 + floor(random() * 2)) % 3, kq: 0 }); else if (random() < u.no) { l = (l + 1 + floor(random() * 2)) % 3; not_.push({ t: (i + 0.5) * P, l, kq: 0 }); } } }
   const chuan = 0.04; let pha: 'vao' | 'gian' | 'len' | 'dien' | 'ket' | 'vo' = 'vao', t = 0, T = 0, chuoi = 0, dai = 0, dung = 0, khop = 0, vui = 0.45, xong: Xong | null = null, lc = 0, phach = -1, danh = 0, dem = 0, phimX = 0, phimY = 0;
-  const cau = C.lanDau && !s.practice ? THOAI[muc] : [pick(['Ghé bắn bong bóng cái đã!', 'Coi ai bắn trúng nhiều hơn nè!', 'Bắn lẹ rồi còn lên diễn!'])], dl = 1.9, tong = cau.length * dl + 0.3; s.stat(0, s.practice ? 120 : DE[muc].dai); s.stat(1, 0);
+  const cau = C.lanDau && !s.practice ? THOAI[muc] : [pick(['Ghé bắn bong bóng cái đã!', 'Coi ai bắn trúng nhiều hơn nè!', 'Bắn lẹ rồi còn lên diễn!'])], dl = nhipThoai(cau, 1.9), tong = cau.length * dl + 0.3; s.stat(0, s.practice ? 120 : DE[muc].dai); s.stat(1, 0);
   const mieng = (l: number): [number, number] => { const [x, y] = K.chieu(PX[l], SAN + 1.55, 0.95); return [x, y]; };
   /** Ba nút nổ pháo, mỗi nút dưới chân một bạn, cùng màu với pháo của bạn đó. */
   const nutNo = (l: number) => { const r = min(co(s.w, s.h) * 1.35, (s.w - 40) / 6), b = max(r * 2 + 10, min(r * 3.2, (mieng(2)[0] - mieng(0)[0]) / 2)); return { x: s.w / 2 + (l - 1) * b, y: s.h - r - 24, r }; };

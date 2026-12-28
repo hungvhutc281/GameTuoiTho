@@ -14,6 +14,9 @@ export const coGiong = (chu: string) => { void taiDanhSach(); return !!co?.has(m
 /** Tải sẵn một câu sắp đọc. */
 export const sanDoc = (chu: string) => void taiDanhSach().then(() => { if (coGiong(chu)) taiTruoc(tepGiong(chu)); });
 
+/** Đọc xong một câu thì nghỉ bao lâu, tính bằng phần nghìn giây: hỏi xong thì chờ, reo xong thì tiếp ngay. */
+const nghiSau = (chu: string) => (/\?$/.test(chu) ? 460 : /…$/.test(chu) ? 560 : /!$/.test(chu) ? 280 : 380);
+
 let phien = 0, hen = 0, dangTat: (() => void) | null = null;
 /** Ngừng câu đang đọc và mọi câu đang chờ. */
 export function thoiDoc() { phien++; clearTimeout(hen); dangTat?.(); dangTat = null; }
@@ -33,7 +36,7 @@ export function doc(chu: string | readonly string[], k: KieuDoc = {}) {
     const toi = (n: number) => {
       if (minh !== phien) return; const x = ds[n]; if (!x) return het();
       k.khi?.(x.i); if (ds[n + 1]) taiTruoc(tepGiong(ds[n + 1].c));
-      dangTat = phatLoi(tepGiong(x.c), () => { if (minh === phien) hen = window.setTimeout(() => toi(n + 1), ds[n + 1] ? 260 : 0); });
+      dangTat = phatLoi(tepGiong(x.c), () => { if (minh === phien) hen = window.setTimeout(() => toi(n + 1), ds[n + 1] ? nghiSau(x.c) : 0); });
     };
     hen = window.setTimeout(() => toi(0), (k.tre ?? 0) * 1000);
   }));

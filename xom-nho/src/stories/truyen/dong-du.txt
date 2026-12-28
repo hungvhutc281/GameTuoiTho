@@ -7,7 +7,7 @@ nhac: dCnbkbdbVV
 tieng: 0 trong; 1 but; 2 songbien; 3 xe; 5 sam; 6 reo; 7 bua; 8 songbien; 9 votay
 vai chau = Phan Bội Châu | dai ao:#3a3532 vien:#8a8272 mu:khan rau
 vai tam = Trần Tâm | tre ao:#4a6a8a quan:#33475c toc:ngan
-vai asa = Bác sĩ Asaba | dai ao:#e9e2d6 vien:#6b7d8a cam:quat toc:ngan rau
+vai asa = Bác sĩ Asaba | dai xua ao:#e9e2d6 vien:#6b7d8a cam:quat toc:ngan rau
 vai me = Mẹ Tâm | nu ao:#7a4a3a quan:#33291f mu:khan
 vai dan = Bác dân làng Nhật | gia ao:#4a5a7a quan:#2f3a4a mu:rom
 

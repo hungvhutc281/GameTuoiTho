@@ -7,8 +7,11 @@ import '@fontsource/be-vietnam-pro/latin-700.css';
 import './styles.css';
 import './man-hinh.ts';
 import { khiTrang } from './am/phoi.ts';
-import { can, nhuongLoi, sfx } from './audio.ts';
+import { can, nhuongLoi, sfx, tuMoTieng } from './audio.ts';
 import { KHU, PARTS, monOf, type Part } from './content.ts';
+import { napNguoi } from './art/nguoi-that.ts';
+import type { TenThu } from './thu/thu.ts';
+import { coTen, hoiTen } from './ho-ten.ts';
 import { home } from './pages/home.ts';
 import { veNutAm } from './am-luong.ts';
 import { moCong } from './mo-cong.ts';
@@ -55,13 +58,18 @@ const GAMES: Record<string, () => Promise<{ mount(root: HTMLElement): Cleanup }>
   'nem-bun': () => import('./games/duong-lang/nem-bun.ts'),
 };
 
+/** Trò vẽ phẳng: tải người thật cùng lúc với trò, chờ thêm nhiều nhất 2,5 giây. Mạng chậm hơn thì vào chơi với nét vẽ trước, người thật tới sau. */
+const THU_CUA: Record<string, TenThu[]> = { 'bat-de': ['de'], 'bac-kim-thang': ['vit', 'se', 'ech'], 'danh-khang': ['trau'], 'tha-dieu': ['chim'], 'tron-tim': ['ga'], 'tat-lon': ['ga'], 'tron-tim-xom': ['trau', 'gamai', 'gacon'], 'dem-dan': ['vit', 'gamai', 'trau', 'cho'], 'cau-tre': ['vit'], 'ga-gay': ['ga'], 'nghe-dem': ['ga', 'gamai', 'vit', 'lon', 'meo', 'cho', 'de', 'trau', 'ech'], 'cho-lon': ['lon'], 'meo-ca': ['meo', 'ca'], 'chim-se': ['se'], 'nhat-trung': ['gamai'], 'de-qua-cau': ['de'], 'ech-nhay': ['ech'], 'ong-hoa': ['ong'], 'cho-xuong': ['cho'], 'voi-tam': ['voi'], 'ngua-dua': ['ngua'], 'cu-dem': ['cu'] }, THU_9X: TenThu[] = ['cho', 'trau', 'ga', 'gamai', 'gacon', 'vit', 'se', 'meo', 'chim'];
+const thu = (ds: TenThu[] | undefined) => (ds ? import('./thu/kho-thu.ts').then((m) => m.taiThu(ds)).catch(() => {}) : undefined);
+const kem = async <T>(tro: Promise<T>, ds?: TenThu[]) => { const n = Promise.all([napNguoi(), thu(ds)]), t = await tro; await Promise.race([n, new Promise((r) => setTimeout(r, 2500))]); return t; };
+
 /** Trang của một món. `extra` là phần sau id: "ban" (bàn thủ công), "thu" (thử tài bốn mức) hoặc "do" (đố vui). */
 const ITEM: Record<Part, (root: HTMLElement, id: string, extra?: string) => Promise<Cleanup>> = {
-  choi: async (r, id) => (await GAMES[id]()).mount(r),
-  tho: async (r, id) => (await GAMES[id]()).mount(r),
+  choi: async (r, id) => { const g = kem(GAMES[id](), THU_CUA[id]); if (id === 'tron-tim-xom') await import('./nguoi/san.ts').then((m) => m.sanNguoi(m.CAN_XOM)).catch(() => {}); return (await g).mount(r); },
+  tho: async (r, id) => { const g = kem(GAMES[id](), THU_9X); await Promise.all([import('./nguoi/san.ts').then((m) => m.sanNguoi(m.CAN_9X)).catch(() => {}), thu(THU_9X)]); return (await g).mount(r); },
   lam: async (r, id, extra) => { const p = await import('./pages/craft.ts'); if (extra === 'ban') return (await import('./crafts/ban.ts')).banThuCong(r, id); return extra === 'thu' ? p.playCraft(r, id) : p.craftPage(r, id); },
   chuyen: async (r, id, extra) => { const p = await import('./pages/story.ts'); return extra === 'do' ? p.storyQuiz(r, id) : p.story(r, id); },
-  toan: async (r, id) => (await import('./math/index.ts')).mount(r, id),
+  toan: async (r, id) => (await kem(import('./math/index.ts'), THU_CUA[id])).mount(r, id),
 };
 
 function find(path: string): [title: string, page: Page] {
@@ -105,7 +113,7 @@ addEventListener('click', (e) => { if ((e.target as Element).closest?.('a[href^=
 // Chữ trên canvas cần phông sẵn sàng; chờ tối đa 1,2 giây rồi vẫn chạy.
 const fonts = Promise.all([document.fonts.load('400 20px Bungee', 'Đ'), document.fonts.load('700 16px "Be Vietnam Pro"', 'Đ')]);
 // Cùng lúc đó thử phát tiếng, để trang đầu hiện ra là đã có nhạc.
-void Promise.all([Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).catch(() => {}), moCong()]).then(show);
+void Promise.all([Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).catch(() => {}), coTen() ? moCong() : tuMoTieng()]).then(() => coTen() || hoiTen(0, 1, true)).then(show); // khách mới thì bảng hỏi tên thay luôn màn mở cổng
 // Trang đầu hiện xong mới tải tiếng và phần mã hay dùng, để không giành mạng với chữ và hình.
 const tietKiem = !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 if (!tietKiem) setTimeout(() => { void can('chung'); void import('./pages/lists.ts').catch(() => {}); }, 2500);

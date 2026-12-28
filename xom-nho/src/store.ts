@@ -6,7 +6,11 @@ type Four = [number, number, number, number];
 export type Thanh = 'tong' | 'dong' | 'nhac' | 'giong';
 /** Mức lúc mới vào. Tiếng động và nhạc chừa chỗ để ai thích to hơn thì kéo lên. */
 export const AM_GOC: Record<Thanh, number> = { tong: 100, dong: 70, nhac: 70, giong: 100 };
+/** Một người chơi thật, tự nhập ở bảng hỏi tên, xem ho-ten.ts. */
+export interface HoTen { ten: string; tuoi: number }
 export interface Save {
+  /** Người đầu là nhân vật chính, sau đó là các bạn cùng chơi. `null` là bạn để trống tên. */
+  nguoi: (HoTen | null)[];
   /** Kỷ lục theo tên trò. */
   bests: Record<string, number>;
   /** Số lần chơi và số lần thắng ở từng mức, khóa là "choi/tat-lon". */
@@ -27,7 +31,7 @@ export interface Save {
 }
 
 const KEY = 'xom-nho-v2';
-const empty = (): Save => ({ bests: {}, tries: {}, wins: {}, am: { ...AM_GOC }, tat: {}, madeForReal: {}, ease: {}, doc: {}, xem: {}, kieu: {} });
+const empty = (): Save => ({ nguoi: [], bests: {}, tries: {}, wins: {}, am: { ...AM_GOC }, tat: {}, madeForReal: {}, ease: {}, doc: {}, xem: {}, kieu: {} });
 
 function read(): Save {
   try {

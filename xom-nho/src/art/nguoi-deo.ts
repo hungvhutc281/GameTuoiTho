@@ -2,6 +2,7 @@
 // Mọi tọa độ theo thước 100 của kid(): bàn chân ở y = 0, đỉnh đầu khoảng y = -97.
 import { INK, ao, dau, quan, type Ctx, type KidLook, type KidPose } from './figures.ts';
 import { TAU } from '../engine/util.ts';
+import { THAT } from './nguoi-that.ts';
 
 type P = readonly [number, number];
 export interface Deo {
@@ -22,6 +23,8 @@ export interface Deo {
   dat?: boolean;
   /** Tay vẽ sau thân, khi vật cầm nằm phía sau. */
   taySau?: boolean;
+  /** Đang nói hay đang hát. */
+  noi?: boolean;
 }
 
 /** Một khúc tay hay chân hai đốt, khuỷu gập về phía `huong`. */
@@ -33,6 +36,7 @@ function khuc(c: Ctx, a: P, b: P, dai: number, huong: number, mau: string, day: 
 
 /** Vẽ một bạn cao `h`, bàn chân ở (x, y). Trả về chỗ hai vai để buộc dây, đeo đồ. */
 export function deo(c: Ctx, x: number, y: number, h: number, look: KidLook, o: Deo = {}) {
+  if (THAT.v?.deo(c, x, y, h, look, o)) return;
   const s = h / 100, nhun = o.nhun ?? 0, nga = o.nga ?? 0, back = o.view === 'back', chan = o.chan ?? [[-7, -3], [7, -3]];
   const hx = (chan[0][0] + chan[1][0]) / 2, hy = Math.max(chan[0][1], chan[1][1]) + 3 - 32 + nhun * 19; // hông
   const cs = Math.cos(nga), sn = Math.sin(nga), xoay = (px: number, py: number): P => [hx + px * cs - (py + 32) * sn, hy + px * sn + (py + 32) * cs];

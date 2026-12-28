@@ -28,4 +28,7 @@ export const DUNG = ['Đúng rồi!', 'Giỏi quá!', 'Chính xác!'];
 export const SAI = 'Chưa đúng rồi. Bé nhìn hình phía trên rồi chọn lại nhé!';
 export const HET_CHUYEN = ['Bé nhớ hết cả chuyện!', 'Bé nghe chuyện giỏi quá!', 'Bé đọc hết chuyện rồi!'];
 export const LUOT = (ten: string, dau: boolean) => (dau ? `Mời ${ten} chơi trước` : `Đưa máy cho ${ten}`);
+/** Tên tự nhập thì không có tiếng thu sẵn, đọc câu chung này. */
+export const LUOT_CHUNG = ['Mời bạn chơi trước nhé', 'Đưa máy cho bạn tiếp theo nhé'];
+export const HOI_TEN = 'Bạn chơi cùng tên gì nào?';
 export const SO = ['Số một', 'Số hai', 'Số ba', 'Số bốn', 'Số năm', 'Số sáu', 'Số bảy', 'Số tám', 'Số chín'];

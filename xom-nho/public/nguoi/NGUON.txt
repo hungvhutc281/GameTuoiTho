@@ -1,0 +1,3 @@
+Người, tóc, da, nếp vải: dựng từ bộ mẫu MakeHuman (makehumancommunity.org) và gói "MakeHuman system assets", đều theo giấy phép CC0 1.0.
+Lưới đã được rút gọn, ghép khung xương mới, da và tóc tô lại bằng mã ở cong-cu/nguoi/.
+Quần áo, mũ nón và các con vật trong thư mục thu/: tự nặn bằng mã ở src/nguoi/ và src/thu/.

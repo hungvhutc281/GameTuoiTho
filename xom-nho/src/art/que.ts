@@ -1,5 +1,6 @@
 // Cảnh vật đồng quê: giếng nước, ao sen, ruộng lúa, trâu, vịt, cây rơm, chõng tre, ông kể chuyện.
 import { INK, kid, star, type Ctx, type KidLook } from './figures.ts';
+import { THAT } from './nguoi-that.ts';
 import { poly } from './scenery.ts';
 
 const TAU = Math.PI * 2;
@@ -50,6 +51,7 @@ export function paddies(c: Ctx, w: number, y0: number, y1: number, rnd: Rnd) {
 
 /** Trâu cao `h`, `dir` 1 là quay sang phải. `rider` là đứa trẻ ngồi trên lưng. */
 export function buffalo(c: Ctx, x: number, y: number, h: number, dir: number, t = 0, rider?: KidLook) {
+  if (THAT.v?.thu(c, x, y, h, dir, { ten: 'trau', cuoi: rider, ngang: 0.5, tinh: !t || undefined })) return;
   const s = h / 60;
   c.save(); c.translate(x, y); c.scale(s * dir, s); c.lineJoin = 'round'; c.lineCap = 'round';
   for (const [lx, k] of [[-22, 1], [-12, -1], [14, -1], [24, 1]]) { line(c, [lx, -24, lx + Math.sin(t * 3) * 2 * k, 0], INK, 11); line(c, [lx, -24, lx + Math.sin(t * 3) * 2 * k, -1], '#5d5350', 7.6); }
@@ -67,6 +69,7 @@ export function buffalo(c: Ctx, x: number, y: number, h: number, dir: number, t 
 
 /** Vịt cao `h`; `swim` là đang bơi, có gợn nước. */
 export function duck(c: Ctx, x: number, y: number, h: number, dir: number, t = 0, col = '#fffaf0', swim = true) {
+  if (THAT.v?.thu(c, x, y, h, dir, { ten: 'vit', mau: col === '#fffaf0' ? undefined : col, viec: swim ? 'boi' : undefined, tinh: !t || undefined })) { if (swim) { c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = h * 0.04; for (const [k, a] of [[0.42, 0], [0.62, 0.4]]) { c.beginPath(); c.ellipse(x, y - h * 0.02, h * k * (1 + 0.05 * Math.sin(t * 3 + a)), h * k * 0.16, 0, 0.15, Math.PI - 0.15); c.stroke(); } } return; }
   const s = h / 30;
   c.save(); c.translate(x, y + (swim ? Math.sin(t * 2 + x) * 1.2 : 0)); c.scale(s * dir, s); c.lineJoin = 'round'; c.lineCap = 'round';
   if (!swim) { const k = Math.sin(t * 9) * 2.4; line(c, [-3, -6, -3 + k, 0, 1 + k, 0], '#e8912b', 2.2); line(c, [3, -6, 3 - k, 0, 7 - k, 0], '#e8912b', 2.2); }
@@ -79,7 +82,8 @@ export function duck(c: Ctx, x: number, y: number, h: number, dir: number, t = 0
   c.restore();
 }
 
-export function dog(c: Ctx, x: number, y: number, h: number, dir: number, t = 0, col = '#d99b52') {
+export function dog(c: Ctx, x: number, y: number, h: number, dir: number, t = 0, col = '#d99b52', sua = false) {
+  if (THAT.v?.thu(c, x, y, h, dir, { ten: 'cho', mau: col === '#d99b52' ? undefined : col, net: 'vui', mieng: sua ? 1 : undefined, tinh: !t || undefined })) return;
   const s = h / 40;
   c.save(); c.translate(x, y); c.scale(s * dir, s); c.lineJoin = 'round'; c.lineCap = 'round';
   for (const lx of [-12, -7, 7, 12]) { line(c, [lx, -12, lx, 0], INK, 6); line(c, [lx, -12, lx, -1], col, 3.4); }
@@ -157,6 +161,7 @@ export function bed(c: Ctx, x: number, y: number, w: number) {
 
 /** Ông ngồi kể chuyện, phe phẩy quạt mo. (x, y) là chỗ ngồi. */
 export function elder(c: Ctx, x: number, y: number, h: number, t = 0) {
+  if (THAT.v?.ong(c, x, y, h, t)) return;
   const s = h / 80;
   c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = 2.2;
   c.fillStyle = '#4b3a34'; c.beginPath(); c.moveTo(-24, 0); c.quadraticCurveTo(-30, -12, -12, -14); c.lineTo(12, -14); c.quadraticCurveTo(30, -12, 24, 0); c.closePath(); c.fill(); c.stroke();
@@ -211,6 +216,7 @@ export function mat(c: Ctx, x: number, y: number, w: number, h: number) {
 
 /** Con dê, bàn chân đặt tại (x, y). `chay` là nhịp chân, 0 khi đứng yên. */
 export function goat(c: Ctx, x: number, y: number, h: number, dir: number, chay = 0, col = '#fffaf0') {
+  if (THAT.v?.thu(c, x, y, h * 1.1, dir, { ten: 'de', mau: col === '#fffaf0' ? undefined : col, viec: chay ? 'chay' : undefined })) return;
   const s = h / 100;
   c.save(); c.translate(x, y); c.scale(s * dir, s); c.lineJoin = c.lineCap = 'round';
   for (const [px, k] of [[-26, 0], [-14, Math.PI], [14, Math.PI], [24, 0]] as const) {

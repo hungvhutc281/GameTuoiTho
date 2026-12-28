@@ -1,4 +1,5 @@
 // Đồ chơi và đạo cụ của các trò dân gian.
+import { BONG, THAT } from './nguoi-that.ts';
 import { INK, star, type Ctx } from './figures.ts';
 import { bamboo, areca, seeded, sky, cloud, grass } from './scenery.ts';
 
@@ -61,6 +62,7 @@ export function kite(c: Ctx, x: number, y: number, s: number, rot: number, t: nu
 }
 
 export function bird(c: Ctx, x: number, y: number, s: number, dir: number, t: number) {
+  if (THAT.v?.thu(c, x, y + s * 0.5, s * 0.95, dir, { ten: 'chim', viec: Math.sin(t * 0.8 + x * 0.01) > 0.72 ? 'luon' : 'bay', ngang: 0.55 })) return;
   c.save(); c.translate(x, y); c.scale((s / 40) * dir, s / 40);
   c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 2;
   const f = Math.sin(t * 11) * 13;
@@ -197,6 +199,7 @@ export function drum(c: Ctx, x: number, y: number, s: number, hit = 0) {
 }
 
 export function speech(c: Ctx, text: string, x: number, y: number, w: number, a = 1, fill = '#fffdf6') {
+  if (a > 0.3) { BONG.x = x; BONG.y = y; BONG.luc = performance.now(); }
   c.font = '700 15px "Be Vietnam Pro", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
   const bw = c.measureText(text).width + 22, bx = Math.min(w - bw - 8, Math.max(8, x - bw / 2));
   c.globalAlpha = a;

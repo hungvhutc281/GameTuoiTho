@@ -17,6 +17,8 @@ export interface Bay {
   canh?: { dang: number; ds: string[]; doi: (n: number) => void };
   soBan?: { dang: number; tu: number; den: number; loi: string; doi: (n: number) => void };
   kieu?: { ds: { ten: string; loi: string; hinh: (c: Ctx, w: number, h: number) => void }[]; dang: number; doi: (k: number) => void };
+  /** Ai đang chơi, bấm vào thì sửa tên, tuổi. */
+  ten: { chu: string; du: boolean; sua: () => void };
   /** Không chia mức, chỉ có một nút vào chơi. */
   motNut?: boolean;
   /** Vẽ lại sau khi đổi lựa chọn thì không trượt bảng lên nữa. */
@@ -36,12 +38,14 @@ export function levelMenu(el: HTMLElement, part: Part, id: string, goal: (level:
       ${ca ? `<div class="may canh" role="group" aria-label="Chơi ở đâu">${ca.ds.map((x, i) => `<button data-canh="${i}" aria-pressed="${i === ca.dang}">${x}</button>`).join('')}</div>` : ''}
       ${sb ? `<div class="so-ban" role="group" aria-label="Cả xóm mấy bạn"><button data-bot aria-label="Bớt một bạn" ${sb.dang <= sb.tu ? 'disabled' : ''}>−</button><b aria-live="polite">${sb.dang} bạn</b><button data-them aria-label="Thêm một bạn" ${sb.dang >= sb.den ? 'disabled' : ''}>+</button></div><p class="may-loi">${sb.loi}</p>` : ''}
       ${ng ? `<div class="may" role="group" aria-label="Mấy người chơi">${ng.ds.map((x) => `<button data-nguoi="${x}" aria-pressed="${x === ng.dang}">${x} người</button>`).join('')}</div>${ng.loi ? `<p class="may-loi">${ng.loi}</p>` : ''}` : ''}
+      ${tap ? `<button class="ten-nhom" data-ten><b>${tap.ten.chu}</b>${tap.ten.du ? '<span>Sửa</span>' : ''}</button>` : ''}
       ${tap?.motNut ? '<button class="btn main" data-i="0">Vào chơi</button>'
         : `<div class="cac-muc">${MUC.map((m, i) => `<button class="btn pick muc${i}" data-i="${i}">${m}${sao(i) ? ' <i class="won" aria-label="đã thắng">★</i>' : ''}<small>${ngan(goal(i))}</small></button>`).join('')}</div>`}
     </div>`;
   const bam = (b: HTMLButtonElement | null, f: () => void, dong = true) => { if (b) b.onclick = () => { unlockAudio(); sfx.tap(); if (dong) { el.hidden = true; el.innerHTML = ''; } f(); }; };
   el.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) => bam(b, () => choose(Number(b.dataset.i))));
   if (!tap) return;
+  bam(el.querySelector('[data-ten]'), tap.ten.sua, false);
   bam(el.querySelector('[data-cach]'), tap.cach); bam(el.querySelector('[data-thu]'), tap.thu);
   el.querySelectorAll<HTMLButtonElement>('[data-nguoi]').forEach((b) => bam(b, () => ng!.doi(Number(b.dataset.nguoi)), false));
   el.querySelectorAll<HTMLButtonElement>('[data-canh]').forEach((b) => bam(b, () => ca!.doi(Number(b.dataset.canh)), false));
@@ -93,7 +97,7 @@ export function showEnding(el: HTMLElement, e: Ending, bg: HTMLCanvasElement, pl
   if (ranked) record(part, id, level, won); else persist();
   if (won) hieuThang(part, level); else hieuThua(part);
   const mon = monOf(part, id)!, set = part === 'toan' || part === 'tho' ? undefined : KY_VAT.find((k) => k[part] === id);
-  const next = won && level < 3;
+  const next = won && level < 3, ten = save.nguoi[0]?.ten ?? 'Bạn';
   { const ds = won ? (next ? KHEN : KHEN.filter((_, i) => i !== 2)) : DONG_VIEN; doc(ds[Math.floor(Math.random() * ds.length)], { tre: won ? 2.1 : 1.7 }); }
   // Món đi cùng bộ kỷ vật, hoặc món kế tiếp cùng thể loại
   const more = set
@@ -104,7 +108,7 @@ export function showEnding(el: HTMLElement, e: Ending, bg: HTMLCanvasElement, pl
   el.innerHTML = `
     <div class="panel ${won ? 'win' : ''}" role="dialog" aria-label="Kết quả">
       ${won && ranked ? '<canvas class="reo" aria-hidden="true"></canvas>' : ''}
-      <p class="rank">${ranked ? `${won ? 'Thắng' : 'Chưa qua'} mức ${MUC[level]}` : 'Xong ván'}</p>
+      <p class="rank">${ranked ? `${ten} ${won ? 'thắng' : 'chưa qua'} mức ${MUC[level]}` : 'Xong ván'}</p>
       <h2><span>${e.value}</span> ${e.unit}</h2>
       <p class="sub"><b>${e.title}</b><br>${won || !ranked ? hoa(e.sub) : `${e.sub ? `${hoa(e.sub)}. ` : ''}Cần: ${e.goal}`}${level === 3 && part !== 'choi' && part !== 'tho' ? `<br>Ván Siêu khó sau sẽ ${won ? 'gắt hơn' : 'nới tay'} một chút.` : ''}${e.noi ? `<br>${e.noi}` : ''}</p>
       ${next ? `<button class="btn main" data-next>Lên mức ${MUC[level + 1]}</button><button class="btn" data-again>Chơi lại</button>` : '<button class="btn main" data-again>Chơi lại</button>'}

@@ -109,7 +109,7 @@ export function create(s: Stage): Game {
       for (const k of waiting) if (k.t > 0) crew.push({ x: k.x, y: k.y, draw: () => { shade(c, k.x, k.y, 14 * u); kid(c, k.x, k.y - Math.abs(Math.sin(clock * 5 + k.x)) * 5, size * 0.92 * Math.min(1, 0.3 + k.t * 3), k.look, { view: 'front', stride: 0, running: false, arm: 1, mood: 'cuoi' }); } });
       for (let i = line.length; i >= 1; i--) {
         const p = at(i), look = line[i - 1];
-        crew.push({ x: p.x, y: p.y, draw: () => { shade(c, p.x, p.y, 14 * u); kid(c, p.x, p.y, size * 0.92, look, { view: head.dy < -0.3 ? 'back' : 'front', stride: head.stride + i, running: head.moving, arm: 0.35, mood: i === line.length && danger ? 'lo' : 'vui' }); } });
+        crew.push({ x: p.x, y: p.y, draw: () => { shade(c, p.x, p.y, 14 * u); kid(c, p.x, p.y, size * 0.92, look, { view: head.dy < -0.3 ? 'back' : 'front', stride: head.stride + i, running: head.moving, arm: 0.35, bam: true, mood: i === line.length && danger ? 'lo' : 'vui' }); } });
       }
       crew.push({ x: head.x, y: head.y, draw: () => { shade(c, head.x, head.y, 16 * u); kid(c, head.x, head.y, size * 1.08, BI, { view: head.dy < -0.3 && head.moving ? 'back' : 'front', stride: head.stride, running: head.moving, arm: 0.9, mood: danger ? 'lo' : 'cuoi' }); } });
       crew.push({ x: doc.x, y: doc.y, draw: () => {

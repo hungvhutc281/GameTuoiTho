@@ -1,9 +1,11 @@
 // Hình phẳng của cô Bống và chỗ nấp, dùng cho ô chọn kiểu, bảng cách chơi và mũi tên báo hướng.
 import { INK, type Ctx } from '../../art/figures.ts';
+import { THAT } from '../../art/nguoi-that.ts';
 import { TAU } from '../../engine/util.ts';
 
 /** Cô Bống nhìn thẳng. (x, y) là chân, `h` là chiều cao. `che` là úp mặt đếm, `nhin` từ -1 đến 1 là liếc trái phải, `do_` là lúc quay phắt lại. */
 export function coBong2(c: Ctx, x: number, y: number, h: number, o: { che?: boolean; nhin?: number; do_?: boolean } = {}) {
+  if (THAT.v?.co(c, x, y, h, o)) return;
   const u = h / 100, n = (o.nhin ?? 0) * 7; c.save(); c.translate(x, y); c.scale(u, u); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = Math.max(2.2, 1.6 / u);
   const to = (m: string) => { c.fillStyle = m; c.fill(); c.stroke(); }, tron = (a: number, b: number, r: number, m: string, r2 = r) => { c.beginPath(); c.ellipse(a, b, r, r2, 0, 0, TAU); to(m); };
   for (let i = -3; i <= 3; i++) tron(i * 6.4, -3.4, 5.4, i % 2 ? '#f7c3cf' : '#f09ab0', 4.6);

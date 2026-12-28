@@ -1,5 +1,6 @@
 // Màn đầu của trò Trêu chó: lẻn vô sân nhà ông Sáu, ngắm ném dép, ném đất, bắn súng phốc vào con chó đang bị xích.
 // Lúc nó sổng xích thì chạy quanh sân, leo lên ụ rơm, ném cho nó khựng lại. Chọc tới khi đứt xích thì chạy về nhà.
+import { nhipThoai } from '../../am/thoai.ts';
 import { phat, sfx } from '../../audio.ts';
 import type { Ctx } from '../../art/figures.ts';
 import { TAU, clamp, lerp, pick, rand } from '../../engine/util.ts';
@@ -40,7 +41,7 @@ type Pha = 'dao' | 'san' | 'thoat';
 interface Roi { k: TenDoNem; x: number; z: number; o: ReturnType<Canh['K']['bay']>; t: number; ban: boolean }
 
 export function sanCho(C: Canh, dai: number): Man1 {
-  const { s, K, me, ban, muc } = C, thu = s.practice, u = MUC[muc], r = hat(4141), tru = [...NAP, ...VUONG], cay = new CanTay(s), ngam = new Ngam(), dan = new DanBay(K), loi = new LoiNoi(); K.anSau = true;
+  const { s, K, me, ban, muc } = C, thu = s.practice, u = MUC[muc], r = hat(4141), tru = [...NAP, ...VUONG], cay = new CanTay(s), ngam = new Ngam(), dan = new DanBay(K), loi = new LoiNoi(); K.anSau = true; K.thaThu('gamai', { cao: 0.58, x: -5.9, z: 4.2, r: 0.9, viec: ['an', 'an', 'dung'] }); K.thaThu('ga', { cao: 0.76, x: 5.9, z: 16.4, r: 0.8, viec: ['dung', 'an', 'dung'] }); for (const i of [0, 1, 2]) K.thaThu('gacon', { cao: 0.32, x: -5.4 + i * 0.3, z: 3.6 + i * 0.4, r: 0.8, viec: ['an', 'dung', 'an'] });
   const chinhSo = muc === 1 || muc === 3 ? 1 : 0, TEN = chinhSo ? 'Mực' : 'Vàng', chinhCho = C.cho(chinhSo ? 'muc' : 'vang', chinhSo ? CHO_XOM[1] : { ...CHO_XOM[0], s: 0.94 }), phuCho = [...(muc > 1 ? [C.cho('dom', CHO_XOM[2])] : []), ...(muc > 2 ? [C.cho('nau', CHO_XOM[3])] : [])], phuSau = muc === 1 ? [C.cho('vang', { ...CHO_XOM[0], s: 0.94 })] : muc === 2 ? [C.cho('nau', CHO_XOM[3])] : muc === 3 ? [C.cho('vang', { ...CHO_XOM[0], s: 0.94 })] : [];
   for (const d of [chinhCho, ...phuCho]) d.thang(); for (const d of phuSau) d.hien(false);
   const ong = C.nguoi('sau', { lon: true, cao: 1.78, ao: '#efe6d2', quan: '#4b4f63', da: '#cf9468', gia: true, cam: 'choi' }), veSan = (truoc: boolean) => K.bay((c) => {
@@ -85,7 +86,7 @@ export function sanCho(C: Canh, dai: number): Man1 {
   };
   const cho = new ChoSan(chinhCho, COC, DAY, u, SAN, tru, bao), phuSan = phuCho.map((c, i) => new ChoSan(c, { x: i ? -3 : 3, z: 10 }, 2, { ...u, v: u.v * 0.9, ne: u.ne * 0.7 }, SAN, tru, bao, true)), dan_ = [cho, ...phuSan];
   cho.x = COC.x + 1.4; cho.z = COC.z - 1.2; phuSan.forEach((d, i) => { d.x = i ? -4.6 : 4.8; d.z = i ? 14.4 : 9.6; });
-  const cau = C.lanDau && !thu ? THOAI[muc] : [pick(['Vô khẽ thôi nha…', 'Bữa nay ném trúng cho coi!', `Suỵt, con ${TEN} kìa!`])], dl = 1.7, tong = cau.length * dl + 0.5, dien = [me, ban[0].ng, ban[1].ng, ban[2].ng]; s.stat(0, dai); s.stat(1, 0);
+  const cau = C.lanDau && !thu ? THOAI[muc] : [pick(['Vô khẽ thôi nha…', 'Bữa nay ném trúng cho coi!', `Suỵt, con ${TEN} kìa!`])], dl = nhipThoai(cau, 1.7), tong = cau.length * dl + 0.5, dien = [me, ban[0].ng, ban[1].ng, ban[2].ng]; s.stat(0, dai); s.stat(1, 0);
   // ---------- Nút ----------
   const R = () => co(s.w, s.h), nutNem = (): Nut => { const g = goc(s.w, s.h), q = R() * 1.28; return { x: g.phai.x + g.phai.r - q, y: g.phai.y + g.phai.r - q, r: q }; }, nutTreu = (): Nut => { const n = nutNem(), q = R() * 0.94; return { x: n.x - n.r - q - 12, y: n.y + n.r - q, r: q }; };
   const dangDo = () => KHO[chon], choNem = (): V3 => [x + sin(h) * 0.3 + cos(h) * 0.24, y + (dangDo() === 'sung' ? 0.82 : 1.2), z + cos(h) * 0.3 - sin(h) * 0.24];

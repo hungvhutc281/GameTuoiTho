@@ -4,13 +4,13 @@ export type Part = 'choi' | 'tho' | 'lam' | 'chuyen' | 'toan';
 export const PARTS: Part[] = ['choi', 'tho', 'lam', 'chuyen', 'toan'];
 export const MUC = ['Dễ', 'Trung bình', 'Hơi khó', 'Siêu khó'] as const;
 
-export interface Khu { ten: string; loai: string; loi: string; link: string }
+export interface Khu { ten: string; loai: string; link: string }
 export const KHU: Record<Part, Khu> = {
-  choi: { ten: 'Sân đình', loai: 'Trò chơi dân gian', loi: 'Hai mươi chín trò ngày xưa, chơi một mình, hai người hay cả nhóm đều được. Trò nào cũng có hình chỉ cách chơi và ván chơi thử.', link: '#/san-dinh' },
-  tho: { ten: 'Đường làng', loai: 'Game 9x, 2k', loi: 'Sáu trò nghịch của tuổi thơ 9x, 2k, dựng 3D. Trò nào cũng có một màn riêng rồi tới đoạn chạy bán sống bán chết về nhà.', link: '#/duong-lang' },
-  lam: { ten: 'Hiên nhà ông', loai: 'Làm đồ chơi', loi: 'Tự chọn giấy, cắt, bôi hồ, dán, tô màu. Làm xong thì mang ra sân chơi luôn, rồi làm thật ở nhà.', link: '#/hien-nha' },
-  chuyen: { ten: 'Gốc đa', loai: 'Kể chuyện', loi: 'Một trăm ba mươi tư chuyện sử 3D từ thuở Lạc Long Quân, Âu Cơ tới hôm nay, thêm sáu chuyện ngày Tết. Mỗi chuyện mười trang, đọc xong có câu hỏi cho bé.', link: '#/goc-da' },
-  toan: { ten: 'Giếng nước', loai: 'Học toán cùng bé', loi: 'Hai mươi sáu bài vừa chơi vừa đếm. Chạm vào con vật để nghe nó kêu thật, trả lời đúng là cả đàn kêu theo.', link: '#/gieng-nuoc' },
+  choi: { ten: 'Sân đình', loai: 'Trò chơi dân gian', link: '#/san-dinh' },
+  tho: { ten: 'Đường làng', loai: 'Game 9x, 2k', link: '#/duong-lang' },
+  lam: { ten: 'Hiên nhà ông', loai: 'Làm đồ chơi', link: '#/hien-nha' },
+  chuyen: { ten: 'Gốc đa', loai: 'Kể chuyện', link: '#/goc-da' },
+  toan: { ten: 'Giếng nước', loai: 'Học toán cùng bé', link: '#/gieng-nuoc' },
 };
 
 /** `cau` là câu chuyện ngắn hiện sau mỗi ván. */

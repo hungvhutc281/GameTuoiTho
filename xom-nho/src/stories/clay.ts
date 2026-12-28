@@ -77,6 +77,8 @@ export class Clay {
   private geo(r: Raw, color: string, x: number, y: number, z: number, sx: number, sy: number, sz: number, rx = 0, ry = 0, rz = 0) {
     this.solid(r, color, new Matrix4().compose(new Vector3(x, y, z), q.setFromEuler(eu.set(rx, ry, rz)), new Vector3(sx, sy, sz)), Math.max(sx, sy, sz));
   }
+  /** Thêm một lưới đã tô màu sẵn từng đỉnh, không viền mực: người trong đám đông. */
+  nap(o: { pos: Float32Array; nor: Float32Array; col: Float32Array }) { const m = this.m; nm.getNormalMatrix(m); for (let i = 0; i < o.pos.length; i += 3) { va.set(o.pos[i], o.pos[i + 1], o.pos[i + 2]).applyMatrix4(m); vb.set(o.nor[i], o.nor[i + 1], o.nor[i + 2]).applyMatrix3(nm).normalize(); this.pos.push(va.x, va.y, va.z); this.nor.push(vb.x, vb.y, vb.z); this.col.push(o.col[i], o.col[i + 1], o.col[i + 2]); } }
   /** Các khối dưới đây đặt theo đáy: `y` là mặt dưới của khối. */
   box(color: string, w: number, h: number, d: number, x = 0, y = 0, z = 0, ry = 0, rx = 0, rz = 0) { this.geo(raw('box', () => new BoxGeometry(1, 1, 1)), color, x, y + h / 2, z, w, h, d, rx, ry, rz); }
   cyl(color: string, top: number, low: number, h: number, x = 0, y = 0, z = 0, seg = 10) { const r = low || 1; this.geo(raw(`cyl${(top / r).toFixed(3)}-${seg}`, () => new CylinderGeometry(top / r, low ? 1 : 0, 1, seg)), color, x, y + h / 2, z, r, h, r); }

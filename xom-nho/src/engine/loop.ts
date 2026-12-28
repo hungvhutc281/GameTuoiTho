@@ -16,16 +16,19 @@ export const net3D = (w: number, h: number) => netVe(w, h, 2.2e6, 0.45);
 export const nacVe = () => nac;
 
 let yeu: boolean | null = null;
-/** Máy không có phần đồ họa (hay trình duyệt tắt nó) thì 3D phải tính bằng bộ xử lý, rất chậm: vào là vẽ gọn nhất ngay, khỏi để bé chờ. */
-export function mayYeu() {
+/** Máy không có phần đồ họa, hay trình duyệt tắt nó. */
+export function khongCard() {
   if (yeu !== null) return yeu; yeu = false;
   try {
     const g = document.createElement('canvas').getContext('webgl'); if (!g) return yeu;
     let ten = String(g.getParameter(g.RENDERER)); const e = /^WebKit/.test(ten) ? g.getExtension('WEBGL_debug_renderer_info') : null; if (e) ten = String(g.getParameter(e.UNMASKED_RENDERER_WEBGL));
-    yeu = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(ten); g.getExtension('WEBGL_lose_context')?.loseContext(); if (yeu) nac = NAC.length - 1;
+    yeu = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(ten); g.getExtension('WEBGL_lose_context')?.loseContext();
   } catch { /* máy không cho hỏi thì để vòng lặp tự đo */ }
   return yeu;
 }
+/** Không có đồ họa thì 3D phải tính bằng bộ xử lý, rất chậm: vào là vẽ gọn nhất ngay, khỏi để bé chờ. */
+let daHa = false;
+export function mayYeu() { if (khongCard() && !daHa) { daHa = true; nac = NAC.length - 1; } return yeu!; }
 
 /**
  * Vòng lặp khung hình. dt là thời gian thật giữa hai khung nên chạy mượt

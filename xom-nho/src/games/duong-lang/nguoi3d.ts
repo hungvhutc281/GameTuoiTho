@@ -1,18 +1,30 @@
 // Người và chó trên đường làng. Trẻ con và người lớn chung một khung xương: hông, thân, đầu, tay gập sẵn, đùi và cẳng.
-import { CircleGeometry, Group, Mesh, MeshBasicMaterial, type MeshToonMaterial } from 'three';
+import { CircleGeometry, Group, Mesh, MeshBasicMaterial, type MeshToonMaterial, type Object3D, Vector3 } from 'three';
 import { clamp, lerp } from '../../engine/util.ts';
 import { Clay, type V3 } from '../../stories/clay.ts';
 import { face, patch, type Net } from '../../stories/dien-vien.ts';
 import { SON, TOC, TRE, VANG } from '../../stories/models.ts';
 import { luoi, toonUon, uon } from './vat-lieu.ts';
+import { mayYeu, nacVe } from '../../engine/loop.ts';
+import { doiMu } from '../../nguoi/mu.ts';
+import type { TenDang, TenToc } from '../../nguoi/kho.ts';
+import { CHAN, DAU, HONG, LUNG, NguoiThat, TAY, VE_MAT, XHONG, buocDi, daiBuoc, sanSang, the, type Ve } from '../../nguoi/that.ts';
+import { datDang, thaTay } from '../../nguoi/tu-the.ts';
+import { ChoThat } from '../../thu/cho.ts';
 
-const { PI, sin, cos, abs, min, max } = Math, TAU = PI * 2;
+const { PI, sin, cos, abs, min, max } = Math, TAU = PI * 2, V9 = new Vector3();
 const gocGan = (a: number) => a - TAU * Math.round(a / TAU);
 
 export type Toc = 'ngan' | 'dinh' | 'bim' | 'duoi' | 'bui' | 'bac';
 export type Mu = 'coi' | 'non' | 'luoi' | 'khan';
 export interface Dang { cao?: number; lon?: boolean; ao: string; aoIn?: string; balo?: boolean; quan: string; quanHoa?: string; dai?: boolean; da?: string; toc?: Toc; mu?: Mu; nu?: boolean; gia?: boolean; cam?: 'choi' | 'roi' | 'gio' | 'long'; dep?: string; dauTran?: boolean }
 
+/** Bộ dáng và quần áo thật ứng với mỗi vai trong game. */
+function thatCua(d: Dang): Ve {
+  const dang: TenDang = d.lon ? (d.gia ? (d.nu ? 'ba' : 'ong') : d.nu ? 'nu' : 'nam') : d.nu ? 'begai' : 'betrai', toc: TenToc | undefined = d.nu ? (d.lon ? 'duoi' : d.toc === 'duoi' ? 'duoi' : d.toc === 'bim' ? 'bim' : 'bob') : d.dauTran ? undefined : d.toc === 'dinh' || !d.lon && !d.mu ? 'day' : 'ngan';
+  return { dang, toc: dang === 'ong' && toc ? 'day' : toc, cao: d.cao ?? (d.lon ? 1.85 : 1.3), da: d.da, bui: d.lon && d.nu ? 'thap' : undefined, mauToc: d.gia ? '#d9d4ca' : undefined, lod: mayYeu() ? 2 : nacVe() >= 2 ? 1 : 0, boc: uon,
+    do: d.lon ? { ao: d.ao, quan: d.quan, tay: d.gia || d.nu || d.cam ? 'dai' : 'coc', ong: 'rong', khuy: '#4a3626', hoa: d.nu && !d.gia ? '#f3d9d0' : undefined } : { ao: d.ao, quan: d.quan, tay: d.balo ? 'khong' : 'coc', ong: d.nu ? 'lung' : 'dui', in: d.nu ? undefined : d.aoIn, hoa: d.nu ? d.aoIn : undefined, vien: d.balo ? '#cfc8b8' : undefined, quanHoa: d.quanHoa } };
+}
 const DEP = '#f3d27a';
 /** Một chiếc dép tổ ong: đế dày, quai chữ H, mấy lỗ tròn. */
 export function dep(c: Clay, col = DEP, s = 1) {
@@ -21,12 +33,15 @@ export function dep(c: Clay, col = DEP, s = 1) {
 
 export class Nguoi {
   readonly root = new Group(); readonly than = new Group(); readonly dau = new Group(); readonly tay: Group[] = []; readonly dui: Group[] = []; readonly cang: Group[] = []; readonly bong: Mesh;
-  private mat: Mesh; private matVl: MeshToonMaterial; private depM: Mesh[] = []; private nu: boolean; private gia: boolean; private hongY: number; private tl: number; readonly cam = new Group();
+  /** Người thật bên trong; không tải được thì vẫn là hình nặn cũ. */
+  readonly that: NguoiThat | null = null; private goc3 = new Group(); private kieuTu: 'chay' | 'dung' | 'cu' = 'cu'; private kieuDung = 'yen'; private tDung = 0; private vChay = 0; private gap = [1.2, 1.2]; private bamDat: 0 | 1 = 1; private moc = new Float32Array(24); private chuKi = Math.random(); private truoc = 0; private noiDen = 0; private gioTay = false;
+  private mat!: Mesh; private matVl!: MeshToonMaterial; private depM: Object3D[] = []; private nu: boolean; private gia: boolean; private hongY: number; private tl: number; readonly cam = new Group();
   buoc = 0; cao: number; readonly d: Dang;
   constructor(d: Dang) {
     this.d = d;
     const lon = !!d.lon, da = d.da ?? '#e2a878', H = d.cao ?? (lon ? 1.85 : 1.3), k = this.tl = H / (lon ? 1.72 : 1.18), R = lon ? 0.2 : 0.225, hong = this.hongY = lon ? 0.78 : 0.46, vai = lon ? 0.5 : 0.36, nu = this.nu = !!d.nu; this.gia = !!d.gia; this.cao = H;
-    this.root.scale.setScalar(k);
+    this.root.scale.setScalar(k); this.bong = new Mesh(new CircleGeometry(0.34, 18), uon(new MeshBasicMaterial({ color: '#1c0f08', transparent: true, opacity: 0.32, depthWrite: false }))); this.bong.rotation.x = -PI / 2; this.bong.frustumCulled = false; this.bong.renderOrder = 1;
+    const ve = thatCua(d); if (sanSang(ve)) { this.that = this.dungThat(ve, lon, hong, vai, lon ? 0.2 : 0.155); return; }
     // Thân: hông, áo, cổ. Nhìn từ sau lưng là chính nên lưng áo có hình in.
     const c = new Clay(), r0 = lon ? 0.17 : 0.15, r1 = lon ? 0.2 : 0.155;
     c.ball(d.quan, 0, 0, 0, r0 * 1.12, 0.12, r0 * 0.98, 2); c.cyl(d.ao, r1, r0 * 1.12, vai, 0, 0.02, 0, 16); c.ball(d.ao, 0, vai + 0.01, 0, r1 * 1.03, 0.075, r1 * 0.86, 2); c.cyl(da, 0.055, 0.06, 0.12, 0, vai + 0.03, 0, 10);
@@ -57,19 +72,41 @@ export class Nguoi {
       const a = new Clay(), g = new Group(), kh: V3 = [s * 0.012, -lt, -0.02], bt: V3 = [s * -0.012, -lt - lc * 0.36, lc * 0.92]; a.bar(d.balo ? da : d.ao, [0, 0, 0], [kh[0], -lt * 0.62, -0.012], 0.062, 0.058, 10); a.bar(d.lon && !d.balo ? d.ao : da, [kh[0], -lt * 0.55, -0.01], kh, 0.047, 0.043, 10); a.ball(d.lon ? d.ao : da, kh[0], kh[1], kh[2], 0.044, 0.044, 0.044, 1); a.bar(da, kh, bt, 0.042, 0.037, 10); a.ball(da, bt[0], bt[1], bt[2] + 0.015, 0.052, 0.052, 0.052, 1);
       g.add(luoi(a, false)); g.position.set(s * (r1 + 0.035), vai - 0.015, 0); this.than.add(g); this.tay.push(g); if (s > 0) { this.cam.position.set(bt[0], bt[1], bt[2] + 0.02); g.add(this.cam); }
     }
-    if (d.cam) { const g = new Clay(); if (d.cam === 'choi') { g.bar(TRE, [0, -0.35, 0], [0, 0.75, 0], 0.024, 0.02, 7); g.cyl(SON, 0.05, 0.05, 0.07, 0, 0.72, 0, 8); for (let i = 0; i < 11; i++) { const a = (i / 11) * TAU; g.bar(i % 2 ? '#e0b860' : '#c4963e', [cos(a) * 0.02, 0.76, sin(a) * 0.02], [cos(a) * 0.15, 1.24 + (i % 3) * 0.04, sin(a) * 0.08], 0.022, 0.012, 4); } } else if (d.cam === 'roi') g.bar('#8f6b2f', [0, -0.1, 0], [0, 0.72, 0.05], 0.014, 0.007, 5); else if (d.cam === 'long') { g.bar('#8f6b2f', [0, -0.14, 0], [0, 0.24, 0.02], 0.018, 0.016, 7); for (let i = 0; i < 9; i++) g.ball(i % 2 ? '#8a4a24' : '#b5652f', Math.sin(i * 2.4) * 0.035, 0.26 + i * 0.05, Math.cos(i * 2.4) * 0.035, 0.09, 0.07, 0.09, 1); } // chổi lông gà
-    else if (d.cam === 'gio') { g.cyl(TRE, 0.15, 0.11, 0.14, 0, -0.26, 0, 12); g.ring(TRE, 0.13, 0.012, 0, -0.12, 0, 0); } this.cam.add(luoi(g, false)); }
+    if (d.cam) this.cam.add(this.mon(d.cam));
     // Chân: đùi có ống quần, cẳng liền dép
     const ld = hong * 0.5, lb = hong * 0.5 - 0.035; for (const s of [-1, 1]) {
       const g = new Group(), kn = new Group(), a = new Clay(), b = new Clay(), p = new Clay(); a.bar(d.quan, [0, 0.03, 0], [0, -ld * (lon ? 1 : 0.62), 0], lon ? 0.088 : 0.094, lon ? 0.075 : 0.098, 11); if (!lon) a.bar(da, [0, -ld * 0.5, 0], [0, -ld, 0], 0.056, 0.05, 10); a.ball(lon ? d.quan : da, 0, -ld, 0, lon ? 0.074 : 0.052, lon ? 0.074 : 0.052, lon ? 0.074 : 0.052, 1);
       b.bar(lon ? d.quan : da, [0, 0, 0], [0, lon ? -lb * 0.86 : -lb, 0], lon ? 0.072 : 0.05, lon ? 0.07 : 0.04, 10); b.ball(da, 0, -lb - 0.005, 0.04, 0.05, 0.035, 0.088, 1);
       p.at(0, -lb - 0.052, 0.025, 0, 1, () => dep(p, d.dep ?? DEP)); const pm = luoi(p, false); this.depM.push(pm); g.add(luoi(a, false)); kn.add(luoi(b, false), pm); kn.position.y = -ld; g.add(kn); g.position.set(s * (lon ? 0.088 : 0.078), hong - 0.02, 0); this.root.add(g); this.dui.push(g); this.cang.push(kn);
     }
-    this.bong = new Mesh(new CircleGeometry(0.34, 18), uon(new MeshBasicMaterial({ color: '#1c0f08', transparent: true, opacity: 0.32, depthWrite: false }))); this.bong.rotation.x = -PI / 2; this.bong.frustumCulled = false; this.bong.renderOrder = 1;
+  }
+  /** Các nhóm khớp cũ giữ nguyên chỗ để trò nào cũng điều khiển như trước, còn thân người thật bám theo chúng. */
+  private dungThat(ve: Ve, lon: boolean, hong: number, vai: number, r1: number) {
+    const d = this.d, n = new NguoiThat(ve), lt = lon ? 0.25 : 0.17, lc = lon ? 0.24 : 0.16; this.goc3.scale.setScalar(1 / this.tl); this.goc3.position.y = 0.028; this.goc3.add(n.root); this.root.add(this.than, this.goc3); this.than.position.y = hong; this.dau.position.y = vai + 0.11; this.than.add(this.dau);
+    for (const s of [-1, 1]) { const g = new Group(), a = new Group(), b = new Group(); g.position.set(s * (r1 + 0.035), vai - 0.015, 0); this.than.add(g); this.tay.push(g); if (s > 0) { this.cam.position.set(s * -0.012, -lt - lc * 0.36, lc * 0.92 + 0.02); g.add(this.cam); } a.position.set(s * (lon ? 0.088 : 0.078), hong - 0.02, 0); b.position.y = -hong * 0.5; a.add(b); this.root.add(a); this.dui.push(a); this.cang.push(b); }
+    if (d.cam) this.cam.add(this.mon(d.cam)); if (d.mu) doiMu(n, d.mu === 'khan' ? 'moqua' : d.mu);
+    const m = n.moc(), dai = m.mui[2] - m.chan[2] + 0.075 * n.H * 0.6; for (const s of [-1, 1]) { const p = new Clay(); dep(p, d.dep ?? DEP, 1); const o = luoi(p, false); o.scale.setScalar((dai * 1.08) / 0.27); o.position.set(s * (m.chan[0] * 0.45 + m.mui[0] * 0.55), -0.03, (m.mui[2] + m.chan[2]) / 2 - 0.012 * n.H); o.rotation.y = s * 0.12; n.deo(s > 0 ? 'chanT' : 'chanP', o); this.depM.push(o); }
+    n.nhanh = 26; const goc = this.root.updateMatrixWorld; this.root.updateMatrixWorld = (f) => { if (this.root.visible) this.dongBo(); goc.call(this.root, f); if (this.cam.children.length) { n.long('T', V9); this.tay[1].worldToLocal(V9); this.cam.position.copy(V9); this.cam.updateMatrixWorld(true); } };
+    return n;
+  }
+  /** Món cầm trong tay phải. */
+  private mon(k: NonNullable<Dang['cam']>) { const g = new Clay(); if (k === 'choi') { g.bar(TRE, [0, -0.35, 0], [0, 0.75, 0], 0.024, 0.02, 7); g.cyl(SON, 0.05, 0.05, 0.07, 0, 0.72, 0, 8); for (let i = 0; i < 11; i++) { const a = (i / 11) * TAU; g.bar(i % 2 ? '#e0b860' : '#c4963e', [cos(a) * 0.02, 0.76, sin(a) * 0.02], [cos(a) * 0.15, 1.24 + (i % 3) * 0.04, sin(a) * 0.08], 0.022, 0.012, 4); } } else if (k === 'roi') g.bar('#8f6b2f', [0, -0.1, 0], [0, 0.72, 0.05], 0.014, 0.007, 5); else if (k === 'long') { g.bar('#8f6b2f', [0, -0.14, 0], [0, 0.24, 0.02], 0.018, 0.016, 7); for (let i = 0; i < 9; i++) g.ball(i % 2 ? '#8a4a24' : '#b5652f', Math.sin(i * 2.4) * 0.035, 0.26 + i * 0.05, Math.cos(i * 2.4) * 0.035, 0.09, 0.07, 0.09, 1); } // chổi lông gà
+    else if (k === 'gio') { g.cyl(TRE, 0.15, 0.11, 0.14, 0, -0.26, 0, 12); g.ring(TRE, 0.13, 0.012, 0, -0.12, 0, 0); } return luoi(g, false); }
+  private nhom8() { return [this.than, this.dau, ...this.tay, ...this.dui, ...this.cang]; }
+  /** Nhớ các khớp vừa đặt; lát nữa khớp nào khác đi nghĩa là trò đã tự chỉnh riêng khớp ấy. */
+  private ghi(kieu: 'chay' | 'dung' | 'cu', bam: 0 | 1 = 1, gap = 1.2) { if (!this.that) return; this.kieuTu = kieu; this.bamDat = bam; this.gap[0] = this.gap[1] = gap; this.nhom8().forEach((g, i) => { this.moc[i * 3] = g.rotation.x; this.moc[i * 3 + 1] = g.rotation.y; this.moc[i * 3 + 2] = g.rotation.z; }); }
+  private dongBo() {
+    const n = this.that!, now = performance.now(), dt = min(0.06, max(0, (now - this.truoc) / 1000)), lau = now - this.truoc > 400; this.truoc = now; const G = this.nhom8(), khac = (i: number) => abs(G[i].rotation.x - this.moc[i * 3]) + abs(G[i].rotation.y - this.moc[i * 3 + 1]) + abs(G[i].rotation.z - this.moc[i * 3 + 2]) > 0.02, cu = this.kieuTu === 'cu', d = n.dich;
+    if (this.kieuTu === 'dung') { datDang(n, this.kieuDung, this.tDung); n.nhanh = 11; } else { thaTay(n); n.ghim = 0; n.bam = this.bamDat; n.nhanh = 30; if (this.kieuTu === 'chay') buocDi(d, this.chuKi, this.vChay, this.cao); else the({}, d); }
+    if (cu || khac(0)) { const r = this.than.rotation, xh = r.x * 0.5 * clamp((abs(r.x) - 0.2) / 0.7, 0, 1); d[XHONG] = xh; d[LUNG] = r.x - xh; d[LUNG + 1] = r.y; d[LUNG + 2] = r.z; } if (cu) d[HONG + 1] = this.than.position.y / this.hongY - 1;
+    if (cu || khac(1)) { const r = this.dau.rotation; d[DAU] = r.x; d[DAU + 1] = r.y; d[DAU + 2] = r.z; }
+    for (const i of [0, 1] as const) { const s = i ? 'T' : 'P'; if (cu || khac(2 + i) || (this.gioTay && i)) { const r = this.tay[i].rotation, b = TAY[s]; n.voi[s].k = 0; d[b] = r.x; d[b + 1] = r.y; d[b + 2] = r.z; d[b + 3] = r.x < -2 && !this.d.cam ? min(0.45, this.gap[i]) : this.gap[i]; d[b + 4] = 0.2; d[b + 7] = 0.55; }
+      if (cu || khac(4 + i) || khac(6 + i)) { const r = this.dui[i].rotation, b = CHAN[s], k = this.cang[i].rotation.x; if (!cu) n.ghim = 0; d[b] = r.x; d[b + 1] = r.y; d[b + 2] = r.z; d[b + 3] = k; d[b + 4] = clamp(-(r.x + k) * 0.5, -0.5, 0.5); } if (i && this.cam.children.length) d[TAY.T + 7] = 0.95; }
+    n.noi = now < this.noiDen; n.nhip(lau ? 0 : dt);
   }
   /** `trai`, `phai`: còn đi dép bên nào. */
   mangDep(trai: boolean, phai: boolean) { this.depM[0].visible = trai; this.depM[1].visible = phai; }
-  net(n: Net, st: 0 | 1 | 2 = 0) { const t = face(n, this.nu, this.gia, this.gia && !this.nu ? '#e9e2d6' : '', st); if (this.matVl.map !== t) this.matVl.map = t; }
+  net(n: Net, st: 0 | 1 | 2 = 0) { if (this.that) { this.that.mat = VE_MAT[n] ?? {}; if (st === 2) this.noiDen = performance.now() + 260; return; } const t = face(n, this.nu, this.gia, this.gia && !this.nu ? '#e9e2d6' : '', st); if (this.matVl.map !== t) this.matVl.map = t; }
   dat(x: number, y: number, z: number, huong: number, dt = 1, nhanh = 14) { this.root.position.set(x, y, z); this.root.rotation.y += gocGan(huong - this.root.rotation.y) * min(1, dt * nhanh); this.bong.position.set(x, 0.035, z); const k = clamp(1 - y * 0.35, 0.45, 1) * this.tl; this.bong.scale.setScalar(k); (this.bong.material as MeshBasicMaterial).opacity = 0.24 * k; }
   private em(g: Group, x: number, y: number, z: number, k: number) { g.rotation.x += (x - g.rotation.x) * k; g.rotation.y += (y - g.rotation.y) * k; g.rotation.z += (z - g.rotation.z) * k; }
   /** Chạy hay đi: `v` mét mỗi giây. */
@@ -78,13 +115,13 @@ export class Nguoi {
     this.root.rotation.z += (-(o.nghieng ?? 0) - this.root.rotation.z) * min(1, dt * 12); this.root.rotation.x = 0;
     this.than.position.y = this.hongY + abs(sin(k)) * 0.065 * m - 0.015; this.em(this.than, 0.13 + 0.17 * m, sin(k) * 0.16 * m, 0, e); this.em(this.dau, -0.1 - 0.1 * m, -sin(k) * 0.12 * m, sin(k) * 0.04, e);
     for (const i of [0, 1]) { const p = k + (i ? PI : 0), q = sin(p), n = max(0, cos(p)); this.em(this.dui[i], (-q * 0.95 - 0.18) * m * lo, 0, 0, min(1, dt * 40)); this.em(this.cang[i], (0.18 + n * 1.65) * m, 0, 0, min(1, dt * 40)); const s = i ? 1 : -1; if (o.gio && i) this.em(this.tay[i], -2.5 + sin(k * 1.4) * 0.28, 0, 0.12, e); else this.em(this.tay[i], q * 1.05 * m + 0.12, 0, s * (0.16 + 0.12 * m), min(1, dt * 34)); }
-  }
+  if (this.that) { this.vChay = v; this.chuKi += (v * dt) / daiBuoc(v, this.cao); this.gioTay = !!o.gio; this.ghi('chay'); if (o.gio) this.gap[1] = 0.55; } }
   /** Bay trên không, co một chân. */
-  nhay(dt: number, len: number) { const e = min(1, dt * 16); this.em(this.than, 0.1, 0, 0, e); this.em(this.dau, -0.12, 0, 0, e); this.em(this.dui[0], -1.25, 0, 0, e); this.em(this.cang[0], 1.25, 0, 0, e); this.em(this.dui[1], 0.55, 0, 0, e); this.em(this.cang[1], 1.0, 0, 0, e); for (const i of [0, 1]) this.em(this.tay[i], -0.6 - len * 0.8, 0, (i ? 1 : -1) * 1.25, e); this.than.position.y = lerp(this.than.position.y, this.hongY + 0.03, e); }
+  nhay(dt: number, len: number) { const e = min(1, dt * 16); this.em(this.than, 0.1, 0, 0, e); this.em(this.dau, -0.12, 0, 0, e); this.em(this.dui[0], -1.25, 0, 0, e); this.em(this.cang[0], 1.25, 0, 0, e); this.em(this.dui[1], 0.55, 0, 0, e); this.em(this.cang[1], 1.0, 0, 0, e); for (const i of [0, 1]) this.em(this.tay[i], -0.6 - len * 0.8, 0, (i ? 1 : -1) * 1.25, e); this.than.position.y = lerp(this.than.position.y, this.hongY + 0.03, e); this.ghi('cu', 0, 0.9); }
   /** Cúi rạp người chui qua: ngồi trượt trên một chân. */
-  cui(dt: number) { const e = min(1, dt * 22); this.than.position.y = lerp(this.than.position.y, this.hongY * 0.42, e); this.em(this.than, 0.95, 0, 0, e); this.em(this.dau, -0.62, 0, 0, e); this.em(this.dui[0], -1.75, 0, -0.1, e); this.em(this.cang[0], 1.95, 0, 0, e); this.em(this.dui[1], -0.75, 0, 0.12, e); this.em(this.cang[1], 1.75, 0, 0, e); for (const i of [0, 1]) this.em(this.tay[i], 0.65, 0, (i ? 1 : -1) * 0.75, e); }
+  cui(dt: number) { const e = min(1, dt * 22); this.than.position.y = lerp(this.than.position.y, this.hongY * 0.42, e); this.em(this.than, 0.95, 0, 0, e); this.em(this.dau, -0.62, 0, 0, e); this.em(this.dui[0], -1.75, 0, -0.1, e); this.em(this.cang[0], 1.95, 0, 0, e); this.em(this.dui[1], -0.75, 0, 0.12, e); this.em(this.cang[1], 1.75, 0, 0, e); for (const i of [0, 1]) this.em(this.tay[i], 0.65, 0, (i ? 1 : -1) * 0.75, e); this.ghi('cu', 1, 0.9); }
   /** Vấp: nhào tới, tay quờ quạng. */
-  vap(dt: number, t: number) { const e = min(1, dt * 14); this.em(this.than, 0.85, sin(t * 22) * 0.2, sin(t * 17) * 0.18, e); this.em(this.dau, -0.4, 0, sin(t * 19) * 0.2, e); for (const i of [0, 1]) { this.em(this.tay[i], -2 + sin(t * 26 + i * 2) * 0.7, 0, (i ? 1 : -1) * 0.7, e); this.em(this.dui[i], sin(t * 24 + i * PI) * 0.8, 0, 0, e); this.em(this.cang[i], 0.7 + sin(t * 24 + i * PI + 1) * 0.6, 0, 0, e); } this.than.position.y = lerp(this.than.position.y, this.hongY * 0.82, e); }
+  vap(dt: number, t: number) { const e = min(1, dt * 14); this.em(this.than, 0.85, sin(t * 22) * 0.2, sin(t * 17) * 0.18, e); this.em(this.dau, -0.4, 0, sin(t * 19) * 0.2, e); for (const i of [0, 1]) { this.em(this.tay[i], -2 + sin(t * 26 + i * 2) * 0.7, 0, (i ? 1 : -1) * 0.7, e); this.em(this.dui[i], sin(t * 24 + i * PI) * 0.8, 0, 0, e); this.em(this.cang[i], 0.7 + sin(t * 24 + i * PI + 1) * 0.6, 0, 0, e); } this.than.position.y = lerp(this.than.position.y, this.hongY * 0.82, e); this.ghi('cu', 1, 0.55); }
   /** Đứng yên và vài điệu bộ. */
   dung(dt: number, t: number, kieu: 'yen' | 'vay' | 'chum' | 'huyt' | 'mat' | 'lac' | 'reo' | 'chong' | 'chi' | 'ngoi' | 'tho' | 'hai' = 'yen') {
     const e = min(1, dt * 11), tho = sin(t * (kieu === 'tho' ? 9 : 2.4)) * (kieu === 'tho' ? 0.03 : 0.008), chum = kieu === 'chum' || kieu === 'ngoi'; this.root.rotation.z = lerp(this.root.rotation.z, 0, e);
@@ -92,56 +129,44 @@ export class Nguoi {
     for (const i of [0, 1]) { const s = i ? 1 : -1; this.em(this.dui[i], chum ? -1.7 : 0, 0, chum ? s * 0.18 : s * 0.03, e); this.em(this.cang[i], chum ? 2.05 : 0.03, 0, 0, e); }
     const T: Record<string, [V3, V3]> = { yen: [[0.35, 0, -0.16], [0.35, 0, 0.16]], vay: [[0.35, 0, -0.16], [-2.7 + 0, 0, 0.3 + sin(t * 11) * 0.4]], chum: [[-0.35, 0, -0.2], [-0.35, 0, 0.2]], ngoi: [[-0.35, 0, -0.2], [-0.35, 0, 0.2]], huyt: [[0.35, 0, -0.16], [-1.72, 0, -0.5]], mat: [[-2.0, 0, 0.42], [-2.0, 0, -0.42]], lac: [[0.3, 0, -0.2], [-2.3 + sin(t * 15) * 0.4, 0, 0.1]], reo: [[-2.8 + sin(t * 9) * 0.2, 0, -0.35], [-2.8 - sin(t * 9) * 0.2, 0, 0.35]], chong: [[0.1, 0.9, -0.95], [0.1, -0.9, 0.95]], chi: [[0.35, 0, -0.16], [-1.35, 0, 0.12]], tho: [[-0.62, 0, -0.1], [-0.62, 0, 0.1]], hai: [[-2.75, 0, -0.1], [-2.75 + sin(t * 10) * 0.12, 0, 0.1]] };
     T[kieu].forEach((p, i) => this.em(this.tay[i], ...p, e));
-  }
+  this.kieuDung = kieu; this.tDung = t; this.ghi('dung'); }
   /** Bơi sải: người nằm sấp, tay quạt vòng, chân đập. `root` đặt thấp hơn mặt nước một chút. */
   boi(dt: number, v: number) {
     const k = this.buoc += dt * (2.2 + v * 2.6), e = min(1, dt * 12); this.than.position.y = lerp(this.than.position.y, this.hongY + 0.02 + sin(k * 2) * 0.02, e); this.em(this.than, 1.22, sin(k) * 0.22, 0, e); this.em(this.dau, -0.95, sin(k) * 0.2, 0, e);
     for (const i of [0, 1]) { const p = k + (i ? PI : 0); this.em(this.tay[i], -1.75 + sin(p) * 1.35, 0, (i ? 1 : -1) * (0.3 + max(0, cos(p)) * 0.55), min(1, dt * 26)); this.em(this.dui[i], 1.05 + sin(k * 3.2 + i * PI) * 0.34, 0, 0, min(1, dt * 26)); this.em(this.cang[i], 0.25 + max(0, sin(k * 3.2 + i * PI)) * 0.3, 0, 0, e); }
-  }
+  this.ghi('cu', 0, 0.3); }
   /** Đứng nước, hai tay khua. */
-  dungNuoc(dt: number, t: number) { const e = min(1, dt * 10); this.than.position.y = lerp(this.than.position.y, this.hongY + sin(t * 2.6) * 0.03, e); this.em(this.than, 0.12, sin(t * 2) * 0.12, 0, e); this.em(this.dau, -0.06, 0, sin(t * 1.4) * 0.06, e); for (const i of [0, 1]) { const s = i ? 1 : -1; this.em(this.tay[i], -0.9 + sin(t * 5 + i) * 0.25, 0, s * (0.95 + sin(t * 5 + i * 2) * 0.35), e); this.em(this.dui[i], -0.2 + sin(t * 4 + i * PI) * 0.3, 0, 0, e); this.em(this.cang[i], 0.3, 0, 0, e); } }
+  dungNuoc(dt: number, t: number) { const e = min(1, dt * 10); this.than.position.y = lerp(this.than.position.y, this.hongY + sin(t * 2.6) * 0.03, e); this.em(this.than, 0.12, sin(t * 2) * 0.12, 0, e); this.em(this.dau, -0.06, 0, sin(t * 1.4) * 0.06, e); for (const i of [0, 1]) { const s = i ? 1 : -1; this.em(this.tay[i], -0.9 + sin(t * 5 + i) * 0.25, 0, s * (0.95 + sin(t * 5 + i * 2) * 0.35), e); this.em(this.dui[i], -0.2 + sin(t * 4 + i * PI) * 0.3, 0, 0, e); this.em(this.cang[i], 0.3, 0, 0, e); } this.ghi('cu', 0, 0.7); }
   /** Vung tay ném, `k` từ 0 (giơ ra sau) tới 1 (đã buông). Gọi sau `chay` hay `dung` nên chân vẫn bước. */
-  nem(k: number) { const v = clamp((k - 0.2) / 0.45, 0, 1), q = v * v * (3 - 2 * v); this.tay[1].rotation.set(lerp(-3.05, -0.35, q), 0, lerp(0.3, -0.3, q)); this.tay[0].rotation.set(lerp(-1.1, 0.55, q), 0, -0.25); this.than.rotation.y = lerp(-0.55, 0.5, q); this.than.rotation.x = lerp(-0.14, 0.4, q) * (k < 1 ? 1 : 0.6); }
+  nem(k: number) { const v = clamp((k - 0.2) / 0.45, 0, 1), q = v * v * (3 - 2 * v); this.tay[1].rotation.set(lerp(-3.05, -0.35, q), 0, lerp(0.3, -0.3, q)); this.tay[0].rotation.set(lerp(-1.1, 0.55, q), 0, -0.25); this.than.rotation.y = lerp(-0.55, 0.5, q); this.than.rotation.x = lerp(-0.14, 0.4, q) * (k < 1 ? 1 : 0.6); this.gap[1] = lerp(1.95, 0.15, q); this.gap[0] = 0.75; }
   /** Giương súng phốc ngang ngực, hai tay đưa ra trước. Món đang cầm được giữ thẳng theo hướng nhìn. */
   giuong(giat = 0) { this.than.rotation.x = 0.1 - giat * 0.16; this.than.rotation.y = 0.12; this.tay[1].rotation.set(-0.62 - giat * 0.25, 0, -0.32); this.tay[0].rotation.set(-0.78 - giat * 0.1, 0, 0.62); this.cam.rotation.x = 0.62 + giat * 0.12 - this.than.rotation.x; }
   /** Ôm cành mà leo: tay thay nhau với lên, chân đạp theo. */
-  leo(dt: number, v: number) { const k = this.buoc += dt * (v > 0.1 ? 2.6 + v * 5 : 0.9), e = min(1, dt * 14), m = 0.12 + 0.88 * min(1, v); this.root.rotation.x = this.root.rotation.z = 0; this.than.position.y = lerp(this.than.position.y, this.hongY * 0.88, e); this.em(this.than, 0.1, sin(k) * 0.14 * m, 0, e); this.em(this.dau, -0.4, -sin(k) * 0.12 * m, 0, e); for (const i of [0, 1]) { const p = k + (i ? PI : 0); this.em(this.tay[i], -2.45 + sin(p) * 0.5 * m, 0, (i ? 1 : -1) * 0.3, e); this.em(this.dui[i], -0.95 - sin(p) * 0.45 * m, 0, (i ? 1 : -1) * 0.4, e); this.em(this.cang[i], 1.4 + sin(p) * 0.35 * m, 0, 0, e); } }
+  leo(dt: number, v: number) { const k = this.buoc += dt * (v > 0.1 ? 2.6 + v * 5 : 0.9), e = min(1, dt * 14), m = 0.12 + 0.88 * min(1, v); this.root.rotation.x = this.root.rotation.z = 0; this.than.position.y = lerp(this.than.position.y, this.hongY * 0.88, e); this.em(this.than, 0.1, sin(k) * 0.14 * m, 0, e); this.em(this.dau, -0.4, -sin(k) * 0.12 * m, 0, e); for (const i of [0, 1]) { const p = k + (i ? PI : 0); this.em(this.tay[i], -2.45 + sin(p) * 0.5 * m, 0, (i ? 1 : -1) * 0.3, e); this.em(this.dui[i], -0.95 - sin(p) * 0.45 * m, 0, (i ? 1 : -1) * 0.4, e); this.em(this.cang[i], 1.4 + sin(p) * 0.35 * m, 0, 0, e); } this.ghi('cu', 0, 0.95); }
   /** Bò sát đất. */
-  bo(dt: number, v: number) { const k = this.buoc += dt * (1.4 + v * 5), e = min(1, dt * 14); this.than.position.y = lerp(this.than.position.y, this.hongY * 0.5 + abs(sin(k)) * 0.015, e); this.em(this.than, 1.28, sin(k) * 0.16, 0, e); this.em(this.dau, -1.0, -sin(k) * 0.16, 0, e); for (const i of [0, 1]) { const p = k + (i ? PI : 0); this.em(this.tay[i], -1.25 + sin(p) * 0.55 * min(1, v), 0, (i ? 1 : -1) * 0.28, e); this.em(this.dui[i], -0.5 - sin(p) * 0.45 * min(1, v), 0, (i ? 1 : -1) * 0.14, e); this.em(this.cang[i], 1.75, 0, 0, e); } }
+  bo(dt: number, v: number) { const k = this.buoc += dt * (1.4 + v * 5), e = min(1, dt * 14); this.than.position.y = lerp(this.than.position.y, this.hongY * 0.5 + abs(sin(k)) * 0.015, e); this.em(this.than, 1.28, sin(k) * 0.16, 0, e); this.em(this.dau, -1.0, -sin(k) * 0.16, 0, e); for (const i of [0, 1]) { const p = k + (i ? PI : 0); this.em(this.tay[i], -1.25 + sin(p) * 0.55 * min(1, v), 0, (i ? 1 : -1) * 0.28, e); this.em(this.dui[i], -0.5 - sin(p) * 0.45 * min(1, v), 0, (i ? 1 : -1) * 0.14, e); this.em(this.cang[i], 1.75, 0, 0, e); } this.ghi('cu', 0, 0.3); }
   /** Bị ngoạm ống quần: ngả người giằng ra, một chân bị kéo lại sau. */
-  giang(dt: number, t: number, k: number) { const e = min(1, dt * 16), s = sin(t * 27) * (0.4 + k * 0.6); this.than.position.y = lerp(this.than.position.y, this.hongY * 0.93, e); this.em(this.than, 0.55 + s * 0.12, s * 0.2, 0, e); this.em(this.dau, -0.3, -s * 0.2, s * 0.15, e); this.em(this.dui[0], 0.75 + s * 0.12, 0, 0, e); this.em(this.cang[0], 0.35, 0, 0, e); this.em(this.dui[1], -0.7, 0, 0, e); this.em(this.cang[1], 0.7, 0, 0, e); for (const i of [0, 1]) this.em(this.tay[i], -1.5 + sin(t * 23 + i * 2.6) * 0.8, 0, (i ? 1 : -1) * 0.75, e); }
+  giang(dt: number, t: number, k: number) { const e = min(1, dt * 16), s = sin(t * 27) * (0.4 + k * 0.6); this.than.position.y = lerp(this.than.position.y, this.hongY * 0.93, e); this.em(this.than, 0.55 + s * 0.12, s * 0.2, 0, e); this.em(this.dau, -0.3, -s * 0.2, s * 0.15, e); this.em(this.dui[0], 0.75 + s * 0.12, 0, 0, e); this.em(this.cang[0], 0.35, 0, 0, e); this.em(this.dui[1], -0.7, 0, 0, e); this.em(this.cang[1], 0.7, 0, 0, e); for (const i of [0, 1]) this.em(this.tay[i], -1.5 + sin(t * 23 + i * 2.6) * 0.8, 0, (i ? 1 : -1) * 0.75, e); this.ghi('cu', 1, 0.5); }
   /** Vừa chạy vừa ngoái lại sau, `k` là ngoái nhiều hay ít. */
   ngoai(k: number, ben = 1) { this.dau.rotation.y = lerp(this.dau.rotation.y, ben * 1.25, k); this.than.rotation.y = lerp(this.than.rotation.y, ben * 0.85, k); }
   /** Trả mọi khớp về tư thế đứng thẳng, dùng khi bắt đầu ván mới. */
-  thang() { for (const g of [this.than, this.dau, ...this.tay, ...this.dui, ...this.cang]) g.rotation.set(0, 0, 0); this.cam.rotation.set(0, 0, 0); this.than.position.y = this.hongY; }
+  thang() { for (const g of [this.than, this.dau, ...this.tay, ...this.dui, ...this.cang]) g.rotation.set(0, 0, 0); this.cam.rotation.set(0, 0, 0); this.than.position.y = this.hongY; this.ghi('cu'); this.truoc = 0; }
   hien(on: boolean) { this.root.visible = this.bong.visible = on; }
-  don() { this.root.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); this.matVl.dispose(); this.bong.geometry.dispose(); (this.bong.material as MeshBasicMaterial).dispose(); }
+  don() { if (this.that) { this.that.don(); for (const o of [...this.depM, this.cam]) o.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); } else { this.root.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); this.matVl.dispose(); } this.bong.geometry.dispose(); (this.bong.material as MeshBasicMaterial).dispose(); }
 }
 
 export interface GiongCho { mau: string; bung?: string; dom?: string; s?: number; vong?: string }
 /** Chó ta: tai vểnh, đuôi cong, mõm trắng. Chân hai đốt để phi nước đại cho ra dáng. */
 export class Cho {
-  readonly root = new Group(); readonly than = new Group(); readonly dau = new Group(); private ham = new Group(); private duoi = new Group(); private tai: Group[] = []; private dui: Group[] = []; private cang: Group[] = []; private mi: Mesh[] = []; private may: Mesh[] = []; readonly bong: Mesh; buoc = Math.random() * 6; readonly cao: number; /** Chỗ ngậm đồ ở miệng. */ readonly mom = new Group();
+  readonly root = new Group(); readonly than: Group; readonly dau: Group; private ham: Group; private duoi: Group; private tai: Group[]; private dui: Group[]; private cang: Group[]; private that: ChoThat; readonly bong: Mesh; buoc = Math.random() * 6; readonly cao: number; /** Chỗ ngậm đồ ở miệng. */ readonly mom = new Group();
   constructor(o: GiongCho) {
-    const m = o.mau, b = o.bung ?? '#fbe9c8', s = o.s ?? 1; this.cao = 0.95 * s; this.root.scale.setScalar(s);
-    const c = new Clay(); c.ball(m, 0, 0, 0.24, 0.185, 0.215, 0.27, 2); c.ball(m, 0, 0.0, -0.13, 0.155, 0.165, 0.3, 2); c.ball(m, 0, 0.0, -0.33, 0.165, 0.18, 0.17, 2); c.ball(b, 0, -0.05, 0.32, 0.14, 0.17, 0.2, 2); c.ball(b, 0, -0.07, -0.05, 0.11, 0.115, 0.3, 2); c.bar(m, [0, 0.07, 0.36], [0, 0.31, 0.52], 0.135, 0.115, 12); c.ball(b, 0, 0.1, 0.5, 0.09, 0.14, 0.07, 1);
-    if (o.dom) { c.ball(o.dom, 0.08, 0.1, -0.1, 0.11, 0.085, 0.16, 1); c.ball(o.dom, -0.1, 0.09, 0.2, 0.1, 0.1, 0.12, 1); c.ball(o.dom, -0.06, 0.06, -0.37, 0.12, 0.11, 0.1, 1); }
-    if (o.vong) c.at(0, 0.23, 0.465, 0, 1, () => { c.ring(o.vong!, 0.125, 0.026, 0, 0, 0, PI / 2 + 0.6); c.ball(VANG, 0, -0.1, 0.1, 0.034, 0.034, 0.034, 1); });
-    this.than.add(luoi(c, false)); this.than.position.y = 0.52; this.root.add(this.than);
-    const h = new Clay(); h.ball(m, 0, 0.052, -0.005, 0.18, 0.176, 0.182, 3); h.ball(b, 0, -0.035, 0.18, 0.088, 0.07, 0.15, 1); h.ball(m, 0, 0.012, 0.15, 0.072, 0.06, 0.13, 1); h.ball('#2b1511', 0, 0.018, 0.315, 0.04, 0.032, 0.03, 1); for (const q of [-1, 1]) { h.ball(b, q * 0.1, -0.03, 0.08, 0.08, 0.075, 0.09, 1); h.ball('#fffdf8', q * 0.078, 0.075, 0.148, 0.05, 0.056, 0.032, 1); h.ball('#2b1511', q * 0.074, 0.073, 0.172, 0.03, 0.037, 0.018, 1); h.soft(() => h.ball('#ffffff', q * 0.074 + 0.012, 0.088, 0.188, 0.011, 0.012, 0.006, 0)); h.soft(() => h.cone('#ffffff', 0.014, 0.05, q * 0.045, -0.115, 0.255, 5, PI)); }
-    if (o.dom) h.ball(o.dom, 0.085, 0.09, 0.05, 0.095, 0.1, 0.11, 1);
-    this.dau.add(luoi(h, false)); this.dau.position.set(0, 0.36, 0.58); this.than.add(this.dau);
-    for (const q of [-1, 1]) { const g = new Group(), t = new Clay(); t.cone(m, 0.075, 0.18, 0, 0, 0, 7); t.soft(() => t.cone('#e79a86', 0.042, 0.12, 0, 0.005, 0.042, 6)); g.add(luoi(t, false)); g.position.set(q * 0.115, 0.135, -0.02); g.rotation.z = -q * 0.3; this.dau.add(g); this.tai.push(g); }
-    for (const q of [-1, 1]) { const t = new Clay(); t.ball(m, 0, 0, 0, 0.06, 0.066, 0.052, 1); t.soft(() => t.rope('#2b1511', [[-0.04, -0.02, 0.046], [0, -0.034, 0.047], [0.04, -0.02, 0.046]], 0.007)); const e = luoi(t, false); e.position.set(q * 0.078, 0.076, 0.152); this.dau.add(e); this.mi.push(e); const y = new Clay(); y.bar('#4a2a14', [-0.045, 0, 0], [0.045, 0, 0], 0.013, 0.011, 5); const f = luoi(y, false); f.position.set(q * 0.078, 0.142, 0.172); this.dau.add(f); this.may.push(f); }
-    const j = new Clay(); j.ball(b, 0, -0.025, 0.1, 0.062, 0.03, 0.11, 1); j.ball('#7a1f1c', 0, -0.004, 0.09, 0.05, 0.014, 0.095, 1); j.soft(() => j.ball('#f07f78', 0, 0.008, 0.13, 0.034, 0.012, 0.09, 1)); this.ham.add(luoi(j, false)); this.ham.position.set(0, -0.075, 0.06); this.mom.position.set(0, -0.07, 0.27); this.dau.add(this.ham, this.mom);
-    const d = new Clay(); d.rope(m, [[0, 0, 0], [0, 0.13, -0.13], [0, 0.29, -0.13], [0, 0.36, -0.02]], 0.062, 0.05); d.ball(b, 0, 0.365, 0, 0.056, 0.056, 0.06, 1); this.duoi.add(luoi(d, false)); this.duoi.position.set(0, 0.09, -0.44); this.than.add(this.duoi);
-    for (const [x, z] of [[-0.1, 0.32], [0.1, 0.32], [-0.1, -0.33], [0.1, -0.33]]) { const g = new Group(), k = new Group(), a = new Clay(), e = new Clay(), sau = z < 0; a.bar(m, [0, 0.03, 0], [0, -0.23, sau ? 0.03 : -0.02], sau ? 0.092 : 0.075, 0.05, 10); e.bar(m, [0, 0, 0], [0, -0.17, 0], 0.046, 0.038, 9); e.bar(b, [0, -0.15, 0], [0, -0.22, 0], 0.041, 0.04, 9); e.ball(b, 0, -0.235, 0.03, 0.055, 0.036, 0.075, 1); g.add(luoi(a, false)); k.add(luoi(e, false)); k.position.set(0, -0.22, sau ? 0.03 : -0.02); g.add(k); g.position.set(x, -0.04, z); this.than.add(g); this.dui.push(g); this.cang.push(k); }
+    const s = o.s ?? 1, t = (this.that = new ChoThat(o, uon)); this.cao = 0.95 * s; this.root.scale.setScalar(s); this.than = t.than; this.dau = t.dau; this.ham = t.ham; this.duoi = t.duoi; this.tai = t.tai; this.dui = t.dui; this.cang = t.cang; this.root.add(t.root); this.mom.position.set(0, -0.055, 0.2); this.dau.add(this.mom);
     this.bong = new Mesh(new CircleGeometry(0.4, 18), uon(new MeshBasicMaterial({ color: '#1c0f08', transparent: true, opacity: 0.32, depthWrite: false }))); this.bong.rotation.x = -PI / 2; this.bong.frustumCulled = false; this.bong.renderOrder = 1; this.bong.scale.set(0.7 * s, 1.35 * s, 1);
   }
   dat(x: number, y: number, z: number, huong: number, dt = 1, nhanh = 12) { this.root.position.set(x, y, z); this.root.rotation.y += gocGan(huong - this.root.rotation.y) * min(1, dt * nhanh); this.bong.position.set(x, 0.036, z); this.bong.rotation.z = this.root.rotation.y; }
   private em(g: Group, x: number, k: number, z = 0) { g.rotation.x += (x - g.rotation.x) * k; g.rotation.z += (z - g.rotation.z) * k; }
   /** `gian`: cau mày; `ha`: há miệng từ 0 tới 1; `nham`: mí mắt từ 0 mở tới 1 nhắm. */
-  mat(gian: number, ha: number, nham = 0, t = 0) { this.ham.rotation.x = ha * 0.62; this.mi.forEach((m) => { m.position.y = 0.076 + (1 - nham) * 0.085; m.scale.y = nham > 0.02 ? 1 : 0.01; m.visible = nham > 0.02; }); this.may.forEach((m, i) => { const q = i ? 1 : -1; m.rotation.z = q * (gian * 0.62 - 0.08); m.position.y = 0.146 - gian * 0.014 + sin(t * 2) * 0.002; }); }
+  mat(gian: number, ha: number, nham = 0, t = 0) { this.ham.rotation.x = max(0, ha) * 0.66; const chop = sin(t * 1.9) > 0.985 ? 1 : 0; this.that.matNham(max(nham, chop), gian); this.that.theo(ha, t); }
   /** Phi nước đại, hai chân trước rồi hai chân sau. */
   phi(dt: number, v: number, t: number, sua = 0) {
     const k = this.buoc += dt * clamp(v * 1.55, 6, 17), e = min(1, dt * 40), m = clamp(v / 7, 0.4, 1.1); this.than.position.y = 0.52 + max(0, sin(k * 1 + 0.4)) * 0.13 * m; this.than.rotation.x = sin(k + 1.1) * 0.17 * m; this.than.rotation.z = lerp(this.than.rotation.z, 0, 0.2);
@@ -171,14 +196,14 @@ export class Cho {
   /** Bốn chân trụ, kéo giật về sau: đang ngoạm một thứ. */
   keo(dt: number, t: number) { const e = min(1, dt * 16), s = sin(t * 21); this.thanO(0.43 + s * 0.02, 0.1 + s * 0.05, s * 0.05, e); for (const i of [0, 1]) this.chan(i, -0.7, 0.35, e, (i ? 1 : -1) * 0.12); for (const i of [2, 3]) this.chan(i, -0.35, 0.5, e, (i % 2 ? 1 : -1) * 0.12); this.dauO(-0.12, 0.28, s * 0.34, min(1, dt * 26)); this.duoi.rotation.x = 0; this.duoi.rotation.z = sin(t * 24) * 0.4; this.taiO(-0.2, 0.45); this.mat(0.9, 0.2, 0, t); }
   /** Quay đầu nhìn theo, tính từ hướng thân. */
-  liec(g: number, dt: number) { this.dau.rotation.y += (clamp(g, -1.1, 1.1) - this.dau.rotation.y) * min(1, dt * 8); }
+  liec(g: number, dt: number) { this.that.liecMat(clamp(g - this.dau.rotation.y, -0.35, 0.35), 0); this.dau.rotation.y += (clamp(g, -1.1, 1.1) - this.dau.rotation.y) * min(1, dt * 8); }
   /** Trả đầu và thân về chỗ cũ trước khi sang màn khác. */
   thang() { this.dau.rotation.set(0, 0, 0); this.dau.position.y = 0.36; this.than.rotation.set(0, 0, 0); this.than.position.y = 0.52; }
   /** Nằm ngủ trước cổng. `nghe` từ 0 tới 1: càng lớn càng sắp tỉnh. */
   nam(dt: number, t: number, nghe: number, giat = 0) {
     const e = min(1, dt * 6), tho = sin(t * 1.8) * 0.012; this.than.position.y = lerp(this.than.position.y, 0.2 + tho, e); this.than.rotation.x = lerp(this.than.rotation.x, 0, e); this.than.rotation.z = lerp(this.than.rotation.z, 0, e); for (let i = 0; i < 4; i++) { const sau = i > 1; this.em(this.dui[i], sau ? -1.35 : -1.5, e, (i % 2 ? 1 : -1) * (sau ? 0.34 : 0.1)); this.em(this.cang[i], sau ? 2.3 : 0.08, e); }
     this.dau.rotation.x = lerp(this.dau.rotation.x, lerp(0.42, -0.06, clamp(nghe * 1.25 - 0.35, 0, 1)), e); this.dau.position.y = lerp(this.dau.position.y, lerp(0.05, 0.3, clamp(nghe * 1.25 - 0.35, 0, 1)), e); this.dau.rotation.z = sin(t * 1.1) * 0.015; this.duoi.rotation.x = lerp(this.duoi.rotation.x, -1.2, e); this.duoi.rotation.z = nghe > 0.6 ? sin(t * 14) * 0.12 : sin(t * 1.3) * 0.12;
-    this.tai.forEach((g, i) => { const q = i ? -1 : 1; g.rotation.x = 0; g.rotation.z = q * (0.75 - nghe * 0.55) + (i === 0 ? sin(t * 30) * giat * 0.35 : 0); }); const he = clamp((nghe - 0.3) * 1.6, 0, 1); this.mat(clamp((nghe - 0.55) * 2.2, 0, 1), nghe > 0.72 ? 0.12 + sin(t * 26) * 0.05 : 0, 1 - he, t); this.mi[0].visible = nghe < 0.62; this.mi[0].position.y = 0.076; this.mi[0].scale.y = 1;
+    this.tai.forEach((g, i) => { const q = i ? -1 : 1; g.rotation.x = 0; g.rotation.z = q * (0.75 - nghe * 0.55) + (i === 0 ? sin(t * 30) * giat * 0.35 : 0); }); const he = clamp((nghe - 0.3) * 1.6, 0, 1); this.mat(clamp((nghe - 0.55) * 2.2, 0, 1), nghe > 0.72 ? 0.12 + sin(t * 26) * 0.05 : 0, 1 - he, t);
   }
   /** Đứng dậy sủa, hai chân trước chống. */
   sua(dt: number, t: number, ha: number) { const e = min(1, dt * 14); this.dau.position.y = lerp(this.dau.position.y, 0.36, e); this.than.position.y = lerp(this.than.position.y, 0.5 + ha * 0.05, e); this.than.rotation.x = lerp(this.than.rotation.x, -0.08 - ha * 0.12, e); for (let i = 0; i < 4; i++) { this.em(this.dui[i], i > 1 ? 0.18 : -0.22, e); this.em(this.cang[i], i > 1 ? -0.2 : 0.12, e); } this.dau.rotation.x = -0.1 - ha * 0.4; this.duoi.rotation.x = -0.1; this.duoi.rotation.z = sin(t * 20) * 0.16; this.tai.forEach((g, i) => { g.rotation.x = -0.12; g.rotation.z = (i ? -1 : 1) * 0.16; }); this.mat(1, 0.12 + ha * 1.05, 0, t); }
@@ -187,6 +212,6 @@ export class Cho {
   /** Trượt bùn: bốn chân xoạc ra, xoay tròn. */
   truot(dt: number, t: number) { const e = min(1, dt * 18); this.than.position.y = lerp(this.than.position.y, 0.24, e); this.than.rotation.x = 0.06; this.than.rotation.z = sin(t * 9) * 0.12; for (let i = 0; i < 4; i++) { this.em(this.dui[i], (i > 1 ? 0.9 : -0.9), e, (i % 2 ? 1 : -1) * 0.75); this.em(this.cang[i], 0.2, e); } this.dau.rotation.x = -0.25; this.mat(-0.6, 0.8, 0, t); }
   hien(on: boolean) { this.root.visible = this.bong.visible = on; }
-  don() { this.root.traverse((m) => { if (m instanceof Mesh) m.geometry.dispose(); }); this.bong.geometry.dispose(); (this.bong.material as MeshBasicMaterial).dispose(); }
+  don() { this.that.don(); this.bong.geometry.dispose(); (this.bong.material as MeshBasicMaterial).dispose(); }
 }
 export const CHO_XOM = [{ mau: '#d9964a', vong: SON }, { mau: '#3a2c28', bung: '#c98f56', s: 1.06, vong: VANG }, { mau: '#fbf1dc', bung: '#fffdf6', dom: '#8a5232', s: 0.96 }, { mau: '#b5652f', s: 1.02 }] as const;

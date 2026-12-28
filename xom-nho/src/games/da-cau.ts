@@ -33,7 +33,7 @@ function motMinh(s: Stage): Game {
   const bay: Bay = { x0: 0, y0: 0, x1: 0, y1: 0, dinh: 0, T: 1, t: 0 };
   const chay = chanChay(0.2, 0.22);
   // Chuyền vòng: bốn bạn đứng thành vòng cung, ai giơ tay thì chuyền cho bạn ấy
-  const ban = [0, 1, 2, 3].map((i) => ({ ...NGUOI[i + 1], k: 0 }));
+  const ban = [0, 1, 2, 3].map((i) => ({ ...NGUOI[i + 1], ten: NGUOI[i + 1].may, k: 0 }));
   const bx = (i: number) => s.w * [0.14, 0.37, 0.63, 0.86][i], by = (i: number) => s.h * [0.6, 0.5, 0.5, 0.6][i], bh = () => Math.min(s.h * 0.17, s.w * 0.27, 130);
   let giu = -1, goi = 0, chon = -1, doiLuc = 9, sau = 0; // giu: cầu đang bay tới ai, -1 là tới mình
   const viet = () => s.stat(0, thi || s.practice ? diem : `${diem}/${dich}`);
@@ -115,7 +115,7 @@ function quaLuoi(s: Stage): Game {
   const l = s.level, doi = s.nguoi === 2, thi = !Number.isFinite(s.goal) && !doi, can = doi ? 5 : s.practice ? 2 : 5, nhe = 1 + s.nhuong * 0.14;
   const T0 = [1.5, 1.34, 1.2, 1.08][doi ? 1 : l] * nhe, rong = [0.22, 0.185, 0.16, 0.14][doi ? 1 : l] * nhe, toc = doi ? 0.62 : [0.4, 0.46, 0.55, 0.62][l] / nhe, loiMay = [0.16, 0.12, 0.08, 0.05][l];
   /** Mỗi bên: p là chỗ đứng, 0 sát lưới, 1 cuối sân. */
-  const ng = [0, 1].map((i) => ({ p: 0.55, k: 0, di: 0, cd: 0, lun: [0, 0, 0], look: doi ? NGUOI[i].look : i ? NGUOI[2].look : BI, mau: NGUOI[doi ? i : i * 2].mau, ten: doi ? NGUOI[i].ten : i ? NGUOI[2].ten : 'Bạn' }));
+  const ng = [0, 1].map((i) => ({ p: 0.55, k: 0, di: 0, cd: 0, lun: [0, 0, 0], look: doi ? NGUOI[i].look : i ? NGUOI[2].look : BI, mau: NGUOI[doi ? i : i * 2].mau, ten: doi ? NGUOI[i].ten : i ? NGUOI[2].may : s.ten }));
   const diem = [0, 0], bay: Bay = { x0: 0, y0: 0, x1: 0, y1: 0, dinh: 0, T: 1, t: 0 };
   let toi = 0, clock = 0, over = false, nghi = 1.3, giao = 0, vui = 0, u1 = 0.5, may = 0, hut = false, manh = false, luot = 0, dau = true;
   const H = () => Math.min(s.h * 0.2, s.w * 0.34, 150), dat = () => s.h * 0.68, chanY = () => dat() - H() * 0.27, X = (i: number, p: number) => s.w / 2 + (i ? 1 : -1) * s.w * (0.055 + p * 0.41);

@@ -23,7 +23,7 @@ async function mo() {
 /** Người chơi tự thoát ra thì thôi, không ép mở lại. Bị thoát vì khóa máy hay chuyển ứng dụng thì lần chạm sau mở lại như cũ. */
 let tuThoat = false, daMo = false, lucAn = -9e9;
 document.addEventListener('visibilitychange', () => { lucAn = performance.now(); });
-if (moDuoc && !iphone && matchMedia('(pointer: coarse)').matches) addEventListener('click', () => { if (!daMo && !tuThoat && !laApp()) { daMo = true; void mo(); } }, true);
+if (moDuoc && !iphone && matchMedia('(pointer: coarse)').matches) addEventListener('click', (e) => { if ((e.target as Element).closest?.('input, label')) return; /* đang gõ tên mà đổi màn hình thì bàn phím bị tắt */ if (!daMo && !tuThoat && !laApp()) { daMo = true; void mo(); } }, true);
 for (const k of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(k, () => { if (!dangMo()) { if (document.hidden || performance.now() - lucAn < 1500) daMo = false; else tuThoat = true; } ve(); });
 
 const hinh = () => hinhNet(dangMo() ? '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>' : '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>');

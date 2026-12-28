@@ -15,7 +15,7 @@ export function create(s: Stage): Game {
   const dich = s.practice ? D : D * 2, rong = [0.19, 0.16, 0.135, 0.12][l];
   /** Tốc độ của ba bạn máy, mét mỗi giây. */
   const suc = [[1.08, 0.95, 0.8], [1.4, 1.22, 1.05], [1.57, 1.42, 1.26], [1.74, 1.6, 1.42]][l];
-  const ds: Dua[] = Array.from({ length: n + may }, (_, i) => { const p = NGUOI[i]; return { ten: n > 1 || i ? p.ten : 'Bạn', look: i ? (n > 1 ? p.look : FRIENDS[i]) : BI, mau: i ? (n > 1 ? p.mau : FRIENDS[i].shirt) : NGUOI[0].mau, may: i < n ? 0 : Math.max(0.6, suc[i - n] - giup) * rand(0.95, 1.05), m: 0, tu: 0, toi: 0, bay: -1, dat: 0, te: 0, lien: 0, voi: 0, cho: 0, ve: 0, xep: 0, nut: 0 }; });
+  const ds: Dua[] = Array.from({ length: n + may }, (_, i) => { const p = NGUOI[i]; return { ten: p.ten, look: i ? (n > 1 ? p.look : FRIENDS[i]) : BI, mau: i ? (n > 1 ? p.mau : FRIENDS[i].shirt) : NGUOI[0].mau, may: i < n ? 0 : Math.max(0.6, suc[i - n] - giup) * rand(0.95, 1.05), m: 0, tu: 0, toi: 0, bay: -1, dat: 0, te: 0, lien: 0, voi: 0, cho: 0, ve: 0, xep: 0, nut: 0 }; });
   let clock = 0, dem = 2.4, over = false, xong = 0, gio = 0, vui = 0, hetCho = 9;
   const lanY = (i: number) => s.h * 0.4 + ((i + 1) * s.h * (n > 1 ? 0.38 : 0.42)) / ds.length, cao = () => Math.min((s.h * 0.42) / ds.length * 1.02, s.w * 0.24, 112);
   const X = (m: number) => s.w * 0.1 + (m > D ? 2 * D - m : m) * ((s.w * 0.8) / D);

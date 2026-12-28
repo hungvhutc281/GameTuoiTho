@@ -3,13 +3,13 @@ import { BI, HOA, kid, type Ctx } from '../art/figures.ts';
 import { gocDa } from '../art/banners.ts';
 import { lantern } from '../art/que.ts';
 import { HET_CHUYEN, SAI } from '../am/loi.ts';
-import { batGiong, sfx, unlockAudio } from '../audio.ts';
+import { batGiong, khiLoi, sfx, unlockAudio } from '../audio.ts';
 import { CHUYEN, KHU, linkOf, monOf } from '../content.ts';
 import { playQuiz, shuffle, type Question } from '../engine/quiz.ts';
 import { clamp } from '../engine/util.ts';
 import { doc, thoiDoc } from '../giong.ts';
 import { giuSang } from '../man-hinh.ts';
-import { docLoi, taiLoi } from '../stories/giong-ke.ts';
+import { docLoi, nghiGiua, taiLoi } from '../stories/giong-ke.ts';
 import { layChuyen, type Chuyen } from '../stories/kich-ban.ts';
 import { RULES, cau, makeStory } from '../stories/quiz.ts';
 import { hungTrang, nhacBia, nhacDo, nhacKet, nhacTrang } from '../stories/nhac.ts';
@@ -41,12 +41,12 @@ export async function story(root: HTMLElement, id: string) {
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
   const tale = $('.tale'), stage = $('[data-stage]'), say = $('[data-say]'), sheet = $('[data-sheet]'), leaf = $('[data-leaf]'), canvas = $<HTMLCanvasElement>('canvas'), speak = $<HTMLButtonElement>('[data-voice]');
   let sk: SanKhau | null = null, sa: Record<string, Parameters<SanKhau['mo']>[2]> = {}, gone = false, telling = false, line = 0, dungDoc = () => {};
-  let mode: 'bia' | 'doc' | 'hoi' | 'xong' = 'bia', page = 0, step = 0, busy = false, who: string | null = null, shown = -1, nghe = -1;
+  let mode: 'bia' | 'doc' | 'hoi' | 'xong' = 'bia', page = 0, step = 0, busy = false, who: string | null = null, loiNay = '', shown = -1, nghe = -1;
 
   /* ---- Cảnh và bong bóng lời thoại ---- */
   const scene = (i: number) => { if (!sk || shown === i) return; shown = i; sk.mo(c, i, c.trang[i].sa >= 0 ? sa[id] : undefined); };
   const bubble = (i: number, k: number) => {
-    const l = c.trang[i].noi[k]; who = l?.id ?? null; sk?.noi(who, l?.net); say.hidden = !l; if (!l) return;
+    const l = c.trang[i].noi[k]; who = l?.id ?? null; sk?.noi(who, l?.net, l?.loi); loiNay = l?.loi ?? ''; say.hidden = !l; if (!l) return;
     say.querySelector('b')!.textContent = c.vai[l.id].ten; const chu = say.querySelector('span')!; chu.textContent = l.loi; say.style.width = '';
     const r = document.createRange(); r.selectNodeContents(chu); say.style.width = `${Math.ceil(Math.max(r.getBoundingClientRect().width, say.querySelector('b')!.offsetWidth * 0.6)) + 34}px`; // ôm sát chữ sau khi ngắt dòng cho đều
     say.classList.remove('pop'); void say.offsetWidth; say.classList.add('pop'); place();
@@ -142,7 +142,7 @@ export async function story(root: HTMLElement, id: string) {
     taiLoi(id, c, page);
     // Vừa sang trang thì để nhạc và tiếng động cất lên trước rồi mới kể; trang hào hùng thì để vang lâu hơn
     cho(!moi ? 60 : hungTrang(id, page) ? (page ? 1700 : 2600) : 750, () => {
-      dungDoc = docLoi(id, c, page, step, () => { if (!con()) return; if (step >= t.noi.length && page >= last) { telling = false; paintVoice(); nhacKet(id); } else cho(step < t.noi.length ? 320 : hungTrang(id, page) ? 1100 : 650, () => go(1)); });
+      dungDoc = docLoi(id, c, page, step, () => { if (!con()) return; if (step >= t.noi.length && page >= last) { telling = false; paintVoice(); nhacKet(id); } else cho(step < t.noi.length ? nghiGiua(t, step) : hungTrang(id, page) ? 1100 : 750, () => go(1)); });
     });
   };
   speak.onclick = () => { telling = !telling; paintVoice(); if (!telling) return hush(); batGiong(); unlockAudio(); if (mode === 'bia') flip(1, () => read(0)); else tell(); };
@@ -156,13 +156,14 @@ export async function story(root: HTMLElement, id: string) {
   paintVoice(); cover();
 
   // Máy dựng xong cảnh thì thay ảnh bìa; máy không có 3D thì giữ ảnh
-  void Promise.all([import('../stories/san-khau.ts'), import('../stories/scenes.ts')]).then(([v, s]) => {
+  const boNghe = khiLoi((song, giay) => { if (who && loiNay && mode === 'doc') sk?.khop(loiNay, giay, song); });
+  void Promise.all([import('../stories/san-khau.ts'), import('../stories/scenes.ts'), Promise.all([import('../stories/nguoi-chuyen.ts'), import('../nguoi/san.ts')]).then(([n, d]) => d.sanNguoi(n.canChuyen(c, c.trang.some((t) => t.sa >= 0)))), Promise.all([import('../stories/thu-chuyen.ts'), import('../thu/kho-thu.ts')]).then(([n, d]) => d.taiThu(n.canThu(c, c.trang.some((t) => t.sa >= 0))))]).then(([v, s]) => {
     if (gone) return; sa = s.SCENES;
     try { sk = v.sanKhau(canvas); sk.onFrame = place; const i = mode === 'bia' ? 0 : page; scene(i); $('img').hidden = true; $('[data-tip]').hidden = mode !== 'bia' && page > 0; if (mode === 'doc') bubble(page, step - 1); }
     catch (err) { sk = null; canvas.hidden = true; console.warn('Máy này không dựng được 3D, dùng ảnh thay.', err); }
   }).catch(() => { /* mất mạng giữa chừng: vẫn còn ảnh và lời kể */ });
 
-  return () => { gone = true; hush(); void giuSang(false); sk?.stop(); removeEventListener('keydown', key); };
+  return () => { gone = true; boNghe(); hush(); void giuSang(false); sk?.stop(); removeEventListener('keydown', key); };
 }
 
 export async function storyQuiz(root: HTMLElement, id: string) {

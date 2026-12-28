@@ -13,6 +13,7 @@
 //   ? Câu hỏi | đúng | sai | sai | sai | vì sao
 import type { Net, Thu, Vai } from './dien-vien.ts';
 import type { Mu, Cam } from './models.ts';
+import { CHUYEN } from '../content.ts';
 
 export interface Dien { id: string; x: number; z: number; y: number; quay: number | null; net?: Net; dang: string[]; cuoi?: Thu; mau?: string; s: number }
 export interface DoVat { ten: string; x: number; z: number; quay: number; s: number; y: number }
@@ -20,10 +21,10 @@ export interface Dam { kieu: string; n: number; x: number; z: number; rong: numb
 export interface Loi { id: string; net?: Net; loi: string }
 export type Hoi = [hoi: string, dung: string, sai: [string, string, string], viSao: string];
 export interface Trang { canh: string; sa: number; the: string[]; ai: Dien[]; do: DoVat[]; dam: Dam[]; ke: string; noi: Loi[]; hoi: Hoi[] }
-export interface Chuyen { loai: string; luu?: string; nhac?: string; tieng?: Record<number, string>; nguon: [string, string][]; vai: Record<string, Vai>; trang: Trang[] }
+export interface Chuyen { /** Năm xảy ra chuyện. */ nam?: number; loai: string; luu?: string; nhac?: string; tieng?: Record<number, string>; nguon: [string, string][]; vai: Record<string, Vai>; trang: Trang[] }
 
 const NET: string[] = ['vui', 'cuoi', 'binh', 'buon', 'lo', 'gian', 'ngac', 'quyet', 'ngu', 'khoc'];
-const CO = new Set(['be', 'tre', 'gia', 'nu', 'dai', 'giap', 'kho', 'yem', 'dat', 'bac']);
+const CO = new Set(['be', 'tre', 'gia', 'nu', 'dai', 'giap', 'kho', 'yem', 'dat', 'bac', 'xua']);
 const chia = (s: string) => s.split(';').map((p) => p.trim().split(/\s+/)).filter((p) => p[0]);
 
 export function docVai(s: string): Vai {
@@ -59,6 +60,6 @@ export function docChuyen(raw: string): Chuyen {
 
 const FILES = import.meta.glob('./truyen/*.txt', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>;
 const kho = new Map<string, Chuyen>();
-export async function layChuyen(id: string): Promise<Chuyen> { let c = kho.get(id); if (!c) { c = docChuyen(await FILES[`./truyen/${id}.txt`]()); kho.set(id, c); } return c; }
+export async function layChuyen(id: string): Promise<Chuyen> { let c = kho.get(id); if (!c) { c = docChuyen(await FILES[`./truyen/${id}.txt`]()); c.nam = CHUYEN.find((x) => x.id === id)?.nam; kho.set(id, c); } return c; }
 /** Chuyện đã tải về máy rồi thì trả ngay, không phải chờ. */
 export const chuyenDaTai = (id: string) => kho.get(id);

@@ -1,6 +1,7 @@
 // Kéo co: nghe trống hô "dô ta", chạm đúng nhịp để kéo; đội bạn giật mạnh thì giữ tay để ghì.
 import { phat, sfx } from '../audio.ts';
 import { BI, FRIENDS, HOA, INK, TEO, kid, type Ctx, type KidLook } from '../art/figures.ts';
+import { deo } from '../art/nguoi-deo.ts';
 import { drum, paintCourt, shade } from '../art/props.ts';
 import { bunting } from '../art/que.ts';
 import { NGUOI } from '../engine/nguoi.ts';
@@ -107,7 +108,8 @@ export function create(s: Stage): Game {
       const x = w / 2 - phe * (w * 0.13 + i * w * 0.112) - hien * w * 0.13, run = Math.abs(pos - hien) > 0.02;
       shade(c, x, y, size * 0.26);
       c.save(); c.translate(x, y); c.rotate(nga);
-      kid(c, 0, 0, size, look, { view: 'front', stride: clock * 9 + i, running: run, arm: 0.3, mood: over || nghi > 0 ? ((phe === 1) === (pos > 0) ? 'cuoi' : 'lo') : ghi > 0 && phe === 1 && !giu ? 'lo' : 'vui' });
+      const b = run ? Math.sin(clock * 9 + i * 1.7) * 5 : 0, ri = 0.26 + mo * 0.12 + (ghi > 0 ? 0.16 : 0);
+      deo(c, 0, 0, size, look, { quay: phe * 1.35, nhun: ri, chan: [[-15 + b, -3 - Math.max(0, b)], [13 + b, -3 - Math.max(0, -b)]], tay: phe === 1 ? [[12, -45], [23, -45]] : [[-23, -45], [-12, -45]], mood: over || nghi > 0 ? ((phe === 1) === (pos > 0) ? 'cuoi' : 'lo') : ghi > 0 && phe === 1 && !giu ? 'lo' : 'vui' });
       c.restore();
     });
   };
@@ -164,7 +166,7 @@ export const info: Info = {
   id: 'keo-co', stats: ['keo thắng', 'nhịp đều'], auto: false, lead: 'Đội tui kéo co thắng', unit: 'keo',
   goals: [2, 2, 2, 2], goalText: (_n, l) => `Thắng ${DOI[l].ten} hai keo${['', '', ', trống dồn nhanh hơn', ', toàn đô vật nhí'][l]}`,
   nguoi: [1, 2, 4], chung: [2, 4], luotGiay: 0, luatMot: 'Đội bạn kéo với đội xóm khác, ai được hai keo trước là thắng.',
-  luatChung: (n) => (n === 4 ? 'Tôm với Tèo giữ nửa trái, Hoa với Na giữ nửa phải. Mỗi nhịp trống phải đủ hai tay cùng chạm. Hai keo là thắng.' : 'Mỗi bạn giữ một nửa màn hình, cùng chạm theo nhịp trống. Ai đúng nhịp hơn thì dây về bên đó. Hai keo là thắng.'),
+  luatChung: (n) => (n === 4 ? `${NGUOI[0].ten} với ${NGUOI[2].ten} giữ nửa trái, ${NGUOI[1].ten} với ${NGUOI[3].ten} giữ nửa phải. Mỗi nhịp trống phải đủ hai tay cùng chạm. Hai keo là thắng.` : 'Mỗi bạn giữ một nửa màn hình, cùng chạm theo nhịp trống. Ai đúng nhịp hơn thì dây về bên đó. Hai keo là thắng.'),
   mucNhom: (l) => ['Trống thong thả', 'Trống vừa', 'Trống nhanh', 'Trống dồn dập'][l],
   titles: ['Buông dây hơi sớm', 'Dô ta đều nhịp', 'Trụ vững như cột đình', 'Khỏe như trâu', 'Đô vật của làng'],
 };

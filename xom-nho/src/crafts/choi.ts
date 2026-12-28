@@ -10,6 +10,10 @@ import { sanKhau, type SanKhau, type Them } from '../stories/san-khau.ts';
 import { BIEN, TAU, an, giay, to, tron, tua, type Bai, type XY } from './do-nghe.ts';
 import { PL, canhCC, cau, loThung, matSao, quayBia, thanhPham, veTranh } from './mon.ts';
 import { CHOI_TET } from './choi-tet.ts';
+import { canChuyen } from '../stories/nguoi-chuyen.ts';
+import { sanNguoi } from '../nguoi/san.ts';
+import { taiThu } from '../thu/kho-thu.ts';
+import type { TenThu } from '../thu/thu.ts';
 
 const { PI, sin, cos, abs, max, min, hypot, sqrt, floor, exp } = Math;
 const VAI = `loai: Chơi
@@ -52,7 +56,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
   'dieu-giay'(n) {
     let u = 9, cao = 0; const loi = lan(['Diều lượn một vòng!', 'Lên cao nữa nào!', 'Gió to rồi, nhả dây ra!', 'Diều của bé bay cao nhất xóm!']);
     return {
-      kich: '== dong sang\n@ be -0.75 0.45 cuoi gio; ban 0.7 0.5 cuoi reo\n',
+      kich: '== dong sang\n@ be -0.75 0.45 cuoi gio; ban 0.7 0.5 cuoi reo\n+ trau 1.75 -3.1 -60 1; dan-chim 0 -5.5 0 0.9\n',
       them(k, ai) {
         const t0 = n.anh((c) => thanhPham(n.id, c, n.b)), g = nhom(k, 0, 1.8, -0.4, 0.68, null, luoi(mat(o(12), phang((x, y) => -abs(x) * 0.22 - max(0, y - 0.6) * 0.2)), n.da(t0))), day = soi(k, '#fffdf6', 0.006), A = new Vector3(), Z = new Vector3();
         nhip(k, g, (t, dt) => { u += dt / 1.3; const v = u < 1 ? u : 0, e = v * TAU; g.position.set(0.25 + sin(t * 0.7) * 0.3 + sin(e) * 0.35, 1.72 + cao + sin(t * 1.1) * 0.08 + (1 - cos(e)) * 0.16, -0.35); g.rotation.set(-0.12, sin(t * 0.9) * 0.24, -cos(t * 0.7) * 0.16 - e); day(tay(ai[0], A), Z.set(0, 0.2, 0.02).applyMatrix4(g.matrixWorld)); });
@@ -95,7 +99,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
   'trong-lon'(n) {
     const go = [9, 9]; let i = 0, dem = 0;
     return {
-      kich: '== dinh sang\n@ be -0.72 0.15 cuoi danh; ban 0.74 0.1 cuoi reo\n',
+      kich: '== dinh sang\n@ be -0.72 0.15 cuoi danh; ban 0.74 0.1 cuoi reo\n+ cho 1.45 -0.55 -40 1\n',
       them(k, ai) {
         const s = 0.46, than = n.anh((c) => { to(c, PL, giay(c, n.b.o.boc)); c.save(); c.clip(PL); an(c, n.b, 'mat'); c.restore(); }), mt = n.anh((c) => { const p = tron(0, 0, 0.92); to(c, p, giay(c, n.b.o.da)); an(c, n.b, 'da'); to(c, p, null, 0.03); });
         const g = nhom(k, 0, 0.42, 0.5, s, (c) => { for (let r = 0; r < 3; r++) c.ring('#c23a24', 0.63, 0.028, 0, 0.56 - r * 0.07, 0); c.ring('#aeb7ba', 0.61, 0.035, 0, -0.62, 0); }, luoi(ong(0.62, -0.62, 0.62), n.da(than)), luoi(dia(0.62, 0.91, 0.91).translate(0, 0.64, 0), n.da(mt))); g.rotation.x = 0.55;
@@ -110,7 +114,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
   'con-quay-bia'(n) {
     let w = 26, tu = 0; const loi = lan(['Nhìn kìa, các màu trộn vào nhau!', 'Quay tít, thành màu khác rồi!', 'Bé đoán xem ra màu gì?']);
     return {
-      kich: '== san sang\n@ be -0.95 -0.15 cuoi dua; ban 0.95 -0.15 ngac chi\n',
+      kich: '== san sang\n@ be -0.95 -0.15 cuoi dua; ban 0.95 -0.15 ngac chi\n+ ga 1.5 -0.85 -40 1; cho -1.5 -0.95 50 1\n',
       them(k) {
         const net = n.anh((c) => quayBia(c, n.b)), mo = n.anh((c) => { for (let i = 0; i < 60; i++) { c.save(); c.globalAlpha = 1 / (i + 1); c.rotate((i / 60) * TAU); c.drawImage(net.image as HTMLCanvasElement, -BIEN, -BIEN, BIEN * 2, BIEN * 2); c.restore(); } });
         const m2 = new MeshBasicMaterial({ map: mo, transparent: true, side: DoubleSide, depthWrite: false }), tren = luoi(dia(0.5, 0.88, 0.88).translate(0, 0.006, 0), m2), g = nhom(k, 0, 0, 0.5, 1, (c) => { c.bar(TRE, [0, -0.34, 0], [0, 0.34, 0], 0.012, 0.03); c.ball(TRE, 0, 0.35, 0, 0.034); }, luoi(dia(0.5, 0.88, 0.88), n.da(net)), tren); tren.renderOrder = 3; let goc = 0;
@@ -123,7 +127,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
   'chong-chong'(n) {
     let w = 3; const loi = lan(['Chạy nhanh, chong chóng quay tít!', 'Gió đồng thổi mát quá!', 'Bạn ơi, đua với tớ nào!']);
     return {
-      kich: '== dong trua\n@ be -0.5 0.45 cuoi gio q:14; ban 0.72 0.3 cuoi chay q:-14\n',
+      kich: '== dong trua\n@ be -0.5 0.45 cuoi gio q:14; ban 0.72 0.3 cuoi chay q:-14\n+ trau -1.55 -2.9 60 1\n',
       them(k, ai) {
         const da = n.da(n.anh((c) => { canhCC(c, n.b, () => 1); to(c, tron(0, 0, 0.09), '#f6c343'); })), g = nhom(k, 0, 1.2, 0.5, 0.4, (c) => c.ball('#f6c343', 0, 0, 0.09, 0.08), luoi(mat(o(10, -0.9, -0.9, 0.9, 0.9), phang((x, y) => 0.1 * sin(abs(x * y) * 4))), da)), can = soi(k, TRE, 0.014), A = new Vector3(), Z = new Vector3(); let goc = 0;
         nhip(k, g, (t, dt) => { w += (3 - w) * (1 - exp(-dt * 0.5)); goc -= w * dt; tay(ai[0], A); g.position.set(A.x + 0.1, A.y + 0.46, A.z + 0.06); g.rotation.set(0, 0.12, goc); can(A, Z.copy(g.position).setZ(g.position.z - 0.03)); const chay = max(0, (w - 4) / 14); ai[0].root.position.x = -0.5 + sin(t * 1.4) * 0.16 * chay; ai[0].root.position.y = abs(sin(t * 9)) * 0.07 * chay; });
@@ -148,7 +152,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
   'thuyen-giay'(n) {
     let dich = -0.35, gio = 0; const loi = lan(['Phù! Thuyền lướt sóng!', 'Bạn ếch hoa tiêu giỏi quá!', 'Thuyền về bến bên này rồi!']);
     return {
-      kich: '== ho sang cao\n@ be -0.88 -0.75 cuoi dua q:24; ban 0.88 -0.75 cuoi chi q:-24\n',
+      kich: '== ho sang cao\n@ be -0.88 -0.75 cuoi dua q:24; ban 0.88 -0.75 cuoi chi q:-24\n+ vit -1.5 -3.1 50 1.1; vit 1.9 -3.6 -70 1\n',
       them(k) {
         const da = n.da(n.anh((c) => thanhPham(n.id, c, n.b))), rong = (x: number, y: number) => 0.34 * max(0, 1 - (x / 0.98) ** 2) * (1 - (0.45 * max(0, y)) / 0.52), P: XY[] = [[-0.98, 0], [-0.66, 0.065], [-0.3, 0.14], [0, 0.14], [0.3, 0.14], [0.66, 0.065], [0.98, 0]], Q: XY[] = [[-0.6, 0.52], [-0.45, 0.52], [-0.22, 0.52], [0, 0.52], [0.22, 0.52], [0.45, 0.52], [0.6, 0.52]], man: Ba[] = P.slice(1).flatMap((p, i) => [[P[i], Q[i], Q[i + 1]], [P[i], Q[i + 1], p]] as Ba[]);
         const g = nhom(k, -0.35, 0, -2.1, 0.7, null, luoi(mat(man, phang(rong)), da), luoi(mat(man, phang((x, y) => -rong(x, y))), da), luoi(mat(o(8, -0.9, -1.1, 0.9, 0.2), phang()), da)); let x = -0.35;
@@ -175,7 +179,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
   'phao-dat'(n) {
     let u = 9, no = 0; const loi = lan(['BÙM! Nổ to nhất sân!', 'ĐÙNG! Gà chạy hết rồi!', 'ĐOÀNG! Vỡ một lỗ to ghê!']);
     return {
-      kich: '== dinh trua\n@ be -0.85 0.15 cuoi dua; ban 0.85 0.1 cuoi che\n+ ga 1.7 -0.5 -30 1.2\n',
+      kich: '== dinh trua\n@ be -0.85 0.15 cuoi dua; ban 0.85 0.1 cuoi che\n+ ga 1.42 -0.35 -30 1.2\n',
       them(k, ai) {
         const da = n.da(n.anh((c) => thanhPham(n.id, c, n.b))), m = n.b.o.dat, g = nhom(k, 0, 0.3, 0.5, 0.42, (c) => { c.sheet(m, 20, 5, (a, q): V3 => { const r = 1 - q * q * 0.45, f = a * TAU; return [cos(f) * r, -q * 0.42, sin(f) * r]; }, true); c.cyl(m, 0.55, 0.55, 0.02, 0, -0.42, 0, 20); c.ring(m, 0.98, 0.07, 0, 0, 0); }, luoi(dia(0.97, 0.76, 0.55, 0.3), da)), N = 46, vt = Array.from({ length: N }, (_, i) => [cos(i * 2.4) * (0.8 + (i % 5) * 0.35), 1.4 + (i % 7) * 0.32, sin(i * 2.4) * (0.6 + (i % 4) * 0.3)]);
         const lo = nhom(k, 0, 0.012, 0.5, 1, (c) => c.soft(() => { for (let i = 0; i < 9; i++) c.ball(i % 2 ? '#d9a877' : '#e8c48a', cos(i * 0.7) * 0.5, 0, sin(i * 0.7) * 0.4, 0.13, 0.01, 0.1); })); lo.visible = false;
@@ -189,7 +193,7 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
   'trau-la'(n) {
     let dich = 0.3; const loi = lan(['Họ họ, trâu đi cày!', 'Trâu của bé ăn cỏ no rồi!', 'Hai con đua nhau về chuồng!']);
     return {
-      kich: '== dong chieu\n@ be -1.0 0.05 cuoi chi q:20; ban 1.05 0.05 cuoi reo\n',
+      kich: '== dong chieu\n@ be -1.0 0.05 cuoi chi q:20; ban 1.05 0.05 cuoi reo\n+ trau -1.5 -3 60 1\n',
       them(k) {
         const da = n.da(n.anh((c) => thanhPham(n.id, c, n.b))), hinh = mat(o(8), phang());
         [0, 1].forEach((i) => { const s = i ? 0.3 : 0.46, g = nhom(k, 0, 0, i ? 0.95 : 0.4, s, null, ...[-2, -1, 0, 1, 2].map((z) => { const m = luoi(hinh, da); m.position.z = z * 0.035; return m; })); let x = 0; nhip(k, g, (t, dt) => { const d = i ? -dich * 0.9 + 0.1 : dich, q = (d - x) * (1 - exp(-dt * 1.5)); x += q; const di = min(1, abs(q) * 90); g.position.set(x, 0.7 * s + abs(sin(t * 10)) * 0.04 * di, i ? 0.95 : 0.4); g.rotation.set(0, d > x + 0.02 ? PI - 0.3 : 0.3, sin(t * 10) * 0.06 * di); }); });
@@ -236,6 +240,10 @@ const CHOI: Record<string, (n: Nghe) => Canh> = {
   },
 };
 
+const CO_THU: Record<string, TenThu[]> = { 'dieu-giay': ['trau', 'chim'], 'chong-chong': ['trau'], 'trau-la': ['trau'], 'thuyen-giay': ['vit'], 'con-quay-bia': ['gamai', 'cho'], 'trong-lon': ['cho'], 'phao-dat': ['gamai'] };
+/** Tải sẵn bé, bạn và ông trước khi mở màn; ba cảnh có người đi hội, đi chợ thì tải thêm dân làng. */
+export const sanChoi = (id: string) => Promise.all([taiThu(CO_THU[id] ?? []), sanNguoi(canChuyen(docChuyen(VAI), ['den-ong-sao', 'dau-lan', 'to-he'].includes(id)))]).then(() => {});
+
 /** Dựng cảnh chơi cho món đồ. `bao` đổi dòng chữ phía trên khi có chuyện vui xảy ra. */
 export function choi3d(canvas: HTMLCanvasElement, id: string, b: Bai, bao: (s: string) => void) {
   const anh: CanvasTexture[] = [], sk = sanKhau(canvas);
@@ -244,6 +252,6 @@ export function choi3d(canvas: HTMLCanvasElement, id: string, b: Bai, bao: (s: s
     anh(ve) { const S = 640, el = document.createElement('canvas'); el.width = el.height = S; const c = el.getContext('2d')!; c.setTransform(S / 2 / BIEN, 0, 0, S / 2 / BIEN, S / 2, S / 2); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = INK; ve(c); const t = new CanvasTexture(el); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; anh.push(t); return t; },
     da: (map, sang = false) => (sang ? new MeshBasicMaterial({ map, transparent: true, alphaTest: 0.35, side: DoubleSide }) : (toon({ map, transparent: true, alphaTest: 0.35, side: DoubleSide }) as unknown as MeshBasicMaterial)),
   });
-  sk.mo(docChuyen(VAI + canh.kich), 0, undefined, canh.them);
+  sk.mo(Object.assign(docChuyen(VAI + canh.kich), { nam: 1990 }), 0, undefined, canh.them);
   return { nhan: () => canh.nhan(), chup: (w: number, h: number, kieu?: string) => sk.chup(w, h, kieu), stop() { sk.stop(); anh.forEach((t) => t.dispose()); } };
 }

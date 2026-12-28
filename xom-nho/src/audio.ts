@@ -238,14 +238,29 @@ function layLoi(url: string) {
 /** Tải sẵn một câu sắp đọc, chưa giải mã. */
 export function taiTruoc(url: string) { void layLoi(url).catch(() => { /* tới lúc đọc sẽ thử lại */ }); }
 /** Phát một câu đã thu, nhạc tự nhỏ xuống. Mỗi lúc chỉ một giọng: câu mới thì câu cũ dừng. Đọc hết hay không có tệp thì gọi `xong`; bị dừng giữa chừng thì không gọi. */
+const ngheLoi = new Set<(song: Float32Array, giay: number) => void>();
+/** Báo mỗi khi một câu thu sẵn bắt đầu vang lên, kèm độ to nhỏ từng phần bốn mươi giây để miệng nhân vật khớp với tiếng. */
+export const khiLoi = (f: (song: Float32Array, giay: number) => void) => { ngheLoi.add(f); return () => { ngheLoi.delete(f); }; };
+function song(b: AudioBuffer) { const d = b.getChannelData(0), k = Math.max(1, Math.floor(b.sampleRate / 40)), o = new Float32Array(Math.ceil(d.length / k)); let to = 0.001; for (let i = 0; i < o.length; i++) { let s = 0; const a = i * k, z = Math.min(d.length, a + k); for (let j = a; j < z; j += 4) s += d[j] * d[j]; o[i] = Math.sqrt((s * 4) / k); to = Math.max(to, o[i]); } for (let i = 0; i < o.length; i++) o[i] = Math.min(1, (o[i] / to) * 1.6); return o; }
 export function phatLoi(url: string, xong?: (ok: boolean) => void): () => void {
   loiDang?.(); clearTimeout(loiHen); let s: AudioBufferSourceNode | null = null, g: GainNode | null = null, het_ = false;
   const nghi = () => { if (loiDang !== dung) return; loiDang = null; loiHen = window.setTimeout(() => { if (!loiDang && !doc) nhun(1, 1); }, 420); };
   const dung = () => { if (het_) return; het_ = true; if (ctx && s && g) { g.gain.setTargetAtTime(0, ctx.currentTime, 0.02); s.stop(ctx.currentTime + 0.12); } nghi(); };
   const ket = (ok: boolean) => { if (het_) return; het_ = true; nghi(); xong?.(ok); };
   loiDang = dung; if (!ctx) { setTimeout(() => ket(false)); return dung; }
-  const c = ctx; layLoi(url).then((a) => c.decodeAudioData(a.slice(0))).then((dem) => { if (het_) return; s = c.createBufferSource(); g = c.createGain(); s.buffer = dem; s.connect(g).connect(loi); s.onended = () => { g?.disconnect(); ket(true); }; s.start(); nhun(0.32, 0.45); }).catch(() => ket(false));
+  const c = ctx; layLoi(url).then((a) => c.decodeAudioData(a.slice(0))).then((dem) => { if (het_) return; s = c.createBufferSource(); g = c.createGain(); s.buffer = dem; s.connect(g).connect(loi); s.onended = () => { g?.disconnect(); ket(true); }; s.start(); nhun(0.32, 0.45); if (ngheLoi.size) { const q = song(dem); for (const f of ngheLoi) f(q, dem.duration); } }).catch(() => ket(false));
   return dung;
+}
+/** Giải mã một mẩu tiếng đã nằm sẵn trong máy. */
+export const giaiMa = (a: ArrayBuffer) => (ctx ?? cho)?.decodeAudioData(a) ?? null;
+/** Nhân vật trong trò nói: đi chung đường với giọng đọc nên kéo thanh Giọng đọc là to nhỏ theo; nhạc chỉ nhún nhẹ, trò vẫn chạy. Trả về hàm dừng. */
+export function phatNoi(dem: AudioBuffer, k: Kieu = {}): () => void {
+  if (!ctx || !toGiong()) return () => {};
+  const c = ctx, s = c.createBufferSource(), g = c.createGain(); s.buffer = dem; s.playbackRate.value = 2 ** ((k.cao ?? 0) / 12); g.gain.value = k.to ?? 1;
+  let cuoi: AudioNode = g; if (k.ben && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = Math.max(-0.8, Math.min(0.8, k.ben)); g.connect(p); cuoi = p; }
+  s.connect(g); cuoi.connect(loi); s.onended = () => cuoi.disconnect(); s.start();
+  if (!doc && !loiDang) { nhun(0.55, 0.7); clearTimeout(het); het = window.setTimeout(() => { if (!doc && !loiDang) nhun(1, 1); }, dem.duration * 1000 + 250); }
+  return () => { g.gain.setTargetAtTime(0, c.currentTime, 0.02); s.stop(c.currentTime + 0.1); };
 }
 /** Có giọng nào đang đọc không. */
 export const dangDoc = () => !!loiDang;

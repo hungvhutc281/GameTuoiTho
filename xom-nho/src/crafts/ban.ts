@@ -227,7 +227,7 @@ export async function banThuCong(root: HTMLElement, id: string) {
     bar.innerHTML = mon.buoc.map(() => '<i class="done"></i>').join(''); loi.textContent = 'Đang mang ra sân…'; khay.innerHTML = ''; thoiDoc();
     const ba = $<HTMLCanvasElement>('.ba'); ba.hidden = false; viec.hidden = true; loop.stop(); hieuThang('lam', 1); record('lam', id, 0, true);
     let anh = '';
-    try { const { choi3d } = await import('./choi.ts'); if (gone) return; const v = choi3d(ba, id, b, (s) => { loi.textContent = s; if (coGiong(s)) doc(s); }); choi = v; loi.textContent = mon.xong; doc(mon.xong, { tre: 1.3 }); setTimeout(() => { if (gone) return; anh = v.chup(480, 480); catTu(id, anh); }, 700);
+    try { const { choi3d, sanChoi } = await import('./choi.ts'); await sanChoi(id); if (gone) return; const v = choi3d(ba, id, b, (s) => { loi.textContent = s; if (coGiong(s)) doc(s); }); choi = v; loi.textContent = mon.xong; doc(mon.xong, { tre: 1.3 }); setTimeout(() => { if (gone) return; anh = v.chup(480, 480); catTu(id, anh); }, 700);
       const nhan = () => { unlockAudio(); const s = v.nhan(); if (s) { loi.textContent = s; if (coGiong(s)) doc(s); } }; let d: XY | null = null; ba.onpointerdown = (e) => { d = [e.clientX, e.clientY]; }; ba.onpointerup = (e) => { if (d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) < 10) nhan(); d = null; };
       khay.innerHTML = `<div class="ban-nut"><button class="btn main big" data-dong>${mon.dong}</button></div><div class="ban-nut"><button class="btn" data-anh>Lưu ảnh</button><button class="btn" data-lai>Làm lại</button><a class="btn" href="#/hien-nha">Món khác</a></div>`;
       khay.querySelector<HTMLButtonElement>('[data-dong]')!.onclick = nhan;

@@ -1,6 +1,7 @@
 // Nhảy lò cò: thả miếng ngói vào ô, rồi nhảy từng ô, chừa ô có ngói, quay về nhặt ngói.
 import { phat, sfx } from '../audio.ts';
 import { FRIENDS, HOA, INK, TEO, kid, type Ctx } from '../art/figures.ts';
+import { deo } from '../art/nguoi-deo.ts';
 import { paintCourt, shade } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
 import { TAU, clamp, lerp, rand } from '../engine/util.ts';
@@ -142,7 +143,8 @@ export function create(s: Stage): Game {
       const cao = Math.sin(clamp(bay, 0, 1) * Math.PI) * 34 * u, mot = pha === 'di' && !hai, size = 104 * u, lac = Math.sin(clock * (8 + nghieng * 9)) * (0.03 + nghieng * 0.3);
       shade(c, x, y, 22 * u * (1 - cao / 90));
       c.save(); c.translate(x, y - cao - (pha === 'mung' ? Math.abs(Math.sin(t * 9)) * 16 * u : 0)); c.rotate(pha === 'nga' ? Math.min(1.35, t * 6) : mot ? lac : 0);
-      kid(c, 0, 0, size, HOA, { view: ve || hang < 0 && pha !== 'di' ? 'front' : 'back', stride: Math.PI / 2, running: mot || bay < 1, arm: pha === 'mung' ? 1 : 0.6, mood: pha === 'nga' ? 'lo' : pha === 'mung' ? 'cuoi' : can < 0.4 ? 'lo' : 'vui' });
+      if (mot || bay < 1) deo(c, 0, 0, size, HOA, { view: ve || hang < 0 && pha !== 'di' ? 'front' : 'back', nhun: bay < 1 ? 0.05 : 0.16, chan: [[-3, -3], [6, bay < 1 && hai ? -9 : -25]], tay: [[-27, -56 - 6 * Math.sin(clock * 6)], [27, -56 + 6 * Math.sin(clock * 6)]], mood: can < 0.4 ? 'lo' : 'vui' });
+      else kid(c, 0, 0, size, HOA, { view: ve || hang < 0 && pha !== 'di' ? 'front' : 'back', stride: 0, running: false, arm: pha === 'mung' ? 1 : 0.6, mood: pha === 'nga' ? 'lo' : pha === 'mung' ? 'cuoi' : can < 0.4 ? 'lo' : 'vui' });
       c.restore();
       if (pha === 'di' && hang >= 0 && bay >= 1) { // thanh thăng bằng
         const bw = 58 * u, by = y - size - 16 * u; c.fillStyle = 'rgba(43,29,21,.6)'; c.beginPath(); c.roundRect(x - bw / 2 - 2, by - 2, bw + 4, 12 * u + 4, 7); c.fill();

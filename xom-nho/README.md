@@ -37,18 +37,25 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | `src/man-hinh.ts` | Tự mở toàn màn hình trên điện thoại, chặn phóng to thu nhỏ, giữ màn hình sáng lúc kể chuyện |
 | `src/math/` | Sáu bài đầu: `topics.ts` sinh đề, `scenes.ts` vẽ cảnh. Hai mươi bài sau: `de-moi.ts`, `de-moi-2.ts` sinh đề, `canh-1.ts`, `canh-2.ts` vẽ cảnh, `ve-vat.ts` con vật và đồ vật, `khung.ts` khung vẽ chung. `tieng.ts`: bài nào kêu tiếng gì, lúc nào. `cham.ts`: chạm vào hình để nghe và đếm |
 | `src/art/` | Nhân vật, phong cảnh, bốn cảnh tuổi thơ (`banners.ts`), hình nhỏ (`icons.ts`) |
+| `src/nguoi/` | Người như thật dùng chung cho cả app. `kho.ts`: tải và mở dữ liệu. `than.ts`, `that.ts`: khung xương, nét mặt, tay chân, miệng nói. `ao.ts`: quần áo. `tu-the.ts`: các dáng. `mu.ts`: mũ nón. `anh2d.ts`: vẽ người và con vật vào các trò hình phẳng. `nung.ts`: đám đông |
+| `src/thu/` | Hai mươi bốn con vật biết thở, đi, ăn, kêu, quay đầu nhìn. `thu.ts`: danh sách và dáng. `song.ts`: cách cử động. `bon-chan.ts`, `chim-thu.ts`, `muong-thu.ts`, `cho.ts`: hình nặn |
+| `src/stories/nguoi-chuyen.ts`, `thu-chuyen.ts` | Mặc quần áo đúng thời cho người trong chuyện (theo năm của chuyện), cho đám đông và con vật diễn trên sân khấu |
 | `src/pages/` | Trang đầu, danh sách, làm đồ chơi, kể chuyện, hộp thiếc |
 | `src/audio.ts` | Phát nhạc, tiếng nền, tiếng động. `src/am/phoi.ts`: trang nào, trò nào dùng nhạc gì. `src/stories/nhac.ts`: nhạc và tiếng động của từng chuyện. `src/am/bang.ts` là tệp tự sinh, đừng sửa tay |
 | `src/am-luong.ts` | Bảng Âm lượng: bốn thanh kéo Cả app, Trò chơi, Nhạc nền, Giọng đọc |
 | `src/ung-ho.ts` | Thẻ "Ủng hộ tác giả" ở trang đầu, mở mã QR, tên chủ tài khoản và số tài khoản. Đổi tài khoản thì thay `public/img/ung-ho.png` và sửa `TAI_KHOAN` cho khớp |
 | `src/luu-anh.ts` | Bảng lưu ảnh, dùng cho nút Lưu ảnh ở bàn thủ công, Tải mẫu về in, và nút Khoe ở máy không gửi thẳng được. iPhone thì mở bảng Chia sẻ, trình duyệt thường thì tải tệp, trong Zalo và Facebook thì nhấn giữ vào ảnh |
 | `src/giong.ts`, `src/am/loi.ts` | Đọc chữ bằng giọng nữ thu sẵn; lời chào, lời khen, lời động viên |
+| `src/am/thoai.ts` | Tiếng nói của nhân vật trong trò, theo bóng nói và chữ nổi trên sân |
 | `src/am/hieu.ts` | Tiếng hiệu riêng của từng khu: lúc bước vào, lúc thắng, lúc chưa qua |
 | `public/am/` | `nhac/`: 70 bản nhạc nền, mỗi trò, mỗi món đồ chơi, mỗi bài toán một bản trùng tên. `giong/`: giọng đọc. `nen/`: gió, mưa, chim, dế, chợ. `tieng/`: tiếng động. `vat/`: 60 tiếng thật của con vật, tàu xe, con người trong phần toán, có `NGUON.txt` riêng. `NGUON.txt`: nguồn và giấy phép từng tiếng |
 | `cong-cu/am-thanh/` | Mã soạn nhạc và cắt ghép tiếng động |
 | `cong-cu/giong/` | Gom chữ trong app, đọc thành tiếng, tự nghe lại để chấm |
+| `cong-cu/nguoi/` | Dựng người, tóc, da, con vật, chụp ảnh bìa chuyện. Xem mục Nhân vật |
+| `public/nguoi/` | Dữ liệu người, tóc, da, con vật và hai tờ hình chụp sẵn. Tệp tự sinh, đừng sửa tay. `NGUON.txt`: nguồn và giấy phép |
 | `src/games/duong-lang/nut-bam.ts` | Vị trí và hình các nút trên màn hình của game 9x |
-| `src/store.ts` | Tiến trình, lưu trên máy người chơi |
+| `src/ho-ten.ts` | Bảng nhập tên, tuổi: hỏi nhân vật chính khi vào app lần đầu, hỏi các bạn cùng chơi khi chọn từ hai người |
+| `src/store.ts` | Tiến trình, tên và tuổi người chơi, lưu trên máy người chơi |
 | `public/img/chuyen/` | Ảnh chụp sẵn từng chuyện, dùng cho danh sách và máy không có 3D |
 
 ## Độ khó
@@ -78,14 +85,20 @@ Mục tiêu tỷ lệ thắng của trò dân gian: Dễ trên 85%, Trung bình 
 
 Khai báo trong `info` của từng trò: `nguoi` là các số người cho chọn, `chung` là những số người chơi chung một ván, `luatMot` và `luatChung` là câu luật hiện ở bảng chọn, `soBan` là số bạn từ mấy đến mấy, `canh` là các sân chơi cho chọn, `luotGiay` là thời gian mỗi lượt khi thi lần lượt (0 là không giới hạn). Ván nhiều người không ghi vào hộp thiếc.
 
+**Tên người chơi:** trong mã trò chơi, `s.ten` là tên người đang cầm máy, `NGUOI[i].ten` là tên người thật thứ i, `NGUOI[i].may` là tên trong xóm cho bạn do máy đóng. Mỗi lần mở app, lần đầu chọn nhiều người thì bảng hỏi hiện ra với tên lần trước điền sẵn. Trên bốn người thì được để trống. Tên tự nhập không có giọng thu sẵn nên cô đọc câu chung `LUOT_CHUNG` trong `src/am/loi.ts`.
+
 ## Âm thanh
 
 - **Nhạc chuyện sử:** mười bản hào hùng, mỗi thời một bản, để ở `public/am/su/`: `su-lac-hong` (Hùng Vương, Thánh Gióng, An Dương Vương), `su-me-linh` (Hai Bà Trưng, Bà Triệu), `su-bach-dang` (Ngô Quyền, Lê Hoàn, Trần Hưng Đạo), `su-nam-quoc` (dời đô, sông Như Nguyệt, kinh thành Huế), `su-dong-a` (Trần Quốc Toản, Diên Hồng), `su-lam-son` (Vạn Xuân, Phùng Hưng, Đinh Bộ Lĩnh, Lê Lợi), `su-tay-son` (Quang Trung), `su-can-vuong` (Hàm Nghi, Kim Đồng), `su-viet-nam` (từ 1945 tới nay), `su-bien-dao` (Hoàng Sa). Trang nào dùng bản nào ghi ở `src/stories/nhac.ts`, chữ hoa là nhạc riêng. Soạn ở `cong-cu/am-thanh/su.py`, độ dài một vòng ghi ở `src/am/nhac-su.ts`.
 - **Nhạc nền khác:** chuyện tuổi thơ dùng các bản nhẹ (`ru-em`, `dong-que`, `hien-nha`, `dem-trang`...). Nhạc tự soạn, dựng từ mẫu thu đàn tranh, đàn nhị, sáo, trống thật.
-- **Lời kể chuyện:** thu bằng `cong-cu/giong-doc/doc.py`, để ở `public/am/chuyen/<id chuyện>/<trang>-<câu>.mp3` (câu 0 là lời kể, từ câu 1 là lời thoại). Sáu giọng nữ Bắc trầm ấm thay nhau kể, mỗi chuyện một người, không trùng giọng với nhân vật nào trong chuyện; nhân vật nam có sáu giọng nam trầm hùng, trẻ con, phụ nữ, người già có giọng riêng. Người kể ở `NU6` và `KHO`, giọng nam ở `HUNG` trong tệp đó. **Sửa chữ trong `truyen/*.txt` thì phải thu lại:** chạy lại lệnh ở đầu `doc.py` (chỉ câu nào đổi mới thu), chép tệp mới vào `public/am/chuyen/`, rồi tăng `BAN_THU` trong `src/stories/giong-ke.ts`. Nghe thấy câu nào đọc sai thì thu lại riêng câu đó bằng `CHI`, xem đầu tệp `doc.py`.
+- **Giọng có diễn cảm:** mọi giọng thu bằng `cong-cu/giong/thu.py`. Mỗi câu có một cảm xúc (vui, cười, buồn, khóc, lo, giận, ngạc nhiên, hào hùng, dỗ dành, đố, gọi to, thì thầm; người kể thì có kể vui, kể buồn, kể hào hùng, kể hồi hộp) trong bảng `CAM` của `dien.py`. Bộ đọc VieNeu-TTS bắt chước đoạn giọng mẫu, nên mỗi người có một bộ mẫu theo cảm xúc, làm từ chính giọng của bộ đọc và cất ở `ra/mau/`. Đọc xong thì nghỉ đúng dấu câu, nhấn chữ, lên giọng cuối câu hỏi, run giọng khi khóc, rồi máy nghe lại, câu nào nghe không rõ chữ thì đọc lại.
+- **Câu nào diễn thế nào** ở `viec.py`: `CO` là lời cô chủ nhà, `cam_app` cho lời đọc trong app, `cam_ke` cho người kể (đếm chữ gợi buồn, vui, hào hùng và nét mặt nhân vật ở trang đó), `cam_thoai` cho nhân vật (theo nét mặt). Câu thoại cần ngập ngừng hay nghẹn thì viết riêng ở `cong-cu/giong-doc/dien.txt`, ví dụ "Mẹ ơi... con... con xin lỗi mẹ"; chữ trên màn hình vẫn giữ nguyên.
+- **Thu lại:** `node cong-cu/giong/gom-chu.mjs` (gom chữ), `python cong-cu/giong/thu.py <thư mục máy nghe> 0 1` (chỉ thu câu mới hay câu đã đổi, dừng lúc nào cũng được), `python cong-cu/giong/dua-vao.py` (chép vào app và đổi số bản). **Sửa chữ được đọc lên, trong app hay trong `truyen/*.txt`, thì phải thu lại câu đó.**
+- **Lời kể chuyện:** ở `public/am/chuyen/<id chuyện>/<trang>-<câu>.mp3` (câu 0 là lời kể, từ câu 1 là lời thoại). Sáu giọng nữ Bắc trầm ấm thay nhau kể, mỗi chuyện một người, không trùng giọng với nhân vật nào trong chuyện; nhân vật nam có sáu giọng nam trầm hùng, trẻ con, phụ nữ, người già có giọng riêng. Chia vai ở `cong-cu/giong-doc/vai.py`: người kể ở `NU6` và `KHO`, giọng nam ở `HUNG`. Quãng nghỉ giữa hai câu ở `nghiGiua` trong `src/stories/giong-ke.ts`.
+- **Lời nhân vật trong trò:** bóng nói hiện chữ nào thì có tiếng đúng câu ấy. Bảng lời ở `cong-cu/giong/thoai.txt` (trò, ai nói, đang thế nào, chữ, cách đọc), mỗi trò một gói `public/am/thoai/<trò>.bin`, phát ở `src/am/thoai.ts`. Sáu trò 9x, 2k viết theo lời miền Nam nên người nói giọng Nam; trẻ con ở sân đình giọng Bắc, reo theo chữ nổi trên sân. Thêm câu mới vào trò mà chưa có trong bảng thì chỉ hiện chữ.
 - **Không nhúng YouTube:** màn hình không hiện trình phát, tên kênh hay nguồn nhạc. Nhạc nền là của app, tự chạy theo từng trò, từng món, từng chuyện. Muốn dùng đúng bản thu của ca sĩ thì phải xin phép tác giả rồi đặt tệp vào `public/am/nhac/`; không phát ngầm video YouTube, vì YouTube cấm giấu hình để lấy tiếng.
 - **Nhạc từng món:** soạn ở `cong-cu/am-thanh/dongdao.py`. Bài dựa trên dân ca: Trống cơm (đập niêu, trống lon), Lý ngựa ô (cờ lau), Lý kéo chài (kéo co, thuyền giấy), Inh lả ơi (nhảy sạp), Cò lả (thả diều, diều giấy), Đi cấy (đánh khăng), Qua cầu gió bay (đánh đu), Xòe hoa (đẩy gậy), Lý cây bông (đá cầu), Lý lu là (trộm ổi), Bắc kim thang. Các bài còn lại phổ từ lời đồng dao theo dấu giọng từng chữ. Tám món ngày Tết mỗi món một bài: quả còn dùng điệu Xòe hoa, đầu lân có trống múa lân, các món khác phổ từ ca dao, vè trái cây, thơ Tú Xương và Truyện Kiều. Đèn ông sao dùng điệu rước đèn tự soạn: bài "Chiếc đèn ông sao" của nhạc sĩ Phạm Tuyên còn bản quyền, muốn dùng thì phải xin phép trước, có tệp hợp lệ rồi thì đặt tên `den-ong-sao.mp3`.
-- **Giọng đọc ngoài phần chuyện:** bộ đọc VieNeu-TTS v3 Turbo, đọc chậm và làm ấm, mỗi khu một giọng nữ Bắc: chào, khen, tên món Ngọc Linh; Sân đình Ngọc Huyền; Đường làng Trúc Ly; Đồ chơi Quỳnh Anh; Toán Đoan Trang; Đố vui Mai Anh. Đổi giọng một khu ở `GIONG` trong `gom-chu.mjs`; câu nào chưa thu kịp giọng mới thì `dua-vao.py` dùng tạm bản Ngọc Linh. Tên tệp tính từ chính câu chữ, nên **sửa chữ thì phải thu lại câu đó**, chưa thu thì app im chứ không đọc sai. Cách thu: `node cong-cu/giong/gom-chu.mjs` (gom chữ), `python cong-cu/giong/doc-may.py <thư mục máy nghe> 0 1` (chỉ thu câu chưa có), rồi `python cong-cu/giong/dua-vao.py` (chép vào app).
+- **Lời đọc ngoài phần chuyện:** ở `public/am/giong/`, mỗi khu một giọng nữ Bắc: chào, khen, tên món Ngọc Linh; Sân đình Ngọc Huyền; Đường làng Trúc Ly; Đồ chơi Quỳnh Anh; Toán Đoan Trang; Đố vui Mai Anh. Đổi giọng một khu ở `GIONG` trong `gom-chu.mjs`. Tên tệp tính từ chính câu chữ, câu chưa thu thì app im chứ không đọc sai.
 - **Tiếng động:** cắt từ bản thu thật, phạm vi công cộng (CC0). Mạng yếu chưa tải kịp thì máy tự tạo tiếng thay thế.
 - **Tiếng thật trong phần toán:** cắt bằng `cong-cu/am-thanh/vat.py` từ các bản thu CC0 ghi trong `vat_nguon.json`, ra `public/am/vat/` và bảng tự sinh `src/am/bang-vat.ts`; phát bằng `keu()` trong `src/am/vat.ts`. Bài "Nghe tiếng đoán số" chỉ dùng những tệp có đúng một tiếng kêu, liệt kê ở `MOT` trong `src/math/tieng.ts`; thêm tệp vào đó thì phải nghe kỹ xem có đúng một tiếng không, kẻo bé đếm đúng mà app chấm sai.
 - **Vào là có tiếng:** vừa mở link là app thử phát ngay. Trình duyệt nào bắt phải chạm trước thì hiện màn mở cổng "Chạm để vào chơi" (`src/mo-cong.ts`), chạm chỗ nào cũng vào và có nhạc luôn. Không có cách nào vượt lệnh chặn này của trình duyệt. Người chơi đã tự tắt tiếng thì lần sau vẫn tắt.
@@ -93,6 +106,14 @@ Khai báo trong `info` của từng trò: `nguoi` là các số người cho ch�
 - **Đổi nhạc của một trò:** sửa `src/am/phoi.ts`. Của một chuyện: sửa `src/stories/nhac.ts`.
 - **Sửa hay soạn thêm nhạc:** sửa `cong-cu/am-thanh/bai.py`. Cần Python có numpy và ffmpeg. Trong thư mục đó, chạy lần lượt `bash tai.sh` (tải 1,2 GB mẫu thu), `python bai.py`, `python dongdao.py`, `python hieu.py`, `python vong.py`, `python duavao.py ../ra ../..`. Phải dựng đủ cả bộ rồi mới chạy lệnh cuối, vì lệnh đó gỡ khỏi app những tệp không có trong `cong-cu/ra`.
 - iPhone đang gạt nút im lặng thì trình duyệt không phát tiếng.
+
+## Nhân vật
+
+- **Người:** sáu dáng (bé trai, bé gái, nam, nữ, ông, bà), sáu kiểu tóc, dựng từ bộ mẫu MakeHuman, giấy phép CC0, dùng tự do kể cả để bán. Áo quần vẽ bằng mã ở `src/nguoi/ao.ts`.
+- **Máy yếu:** máy không có card hình tự dùng người nhẹ hơn. Chưa tải kịp hay máy không vẽ được 3D thì hiện hình vẽ cũ, trò vẫn chơi được.
+- **Quần áo trong chuyện:** theo năm ghi ở `src/content.ts`. Từ 1800 là áo dài, áo the, áo bà ba, quân phục; từ 1955 thêm sơ mi, áo thun. Vai nào phải mặc kiểu xưa thì thêm chữ `xua` vào dòng `vai` trong tệp chuyện.
+- **Đổi bìa chuyện hay hình nhân vật:** mở `npm run dev` ở một cửa sổ. Ở cửa sổ khác, vào `cong-cu/nguoi` rồi chạy: `node bia-chuyen.mjs <id chuyện>` (ảnh bìa, chọn trang ở `trang/bia.json`), `node tinh.mjs` (người và con vật trong hình nhỏ, ảnh bìa danh mục; sửa hình vẽ ở `src/art/icons.ts` hay `banners.ts` thì phải chạy lại), `node thu.mjs <tên con vật>`, `node chia-se.mjs` (ảnh khi gửi đường dẫn). Máy chủ chạy cổng khác 5173 thì đặt `CONG`.
+- **Dựng lại người từ đầu:** cần Python có numpy và Pillow. Trong `cong-cu/nguoi`, chạy lần lượt `node tai.mjs` (tải khoảng 500 MB), `python dung.py`, `python vai.py`, `python toc.py`, `python tex.py`, `node goi.mjs`, `node goi-toc.mjs`.
 
 ## Màn hình
 

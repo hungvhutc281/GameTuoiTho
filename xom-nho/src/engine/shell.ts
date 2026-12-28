@@ -2,15 +2,17 @@
 import { INK, type Ctx } from '../art/figures.ts';
 import { loiMoi } from '../am/loi.ts';
 import { khiMon } from '../am/phoi.ts';
+import { reoTheo, roiTro, vaoTro } from '../am/thoai.ts';
 import { moAmLuong } from '../am-luong.ts';
 import { dangDoc, sfx, unlockAudio, type TenNen } from '../audio.ts';
 import { KHU, MUC, monOf, type Part } from '../content.ts';
 import { coGiong, doc, thoiDoc } from '../giong.ts';
+import { chuaDuTen, hoiNhom, hoiTen, tenNhom } from '../ho-ten.ts';
 import { persist, save } from '../store.ts';
 import { backIcon, pauseIcon, soundIcon } from '../ui.ts';
 import { levelMenu, showEnding, showPractice } from './ending.ts';
 import { createLoop, netVe } from './loop.ts';
-import { NGUOI, bangXep, moiLuot, type ThemXep } from './nguoi.ts';
+import { NGUOI, bangXep, coMat, moiLuot, type ThemXep } from './nguoi.ts';
 import { TAU } from './util.ts';
 
 export interface Stage {
@@ -27,6 +29,8 @@ export interface Stage {
   readonly kieu: number;
   /** Mấy người cùng chơi trên một sân. Thi lần lượt thì mỗi lượt vẫn là 1. */
   readonly nguoi: number;
+  /** Tên người đang cầm máy: nhân vật chính, hoặc bạn tới lượt khi thi lần lượt. */
+  readonly ten: string;
   /** Bản đồ đang chọn, và cả xóm đang chơi mấy bạn (tính cả bạn do máy đóng). */
   readonly canh: number;
   readonly soBan: number;
@@ -198,6 +202,8 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const goalOf = (l: number) => Math.max(1, Math.ceil(info.goals[l] * (1 - 0.2 * nhuong(l))));
   const goal = () => (n > 1 && !practice ? Infinity : practice ? info.thu ?? Math.max(1, Math.ceil(info.goals[0] / 3)) : goalOf(level));
   const dich = (l: number, g = goalOf(l)) => K()?.dich?.(l, soBan) ?? info.goalText(g, l);
+  /** Mấy người thật ngồi trước máy. */
+  const soThat = () => (practice ? 1 : K()?.chuyen ? soBan : n);
   let promptText = '';
   // Mảng cấp sẵn, dùng lại liên tục để trình duyệt không phải dọn bộ nhớ giữa ván.
   const floats: Float[] = Array.from({ length: 10 }, () => ({ text: '', x: 0, y: 0, t: 9, life: 1, size: 20, color: '#fff' }));
@@ -213,6 +219,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     get goal() { return goal(); },
     get kieu() { return kieu; },
     get nguoi() { return practice || !chung() ? 1 : n; },
+    get ten() { return NGUOI[thi?.luot ?? 0].ten; },
     get canh() { return canh; },
     get soBan() { return practice ? Math.min(4, soBan) : soBan; },
     get khung() { return scene; },
@@ -236,7 +243,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
       if (lives) livesEl.setAttribute('aria-label', `Còn ${n} mạng`);
     },
     float(text, x, y, color = '#fff', size = 24, life = 1.1) {
-      Object.assign(floats[nf = (nf + 1) % floats.length], { text, x, y, t: 0, life, size, color });
+      Object.assign(floats[nf = (nf + 1) % floats.length], { text, x, y, t: 0, life, size, color }); reoTheo(text);
     },
     puff(x, y, n, size, color = '#ecc998') {
       for (let i = 0; i < n; i++) {
@@ -337,11 +344,11 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     if (netVe(w, h) !== quality) resize();
   });
 
-  /** Ô nhỏ góc dưới: ai đang chơi, còn mấy giây. */
+  /** Ô nhỏ góc dưới: ai đang chơi, thi lần lượt thì còn mấy giây. */
   function paintLuot() {
-    const s = thi ? `${NGUOI[thi.luot].ten}${giay ? `, còn ${Math.max(0, Math.ceil(thi.con))} giây` : ' đang chơi'}` : '';
+    const s = thi ? `${NGUOI[thi.luot].ten}${giay ? `, còn ${Math.max(0, Math.ceil(thi.con))} giây` : ' đang chơi'}` : folk && soThat() < 2 ? NGUOI[0].ten : '';
     if (luotEl.textContent !== s) luotEl.textContent = s;
-    luotEl.hidden = !s; if (thi) luotEl.style.setProperty('--m', NGUOI[thi.luot].mau);
+    luotEl.hidden = !s; luotEl.classList.toggle('mot', !thi); luotEl.style.setProperty('--m', NGUOI[thi?.luot ?? 0].mau);
   }
 
   function showResult(r: Ket) {
@@ -369,6 +376,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   /** Vào ván mới: một người thì chơi luôn, thi lần lượt thì mời người đầu tiên. */
   function batDau(l: number) {
     level = l; practice = false;
+    if (chuaDuTen(soThat())) { void hoiNhom(soThat()).then((ok) => { if (root.isConnected) { if (ok) batDau(l); else choose(true); } }); return; }
     if (n > 1 && !chung()) { thi = { luot: 0, diem: [], con: giay }; moiChoi(); } else { thi = null; restart(); }
   }
 
@@ -392,7 +400,8 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     const motMinh = n === 1, motNut = chung() && !!info.chungMotMuc;
     levelMenu(over, part, info.id, (l) => (motMinh ? dich(l) : (info.mucNhom ?? ((x) => MUC_NHOM[x]))(l)), batDau, folk ? {
       cach: () => chiDan(), thu: choiThu, motNut, yen: yen === true,
-      nguoi: info.soBan ? undefined : { dang: n, ds: soNguoi, loi: motMinh ? '' : luatNhom(n), doi: (x) => { nhom = n = x; choose(true); } },
+      nguoi: info.soBan ? undefined : { dang: n, ds: soNguoi, loi: motMinh ? '' : luatNhom(n), doi: (x) => void hoiNhom(x).then((ok) => { if (ok && root.isConnected) { nhom = n = x; choose(true); } }) },
+      ten: { chu: tenNhom(soThat()), du: !chuaDuTen(soThat()), sua: () => void hoiTen(0, soThat()).then((ok) => { if (ok && root.isConnected) choose(true); }) },
       canh: info.canh && { ds: info.canh, dang: canh, doi: (x) => { canh = x; canhDaChon.set(info.id, x); choose(true); } },
       soBan: info.soBan && { ...info.soBan, dang: soBan, loi: info.soBan.loi(soBan, kieu), doi: (x) => { soBan = x; banDaChon.set(info.id, x); choose(true); } },
       kieu: info.kieu && { ds: info.kieu, dang: kieu, doi: (x) => { kieu = x; kieuDaChon.set(info.id, x); choose(true); } },
@@ -447,6 +456,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     goalEl.textContent = auto && Number.isFinite(goal()) ? `/${goal()}` : '';
     so0 = 0; bangCu = bangEl.innerHTML = ''; bangEl.hidden = true; stageEl.classList.remove('co-bang');
     if (thi) thi.con = giay;
+    coMat(soThat());
     paintLuot();
     for (const f of floats) f.t = 9;
     stats.forEach((s) => { if (s) s.textContent = '0'; });
@@ -523,6 +533,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
 
   const box = stageEl.getBoundingClientRect();
   w = box.width; h = box.height;
+  void vaoTro(info.id);
   choose();
   if (folk && !save.xem[info.id] && !save.tries[`${part}/${info.id}`]) chiDan(); // lần đầu thì chỉ cách chơi trước
   else { daMoi = true; doc(loiMoi(part, monOf(part, info.id)!), { tre: 0.3 }); }
@@ -530,7 +541,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   ro.observe(stageEl);
 
   return () => {
-    loop.stop(); clearTimeout(hen); nhaLop();
+    loop.stop(); clearTimeout(hen); nhaLop(); roiTro();
     ro.disconnect();
     removeEventListener('keydown', key);
     removeEventListener('keyup', key);

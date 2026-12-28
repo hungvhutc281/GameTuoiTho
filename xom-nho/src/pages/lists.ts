@@ -1,5 +1,6 @@
 import { BANNER } from '../art/banners.ts';
 import { ICON, KEEP, toyIcon } from '../art/icons.ts';
+import { napTinh } from '../art/nguoi-that.ts';
 import { tinBox } from '../art/scenery.ts';
 import { CHUYEN, DANH_MUC, DO, KHU, KY_VAT, MUC, NHOM_TOAN, linkOf, monOf, type Mon, type Part } from '../content.ts';
 import { tuDo } from '../crafts/tu.ts';
@@ -33,11 +34,11 @@ function timeline() {
 const ke = () => { const ds = tuDo(); return ds.length ? `<h2>Tủ đồ của bé</h2><ul class="ke-do">${ds.map((d) => `<li><a href="${linkOf('lam', d.id)}/ban"><img src="${d.anh}" alt="${monOf('lam', d.id)?.ten ?? ''} bé làm" width="110" height="110"></a></li>`).join('')}</ul>` : ''; };
 
 export function list(root: HTMLElement, part: Part) {
+  void napTinh('bia'); if (part === 'choi' || part === 'toan') void napTinh('bieu-tuong');
   const k = KHU[part];
   root.innerHTML = `
     <main class="page">
       <header class="banner"><canvas data-banner aria-hidden="true"></canvas><a class="round" href="#/" aria-label="Về xóm">${backIcon}</a><div><h1>${k.loai}</h1><p>${k.ten}</p></div>${nutTieng()}</header>
-      <p class="lead">${k.loi}</p>
       ${part === 'chuyen' ? nhayChang() + chuyenTet() + timeline() : part === 'lam' ? ke() + doTet() : part === 'toan' ? toan() : moMon(part, DANH_MUC[part])}
     </main>`;
   const offs = [paintInto(root.querySelector('[data-banner]')!, BANNER[part])];

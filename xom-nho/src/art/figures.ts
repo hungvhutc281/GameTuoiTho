@@ -1,10 +1,12 @@
 // Nhân vật và đồ vật vẽ bằng lệnh Canvas. Mỗi hàm vẽ quanh gốc (0,0) sau khi đã dời và phóng.
 
+import { THAT } from './nguoi-that.ts';
+
 export type Ctx = CanvasRenderingContext2D;
 export const INK = '#2b1d15';
 const TAU = Math.PI * 2;
 
-export interface KidLook { shirt: string; shorts: string; skin: string; tank?: boolean; star?: boolean; plaster?: boolean; bow?: boolean; hat?: 'non' | 'khan' | 'bitmat' }
+export interface KidLook { shirt: string; shorts: string; skin: string; tank?: boolean; star?: boolean; plaster?: boolean; bow?: boolean; hat?: 'non' | 'khan' | 'bitmat' | 'cobong' }
 
 export const BI: KidLook = { shirt: '#1f8f8a', shorts: '#e08a2c', skin: '#f0c092', star: true };
 export const TEO: KidLook = { shirt: '#f4f1e6', shorts: '#2f57a4', skin: '#c98a58', tank: true, plaster: true };
@@ -31,10 +33,17 @@ export interface KidPose {
   mood: 'vui' | 'lo' | 'cuoi' | 'thuong';
   barefoot?: boolean;
   blink?: boolean;
+  /** Đang đi sang trái (-1) hay phải (1); 0 là đi thẳng về phía người xem hay thẳng ra xa. */
+  huong?: number;
+  /** Hai tay vịn vai bạn phía trước. */
+  bam?: boolean;
+  /** Đang nói hay đang hát. */
+  noi?: boolean;
 }
 
 /** Vẽ một đứa trẻ cao `h` điểm ảnh, bàn chân đặt tại (x, y). */
 export function kid(c: Ctx, x: number, y: number, h: number, look: KidLook, pose: KidPose) {
+  if (THAT.v?.kid(c, x, y, h, look, pose)) return;
   const s = h / 100;
   const sw = pose.running ? Math.sin(pose.stride) : 0;
   const bob = pose.running ? Math.abs(Math.cos(pose.stride)) * 3 : 0;
@@ -135,7 +144,7 @@ export function dau(c: Ctx, look: KidLook, pose: Pick<KidPose, 'view' | 'mood' |
   if (look.hat) hat(c, look.hat, back);
 }
 
-function hat(c: Ctx, kind: 'non' | 'khan' | 'bitmat', back: boolean) {
+function hat(c: Ctx, kind: NonNullable<KidLook['hat']>, back: boolean) {
   c.strokeStyle = INK; c.lineWidth = 2;
   if (kind === 'non') {
     c.fillStyle = '#ecd9a0';
@@ -257,7 +266,8 @@ export function dep(c: Ctx, x: number, y: number, len: number, rot: number, flat
   c.restore();
 }
 
-export function chicken(c: Ctx, x: number, y: number, h: number, dir: number, t: number, flap: boolean) {
+export function chicken(c: Ctx, x: number, y: number, h: number, dir: number, t: number, flap: boolean, mai = false, gay = false) {
+  if (THAT.v?.thu(c, x, y, h * (mai ? 0.92 : 1.06), dir, { ten: mai ? 'gamai' : 'ga', viec: flap ? 'chay' : undefined, mieng: gay ? 1 : undefined, gio: gay ? 1 : undefined, tinh: !t || undefined })) return;
   const s = h / 50;
   c.save();
   c.translate(x, y);

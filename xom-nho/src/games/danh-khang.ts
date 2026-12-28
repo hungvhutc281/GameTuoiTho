@@ -62,7 +62,7 @@ export function create(s: Stage): Game {
     if (pha === 'hut') { if (t > 1.1) xongLuot(); return; }
     if (pha === 'bay') {
       const u = clamp(t / T, 0, 1); kc.m = d1 * u; kc.x = x1 * u; kc.h = 0.6 * (1 - u) + cao * 4 * u * (1 - u) * 0.62; kc.a += dt * 17;
-      if (k === 1) for (const b of bat) { const dx = x1 - b.x, dm = d1 * Math.cos(goc) - b.m, d = Math.hypot(dx, dm); b.chay = t > 0.3 && d > 0.25 && d < 13; if (b.chay) { const v = nhanhBat * dt; b.x += (dx / d) * Math.min(v, d); b.m += (dm / d) * Math.min(v, d); b.buoc += dt * 12; if (Math.random() < dt * 5) phat('buoc', { to: 0.14 }); } if (u > 0.93 && d < 0.95) { bi++; pha = 'hut'; t = -0.5; kc.h = 1.4; b.chay = false; phat('bat', { to: 1 }); phat('oa', { to: 0.5 }); s.float(`${NGUOI[b.look].ten} bắt được rồi!`, s.w / 2, s.h * 0.44, '#ffb0a0', 27, 1.2); conLuot(); return; } }
+      if (k === 1) for (const b of bat) { const dx = x1 - b.x, dm = d1 * Math.cos(goc) - b.m, d = Math.hypot(dx, dm); b.chay = t > 0.3 && d > 0.25 && d < 13; if (b.chay) { const v = nhanhBat * dt; b.x += (dx / d) * Math.min(v, d); b.m += (dm / d) * Math.min(v, d); b.buoc += dt * 12; if (Math.random() < dt * 5) phat('buoc', { to: 0.14 }); } if (u > 0.93 && d < 0.95) { bi++; pha = 'hut'; t = -0.5; kc.h = 1.4; b.chay = false; phat('bat', { to: 1 }); phat('oa', { to: 0.5 }); s.float(`${NGUOI[b.look].may} bắt được rồi!`, s.w / 2, s.h * 0.44, '#ffb0a0', 27, 1.2); conLuot(); return; } }
       if (u >= 1) roi(); return;
     }
     if (pha === 'nam') { if (k === 3) chan = clamp((t - 0.8) / 0.7, 0, 1); if (k === 1) for (const b of bat) { b.chay = false; b.x = lerp(b.x, b.hx, Math.min(1, dt * 2)); b.m = lerp(b.m, b.hm, Math.min(1, dt * 2)); } if (t > 1.6) { chan = 0; xongLuot(); } }

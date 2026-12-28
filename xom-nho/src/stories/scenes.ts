@@ -2,6 +2,7 @@
 import type { Object3D } from 'three';
 import type { Clay, V3 } from './clay.ts';
 import * as M from './models.ts';
+import { rongBay } from './thu-chuyen.ts';
 import { DAN, LINH, SON, VANG, person, type Who } from './models.ts';
 import type { Cam, Kit } from './kit.ts';
 
@@ -20,6 +21,7 @@ const trees = (k: Kit, n: number, seed: number, ok: (x: number, z: number) => bo
 
 /** Rồng: đầu và các khúc thân nối nhau bơi theo một đường. */
 function dragon(k: Kit, n: number, s: number, path: (u: number) => V3, speed: number, gap: number, show: (beat: number) => boolean = () => true, col = VANG) {
+  if (rongBay(k, n * s * 0.36, path, speed, gap * n * 0.8, show, col)) return;
   for (let i = 0; i < n; i++) k.move(0, 0, 0, s * (i ? 1.05 - (i / n) * 0.75 : 1.15), (c) => (i ? M.dragonLink(c, col) : M.dragonHead(c, col)), (o, t, b) => { const u = t * speed - i * gap, p = path(u), q = path(u + 0.03); o.visible = show(b); o.position.set(p[0], p[1], p[2]); o.lookAt(q[0], q[1], q[2]); }, 0);
 }
 const sail = (k: Kit, x: number, z: number, ry: number, s: number, o: Parameters<typeof M.boat>[1], f?: (o: Object3D, t: number, b: number, dt: number) => void, y = -0.05) =>

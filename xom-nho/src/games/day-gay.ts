@@ -46,7 +46,7 @@ export function create(s: Stage): Game {
     nhieuNgon: true,
     paint(c, w, h) { paintCourt(c, w, h, h * 0.38, 'co', 10); communalHouse(c, w * 0.5, h * 0.39, w * 0.66); dayHoi(c, w, h * 0.15); c.fillStyle = '#d9b27a'; c.strokeStyle = '#fffdf6'; c.lineWidth = 7; c.beginPath(); c.ellipse(w / 2, h * 0.655, w * 0.45, h * 0.16, 0, 0, TAU); c.fill(); c.stroke(); c.lineWidth = 4; c.beginPath(); c.moveTo(w * 0.06, h * 0.655); c.lineTo(w * 0.94, h * 0.655); c.stroke(); },
     frame(dt, c) {
-      step(dt); const { w, h } = s; hangXem(c, w, h * 0.455, h * 0.08, clock, vui, 8); veDau(c); giang(c, w * 0.12, h * 0.205, w * 0.76, 18, d, doi ? NGUOI[0].mau : '#1f8f8a', doi ? NGUOI[1].mau : '#c98612'); chuVien(c, doi ? NGUOI[0].ten : 'Bạn', w * 0.2, h * 0.243, 15, '#fffdf6'); chuVien(c, doi ? NGUOI[1].ten : 'Bạn kia', w * 0.8, h * 0.243, 15, '#fffdf6'); veCan(c, 0); if (doi) veCan(c, 1);
+      step(dt); const { w, h } = s; hangXem(c, w, h * 0.455, h * 0.08, clock, vui, 8); veDau(c); giang(c, w * 0.12, h * 0.205, w * 0.76, 18, d, doi ? NGUOI[0].mau : '#1f8f8a', doi ? NGUOI[1].mau : '#c98612'); chuVien(c, doi ? NGUOI[0].ten : s.ten, w * 0.2, h * 0.243, 15, '#fffdf6'); chuVien(c, doi ? NGUOI[1].ten : 'Bạn kia', w * 0.8, h * 0.243, 15, '#fffdf6'); veCan(c, 0); if (doi) veCan(c, 1);
       if (pha === 'chao') chuVien(c, `Hiệp ${keo}`, w / 2, h * 0.32, 28); else if (pha === 'dau') chuVien(c, String(Math.ceil(con)), w / 2, h * 0.243, 17, con < 6 ? '#ff9a7c' : '#fffdf6');
       if (!over && !doi) s.prompt(s.fresh && keo === 1 && pha === 'dau' ? (dau ? 'Giữ nút tròn và kéo theo vệt xanh để đẩy' : ng[0].hoi < 0.3 ? 'Sắp hết hơi, thả tay nghỉ một chút' : gong ? 'Bạn kia đang gồng, thả tay lấy hơi' : 'Bạn kia lấy hơi, đẩy đi!') : '');
     },
