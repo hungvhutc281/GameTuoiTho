@@ -405,7 +405,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     stage.prompt('');
     game.chup?.(b, w, h);
     if (practice) {
-      showPractice(over, ten, r.won, { vao: () => { practice = false; level = 0; restart(); }, lai: restart, cach: chiDan });
+      showPractice(over, ten, r.won, { vao: () => { practice = false; level = 0; restart(); }, lai: restart, cach: chiDan, lang: part === 'choi' ? `#/choi/${info.id}/lang` : undefined });
       return;
     }
     const don = K()?.unit ?? info.unit;

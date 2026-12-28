@@ -65,11 +65,12 @@ const THU_CUA: Record<string, TenThu[]> = { 'bat-de': ['de'], 'bac-kim-thang': [
 const thu = (ds: TenThu[] | undefined) => (ds ? import('./thu/kho-thu.ts').then((m) => m.taiThu(ds)).catch(() => {}) : undefined);
 const kem = async <T>(tro: Promise<T>, ds?: TenThu[]) => { const n = Promise.all([napNguoi(), napVat(), thu(ds)]), t = await tro; await Promise.race([n, new Promise((r) => setTimeout(r, 2500))]); return t; };
 
-/** Trang của một món. `extra` là phần sau id: "ban" (bàn thủ công), "thu" (thử tài bốn mức) hoặc "do" (đố vui). */
+/** Trang của một món. `extra` là phần sau id: "ban" (bàn thủ công), "thu" (thử tài bốn mức), "lang" (mang món đi khắp làng) hoặc "do" (đố vui). */
+const lang = async (r: HTMLElement, part: Part, id: string) => (await import('./dao/trang.ts')).diLang(r, part, id);
 const ITEM: Record<Part, (root: HTMLElement, id: string, extra?: string) => Promise<Cleanup>> = {
-  choi: async (r, id) => { const g = kem(GAMES[id](), THU_CUA[id]); if (id === 'tron-tim-xom') await import('./nguoi/san.ts').then((m) => m.sanNguoi(m.CAN_XOM)).catch(() => {}); return (await g).mount(r); },
+  choi: async (r, id, extra) => { if (extra === 'lang') return lang(r, 'choi', id); const g = kem(GAMES[id](), THU_CUA[id]); if (id === 'tron-tim-xom') await import('./nguoi/san.ts').then((m) => m.sanNguoi(m.CAN_XOM)).catch(() => {}); return (await g).mount(r); },
   tho: async (r, id) => { const g = kem(GAMES[id](), THU_9X); await Promise.all([import('./nguoi/san.ts').then((m) => m.sanNguoi(id === 'dot-rom' ? m.CAN_DOT : m.CAN_9X)).catch(() => {}), thu(THU_9X)]); return (await g).mount(r); },
-  lam: async (r, id, extra) => { const p = await import('./pages/craft.ts'); if (extra === 'ban') return (await import('./crafts/ban.ts')).banThuCong(r, id); return extra === 'thu' ? p.playCraft(r, id) : p.craftPage(r, id); },
+  lam: async (r, id, extra) => { if (extra === 'lang') return lang(r, 'lam', id); const p = await import('./pages/craft.ts'); if (extra === 'ban') return (await import('./crafts/ban.ts')).banThuCong(r, id); return extra === 'thu' ? p.playCraft(r, id) : p.craftPage(r, id); },
   chuyen: async (r, id, extra) => { const p = await import('./pages/story.ts'); return extra === 'do' ? p.storyQuiz(r, id) : p.story(r, id); },
   toan: async (r, id) => (await kem(import('./math/index.ts'), THU_CUA[id])).mount(r, id),
 };
@@ -123,6 +124,6 @@ if (!tietKiem) setTimeout(() => { void can('chung'); void import('./pages/lists.
 const nong = new Set<string>();
 addEventListener('pointerdown', (e) => {
   const a = (e.target as Element).closest?.('a[href^="#/"]')?.getAttribute('href')?.split('/'); if (!a || nong.has(a.join())) return; nong.add(a.join());
-  const [, part, id] = a, tai = part === 'chuyen' ? [() => import('./pages/story.ts'), () => import('./stories/san-khau.ts'), () => import('./stories/scenes.ts')] : part === 'choi' || part === 'tho' ? [GAMES[id]] : part === 'lam' ? [() => import('./pages/craft.ts')] : part === 'toan' ? [() => import('./math/index.ts')] : [() => import('./pages/lists.ts')];
+  const [, part, id, extra] = a, tai = extra === 'lang' ? [() => import('./dao/trang.ts')] : part === 'chuyen' ? [() => import('./pages/story.ts'), () => import('./stories/san-khau.ts'), () => import('./stories/scenes.ts')] : part === 'choi' || part === 'tho' ? [GAMES[id]] : part === 'lam' ? [() => import('./pages/craft.ts')] : part === 'toan' ? [() => import('./math/index.ts')] : [() => import('./pages/lists.ts')];
   for (const f of tai) void f?.().catch(() => { /* tải lại khi mở trang */ });
 }, { capture: true, passive: true });

@@ -76,7 +76,7 @@ export interface Ending {
 }
 
 /** Bảng sau ván chơi thử: không ghi thắng thua, chỉ khen và mời vào chơi. */
-export function showPractice(el: HTMLElement, ten: string, won: boolean, lam: { vao: () => void; lai: () => void; cach: () => void }) {
+export function showPractice(el: HTMLElement, ten: string, won: boolean, lam: { vao: () => void; lai: () => void; cach: () => void; /** Lối sang phần mang trò đi khắp làng. */ lang?: string }) {
   if (won) { sfx.close(); sfx.clap(); } else sfx.home();
   doc(won ? KHEN[3] : DONG_VIEN[1], { tre: won ? 1.7 : 1 });
   el.hidden = false;
@@ -84,9 +84,10 @@ export function showPractice(el: HTMLElement, ten: string, won: boolean, lam: { 
     <div class="panel ${won ? 'win' : ''}" role="dialog" aria-label="Xong ván chơi thử">
       ${won ? '<canvas class="reo" aria-hidden="true"></canvas>' : ''}
       <h3>${won ? 'Biết chơi rồi!' : 'Sắp được rồi!'}</h3>
-      <p class="sub">${won ? `${ten} dễ mà vui ghê. Vào sân chơi thật nha!` : 'Ai mới tập cũng vậy. Thử thêm ván nữa là quen tay ngay.'}</p>
+      <p class="sub">${won ? `${ten} dễ mà vui ghê. Vào sân chơi thật nhé!` : 'Ai mới tập cũng vậy. Thử thêm ván nữa là quen tay ngay.'}</p>
       <button class="btn main" data-a>${won ? 'Vào chơi' : 'Thử lại'}</button>
       <div class="pair"><button class="btn" data-b>${won ? 'Thử nữa' : 'Vào chơi'}</button><button class="btn" data-c>Cách chơi</button></div>
+      ${lam.lang ? `<a class="btn di-lang" href="${lam.lang}">Mang trò này đi khắp làng</a>` : ''}
     </div>`;
   const bam = (s: string, f: () => void) => { el.querySelector<HTMLButtonElement>(s)!.onclick = () => { unlockAudio(); sfx.tap(); f(); }; };
   bam('[data-a]', won ? lam.vao : lam.lai); bam('[data-b]', won ? lam.lai : lam.vao); bam('[data-c]', lam.cach);
@@ -118,6 +119,7 @@ export function showEnding(el: HTMLElement, e: Ending, bg: HTMLCanvasElement, pl
       <p class="sub"><b>${nghi?.title ?? e.title}</b><br>${won || nghi || !ranked ? hoa(e.sub) : `${e.sub ? `${hoa(e.sub)}. ` : ''}Cần: ${e.goal}`}${level === 3 && part !== 'choi' && part !== 'tho' ? `<br>Ván Siêu khó sau sẽ ${won ? 'gắt hơn' : 'nới tay'} một chút.` : ''}${e.noi ? `<br>${e.noi}` : ''}</p>
       ${next ? `<button class="btn main" data-next>Lên mức ${MUC[level + 1]}</button><button class="btn" data-again>Chơi lại</button>` : '<button class="btn main" data-again>Chơi lại</button>'}
       <div class="pair"><button class="btn" data-pick>Đổi mức</button><button class="btn" data-share>Khoe</button></div>
+      ${part === 'choi' || part === 'lam' ? `<a class="btn di-lang" href="${linkOf(part, id)}/lang">Mang ${part === 'lam' ? 'món này' : 'trò này'} đi khắp làng</a>` : ''}
       ${mon.cau ? `<p class="lore">${mon.cau}</p>` : ''}
       <div class="next">${more.map((m) => `<a href="${m.link}">${m.ten}</a>`).join('')}<a href="${KHU[part].link}">Về ${KHU[part].ten}</a></div>
     </div>`;

@@ -13,6 +13,7 @@ import { luuAnh } from '../luu-anh.ts';
 import { record } from '../store.ts';
 import { backIcon } from '../ui.ts';
 import { CO, GIAY, HINH, MAU, TAU, baiMoi, but, cucBot, dongDau, giay, lop, type Bai, type XY } from './do-nghe.ts';
+import { giuBai } from './giu.ts';
 import { cat as catTu } from './tu.ts';
 
 export interface Manh { ve(c: Ctx, b: Bai): void; tu: XY; den: XY; goc?: number; co?: number }
@@ -224,16 +225,17 @@ export async function banThuCong(root: HTMLElement, id: string) {
 
   /* ---- Mang ra chơi ---- */
   const ketThuc = async () => {
+    giuBai(id, b);
     bar.innerHTML = mon.buoc.map(() => '<i class="done"></i>').join(''); loi.textContent = 'Đang mang ra sân…'; khay.innerHTML = ''; thoiDoc();
     const ba = $<HTMLCanvasElement>('.ba'); ba.hidden = false; viec.hidden = true; loop.stop(); hieuThang('lam', 1); record('lam', id, 0, true);
     let anh = '';
     try { const { choi3d, sanChoi } = await import('./choi.ts'); await sanChoi(id); if (gone) return; const v = choi3d(ba, id, b, (s) => { loi.textContent = s; if (coGiong(s)) doc(s); }); choi = v; loi.textContent = mon.xong; doc(mon.xong, { tre: 1.3 }); setTimeout(() => { if (gone) return; anh = v.chup(480, 480); catTu(id, anh); }, 700);
       const nhan = () => { unlockAudio(); const s = v.nhan(); if (s) { loi.textContent = s; if (coGiong(s)) doc(s); } }; let d: XY | null = null; ba.onpointerdown = (e) => { d = [e.clientX, e.clientY]; }; ba.onpointerup = (e) => { if (d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) < 10) nhan(); d = null; };
-      khay.innerHTML = `<div class="ban-nut"><button class="btn main big" data-dong>${mon.dong}</button></div><div class="ban-nut"><button class="btn" data-anh>Lưu ảnh</button><button class="btn" data-lai>Làm lại</button><a class="btn" href="#/hien-nha">Món khác</a></div>`;
+      khay.innerHTML = `<div class="ban-nut"><button class="btn main big" data-dong>${mon.dong}</button></div><div class="ban-nut"><a class="btn di-lang" href="#/lam/${id}/lang">Mang đi khắp làng</a></div><div class="ban-nut"><button class="btn" data-anh>Lưu ảnh</button><button class="btn" data-lai>Làm lại</button><a class="btn" href="#/hien-nha">Món khác</a></div>`;
       khay.querySelector<HTMLButtonElement>('[data-dong]')!.onclick = nhan;
       khay.querySelector<HTMLButtonElement>('[data-anh]')!.onclick = () => { sfx.tap(); luuAnh(v.chup(1080, 1080, 'image/jpeg'), `${id}-cua-be.jpg`); };
       khay.querySelector<HTMLButtonElement>('[data-lai]')!.onclick = () => { choi?.stop(); choi = null; const moi = ba.cloneNode() as HTMLCanvasElement; ba.replaceWith(moi); moi.hidden = true; viec.hidden = false; b = baiMoi(); n = 0; nghi = 0; vaoBuoc(); loop.start(); };
-    } catch (err) { console.warn('Không dựng được cảnh 3D', err); ba.hidden = true; viec.hidden = false; n = mon.buoc.length - 1; k = 1; loop.stop(); khung(0); loi.textContent = 'Xong rồi, đẹp quá!'; khay.innerHTML = '<div class="ban-nut"><a class="btn main" href="#/hien-nha">Làm món khác</a></div>'; }
+    } catch (err) { console.warn('Không dựng được cảnh 3D', err); ba.hidden = true; viec.hidden = false; n = mon.buoc.length - 1; k = 1; loop.stop(); khung(0); loi.textContent = 'Xong rồi, đẹp quá!'; khay.innerHTML = `<div class="ban-nut"><a class="btn main" href="#/lam/${id}/lang">Mang đi khắp làng</a><a class="btn" href="#/hien-nha">Món khác</a></div>`; }
   };
 
   const loop = createLoop(khung, () => { if (netVe(w, h) !== q) size(); });

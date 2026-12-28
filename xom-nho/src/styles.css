@@ -43,6 +43,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: transform .08s, box-shadow .08s;
 }
 .btn.main { background: var(--son); color: #fff; }
+.btn.di-lang { background: #ffd23f; }
 .btn.big { font: var(--bien); font-size: 1.3rem; padding: 19px 20px 17px; }
 .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .btn:disabled { background: #d9e6cf; color: var(--ink); cursor: default; }
@@ -251,6 +252,7 @@ button.tinrow { width: 100%; text-align: left; }
 .bien { display: grid; gap: 8px; margin-bottom: 18px; }
 .bien li { padding: 10px 14px; line-height: 1.45; background: var(--trang); border: 2px dashed var(--ink); border-radius: 12px; }
 .need + .btn, .under + .btn { margin-block: 14px; }
+.craft .di-lang + .btn { margin-top: 14px; }
 .ke-do { display: flex; gap: 10px; margin: 0 calc(var(--le) * -1) 18px; padding: 4px var(--le) 8px; overflow-x: auto; }
 .ke-do img { display: block; width: 110px; height: 110px; object-fit: cover; border: 2.5px solid var(--ink); border-radius: 13px; }
 

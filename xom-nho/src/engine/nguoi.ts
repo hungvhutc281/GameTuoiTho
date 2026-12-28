@@ -76,6 +76,7 @@ export function bangXep(el: HTMLElement, o: { part: Part; id: string; diem: numb
       <ol class="so ${dongNguoi ? 'dong' : ''}">${thu.map((i) => `<li style="--m:${NGUOI[i].mau}"><i>${h[i]}</i><b>${NGUOI[i].ten}</b><span>${o.chu?.[i] ?? `${o.diem[i]} ${o.don}`}</span></li>`).join('')}</ol>
       <button class="btn main" data-a>Đấu lại</button>
       <div class="pair"><button class="btn" data-b>Chọn lại</button><button class="btn" data-c>Khoe</button></div>
+      ${o.part === 'choi' ? `<a class="btn di-lang" href="#/choi/${o.id}/lang">Mang trò này đi khắp làng</a>` : ''}
       <div class="next"><a href="${KHU[o.part].link}">Về ${KHU[o.part].ten}</a></div>
     </div>`;
   reo(el.querySelector('.giay')!, false);

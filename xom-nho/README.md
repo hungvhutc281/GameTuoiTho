@@ -24,6 +24,7 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 |---|---|
 | `src/content.ts` | Năm thể loại, danh sách món, mười kỷ vật |
 | `src/engine/shell.ts` | Khung chung của trò chơi và làm đồ chơi: canvas, vòng lặp, điểm, mạng |
+| `src/dao/` | Mang đi khắp làng: cầm món vừa làm, vừa chơi đi trong bốn cảnh để thử. Xem mục Mang đi khắp làng |
 | `src/engine/quiz.ts` | Khung chung của đố sử và học toán |
 | `src/engine/ending.ts` | Bảng chọn kiểu, số người, mức; bảng kết quả |
 | `src/engine/nguoi.ts` | Chơi nhiều người: mười lăm bạn trong xóm (trò thường dùng bốn bạn đầu Tôm, Hoa, Tèo, Na), bảng đưa máy, bảng xếp hạng |
@@ -134,6 +135,15 @@ Khai báo trong `info` của từng trò: `nguoi` là các số người cho ch�
 - **Tiếng sáo:** `src/am/sao-dieu.ts` trộn bốn lớp theo độ cao. Dưới thấp chỉ có ống sáo to vi vu; lên dần thì sáo trúc cất điệu Cò lả, ống sáo nhỏ réo rắt, rồi đàn tranh, tiêu và sáo bè đỡ bên dưới. Tới đích là to và đầy nhất, đứt dây thì tiếng sáo tụt dần. Không tải được tiếng sáo thì trò tự bật lại nhạc nền cũ.
 - **Dựng lại tiếng sáo:** `python cong-cu/am-thanh/sao-dieu.py <thư mục ra>`, chép hai tệp vào `public/am/sao/` rồi tăng `BAN` ở `src/am/sao-dieu.ts`.
 - **Thêm hay sửa một nơi thả:** khai báo ở `NOI` trong `src/games/canh-dieu.ts`, dựng cảnh 3D ở `cong-cu/dieu/canh.ts`. In ra ảnh: mở `npm run dev`, rồi chạy `node cong-cu/dieu/canh.mjs de dong tre song dinh` (chỉ in nơi nào có tên), thêm chữ `may` thì in lại tờ mây. Máy chủ chạy cổng khác 5173 thì đặt `CONG`. In xong thì tăng `PHIEN_DIEU` ở `canh-dieu.ts`, nếu không máy đã vào trước đó còn thấy ảnh cũ tới một ngày.
+
+## Mang đi khắp làng
+
+Làm xong một món đồ chơi, hay chơi xong một trò dân gian, thì có nút vàng "Mang đi khắp làng". Đường dẫn thẳng: `#/lam/<món>/lang`, `#/choi/<trò>/lang`. Bé cầm món đó đi trong làng, bấm nút đỏ để thử (rước đèn, đánh trống, tung chuyền, thả diều...), gặp năm bạn thì các bạn nhập đoàn.
+
+- **Bốn cảnh:** Đồng quê, Đêm rước đèn, Đêm trăng sao, Cánh đồng, khai ở `src/dao/canh-dao.ts`. Ảnh thẻ chọn cảnh ở `public/img/dao/`, chụp từ chính game.
+- **Thêm món:** thêm một mục vào `src/dao/mon-dao.ts` (22 món tự làm) hoặc `src/dao/tro-dao.ts` (29 trò). Các trường của một mục ghi ở `Loai` trong `src/dao/do-cam.ts`: `hang` là chỗ đứng của các bạn, `lui` là từ bạn thứ mấy thì lùi ra sau khi máy vòng ra trước mặt, `sau` là máy luôn ở sau lưng.
+- **Món bé làm:** `src/crafts/giu.ts` giữ món vừa làm, bản thu nhỏ của 5 món gần nhất nằm trong máy người chơi để lần sau vẫn còn. Chưa làm lần nào thì bé cầm món mẫu và có dòng chữ nói rõ.
+- **Nhạc:** mỗi món có bài riêng (`nhac`), chừng 50 giây thì xen liên khúc dân ca của cảnh rồi quay lại. Bấm nốt nhạc để tự chọn bài thì giữ bài đó. Bốn liên khúc dựng bằng `cong-cu/am-thanh/lang.py`, tên và độ dài ghi ở `src/dao/nhac-lang.ts`; đổi tệp thì tăng số bản ở đó.
 
 ## Màn hình
 

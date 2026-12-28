@@ -1,6 +1,6 @@
 // Khung vẽ của đường làng: máy quay, trời, nắng, bóng đổ, từng khúc đường nối nhau, chướng ngại, đồ nhặt và bụi bay.
 import { nhaChung } from '../../nguoi/kho.ts';
-import { BackSide, CanvasTexture, Color, DirectionalLight, DoubleSide, Fog, Group, HemisphereLight, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MirroredRepeatWrapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Scene, SphereGeometry, SRGBColorSpace, Vector3, WebGLRenderer, Euler, Object3D } from 'three';
+import { BackSide, CanvasTexture, Color, DirectionalLight, DoubleSide, Fog, Group, HemisphereLight, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MirroredRepeatWrapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Scene, SphereGeometry, SRGBColorSpace, Texture, Vector3, WebGLRenderer, Euler, Object3D, type Material } from 'three';
 import { bam, batBong, datCo, gocPhong, khoiSoat } from '../../engine/do-hoa.ts';
 import { mayYeu, nacVe, net3D } from '../../engine/loop.ts';
 import { clamp } from '../../engine/util.ts';
@@ -213,7 +213,11 @@ export class KhungDuong {
   nhin(p: V3, t: V3, fov: number, dt: number, em: number) { const q = this.quay, k = em ? 1 - Math.exp(-dt * em) : 1, z = this.phong, T = this.t1.set(...t), P = this.p.set(...p); if (z !== 1) { this.keoGan(P, T, z); P.y = max(P.y, 0.5); fov = gocPhong(fov, z); } if (em) { bam(q.p, q.p0, P, dt, em); bam(q.t, q.t0, T, dt, em); } else { q.p.copy(P); q.t.copy(T); } q.p0.copy(P); q.t0.copy(T); q.fov += (fov - q.fov) * k; }
   rung(s: number) { this.lac = max(this.lac, s); }
   /** Dịch sẵn mọi chất liệu đang có trong cảnh, kể cả vật còn giấu, để lúc hiện ra không khựng. */
-  hamNong() { this.gl.compileAsync(this.scene, this.cam).catch(() => {}); }
+  hamNong() { return this.gl.compileAsync(this.scene, this.cam).then(() => {}, () => {}); }
+  /** Đưa sẵn mọi tấm hình trong cảnh lên card, để lúc vật ấy hiện ra lần đầu không khựng. */
+  napHinh() { const co = new Set<Texture>(); this.scene.traverse((o) => { const m = (o as Mesh).material as Material | Material[] | undefined; for (const v of Array.isArray(m) ? m : m ? [m] : []) for (const k of ['map', 'normalMap', 'roughnessMap', 'alphaMap', 'emissiveMap'] as const) { const t = (v as unknown as Record<string, unknown>)[k]; if (t instanceof Texture && t.image) co.add(t); } }); for (const t of co) this.gl.initTexture(t); }
+  /** Còn mặt ai chưa chụp không. */
+  get conMat() { return this.choAnh.length > 0; }
   /** Đang chạy bù cho máy chậm thì chỉ tính, không vẽ. */
   khongVe = false;
   /** Vẽ không kịp: vòng lặp đã tự hạ độ nét, chậm thêm lần nữa thì bỏ bóng đổ. */
