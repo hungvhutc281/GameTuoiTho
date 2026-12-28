@@ -24,9 +24,9 @@ const canKeo = (c: Ctx, h: number, t: number) => { const r = Math.min(36, h * 0.
 const cham = (ten: string, dai: number, x: number, y: number, T = 1.4): Ve => (c, w, h, t) => { phim(c, w, h, t, ten, dai); const k = lap(t, T); tay(c, w * x, h * y, k > 0.35 && k < 0.6 ? 1 : 0); };
 /** Giữ nút tròn, kéo ra để ngắm rồi buông: ngón tay trượt từ nút lên, nhấc lên đúng lúc ném. */
 const keoNem = (c: Ctx, w: number, h: number, t: number, hinh: Hinh, ten: string, T = 2) => { const k = lap(t, T), on = k > 0.12 && k < 0.72, q = Math.min(1, Math.max(0, (k - 0.2) / 0.4)), r = Math.min(30, h * 0.17), n = { x: w - r - 12, y: h - r - 12, r }; veNutTron(c, n, { hinh, chu: ten, bam: on }, t); const x = n.x - q * 34, y = n.y - q * 20; if (on && q > 0.1) { c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.setLineDash([5, 6]); c.beginPath(); c.moveTo(n.x, n.y); c.lineTo(x, y); c.stroke(); c.setLineDash([]); } tay(c, x, y + 3, on ? 1 : 0); };
-const BUOC_CHAY = (ai: string, nut: string, hinh: Hinh, mon: string): CachChoi['buoc'] => [
+const BUOC_CHAY = (ai: string, nut: string, hinh: Hinh, mon: string, nhom = false): CachChoi['buoc'] => [
   { chu: 'Hai nút mũi tên bên trái để né sang làn khác. Nút Nhảy để qua rào, qua mương. Nút Cúi để chui dưới cành cây. Vuốt tay trên màn hình cũng được.', ve: NE },
-  { chu: `Đang chạy mà giữ nút ${nut} thì mình ngoái lại ngắm. Tâm ngắm chuyển vàng thì buông tay, trúng là ${ai} khựng lại. Mỗi lần tốn ba ${mon}.`, ve: (c, w, h, t) => { phim(c, w, h, t, 'chay-nem', 2); keoNem(c, w, h, t, hinh, nut); } },
+  nhom ? { chu: `Đang chạy mà giữ nút Bắn thì mình ngoái lại, nhòm qua ống nhòm. Vạch chuyển vàng thì buông tay, trúng là chó khựng lại. Mỗi lần tốn ba quả xoan.`, ve: (c, w, h, t) => { phim(c, w, h, t, 'treu-cho-6', 2); keoNem(c, w, h, t, hinh, nut); } } : { chu: `Đang chạy mà giữ nút ${nut} thì mình ngoái lại ngắm. Tâm ngắm chuyển vàng thì buông tay, trúng là ${ai} khựng lại. Mỗi lần tốn ba ${mon}.`, ve: (c, w, h, t) => { phim(c, w, h, t, 'chay-nem', 2); keoNem(c, w, h, t, hinh, nut); } },
   { chu: `Thanh ở trên cho biết ${ai} còn cách bao xa. Sắp bị bắt thì giữ nút Nhanh có hình tia chớp, nhưng cẩn thận kẻo hết hơi.`, ve: NHANH() },
 ];
 
@@ -34,8 +34,10 @@ export const CACH9X: Record<string, CachChoi> = {
   'treu-cho': {
     buoc: [
       { chu: 'Kéo cần tròn để đi vòng quanh con chó. Nó bị xích nên chỉ với tới vòng tròn dưới đất. Đứng càng sát vòng, ném trúng càng nhiều điểm.', ve: (c, w, h, t) => { phim(c, w, h, t, 'treu-cho-1', 2.2); canKeo(c, h, t); } },
-      { chu: 'Giữ nút Ném rồi kéo để ngắm, buông tay là ném. Chạm mấy ô nhỏ phía trên để đổi dép, cục đất, súng phốc hay khúc xương.', ve: (c, w, h, t) => { phim(c, w, h, t, 'treu-cho-2', 2); keoNem(c, w, h, t, 'sung', 'Bắn'); } },
-      { chu: 'Ông Sửu ra thì nấp sau chum nước hay đống củi. Để ông thấy là ông thả chó ra, lúc đó trèo ngay lên đống rơm!', ve: (c, w, h, t) => { phim(c, w, h, t, 'treu-cho-3', 2.2); chu(c, 'Nấp mau!', w * 0.26, h * 0.16, 22, '#ff8a70'); } }, ...BUOC_CHAY('chó', 'Bắn', 'sung', 'quả xoan'),
+      { chu: 'Giữ nút Bắn để ghé mắt vào ống nhòm. Kéo cho vạch vào con chó hay cái lon, vạch chuyển vàng thì buông tay. Chạm mấy ô nhỏ để đổi dép, cục đất hay khúc xương.', ve: (c, w, h, t) => { phim(c, w, h, t, 'treu-cho-2', 2); keoNem(c, w, h, t, 'sung', 'Bắn'); } },
+      { chu: 'Ông Sửu ra thì nấp sau chum nước hay đống củi. Để ông thấy là ông thả chó ra, lúc đó trèo ngay lên đống rơm!', ve: (c, w, h, t) => { phim(c, w, h, t, 'treu-cho-3', 2.2); chu(c, 'Nấp mau!', w * 0.26, h * 0.16, 22, '#ff8a70'); } },
+      { chu: 'Xích đứt thì dẫn chó chạy vòng qua hai làng: nhảy mương ngoài đồng, ngồi mo cau trượt dốc đê, chui lỗ rào tre, qua chợ rồi qua cầu tre về nhà.', ve: (c, w, h, t) => phim(c, w, h, t, 'treu-cho-4', 3.6) },
+      { chu: 'Cuối chợ nhớ chạy vào nấp sau đống rơm. Chó tới gần đánh hơi thì giữ nút Nín thở, nó đi xa thì thả ra mà thở.', ve: (c, w, h, t) => { phim(c, w, h, t, 'treu-cho-5', 2.4); chu(c, 'Nín thở!', w * 0.26, h * 0.16, 22, '#ff8a70'); } }, ...BUOC_CHAY('chó', 'Bắn', 'sung', 'quả xoan', true),
     ],
     that: { can: 'một khoảng sân rộng và viên phấn. Trò này một bạn đóng vai chó, tuyệt đối không trêu chó thật.', nguoi: 'từ 4 tới 10 bạn.', luat: ['Vẽ một vòng tròn làm ổ chó, cách đó 15 bước vẽ một vạch làm sân nhà.', 'Oẳn tù tì chọn một bạn làm chó, nằm ngủ trong ổ, nhắm mắt.', 'Cả nhóm rón rén lại gần, ai cũng phải chạm được một chân vào vòng tròn.', 'Khi bạn làm chó sủa "Gâu! Gâu!" và bật dậy thì tất cả chạy về sân nhà.', 'Ai bị chạm vào người trước khi qua vạch thì ván sau làm chó.'], nho: 'Chó thật có thể cắn và lây bệnh dại. Gặp chó lạ thì đứng yên, không nhìn thẳng vào mắt nó, không chạy, và gọi người lớn. Lỡ bị cắn hay cào thì rửa vết thương bằng xà phòng dưới vòi nước 15 phút rồi đi tiêm ngay.' },
   },
@@ -68,7 +70,7 @@ export const CACH9X: Record<string, CachChoi> = {
   },
   'phao-giay': {
     buoc: [
-      { chu: 'Ghé gian hàng trước đã. Chạm vào bóng bay là bắn, hoặc giữ nút Bắn mà kéo ngắm. Đổi sang dép để ném đổ chồng lon.', ve: (c, w, h, t) => { phim(c, w, h, t, 'phao-giay-2', 2); keoNem(c, w, h, t, 'sung', 'Bắn'); } },
+      { chu: 'Ghé gian hàng trước đã. Giữ nút Bắn để ghé mắt vào ống nhòm, kéo cho vạch vào quả bóng rồi buông tay. Đổi sang dép để ném đổ chồng lon.', ve: (c, w, h, t) => { phim(c, w, h, t, 'phao-giay-2', 2); keoNem(c, w, h, t, 'sung', 'Bắn'); } },
       { chu: 'Ba cái pháo giấy, ba nút tròn cùng màu ở dưới. Vòng sáng khép lại vừa khít pháo nào thì bấm ngay nút màu đó.', ve: (c, w, h, t) => { phim(c, w, h, t, 'phao-giay-1', 1.8); const k = lap(t, 1.2), x = w * 0.5, y = h * 0.5; c.strokeStyle = k > 0.8 ? '#ffd23f' : '#fffdf6'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, 18 + (1 - k) * 42, 0, Math.PI * 2); c.stroke(); tay(c, x, y + 4, k > 0.86 || k < 0.1 ? 1 : 0); } },
       { chu: 'Diễn xong phải dọn! Chạy dọc đường hội, nhặt hết giấy màu trước khi bác trưởng ban đi kiểm tra tới.', ve: (c, w, h, t) => { phim(c, w, h, t, 'phao-giay-3', 1.6); chu(c, 'Nhặt giấy!', w * 0.26, h * 0.16, 20); } }, ...BUOC_CHAY('bác trưởng ban', 'Tung', 'giay', 'mớ giấy'),
     ],

@@ -51,7 +51,7 @@ export const TRO: Mon[] = [
 
 /** Danh mục Game 9x, 2k: nghịch cho vui trong máy, ngoài đời thì có lời dặn riêng ở thẻ Chơi thật. */
 export const THO: Mon[] = [
-  { id: 'treu-cho', ten: 'Trêu chó quanh làng', note: 'Ném dép, bắn súng phốc, cẩn thận đứt xích', cau: 'Chó ta ngày xưa thả rông khắp xóm, tối ngủ trước cổng giữ nhà. Đứa nào lớn lên ở quê cũng có một lần chạy rơi dép vì chó đuổi.' },
+  { id: 'treu-cho', ten: 'Trêu chó quanh làng', note: 'Nhòm rồi bắn súng phốc, chạy vòng quanh hai làng', cau: 'Chó ta ngày xưa thả rông khắp xóm, tối ngủ trước cổng giữ nhà. Đứa nào lớn lên ở quê cũng có một lần chạy rơi dép vì chó đuổi.' },
   { id: 'trom-oi', ten: 'Ăn trộm ổi', note: 'Bò trên cành hái ổi, nấp khi ông ra', cau: 'Ổi chấm muối ớt là món ăn vặt của cả tuổi thơ 9x. Quả hái ở nhà mình không hiểu sao chẳng ngon bằng.' },
   { id: 'be-ngo', ten: 'Bẻ ngô trộm', note: 'Bò giữa luống ngô, ném đất dụ chú Bính', cau: 'Ngô non nướng trên đống rơm cháy, ăn xong đứa nào miệng cũng đen nhẻm. Mùi ngô nướng là mùi của những buổi chiều chăn trâu.' },
   { id: 'tam-song', ten: 'Tắm sông, ao, hồ', note: 'Té nước, nhảy ùm, bơi bắt bạn', cau: 'Trưa hè, cả xóm ùm xuống khúc sông trước nhà. Có người lớn ngồi canh trên bờ mới được xuống nước, xưa thế nào nay vẫn thế.' },

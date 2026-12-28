@@ -6,7 +6,7 @@ Con số và lời thoại dưới đây là bản đang chạy trong game. Mu�
 
 | Thứ tự | Trò | Màn một | Ai đuổi | Nhặt dọc đường |
 |---|---|---|---|---|
-| 1 | Trêu chó quanh làng | Vô sân ông Sáu, ném dép, ném đất, bắn súng phốc vào con chó đang xích | Một tới bốn con chó | Viên bi |
+| 1 | Trêu chó quanh làng | Vào sân ông Sửu, nhòm rồi bắn súng phốc, ném dép, ném đất, rồi chạy bảy chặng quanh hai làng | Một tới bốn con chó | Viên bi |
 | 2 | Ăn trộm ổi | Bò trên cành hái ổi, ném trái xanh đánh lạc hướng, núp trong lá | Ông Năm, mức 2 trở lên thêm chó | Trái ổi |
 | 3 | Bẻ ngô trộm | Bò giữa luống ngô, ném cục đất dụ chú Ba đi chỗ khác | Chú Ba | Bắp ngô |
 | 4 | Tắm sông, ao, hồ | Bơi đuổi bắt, té nước, nhảy ùm, lặn, nhặt dép | Mẹ cầm chổi lông gà | Con cua |
@@ -45,7 +45,7 @@ Lúc ngắm có đường chấm bay và vòng tròn ở chỗ sẽ rơi. Vòng 
 | Ổi xanh | Cong | Trộm ổi |
 | Bùn | Cong, văng rộng | Ném bùn |
 
-Súng phốc là ống tre thụt quả xoan, đồ chơi có thật của thời 9x, không có thuốc nổ. Trò này dùng nó thay cho súng thật.
+Súng phốc là ống tre thụt quả xoan, đồ chơi có thật của thời 9x, không có thuốc nổ. Trên lưng súng buộc một ống nhòm bằng khúc trúc: ở trò nào cũng phải ghé mắt vào nhòm rồi mới bắn. Trò này dùng nó thay cho súng thật.
 
 ## Màn hai: luật chạy chung
 
@@ -84,45 +84,55 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 
 ## 1. Trêu chó quanh làng
 
-**Cảnh:** sân gạch nhà ông Sáu. Giữa sân có cái cọc, con chó bị xích đi qua đi lại, có vòng tròn dưới đất là chỗ nó với tới. Quanh sân có chum nước, đống củi, cái giếng để nấp, ụ rơm để leo, đống đất để vốc, gốc xoan rụng quả làm đạn súng phốc.
+**Cảnh:** sân gạch nhà ông Sửu. Giữa sân có cái cọc, con chó bị xích đi qua đi lại, vòng tròn dưới đất là chỗ nó với tới. Quanh sân có chum nước, đống củi, cái giếng để nấp, đống rơm để trèo, đống đất để vốc, gốc xoan rụng quả làm đạn súng phốc. Trên tường, trên chum, trên đống củi và nóc chuồng có năm cái lon để bắn.
 
 **Mở màn**
 
-- Mức dễ: "Con Vàng nhà ông Sáu bị xích kìa!", "Đứng ngoài vòng xích là nó không với tới."
-- Mức trung bình: "Con Mực này dữ nhất xóm nè!", "Tuột xích là leo lên ụ rơm liền nha!"
+- Mức dễ: "Con Vàng nhà ông Sửu bị xích kìa!", "Đứng ngoài vòng xích là nó không với tới."
+- Mức trung bình: "Con Mực này dữ nhất xóm đấy!", "Tuột xích là trèo ngay lên đống rơm nhé!"
 - Mức hơi khó: "Con Vàng bị xích, mà con Đốm thả rông kìa!"
-- Mức siêu khó: "Một con xích, hai con thả. Dám vô không?"
+- Mức siêu khó: "Một con xích, hai con thả. Dám vào không?"
 
 **Màn một: phá trong sân**
 
-1. Đi vòng quanh con chó, ném dép, ném đất hoặc bắn súng phốc cho thanh "Chó giận" đầy lên.
-2. Đứng càng sát vòng xích thì điểm nhân càng cao, tới ba lần. Bước vô trong vòng là nó ngoạm ống quần, phải bấm liên tục để giằng ra.
-3. Con chó không nằm một chỗ. Nó đi qua đi lại, ngửi đất, gầm gừ, chồm tới căng dây xích, né dép, gãi tai, tha dép đi mất.
-4. Nút Trêu: huýt sáo, giả tiếng mèo, gõ lon, lêu lêu.
-5. Chó giận tới mức nào đó thì tuột xích, rượt mình khắp sân 7 tới 9 giây. Chạy vòng vòng, leo lên ụ rơm, hoặc ném cho nó khựng lại. Hết giờ thì ông Sáu gọi nó về cột lại.
-6. Ồn quá thì ông Sáu bước ra hiên ngó. Đứng sát chum, củi hay giếng để nấp. Bị thấy thì ông thả chó.
-7. Từ mức ba có thêm chó thả rông trong sân. Ném khúc xương cho nó mải gặm.
-8. Thanh giận đầy thì dây xích đứt.
+1. Cầm súng phốc: giữ nút Bắn để ghé mắt vào ống nhòm, kéo cho vạch tới đích, vạch chuyển vàng thì buông tay. Chạm nhanh thì ống nhòm mở luôn, kéo để ngắm, bấm Bắn mới nổ, bấm Hạ súng để cất.
+2. Bắn trúng tai, trúng mông, trúng đuôi được điểm khác nhau. Bắn rơi đủ năm cái lon được thưởng. Mức dễ và trung bình có chấm vàng báo chỗ đón đầu.
+3. Ném dép, ném đất vẫn như cũ. Đứng càng sát vòng xích thì điểm nhân càng cao, tới ba lần. Bước vào trong vòng là nó ngoạm ống quần, phải bấm liên tục để giằng ra.
+4. Con chó không nằm một chỗ. Nó đi qua đi lại, ngửi đất, gầm gừ, chồm tới căng dây xích, né dép, gãi tai, tha dép đi mất.
+5. Nút Trêu: huýt sáo, giả tiếng mèo, gõ lon, lêu lêu.
+6. Chó giận tới mức nào đó thì tuột xích, đuổi mình khắp sân 7 tới 9 giây. Chạy vòng vòng, trèo lên đống rơm, hoặc ném cho nó khựng lại. Hết giờ thì ông Sửu gọi nó về buộc lại.
+7. Ồn quá thì ông Sửu bước ra hiên ngó. Đứng sát chum, củi hay giếng để nấp. Bị thấy thì ông thả chó.
+8. Từ mức ba có thêm chó thả rông trong sân. Ném khúc xương cho nó mải gặm.
+9. Thanh giận đầy thì dây xích đứt.
 
-**Chuyển cảnh:** "PHỰT! ĐỨT XÍCH RỒI!", cả bọn ùa qua cổng, máy quay lia ra sau lưng, nhạc dồn.
+**Chuyển cảnh:** "ĐỨT XÍCH RỒI!", cả bọn ùa qua cổng, máy quay lia ra sau lưng, nhạc dồn. Một bạn hét: "Đừng chạy về nhà, mẹ biết là ăn đòn đấy! Vòng ra đồng mau!"
 
-**Lúc chạy**
+**Màn hai: bảy chặng quanh hai làng**
 
-- Các bạn: "Tại mày đó, chọc nó chi!", "Đừng quay lại nhìn!", "Dép tao đâu rồi?", "Mẹ ơi cứu con!"
-- Ném khúc xương: "Chó mải gặm xương!"
+| Chặng | Cảnh | Chuyện xảy ra |
+|---|---|---|
+| 1. Xóm nhà ông Sửu | Tường gạch, cổng ngõ | Lấy đà, né chum, né rào |
+| 2. Cánh đồng | Bờ ruộng, ruộng lúa, ruộng ngô | Nhảy qua mương |
+| 3. Con đê | Lên dốc, gió thổi, sông ở một bên | Cuối đê nhặt mo cau, ngồi lên trượt xuống dốc, bay qua con mương to |
+| 4. Lũy tre làng Hạ | Tre hai bên, rào tre chắn kín đường | Tìm lỗ rào mà chui, chó to nên phải vòng |
+| 5. Chợ làng Hạ | Quầy hàng, bà bán rau, sạp hoa quả | Né sạp, né thúng, rồi nấp sau đống rơm. Chó đánh hơi vòng quanh, phải nín thở đúng lúc |
+| 6. Bờ sông | Cầu tre lắc lư, vài nhịp gãy | Chạy vào giữa cầu, nhảy qua chỗ gãy |
+| 7. Về xóm mình | Cổng nhà hiện ra phía trước | Nước rút |
+
+Đang chạy vẫn ngoái lại bắn được: giữ nút Bắn là nhìn qua ống nhòm về phía sau.
 
 **Bốn mức**
 
-| Mức | Tên | Đường chạy | Chó |
-|---|---|---|---|
-| Dễ | Chó nhà hàng xóm | 250 m, trong làng | Con Vàng bị xích, tuột một lần |
-| Trung bình | Chó dữ đầu ngõ | 340 m, thêm ruộng ngô | Con Mực bị xích, tuột hai lần. Lúc chạy có thêm con Vàng |
-| Hơi khó | Đại hội chó đuổi | 430 m, thêm cánh đồng, ngã rẽ, cổng làng | Con Vàng bị xích, con Đốm thả rông. Lúc chạy có thêm một con |
-| Siêu khó | Chạy xuyên làng | 560 m, qua đồng, bờ sông | Con Mực bị xích, tuột ba lần, hai con thả rông. Lúc chạy có bốn con, đường cua gắt |
+| Mức | Đường chạy | Chó |
+|---|---|---|
+| Dễ | 528 m | Con Vàng bị xích, tuột một lần |
+| Trung bình | 600 m | Con Mực bị xích, tuột hai lần. Lúc chạy có thêm con Vàng |
+| Hơi khó | 720 m | Con Vàng bị xích, con Đốm thả rông. Lúc chạy có thêm một con |
+| Siêu khó | 816 m | Con Mực bị xích, tuột ba lần, hai con thả rông. Lúc chạy có bốn con |
 
 **Kết**
 
-- *Về tới nhà:* đóng cổng cái rầm. Chó ngồi ngoài vẫy đuôi, hóa ra nó chỉ giữ nhà. "Mai mang cục xương sang xin lỗi nó nha."
+- *Về tới nhà:* chó ngậm chiếc dép chạy theo, ngồi xuống nhả ra trước mặt. Hóa ra nó đuổi qua hai làng chỉ để trả dép. "Mai mang cục xương sang xin lỗi nó nhé."
 - *Bị tóm:* chó không cắn. Nó liếm cho một mặt nước miếng, hoặc ngoạm ống quần kéo lại đòi chơi tiếp.
 
 **Lời dặn trong game:** không trêu, không ném đồ vào chó thật. Thẻ "Chơi thật" chỉ cách chơi có một bạn đóng vai chó, và cách xử lý khi gặp chó lạ hoặc lỡ bị cắn.
