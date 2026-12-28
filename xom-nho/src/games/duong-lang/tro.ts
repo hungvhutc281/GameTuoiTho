@@ -17,23 +17,23 @@ export interface Man1 {
 }
 /** Đồ nghề đưa cho màn một: sân khấu, mình là ai, bạn là ai. */
 export interface Canh { s: Stage; K: KhungDuong; me: Nguoi; minh: number; ban: { ng: Nguoi; i: number }[]; muc: number; lanDau: boolean; nguoi(k: string, d: Dang): Nguoi; cho(k: string, g: GiongCho): Cho }
-export interface KichBan { de: [De, De, De, De]; thu: De; vung: (muc: number) => Vung[]; man1: (c: Canh) => Man1; chay: (c: Canh, x: Xong) => TroChay }
+export interface KichBan { de: [De, De, De, De]; thu: De; vung: (muc: number) => Vung[]; /** Trò chạy qua nhiều chặng thì kể rõ từng khúc 24 mét là cảnh nào. */ khuc?: (muc: number) => Vung[]; man1: (c: Canh) => Man1; chay: (c: Canh, x: Xong) => TroChay }
 
-interface SanKhau { K: KhungDuong; be: Nguoi[]; khac: Map<string, Nguoi | Cho>; xem: Set<number>; /** Dọn cảnh màn đầu của ván trước. */ don: (() => void) | null }
+interface SanKhau { K: KhungDuong; be: Nguoi[]; khac: Map<string, Nguoi | Cho>; xem: Set<number>; /** Dọn cảnh màn đầu của ván trước. */ don: (() => void) | null; /** Đoạn chạy của ván trước. */ chay?: CuocChay | null }
 let san: SanKhau | null = null;
 /** Tấm nháp một chấm: lúc chạy bù thì chữ và nút vẽ vào đây, không hiện ra. */
 const nhap = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d')!;
 
 export function taoTro(kb: KichBan) {
   return (s: Stage): Game => {
-    const S = (san ??= (() => { const K = new KhungDuong(s.khung); return { K, be: BAN_CHAY.map((b) => K.nguoi(b.dang)), khac: new Map(), xem: new Set(), don: null }; })()), { K } = S, muc = s.practice ? 0 : Math.min(3, s.level), de = { ...(s.practice ? kb.thu : kb.de[muc]) }, minh = s.kieu;
+    const S = (san ??= ((): SanKhau => { const K = new KhungDuong(s.khung); return { K, be: BAN_CHAY.map((b) => K.nguoi(b.dang)), khac: new Map(), xem: new Set(), don: null }; })()), { K } = S, muc = s.practice ? 0 : Math.min(3, s.level), de = { ...(s.practice ? kb.thu : kb.de[muc]) }, minh = s.kieu;
     if (s.nhuong) { de.cach += s.nhuong * 1.5; de.nhip *= 1 + s.nhuong * 0.08; }
-    S.don?.(); S.don = null; nhacDoan(null); K.anDuong = K.anSau = false; K.co(s.w, s.h); K.doiTroi(s.canh); K.datDuong(null); const vs = kb.vung(s.practice ? 0 : muc), dai = de.dai; K.doiVung((i) => (i < 0 ? vs[0] : i * 24 > dai - 50 ? vs[vs.length - 1] : vs[Math.min(vs.length - 1, Math.floor((i * 24) / (dai / vs.length)))]), dai);
+    S.don?.(); S.don = null; S.chay?.don(); S.chay = null; nhacDoan(null); K.anDuong = K.anSau = false; K.co(s.w, s.h); K.doiTroi(s.canh); K.datDuong(null); const vs = kb.vung(s.practice ? 0 : muc), kh = de.chang && kb.khuc?.(muc), dai = de.dai; K.doiVung((i) => (kh ? kh[Math.max(0, Math.min(kh.length - 1, i))] : i < 0 ? vs[0] : i * 24 > dai - 50 ? vs[vs.length - 1] : vs[Math.min(vs.length - 1, Math.floor((i * 24) / (dai / vs.length)))]), dai);
     for (const n of S.be) { n.hien(false); n.mangDep(true, true); n.root.rotation.set(0, 0, 0); n.thang(); } for (const n of S.khac.values()) n.hien(false);
     const C: Canh = { s, K, me: S.be[minh], minh, muc, lanDau: !S.xem.has(muc), ban: [0, 1, 2, 3].filter((i) => i !== minh).map((i) => ({ ng: S.be[i], i })),
       nguoi(k, d) { let n = S.khac.get(k) as Nguoi | undefined; if (!n) { n = K.nguoi(d); S.khac.set(k, n); } n.hien(true); return n; }, cho(k, g) { let n = S.khac.get(k) as Cho | undefined; if (!n) { n = K.cho(g); S.khac.set(k, n); } n.hien(true); return n; } };
     C.me.hien(true); for (const b of C.ban) b.ng.hien(true); const m1 = kb.man1(C); S.don = () => { m1.don?.(); K.donThu(); }; let chay: CuocChay | null = null, truoc = 0, duHinh = false;
-    const vao = () => { const x = m1.xong!; if (!m1.donSau) { S.don?.(); S.don = null; } K.anDuong = false; de.duoi *= x.nhanh ?? 1; const t = kb.chay(C, x); if (x.duoi) t.duoi = x.duoi; chay = new CuocChay(s, K, t, de, C.me, minh, C.ban, Math.max(3.4, de.cach + x.cach), x.dan); chay.c.diemThuong = x.thuong; chay.c.nho = x.nho ?? 0; S.xem.add(muc); };
+    const vao = () => { const x = m1.xong!; if (!m1.donSau) { S.don?.(); S.don = null; } K.anDuong = false; de.duoi *= x.nhanh ?? 1; const t = kb.chay(C, x); if (x.duoi) t.duoi = x.duoi; chay = new CuocChay(s, K, t, de, C.me, minh, C.ban, Math.max(3.4, de.cach + x.cach), x.dan); S.chay = chay; chay.c.diemThuong = x.thuong; chay.c.nho = x.nho ?? 0; S.xem.add(muc); };
     const buoc = (dt: number, c: Ctx) => { if (!chay) { m1.frame(dt, c); if (m1.xong) vao(); return; } if (S.don && chay.c.s > (m1.donSau ?? 0)) { S.don(); S.don = null; } chay.frame(dt, c); };
     return {
       nhieuNgon: true,

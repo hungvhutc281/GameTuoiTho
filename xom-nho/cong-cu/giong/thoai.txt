@@ -15,7 +15,33 @@ be vui: Ném cho con Đốm khựng lại rồi chạy.
 be vui: Có cục xương thì để dành nhé!
 be do: Một con xích, hai con thả. Dám vào không? => Một con xích... hai con thả. Dám vào không?
 be lo: Dây xích con Mực mòn lắm rồi… => Dây xích con Mực... mòn lắm rồi...
-be goi: Xích đứt là chạy thẳng về nhà nhé!
+be goi: Xích đứt là chạy vòng ra đồng nhé!
+be khe: Nhòm kỹ rồi hãy bắn nhé!
+be vui: Bắn cái lon trên tường kìa!
+be goi: Đừng chạy về nhà, mẹ biết là ăn đòn đấy! Vòng ra đồng mau! => Đừng! Đừng chạy về nhà! Mẹ biết là ăn đòn đấy! Vòng ra đồng mau!
+be cuoi: Dẫn nó chạy vòng quanh làng cho nó mệt đi! => Hi hi! Dẫn nó chạy vòng quanh làng cho nó mệt đi!
+be goi: Nhảy qua mương đi, chó ngại nước lắm!
+be goi: Chạy theo bờ ruộng, đừng giẫm vào lúa!
+be goi: Lên đê đi! Cuối đê có mo cau để trượt đấy!
+be ngac: Trên đê gió mát thật, mà nó vẫn đuổi kìa! => Trên đê gió mát thật... Ối! Mà nó vẫn đuổi kìa!
+be vui: Chui qua lỗ rào đi, nó to thế nào cũng kẹt!
+be goi: Cúi thấp xuống mà chui!
+be lo: Xin lỗi bà, cho cháu chạy nhờ ạ! => Xin lỗi bà! Cho cháu chạy nhờ ạ!
+be goi: Cuối chợ có đống rơm, nấp vào đấy!
+be goi: Phía trước là cầu tre, chạy vào giữa nhé!
+be lo: Cầu tre gãy mấy nhịp, nhớ mà nhảy! => Cầu tre gãy mấy nhịp... nhớ mà nhảy!
+be vui: Đến xóm mình rồi, cố lên!
+be vui: Kia rồi, cổng nhà mình kia rồi! => A! Kia rồi! Cổng nhà mình kia rồi!
+be khe: Suỵt! Nằm im! => Suỵt... nằm im!
+be khe: Đừng thở mạnh!
+be khe: Nó đi rồi! Chạy khẽ thôi! => Phù... nó đi rồi! Chạy khẽ thôi!
+be vui: Thoát rồi! Đi mau!
+be goi: Nó thấy rồi! Chạy mau! => Á! Nó thấy rồi! Chạy mau!
+be goi: Lộ rồi, chạy đi! => Lộ rồi! Chạy đi!
+be ngac: Ơ, nó mang dép trả cho tớ này! => Ơ... nó mang dép trả cho tớ này!
+be cuoi: Thế mà cả bọn chạy hết hai làng! => Ha ha! Thế mà cả bọn chạy hết hai làng!
+be ngac: Nó vẫn đuổi kìa! => Ối! Nó vẫn đuổi kìa!
+be vui: Á á á, nhanh quá! => Á! Á! Nhanh quá!
 be khe: Vào khẽ thôi nhé…
 be vui: Hôm nay ném trúng cho mà xem!
 be khe: Suỵt, con Vàng kìa! => Suỵt... con Vàng kìa!
