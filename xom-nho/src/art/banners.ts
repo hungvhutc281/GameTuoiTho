@@ -106,29 +106,6 @@ export function giengNuoc(c: Ctx, w: number, h: number, bare = false) {
   for (let i = 0; i < 14; i++) grass(c, rnd() * w * 0.45, h * (0.92 + rnd() * 0.08), h * 0.06, rnd);
 }
 
-/** Cổng làng ở trang đầu. Biển tên nằm giữa khoảng 24% tới 60% chiều cao. */
-export function congLang(c: Ctx, w: number, h: number) {
-  const rnd = seeded(7), g = h * 0.8, x0 = w * 0.1, x1 = w * 0.9, cx = w / 2, wall = '#efc15a';
-  sky(c, w, h, [[0, '#5fb0c2'], [0.5, '#b6dac6'], [0.8, '#f8dda6']]);
-  cloud(c, w * 0.12, h * 0.14, w * 0.2); cloud(c, w * 0.92, h * 0.2, w * 0.18, 'rgba(255,255,255,.6)');
-  hills(c, w, g, h * 0.18, '#9cc6a8', rnd); paddies(c, w, g - 1, h, rnd);
-  areca(c, w * 0.045, h * 0.98, h * 0.82, -4); areca(c, w * 0.965, h * 0.98, h * 0.74, 5);
-  bamboo(c, -8, h, w * 0.2, h * 0.34, rnd, '#4d8154'); bamboo(c, w * 0.86, h, w * 0.2, h * 0.3, rnd, '#5f9160');
-  // Thân cổng tường vôi, vòm ở giữa nhìn thấu ra đồng
-  const aw = w * 0.17, ay = h * 0.78;
-  c.beginPath(); c.moveTo(x0, h + 4); c.lineTo(x0, h * 0.2); c.lineTo(x1, h * 0.2); c.lineTo(x1, h + 4); c.lineTo(cx + aw, h + 4); c.lineTo(cx + aw, ay); c.bezierCurveTo(cx + aw, h * 0.6, cx - aw, h * 0.6, cx - aw, ay); c.lineTo(cx - aw, h + 4); c.closePath();
-  c.fillStyle = wall; c.fill(); c.strokeStyle = '#2b1d15'; c.lineWidth = 2.6; c.lineJoin = 'round'; c.stroke();
-  c.save(); c.clip(); c.fillStyle = 'rgba(130,75,20,.2)'; for (let i = 0; i < 14; i++) { c.beginPath(); c.ellipse(x0 + rnd() * (x1 - x0), h * (0.62 + rnd() * 0.4), 8 + rnd() * 26, 3 + rnd() * 9, 0, 0, TAU); c.fill(); } c.fillStyle = 'rgba(60,90,40,.35)'; c.fillRect(x0, h * 0.94, x1 - x0, h * 0.06); c.restore();
-  for (const x of [x0, x1]) { const d = w * 0.028; poly(c, [x - d, h + 4, x - d, h * 0.2, x + d, h * 0.2, x + d, h + 4], '#e0a942', 2.4); poly(c, [x - d * 1.5, h * 0.2, x - d * 1.5, h * 0.155, x + d * 1.5, h * 0.155, x + d * 1.5, h * 0.2], '#a5492f', 2.2); }
-  for (const d of [-1, 1]) { const x = cx + d * w * 0.275; poly(c, [x - w * 0.05, h * 0.96, x - w * 0.05, h * 0.72, x + w * 0.05, h * 0.72, x + w * 0.05, h * 0.96], '#c23a24', 2); c.fillStyle = '#ffe9b0'; c.font = `400 ${h * 0.085}px Bungee, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(d < 0 ? 'VUI' : 'KHỎE', x, h * 0.84, w * 0.09); }
-  // Con đường làng
-  poly(c, [cx - aw + 3, h + 2, cx - aw * 0.3, g + 2, cx + aw * 0.3, g + 2, cx + aw - 3, h + 2], '#d8a669', 0);
-  // Mái ngói đầu đao
-  c.fillStyle = '#b4543a'; c.strokeStyle = '#2b1d15'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(w * 0.15, h * 0.225); c.quadraticCurveTo(w * 0.2, h * 0.2, w * 0.26, h * 0.075); c.lineTo(w * 0.74, h * 0.075); c.quadraticCurveTo(w * 0.8, h * 0.2, w * 0.85, h * 0.225); c.quadraticCurveTo(cx, h * 0.245, w * 0.15, h * 0.225); c.fill(); c.stroke();
-  c.strokeStyle = 'rgba(70,20,10,.4)'; c.lineWidth = 1.5; for (let i = 1; i < 15; i++) { const k = i / 15; c.beginPath(); c.moveTo(w * (0.26 + 0.48 * k), h * 0.08); c.lineTo(w * (0.17 + 0.66 * k), h * 0.226); c.stroke(); }
-  poly(c, [w * 0.245, h * 0.085, w * 0.245, h * 0.05, w * 0.755, h * 0.05, w * 0.755, h * 0.085], '#e0a942', 2.2);
-}
-
 export const BANNER: Record<Part, (c: Ctx, w: number, h: number) => void> = { choi: sanDinh, tho: anh('banner', 0.44), lam: hienNha, chuyen: gocDa, toan: (c, w, h) => giengNuoc(c, w, h) };
 
 /** Nền làm đồ chơi: hiên nhà nhìn ra đồng ở trên, chiếu cói ở dưới. */

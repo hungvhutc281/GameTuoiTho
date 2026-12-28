@@ -113,6 +113,7 @@ export class NguoiThat {
     this.loi = { ds, t: 0, nhip: giay ? kep(giay / ds.length, 0.12, 0.5) : 0.235, song: don && song, don };
   }
   get dangNoi() { return !!this.loi; }
+  get dangChop() { return this.chop < 0; }
   im() { this.loi = null; this.noi = false; }
   /** Chỗ lòng bàn tay, theo toạ độ thế giới. */
   long(s: Ben, ra = new Vector3()) { const b = this.t.x['tay' + s]; return ra.set((s === 'T' ? -1 : 1) * 0.16, -this.t.k.tay[1] * 0.36, 0.05).applyMatrix4(b.matrixWorld); }

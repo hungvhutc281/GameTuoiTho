@@ -72,10 +72,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Trang đầu */
 .gate { position: relative; margin: 0 calc(var(--le) * -1) 14px; }
 .nut-man { position: absolute; left: 12px; top: max(10px, env(safe-area-inset-top)); }
-.gate canvas { width: 100%; height: clamp(150px, 25vh, 215px); border-bottom: 3px solid var(--ink); }
-.gate div { position: absolute; inset: 26.5% 0 auto; text-align: center; }
-.gate h1 { font: var(--bien); font-size: clamp(1.7rem, min(9.6vw, 5.2vh), 2.5rem); color: var(--son); }
-.gate p { margin-top: 2px; font-size: .88rem; font-weight: 700; }
+/* Ảnh cổng đình: chữ nằm ở khoảng trời phía trên mái. Màn từ 640px dùng ảnh nối dài hai bên */
+.gate img { display: block; width: 100%; height: clamp(188px, 31vh, 66vw); object-fit: cover; object-position: 50% 34%; background: #a9dbe0; border-bottom: 3px solid var(--ink); }
+.gate div { position: absolute; inset: max(16px, env(safe-area-inset-top)) 58px auto; text-align: center; }
+.gate h1 { font: var(--bien); font-size: clamp(1.7rem, min(9.6vw, 5.2vh), 2.5rem); color: var(--son); -webkit-text-stroke: 7px var(--trang); paint-order: stroke fill; }
+.gate p { margin: 2px -20px 0; white-space: nowrap; font-size: .88rem; font-weight: 700; text-shadow: 0 0 5px #fff, 0 0 5px #fff, 0 0 9px #fff; }
 /* Bảng "Ủng hộ tác giả", xem ung-ho.ts: máy dọc thì mã QR ở trên, máy ngang mà thấp thì mã bên trái, tài khoản bên phải */
 .ung-ho { --qr: min(66.7vw, 100dvh - 310px, 560px); width: max-content; max-width: none; max-height: none; padding: 0; color: var(--ink); background: none; border: 0; overflow: visible; }
 .ung-ho::backdrop { background: rgba(35, 18, 10, .55); }
@@ -556,7 +557,7 @@ button.tinrow { width: 100%; text-align: left; }
 @media (min-width: 700px) {
   :root { --le: max(26px, calc((100vw - var(--hat) - 1120px) / 2)); }
   .page.craft, .page:has(.keeps) { --le: max(26px, calc((100vw - var(--hat) - 760px) / 2)); }
-  .gate canvas { height: clamp(190px, 34vh, 340px); }
+  .gate img { height: clamp(210px, 44vh, 500px); object-position: 50% 10%; }
   .gate h1 { font-size: clamp(2.2rem, min(6vw, 7.4vh), 4rem); }
   .gate p { font-size: 1.05rem; }
   .gate { margin-bottom: 20px; }
@@ -652,7 +653,7 @@ button.tinrow { width: 100%; text-align: left; }
   .tap-anh figure { flex-basis: min(82%, 210px); }
   .chi-hinh canvas { height: clamp(76px, 25vh, 128px); }
   .panel.chi { padding-block: 8px 0; }
-  .gate canvas { height: 44vh; }
+  .gate img { height: 50vh; object-position: 50% 0; }
   .banner canvas { height: 38vh; }
   .khus { grid-template-columns: repeat(3, 1fr); }
   .khu canvas { height: 92px; }

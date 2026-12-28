@@ -43,6 +43,8 @@ export interface Stage {
   /** Thua liền mấy ván thì máy nhường 0, 1 hoặc 2 nấc. Chỉ có ở mức Dễ và Trung bình. */
   readonly nhuong: number;
   prompt(text: string, strong?: boolean): void;
+  /** Mép dưới của lời nhắc đang hiện, để thứ khác né chỗ; không có lời nhắc thì là 0. */
+  readonly dayNhac: number;
   stat(i: 0 | 1, v: string | number): void;
   lives(n: number): void;
   float(text: string, x: number, y: number, color?: string, size?: number, life?: number): void;
@@ -232,7 +234,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const dich = (l: number, g = goalOf(l)) => K()?.dich?.(l, soBan) ?? info.goalText(g, l, phut);
   /** Mấy người thật ngồi trước máy. */
   const soThat = () => (practice ? 1 : K()?.chuyen ? soBan : n);
-  let promptText = '';
+  let promptText = '', dayNhac = 0;
   // Mảng cấp sẵn, dùng lại liên tục để trình duyệt không phải dọn bộ nhớ giữa ván.
   const floats: Float[] = Array.from({ length: 10 }, () => ({ text: '', x: 0, y: 0, t: 9, life: 1, size: 20, color: '#fff' }));
   const dust: Dust[] = Array.from({ length: 48 }, () => ({ x: 0, y: 0, vx: 0, vy: 0, t: 9, life: 1, r: 1, color: '' }));
@@ -253,10 +255,11 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     get soBan() { return practice ? Math.min(4, soBan) : soBan; },
     get khung() { return scene; },
     get nhuong() { return n > 1 || practice ? 0 : nhuong(level); },
+    get dayNhac() { return promptText ? dayNhac : 0; },
     prompt(text, strong = false) {
       if (text === promptText) return;
       promptText = text;
-      if (text) promptEl.textContent = text; // khi ẩn thì giữ chữ cũ cho mờ dần
+      if (text) { promptEl.textContent = text; dayNhac = promptEl.offsetTop + promptEl.offsetHeight; } // khi ẩn thì giữ chữ cũ cho mờ dần
       if (text && practice && !dangDoc() && !daNhac.has(text) && coGiong(text)) { daNhac.add(text); doc(text); } // ván chơi thử thì cô đọc lời nhắc, mỗi câu một lần
       promptEl.classList.toggle('strong', strong);
       promptEl.classList.toggle('show', text !== '');

@@ -1,4 +1,4 @@
-import { BANNER, congLang } from '../art/banners.ts';
+import { BANNER } from '../art/banners.ts';
 import { BI, kid } from '../art/figures.ts';
 import { heoDat } from '../art/heo-dat.ts';
 import { napTinh } from '../art/nguoi-that.ts';
@@ -17,7 +17,7 @@ export function home(root: HTMLElement) {
   const got = KY_VAT.filter(hasKeep).length;
   root.innerHTML = `
     <main class="page home">
-      <header class="gate"><canvas data-gate aria-hidden="true"></canvas><div><h1>Xóm Nhỏ</h1><p>Chơi trò xưa, nghe chuyện nước mình</p></div>${nutMan()}${nutTieng()}</header>
+      <header class="gate"><picture><source media="(min-width: 640px)" srcset="./img/cong-lang-rong.webp" width="2493" height="722"><img src="./img/cong-lang.webp" width="1093" height="722" alt="Cổng đình làng, mái ngói đỏ, sân gạch"></picture><div><h1>Xóm Nhỏ</h1><p>Chơi trò xưa, nghe chuyện nước mình</p></div>${nutMan()}${nutTieng()}</header>
       <nav class="khus" aria-label="Các góc trong xóm">
         ${PARTS.map((p) => {
           const all = DANH_MUC[p], won = all.filter((m) => wonAny(p, m.id)).length, word = p === 'chuyen' ? 'chuyện' : p === 'lam' ? 'món' : p === 'toan' ? 'bài' : 'trò';
@@ -33,7 +33,6 @@ export function home(root: HTMLElement) {
   chinh.onclick = () => { sfx.tap(); void hoiTen(0, 1).then(() => { chinh.querySelector('b')!.textContent = tenChinh(); }); };
   const offs = [
     paintInto(root.querySelector('[data-minh]')!, (c, w, h) => { c.clearRect(0, 0, w, h); kid(c, w / 2, h * 1.5, h * 1.5, BI, { view: 'front', stride: 0, running: false, arm: 0.2, mood: 'cuoi' }); }),
-    paintInto(root.querySelector('[data-gate]')!, congLang),
     paintInto(root.querySelector('[data-tin]')!, (c, w, h) => { c.clearRect(0, 0, w, h); tinBox(c, w / 2, h * 0.86, w * 0.9); }),
     paintInto(root.querySelector('[data-heo]')!, heoDat),
     ...PARTS.map((p) => paintInto(root.querySelector(`[data-khu="${p}"]`)!, BANNER[p])),

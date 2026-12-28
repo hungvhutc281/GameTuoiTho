@@ -1,32 +1,18 @@
 // Đồ nghề chung cho màn đầu của các trò 9x, 2k: bóng nói, cần điều khiển, nền đất, thanh đo ở mép trên.
-import { thoai, type VaiNoi } from '../../am/thoai.ts';
 import { INK, type Ctx } from '../../art/figures.ts';
 import { choCan, veCan } from '../../engine/can.ts';
 import type { Stage } from '../../engine/shell.ts';
-import { clamp } from '../../engine/util.ts';
 import type { Clay } from '../../stories/clay.ts';
 import type { KhungDuong } from './khung-duong.ts';
-import { Cho, Nguoi } from './nguoi3d.ts';
+import { LoiBay } from './loi-bay.ts';
 import { le } from './nut-bam.ts';
-import { bongNoi, chuTo, chuVua, hop, vua } from './ve-tren.ts';
+import { chuTo, chuVua, hop, vua } from './ve-tren.ts';
 
 const { PI, sin, hypot, min, max } = Math, TAU = PI * 2;
 
-/** Nhân vật cất tiếng nói câu trong bóng nói, trả về số giây. Tiếng tới từ phía người đó đứng; mỗi đứa trẻ cao thấp khác nhau một chút cho dễ nhận. */
-export function catTieng(ai: Nguoi | Cho, chu: string): number {
-  if (ai instanceof Cho) return 0; const d = ai.d, vai: VaiNoi = d.giong ? d.giong[0] : d.lon ? (d.nu ? (d.gia ? 'ba' : 'me') : d.gia ? 'ong' : 'chu') : d.nu ? 'gai' : 'trai';
-  return thoai(chu, vai, { ben: ai.root.position.x * 0.09, cao: d.giong ? d.giong[1] : d.lon ? 0 : (([...d.ao].reduce((a, k) => a + k.charCodeAt(0), 0) % 5) - 2) * 0.45 });
-}
-
-/** Lời nói bay theo đầu nhân vật, mỗi lúc nhiều nhất hai câu. */
-export class LoiNoi {
-  private ds: { ai: Nguoi | Cho; chu: string; t: number; dai: number }[] = [];
-  noi(ai: Nguoi | Cho, chu: string, dai = 1.6) { dai = max(dai, catTieng(ai, chu) + 0.1); this.ds = this.ds.filter((x) => x.ai !== ai).slice(-1); this.ds.push({ ai, chu, t: 0, dai }); if (!(ai instanceof Cho)) ai.that?.doc(chu, dai * 0.86); }
-  xoa() { this.ds = []; }
-  ve(c: Ctx, K: KhungDuong, s: Stage, dt: number, tren: number) {
-    for (const x of this.ds) x.t += dt; this.ds = this.ds.filter((x) => x.t < x.dai); const tranh: { x: number; y: number; w: number; h: number }[] = [];
-    for (const x of this.ds) { const p = x.ai.root.position, cao = x.ai instanceof Cho ? x.ai.cao : x.ai.cao, [px, py, thay] = K.chieu(p.x, p.y + cao + 0.1, p.z); if (thay) bongNoi(c, x.chu, clamp(px, 24, s.w - 24), max(py, tren + 44), s.w, min(1, x.t * 6), tren, tranh); }
-  }
+/** Lời nói của màn đầu: thẻ có ảnh mặt người nói bay ngang hàng trên cùng, xem loi-bay.ts. `tren` là mép dưới của các bảng phía trên. */
+export class LoiNoi extends LoiBay {
+  ve(c: Ctx, K: KhungDuong, s: Stage, dt: number, tren: number) { const y0 = ytren(s); if (s.w < 560 && s.h >= 480 && tren > y0 + 10 && tren < y0 + 88) tren = y0 + 88; /* máy dọc: xuống dưới thẻ tên người chơi ở góc phải */ super.ve(c, K, s, dt, tren); }
 }
 
 /** Cần điều khiển nằm sẵn ở góc trái dưới; chạm chỗ khác thì cần chạy tới chỗ đó. Phím mũi tên cũng dùng được. */
