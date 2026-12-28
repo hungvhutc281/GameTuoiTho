@@ -7,7 +7,7 @@ import '@fontsource/be-vietnam-pro/latin-700.css';
 import './styles.css';
 import './man-hinh.ts';
 import { khiTrang } from './am/phoi.ts';
-import { can, nhuongLoi, sfx, tuMoTieng } from './audio.ts';
+import { can, nhuongLoi, sfx } from './audio.ts';
 import { KHU, PARTS, monOf, type Part } from './content.ts';
 import { napNguoi } from './art/nguoi-that.ts';
 import { napVat } from './art/vat-that.ts';
@@ -115,8 +115,8 @@ addEventListener('hashchange', () => void show());
 addEventListener('click', (e) => { if ((e.target as Element).closest?.('a[href^="#"]')) sfx.tap(); }, true);
 // Chữ trên canvas cần phông sẵn sàng; chờ tối đa 1,2 giây rồi vẫn chạy.
 const fonts = Promise.all([document.fonts.load('400 20px Bungee', 'Đ'), document.fonts.load('700 16px "Be Vietnam Pro"', 'Đ')]);
-// Cùng lúc đó thử phát tiếng, để trang đầu hiện ra là đã có nhạc.
-void Promise.all([Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).catch(() => {}), coTen() ? moCong() : tuMoTieng()]).then(() => coTen() || hoiTen(0, 1, true)).then(show); // khách mới thì bảng hỏi tên thay luôn màn mở cổng
+// Cổng phủ lên trước, trang đầu dựng sẵn ở dưới. Khách mới thì vào cổng xong mới hỏi tên, có tên rồi mới dựng trang.
+void Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).catch(() => {}).then(() => { const vao = moCong(); return coTen() ? undefined : vao.then(() => hoiTen(0, 1, true)); }).then(show);
 // Trang đầu hiện xong mới tải tiếng và phần mã hay dùng, để không giành mạng với chữ và hình.
 const tietKiem = !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
 if (!tietKiem) setTimeout(() => { void can('chung'); void import('./pages/lists.ts').catch(() => {}); }, 2500);

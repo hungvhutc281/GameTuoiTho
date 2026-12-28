@@ -25,12 +25,13 @@
       /* Hiện ngay khi vừa mở link, trước khi tải xong phần còn lại */
       html, body { margin: 0; height: 100%; background: #17423d; }
       .mo-cua { height: 100%; display: grid; place-content: center; justify-items: center; gap: 12px; background: #fbe3a0; color: #2b1d15; font: 700 1.1rem system-ui, sans-serif; }
-      .mo-cua img { width: 92px; height: 92px; animation: lac 1.1s ease-in-out infinite alternate; }
-      @keyframes lac { from { rotate: -9deg; } to { rotate: 9deg; } }
+      .mo-cua img { width: min(64vw, 38vh, 340px); height: auto; border-radius: 50%; }
+      .mo-cua span:not(.btn) { animation: nhay 1s ease-in-out infinite alternate; }
+      @keyframes nhay { from { opacity: 1; } to { opacity: .45; } }
     </style>
   </head>
   <body>
-    <div id="app"><div class="mo-cua"><img src="./icon.svg" alt="" width="92" height="92" />Xóm Nhỏ đang mở cổng…</div></div>
+    <div id="app"><div class="mo-cua"><img src="./img/logo.webp" alt="" width="560" height="560" fetchpriority="high" /><span>Xóm Nhỏ đang mở cổng…</span></div></div>
     <noscript>Trò chơi cần bật JavaScript.</noscript>
     <script type="module" src="/src/main.ts"></script>
   </body>

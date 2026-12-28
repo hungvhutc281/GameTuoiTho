@@ -37,7 +37,7 @@ const min4 = (x: number) => Math.min(4, x);
 export const hang = (diem: number[]) => diem.map((d) => 1 + diem.filter((x) => x > d).length);
 
 /** Trước mỗi lượt: đưa máy cho ai, và người trước được bao nhiêu. */
-export function moiLuot(el: HTMLElement, o: { mon: string; n: number; luot: number; diem: number[]; don: string; luat: string }, choi: () => void, doi: () => void) {
+export function moiLuot(el: HTMLElement, o: { mon: string; n: number; luot: number; diem: number[]; don: string; luat: string }, choi: () => void, doi: () => void, xuong?: { nut: string; mo: () => void }) {
   const v = NGUOI[o.luot], tuoi = save.nguoi[o.luot]?.tuoi, cau = LUOT(v.ten, !o.luot);
   el.hidden = false;
   el.innerHTML = `
@@ -47,7 +47,7 @@ export function moiLuot(el: HTMLElement, o: { mon: string; n: number; luot: numb
       <h3>${o.luot ? `Đưa máy cho ${v.ten}` : `${v.ten} chơi trước`}</h3>
       ${o.luot ? `<ul class="so">${o.diem.map((d, i) => `<li style="--m:${NGUOI[i].mau}"><b>${NGUOI[i].ten}</b><span>${d} ${o.don}</span></li>`).join('')}</ul>` : `<p class="sub">${o.luat}</p>`}
       <button class="btn main" data-a>${v.ten} sẵn sàng</button>
-      ${o.luot ? '' : '<button class="btn" data-b>Đổi số người</button>'}
+      ${xuong ? `<button class="btn" data-c>${xuong.nut}</button>` : ''}${o.luot ? '' : '<button class="btn" data-b>Đổi số người</button>'}
     </div>`;
   paintInto(el.querySelector('.vai')!, (c, w, h) => {
     c.clearRect(0, 0, w, h);
@@ -55,7 +55,7 @@ export function moiLuot(el: HTMLElement, o: { mon: string; n: number; luot: numb
     c.globalAlpha = 1;
   });
   doc(coGiong(cau) ? cau : LUOT_CHUNG[o.luot ? 1 : 0], { tre: 0.25 });
-  bam(el, '[data-a]', () => { sfx.close(); choi(); }); bam(el, '[data-b]', () => { sfx.tap(); doi(); });
+  bam(el, '[data-a]', () => { sfx.close(); choi(); }); bam(el, '[data-b]', () => { sfx.tap(); doi(); }); if (xuong) bam(el, '[data-c]', () => { sfx.tap(); xuong.mo(); });
 }
 
 /** Phần thêm của trò có luật xếp hạng riêng: lời đề, chữ ở từng dòng, lời dặn ván sau. */

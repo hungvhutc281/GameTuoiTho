@@ -9,7 +9,8 @@ import { ThuSong, type ViecThu } from '../thu/song.ts';
 import { LOAI, type TenThu } from '../thu/thu.ts';
 import { khongCard, nacVe } from '../engine/loop.ts';
 import { doiMu } from './mu.ts';
-import { Dieu3D, NUT, coDieu, napDieu } from './dieu-3d.ts';
+import { khoaDieu } from '../art/dieu-ve.ts';
+import { Dieu3D, NUT } from './dieu-3d.ts';
 import { coVat, dungVat, taiVat, type TenVat } from './vat-3d.ts';
 import { sanNguoi, type Can } from './san.ts';
 import { datDang as cuChi } from './tu-the.ts';
@@ -161,15 +162,15 @@ function veThu(c: Ctx, x: number, y: number, h: number, dir: number, o: ThuDang)
 const TRUC = new Vector3(0, 1, 0);
 
 /* ---- Con diều đang bay ---- */
-const KHUNG_DIEU: Khung = { x0: -112, y0: -92, x1: 112, y1: 84 }, SO_DIEU = 8; let dieu: { d: Dieu3D; m: { goc: Group; u: number } } | null = null;
+const KHUNG_DIEU: Khung = { x0: -112, y0: -92, x1: 112, y1: 84 }, SO_DIEU = 8; let dieu: { d: Dieu3D; m: { goc: Group; u: number }; khoa: string } | null = null;
 /** Máy khỏe thì dựng lại từng khung cho vải phập phồng, máy yếu thì dùng lại vài tấm đã cất rồi xoay theo độ nghiêng. */
 function veDieu(c: Ctx, x: number, y: number, s: number, o: DieuDang): [number, number] | null {
-  if (!hinh || hong || !(s > 2)) return null; if (!coDieu()) { void napDieu().then((ok) => ok && baoCoNguoi()); return null; }
-  const z = c.getTransform(), tl = (hypot(z.a, z.b) * s) / 100, k = KHUNG_DIEU, yeu = khongCard(), nhe = yeu || nacVe() > 0, t = performance.now() / 1000, gio = kep(o.gio ?? 0.5), e = s / 100, nay = luc(); if (nay !== khungNay) { khungNay = nay; ton = 0; demTruoc = dem; dem = 0; luot++; }
-  if (!dieu) { const d = new Dieu3D(yeu), goc = new Group(); goc.add(d.root); goc.visible = false; canh.add(goc); dieu = { d, m: { goc, u: 0.01 } }; }
+  if (!hinh || hong || !(s > 2)) return null;
+  const z = c.getTransform(), tl = (hypot(z.a, z.b) * s) / 100, k = KHUNG_DIEU, yeu = khongCard(), nhe = yeu || nacVe() > 0, t = o.yen ? 0.4 : performance.now() / 1000, gio = kep(o.gio ?? 0.5), e = s / 100, khoa = `${khoaDieu(o.mau)}${o.mau.so}${o.mau.ong}`, nay = luc(); if (nay !== khungNay) { khungNay = nay; ton = 0; demTruoc = dem; dem = 0; luot++; }
+  if (dieu?.khoa !== khoa) { if (dieu) { canh.remove(dieu.m.goc); dieu.d.don(); } const d = new Dieu3D(yeu, o.mau), goc = new Group(); goc.add(d.root); goc.visible = false; canh.add(goc); dieu = { d, m: { goc, u: 0.01 }, khoa }; }
   const { d, m } = dieu, tr = min(1100 / (k.x1 - k.x0), 900 / (k.y1 - k.y0)), xoay = (n: number, q: number, a: number) => d.root.rotation.set(a, q, -n, 'ZYX'), dat = (tt: number, g: number, n: number, q: number, a: number) => { d.dat(tt, g); xoay(n, q, a); }, nut = (n: number): [number, number] => { V1.set(...NUT).applyEuler(d.root.rotation); const p = V1.x * 100, r = (V1.z * SN - V1.y * CS) * 100, C = cos(n), S = sin(n); return [x + (p * C - r * S) * e, y + (p * S + r * C) * e]; };
-  if (!nhe) { const q = min(tr, tl * (tl < 2 ? 1.6 : 1.15)); dat(t, gio, o.nghieng, o.quay ?? 0, o.ngua ?? 0); const [w, h] = chup(m, k, q); c.drawImage(hinh.domElement, 2, H - h + 2, w - 4, h - 4, x + (k.x0 + 2 / q) * e, y + (k.y0 + 2 / q) * e, ((w - 4) / q) * e, ((h - 4) / q) * e); return nut(0); } // chừa mép: nét của lần chụp trước còn nằm sát bên
-  const i = floor(t * SO_DIEU) % SO_DIEU, g = gio > 0.5 ? 0.85 : 0.3, q = min(tr, 2 ** (ceil(Math.log2(max(0.3, tl * (yeu ? 0.8 : 1))) * 2) / 2)), key = `dieu|${i}|${g}|${q.toFixed(2)}`; let a = kho.get(key); xoay(0, 0, -0.12);
+  if (!nhe || o.yen) { const q = min(tr, tl * (tl < 2 ? 1.6 : 1.15)); dat(t, gio, o.nghieng, o.quay ?? 0, o.ngua ?? 0); const [w, h] = chup(m, k, q); c.drawImage(hinh.domElement, 2, H - h + 2, w - 4, h - 4, x + (k.x0 + 2 / q) * e, y + (k.y0 + 2 / q) * e, ((w - 4) / q) * e, ((h - 4) / q) * e); return nut(0); } // chừa mép: nét của lần chụp trước còn nằm sát bên
+  const i = floor(t * SO_DIEU) % SO_DIEU, g = gio > 0.5 ? 0.85 : 0.3, q = min(tr, 2 ** (ceil(Math.log2(max(0.3, tl * (yeu ? 0.8 : 1))) * 2) / 2)), key = `dieu|${khoa}|${i}|${g}|${q.toFixed(2)}`; let a = kho.get(key); xoay(0, 0, -0.12);
   if (!a) { dat((i / SO_DIEU) * TAU * 0.48, g, 0, 0, -0.12); const [w, h] = chup(m, k, q); a = cat(key, w, h, q, k); } a.dung = luot;
   c.save(); c.translate(x, y); c.rotate(o.nghieng); c.scale(cos(o.quay ?? 0), 1); c.drawImage(a.el, k.x0 * e, k.y0 * e, (a.w / a.q) * e, (a.h / a.q) * e); c.restore(); return nut(o.nghieng);
 }

@@ -36,6 +36,8 @@ export interface Stage {
   /** Bản đồ đang chọn, và cả xóm đang chơi mấy bạn (tính cả bạn do máy đóng). */
   readonly canh: number;
   readonly soBan: number;
+  /** Đang là lượt người thứ mấy khi thi lần lượt, đếm từ 0. */
+  readonly luot: number;
   /** Chơi mấy phút, 0 nếu trò không cho chọn giờ. */
   readonly phut: number;
   /** Khung chứa hai tấm vẽ, để trò 3D đặt thêm tấm của mình vào giữa. */
@@ -166,6 +168,8 @@ export interface Info {
   nhuongText?: (level: number, kieu: number) => string;
   /** Tiếng nền theo bản đồ đang chọn, nếu khác tiếng nền chung của trò. */
   nen?: (canh: number) => TenNen;
+  /** Phần tự tay làm đồ trước khi chơi, như làm diều: vào trò là mở, xong thì gọi `xong` kèm sân đã chọn. `nut` là chữ trên nút mở lại ở bảng chọn mức. */
+  xuong?: { nut: string; nutBan: (ten: string) => string; mo: (el: HTMLElement, o: { luot: number; ten: string; canh: number; chonNoi: boolean }, xong: (canh: number) => void) => void };
   /** Nơi nút quay về dẫn tới, mặc định là trang của thể loại. */
   back?: string;
 }
@@ -251,6 +255,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     get nguoi() { return practice || !chung() ? 1 : n; },
     get ten() { return NGUOI[thi?.luot ?? 0].ten; },
     get canh() { return canh; },
+    get luot() { return thi?.luot ?? 0; },
     get phut() { return phut; },
     get soBan() { return practice ? Math.min(4, soBan) : soBan; },
     get khung() { return scene; },
@@ -436,7 +441,13 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   function moiChoi() {
     restart(); menuOpen = true;
     stageEl.classList.add('choosing'); setNut(); luotEl.hidden = true;
-    moiLuot(over, { mon: ten, n, luot: thi!.luot, diem: thi!.diem, don: info.unit, luat: luatLuot() }, restart, choose);
+    moiLuot(over, { mon: ten, n, luot: thi!.luot, diem: thi!.diem, don: info.unit, luat: luatLuot() }, restart, choose, info.xuong && thi!.luot ? { nut: info.xuong.nutBan(NGUOI[thi!.luot].ten), mo: () => vaoXuong(thi!.luot, moiChoi) } : undefined);
+  }
+
+  /** Mở xưởng làm đồ cho người thứ `luot`, xong thì gọi `sau`. Sân phía sau nghỉ hẳn cho nhẹ máy. */
+  function vaoXuong(luot: number, sau: () => void) {
+    menuOpen = true; loop.stop(); stage.prompt(''); stageEl.classList.add('choosing'); setNut(); luotEl.hidden = true;
+    info.xuong!.mo(over, { luot, ten: NGUOI[luot].ten, canh, chonNoi: !luot }, (c) => { if (!root.isConnected) return; canh = c; canhDaChon.set(info.id, c); sau(); });
   }
 
   /** Bảng chọn mức, phía sau là sân chơi đứng yên. */
@@ -447,7 +458,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     stageEl.classList.add('choosing'); setNut(); // nút quay về và nút tiếng vẫn bấm được
     const motMinh = n === 1, motNut = chung() && !!info.chungMotMuc;
     levelMenu(over, part, info.id, (l) => (motMinh ? dich(l) : (info.mucNhom ?? ((x) => MUC_NHOM[x]))(l)), batDau, folk ? {
-      cach: () => chiDan(), thu: choiThu, motNut, yen: yen === true,
+      cach: () => chiDan(), thu: choiThu, motNut, yen: yen === true, xuong: info.xuong && { nut: info.xuong.nut, mo: () => vaoXuong(0, () => choose(true)) },
       nguoi: info.soBan ? undefined : { dang: n, ds: soNguoi, loi: motMinh ? '' : luatNhom(n), doi: (x) => void hoiNhom(x).then((ok) => { if (ok && root.isConnected) { nhom = n = x; choose(true); } }) },
       ten: { chu: tenNhom(soThat()), du: !chuaDuTen(soThat()), sua: () => void hoiTen(0, soThat()).then((ok) => { if (ok && root.isConnected) choose(true); }) },
       phut: info.phut && { ds: info.phut, dang: phut, doi: (x) => { phut = x; phutDaChon.set(info.id, x); choose(true); } },
@@ -591,7 +602,9 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   w = box.width; h = box.height;
   void vaoTro(info.id);
   choose();
-  if (folk && !save.xem[info.id] && !save.tries[`${part}/${info.id}`]) chiDan(); // lần đầu thì chỉ cách chơi trước
+  const moi = folk && !save.xem[info.id] && !save.tries[`${part}/${info.id}`];
+  if (info.xuong) { daMoi = true; vaoXuong(0, () => { choose(true); if (moi) chiDan(); }); } // làm đồ xong mới học cách chơi
+  else if (moi) chiDan(); // lần đầu thì chỉ cách chơi trước
   else { daMoi = true; doc(loiMoi(part, monOf(part, info.id)!), { tre: 0.3 }); }
   const ro = new ResizeObserver(() => { const r = stageEl.getBoundingClientRect(); if (r.width !== w || r.height !== h) resize(); });
   ro.observe(stageEl);

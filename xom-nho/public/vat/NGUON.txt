@@ -15,5 +15,6 @@ Giấy phép: creativecommons.org/licenses/by/2.0, by/2.5, by-sa/3.0, by-sa/4.0
 
 Vân gỗ, vân đất nung: ambientCG (ambientcg.com), Wood066 và Clay005, giấy phép CC0.
 Dép tổ ong, con quay, viên ngói, cái niêu, quả bưởi non, que chuyền, cuộn dây: tự dựng bằng mã ở src/nguoi/vat-3d.ts.
+Mười hai con giáp vẽ trên diều (giap.webp): in từ các con vật 3D của app bằng cong-cu/dieu/giap.mjs, con rồng tự vẽ ở cong-cu/dieu/rong.ts.
 
 Coca-Cola, Red Bull và Krating Daeng là nhãn hiệu đã đăng ký của chủ sở hữu tương ứng. Trò chơi này không liên quan tới, không được tài trợ hay xác nhận bởi các hãng đó.

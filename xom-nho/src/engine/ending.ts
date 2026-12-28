@@ -13,6 +13,8 @@ import { reo } from './reo.ts';
 /** Phần thêm của trò dân gian trong bảng chọn: hướng dẫn, chơi thử, mấy người, kiểu chơi nào. */
 export interface Bay {
   cach: () => void; thu: () => void;
+  /** Mở lại phần tự tay làm đồ, như sửa con diều. */
+  xuong?: { nut: string; mo: () => void };
   nguoi?: { dang: number; ds: number[]; loi: string; doi: (n: number) => void };
   canh?: { dang: number; ds: string[]; doi: (n: number) => void };
   phut?: { dang: number; ds: number[]; doi: (n: number) => void };
@@ -34,7 +36,7 @@ export function levelMenu(el: HTMLElement, part: Part, id: string, goal: (level:
   el.innerHTML = `
     <div class="panel ${tap?.yen ? 'yen' : ''} ${k ? 'co-kieu' : ''}" role="dialog" aria-label="${title}: chọn mức">
       <h3>${title}</h3>
-      ${tap ? '<div class="pair"><button class="btn" data-cach>Cách chơi</button><button class="btn" data-thu>Chơi thử</button></div>' : ''}
+      ${tap ? `<div class="pair ${tap.xuong ? 'ba' : ''}"><button class="btn" data-cach>Cách chơi</button><button class="btn" data-thu>Chơi thử</button>${tap.xuong ? `<button class="btn" data-xuong>${tap.xuong.nut}</button>` : ''}</div>` : ''}
       ${k ? `<div class="kieu" role="group" aria-label="Kiểu chơi">${k.ds.map((x, i) => `<button data-kieu="${i}" aria-pressed="${i === k.dang}"><canvas aria-hidden="true"></canvas><b>${x.ten}</b></button>`).join('')}</div><p class="kieu-loi">${k.ds[k.dang].loi}</p>` : ''}
       ${ca ? `<div class="may canh" role="group" aria-label="Chơi ở đâu">${ca.ds.map((x, i) => `<button data-canh="${i}" aria-pressed="${i === ca.dang}">${x}</button>`).join('')}</div>` : ''}
       ${ph ? `<div class="may phut" role="group" aria-label="Chơi mấy phút">${ph.ds.map((x) => `<button data-phut="${x}" aria-pressed="${x === ph.dang}">${x} phút</button>`).join('')}</div>` : ''}
@@ -47,7 +49,7 @@ export function levelMenu(el: HTMLElement, part: Part, id: string, goal: (level:
   const bam = (b: HTMLButtonElement | null, f: () => void, dong = true) => { if (b) b.onclick = () => { unlockAudio(); sfx.tap(); if (dong) { el.hidden = true; el.innerHTML = ''; } f(); }; };
   el.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) => bam(b, () => choose(Number(b.dataset.i))));
   if (!tap) return;
-  bam(el.querySelector('[data-ten]'), tap.ten.sua, false);
+  bam(el.querySelector('[data-ten]'), tap.ten.sua, false); if (tap.xuong) bam(el.querySelector('[data-xuong]'), tap.xuong.mo);
   bam(el.querySelector('[data-cach]'), tap.cach); bam(el.querySelector('[data-thu]'), tap.thu);
   el.querySelectorAll<HTMLButtonElement>('[data-nguoi]').forEach((b) => bam(b, () => ng!.doi(Number(b.dataset.nguoi)), false));
   el.querySelectorAll<HTMLButtonElement>('[data-canh]').forEach((b) => bam(b, () => ca!.doi(Number(b.dataset.canh)), false));

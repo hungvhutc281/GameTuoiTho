@@ -19,7 +19,7 @@ let khu = '';
 const ds = new Map(), them = (loai, ...cau) => { for (const c of cau.flat()) { const s = (c ?? '').normalize('NFC').replace(/\s+/g, ' ').trim(); if (!s || !/\p{L}|\d/u.test(s) || /[←→↑↓]/.test(s)) continue; const k = L.maGiong(s), cu = ds.get(k); if (cu && cu[0] !== s) throw new Error(`Trùng tên tệp: ${s} / ${cu[0]}`); if (!cu) ds.set(k, [s, doc(s), loai, (khu === 'tho' && 'Trúc Ly') || GIONG[loai] || 'Ngọc Linh']); } };
 
 them('chao', Object.values(L.CHAO), L.THU_GIONG); them('khen', L.KHEN, L.DONG_VIEN, L.DUNG, L.SAI, L.HET_CHUYEN, L.SO, 'Đẹp rồi!');
-them('ungho', L.UNG_HO); them('luot', L.LUOT_CHUNG, L.HOI_TEN); for (const p of NGUOI) them('luot', L.LUOT(p.ten, true), L.LUOT(p.ten, false));
+them('ungho', L.UNG_HO); them('nhac', L.LOI_DIEU); them('luot', L.LUOT_CHUNG, L.HOI_TEN); for (const p of NGUOI) them('luot', L.LUOT(p.ten, true), L.LUOT(p.ten, false));
 for (const p of C.PARTS) for (const m of C.DANH_MUC[p]) them('ten', L.loiMoi(p, m), p === 'choi' || p === 'tho' ? m.cau : undefined);
 for (const m of C.CHUYEN) { const c = KB.docChuyen(readFileSync(`src/stories/truyen/${m.id}.txt`, 'utf8')); for (const t of c.trang) { them('chuyen', t.ke, t.noi.map((l) => l.loi)); for (const h of t.hoi) them('hoi', h[0], h[3]); } }
 for (const [id, g] of Object.entries(CACH)) { khu = laDuongLang(id) ? 'tho' : ''; them('cach', g.buoc.map((b) => b.chu)); const t = g.that; them('that', `Cần có: ${t.can}`, `Mấy bạn: ${t.nguoi}`, t.luat, t.nho, t.meo ? [`${t.meoTen ?? 'Búng bi cho trúng'}:`, ...t.meo] : []); if (g.dong) them('that', g.dong); }

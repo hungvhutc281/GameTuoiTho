@@ -1,14 +1,13 @@
-# Tiếng sáo của con diều trong trò Thả diều, ra hai tệp trong public/am/sao:
-#   vivu.mp3  một vòng 4 ô nhịp. Trái: ống sáo to (tiếng cồng), phải: ống sáo nhỏ (tiếng còi). Gió lùa qua miệng ống nên to nhỏ theo cơn gió.
-#   co-la.mp3 một vòng 16 ô nhịp, điệu Cò lả. Trái: sáo trúc hát giai điệu có luyến láy, phải: đàn tranh, tiêu và sáo bè đỡ bên dưới.
-# Trò trộn bốn phần này theo độ cao của diều, xem src/am/sao-dieu.ts. Đổi tệp thì tăng số bản ở đó.
-# Chạy: python sao-dieu.py <thư mục ra> [vivu|co-la]. Cần bộ mẫu nhạc cụ ở ../tai/nhaccu hoặc biến NHACCU.
+# Điệu Cò lả thoảng bên dưới tiếng sáo diều trong trò Thả diều, ra public/am/sao/co-la.mp3: một vòng 16 ô nhịp.
+# Trái: sáo trúc hát giai điệu có luyến láy, phải: đàn tranh, tiêu và sáo bè đỡ bên dưới. Tiếng các ống sáo gắn trên diều thì ở ong-sao.py.
+# Trò trộn theo độ cao của diều, xem src/am/sao-dieu.ts. Đổi tệp thì tăng số bản ở đó.
+# Chạy: python sao-dieu.py <thư mục ra>. Cần bộ mẫu nhạc cụ ở ../tai/nhaccu hoặc biến NHACCU.
 import os,random,sys
 import mau
 if os.environ.get('NHACCU'): mau.GOC=os.environ['NHACCU']
 from soan import *
 from dongdao import DAN_CA,dao,hoa_am
-RA_=sys.argv[1]; os.makedirs(RA_,exist_ok=True); NHIP=74; PH=60/NHIP; n4=int(round(16*PH*SR)); L=n4*4
+RA_=sys.argv[1]; os.makedirs(RA_,exist_ok=True); NHIP=74; PH=60/NHIP; L=int(round(16*PH*SR))*4
 M,KH=DAN_CA['co-la'][1],DAN_CA['co-la'][0]; H=hoa_am(M,KH).split(); r=random.Random(5)
 def not_ds(m,tu=0):
     x=tu; o=[]
@@ -52,24 +51,6 @@ def ghi(ten,a,b,bit):
     v=np.stack([a,b],1); n=SR//2; q=np.concatenate([v[-n:],v,v[:n]]).astype(np.float32); p=os.path.join(RA_,ten+'.mp3')
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ac','2','-ar',str(SR),'-i','-','-c:a','libmp3lame','-b:a',bit,'-joint_stereo','0','-map_metadata','-1',p],input=q.tobytes(),check=True)
     print(ten,f'{len(v)/SR:.6f} giay',*(f'LUFS {do_to(np.stack([x,x],1)):.1f} dinh {np.abs(x).max():.2f} noi {abs(x[0]-x[-1]):.4f}' for x in (a,b)),os.path.getsize(p)//1024,'KB',flush=True)
-# ---- Vi vu ----
-g=np.random.default_rng(8)
-def gio(n,lo,hi):
-    """Đường lên xuống ngẫu nhiên, khớp hai đầu, từ `lo` tới `hi` hertz."""
-    X=np.zeros(n//2+1,complex); fr=np.fft.rfftfreq(n,1/SR); k=(fr>=lo)&(fr<=hi); X[k]=(g.standard_normal(k.sum())+1j*g.standard_normal(k.sum()))/np.maximum(fr[k],.08)**.6; v=np.fft.irfft(X,n); return v/(np.abs(v).max()+1e-9)
-def ong(f,to,hoi,con):
-    """Một ống sáo tre: tiếng tròn, ít họa âm, có hơi gió, hai miệng ống lệch nhau chút xíu nên ngân vi vu."""
-    n=n4; t=np.arange(n)/SR; T=n/SR; ro=.62+.38*con; o=np.zeros(n)
-    for lech,k in((0,.62),(1/T*round(1.1*T),.38)):
-        fk=round((f+lech)*T)/T; pha=2*np.pi*fk*t+gio(n,.1,1.4)*1.9*(f/349)+.16*np.sin(2*np.pi*round(5.3*T)/T*t+f); o+=k*(np.sin(pha)+.13*np.sin(2*pha+.7)+.055*np.sin(3*pha+1.1)+.012*np.sin(5*pha))
-    X=np.fft.rfft(g.standard_normal(n)); fr=np.fft.rfftfreq(n,1/SR); h=np.fft.irfft(X*(1/(1+((fr-f)/(f*.03))**2)+.12/(1+((fr-f*2.1)/(f*.4))**2)),n); h/=np.sqrt((h**2).mean())
-    return (o*ro+h*hoi*(.5+.5*con))*to
-con=.5+.5*gio(n4,.07,.45)
-thap=ong(174.614,.34,.10,con)+ong(261.626,.42,.12,.6*con+.4*(.5+.5*gio(n4,.1,.6)))+ong(349.228,.8,.16,.7*con+.3*(.5+.5*gio(n4,.1,.7)))
-cao=ong(523.251,.7,.15,.6*con+.4*(.5+.5*gio(n4,.12,.8)))+ong(698.456,.5,.17,.4*con+.6*(.5+.5*gio(n4,.15,.9)))+ong(1046.502,.15,.2,.5+.5*gio(n4,.2,1.1))
-thap,cao=(can_bang(chinh_(vang_quanh(v,1.8,3000,.02,h),[(60,-24),(150,-4),(300,0),(3000,0),(9000,-9)]),-20) for v,h in((thap,3),(cao,4)))
-if 'co-la' not in sys.argv: ghi('vivu',thap,cao,'64k')
-if 'vivu' in sys.argv: sys.exit()
 # ---- Cò lả ----
 m1=not_ds(M); q2=dao(M,random.Random(11)); m2=not_ds(q2)
 a=hat_sao(m1+[(m,x+32,d) for m,x,d in m2],'sao',12,.55,L); a+=hat_sao(m1+[(m,x+32,d) for m,x,d in m2],'saothang',12,0,L,.28)

@@ -16,6 +16,7 @@ import { KhungDuong } from '../games/duong-lang/khung-duong.ts';
 import { chuTo } from '../games/duong-lang/ve-tren.ts';
 import { coGiong, doc, thoiDoc } from '../giong.ts';
 import { luuAnh } from '../luu-anh.ts';
+import { napGiap } from '../art/dieu-ve.ts';
 import { napDieu } from '../nguoi/dieu-3d.ts';
 import { CAN_DOT, sanNguoi } from '../nguoi/san.ts';
 import { taiVat } from '../nguoi/vat-3d.ts';
@@ -54,7 +55,7 @@ export function diLang(root: HTMLElement, part: Part, id: string): () => void {
 
   /* ---- Tải sẵn trong lúc bé còn đang chọn cảnh ---- */
   const goc: Promise<{ l: Loai; b: Bai | null }> = (async () => { if (!lam) return { l: TRO_DAO[id], b: null }; const { b, cua } = await layBai(id), x = MON_DAO[id]; mau = cua === 'mau'; const { tao, ...con } = x; return { l: { ...con, tao: (d) => tao(d, b) }, b }; })();
-  const L0 = lam ? MON_DAO[id] : TRO_DAO[id], tai = Promise.all([goc, sanNguoi(CAN_DOT), taiThu([...CANH_LANG.flatMap((x) => x.thu.map((v) => v.ten)), ...(L0.thu ?? [])]).catch(() => {}), taiVat(L0.vat ?? []), L0.dieu ? napDieu() : null, vaoTro(id), can('chung', 'san', 'not', 'nghe', 'thu')]);
+  const L0 = lam ? MON_DAO[id] : TRO_DAO[id], tai = Promise.all([goc, sanNguoi(CAN_DOT), taiThu([...CANH_LANG.flatMap((x) => x.thu.map((v) => v.ten)), ...(L0.thu ?? [])]).catch(() => {}), taiVat(L0.vat ?? []), L0.dieu ? Promise.all([napDieu(), napGiap()]) : null, vaoTro(id), can('chung', 'san', 'not', 'nghe', 'thu')]);
   nut.querySelector('b')!.textContent = L0.nut;
 
   /* ---- Nhạc: bài riêng của món trước, rồi tới các bài hợp cảnh ---- */

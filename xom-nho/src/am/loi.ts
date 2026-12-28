@@ -21,6 +21,9 @@ export const CHAO: Record<string, string> = {
 /** Tên món và lời mời ngắn, đọc lên khi mở món đó ra. */
 export const loiMoi = (p: Part, m: Mon) => (p === 'choi' || p === 'tho' ? `${m.ten}. ${m.note}.` : `${m.ten}.`);
 
+/** Xưởng làm diều trong trò Thả diều: bốn chặng, lúc xong, và lúc quay lại với con diều đã làm. */
+export const LOI_DIEU = ['Mình làm diều sáo nhé! Bấm vào chỗ sáng để buộc khung tre.', 'Khung chắc rồi! Chọn màu vải cho diều nào.', 'Chạm vào hình để vẽ, rồi kéo hình tới chỗ mình thích.', 'Gắn sáo thôi! Càng nhiều sáo, tiếng càng vang.', 'Đẹp quá! Mình đem diều đi đâu thả nào?', 'Diều của mình đây rồi. Mang đi thả thôi!'];
+
 export const THU_GIONG = 'Bé nghe rõ chưa nào?';
 /** Bấm "Ủng hộ tác giả" thì một giọng nam trầm miền Bắc cảm ơn. */
 export const UNG_HO = 'Yêu quý và ủng hộ tác giả qua mã QR hoặc số tài khoản, chúc bạn thật nhiều niềm vui!';

@@ -11,7 +11,7 @@ LIÊN KHÚC DÂN CA (phần Mang đi khắp làng, bốn tệp su-lang trong th�
   que: Lý cây bông, Bắc kim thang, Trống cơm. den: Trống cơm, Lý ngựa ô. trang: Cò lả, Qua cầu gió bay. dong: Đi cấy, Inh lả ơi.
 
 TIẾNG SÁO DIỀU (trò Thả diều, thư mục sao/)
-  vivu.mp3: tiếng ống sáo gắn trên diều, Xóm Nhỏ tự dựng bằng máy tính, không cắt từ bản thu nào.
+  ong1.mp3 tới ong9.mp3: chín ống sáo gắn trên diều, Xóm Nhỏ tự dựng bằng máy tính (cong-cu/am-thanh/ong-sao.py). Cao độ, nhịp rung và âm sắc chỉnh theo số đo từ tiếng diều sáo thật, không cắt từ bản thu nào.
   co-la.mp3: điệu Cò lả, dân ca đồng bằng Bắc Bộ, Xóm Nhỏ tự phối cho sáo trúc, tiêu và đàn tranh, chơi bằng mẫu nhạc cụ thật ghi ở dưới.
 
 GIỌNG ĐỌC

@@ -50,7 +50,7 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | `src/am/thoai.ts` | Tiếng nói của nhân vật trong trò, theo bóng nói và chữ nổi trên sân |
 | `src/am/hieu.ts` | Tiếng hiệu riêng của từng khu: lúc bước vào, lúc thắng, lúc chưa qua |
 | `public/am/` | `nhac/`: 70 bản nhạc nền, mỗi trò, mỗi món đồ chơi, mỗi bài toán một bản trùng tên. `giong/`: giọng đọc. `nen/`: gió, mưa, chim, dế, chợ. `tieng/`: tiếng động. `vat/`: 60 tiếng thật của con vật, tàu xe, con người trong phần toán, có `NGUON.txt` riêng. `NGUON.txt`: nguồn và giấy phép từng tiếng |
-| `src/games/tha-dieu.ts`, `canh-dieu.ts` | Trò Thả diều: luật và hình vẽ; năm nơi thả (Trên đê, Ngoài đồng, Bụi tre, Bờ sông, Sân đình). Xem mục Thả diều |
+| `src/games/tha-dieu.ts`, `xuong-dieu.ts`, `canh-dieu.ts` | Trò Thả diều: luật và hình vẽ; xưởng làm diều; năm nơi thả (Cánh đồng, Trên đê, Bụi tre, Bờ sông, Sân đình). Xem mục Thả diều |
 | `cong-cu/am-thanh/` | Mã soạn nhạc và cắt ghép tiếng động |
 | `cong-cu/giong/` | Gom chữ trong app, đọc thành tiếng, tự nghe lại để chấm |
 | `cong-cu/nguoi/` | Dựng người, tóc, da, con vật, chụp ảnh bìa chuyện. Xem mục Nhân vật |
@@ -105,7 +105,7 @@ Khai báo trong `info` của từng trò: `nguoi` là các số người cho ch�
 - **Lời đọc ngoài phần chuyện:** ở `public/am/giong/`, mỗi khu một giọng nữ Bắc: chào, khen, tên món Ngọc Linh; Sân đình Ngọc Huyền; Đường làng Trúc Ly; Đồ chơi Quỳnh Anh; Toán Đoan Trang; Đố vui Mai Anh. Đổi giọng một khu ở `GIONG` trong `gom-chu.mjs`. Tên tệp tính từ chính câu chữ, câu chưa thu thì app im chứ không đọc sai.
 - **Tiếng động:** cắt từ bản thu thật, phạm vi công cộng (CC0). Mạng yếu chưa tải kịp thì máy tự tạo tiếng thay thế.
 - **Tiếng thật trong phần toán:** cắt bằng `cong-cu/am-thanh/vat.py` từ các bản thu CC0 ghi trong `vat_nguon.json`, ra `public/am/vat/` và bảng tự sinh `src/am/bang-vat.ts`; phát bằng `keu()` trong `src/am/vat.ts`. Bài "Nghe tiếng đoán số" chỉ dùng những tệp có đúng một tiếng kêu, liệt kê ở `MOT` trong `src/math/tieng.ts`; thêm tệp vào đó thì phải nghe kỹ xem có đúng một tiếng không, kẻo bé đếm đúng mà app chấm sai.
-- **Vào là có tiếng:** vừa mở link là app thử phát ngay. Trình duyệt nào bắt phải chạm trước thì hiện màn mở cổng "Chạm để vào chơi" (`src/mo-cong.ts`), chạm chỗ nào cũng vào và có nhạc luôn. Không có cách nào vượt lệnh chặn này của trình duyệt. Người chơi đã tự tắt tiếng thì lần sau vẫn tắt.
+- **Màn vào app:** mỗi lần mở link đều hiện logo tròn (`public/img/logo.webp`), chữ Xóm Nhỏ, Ôn lại kỷ niệm và nút Vào chơi (`src/mo-cong.ts`), khách mới thì hỏi tên ngay sau đó. Chạm chỗ nào cũng vào, và cú chạm đó mở luôn nhạc, vì điện thoại không cho web tự phát tiếng khi chưa ai chạm. Người chơi đã tự tắt tiếng thì lần sau vẫn tắt.
 - **Âm lượng:** nút hình loa ở mọi trang mở bảng có bốn thanh kéo, trong ván thì bấm nút tạm dừng rồi chọn Âm lượng. Mức lúc mới vào nằm ở `AM_GOC` trong `src/store.ts`.
 - **Đổi nhạc của một trò:** sửa `src/am/phoi.ts`. Của một chuyện: sửa `src/stories/nhac.ts`.
 - **Sửa hay soạn thêm nhạc:** sửa `cong-cu/am-thanh/bai.py`. Cần Python có numpy và ffmpeg. Trong thư mục đó, chạy lần lượt `bash tai.sh` (tải 1,2 GB mẫu thu), `python bai.py`, `python dongdao.py`, `python hieu.py`, `python vong.py`, `python duavao.py ../ra ../..`. Phải dựng đủ cả bộ rồi mới chạy lệnh cuối, vì lệnh đó gỡ khỏi app những tệp không có trong `cong-cu/ra`.
@@ -130,11 +130,13 @@ Khai báo trong `info` của từng trò: `nguoi` là các số người cho ch�
 
 ## Thả diều
 
-- **Con diều:** diều sáo dựng 3D ở `src/nguoi/dieu-3d.ts`, vải lấy từ ảnh con diều thật (`public/vat/dieu.webp`, cắt bằng `cong-cu/dieu/vai.py`). Máy khỏe thì vải phập phồng theo gió, máy yếu thì dùng lại tám tấm đã vẽ.
+- **Xưởng làm diều:** vào trò là làm diều trước, ở `src/games/xuong-dieu.ts`: buộc khung tre, phất vải (màu vải, màu mũi cánh), vẽ hình (12 con giáp, 7 hoa văn, 6 mẫu có sẵn; kéo hình tới chỗ nào cũng được, hình ở cánh tự đối xứng), gắn 1, 3, 5, 7 hay 9 sáo và chọn màu sáo, rồi chọn nơi thả. Con diều nhớ ở `save.dieu`, mỗi người chơi một con, và chính nó bay trong ván, trong hướng dẫn.
+- **Con diều:** diều sáo dựng 3D ở `src/nguoi/dieu-3d.ts`. Tấm vải, hình vẽ, khung tre, giàn sáo và mẫu có sẵn ở `src/art/dieu-ve.ts`; máy không có 3D thì dùng bản vẽ phẳng cũng ở đó. Không truyền mẫu thì vải lấy từ ảnh con diều thật (`public/vat/dieu.webp`, cắt bằng `cong-cu/dieu/vai.py`).
+- **12 con giáp:** tờ `public/vat/giap.webp` in từ con vật 3D của app theo lối tranh khắc gỗ, con rồng vẽ riêng ở `cong-cu/dieu/rong.ts`. In lại: mở `npm run dev`, chạy `node cong-cu/dieu/giap.mjs`, rồi tăng `BAN_GIAP` ở `dieu-ve.ts`.
 - **Dây:** vẽ sau con diều, nối đúng nút buộc của chính khung hình đó, đầu kia ở bàn tay bạn nhỏ. Đừng đổi thứ tự này, không thì dây lại giật và rời khỏi diều.
-- **Tiếng sáo:** `src/am/sao-dieu.ts` trộn bốn lớp theo độ cao. Dưới thấp chỉ có ống sáo to vi vu; lên dần thì sáo trúc cất điệu Cò lả, ống sáo nhỏ réo rắt, rồi đàn tranh, tiêu và sáo bè đỡ bên dưới. Tới đích là to và đầy nhất, đứt dây thì tiếng sáo tụt dần. Không tải được tiếng sáo thì trò tự bật lại nhạc nền cũ.
-- **Dựng lại tiếng sáo:** `python cong-cu/am-thanh/sao-dieu.py <thư mục ra>`, chép hai tệp vào `public/am/sao/` rồi tăng `BAN` ở `src/am/sao-dieu.ts`.
-- **Thêm hay sửa một nơi thả:** khai báo ở `NOI` trong `src/games/canh-dieu.ts`, dựng cảnh 3D ở `cong-cu/dieu/canh.ts`. In ra ảnh: mở `npm run dev`, rồi chạy `node cong-cu/dieu/canh.mjs de dong tre song dinh` (chỉ in nơi nào có tên), thêm chữ `may` thì in lại tờ mây. Máy chủ chạy cổng khác 5173 thì đặt `CONG`. In xong thì tăng `PHIEN_DIEU` ở `canh-dieu.ts`, nếu không máy đã vào trước đó còn thấy ảnh cũ tới một ngày.
+- **Tiếng sáo:** mỗi ống tre một tệp `public/am/sao/ong1.mp3` tới `ong9.mp3`, gắn mấy sáo thì nghe bấy nhiêu ống. `src/am/sao-dieu.ts` trộn: dưới thấp chỉ có ống to vi vu khẽ, lên dần thì các ống nhỏ lần lượt cất tiếng, cả giàn to dần; càng nhiều sáo càng to. Gần tới đích thì điệu Cò lả thoảng rất nhẹ bên dưới. Đứt dây thì tiếng sáo tụt dần. Không tải được thì trò tự bật lại nhạc nền cũ.
+- **Dựng lại tiếng sáo:** `python cong-cu/am-thanh/ong-sao.py <thư mục ra>` (chín ống) hoặc `sao-dieu.py` (điệu Cò lả), chép vào `public/am/sao/` rồi tăng `BAN` ở `src/am/sao-dieu.ts`. Có bản thu diều sáo thật được phép dùng thì thay vào các tệp `ong*.mp3`, nhớ sửa độ dài vòng ở `ONG`.
+- **Thêm hay sửa một nơi thả:** khai báo ở `NOI` trong `src/games/canh-dieu.ts`, dựng cảnh 3D ở `cong-cu/dieu/canh.ts`. In ra ảnh: mở `npm run dev`, rồi chạy `node cong-cu/dieu/canh.mjs de dong tre song dinh` (chỉ in nơi nào có tên), thêm chữ `may` thì in lại tờ mây. Máy chủ chạy cổng khác 5173 thì đặt `CONG`. Ảnh nhỏ để chọn nơi thả là `public/img/dieu/<id>-nho.webp`, 300 x 190. In xong thì tăng `PHIEN_DIEU` ở `canh-dieu.ts`, nếu không máy đã vào trước đó còn thấy ảnh cũ tới một ngày.
 
 ## Mang đi khắp làng
 

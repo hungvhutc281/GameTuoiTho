@@ -1,4 +1,5 @@
 // Tiến trình lưu ngay trên máy người chơi, không gửi đi đâu.
+import type { MauDieu } from './art/dieu-ve.ts';
 import type { KY_VAT, Part } from './content.ts';
 
 type Four = [number, number, number, number];
@@ -28,6 +29,8 @@ export interface Save {
   xem: Record<string, boolean>;
   /** Tập ảnh tuổi thơ của trò Đốt đống rơm: 1 là đã chụp cảnh đó, 2 là nhặt được cả kỷ vật. */
   anh9x?: Record<string, 1 | 2>;
+  /** Con diều sáo từng bạn đã làm, xem games/xuong-dieu.ts. */
+  dieu?: (MauDieu | null)[];
   /** Kiểu chơi và mức đã thắng, khóa là "choi/ban-bi/1/3". */
   kieu: Record<string, boolean>;
 }

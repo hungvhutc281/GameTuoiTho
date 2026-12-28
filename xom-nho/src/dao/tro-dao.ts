@@ -6,6 +6,7 @@ import { mat, o as luoiO } from '../crafts/choi.ts';
 import { DUNG_DANG, KEO_CUA, KIM_THANG, hatChu } from '../engine/dong-dao.ts';
 import { vatThat } from '../games/duong-lang/vat-that-3d.ts';
 import { uon } from '../games/duong-lang/vat-lieu.ts';
+import { dieuCua } from '../games/canh-dieu.ts';
 import { Dieu3D, NUT } from '../nguoi/dieu-3d.ts';
 import { doiMu } from '../nguoi/mu.ts';
 import type { Clay } from '../stories/clay.ts';
@@ -130,7 +131,7 @@ export const TRO_DAO: Record<string, Loai> = {
     tao(d) {
       const loi = lan(['Diều lên cao, sáo ngân vang cả đồng!', 'Nhả thêm dây, diều lên nữa nào!', 'Nghe kìa, tiếng sáo vi vu!']);
       return (c) => {
-        const D = new Dieu3D(d.yeu), day = d.day('#fffdf6', 0.006, 12), g = d.nhom(0.95, D.root), sao = saoDieu(() => {}), cuon = d.nhom(1, vatThat('cuon', 1.4)), A = new Vector3(), Z = new Vector3(), Q = new Vector3(c.x, 1.7, c.z - 2); let cao = 0.2, them = 0, gio = 0.5; sao.tai(); sao.vao(); d.khiDon.push(() => { sao.tat(); D.don(); });
+        const mau = dieuCua(0), D = new Dieu3D(d.yeu, mau), day = d.day('#fffdf6', 0.006, 12), g = d.nhom(0.95, D.root), sao = saoDieu(() => {}), cuon = d.nhom(1, vatThat('cuon', 1.4)), A = new Vector3(), Z = new Vector3(), Q = new Vector3(c.x, 1.7, c.z - 2); let cao = 0.2, them = 0, gio = 0.5; sao.tai(mau.so, true); sao.vao(); d.khiDon.push(() => { sao.tat(); D.don(); });
         return {
           tu: (q) => { q.ng.tay[0].rotation.set(-1.75 + sin(d.t * 2) * 0.1, 0, -0.1); q.ng.tay[1].rotation.set(-1, 0, -0.25); },
           tick(q) {

@@ -39,7 +39,7 @@ export function hoiTen(tu: number, den: number, vao = false): Promise<boolean> {
   const d = document.createElement('dialog'); d.className = `hoi-ten ${vao ? 'vao' : ''}`; d.setAttribute('aria-labelledby', 'hoi-ten-tua');
   const goi = (i: number) => (i ? `Người thứ ${i + 1}` : 'Nhân vật chính');
   d.innerHTML = `<form class="panel" novalidate>
-    ${vao ? '<img src="./icon.svg" alt="" width="84" height="84">' : ''}
+    ${vao ? '<img class="logo" src="./img/logo.webp" alt="" width="560" height="560">' : ''}
     <h3 id="hoi-ten-tua">${vao ? 'Bạn tên gì?' : tu ? (mot ? 'Bạn chơi cùng tên gì?' : 'Các bạn chơi cùng tên gì?') : mot ? 'Đổi tên' : 'Sửa tên'}</h3>
     ${vao ? '<p class="sub">Bạn sẽ là nhân vật chính trong mọi trò chơi.</p>' : nhe ? '<p class="sub">Bạn nào để trống thì mang tên có sẵn trong xóm.</p>' : ''}
     ${so.map((i) => { const p = save.nguoi[i]; return `<fieldset data-i="${i}" style="--m:${NGUOI[i].mau}">${mot && !tu ? `<legend class="sr">${goi(i)}</legend>` : `<legend>${goi(i)}</legend>`}<canvas aria-hidden="true"></canvas>

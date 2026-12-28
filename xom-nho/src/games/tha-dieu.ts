@@ -1,16 +1,19 @@
-// Thả diều: giữ để kéo dây cho diều lên, thả tay cho dây chùng lại. Càng lên cao sáo diều càng vang.
+// Thả diều: làm con diều sáo của mình trước (xuong-dieu.ts), rồi giữ để kéo dây cho diều lên, thả tay cho dây chùng lại.
+// Càng lên cao sáo càng to, gắn nhiều sáo thì càng vang.
 import { saoDieu } from '../am/sao-dieu.ts';
 import { nhacDoan } from '../am/phoi.ts';
+import { veDieuPhang } from '../art/dieu-ve.ts';
 import { deo } from '../art/nguoi-deo.ts';
 import { THAT, tayO } from '../art/nguoi-that.ts';
 import { can, phat, sfx } from '../audio.ts';
 import { BI, INK, type Ctx } from '../art/figures.ts';
-import { bird, kite, stormCloud, shade } from '../art/props.ts';
+import { bird, stormCloud, shade } from '../art/props.ts';
 import { cloud, sky } from '../art/scenery.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
 import { ghim } from '../engine/ghim.ts';
 import { TAU, clamp, lerp, rand } from '../engine/util.ts';
-import { CHAN, MAY, NOI, PHIEN_DIEU } from './canh-dieu.ts';
+import { CHAN, MAY, NOI, PHIEN_DIEU, dieuCua } from './canh-dieu.ts';
+import { moXuong } from './xuong-dieu.ts';
 
 interface Thing { on: boolean; kind: 'chim' | 'giong' | 'may'; x: number; alt: number; vx: number; /** Đã bay qua được mấy giây, 0 là chưa. */ got: number }
 interface Not { t: number; x: number; y: number; vx: number; s: number }
@@ -32,7 +35,7 @@ const sao = saoDieu(() => nhacDoan({ nhac: 'tha-dieu', nen: 'gio' })); // không
 let lanMo = 0;
 
 export function create(s: Stage): Game {
-  const noi = NOI[s.canh] ?? NOI[0], giong = s.level, lan = ++lanMo;
+  const noi = NOI[s.canh] ?? NOI[0], giong = s.level, lan = ++lanMo, cuaToi = dieuCua(s.luot);
   let coCo = false, alt = 6, best = 6, vy = 0, x = 0, vx = 0, tilt = 0, aimX = 0, hold = false, started = false;
   let tension = 0, lives = 3, safe = 0, over = false, snapped = 0, clock = 0, nextAlt = 40, creak = 0, song = 0;
   let gust = 0, gustDir = 1, nextGust = 14, rings = 0, phimX = 0, phimLen = false, giu = false;
@@ -42,7 +45,7 @@ export function create(s: Stage): Game {
   // U: cỡ chung của diều, chim, mây. B: bề rộng khoảng trời diều bay được, màn hình ngang thì rộng hơn
   let U = 390, B = 390, gh = 0, dat: HTMLCanvasElement | null = null, datY = 0, hien = 0, to: HTMLCanvasElement | null = null, daXep = false;
   const things: Thing[] = Array.from({ length: 28 }, () => ({ on: false, kind: 'chim', x: 0, alt: 0, vx: 0, got: 0 })), nhac: Not[] = Array.from({ length: 12 }, () => ({ t: 9, x: 0, y: 0, vx: 0, s: 1 }));
-  void can('thu'); sao.tai();
+  void can('thu'); sao.tai(cuaToi.so, true);
   const M = () => s.h / 62; // điểm ảnh cho mỗi mét
   const ky = () => s.h * 0.6;
   const yOf = (a: number) => ky() - (a - alt) * M();
@@ -208,8 +211,8 @@ export function create(s: Stage): Game {
       const e = coTay ? 1 - exp(-dt / 0.05) : 1; tayX += (tx - kx - tayX) * e; tayY += (ty - y0 - tayY) * e; coTay = true;
       for (const t of things) { if (!t.on) continue; const y = yOf(t.alt); if (y > -U * 0.2 && t.kind === 'may') vong(c, t, y); }
       // Vẽ diều trước rồi mới vẽ dây, để dây bám đúng nút buộc của chính khung hình này
-      const S = U * 0.2 * (1 - 0.14 * min(1, alt / 300)), dx = x + sin(clock * 0.9) * U * 0.008, dy = ky() + sin(clock * 1.7) * U * 0.007 - keo * U * 0.01, dang = { nghieng: tilt, quay: clamp((vx / U) * 0.55, -0.45, 0.45), ngua: -0.1 - keo * 0.14, gio: 0.3 + cang * 0.45 + keo * 0.2 }, mo = safe > 0 ? 0.62 + 0.38 * sin(clock * 24) : 1;
-      c.globalAlpha = mo; const n = THAT.v?.dieu?.(c, dx, dy, S, dang); if (n) nut = n; else { kite(c, dx, dy, S, tilt, clock); nut = [dx, dy + S * 0.04]; } c.globalAlpha = 1;
+      const S = U * 0.235 * (1 - 0.14 * min(1, alt / 300)), dx = x + sin(clock * 0.9) * U * 0.008, dy = ky() + sin(clock * 1.7) * U * 0.007 - keo * U * 0.01, dang = { nghieng: tilt, quay: clamp((vx / U) * 0.55, -0.45, 0.45), ngua: -0.1 - keo * 0.14, gio: 0.3 + cang * 0.45 + keo * 0.2, mau: cuaToi }, mo = safe > 0 ? 0.62 + 0.38 * sin(clock * 24) : 1;
+      c.globalAlpha = mo; const n = THAT.v?.dieu?.(c, dx, dy, S, dang); nut = n ?? veDieuPhang(c, dx, dy, S, tilt, cuaToi); c.globalAlpha = 1;
       const sang = clamp((night - 0.34) / 0.12, 0, 1);
       if (!snapped) day(c, kx + tayX, y0 + tayY, nut[0], nut[1], bung, sang);
       else if (dutY < h * 1.2) day(c, kx + tayX, y0 + tayY, dutX, dutY, h * 0.16, sang);
@@ -241,6 +244,7 @@ export const info: Info = {
   id: 'tha-dieu', stats: ['mét'], lives: 3, lead: 'Diều của tớ lên cao', unit: 'mét',
   goals: [150, 230, 350, 540], thu: 50, goalText: (n) => `Đưa diều lên cao ${n} mét`,
   titles: ['Mới rời bờ đê', 'Diều đã no gió', 'Sáo diều vang xa', 'Diều chạm mây', 'Trạng nguyên thả diều'],
+  xuong: { nut: 'Sửa diều', nutBan: (ten) => `Làm diều cho ${ten}`, mo: (el, o, xong) => moXuong(el, { ...o, sao }, xong) },
   canh: NOI.map((n) => n.ten), nen: (canh) => NOI[canh].nen,
 };
 export const mount = (root: HTMLElement) => { const thoi = play(root, info, create); return () => { thoi(); sao.tat(); anh.clear(); }; };
