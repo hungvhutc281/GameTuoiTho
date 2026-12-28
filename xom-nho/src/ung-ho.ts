@@ -17,7 +17,7 @@ export function moUngHo() {
   d.innerHTML = `<div class="panel"><button class="round" data-dong aria-label="Đóng">${hinhNet('<path d="M6 6l12 12M18 6L6 18"/>')}</button>
     <img src="./img/ung-ho.png" width="900" height="900" alt="Mã QR chuyển khoản tới số tài khoản ${so}, ${nganHang}, chủ tài khoản ${ten}">
     <div class="tai-khoan"><h3>Ủng hộ tác giả</h3><p><small>Chủ tài khoản</small><b>${ten}</b></p><p><small>Số tài khoản ${nganHang}</small><b class="so">${so}</b></p>
-      <button class="btn" data-chep>Sao chép số tài khoản</button><p class="chuc">${UNG_HO.replace('tác giả', 'tác&nbsp;giả')}</p></div></div>`;
+      <button class="btn" data-chep>Sao chép số tài khoản</button><p class="chuc">${UNG_HO.replace(/(tác|mã|tài|niềm) /g, '$1&nbsp;')}</p></div></div>`;
   const dong = () => d.close(), thoi = () => { thoiDoc(); dong(); }, // tự tay đóng thì thôi đọc; còn sang trang khác thì trang ấy đã có lời riêng
      nut = d.querySelector<HTMLButtonElement>('[data-chep]')!;
   d.querySelector<HTMLButtonElement>('[data-dong]')!.onclick = () => { sfx.tap(); thoi(); };

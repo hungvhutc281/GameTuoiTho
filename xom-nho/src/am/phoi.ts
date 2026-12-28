@@ -81,7 +81,7 @@ function chao(path: string) {
   if (id) { const m = a === 'lam' && !them ? monOf('lam', id) : undefined; if (m) doc(loiMoi('lam', m), { tre: 0.3 }); return; }
   if (!CHAO[a] || daChao.has(a)) return;
   if (taiSan()) setTimeout(() => { sanHieu(a); sanDoc(CHAO[a]); }); // nhường nhạc nền tải trước
-  khiMoTieng(() => setTimeout(() => { if (!con() || daChao.has(a)) return; daChao.add(a); hieuVao(a, con); doc(CHAO[a], { tre: a === 'san-dinh' ? 1.5 : 1.9 }); }, 200));
+  khiMoTieng(() => setTimeout(() => { if (!con() || daChao.has(a) || document.querySelector('.ung-ho')) return; daChao.add(a); hieuVao(a, con); doc(CHAO[a], { tre: a === 'san-dinh' ? 1.5 : 1.9 }); }, 200));
 }
 
 /** Trang ngoài cùng và các trang danh sách. */

@@ -14,7 +14,7 @@ CO = {
     'Dưới bóng cây đa mát rượi, bé ngồi xuống đây nghe kể chuyện ngày xưa nhé.': ('diu', 'Dưới bóng cây đa mát rượi... bé ngồi xuống đây... nghe kể chuyện ngày xưa nhé.'),
     'Nước giếng làng mát lắm. Mình vừa múc nước vừa tập đếm nào.': ('vui', 'Ôi... nước giếng làng mát lắm. Mình vừa múc nước, vừa tập đếm nào.'),
     'Đây là chiếc hộp thiếc của bé, cất hết những gì bé đã làm được.': ('diu', 'Đây là chiếc hộp thiếc của bé... cất hết những gì bé đã làm được.'),
-    'Yêu quý ủng hộ tác giả, chúc bạn nhiều sức khỏe và niềm vui!': ('diu', 'Yêu quý... ủng hộ tác giả. Chúc bạn nhiều sức khỏe, và niềm vui!'),   # giọng nam trầm
+    'Yêu quý và ủng hộ tác giả qua mã QR hoặc số tài khoản, chúc bạn thật nhiều niềm vui!': ('diu', 'Yêu quý và ủng hộ tác giả qua mã kiu a hoặc số tài khoản chúc bạn thật nhiều niềm vui!'),   # giọng nam trầm, đọc liền một hơi nên lời diễn không có dấu ngắt nào
     'Bé nghe rõ chưa nào?': ('do', ''), 'Thắng rồi! Bé giỏi quá!': ('vui', 'A! Thắng rồi! Bé giỏi quá!'), 'Hay quá! Cả xóm vỗ tay khen bé kìa.': ('vui', 'Hay quá! Cả xóm vỗ tay khen bé kìa!'),
     'Tuyệt vời! Mình chơi mức khó hơn nhé?': ('vui', 'Tuyệt vời! Mình... chơi mức khó hơn nhé?'), 'Bé làm được rồi! Giỏi lắm!': ('vui', 'A! Bé làm được rồi! Giỏi lắm!'),
     'Suýt được rồi! Mình thử lại lần nữa nhé.': ('diu', 'Ôi... suýt được rồi! Mình thử lại lần nữa nhé.'), 'Không sao đâu, chơi lại là quen tay ngay.': ('diu', 'Không sao đâu... chơi lại là quen tay ngay.'),
