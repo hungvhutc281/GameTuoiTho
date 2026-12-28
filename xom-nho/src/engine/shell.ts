@@ -80,7 +80,7 @@ export interface Game {
   soi?(): Record<string, unknown>;
   /** Nhiều ngón cùng chạm một lúc: mỗi lần chạm gọi down, không gọi move và up. */
   nhieuTay?: boolean;
-  /** Theo dõi từng ngón riêng, cho hai người cùng giữ cần: `ngon` là số của ngón đó. */
+  /** Theo dõi từng ngón riêng, cho hai người cùng giữ cần: `ngon` là số thứ tự của ngón đó, luôn từ 1 trở lên. */
   nhieuNgon?: boolean;
 }
 
@@ -185,10 +185,15 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let w = 0, h = 0, quality = 1;
-  const ngon = new Set<number>();
+  /**
+   * Ngón nào đang chạm: mã của trình duyệt đổi ra số thứ tự 1, 2, 3. Trò chơi chỉ được biết số thứ tự.
+   * Chrome đếm mã từ 1, còn Safari trên iPhone cho số bất kỳ, mỗi lần chạm một số khác và có khi là số âm: trò nào coi số âm là "không có ngón" thì cần đi đứng im.
+   */
+  const ngon = new Map<number, number>();
+  const coCham = 'ontouchstart' in window;
   let hen = 0, daMoi = false;
   const daNhac = new Set<string>();
-  let pointer = -1, paused = false, shake = 0, menuOpen = false;
+  let soCham = 0, lucCham = 0, paused = false, shake = 0, menuOpen = false;
   interface Ket { value: number; sub?: string; won: boolean; diem?: number[]; them?: ThemXep }
   let done: Ket | null = null, wait = 0, level = 0, practice = false, so0 = 0, bangCu = '';
   const folk = part === 'choi' || part === 'tho', soNguoi = folk ? info.nguoi ?? [1, 2, 3, 4] : [1], giay = info.luotGiay ?? 60;
@@ -449,7 +454,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   }
 
   function restart() {
-    thoiDoc(); daNhac.clear(); done = null; pointer = -1; ngon.clear(); shake = 0; menuOpen = false;
+    thoiDoc(); daNhac.clear(); done = null; ngon.clear(); shake = 0; menuOpen = false;
     over.hidden = true; over.innerHTML = '';
     stageEl.classList.remove('choosing'); setNut();
     if (info.kieu) { const st = K()?.stats ?? info.stats, o1 = $('[data-t1]'); $('[data-t0]')!.textContent = st[0]; if (o1) { o1.textContent = st[1] ?? ''; o1.parentElement!.hidden = !st[1]; } livesEl.classList.toggle('khong', !!K()?.khongMang); }
@@ -469,29 +474,31 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   }
 
   /** Coi như mọi ngón đã nhấc, khi ván bị ngắt giữa chừng. */
-  function buong() { if (pointer !== -1) { const p = pointer; pointer = -1; game.up?.(0, 0, false, p); } for (const p of [...ngon]) { ngon.delete(p); game.up?.(0, 0, false, p); } }
+  function buong() { for (const [ma, so] of [...ngon]) { ngon.delete(ma); game.up?.(0, 0, false, so); } }
   const at = (e: PointerEvent) => { const r = stageEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
   const down = (e: PointerEvent) => {
     unlockAudio();
     if (paused) { paused = false; stage.prompt(''); loop.start(); return; }
     if (!over.hidden || (e.target as Element).closest('.round')) return;
-    // Đây là ngón đầu tiên trên màn mà app vẫn tưởng còn ngón cũ: lần nhấc tay trước bị trình duyệt nuốt mất. Nhả ngón cũ ra, không thì cần đi bị kẹt luôn
-    if (e.isPrimary && (pointer !== -1 || ngon.size)) buong();
-    if (game.nhieuTay) { game.down?.(...at(e), e.pointerId); return; }
-    if (game.nhieuNgon) { ngon.add(e.pointerId); try { stageEl.setPointerCapture(e.pointerId); } catch { /* con trỏ đã nhả */ } game.down?.(...at(e), e.pointerId); return; }
-    if (pointer !== -1) return;
-    pointer = e.pointerId;
-    try { stageEl.setPointerCapture(pointer); } catch { /* con trỏ đã nhả */ }
-    game.down?.(...at(e), pointer);
+    // Trên màn không còn ngón nào mà app vẫn tưởng còn: lần nhấc tay trước bị trình duyệt nuốt mất. Nhả ngón cũ ra, không thì cần đi bị kẹt luôn. Hai ngón đặt xuống cùng lúc thì không tính
+    if (ngon.size && (e.pointerType === 'mouse' || !coCham ? e.isPrimary : !soCham && e.timeStamp - lucCham > 50)) buong();
+    lucCham = e.timeStamp;
+    if (game.nhieuTay) { game.down?.(...at(e), 1); return; }
+    if (ngon.size && !game.nhieuNgon) return;
+    let so = 1; for (const cu = [...ngon.values()]; cu.includes(so);) so++;
+    ngon.set(e.pointerId, so);
+    try { stageEl.setPointerCapture(e.pointerId); } catch { /* con trỏ đã nhả */ }
+    game.down?.(...at(e), so);
   };
-  const move = (e: PointerEvent) => { if (e.pointerId === pointer || ngon.has(e.pointerId)) game.move?.(...at(e), e.pointerId); };
+  const move = (e: PointerEvent) => { const so = ngon.get(e.pointerId); if (so) game.move?.(...at(e), so); };
   const up = (e: PointerEvent) => {
     unlockAudio(); // iPhone đời cũ chỉ mở tiếng khi nhấc tay
-    if (ngon.delete(e.pointerId)) { game.up?.(...at(e), e.type === 'pointerup', e.pointerId); return; }
-    if (e.pointerId !== pointer) return;
-    pointer = -1;
-    game.up?.(...at(e), e.type === 'pointerup', e.pointerId);
+    const so = ngon.get(e.pointerId); if (!so) return;
+    ngon.delete(e.pointerId);
+    game.up?.(...at(e), e.type === 'pointerup', so);
   };
+  /** Đếm số ngón thật đang đặt trên màn. Nhấc hết tay rồi mà app chưa nhận được lần nhấc nào thì tự nhả, chờ một nhịp vì lần nhấc có thể tới sau. */
+  const dem = (e: TouchEvent) => { soCham = e.touches.length; if (!soCham && ngon.size) setTimeout(() => { if (!soCham) buong(); }, 80); };
   const giuPhim = new Set<string>();
   const key = (e: KeyboardEvent) => {
     const huong = PHIM[e.code];
@@ -520,6 +527,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   stageEl.addEventListener('pointercancel', up);
   stageEl.addEventListener('contextmenu', block);
   scene.addEventListener('touchstart', block, { passive: false }); // chặn kính lúp khi giữ lâu trên iPhone
+  for (const k of ['touchstart', 'touchend', 'touchcancel'] as const) document.addEventListener(k, dem, { passive: true, capture: true });
   addEventListener('keydown', key);
   addEventListener('keyup', key);
   document.addEventListener('visibilitychange', visibility);
@@ -543,6 +551,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   return () => {
     loop.stop(); clearTimeout(hen); nhaLop(); roiTro();
     ro.disconnect();
+    for (const k of ['touchstart', 'touchend', 'touchcancel'] as const) document.removeEventListener(k, dem, { capture: true });
     removeEventListener('keydown', key);
     removeEventListener('keyup', key);
     document.removeEventListener('visibilitychange', visibility);

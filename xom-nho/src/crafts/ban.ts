@@ -237,10 +237,10 @@ export async function banThuCong(root: HTMLElement, id: string) {
   };
 
   const loop = createLoop(khung, () => { if (netVe(w, h) !== q) size(); });
-  let ngon = -1; const at = (e: PointerEvent): XY => { const r = viec.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  viec.addEventListener('pointerdown', (e) => { if (ngon >= 0) return; ngon = e.pointerId; try { viec.setPointerCapture(ngon); } catch { /* con trỏ đã nhả */ } xuong(...at(e)); });
+  let ngon: number | null = null; /* iPhone đặt mã ngón tay có khi là số âm */ const at = (e: PointerEvent): XY => { const r = viec.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  viec.addEventListener('pointerdown', (e) => { if (ngon !== null) return; ngon = e.pointerId; try { viec.setPointerCapture(ngon); } catch { /* con trỏ đã nhả */ } xuong(...at(e)); });
   viec.addEventListener('pointermove', (e) => { if (e.pointerId !== ngon || !giu) return; const ds = e.getCoalescedEvents?.() ?? []; for (const x of ds.length ? ds : [e]) keoToi(ve(...at(x))); });
-  const nha = (e: PointerEvent) => { if (e.pointerId !== ngon) return; ngon = -1; len(); }; viec.addEventListener('pointerup', nha); viec.addEventListener('pointercancel', nha);
+  const nha = (e: PointerEvent) => { if (e.pointerId !== ngon) return; ngon = null; len(); }; viec.addEventListener('pointerup', nha); viec.addEventListener('pointercancel', nha);
   viec.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
   const thay = () => { if (document.hidden) loop.stop(); else if (!choi) loop.start(); }; document.addEventListener('visibilitychange', thay);
   w = mat.clientWidth; h = mat.clientHeight; vaoBuoc(); size(); loop.start(); const ro = new ResizeObserver(() => { if (mat.clientWidth !== w || mat.clientHeight !== h) size(); }); ro.observe(mat);
