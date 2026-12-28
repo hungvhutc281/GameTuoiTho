@@ -102,7 +102,7 @@ export function create(s: Stage): Game {
     c.globalAlpha = clamp(call.t / 0.08, 0, 1) * clamp((1.1 - call.t) / 0.25, 0, 1);
     kid(c, px, y - 26, 84, good ? HOA : TEO, { view: 'front', stride: 0, running: false, arm: 1, mood: 'cuoi' });
     c.font = '400 25px Bungee, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    const tw = Math.min(w - 24, c.measureText(call.text).width + 34), bx = clamp(px - tw / 2, 12, w - tw - 12);
+    const tw = Math.min(w - 24, c.measureText(call.text).width + 34), bx = clamp(px - tw / 2, w < h ? Math.min(64, w - tw - 12) : 12, w - tw - 12); // màn dọc: chừa chỗ hai nút phóng to, thu nhỏ
     c.fillStyle = good ? '#fffdf6' : '#ffd0b8'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(bx, y - 22, tw, 46, 14); c.fill(); c.stroke();
     c.fillStyle = INK; c.fillText(call.text, bx + tw / 2, y + 2);
     if (call.dir) { // mũi tên lớn cho người tắt tiếng
