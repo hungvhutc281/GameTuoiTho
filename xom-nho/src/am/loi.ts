@@ -22,6 +22,8 @@ export const CHAO: Record<string, string> = {
 export const loiMoi = (p: Part, m: Mon) => (p === 'choi' || p === 'tho' ? `${m.ten}. ${m.note}.` : `${m.ten}.`);
 
 export const THU_GIONG = 'Bé nghe rõ chưa nào?';
+/** Bấm "Ủng hộ tác giả" thì một giọng nam trầm miền Bắc cảm ơn. */
+export const UNG_HO = 'Yêu quý ủng hộ tác giả, chúc bạn nhiều sức khỏe và niềm vui!';
 export const KHEN = ['Thắng rồi! Bé giỏi quá!', 'Hay quá! Cả xóm vỗ tay khen bé kìa.', 'Tuyệt vời! Mình chơi mức khó hơn nhé?', 'Bé làm được rồi! Giỏi lắm!'];
 export const DONG_VIEN = ['Suýt được rồi! Mình thử lại lần nữa nhé.', 'Không sao đâu, chơi lại là quen tay ngay.', 'Tiếc quá! Bé làm lại nào, cố lên!', 'Gần đến đích rồi đấy, thử thêm một ván nhé.'];
 export const DUNG = ['Đúng rồi!', 'Giỏi quá!', 'Chính xác!'];

@@ -14,12 +14,12 @@ const doc = (s) => s
   .replace(/(\d) ?cm\b/g, '$1 xăng ti mét').replace(/ki-lô-gam/g, 'ki lô gam').replace(/ki-lô-mét/g, 'ki lô mét').replace(/\btennis\b/g, 'ten nít').replace(/\b3D\b/g, 'ba đê').replace(/\b9x\b/g, 'chín ích').replace(/\b2k\b/g, 'hai ca').replace(/UNESCO/g, 'U nét xcô').replace(/\bSpace\b/g, 'phím cách').replace(/\bCtrl\b/g, 'phím con trôn').replace(/\bShift\b/g, 'phím síp').replace(/\s+/g, ' ').trim();
 
 /** Mỗi khu một giọng nữ Bắc. Chào hỏi, khen và tên món là cô chủ nhà Ngọc Linh; trò trong khu Đường làng thì là Trúc Ly. Chuyện kể có bộ thu riêng, xem cong-cu/giong-doc. */
-const GIONG = { cach: 'Ngọc Huyền', that: 'Ngọc Huyền', nhac: 'Ngọc Huyền', lam: 'Quỳnh Anh', ban: 'Quỳnh Anh', toan: 'Đoan Trang', hoi: 'Mai Anh' }, laDuongLang = (id) => C.THO.some((m) => m.id === id);
+const GIONG = { cach: 'Ngọc Huyền', that: 'Ngọc Huyền', nhac: 'Ngọc Huyền', lam: 'Quỳnh Anh', ban: 'Quỳnh Anh', toan: 'Đoan Trang', hoi: 'Mai Anh', ungho: 'Phạm Tuyên' }, laDuongLang = (id) => C.THO.some((m) => m.id === id);
 let khu = '';
 const ds = new Map(), them = (loai, ...cau) => { for (const c of cau.flat()) { const s = (c ?? '').normalize('NFC').replace(/\s+/g, ' ').trim(); if (!s || !/\p{L}|\d/u.test(s) || /[←→↑↓]/.test(s)) continue; const k = L.maGiong(s), cu = ds.get(k); if (cu && cu[0] !== s) throw new Error(`Trùng tên tệp: ${s} / ${cu[0]}`); if (!cu) ds.set(k, [s, doc(s), loai, (khu === 'tho' && 'Trúc Ly') || GIONG[loai] || 'Ngọc Linh']); } };
 
 them('chao', Object.values(L.CHAO), L.THU_GIONG); them('khen', L.KHEN, L.DONG_VIEN, L.DUNG, L.SAI, L.HET_CHUYEN, L.SO, 'Đẹp rồi!');
-them('luot', L.LUOT_CHUNG, L.HOI_TEN); for (const p of NGUOI) them('luot', L.LUOT(p.ten, true), L.LUOT(p.ten, false));
+them('ungho', L.UNG_HO); them('luot', L.LUOT_CHUNG, L.HOI_TEN); for (const p of NGUOI) them('luot', L.LUOT(p.ten, true), L.LUOT(p.ten, false));
 for (const p of C.PARTS) for (const m of C.DANH_MUC[p]) them('ten', L.loiMoi(p, m), p === 'choi' || p === 'tho' ? m.cau : undefined);
 for (const m of C.CHUYEN) { const c = KB.docChuyen(readFileSync(`src/stories/truyen/${m.id}.txt`, 'utf8')); for (const t of c.trang) { them('chuyen', t.ke, t.noi.map((l) => l.loi)); for (const h of t.hoi) them('hoi', h[0], h[3]); } }
 for (const [id, g] of Object.entries(CACH)) { khu = laDuongLang(id) ? 'tho' : ''; them('cach', g.buoc.map((b) => b.chu)); const t = g.that; them('that', `Cần có: ${t.can}`, `Mấy bạn: ${t.nguoi}`, t.luat, t.nho, t.meo ? [`${t.meoTen ?? 'Búng bi cho trúng'}:`, ...t.meo] : []); if (g.dong) them('that', g.dong); }
