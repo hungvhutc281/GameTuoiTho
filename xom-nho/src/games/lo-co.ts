@@ -1,4 +1,6 @@
 // Nhảy lò cò: thả miếng ngói vào ô, rồi nhảy từng ô, chừa ô có ngói, quay về nhặt ngói.
+import { tayO } from '../art/nguoi-that.ts';
+import { hinh } from '../art/vat-that.ts';
 import { phat, sfx } from '../audio.ts';
 import { FRIENDS, HOA, INK, TEO, kid, type Ctx } from '../art/figures.ts';
 import { deo } from '../art/nguoi-deo.ts';
@@ -21,6 +23,7 @@ export function create(s: Stage): Game {
 
   let muc = LUOT.dau[l], got = 0, mang = 3, pha: 'nem' | 'bay' | 'di' | 'nga' | 'mung' = 'nem', t = 0, clock = 0, over = false;
   let hang = -1, ve = false, cam = false, can = 1, bay = 1, x = nha.x, y = nha.y, tu = { x, y }, toi = { x, y }, hai = true, cho: [number, number] | null = null;
+  let tayN: [number, number] = [0, 0]; // bàn tay đang cầm ngói
   let ngoi = { x: 0, y: 0 }, nTu = { x: 0, y: 0 }, chay = 0, nghieng = 0, lien = 0;
 
   const hangNgoi = () => o(muc).r;
@@ -46,7 +49,7 @@ export function create(s: Stage): Game {
 
   const nem = () => {
     const r = Math.min(HANG.length - 1, Math.floor(viTri())), dich = hangNgoi(), trung = r === dich, q = trung ? o(muc) : o(HANG[r][0]);
-    nTu = { x: nha.x + 14, y: nha.y - 40 * u }; ngoi = { x: q.x + q.w * (trung ? 0.5 : rand(0.3, 0.7)), y: q.y + q.h * 0.42 }; pha = 'bay'; t = 0; sfx.throw(0.4);
+    nTu = { x: tayN[0], y: tayN[1] }; ngoi = { x: q.x + q.w * (trung ? 0.5 : rand(0.3, 0.7)), y: q.y + q.h * 0.42 }; pha = 'bay'; t = 0; sfx.throw(0.4);
     bayTrung = trung;
   };
   let bayTrung = false;
@@ -138,14 +141,17 @@ export function create(s: Stage): Game {
       if (pha !== 'nem' && pha !== 'mung' && !cam) {
         const k = pha === 'bay' ? clamp(t / 0.5, 0, 1) : 1, nx = lerp(nTu.x, ngoi.x, k), ny = lerp(nTu.y, ngoi.y, k) - Math.sin(k * Math.PI) * 70 * u;
         if (nhat) { c.strokeStyle = '#ffd23f'; c.lineWidth = 5; c.beginPath(); c.arc(nx, ny, (20 + 5 * Math.sin(clock * 9)) * u, 0, TAU); c.stroke(); }
-        c.save(); c.translate(nx, ny); c.rotate(k * 7); c.fillStyle = '#a8442c'; c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.moveTo(-13 * u, -8 * u); c.lineTo(11 * u, -10 * u); c.lineTo(14 * u, 7 * u); c.lineTo(-9 * u, 11 * u); c.closePath(); c.fill(); c.stroke(); c.restore();
+        if (!hinh(c, 'ngoi', nx, ny, 25 * u, k * 7, pha === 'bay' ? 1 : 0.8)) { c.save(); c.translate(nx, ny); c.rotate(k * 7); c.fillStyle = '#a8442c'; c.strokeStyle = INK; c.lineWidth = 2.4; c.beginPath(); c.moveTo(-13 * u, -8 * u); c.lineTo(11 * u, -10 * u); c.lineTo(14 * u, 7 * u); c.lineTo(-9 * u, 11 * u); c.closePath(); c.fill(); c.stroke(); c.restore(); }
       }
       const cao = Math.sin(clamp(bay, 0, 1) * Math.PI) * 34 * u, mot = pha === 'di' && !hai, size = 104 * u, lac = Math.sin(clock * (8 + nghieng * 9)) * (0.03 + nghieng * 0.3);
       shade(c, x, y, 22 * u * (1 - cao / 90));
       c.save(); c.translate(x, y - cao - (pha === 'mung' ? Math.abs(Math.sin(t * 9)) * 16 * u : 0)); c.rotate(pha === 'nga' ? Math.min(1.35, t * 6) : mot ? lac : 0);
-      if (mot || bay < 1) deo(c, 0, 0, size, HOA, { view: ve || hang < 0 && pha !== 'di' ? 'front' : 'back', nhun: bay < 1 ? 0.05 : 0.16, chan: [[-3, -3], [6, bay < 1 && hai ? -9 : -25]], tay: [[-27, -56 - 6 * Math.sin(clock * 6)], [27, -56 + 6 * Math.sin(clock * 6)]], mood: can < 0.4 ? 'lo' : 'vui' });
-      else kid(c, 0, 0, size, HOA, { view: ve || hang < 0 && pha !== 'di' ? 'front' : 'back', stride: 0, running: false, arm: pha === 'mung' ? 1 : 0.6, mood: pha === 'nga' ? 'lo' : pha === 'mung' ? 'cuoi' : can < 0.4 ? 'lo' : 'vui' });
-      c.restore();
+      // Miếng ngói luôn ở tay phải: lúc ngắm, và từ khi nhặt lên cho tới lúc về nhà
+      const truoc = ve || pha === 'mung' || pha === 'nga', view = truoc ? 'front' : 'back', do_ = pha === 'nem' || cam ? { cam: truoc ? ['ngoi', null] as const : [null, 'ngoi'] as const, camTo: 2 } : {};
+      if (pha === 'nem' || pha === 'bay') deo(c, 0, 0, size, HOA, { view, ...do_, nhun: 0.14, nga: pha === 'bay' ? 0 : 0.06, chan: [[-7, -5], [7, -2]], tay: [[-22, -44], pha === 'bay' ? [15, -80] : [28, -52 - 6 * Math.sin(clock * 5)]], mood: can < 0.4 ? 'lo' : 'vui' });
+      else if (mot || bay < 1) deo(c, 0, 0, size, HOA, { view, ...do_, nhun: bay < 1 ? 0.05 : 0.16, chan: [[-3, -3], [6, bay < 1 && hai ? -9 : -25]], tay: [[-27, -56 - 6 * Math.sin(clock * 6)], [27, -56 + 6 * Math.sin(clock * 6)]], mood: can < 0.4 ? 'lo' : 'vui' });
+      else kid(c, 0, 0, size, HOA, { view, ...do_, stride: 0, running: false, arm: pha === 'mung' ? 1 : 0.6, mood: pha === 'nga' ? 'lo' : pha === 'mung' ? 'cuoi' : can < 0.4 ? 'lo' : 'vui' });
+      c.restore(); if (pha === 'nem') tayN = tayO(x, y, size, 1);
       if (pha === 'di' && hang >= 0 && bay >= 1) { // thanh thăng bằng
         const bw = 58 * u, by = y - size - 16 * u; c.fillStyle = 'rgba(43,29,21,.6)'; c.beginPath(); c.roundRect(x - bw / 2 - 2, by - 2, bw + 4, 12 * u + 4, 7); c.fill();
         c.fillStyle = can > 0.5 ? '#8fc06a' : can > 0.25 ? '#f2bd3a' : '#dd5a44'; c.beginPath(); c.roundRect(x - bw / 2, by, Math.max(4, bw * can), 12 * u, 6); c.fill();

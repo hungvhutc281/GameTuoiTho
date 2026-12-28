@@ -10,6 +10,7 @@ import { khiTrang } from './am/phoi.ts';
 import { can, nhuongLoi, sfx, tuMoTieng } from './audio.ts';
 import { KHU, PARTS, monOf, type Part } from './content.ts';
 import { napNguoi } from './art/nguoi-that.ts';
+import { napVat } from './art/vat-that.ts';
 import type { TenThu } from './thu/thu.ts';
 import { coTen, hoiTen } from './ho-ten.ts';
 import { home } from './pages/home.ts';
@@ -61,7 +62,7 @@ const GAMES: Record<string, () => Promise<{ mount(root: HTMLElement): Cleanup }>
 /** Trò vẽ phẳng: tải người thật cùng lúc với trò, chờ thêm nhiều nhất 2,5 giây. Mạng chậm hơn thì vào chơi với nét vẽ trước, người thật tới sau. */
 const THU_CUA: Record<string, TenThu[]> = { 'bat-de': ['de'], 'bac-kim-thang': ['vit', 'se', 'ech'], 'danh-khang': ['trau'], 'tha-dieu': ['chim'], 'tron-tim': ['ga'], 'tat-lon': ['ga'], 'tron-tim-xom': ['trau', 'gamai', 'gacon'], 'dem-dan': ['vit', 'gamai', 'trau', 'cho'], 'cau-tre': ['vit'], 'ga-gay': ['ga'], 'nghe-dem': ['ga', 'gamai', 'vit', 'lon', 'meo', 'cho', 'de', 'trau', 'ech'], 'cho-lon': ['lon'], 'meo-ca': ['meo', 'ca'], 'chim-se': ['se'], 'nhat-trung': ['gamai'], 'de-qua-cau': ['de'], 'ech-nhay': ['ech'], 'ong-hoa': ['ong'], 'cho-xuong': ['cho'], 'voi-tam': ['voi'], 'ngua-dua': ['ngua'], 'cu-dem': ['cu'] }, THU_9X: TenThu[] = ['cho', 'trau', 'ga', 'gamai', 'gacon', 'vit', 'se', 'meo', 'chim'];
 const thu = (ds: TenThu[] | undefined) => (ds ? import('./thu/kho-thu.ts').then((m) => m.taiThu(ds)).catch(() => {}) : undefined);
-const kem = async <T>(tro: Promise<T>, ds?: TenThu[]) => { const n = Promise.all([napNguoi(), thu(ds)]), t = await tro; await Promise.race([n, new Promise((r) => setTimeout(r, 2500))]); return t; };
+const kem = async <T>(tro: Promise<T>, ds?: TenThu[]) => { const n = Promise.all([napNguoi(), napVat(), thu(ds)]), t = await tro; await Promise.race([n, new Promise((r) => setTimeout(r, 2500))]); return t; };
 
 /** Trang của một món. `extra` là phần sau id: "ban" (bàn thủ công), "thu" (thử tài bốn mức) hoặc "do" (đố vui). */
 const ITEM: Record<Part, (root: HTMLElement, id: string, extra?: string) => Promise<Cleanup>> = {

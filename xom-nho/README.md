@@ -53,6 +53,8 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | `cong-cu/giong/` | Gom chữ trong app, đọc thành tiếng, tự nghe lại để chấm |
 | `cong-cu/nguoi/` | Dựng người, tóc, da, con vật, chụp ảnh bìa chuyện. Xem mục Nhân vật |
 | `public/nguoi/` | Dữ liệu người, tóc, da, con vật và hai tờ hình chụp sẵn. Tệp tự sinh, đừng sửa tay. `NGUON.txt`: nguồn và giấy phép |
+| `src/art/vat-that.ts`, `src/nguoi/vat-3d.ts` | Đồ vật thật: lon Coca, lon bò húc, dép tổ ong, con quay, viên ngói, bi ve, quả cầu, diều, trống... Xem mục Đồ vật thật |
+| `public/vat/` | Ảnh đồ vật. `vat.webp`, `vat.json` là tệp tự sinh. `NGUON.txt`: nguồn và giấy phép từng ảnh |
 | `src/games/duong-lang/nut-bam.ts` | Vị trí và hình các nút trên màn hình của game 9x |
 | `src/ho-ten.ts` | Bảng nhập tên, tuổi: hỏi nhân vật chính khi vào app lần đầu, hỏi các bạn cùng chơi khi chọn từ hai người |
 | `src/store.ts` | Tiến trình, tên và tuổi người chơi, lưu trên máy người chơi |
@@ -114,6 +116,15 @@ Khai báo trong `info` của từng trò: `nguoi` là các số người cho ch�
 - **Quần áo trong chuyện:** theo năm ghi ở `src/content.ts`. Từ 1800 là áo dài, áo the, áo bà ba, quân phục; từ 1955 thêm sơ mi, áo thun. Vai nào phải mặc kiểu xưa thì thêm chữ `xua` vào dòng `vai` trong tệp chuyện.
 - **Đổi bìa chuyện hay hình nhân vật:** mở `npm run dev` ở một cửa sổ. Ở cửa sổ khác, vào `cong-cu/nguoi` rồi chạy: `node bia-chuyen.mjs <id chuyện>` (ảnh bìa, chọn trang ở `trang/bia.json`), `node tinh.mjs` (người và con vật trong hình nhỏ, ảnh bìa danh mục; sửa hình vẽ ở `src/art/icons.ts` hay `banners.ts` thì phải chạy lại), `node thu.mjs <tên con vật>`, `node chia-se.mjs` (ảnh khi gửi đường dẫn). Máy chủ chạy cổng khác 5173 thì đặt `CONG`.
 - **Dựng lại người từ đầu:** cần Python có numpy và Pillow. Trong `cong-cu/nguoi`, chạy lần lượt `node tai.mjs` (tải khoảng 500 MB), `python dung.py`, `python vai.py`, `python toc.py`, `python tex.py`, `node goi.mjs`, `node goi-toc.mjs`.
+
+## Đồ vật thật
+
+- **Cầm trên tay:** nhân vật chơi trò nào thì cầm đồ của trò đó, không để đồ dưới đất. Thêm `cam: [tay trái, tay phải]` vào tư thế của `kid()` hay `deo()` (trái, phải theo người xem). Các món cầm được ghi ở `TenVat` trong `src/nguoi/vat-3d.ts`. `camTo` phóng to món nhỏ, `bung` là bưng hai tay, `siet` là nắm chặt tay.
+- **Dây, gậy, cờ:** vẽ người trước, gọi `tayO(x, y, cao, 0 hay 1)` để biết bàn tay đang ở đâu, rồi vẽ `thung` (dây thừng), `gayTay` (gậy), `laCo` (cờ) từ đó.
+- **Đồ nằm, bay, treo:** `hinh(c, tên, x, y, cao)` lấy ảnh từ tờ `public/vat/vat.webp`.
+- **In lại tờ ảnh:** mở `npm run dev` ở một cửa sổ, rồi vào `cong-cu/nguoi` chạy `node vat.mjs`. Ảnh chụp đã cắt nền nằm ở `cong-cu/vat/anh/`.
+- **Bìa game 9x, 2k:** `node bia9x.mjs` dựng cảnh bằng nhân vật thật trong game rồi chụp. Đổi ảnh trong `public/img/9x/` thì tăng số `PHIEN` ở `src/art/anh.ts`, nếu không máy đã vào trước đó còn thấy ảnh cũ tới một ngày.
+- **Nhãn hiệu:** Coca-Cola và Red Bull là nhãn hiệu của hãng. Muốn bỏ thì thay `coca.webp`, `bohuc.webp` trong `public/vat/` bằng nhãn khác rồi in lại tờ ảnh.
 
 ## Màn hình
 

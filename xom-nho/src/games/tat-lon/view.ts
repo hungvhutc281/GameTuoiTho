@@ -1,11 +1,16 @@
-import { BI, TEO, INK, can as drawCan, chicken, dep as drawDep, kid, type Ctx } from '../../art/figures.ts';
+import { BI, TEO, INK, can as drawCan, chicken, dep as drawDep, kid, type Ctx, type LoaiLon } from '../../art/figures.ts';
+import { deo } from '../../art/nguoi-deo.ts';
 import { paintYard } from '../../art/scenery.ts';
 import type { Stage } from '../../engine/shell.ts';
-import { CAN_HEIGHT, GRAVITY, MIN_POWER, RING_RADIUS, launch, type TatLon } from './logic.ts';
+import { GRAVITY, MIN_POWER, RING_RADIUS, launch, type TatLon } from './logic.ts';
 
 const TAU = Math.PI * 2;
 const CAM_BACK = 5;
 const CAM_HEIGHT = 4.5;
+/** Cỡ lon và dép vẽ ra, so với bạn nhỏ cao 2,2: to hơn ngoài đời một chút cho dễ ngắm. */
+const LON = 0.74, DEP = 0.7;
+/** Bàn tay phải của Bi theo thước 100 của người: đứng chờ, vung hết ra sau, vẩy tới trước. */
+const TAY_CHO = [21, -43], TAY_VUNG = [37, -60], TAY_VAY = [13, -80];
 
 export interface Aim { active: boolean; angle: number; power: number }
 
@@ -21,6 +26,11 @@ export class View {
   private bubble = { text: '', t: 9, life: 0 };
   private order: { z: number; id: number }[] = [0, 1, 2, 3, 4, 5].map((id) => ({ z: 0, id }));
   private clock = 0;
+  private keo = 0;
+  /** Lon đang chơi: Coca hay bò húc. */
+  loai: LoaiLon = Math.random() < 0.5 ? 'coca' : 'bohuc';
+  /** Bàn tay cầm dép đang ở đâu trên màn hình. */
+  readonly tay = { x: 0, y: 0 };
 
   constructor(s: Stage) { this.s = s; }
 
@@ -57,6 +67,7 @@ export class View {
   draw(c: Ctx, g: TatLon, aim: Aim, dt: number) {
     this.c = c;
     this.clock += dt;
+    this.keo += ((g.phase === 'aim' && aim.active ? aim.power : 0) - this.keo) * (1 - Math.exp(-dt * 16));
 
     const tx = g.phase === 'home' ? g.nextX : g.homeX;
     const tz = g.phase === 'home' ? g.nextZ : g.homeZ;
@@ -75,7 +86,7 @@ export class View {
       if (e.id === 0) this.drawCan(g);
       else if (e.id === 1) this.drawTeo(g);
       else if (e.id === 2) this.drawBi(g, aim);
-      else if (e.id === 3) this.drawDep(g, aim);
+      else if (e.id === 3) this.drawDep(g);
       else if (e.id === 4 && g.blocker.on) this.drawChicken(g.blocker);
       else if (e.id === 5 && g.runner.on) this.drawChicken(g.runner);
     }
@@ -121,22 +132,28 @@ export class View {
   }
 
   private drawCan(g: TatLon) {
-    const b = g.can, s = this.scale(b.z), h = CAN_HEIGHT * s;
-    this.shadow(b.x, b.z, 0.46, b.y);
+    if (g.teo.state === 'carry' && g.canHeld) return; // đang nằm trong tay Tèo
+    const b = g.can, s = this.scale(b.z), h = LON * s;
+    this.shadow(b.x, b.z, 0.34, b.y);
     const lying = !g.canUp && !g.canHeld;
     const rot = lying ? (b.rest ? Math.PI / 2 : b.rot) : b.rot;
-    const drop = lying && b.y < 0.2 ? h * 0.14 : 0;
-    drawCan(this.c, this.px(b.x, b.z), this.py(b.y, b.z) + drop, h, rot, g.hits > 2);
+    const drop = lying && b.y < 0.2 ? h * 0.08 : 0;
+    drawCan(this.c, this.px(b.x, b.z), this.py(b.y, b.z) + drop, h, rot, g.hits % 3 === 2, this.loai);
   }
 
   private drawTeo(g: TatLon) {
     const t = g.teo, s = this.scale(t.z), moving = t.moving !== 0;
     this.shadow(t.x, t.z, 0.6);
     const panic = t.state === 'react';
+    if (t.state === 'place') { // cúi xuống dựng lon
+      deo(this.c, this.px(t.x, t.z), this.py(0, t.z), 2.1 * s, TEO, { view: 'front', nhun: 0.95, nga: 0, tay: [[-9, -30], [9, -30]], mood: 'lo' });
+      return;
+    }
     kid(this.c, this.px(t.x, t.z), this.py(0, t.z), 2.1 * s, TEO, {
       view: t.state === 'fetch' && g.can.z > t.z + 0.4 ? 'back' : 'front',
       stride: t.stride * 1.4, running: moving,
-      arm: g.phase === 'miss' || g.phase === 'caught' ? 1 : panic ? 0.7 : g.canHeld ? 0.45 : 0,
+      arm: g.phase === 'miss' || g.phase === 'caught' ? 1 : panic ? 0.7 : 0,
+      bung: g.canHeld ? [this.loai, 3.2] : undefined,
       mood: panic ? 'lo' : g.phase === 'miss' || g.phase === 'caught' ? 'cuoi' : 'vui',
       blink: this.clock % 3.4 < 0.12,
     });
@@ -145,17 +162,27 @@ export class View {
   private drawBi(g: TatLon, aim: Aim) {
     const b = g.bi, s = this.scale(b.z);
     this.shadow(b.x, b.z, 0.62);
-    const throwing = g.phase === 'fly' && g.t < 0.35;
     const cheer = g.phase === 'settle' || g.phase === 'home';
-    const X = this.px(b.x, b.z), Y = this.py(0, b.z);
+    const X = this.px(b.x, b.z), Y = this.py(0, b.z), cao = 2.2 * s, u = cao / 100;
+    if (g.phase === 'aim' || (g.phase === 'fly' && g.t < 0.4)) { // dép nằm trong tay suốt lúc ngắm, vẩy tay mới rời
+      const vay = g.phase === 'fly' ? Math.min(1, g.t / 0.16) : 0, p = vay ? this.luc : this.keo, k = vay * (2 - vay), dao = Math.sin(this.clock * 2.2) * (1 - p);
+      const o = (i: 0 | 1) => { const a = TAY_CHO[i] + (TAY_VUNG[i] - TAY_CHO[i]) * p; return a + (TAY_VAY[i] - a) * k; };
+      const T = [o(0) + dao * 0.7, o(1) + dao] as const;
+      if (!vay) { this.luc = p; this.tay.x = X + T[0] * u; this.tay.y = Y + T[1] * u; }
+      deo(this.c, X, Y, cao, BI, {
+        view: 'back', quay: aim.active ? (aim.angle + g.sway) * 1.3 : 0, nga: p * 0.13 * (1 - k * 2), nhun: 0.06 + p * 0.34 * (1 - k * 0.6),
+        chan: [[-8 - p * 2, -6], [8 + p * 2, -2]], tay: [[-20 - p * 5, -43 - p * 16], T], cam: vay ? undefined : [null, 'dep'], mood: 'vui',
+      });
+      return;
+    }
     kid(this.c, X, Y, 2.2 * s, BI, {
       view: b.back || g.phase === 'home' || g.phase === 'caught' ? 'front' : 'back',
       stride: b.stride, running: g.phase === 'run' && b.speed > 0.5,
-      arm: throwing ? 1 : cheer ? 0.9 : aim.active ? 0.2 + aim.power * 0.5 : 0,
+      arm: cheer ? 0.9 : 0,
       mood: g.phase === 'caught' || b.stumble > 0 ? 'lo' : 'cuoi',
-      barefoot: !g.hasDep || g.phase === 'aim',
+      barefoot: true,
+      cam: g.hasDep ? ['dep', null] : undefined, // nhặt được thì cầm chạy về, vẫn tay phải
     });
-    if (b.back && g.phase === 'run') drawDep(this.c, X + s * 0.42, Y - s * 0.9, s * 0.62, 0.4, 0.9);
     if (b.stumble > 0) {
       this.c.fillStyle = '#ffd23f'; this.c.strokeStyle = INK; this.c.lineWidth = 1.5;
       for (let i = 0; i < 3; i++) {
@@ -165,24 +192,15 @@ export class View {
     }
   }
 
-  private drawDep(g: TatLon, aim: Aim) {
+  private luc = 0;
+
+  private drawDep(g: TatLon) {
     const d = g.dep, c = this.c;
-    if (g.phase === 'aim') {
-      const p = aim.active ? aim.power : 0, a = aim.angle + (aim.active ? g.sway : 0);
-      const x = -Math.sin(a) * p * 0.9, z = -Math.cos(a) * p * 0.95, s = this.scale(z);
-      this.shadow(x, z, 0.5, 0.3);
-      if (p > 0) {
-        c.strokeStyle = 'rgba(255,243,196,.9)'; c.lineWidth = 4; c.lineCap = 'round'; c.setLineDash([2, 9]);
-        c.beginPath(); c.moveTo(this.px(0, 0), this.py(0.35, 0)); c.lineTo(this.px(x, z), this.py(0.35, z)); c.stroke(); c.setLineDash([]);
-      }
-      const nudge = aim.active ? 0 : Math.sin(this.clock * 3) * 3;
-      drawDep(c, this.px(x, z), this.py(0.35, z) + nudge, s * 0.95, a, 0.74);
-      return;
-    }
-    if (g.hasDep) return;
+    if (g.phase === 'aim' || g.hasDep) return; // đang ở trong tay Bi
     const s = this.scale(d.z);
-    this.shadow(d.x, d.z, 0.42, d.y);
-    drawDep(c, this.px(d.x, d.z), this.py(d.y + 0.08, d.z), s * 0.95, d.rot, d.y > 0.1 ? 0.8 : 0.5);
+    this.shadow(d.x, d.z, 0.32, d.y);
+    const roi = g.phase === 'fly' ? Math.max(0, 1 - g.t / 0.2) : 0, X0 = this.px(d.x, d.z), Y0 = this.py(d.y + 0.08, d.z); // vừa rời tay thì bay ra từ bàn tay
+    drawDep(c, X0 + (this.tay.x - X0) * roi, Y0 + (this.tay.y - Y0) * roi, s * DEP, d.rot, d.y > 0.1 ? 0.8 : 0.5);
     if (g.phase === 'run') {
       const y = this.py(0.9, d.z) + Math.sin(this.clock * 7) * 4, X = this.px(d.x, d.z);
       c.fillStyle = '#ffd23f'; c.strokeStyle = INK; c.lineWidth = 2; c.lineJoin = 'round';

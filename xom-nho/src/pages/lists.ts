@@ -1,6 +1,7 @@
 import { BANNER } from '../art/banners.ts';
 import { ICON, KEEP, toyIcon } from '../art/icons.ts';
 import { napTinh } from '../art/nguoi-that.ts';
+import { napVat } from '../art/vat-that.ts';
 import { tinBox } from '../art/scenery.ts';
 import { CHUYEN, DANH_MUC, DO, KHU, KY_VAT, MUC, NHOM_TOAN, linkOf, monOf, type Mon, type Part } from '../content.ts';
 import { tuDo } from '../crafts/tu.ts';
@@ -34,7 +35,7 @@ function timeline() {
 const ke = () => { const ds = tuDo(); return ds.length ? `<h2>Tủ đồ của bé</h2><ul class="ke-do">${ds.map((d) => `<li><a href="${linkOf('lam', d.id)}/ban"><img src="${d.anh}" alt="${monOf('lam', d.id)?.ten ?? ''} bé làm" width="110" height="110"></a></li>`).join('')}</ul>` : ''; };
 
 export function list(root: HTMLElement, part: Part) {
-  void napTinh('bia'); if (part === 'choi' || part === 'toan') void napTinh('bieu-tuong');
+  void napTinh('bia'); void napVat(); if (part === 'choi' || part === 'toan') void napTinh('bieu-tuong');
   const k = KHU[part];
   root.innerHTML = `
     <main class="page">

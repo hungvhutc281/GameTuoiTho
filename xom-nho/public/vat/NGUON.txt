@@ -1,0 +1,19 @@
+Ảnh đồ vật trong trò chơi. Các ảnh chụp đều đã cắt nền, thu nhỏ, chỉnh màu để ghép vào trò.
+
+Lấy từ Wikimedia Commons (commons.wikimedia.org):
+- Lon Coca: "A can of coke as taken with new camera... (432524220).jpg", tác giả Tom Coates, giấy phép CC BY 2.0.
+- Lon bò húc: "Red Bull (55048302245).jpg", tác giả Diane Scougall, thuộc phạm vi công cộng.
+- Con diều: "Thả Diều.jpg", tác giả Dieusao, giấy phép CC BY-SA 4.0.
+- Cái trống: "Trống đế.jpg", tác giả Trúc Đồng, giấy phép CC BY-SA 4.0.
+- Quả cầu: "彩毽.jpg", tác giả Davidzdh, giấy phép CC BY-SA 4.0.
+- Bi ve: "Canicas.jpg", tác giả Jorge Barrios, thuộc phạm vi công cộng.
+- Bi cái: "Glass Marbles.jpg", tác giả www.badobadop.co.uk, giấy phép CC BY-SA 3.0.
+- Vải bao: "Hemp-sack, Asabukuro, Japan.jpg", tác giả katorisi, giấy phép CC BY 2.5.
+
+Bản cắt nền của các ảnh CC BY-SA được chia sẻ lại theo đúng giấy phép của ảnh gốc.
+Giấy phép: creativecommons.org/licenses/by/2.0, by/2.5, by-sa/3.0, by-sa/4.0
+
+Vân gỗ, vân đất nung: ambientCG (ambientcg.com), Wood066 và Clay005, giấy phép CC0.
+Dép tổ ong, con quay, viên ngói, cái niêu, quả bưởi non, que chuyền, cuộn dây: tự dựng bằng mã ở src/nguoi/vat-3d.ts.
+
+Coca-Cola, Red Bull và Krating Daeng là nhãn hiệu đã đăng ký của chủ sở hữu tương ứng. Trò chơi này không liên quan tới, không được tài trợ hay xác nhận bởi các hãng đó.

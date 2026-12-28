@@ -2,6 +2,7 @@ import { BANNER, congLang } from '../art/banners.ts';
 import { BI, kid } from '../art/figures.ts';
 import { heoDat } from '../art/heo-dat.ts';
 import { napTinh } from '../art/nguoi-that.ts';
+import { napVat } from '../art/vat-that.ts';
 import { tinBox } from '../art/scenery.ts';
 import { sfx } from '../audio.ts';
 import { DANH_MUC, KHU, KY_VAT, PARTS } from '../content.ts';
@@ -12,7 +13,7 @@ import { nutTieng, paintInto } from '../ui.ts';
 import { moUngHo, theUngHo } from '../ung-ho.ts';
 
 export function home(root: HTMLElement) {
-  void napTinh('bia');
+  void napTinh('bia'); void napVat();
   const got = KY_VAT.filter(hasKeep).length;
   root.innerHTML = `
     <main class="page home">

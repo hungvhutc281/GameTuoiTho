@@ -1,10 +1,13 @@
 // Đánh quay: giật dây cho quay đứng, lái trong vòng, nhặt roi để quay thêm sức.
 import { ngan, phat, sfx } from '../audio.ts';
-import { INK } from '../art/figures.ts';
+import { BI, INK, type Ctx } from '../art/figures.ts';
+import { gay } from '../art/hoi.ts';
+import { deo } from '../art/nguoi-deo.ts';
+import { tayO } from '../art/nguoi-that.ts';
 import { TOP_COLORS, paintCourt, shade, top, whip } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
 import { veJoy } from '../engine/can.ts';
-import { Joy, TAU, clamp, dist, rand } from '../engine/util.ts';
+import { Joy, TAU, clamp, dist, lerp, rand } from '../engine/util.ts';
 
 interface Spin { on: boolean; x: number; y: number; vx: number; vy: number; e: number; a: number; col: number; out: number; think: number; tx: number; ty: number }
 
@@ -16,13 +19,14 @@ export function create(s: Stage): Game {
   const whips = [{ on: false, x: 0, y: 0, t: 0 }, { on: false, x: 0, y: 0, t: 0 }];
   let time = 0, downed = 0, over = false, ready = false, clock = 0, swipeX = 0, swipeY = 0, swipeT = 0, nextWhip = 3, nextFoe = 7, safe = 0;
   const ren = ngan('quay');
+  let giat = 9, vut = 0, tayQ: [number, number] = [0, 0]; // giây từ lúc giật dây, đà vụt roi, bàn tay cầm quay
   const C = () => ({ x: s.w / 2, y: s.h * 0.56, r: Math.min(s.w * 0.45, s.h * 0.3) });
   const K = 0.62; // vòng tròn trên đất nhìn nghiêng nên dẹt lại
   const size = () => s.w * 0.15;
   const off = (o: { x: number; y: number }) => { const q = C(); return Math.hypot(o.x - q.x, (o.y - q.y) / K) / q.r; };
 
   const start = (power: number) => {
-    ready = true; me.on = true; me.e = 62 + power * 38; me.x = C().x; me.y = C().y;
+    ready = true; giat = 0; me.on = true; me.e = 62 + power * 38; me.x = C().x; me.y = C().y;
     if (!phat('vut')) sfx.whoosh(); phat('got', { to: 0.5, tre: 0.16 });
     s.float(power > 0.75 ? 'Giật cực mạnh!' : power > 0.4 ? 'Quay đẹp!' : 'Hơi nhẹ tay', me.x, me.y - 90, '#ffd23f', 28);
   };
@@ -62,7 +66,7 @@ export function create(s: Stage): Game {
   };
 
   const step = (dt: number) => {
-    clock += dt;
+    clock += dt; giat += dt; vut = Math.max(0, vut - dt * 2.6);
     for (const f of foes) if (f.out > 0) { f.out -= dt; f.x += f.vx * dt; f.y += f.vy * K * dt; }
     if (!ready || over) return;
     time += dt; safe = Math.max(0, safe - dt);
@@ -80,7 +84,7 @@ export function create(s: Stage): Game {
       if (!p.on) continue;
       p.t -= dt;
       if (p.t <= 0) p.on = false;
-      else if (Math.hypot(p.x - me.x, (p.y - me.y) / K) < size() * 0.72) { p.on = false; me.e = Math.min(100, me.e + 17); if (!phat('vut', { cao: 2 })) sfx.whoosh(); phat('dut', { to: 0.35, cao: 6, tre: 0.08, dai: 0.12 }); s.float('Vụt!', me.x, me.y - 60, '#b9f07c', 26, 0.7); }
+      else if (Math.hypot(p.x - me.x, (p.y - me.y) / K) < size() * 0.72) { p.on = false; me.e = Math.min(100, me.e + 17); vut = 1; if (!phat('vut', { cao: 2 })) sfx.whoosh(); phat('dut', { to: 0.35, cao: 6, tre: 0.08, dai: 0.12 }); s.float('Vụt!', me.x, me.y - 60, '#b9f07c', 26, 0.7); }
     }
     for (const f of foes) {
       if (!f.on) continue;
@@ -109,6 +113,21 @@ export function create(s: Stage): Game {
     }
   };
 
+  /** Bạn nhỏ đứng ngoài vòng: tay phải cầm con quay đã quấn dây, giật xong thì cầm roi vụt cho quay thêm sức. */
+  const banNho = (c: Ctx) => {
+    const q = C(), cao = Math.min(s.h * 0.23, s.w * 0.48, 210), x = q.x, y = q.y - q.r * K - 6, m = cao / 100, k = clamp(giat / 0.28, 0, 1), lac = Math.sin(clock * 3) * 2;
+    shade(c, x, y, cao * 0.22);
+    if (!ready) { // con quay nằm trong tay, sợi dây căng sang tay kia
+      deo(c, x, y, cao, BI, { nhun: 0.16, quay: -0.2, tay: [[-27, -60 + lac], [23, -52 - lac]], cam: ['quay', null], camTo: 1.7, chan: [[-9, -2], [9, -4]], mood: 'vui' }); tayQ = tayO(x, y, cao, 0); const [x2, y2] = tayO(x, y, cao, 1);
+      c.lineCap = 'round'; for (const [mau, d] of [['#7a5a2c', 3.4], ['#e9d3a0', 2]] as const) { c.strokeStyle = mau; c.lineWidth = d; c.beginPath(); c.moveTo(tayQ[0], tayQ[1] + 7 * m); c.quadraticCurveTo(x, y - 40 * m, x2, y2); c.quadraticCurveTo(x2 + 5 * m, y2 + 9 * m, x2 + 2 * m, y2 + 20 * m); c.stroke(); }
+      return;
+    }
+    const v = Math.sin(vut * Math.PI), ta = k < 1 ? [-30 + 26 * k, -62 + 16 * k] as const : [-26 + v * 12, -50 - v * 30 + lac * 0.4] as const;
+    deo(c, x, y, cao, BI, { nhun: 0.1 + v * 0.16, nga: v * 0.1, quay: clamp((me.x - x) / s.w, -0.4, 0.4), tay: [ta, [20, -40]], siet: k >= 1, chan: [[-9, -2], [9, -4]], mood: over ? 'lo' : me.e < 22 ? 'lo' : v > 0 ? 'cuoi' : 'vui' });
+    if (k < 1) return; const [hx, hy] = tayO(x, y, cao, 0), a = -2.2 + v * 3.2, L = 34 * m, ex = hx + Math.cos(a) * L, ey = hy + Math.sin(a) * L; // roi: cán tre, dây gai
+    gay(c, hx - Math.cos(a) * 6 * m, hy - Math.sin(a) * 6 * m, ex, ey, 3.6 * m); c.lineCap = 'round'; for (const [mau, d] of [['#7a5a2c', 3], ['#e9d3a0', 1.7]] as const) { c.strokeStyle = mau; c.lineWidth = d; c.beginPath(); c.moveTo(ex, ey); if (v > 0.05) c.quadraticCurveTo(ex + 20 * m * v, ey - 14 * m, lerp(ex, me.x, v * 0.55), lerp(ey, me.y, v * 0.55)); else c.bezierCurveTo(ex - 10 * m, ey + 4 * m, ex - 12 * m, ey + 20 * m, ex - 6 * m, ey + 34 * m); c.stroke(); }
+  };
+
   return {
     paint(c, w, h) {
       paintCourt(c, w, h, h * 0.2, 'nau', 66);
@@ -119,13 +138,15 @@ export function create(s: Stage): Game {
     },
     frame(dt, c) {
       step(dt);
-      const q = C(), sz = size();
+      const q = C(), sz = size(); banNho(c);
       for (const p of whips) if (p.on && (p.t > 2 || Math.sin(clock * 16) > 0)) whip(c, p.x, p.y, sz * 0.62, clock);
       const all = [me, ...foes].filter((t) => t.on || t.out > 0).sort((a, b) => a.y - b.y);
       for (const t of all) {
         const weak = clamp(1 - t.e / 45, 0, 1);
         const lean = t.on ? Math.sin(clock * (7 - weak * 3) + t.col) * (0.04 + weak * 0.34) + clamp(t.vx / 900, -0.25, 0.25) : 1.4 * (1 - t.out / 0.8);
         if (t === me && over) { shade(c, t.x, t.y, sz * 0.5); top(c, t.x, t.y, sz, 1.45, 0, TOP_COLORS[0]); continue; }
+        const roi = t === me ? clamp(1 - giat / 0.3, 0, 1) : 0; // vừa giật dây: con quay bay từ tay xuống vòng
+        if (roi > 0) { top(c, lerp(t.x, tayQ[0], roi), lerp(t.y, tayQ[1] + sz * 0.3, roi) - Math.sin(roi * Math.PI) * sz * 0.4, sz * (1 - roi * 0.4), 0.3, t.a, TOP_COLORS[t.col]); continue; }
         shade(c, t.x, t.y, sz * 0.42);
         if (t === me) { // vòng sức quay quanh chân
           const k = t.e / 100;
@@ -136,10 +157,9 @@ export function create(s: Stage): Game {
         top(c, t.x, t.y, sz, lean, t.a, TOP_COLORS[t.col]);
       }
       if (!ready) {
-        shade(c, q.x, q.y, sz * 0.6); top(c, q.x, q.y, sz * 1.5, 0.35, 0, TOP_COLORS[0]);
         const k = (clock * 0.9) % 1; // mũi tên chỉ hướng giật dây
         c.strokeStyle = '#fff3c4'; c.lineWidth = 7; c.lineCap = 'round'; c.globalAlpha = 1 - k;
-        const ax = q.x - sz + k * sz * 2.4, ay = s.h * 0.8; c.beginPath(); c.moveTo(q.x - sz, ay); c.lineTo(ax, ay); c.moveTo(ax - 13, ay - 12); c.lineTo(ax, ay); c.lineTo(ax - 13, ay + 12); c.stroke(); c.globalAlpha = 1;
+        const ax = q.x - sz + k * sz * 2.4, ay = q.y; c.beginPath(); c.moveTo(q.x - sz, ay); c.lineTo(ax, ay); c.moveTo(ax - 13, ay - 12); c.lineTo(ax, ay); c.lineTo(ax - 13, ay + 12); c.stroke(); c.globalAlpha = 1;
       }
       if (joy.on && ready) { c.strokeStyle = INK; c.globalAlpha = 0.5; c.lineWidth = 3; c.beginPath(); c.moveTo(me.x, me.y); c.lineTo(me.x + joy.x * sz * 0.9, me.y + joy.y * sz * 0.9 * K); c.stroke(); c.globalAlpha = 1; }
       if (ready && !over) veJoy(c, s.w, s.h, joy, time < 5 && s.fresh, clock);

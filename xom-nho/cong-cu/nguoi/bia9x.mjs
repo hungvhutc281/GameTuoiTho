@@ -1,0 +1,3 @@
+// bia9x.mjs [thư mục ra]: chụp lại ảnh bìa "Game 9x, 2k" (banner) và bìa hai trò rượt đuổi. Đổi ảnh xong thì tăng số PHIEN trong src/art/anh.ts để máy đã vào trước đó tải ảnh mới.
+import { writeFileSync } from 'node:fs'; import { join } from 'node:path'; import { fileURLToPath } from 'node:url'; import { tep, trang } from './trinh-duyet.mjs'; const RA = process.argv[2] ?? fileURLToPath(new URL('../../public/img/9x/', import.meta.url));
+await trang('bia9x', async (ev) => { for (let i = 0; i < (await ev('kq.length')); i++) { const k = await ev(`kq[${i}]`), b = tep(k.webp); writeFileSync(join(RA, k.ten + '.webp'), b); console.log(k.ten, (b.length / 1024) | 0, 'KB'); } }, 55);

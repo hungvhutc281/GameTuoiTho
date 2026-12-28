@@ -1,6 +1,8 @@
 // Nhân vật và đồ vật vẽ bằng lệnh Canvas. Mỗi hàm vẽ quanh gốc (0,0) sau khi đã dời và phóng.
 
-import { THAT } from './nguoi-that.ts';
+import { THAT, datTay } from './nguoi-that.ts';
+import type { TenVat } from '../nguoi/vat-3d.ts';
+import { camVe, hinh, tiLe } from './vat-that.ts';
 
 export type Ctx = CanvasRenderingContext2D;
 export const INK = '#2b1d15';
@@ -39,10 +41,20 @@ export interface KidPose {
   bam?: boolean;
   /** Đang nói hay đang hát. */
   noi?: boolean;
+  cam?: CamTay;
+  /** Món cầm tay to gấp mấy, cho những món nhỏ quá khó thấy. */
+  camTo?: number;
+  /** Hai tay bưng một món trước bụng, phóng to mấy lần so với ngoài đời. */
+  bung?: readonly [TenVat, number];
+  /** Hai nắm tay siết lại, khi đang cầm dây, cầm gậy. */
+  siet?: boolean;
 }
+/** Món nắm trong bàn tay trái, tay phải (nhìn từ phía người xem). */
+export type CamTay = readonly [TenVat | null, TenVat | null];
 
 /** Vẽ một đứa trẻ cao `h` điểm ảnh, bàn chân đặt tại (x, y). */
 export function kid(c: Ctx, x: number, y: number, h: number, look: KidLook, pose: KidPose) {
+  for (const i of [0, 1] as const) datTay(i, (i ? 1 : -1) * (17 + (1 - (i ? pose.arm : 0)) * 3), -38 - (i ? pose.arm : 0) * 48);
   if (THAT.v?.kid(c, x, y, h, look, pose)) return;
   const s = h / 100;
   const sw = pose.running ? Math.sin(pose.stride) : 0;
@@ -85,7 +97,9 @@ export function kid(c: Ctx, x: number, y: number, h: number, look: KidLook, pose
       c.strokeStyle = col; c.lineWidth = w;
       c.beginPath(); c.moveTo(side * 11, -57); c.quadraticCurveTo(side * 20, -52 - up * 14, hx, hy); c.stroke();
     }
+    camVe(c, pose.cam?.[side === 1 ? 1 : 0], hx, hy, side, 1.4 * (pose.camTo ?? 1));
   }
+  if (pose.bung) camVe(c, pose.bung[0], 0, -36, 0, pose.bung[1]);
 
   ao(c, look, back);
   dau(c, look, pose);
@@ -189,8 +203,13 @@ export function star(c: Ctx, x: number, y: number, r: number) {
   c.closePath();
 }
 
-/** Lon sữa bò: đứng thì tâm đáy ở (x, y); khi văng thì xoay quanh thân. */
-export function can(c: Ctx, x: number, y: number, h: number, rot: number, dented = false) {
+/** Lon nước: đứng thì tâm đáy ở (x, y); khi văng thì xoay quanh thân. Ảnh chụp lon thật, chưa tải kịp thì vẽ lon sữa bò. */
+export type LoaiLon = 'coca' | 'bohuc';
+export function can(c: Ctx, x: number, y: number, h: number, rot: number, dented = false, loai: LoaiLon = 'coca') {
+  { // lon móp thì lùn đi, hơi vẹo
+    const nam = Math.abs(Math.sin(rot)), w = h * tiLe(loai), cao = h * (dented ? 0.93 : 1); c.save(); if (dented) c.transform(1, 0, 0.05, 1, -0.05 * y, 0);
+    const co = hinh(c, loai, x, y - (cao / 2) * (1 - nam) - (w / 2) * nam, cao, rot); c.restore(); if (co) return;
+  }
   const w = h * 0.72, e = w * 0.16;
   c.save();
   c.translate(x, y - h / 2);
@@ -233,6 +252,7 @@ function cow(c: Ctx, x: number, y: number, r: number) {
 
 /** Dép tổ ong nhìn từ trên xuống; `flat` là độ dẹt theo góc nhìn. */
 export function dep(c: Ctx, x: number, y: number, len: number, rot: number, flat: number) {
+  if (hinh(c, 'dep', x, y, len * 1.02, rot, flat)) return;
   const L = len / 100;
   c.save();
   c.translate(x, y);

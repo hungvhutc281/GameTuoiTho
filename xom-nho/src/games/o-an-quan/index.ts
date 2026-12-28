@@ -1,7 +1,8 @@
 // Ô ăn quan: chạm ô của mình, chọn chiều, rải quân và ăn.
+import { tayO } from '../../art/nguoi-that.ts';
 import { sfx } from '../../audio.ts';
 import { BI, DOCTOR, HOA, INK, TEO, FRIENDS, kid, type Ctx, type KidLook } from '../../art/figures.ts';
-import { paintCourt, shade } from '../../art/props.ts';
+import { paintCourt, shade, vienSoi } from '../../art/props.ts';
 import { NGUOI } from '../../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../../engine/shell.ts';
 import { TAU, clamp, lerp } from '../../engine/util.ts';
@@ -14,7 +15,6 @@ export const FOES: { ten: string; note: string; look: KidLook; depth: number; sl
   { ten: 'Hoa', note: 'biết tính trước', look: HOA, depth: 1, slip: 0.25 },
   { ten: 'Ông Ba', note: 'trạng ô ăn quan của làng', look: DOCTOR, depth: 2, slip: 0.1 },
 ];
-const STONES = ['#8f8a80', '#b9a98c', '#6f7b80', '#a5745a', '#d2c6ae'];
 interface Box { x: number; y: number; w: number; h: number }
 
 export function create(s: Stage): Game {
@@ -70,10 +70,9 @@ export function create(s: Stage): Game {
   const toDir = (cell: number, screen: number) => ((cell < 5 ? screen : -screen) > 0 ? 1 : -1) as Dir;
 
   const pebbles = (c: Ctx, x: number, y: number, n: number, r: number, spread: number, seed: number) => {
-    c.strokeStyle = INK; c.lineWidth = 1.5;
     for (let k = 0; k < Math.min(n, 18); k++) {
       const a = k * 2.4 + seed, d = Math.sqrt(k + 0.3) * spread;
-      c.fillStyle = STONES[(k + seed) % 5]; c.beginPath(); c.ellipse(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.95, r, r * 0.8, a, 0, TAU); c.fill(); c.stroke();
+      vienSoi(c, x + Math.cos(a) * d, y + Math.sin(a) * d * 0.95, r * 1.12, (k + seed) % 5, a);
     }
   };
 
@@ -82,6 +81,7 @@ export function create(s: Stage): Game {
     const x = side === 0 ? w * 0.2 : w * 0.8, bx = side === 0 ? w * 0.63 : w * 0.37, by = y - size * 0.3;
     shade(c, x, y, size * 0.25);
     kid(c, x, y, size, look, { view: 'front', stride: 0, running: false, arm: turn ? 0.6 + Math.sin(clock * 5) * 0.2 : 0, mood: turn ? 'cuoi' : 'vui' });
+    if (turn) { const [px, py] = tayO(x, y, size, 1); for (const [dx, dy, k] of [[-0.03, -0.01, 0], [0.025, -0.015, 2], [0, -0.045, 4]] as const) vienSoi(c, px + dx * size, py + dy * size, size * 0.026, k, k); } // nắm sỏi sẵn trong tay
     // Rổ đựng quân đã ăn
     c.fillStyle = '#b98544'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.ellipse(bx, by, w * 0.2, h * 0.044, 0, 0, TAU); c.fill(); c.stroke();
     c.fillStyle = '#e2bb75'; c.beginPath(); c.ellipse(bx, by - 4, w * 0.175, h * 0.034, 0, 0, TAU); c.fill();
@@ -120,14 +120,15 @@ export function create(s: Stage): Game {
         if (i === picked || (i === flash && flashT > 0)) { c.fillStyle = i === picked ? 'rgba(255,210,63,.55)' : `rgba(255,243,196,${flashT})`; c.beginPath(); if (isQuan(i)) c.ellipse(p.x, p.y, b.w * 0.42, b.h * 0.36, 0, 0, TAU); else c.rect(b.x + 2, b.y + 2, b.w - 4, b.h - 4); c.fill(); }
         else if (can) { c.fillStyle = `rgba(255,243,196,${0.13 + Math.sin(clock * 4) * 0.07})`; c.fillRect(b.x + 2, b.y + 2, b.w - 4, b.h - 4); }
         const py = p.y - (isQuan(i) ? 0 : b.h * 0.1);
-        if (show.quan[i]) { c.fillStyle = '#5d6b70'; c.strokeStyle = INK; c.lineWidth = 2.6; c.beginPath(); c.ellipse(p.x, py - b.h * 0.14, 15 * u, 19 * u, 0.2, 0, TAU); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.ellipse(p.x - 5 * u, py - b.h * 0.14 - 8 * u, 5 * u, 3 * u, -0.6, 0, TAU); c.fill(); }
+        if (show.quan[i]) vienSoi(c, p.x, py - b.h * 0.14, 19 * u, 5, 1.75);
         pebbles(c, p.x, isQuan(i) ? py + b.h * 0.1 : py, show.dan[i], 5.6 * u, 5.1 * u, i);
         if (show.dan[i] > 0) { c.font = '700 14px "Be Vietnam Pro", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 3.4; c.lineJoin = 'round'; c.strokeStyle = INK; const ty = b.y + b.h - (isQuan(i) ? b.h * 0.2 : 12); c.strokeText(String(show.dan[i]), p.x, ty); c.fillStyle = '#fff'; c.fillText(String(show.dan[i]), p.x, ty); }
       }
       if (hand > 0 || queue.length) { // bàn tay đang rải
         const k = clamp(wait / 0.2, 0, 1), y = hy - lerp(26, 44, k) * u;
         shade(c, hx, hy + 4, 15 * u, 0.2);
-        c.fillStyle = mover === 0 ? '#e3ae7e' : '#d79c6a'; c.strokeStyle = INK; c.lineWidth = 2.6; c.lineJoin = 'round';
+        if (hand > 0) for (let i = 0; i < Math.min(5, hand); i++) vienSoi(c, hx + (i - Math.min(5, hand) / 2 + 0.5) * 7 * u, y + (17 + (i % 2) * 3) * u, 5.4 * u, i, i); // sỏi trong lòng bàn tay úp
+        const da = c.createRadialGradient(hx - 5 * u, y - 6 * u, 2 * u, hx, y + 3 * u, 24 * u); da.addColorStop(0, mover === 0 ? '#f7cfa4' : '#eab98a'); da.addColorStop(0.6, mover === 0 ? '#dfa574' : '#cc8f5e'); da.addColorStop(1, '#8a5530'); c.fillStyle = da; c.strokeStyle = 'rgba(110,62,32,.75)'; c.lineWidth = 1.2; c.lineJoin = 'round';
         c.beginPath(); c.ellipse(hx, y, 17 * u, 13 * u, 0, 0, TAU); c.fill(); c.stroke();
         for (let i = -1; i <= 2; i++) { c.beginPath(); c.roundRect(hx + (i * 8 - 8) * u, y + 5 * u, 7.5 * u, 14 * u, 4 * u); c.fill(); c.stroke(); }
         if (hand > 0) { c.font = '700 15px "Be Vietnam Pro", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = INK; c.fillText(String(hand), hx, y - 2); }

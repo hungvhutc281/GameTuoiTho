@@ -1,4 +1,6 @@
 // Kéo co: nghe trống hô "dô ta", chạm đúng nhịp để kéo; đội bạn giật mạnh thì giữ tay để ghì.
+import { tayXoay } from '../art/nguoi-that.ts';
+import { thung, trongTay } from '../art/vat-that.ts';
 import { phat, sfx } from '../audio.ts';
 import { BI, FRIENDS, HOA, INK, TEO, kid, type Ctx, type KidLook } from '../art/figures.ts';
 import { deo } from '../art/nguoi-deo.ts';
@@ -102,6 +104,7 @@ export function create(s: Stage): Game {
     if (pos >= 1) xong(true); else if (pos <= -1) xong(false);
   };
 
+  let nam: [number, number][] = []; // các nắm tay đang giữ dây
   const doi = (c: Ctx, looks: KidLook[], phe: 1 | -1, y: number, size: number) => {
     const { w } = s, nga = (0.14 + (mo * 0.1 + (ghi > 0 ? 0.12 : 0)) * (phe === 1 ? 1 : 0.6)) * -phe;
     looks.forEach((look, i) => {
@@ -109,8 +112,8 @@ export function create(s: Stage): Game {
       shade(c, x, y, size * 0.26);
       c.save(); c.translate(x, y); c.rotate(nga);
       const b = run ? Math.sin(clock * 9 + i * 1.7) * 5 : 0, ri = 0.26 + mo * 0.12 + (ghi > 0 ? 0.16 : 0);
-      deo(c, 0, 0, size, look, { quay: phe * 1.35, nhun: ri, chan: [[-15 + b, -3 - Math.max(0, b)], [13 + b, -3 - Math.max(0, -b)]], tay: phe === 1 ? [[12, -45], [23, -45]] : [[-23, -45], [-12, -45]], mood: over || nghi > 0 ? ((phe === 1) === (pos > 0) ? 'cuoi' : 'lo') : ghi > 0 && phe === 1 && !giu ? 'lo' : 'vui' });
-      c.restore();
+      deo(c, 0, 0, size, look, { quay: phe * 1.35, nhun: ri, chan: [[-15 + b, -3 - Math.max(0, b)], [13 + b, -3 - Math.max(0, -b)]], tay: phe === 1 ? [[12, -45], [23, -45]] : [[-23, -45], [-12, -45]], siet: true, mood: over || nghi > 0 ? ((phe === 1) === (pos > 0) ? 'cuoi' : 'lo') : ghi > 0 && phe === 1 && !giu ? 'lo' : 'vui' });
+      c.restore(); for (const i of [0, 1] as const) nam.push(tayXoay(x, y, size, i, nga));
     });
   };
 
@@ -129,11 +132,12 @@ export function create(s: Stage): Game {
       step(dt);
       const { w, h } = s, y = h * 0.54, size = Math.min(h * 0.15, w * 0.27), ry = y - size * 0.45;
       if (!over) s.prompt(nghi > 0 ? '' : ghi > 0 ? (giu ? 'Giữ chặt, giữ chặt!' : 'Đè tay để ghì lại!') : t < 0 && nhip < 3 ? 'Nghe trống nào…' : hai ? (lau < 5 && keo === 1 ? s.nguoi === 4 ? 'Mỗi bên đủ hai bạn cùng chạm!' : `${NGUOI[0].ten} chạm trái, ${NGUOI[1].ten} chạm phải` : '') : s.fresh && dung < 3 ? 'Vòng khít vào nhau thì chạm!' : '', ghi > 0);
-      doi(c, phaiDoi, -1, y - 4, size); doi(c, traiDoi, 1, y, size);
+      nam = []; doi(c, phaiDoi, -1, y - 4, size); doi(c, traiDoi, 1, y, size);
       // Dây thừng và nơ đỏ
       const mx = w / 2 - hien * w * 0.13, rung = ghi > 0 ? Math.sin(clock * 50) * 1.6 : 0;
-      for (const [col, lw] of [[INK, 9], ['#d9b061', 5.4]] as const) { c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath(); c.moveTo(mx - w * 0.47, ry + 5); c.quadraticCurveTo(mx, ry + rung, mx + w * 0.47, ry + 5); c.stroke(); }
-      c.fillStyle = '#d3262f'; c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(mx - 7, ry - 6); c.lineTo(mx + 7, ry - 6); c.lineTo(mx + 9, ry + 30); c.lineTo(mx, ry + 22); c.lineTo(mx - 9, ry + 30); c.closePath(); c.fill(); c.stroke();
+      nam.sort((a, b) => a[0] - b[0]); const dau: [number, number] = [mx - w * 0.47, y - 5], cuoi: [number, number] = [mx + w * 0.47, y - 9], di = [dau, ...nam, cuoi]; // đuôi dây thả xuống đất, qua từng nắm tay
+      trongTay(c, nam, size * 0.02, () => thung(c, Math.max(6, size * 0.055), () => { c.moveTo(dau[0], dau[1]); for (let i = 1; i < di.length - 1; i++) { const p = di[i], q = di[i + 1], giua = p[0] < mx && q[0] > mx; if (giua) { c.lineTo(p[0], p[1]); c.quadraticCurveTo(mx, ry + rung + 2, q[0], q[1]); } else c.quadraticCurveTo(p[0], p[1], i === di.length - 2 ? q[0] : (p[0] + q[0]) / 2, i === di.length - 2 ? q[1] : (p[1] + q[1]) / 2); } }));
+      c.fillStyle = '#c9202a'; c.strokeStyle = 'rgba(92,10,14,.85)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(mx - 7, ry - 6); c.lineTo(mx + 7, ry - 6); c.lineTo(mx + 9, ry + 30); c.lineTo(mx, ry + 22); c.lineTo(mx - 9, ry + 30); c.closePath(); c.fill(); c.stroke();
       // Vòng nhịp: hai vòng khít nhau là đúng nhịp
       const cy = h * 0.81, r = Math.min(58, h * 0.075, w * 0.15), { k: kNay, o } = lech(), tren = o < 0 ? -o / d.nhip : 1 - o / d.nhip;
       if (hai) { c.strokeStyle = 'rgba(255,253,246,.65)'; c.lineWidth = 3; c.setLineDash([4, 10]); c.beginPath(); c.moveTo(w / 2, h * 0.69); c.lineTo(w / 2, h); c.stroke(); c.setLineDash([]); }

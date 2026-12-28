@@ -1,4 +1,5 @@
 // Người và chó trên đường làng. Trẻ con và người lớn chung một khung xương: hông, thân, đầu, tay gập sẵn, đùi và cẳng.
+import { depThat } from './vat-that-3d.ts';
 import { CircleGeometry, Group, Mesh, MeshBasicMaterial, type MeshToonMaterial, type Object3D, Vector3 } from 'three';
 import { clamp, lerp } from '../../engine/util.ts';
 import { Clay, type V3 } from '../../stories/clay.ts';
@@ -85,7 +86,7 @@ export class Nguoi {
     const d = this.d, n = new NguoiThat(ve), lt = lon ? 0.25 : 0.17, lc = lon ? 0.24 : 0.16; this.goc3.scale.setScalar(1 / this.tl); this.goc3.position.y = 0.028; this.goc3.add(n.root); this.root.add(this.than, this.goc3); this.than.position.y = hong; this.dau.position.y = vai + 0.11; this.than.add(this.dau);
     for (const s of [-1, 1]) { const g = new Group(), a = new Group(), b = new Group(); g.position.set(s * (r1 + 0.035), vai - 0.015, 0); this.than.add(g); this.tay.push(g); if (s > 0) { this.cam.position.set(s * -0.012, -lt - lc * 0.36, lc * 0.92 + 0.02); g.add(this.cam); } a.position.set(s * (lon ? 0.088 : 0.078), hong - 0.02, 0); b.position.y = -hong * 0.5; a.add(b); this.root.add(a); this.dui.push(a); this.cang.push(b); }
     if (d.cam) this.cam.add(this.mon(d.cam)); if (d.mu) doiMu(n, d.mu === 'khan' ? 'moqua' : d.mu);
-    const m = n.moc(), dai = m.mui[2] - m.chan[2] + 0.075 * n.H * 0.6; for (const s of [-1, 1]) { const p = new Clay(); dep(p, d.dep ?? DEP, 1); const o = luoi(p, false); o.scale.setScalar((dai * 1.08) / 0.27); o.position.set(s * (m.chan[0] * 0.45 + m.mui[0] * 0.55), -0.03, (m.mui[2] + m.chan[2]) / 2 - 0.012 * n.H); o.rotation.y = s * 0.12; n.deo(s > 0 ? 'chanT' : 'chanP', o); this.depM.push(o); }
+    const m = n.moc(), dai = m.mui[2] - m.chan[2] + 0.075 * n.H * 0.6; for (const s of [-1, 1]) { let o: Group | Mesh; if (d.dep) { const p = new Clay(); dep(p, d.dep, 1); o = luoi(p, false); o.scale.setScalar((dai * 1.08) / 0.27); } else o = depThat(dai * 1.12); o.position.set(s * (m.chan[0] * 0.45 + m.mui[0] * 0.55), -0.03, (m.mui[2] + m.chan[2]) / 2 - 0.012 * n.H); o.rotation.y = s * 0.12; n.deo(s > 0 ? 'chanT' : 'chanP', o); this.depM.push(o); }
     n.nhanh = 26; const goc = this.root.updateMatrixWorld; this.root.updateMatrixWorld = (f) => { if (this.root.visible) this.dongBo(); goc.call(this.root, f); if (this.cam.children.length) { n.long('T', V9); this.tay[1].worldToLocal(V9); this.cam.position.copy(V9); this.cam.updateMatrixWorld(true); } };
     return n;
   }

@@ -1,6 +1,7 @@
 // Đồ chơi và đạo cụ của các trò dân gian.
 import { BONG, THAT } from './nguoi-that.ts';
 import { INK, star, type Ctx } from './figures.ts';
+import { hinh, tiLe, type TenHinh } from './vat-that.ts';
 import { bamboo, areca, seeded, sky, cloud, grass } from './scenery.ts';
 
 const TAU = Math.PI * 2;
@@ -41,6 +42,7 @@ export function shade(c: Ctx, x: number, y: number, r: number, a = 0.28) {
 }
 
 export function kite(c: Ctx, x: number, y: number, s: number, rot: number, t: number) {
+  if (hinh(c, 'dieu', x + Math.sin(rot) * -s * 0.05, y + s * 0.06, (s * 2) / tiLe('dieu'), rot * 0.9 + Math.sin(t * 2.3) * 0.02)) return;
   c.save();
   c.translate(x, y); c.rotate(rot); c.scale(s / 100, s / 100);
   c.lineJoin = 'round'; c.lineCap = 'round';
@@ -90,6 +92,11 @@ export const TOP_COLORS = [['#c23a24', '#ffd23f'], ['#2f57a4', '#f4f1e6'], ['#4f
 
 /** Con quay gỗ: `lean` là độ nghiêng, `spin` là góc quay để vẽ vân. */
 export function top(c: Ctx, x: number, y: number, s: number, lean: number, spin: number, cols: string[]) {
+  { // con quay thật: tròn xoe nên quay tít vẫn vậy, chỉ có vệt sáng và chấm sơn chạy vòng quanh
+    const i = Math.max(0, TOP_COLORS.findIndex((m) => m[0] === cols[0])), h = s * 1.08; c.save(); c.translate(x, y); c.rotate(lean);
+    if (hinh(c, `quay${i}` as TenHinh, 0, -h / 2, h)) { if (spin) { const w = h * tiLe('quay0') * 0.5; c.strokeStyle = 'rgba(255,248,226,.5)'; c.lineWidth = Math.max(1, s * 0.028); c.lineCap = 'round'; for (let k = 0; k < 3; k++) { const a = spin * 1.7 + (k * TAU) / 3, q = Math.sin(a); if (Math.cos(a) < 0.15) continue; c.globalAlpha = Math.cos(a) * 0.8; c.beginPath(); c.ellipse(0, -h * 0.57, w * 0.99, h * 0.075, 0, Math.PI / 2 - q * 1.2 - 0.22, Math.PI / 2 - q * 1.2 + 0.22); c.stroke(); } } c.restore(); return; }
+    c.restore();
+  }
   c.save(); c.translate(x, y); c.rotate(lean); c.scale(s / 50, s / 50);
   c.lineJoin = 'round'; c.strokeStyle = INK; c.lineWidth = 3;
   c.beginPath(); c.moveTo(0, 2); c.lineTo(0, -10); c.stroke();
@@ -117,7 +124,12 @@ export function whip(c: Ctx, x: number, y: number, s: number, t: number) {
 
 export const MARBLES = ['#2f7fa8', '#c23a24', '#4f9d4a', '#e8a530', '#7a5ba6', '#1f8f8a'];
 
+/** Sắc màu (0 đến 360) của một mã màu. */
+const sac = (m: string) => { const n = parseInt(m.slice(1), 16), R = n >> 16, G = (n >> 8) & 255, B = n & 255, M = Math.max(R, G, B), d = M - Math.min(R, G, B) || 1; return (((M === R ? (G - B) / d : M === G ? 2 + (B - R) / d : 4 + (R - G) / d) * 60) + 360) % 360; }, SAC_BI = [208, 6, 112, 40, 266, 172], biCua = new Map<string, TenHinh>();
+/** Viên bi thật có sắc gần màu này nhất. */
+export const hinhBi = (m: string) => { let t = biCua.get(m); if (!t) { const s = sac(m); let i = 0, d0 = 999; SAC_BI.forEach((q, k) => { const d = Math.min(Math.abs(q - s), 360 - Math.abs(q - s)); if (d < d0) { d0 = d; i = k; } }); biCua.set(m, (t = `bi${i}` as TenHinh)); } return t; };
 export function marble(c: Ctx, x: number, y: number, r: number, col: string, roll: number, king = false) {
+  if (hinh(c, king ? 'biking' : hinhBi(col), x, y, r * 2.06, roll)) { c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(x - r * 0.36, y - r * 0.42, r * 0.2, r * 0.12, -0.6, 0, TAU); c.fill(); return; } // đốm sáng đứng yên dù bi lăn
   c.fillStyle = col; c.strokeStyle = INK; c.lineWidth = Math.max(1.4, r * 0.14);
   c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
   c.save(); c.clip();
@@ -132,6 +144,10 @@ export function marble(c: Ctx, x: number, y: number, r: number, col: string, rol
 /** Niêu đất treo bằng dây. */
 export function pot(c: Ctx, x: number, y: number, s: number, label = '', sway = 0) {
   c.save(); c.translate(x, y); c.rotate(sway); c.scale(s / 50, s / 50);
+  if (tiLe('nieu') !== 1) { // niêu đất thật, quàng dây thừng
+    c.lineCap = 'round'; for (const [m, d] of [['#6d4a20', 3.4], ['#c9a468', 2.2]] as const) { c.strokeStyle = m; c.lineWidth = d; c.beginPath(); c.moveTo(0, -80); c.lineTo(0, -44); c.moveTo(-17, -13); c.quadraticCurveTo(-9, -36, 0, -45); c.quadraticCurveTo(9, -36, 17, -13); c.stroke(); }
+    hinh(c, 'nieu', 0, 6, 50); if (label) { c.font = '26px "Be Vietnam Pro", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(label, 0, 10); } c.restore(); return;
+  }
   c.strokeStyle = INK; c.lineWidth = 2.6; c.lineJoin = 'round';
   c.beginPath(); c.moveTo(0, -46); c.lineTo(-15, -14); c.moveTo(0, -46); c.lineTo(15, -14); c.moveTo(0, -46); c.lineTo(0, -80); c.stroke();
   c.fillStyle = '#b8653a'; c.beginPath(); c.moveTo(-15, -14); c.bezierCurveTo(-32, 0, -28, 27, -10, 29); c.lineTo(10, 29); c.bezierCurveTo(28, 27, 32, 0, 15, -14); c.closePath(); c.fill(); c.stroke();
@@ -189,6 +205,7 @@ export function lightBoat(c: Ctx, x: number, y: number, s: number, rot: number) 
 }
 
 export function drum(c: Ctx, x: number, y: number, s: number, hit = 0) {
+  if (hinh(c, 'trong', x, y + s * 0.02 + hit * s * 0.02, s * 1.04, 0, 1 - hit * 0.06)) { if (hit > 0.05) { c.fillStyle = `rgba(255,240,190,${0.55 * Math.min(1, hit)})`; c.beginPath(); c.ellipse(x, y - s * 0.4 + hit * s * 0.04, s * 0.4, s * 0.075, 0, 0, TAU); c.fill(); } return; }
   c.save(); c.translate(x, y); c.scale(s / 100, (s / 100) * (1 - hit * 0.08));
   c.strokeStyle = INK; c.lineWidth = 4; c.lineJoin = 'round';
   c.fillStyle = '#b5302a'; c.beginPath(); c.moveTo(-42, -30); c.bezierCurveTo(-60, 0, -58, 28, -40, 46); c.lineTo(40, 46); c.bezierCurveTo(58, 28, 60, 0, 42, -30); c.closePath(); c.fill(); c.stroke();
@@ -210,4 +227,19 @@ export function speech(c: Ctx, text: string, x: number, y: number, w: number, a 
   c.fillRect(tip - 5, y - 14, 10, 3);
   c.fillStyle = INK; c.fillText(text, bx + bw / 2, y - 24);
   c.globalAlpha = 1;
+}
+
+const STONES = ['#8f8a80', '#b9a98c', '#6f7b80', '#a5745a', '#d2c6ae'];
+/** Viên sỏi thật: tròn khối, lấm tấm, in sẵn thành ảnh nhỏ để vẽ hàng chục viên mà không nặng. Viên thứ sáu là ông quan. */
+const SOI = new Map<number, HTMLCanvasElement>();
+export function vienSoi(c: Ctx, x: number, y: number, r: number, k: number, a: number) {
+  let el = SOI.get(k);
+  if (!el) {
+    el = document.createElement('canvas'); el.width = el.height = 96; const q = el.getContext('2d')!, mau = STONES[k] ?? '#56636a'; let s = k * 7919 + 13; const rn = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    q.save(); q.beginPath(); q.moveTo(8, 50); q.bezierCurveTo(8, 22 + rn() * 8, 32, 13, 52, 15); q.bezierCurveTo(78, 16, 90, 34 + rn() * 8, 88, 52); q.bezierCurveTo(86, 76, 64, 82, 44, 81); q.bezierCurveTo(22, 80, 8, 70, 8, 50); q.closePath(); q.fillStyle = mau; q.fill(); q.clip();
+    for (let i = 0; i < 260; i++) { q.fillStyle = rn() < 0.5 ? 'rgba(255,255,255,.16)' : 'rgba(20,14,8,.17)'; const d = 0.8 + rn() * 2.4; q.beginPath(); q.arc(rn() * 96, rn() * 96, d, 0, TAU); q.fill(); }
+    const g = q.createRadialGradient(36, 30, 2, 48, 50, 48); g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(0.28, 'rgba(255,255,255,.18)'); g.addColorStop(0.6, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(18,10,4,.68)'); q.fillStyle = g; q.fillRect(0, 0, 96, 96); q.restore(); SOI.set(k, el);
+  }
+  c.fillStyle = 'rgba(40,16,6,.32)'; c.beginPath(); c.ellipse(x + r * 0.16, y + r * 0.42, r * 0.95, r * 0.66, 0, 0, TAU); c.fill();
+  c.save(); c.translate(x, y); c.rotate(Math.sin(a) * 0.6); c.drawImage(el, -r * 1.13, -r * 1.13, r * 2.26, r * 2.26); c.restore();
 }

@@ -1,6 +1,6 @@
 // Tắm sông, tắm ao: té nước, nhảy cầu, bơi đuổi bắt trong dây phao có người lớn canh, mẹ gọi thì vô bờ nhặt đồ rồi chạy về trước khi chổi lông gà tới.
 import { nhipThoai } from '../../am/thoai.ts';
-import { DoubleSide, Mesh, MeshBasicMaterial, RingGeometry } from 'three';
+import { DoubleSide, Group, Mesh, MeshBasicMaterial, RingGeometry } from 'three';
 import { phat, sfx } from '../../audio.ts';
 import type { Ctx } from '../../art/figures.ts';
 import { NGUOI } from '../../engine/nguoi.ts';
@@ -14,6 +14,7 @@ import { CanTay, LoiNoi, hetToang, nenDat, nhacNho, thanhDo, yChu, ytren } from 
 import { dep, type Nguoi } from './nguoi3d.ts';
 import { moTro, thongTin, type Canh, type KichBan, type Man1, type Xong } from './tro.ts';
 import { uon } from './vat-lieu.ts';
+import { baySan, depThat } from './vat-that-3d.ts';
 import { goc, trong, veNutTron } from './nut-bam.ts';
 import { chuTo, chuVua, matNguoiLon } from './ve-tren.ts';
 
@@ -50,7 +51,7 @@ function man1(C: Canh): Man1 {
   for (const [i, [x, z]] of ([[-6.2, -10.6], [-4.9, -11], [8.6, -6.4], [9.3, -5.6]] as const).entries()) K.thaThu('vit', { cao: 0.62, mau: i === 1 ? '#8a7a5c' : i === 3 ? '#f2dc8c' : undefined, x, y: 0.02, z, g: i * 1.7, r: 1.3, v: 0.7, viec: ['boi'], di: 'boi', bong: false }); K.thaThu('gamai', { cao: 0.52, x: -6, y: 0.23, z: 4.6, r: 1.1, viec: ['an', 'an', 'dung'] }); for (const i of [0, 1]) K.thaThu('gacon', { cao: 0.3, x: -5.6 + i * 0.5, y: 0.23, z: 4.2, r: 0.8, viec: ['an', 'dung'] });
   const lap = K.bay((c) => c.soft(() => { for (let i = 0; i < 70; i++) c.box(i % 3 ? '#a6dfe4' : '#d4f4f5', 0.3 + r() * 0.9, 0.008, 0.045, (r() - 0.5) * 30, 0.012, -10.8 + r() * 11.6); }));
   const phaoCuu = K.bay((c) => { for (let i = 0; i < 12; i++) { const a = (i / 12) * TAU, b = ((i + 1) / 12) * TAU; c.bar(floor(i / 3) % 2 ? '#fffdf6' : '#e2402f', [cos(a) * 0.3, 0, sin(a) * 0.3], [cos(b) * 0.3, 0, sin(b) * 0.3], 0.085, 0.085, 8); } }, 5.4, 0.52, -0.2);
-  const mon = DO_BO.map((d, i) => { const o = K.bay((c) => { if (!i) { c.at(-0.14, 0, 0, 0.2, 1.7, () => dep(c)); c.at(0.16, 0, 0.05, -0.15, 1.7, () => dep(c)); } else if (i === 1) { c.cone('#ecd9a0', 0.42, 0.27, 0, 0, 0, 20); c.soft(() => { for (const q of [0.35, 0.65, 0.9]) c.ring('#c9ac62', 0.42 * q, 0.008, 0, 0.27 * (1 - q) + 0.008, 0); }); } else { c.box('#e0567a', 0.62, 0.09, 0.4); c.soft(() => { for (const x of [-0.2, 0, 0.2]) c.box('#fffdf6', 0.06, 0.094, 0.402, x); }); } }, d.x, 0.24, d.z), v = K.bay((c) => c.soft(() => c.ring('#ffd23f', 0.62, 0.045, 0, 0, 0)), d.x, 0.27, d.z); v.visible = false; return { ...d, o, v, xong: false }; });
+  const mon = DO_BO.map((d, i) => { const o = !i ? baySan(K, new Group().add(...[-1, 1].map((q) => { const m = depThat(0.44); m.position.set(q * 0.15, 0, q * 0.025); m.rotation.y = -q * 0.18; return m; })), d.x, 0.24, d.z) : K.bay((c) => { if (i === 1) { c.cone('#ecd9a0', 0.42, 0.27, 0, 0, 0, 20); c.soft(() => { for (const q of [0.35, 0.65, 0.9]) c.ring('#c9ac62', 0.42 * q, 0.008, 0, 0.27 * (1 - q) + 0.008, 0); }); } else { c.box('#e0567a', 0.62, 0.09, 0.4); c.soft(() => { for (const x of [-0.2, 0, 0.2]) c.box('#fffdf6', 0.06, 0.094, 0.402, x); }); } }, d.x, 0.24, d.z), v = K.bay((c) => c.soft(() => c.ring('#ffd23f', 0.62, 0.045, 0, 0, 0)), d.x, 0.27, d.z); v.visible = false; return { ...d, o, v, xong: false }; });
   const song = Array.from({ length: 16 }, () => { const m = new Mesh(new RingGeometry(0.42, 0.5, 26), uon(new MeshBasicMaterial({ color: '#f2ffff', transparent: true, opacity: 0, depthWrite: false, side: DoubleSide }))); m.rotation.x = -PI / 2; m.frustumCulled = false; m.renderOrder = 1; K.scene.add(m); return { m, t: 9 }; }); let sI = 0;
   const vong = (x: number, z: number) => { const v = song[sI = (sI + 1) % 16]; v.t = 0; v.m.position.set(x, 0.03, z); }; const toe = (x: number, z: number, n: number, m = 3) => { for (let i = 0; i < n; i++) K.tron.them(x + (random() - 0.5) * 0.5, 0.1, z + (random() - 0.5) * 0.5, (random() - 0.5) * m, 1.4 + random() * m * 0.8, (random() - 0.5) * m, 0.05 + random() * 0.07, i % 3 ? '#a6dfe4' : '#ffffff', 0.7); };
   const chuTu = C.nguoi('chuTu', { lon: true, ao: '#e9e4d8', quan: '#4b5f7a', mu: 'non', cao: 1.8, da: '#c98a5c' }), ma = C.nguoi('me', { lon: true, nu: true, toc: 'bui', ao: '#b0486a', quan: '#2f2a33', dai: true, cam: 'long', cao: 1.72, da: '#e2a878' });

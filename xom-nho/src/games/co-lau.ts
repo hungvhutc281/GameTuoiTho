@@ -1,4 +1,6 @@
 // Cờ lau tập trận: vẽ đường cho ba bạn đi cướp cờ, ai bị chạm thì ngồi chờ đồng đội cứu.
+import { tayO } from '../art/nguoi-that.ts';
+import { trongTay } from '../art/vat-that.ts';
 import { chanChay, phat, sfx } from '../audio.ts';
 import { INK, kid, type Ctx, type KidLook } from '../art/figures.ts';
 import { paintCourt, reed, shade } from '../art/props.ts';
@@ -128,8 +130,8 @@ export function create(s: Stage): Game {
         shade(c, m.x, m.y, 15 * u);
         if (i === picked) { c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.beginPath(); c.ellipse(m.x, m.y, 23 * u, 10 * u, 0, 0, TAU); c.stroke(); }
         const up = m.path.length ? m.path[0].y < m.y - 1 : m.y > base;
-        kid(c, m.x, m.y + (m.sat ? size * 0.2 : 0), m.sat ? size * 0.8 : size, OURS[i], { view: up && !m.sat ? 'back' : 'front', stride: m.stride, running: m.moving, arm: i === carrier || m.sat ? 1 : 0.1, mood: m.sat ? 'lo' : i === carrier ? 'cuoi' : 'vui' });
-        if (i === carrier) flag(c, m.x + 13 * u, m.y - size * 0.7, 36 * u);
+        kid(c, m.x, m.y + (m.sat ? size * 0.2 : 0), m.sat ? size * 0.8 : size, OURS[i], { view: up && !m.sat ? 'back' : 'front', stride: m.stride, running: m.moving, arm: i === carrier || m.sat ? 1 : 0.1, siet: i === carrier, mood: m.sat ? 'lo' : i === carrier ? 'cuoi' : 'vui' });
+        if (i === carrier) { const p = tayO(m.x, m.y, size, 1); trongTay(c, [p], size * 0.03, () => flag(c, p[0] - 1, p[1] + 12 * u, 44 * u)); } // giơ cao lá cờ trong tay
         if (m.sat) { c.font = '700 14px "Be Vietnam Pro", sans-serif'; c.textAlign = 'center'; c.lineWidth = 4; c.strokeStyle = INK; c.strokeText('Cứu với!', m.x, m.y - size * 0.78); c.fillStyle = '#fff'; c.fillText('Cứu với!', m.x, m.y - size * 0.78); }
       } }));
       for (const g of guards) list.push({ y: g.y, draw: () => { shade(c, g.x, g.y, 15 * u); kid(c, g.x, g.y, size, THEIRS, { view: 'front', stride: g.stride, running: g.moving, arm: g.mode === 'duoi' ? 0.9 : 0, mood: g.mode === 'met' ? 'lo' : g.mode === 'duoi' ? 'cuoi' : 'thuong' }); } });

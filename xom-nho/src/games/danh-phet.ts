@@ -1,7 +1,8 @@
 // Đánh phết: hai phe ba bạn cầm gậy cong, lùa quả phết vào lỗ bên kia. Thả tay thì vụt mạnh.
+import { tayO } from '../art/nguoi-that.ts';
 import { chanChay, phat, sfx } from '../audio.ts';
 import { BI, INK, kid, type Ctx, type KidLook } from '../art/figures.ts';
-import { chuVien, dayHoi, hangXem, phet } from '../art/hoi.ts';
+import { chuVien, dayHoi, gayPhet, hangXem, phet } from '../art/hoi.ts';
 import { paintCourt, shade } from '../art/props.ts';
 import { NGUOI } from '../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
@@ -55,7 +56,7 @@ export function create(s: Stage): Game {
     ket = Math.hypot(q.x - cu.x, q.y - cu.y) < H() * 0.5 ? ket + dt : 0; if (!ket) cu = { x: q.x, y: q.y }; if (ket > 5) { ket = 0; q.vx = rand(-1, 1) * v; q.vy = rand(-1, 1) * v; s.float('Tung lại!', q.x, q.y - 30, '#fff', 20, 0.7); phat('coi', { to: 0.4 }); }
     for (const f of [0, 1] as const) { const g = lo(f); if (dist(q, g) < R() * 0.86) { q.x = g.x; q.y = g.y; q.vx = q.vy = 0; return vao(f); } }
   };
-  const gayCong = (c: Ctx, p: Cau, h: number) => { const a = Math.atan2(p.gy, p.gx), v = p.vung > 0 ? Math.sin(p.vung * Math.PI) * 1.1 : 0, g = p.gx >= 0 ? 1 : -1; c.save(); c.translate(p.x + g * h * 0.17, p.y - h * 0.36); c.rotate(a * 0.35 + g * (0.35 - v)); c.lineCap = 'round'; for (const [m, d] of [[INK, h * 0.115], ['#d9b061', h * 0.065]] as const) { c.strokeStyle = m; c.lineWidth = d; c.beginPath(); c.moveTo(0, -h * 0.14); c.lineTo(g * h * 0.05, h * 0.3); c.quadraticCurveTo(g * h * 0.08, h * 0.42, g * h * 0.25, h * 0.37); c.stroke(); } c.restore(); };
+  const gayCong = (c: Ctx, p: Cau, h: number) => { const a = Math.atan2(p.gy, p.gx), v = p.vung > 0 ? Math.sin(p.vung * Math.PI) * 1.1 : 0, g = p.gx >= 0 ? 1 : -1; gayPhet(c, tayO(p.x, p.y, h, 1), h, a * 0.35 + g * (0.35 - v), g); };
   return {
     nhieuNgon: true,
     layout() { if (q.x) xep(-1); },
@@ -66,7 +67,7 @@ export function create(s: Stage): Game {
     frame(dt, c) {
       step(dt); const { w, h } = s; hangXem(c, w, h * 0.2, h * 0.06, clock, Math.max(...vui), 10);
       const thuTu = [...ng.keys()].sort((a, b) => ng[a].y - ng[b].y); let veQ = false; const veP = () => { veQ = true; shade(c, q.x, q.y + qr() * 0.6, qr()); phet(c, q.x, q.y, qr() * (nghi > 0 && nghi < 1.9 && vui.some((v) => v > 0) ? 0.7 : 1), lan); };
-      for (const i of thuTu) { const p = ng[i]; if (!veQ && q.y < p.y) veP(); const hh = H(); if (nguoiChoi(i)) { c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.beginPath(); c.ellipse(p.x, p.y, hh * 0.32, hh * 0.13, 0, 0, TAU); c.stroke(); if (dist(p, q) < hh * 0.72 && nghi <= 0) { const g = lo(p.phe), a = Math.atan2(p.gy, p.gx); c.save(); c.translate(q.x, q.y); c.rotate(a); c.setLineDash([7, 7]); c.strokeStyle = 'rgba(255,210,63,.9)'; c.lineWidth = 4; c.beginPath(); c.moveTo(12, 0); c.lineTo(hh * 0.95, 0); c.stroke(); c.restore(); void g; } } shade(c, p.x, p.y, hh * 0.2); kid(c, p.x, p.y, hh, p.look, { view: p.gy < 0 ? 'back' : 'front', stride: p.di ? p.buoc : 0, running: p.di, arm: 0.2 + p.vung * 0.5, mood: vui[p.phe] > 0 ? 'cuoi' : 'vui' }); gayCong(c, p, hh); }
+      for (const i of thuTu) { const p = ng[i]; if (!veQ && q.y < p.y) veP(); const hh = H(); if (nguoiChoi(i)) { c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.beginPath(); c.ellipse(p.x, p.y, hh * 0.32, hh * 0.13, 0, 0, TAU); c.stroke(); if (dist(p, q) < hh * 0.72 && nghi <= 0) { const g = lo(p.phe), a = Math.atan2(p.gy, p.gx); c.save(); c.translate(q.x, q.y); c.rotate(a); c.setLineDash([7, 7]); c.strokeStyle = 'rgba(255,210,63,.9)'; c.lineWidth = 4; c.beginPath(); c.moveTo(12, 0); c.lineTo(hh * 0.95, 0); c.stroke(); c.restore(); void g; } } shade(c, p.x, p.y, hh * 0.2); kid(c, p.x, p.y, hh, p.look, { view: p.gy < 0 ? 'back' : 'front', stride: p.di ? p.buoc : 0, running: p.di, arm: 0.2 + p.vung * 0.5, siet: true, mood: vui[p.phe] > 0 ? 'cuoi' : 'vui' }); gayCong(c, p, hh); }
       if (!veQ) veP();
       if (!doi) chuVien(c, nghi > 1 && dau ? 'Chuẩn bị' : `${vang ? 'Hiệp phụ ' : ''}${Math.max(0, Math.ceil(con))}`, w / 2, h * 0.935 + 6, 20, '#fffdf6'); else for (const i of [0, 1]) if (!joy[i].on) { c.globalAlpha = 0.7; chuVien(c, `${NGUOI[i].ten}: kéo ở nửa ${i ? 'trên' : 'dưới'}, thả tay để vụt`, w / 2, i ? h * 0.265 : h * 0.93, 14, '#fffdf6'); c.globalAlpha = 1; }
       if (!over && !doi) veJoy(c, w, h, joy[0], s.fresh && diem[0] + diem[1] < 1 && Math.hypot(joy[0].x, joy[0].y) < 0.1, clock);

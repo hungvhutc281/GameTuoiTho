@@ -1,5 +1,6 @@
 // Màn đầu của trò Trêu chó: lẻn vô sân nhà ông Sáu, ngắm ném dép, ném đất, bắn súng phốc vào con chó đang bị xích.
 // Lúc nó sổng xích thì chạy quanh sân, leo lên ụ rơm, ném cho nó khựng lại. Chọc tới khi đứt xích thì chạy về nhà.
+import type { Object3D } from 'three';
 import { nhipThoai } from '../../am/thoai.ts';
 import { phat, sfx } from '../../audio.ts';
 import type { Ctx } from '../../art/figures.ts';
@@ -9,7 +10,7 @@ import * as M from '../../stories/models.ts';
 import { GO, RA, TRE } from '../../stories/models.ts';
 import { MON, hat } from '../tron-tim-xom/mon.ts';
 import { ChoSan, DayXich, cauCho, dayRa, gocGan, type Khach, type SuCho, type Tinh, type Tru } from './cho-san.ts';
-import { CamTay, DO, DanBay, Ngam, chamODo, giayBay, tiengNem, toe, veDuongBay, veODo, type TenDoNem, type Vien } from './do-nem.ts';
+import { CamTay, DO, DanBay, Ngam, chamODo, giayBay, taoDo, tiengNem, toe, veDuongBay, veODo, type TenDoNem, type Vien } from './do-nem.ts';
 import { CanTay, LoiNoi, hetToang, nenDat, nhacNho, thanhDo, vongDay, yChu, ytren } from './man-chung.ts';
 import { CHO_XOM, type Nguoi } from './nguoi3d.ts';
 import { co, goc, trong, veNutTron, type Nut } from './nut-bam.ts';
@@ -38,7 +39,7 @@ const THOAI: string[][] = [
 ];
 
 type Pha = 'dao' | 'san' | 'thoat';
-interface Roi { k: TenDoNem; x: number; z: number; o: ReturnType<Canh['K']['bay']>; t: number; ban: boolean }
+interface Roi { k: TenDoNem; x: number; z: number; o: Object3D; t: number; ban: boolean }
 
 export function sanCho(C: Canh, dai: number): Man1 {
   const { s, K, me, ban, muc } = C, thu = s.practice, u = MUC[muc], r = hat(4141), tru = [...NAP, ...VUONG], cay = new CanTay(s), ngam = new Ngam(), dan = new DanBay(K), loi = new LoiNoi(); K.anSau = true; K.thaThu('gamai', { cao: 0.58, x: -5.9, z: 4.2, r: 0.9, viec: ['an', 'an', 'dung'] }); K.thaThu('ga', { cao: 0.76, x: 5.9, z: 16.4, r: 0.8, viec: ['dung', 'an', 'dung'] }); for (const i of [0, 1, 2]) K.thaThu('gacon', { cao: 0.32, x: -5.4 + i * 0.3, z: 3.6 + i * 0.4, r: 0.8, viec: ['an', 'dung', 'an'] });
@@ -103,7 +104,7 @@ export function sanCho(C: Canh, dai: number): Man1 {
     const k = dangDo(); if (pha !== 'san' || giangT > 0 || hoi > 0) return; if (!con[k]) { sfx.tick(); doiDo(chon); het(); return; } const nhanh = ngam.nhanh, kyR = ngam.t > 0.32, c = biaCho(); let b = dich(); if (nhanh) { const e = hypot(c.x - x, c.z - z) * (0.035 + muc * 0.012); b = [b[0] + rand(-e, e), b[1], b[2] + rand(-e, e)]; } h = atan2(b[0] - x, b[2] - z); con[k]--; hoi = DO[k].nap; vung = 0.36; vungK = k; giat = 1; daNem++; if (kyR) daNgam++; const a = choNem(), q = dan.ban(k, a, b); q.cua = kyR ? 1 : 0; tiengNem(k); if (k === 'sung') { for (let i = 0; i < 5; i++) K.tron.them(a[0] + sin(h) * 0.4, a[1], a[2] + cos(h) * 0.4, sin(h) * 2 + rand(-0.6, 0.6), rand(0, 0.8), cos(h) * 2 + rand(-0.6, 0.6), 0.05, '#fffdf6', 0.3, 0); } const f = giayBay(k, a, b); if (k !== 'xuong') for (const d of dan_) d.thayBay(b[0], b[2], f); if (!con[k]) setTimeout(het, 300);
   };
   const boRoi = (q: Roi) => { K.bo(q.o); const i = roi.indexOf(q); if (i >= 0) roi.splice(i, 1); };
-  const roiXuong = (k: TenDoNem, px: number, pz: number) => { const p = { x: px, z: pz }; dayRa(p, 0.1, tru, SAN); const o = K.bay(DO[k].ve, p.x, 0.04, p.z); o.rotation.y = random() * 6; const q: Roi = { k, x: p.x, z: p.z, o, t: 0, ban: false }; roi.push(q); return q; };
+  const roiXuong = (k: TenDoNem, px: number, pz: number) => { const p = { x: px, z: pz }; dayRa(p, 0.1, tru, SAN); const o = taoDo(K, k, p.x, 0.04, p.z); o.rotation.y = random() * 6; const q: Roi = { k, x: p.x, z: p.z, o, t: 0, ban: false }; roi.push(q); return q; };
   const chamCho = (q: Vien, c: ChoSan) => {
     const L = DO[q.k], [px, py] = K.chieu(c.x, c.cho.cao + 0.2, c.z); if (q.k === 'xuong') { const p = roiXuong('xuong', q.x, q.z); moiAn(p); return; }
     const mong = abs(gocGan(atan2(q.v[0], q.v[2]) - c.h)) < 1 && c.the !== 'dau', hs = heSo(), g = Math.round((THUONG[q.k]! + (mong ? 6 : 0) + (q.cua ? 5 : 0)) * hs); diem += g; chuoi++; on = min(1, on + 0.085); c.trung(q.v[0], q.v[2], q.k === 'dep' ? 1.35 : q.k === 'sung' ? 0.62 : 0.85); themGian(GIAN[q.k]!); sfx.slap(q.k === 'sung' ? 0.5 : 0.9); phat('cho', { to: 0.75, cao: 8, tre: 0.05 }); if (random() < 0.6) noi(c.cho, cauCho('dau'), 0.8); toe(K, q.x, max(0.3, q.y), q.z, L.mau, q.k === 'sung' ? 7 : 18); K.rung(0.12); navigator.vibrate?.(25); s.stat(1, diem);

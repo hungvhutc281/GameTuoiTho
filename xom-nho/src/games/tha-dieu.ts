@@ -1,7 +1,9 @@
 // Thả diều: giữ để kéo dây cho diều lên, thả tay cho dây chùng lại.
+import { deo } from '../art/nguoi-deo.ts';
+import { tayO } from '../art/nguoi-that.ts';
 import { can, phat, sfx } from '../audio.ts';
-import { BI, INK, kid, type Ctx } from '../art/figures.ts';
-import { bird, kite, stormCloud } from '../art/props.ts';
+import { BI, INK, type Ctx } from '../art/figures.ts';
+import { bird, kite, stormCloud, shade } from '../art/props.ts';
 import { areca, bamboo, cloud, communalHouse, grass, house, seeded, sky } from '../art/scenery.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
 import { TAU, clamp, lerp, rand } from '../engine/util.ts';
@@ -97,7 +99,6 @@ export function create(s: Stage): Game {
         areca(c, w * 0.55, gh * 0.66, gh * 0.3, 5); areca(c, w * 0.95, gh * 0.68, gh * 0.34, -5);
         c.fillStyle = '#7ea44c'; c.beginPath(); c.moveTo(0, gh * 0.78); c.quadraticCurveTo(w * 0.5, gh * 0.62, w, gh * 0.76); c.lineTo(w, gh); c.lineTo(0, gh); c.fill();
         for (let i = 0; i < 30; i++) grass(c, rnd() * w, gh * (0.8 + rnd() * 0.2), 12, rnd);
-        kid(c, w * 0.2, gh * 0.93, gh * 0.3, BI, { view: 'back', stride: 0, running: false, arm: 0.9, mood: 'vui' });
       });
     },
     paint(c, w, h) {
@@ -124,7 +125,11 @@ export function create(s: Stage): Game {
       }
       // Dây diều
       if (!snapped) {
-        const sag = (1 - tension / 100) * h * 0.13, bx = w * 0.22, by = gy < h ? gy + gh * 0.66 : h + 20;
+        const sag = (1 - tension / 100) * h * 0.13; let bx = w * 0.36, by = h + 20;
+        if (gy < h) { // tay phải giơ cuộn dây, dây diều chạy ra từ đó
+          const kx = w * 0.3, y0 = gy + gh * 0.93, cao = gh * 0.32, giat = tension > 60 ? Math.sin(clock * 24) * 1.2 : 0; shade(c, kx, y0, cao * 0.2);
+          deo(c, kx, y0, cao, BI, { view: 'back', quay: clamp((x - kx) / w, -0.5, 0.5), nga: -tension * 0.0011, nhun: 0.06 + tension * 0.0016, chan: [[-9, -2], [9, -5]], tay: [[-18, -50], [25 + giat, -74 + Math.sin(clock * 2.6) * 2]], cam: [null, 'cuon'], camTo: 1.25 }); [bx, by] = tayO(kx, y0, cao, 1);
+        }
         c.strokeStyle = tension > 72 && Math.sin(clock * 30) > 0 ? '#e5482f' : 'rgba(43,29,21,.75)'; c.lineWidth = 1.8;
         c.beginPath(); c.moveTo(x, ky() + 6); c.quadraticCurveTo((x + bx) / 2, (ky() + by) / 2 + sag, bx, by); c.stroke();
       }

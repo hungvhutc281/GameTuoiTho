@@ -1,7 +1,8 @@
 // Đánh khăng: gẩy khăng con bật lên rồi vụt cho bay xa. Năm kiểu tính điểm, chung một cách đánh.
+import { tayO } from '../art/nguoi-that.ts';
 import { phat, sfx } from '../audio.ts';
 import { BI, INK, kid, type Ctx } from '../art/figures.ts';
-import { chuThuong, chuVien, gay, khangCon, laCo, muiTen, nutTo } from '../art/hoi.ts';
+import { chuThuong, chuVien, gayTay, khangCon, laCo, muiTen, nutTo } from '../art/hoi.ts';
 import { deo } from '../art/nguoi-deo.ts';
 import { shade } from '../art/props.ts';
 import { buffalo, haystack, hills, paddies } from '../art/que.ts';
@@ -89,7 +90,7 @@ export function create(s: Stage): Game {
       const xa = pha === 'bay' || pha === 'nam' || (pha === 'hut' && kc.m > 0); if (xa) veKhang(c);
       const x = w / 2 - h0 * 0.16, y = dat0(), v = Math.sin(vung * Math.PI), kxa = pha === 'nam' && k === 3 ? chan : 0; c.globalAlpha = 1 - kxa * 0.7; shade(c, x, y, h0 * 0.22);
       const tx = lerp(24, 31, v), ty = lerp(-44, -52, v), m = h0 / 100, goc2 = pha === 'gay' ? 1.15 : pha === 'bat' && !dang ? -0.5 : lerp(-0.5, 0.9, v); if (vung > 0) { c.strokeStyle = 'rgba(255,250,230,.6)'; c.lineWidth = 7; c.beginPath(); c.arc(x + tx * m, y + ty * m, h0 * 0.42, -0.9, 0.7); c.stroke(); }
-      deo(c, x, y, h0, BI, { view: 'back', nhun: pha === 'gay' ? 0.28 : 0.12, nga: pha === 'gay' ? 0.16 : v * 0.14, chan: [[-13, -3], [12, -3]], tay: [[-19, -38], [tx, ty]] }); gay(c, x + tx * m, y + ty * m, x + tx * m + Math.cos(goc2) * h0 * 0.42, y + ty * m + Math.sin(goc2) * h0 * 0.42, h0 * 0.055, '#c98a4a'); c.globalAlpha = 1;
+      deo(c, x, y, h0, BI, { view: 'back', nhun: pha === 'gay' ? 0.28 : 0.12, nga: pha === 'gay' ? 0.16 : v * 0.14, chan: [[-13, -3], [12, -3]], tay: [[-19, -38], [tx, ty]], siet: true }); gayCam(c, tayO(x, y, h0, 1), h0, goc2); c.globalAlpha = 1;
       if (!xa) { const p = veKhang(c); if (pha === 'bat') { const e = t - TB, gan = Math.abs(e) < cua, yy = dat0() - 6 - 0.62 * h0 * 0.62 * 1.15; c.strokeStyle = gan ? '#ffd23f' : 'rgba(255,253,246,.75)'; c.lineWidth = gan ? 7 : 4; const r = h0 * (0.17 + Math.max(0, -e) * 0.4); if (l < 3 || s.fresh || gan) { c.beginPath(); c.arc(p.x, gan ? p.y : yy, r, 0, TAU); c.stroke(); } } }
       // Thước lực: chạm lúc kim ở đâu thì khăng bay xa chừng ấy
       const gx = w * 0.9, gy0 = h * 0.76, gh = h * 0.27; if (pha === 'gay' || pha === 'bat') { c.fillStyle = INK; c.beginPath(); c.roundRect(gx - 15, gy0 - gh - 4, 30, gh + 8, 15); c.fill(); const g = c.createLinearGradient(0, gy0, 0, gy0 - gh); g.addColorStop(0, '#fbe7bf'); g.addColorStop(0.6, '#f2b84b'); g.addColorStop(1, '#c23a24'); c.fillStyle = g; c.beginPath(); c.roundRect(gx - 11, gy0 - gh, 22, gh, 11); c.fill(); for (let q = 10; q <= 40; q += 10) chuVien(c, String(q), gx - 28, gy0 - gh * clamp((q - 5) / (XA - 5), 0, 1), 13, '#fffdf6'); const v2 = pha === 'gay' ? luc() : suc, yy = gy0 - gh * v2; c.fillStyle = '#fffdf6'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.roundRect(gx - 18, yy - 6, 36, 12, 6); c.fill(); c.stroke(); chuVien(c, 'mét', gx, gy0 + 18, 12, '#fffdf6'); }
@@ -105,7 +106,9 @@ export function create(s: Stage): Game {
 }
 
 const canh = (c: Ctx, w: number, h: number) => { c.fillStyle = '#a9dbe6'; c.fillRect(0, 0, w, h * 0.42); c.fillStyle = '#d6ab6c'; c.fillRect(0, h * 0.42, w, h); };
-const nguoi = (c: Ctx, w: number, h: number) => { deo(c, w * 0.24, h * 0.95, h * 0.62, BI, { view: 'back', nga: 0.12, tay: [[-19, -38], [31, -52]] }); gay(c, w * 0.24 + h * 0.19, h * 0.63, w * 0.24 + h * 0.43, h * 0.55, h * 0.04, '#c98a4a'); };
+/** Khăng cái nằm trong nắm tay `t`, chĩa theo góc `a`. */
+const gayCam = (c: Ctx, t: [number, number], cao: number, a: number) => gayTay(c, t, cao, a, 0.42, 0.05, '#c98a4a');
+const nguoi = (c: Ctx, w: number, h: number) => { deo(c, w * 0.24, h * 0.95, h * 0.62, BI, { view: 'back', nga: 0.12, tay: [[-19, -38], [31, -52]], siet: true }); gayCam(c, tayO(w * 0.24, h * 0.95, h * 0.62, 1), h * 0.62, -0.32); };
 export const info: Info = {
   id: 'danh-khang', stats: ['mét', 'lượt'], auto: false, lead: 'Đánh khăng, tớ được', unit: 'mét', nguoi: [1, 2, 3, 4], luotGiay: 0, goals: [1, 1, 1, 1], goalText: () => '', nhuongText: () => 'Ván sau kim chạy chậm lại một chút',
   titles: ['Khăng rơi mất rồi', 'Gẩy khéo ghê', 'Vụt đâu trúng đó', 'Khăng bay qua ngọn tre', 'Vua đánh khăng'],

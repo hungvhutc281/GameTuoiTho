@@ -1,5 +1,6 @@
 // Đồ để ném và bắn trong các trò 9x: dép tổ ong, cục đất, cục bùn, súng phốc bắn quả xoan, khúc xương.
 // Kéo nút ra để ngắm, đường bay hiện bằng chấm tròn, thả tay là ném. Chạm nhanh thì tự ngắm.
+import { baySan, depThat } from './vat-that-3d.ts';
 import type { Object3D } from 'three';
 import { phat } from '../../audio.ts';
 import { INK, type Ctx } from '../../art/figures.ts';
@@ -27,6 +28,8 @@ export const DO: Record<TenDoNem, LoaiDo> = {
   cua: { ten: 'Con cua', hinh: 'cua', v: 8, g: 13, ban: 0.6, nap: 0.6, mau: '#c9602f', ve: (c) => NHO.cua(c) },
   oi: { ten: 'Ổi xanh', hinh: 'qua', v: 11, g: 13, ban: 0.55, nap: 0.45, mau: '#5f9d45', ve: (c) => { c.ball('#3f7f3c', 0, 0, 0, 0.12, 0.115, 0.12, 2); c.ball('#5f9d45', 0.03, 0.03, 0.06, 0.065, 0.065, 0.065, 1); } },
 };
+/** Dựng một món đồ ném đặt vào cảnh. Dép là dép tổ ong thật. */
+export const taoDo = (K: KhungDuong, k: TenDoNem, x = 0, y = 0, z = 0): Object3D => (k === 'dep' ? baySan(K, depThat(0.4), x, y, z) : K.bay(DO[k].ve, x, y, z));
 /** Súng phốc: ống tre với cần thụt, nòng hướng về trục z. */
 export function veSung(c: Clay) { c.bar(TRE, [0, 0, -0.16], [0, 0, 0.5], 0.05, 0.046, 10); for (const z of [-0.1, 0.18, 0.44]) c.ring('#8f6b2f', 0.05, 0.012, 0, 0, z, 0); c.bar('#8f6b2f', [0, 0, -0.4], [0, 0, -0.16], 0.02, 0.02, 7); c.bar('#7a5a2a', [0, 0, -0.54], [0, 0, -0.38], 0.042, 0.036, 8); c.soft(() => c.ball('#2b1d15', 0, 0, 0.5, 0.034, 0.034, 0.006, 1)); }
 
@@ -42,7 +45,7 @@ export class DanBay {
   readonly ds: Vien[] = []; private K: KhungDuong; private goc = new Map<TenDoNem, Object3D>(); private ho: Object3D[] = [];
   constructor(K: KhungDuong) { this.K = K; }
   ban(k: TenDoNem, a: V3, b: V3, cua = 0): Vien {
-    let q = this.ds.find((x) => !x.song && x.k === k); if (!q) { let g = this.goc.get(k); if (!g) { g = this.K.bay(DO[k].ve); this.goc.set(k, g); this.ho.push(g); g.visible = false; } const o = g.clone(); this.K.scene.add(o); this.ho.push(o); q = { k, o, t: 0, a, v: [0, 0, 0], x: 0, y: 0, z: 0, cua, song: false }; this.ds.push(q); }
+    let q = this.ds.find((x) => !x.song && x.k === k); if (!q) { let g = this.goc.get(k); if (!g) { g = taoDo(this.K, k); this.goc.set(k, g); this.ho.push(g); g.visible = false; } const o = g.clone(); this.K.scene.add(o); this.ho.push(o); q = { k, o, t: 0, a, v: [0, 0, 0], x: 0, y: 0, z: 0, cua, song: false }; this.ds.push(q); }
     q.a = a; q.v = cu(k, a, b).v; q.t = 0; q.cua = cua; q.song = true; [q.x, q.y, q.z] = a; q.o.position.set(...a); q.o.visible = true; return q;
   }
   /** `trung` trả về true khi viên đó đã chạm một thứ; `roi` được gọi khi nó chạm đất. */
@@ -84,7 +87,7 @@ export class Ngam {
 export class CamTay {
   private K: KhungDuong; private ng: Nguoi; private o: Partial<Record<TenDoNem, Object3D>> = {};
   constructor(K: KhungDuong, ng: Nguoi) { this.K = K; this.ng = ng; }
-  cam(k: TenDoNem | null) { for (const t in this.o) this.o[t as TenDoNem]!.visible = t === k; if (!k || this.o[k]) return; const m = this.K.bay(k === 'sung' ? veSung : DO[k].ve); if (k !== 'sung') m.scale.setScalar(0.8); this.ng.cam.add(m); this.o[k] = m; }
+  cam(k: TenDoNem | null) { for (const t in this.o) this.o[t as TenDoNem]!.visible = t === k; if (!k || this.o[k]) return; const m = k === 'sung' ? this.K.bay(veSung) : taoDo(this.K, k); if (k !== 'sung') m.scale.setScalar(0.8); this.ng.cam.add(m); this.o[k] = m; }
   don() { for (const t in this.o) this.K.bo(this.o[t as TenDoNem]!); this.o = {}; this.ng.cam.rotation.set(0, 0, 0); }
 }
 

@@ -20,6 +20,7 @@ export function create(s: Stage): Game {
   game.skip = [0, 4, 9, 15][s.level] ?? 0;
   const view = new View(s);
   const aim: Aim = { active: false, angle: 0, power: 0 };
+  let mang = false;
   let holding = false, armed = false, startX = 0, startY = 0, step = 0, thrown = !s.fresh, hand = 0;
   /** Nói thành tiếng, bóng nói hiện ít nhất đến khi nói xong. */
   const noi = (c: string, giay: number) => view.say(c, Math.max(giay, thoai(c, 'trai') + 0.2));
@@ -88,7 +89,7 @@ export function create(s: Stage): Game {
     const k = clamp((hand - 0.18) / 0.5, 0, 1);
     c.globalAlpha = hand < 0.18 ? hand / 0.18 : hand > 0.7 ? Math.max(0, 1 - (hand - 0.7) / 0.14) : 1;
     c.strokeStyle = '#fff'; c.lineWidth = 4; c.fillStyle = 'rgba(255,255,255,.35)';
-    c.beginPath(); c.arc(s.w / 2, s.h * 0.82 + k * 76, 16, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.arc(view.tay.x, view.tay.y + k * 76, 16, 0, Math.PI * 2); c.fill(); c.stroke();
     c.globalAlpha = 1;
   };
 
@@ -101,6 +102,9 @@ export function create(s: Stage): Game {
       game.update(dt, hold);
       game.drain(onEvent);
       if (game.phase !== 'aim') aim.active = false;
+      const bung = game.teo.state === 'carry';
+      if (bung && !mang && game.hits % 3 === 0) { view.loai = view.loai === 'coca' ? 'bohuc' : 'coca'; view.float(view.loai === 'coca' ? 'Đổi sang lon Coca!' : 'Đổi sang lon bò húc!', game.can.x, 1.4, game.can.z, '#ffe9a8', 19, 1.1); }
+      mang = bung;
       if (game.phase === 'aim') {
         s.prompt(aim.active && !thrown ? (aim.power >= MIN_POWER ? 'Thả tay để ném' : 'Kéo thêm chút nữa')
           : !thrown ? 'Kéo dép xuống rồi thả' : game.wind ? (game.wind > 0 ? 'Gió thổi sang phải →' : '← Gió thổi sang trái') : '');

@@ -1,4 +1,6 @@
 // Bắn bi bốn kiểu: ăn bi trong vòng, bắn vào lỗ, đánh tam giác, chạm bi bạn. Một người đấu máy, hoặc 2 đến 4 người thay phiên trên một sân.
+import { tayO } from '../../art/nguoi-that.ts';
+import { coHinh } from '../../art/vat-that.ts';
 import { phat, sfx } from '../../audio.ts';
 import { BI, DOCTOR, FRIENDS, HOA, INK, TEO, kid, type Ctx, type KidLook } from '../../art/figures.ts';
 import { paintCourt, shade } from '../../art/props.ts';
@@ -34,7 +36,7 @@ export function create(s: Stage): Game {
   const anh = (k: string, r: number, ve: (c: Ctx) => void) => { let a = kho.get(k); if (!a) kho.set(k, a = s.layer(r * 2 + 4, r * 2 + 4, (c) => { c.translate(r + 2, r + 2); ve(c); })); return a; };
   const ruot = (b: Bi): [string, string, string] => (b.chu < 0 ? RUOT[b.mau % RUOT.length] : biCai(vai[b.chu].mau));
   const veBi = (c: Ctx, b: Bi, x = b.x, y = b.y, r = b.r) => {
-    const m = ruot(b), k = `${m[0]}${b.r.toFixed(1)}`, d = r * 2 + 4;
+    const m = ruot(b), k = `${m[0]}${b.r.toFixed(1)}${+coHinh()}`, d = r * 2 + 4;
     c.save(); c.translate(x, y); c.rotate(b.roll); c.drawImage(anh(k, b.r, (g) => thanBi(g, b.r, m)), -d / 2, -d / 2, d, d); c.restore();
     c.drawImage(anh(`b${b.r.toFixed(1)}`, b.r, (g) => bongBi(g, b.r)), x - d / 2, y - d / 2, d, d);
     if (b.chua) saoChua(c, x, y, r);
@@ -149,6 +151,7 @@ export function create(s: Stage): Game {
         shade(c, x, y, co * 0.24);
         if (toi) { c.strokeStyle = vai[i].mau; c.lineWidth = 4; c.beginPath(); c.ellipse(x, y + 1, co * (0.34 + Math.sin(clock * 5) * 0.03), co * 0.1, 0, 0, TAU); c.stroke(); }
         kid(c, x, y - nhay, co, vai[i].look, { view: 'front', stride: 0, running: false, arm: vui[i] > 0 ? 1 : toi ? 0.45 + Math.sin(clock * 5) * 0.2 : 0.1, mood: vui[i] > 0 ? 'cuoi' : buon[i] > 0 ? 'lo' : 'vui' });
+        if (toi || vui[i] > 0) { const [hx, hy] = tayO(x, y - nhay, co, 1); c.save(); c.translate(hx, hy - co * 0.03); thanBi(c, co * 0.065, biCai(vai[i].mau)); bongBi(c, co * 0.065); c.restore(); } // cầm sẵn viên bi của mình
       }
 
       const b = ta(), may = cua(V.toi), ngamNgam = !V.lan && !over && (aiming || (may && !!cu)) && power > 0.04;

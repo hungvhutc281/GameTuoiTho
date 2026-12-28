@@ -1,4 +1,7 @@
 // Đập niêu: nhìn vị trí niêu, bịt mắt, nghe bạn chỉ đường rồi vung gậy.
+import { gay } from '../art/hoi.ts';
+import { tayO } from '../art/nguoi-that.ts';
+import { trongTay } from '../art/vat-that.ts';
 import { phat, sfx } from '../audio.ts';
 import { BI, HOA, INK, TEO, kid, type Ctx } from '../art/figures.ts';
 import { paintCourt, pot, potSign, shade } from '../art/props.ts';
@@ -122,9 +125,8 @@ export function create(s: Stage): Game {
         for (const [k, look] of [HOA, TEO].entries()) kid(c, w * (k ? 0.9 : 0.1), h * 0.6, h * 0.12, look, { view: 'front', stride: 0, running: false, arm: phase === 'mo' ? 0.9 : 0.2, mood: phase === 'mo' ? 'cuoi' : 'vui' });
         const k = phase === 'nhin' ? 0 : phase === 'di' ? clamp(t / walk, 0, 1) : 1, y = lerp(h * 0.78, h * 0.56, k), size = lerp(h * 0.2, h * 0.17, k);
         shade(c, x, y, size * 0.24);
-        c.save(); c.translate(x + size * 0.2, y - size * 0.62); c.rotate(phase === 'mo' ? lerp(-0.2, 0.9, swing) : 0.7);
-        c.strokeStyle = INK; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -size * 0.78); c.stroke(); c.strokeStyle = '#c98f2f'; c.lineWidth = 6; c.stroke(); c.restore();
-        kid(c, x, y, size, { ...BI, hat: phase === 'nhin' && t < 0.9 ? undefined : 'bitmat' }, { view: 'back', stride, running: phase === 'di', arm: phase === 'mo' ? 1 : 0.4, mood: 'vui' });
+        kid(c, x, y, size, { ...BI, hat: phase === 'nhin' && t < 0.9 ? undefined : 'bitmat' }, { view: 'back', stride, running: phase === 'di', arm: phase === 'mo' ? 1 : 0.4, siet: true, mood: 'vui' });
+        { const g = phase === 'mo' ? lerp(-0.2, 0.9, swing) : 0.45, t = tayO(x, y, size, 1), sx = Math.sin(g) * size, sy = -Math.cos(g) * size; trongTay(c, [t], size * 0.028, () => gay(c, t[0] - sx * 0.08, t[1] - sy * 0.08, t[0] + sx * 0.72, t[1] + sy * 0.72, size * 0.036)); } // gậy tre nằm trong nắm tay phải
         if (wet > 0) { c.fillStyle = 'rgba(79,166,216,.8)'; for (let i = 0; i < 6; i++) { const q = (clock * 1.4 + i / 6) % 1; c.beginPath(); c.arc(x + Math.sin(i * 2.3) * size * 0.3, y - size + q * size, 3.6, 0, TAU); c.fill(); } }
       }
       if (blind > 0.02) { // tấm khăn đỏ che mắt

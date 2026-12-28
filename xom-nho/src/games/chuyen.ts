@@ -1,6 +1,9 @@
 // Chơi chuyền: tung bóng lên, nhặt que cho kịp, rồi bắt bóng trước khi chạm đất. Vừa chơi vừa đọc đồng dao.
 import { phat, sfx } from '../audio.ts';
 import { HOA, INK, TEO, FRIENDS, kid, type Ctx } from '../art/figures.ts';
+import { gay } from '../art/hoi.ts';
+import { deo } from '../art/nguoi-deo.ts';
+import { hinh } from '../art/vat-that.ts';
 import { paintCourt, shade } from '../art/props.ts';
 import { mat } from '../art/que.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
@@ -91,9 +94,9 @@ export function create(s: Stage): Game {
   };
 
   const veQue = (c: Ctx, x: number, y: number, a: number, m: string, sang: boolean) => {
-    const d = 44 * u, dx = Math.cos(a) * d, dy = Math.sin(a) * d * 0.7; c.lineCap = 'round';
-    for (const [col, lw] of [[sang ? '#fffdf6' : INK, sang ? 13 : 10], [INK, 10], [m, 6]] as const) { c.strokeStyle = col; c.lineWidth = lw * u; c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke(); }
-    c.fillStyle = '#c23a24'; for (const p of [-1, 1]) { c.beginPath(); c.arc(x + dx * p, y + dy * p, 3.4 * u, 0, TAU); c.fill(); }
+    const d = 44 * u, dx = Math.cos(a) * d, dy = Math.sin(a) * d * 0.7; c.lineCap = 'round'; // que tre vót thật: có mắt, có bóng đổ
+    for (const [col, lw, le] of sang ? [['rgba(255,253,246,.95)', 15, 0]] as const : [['rgba(60,30,10,.28)', 7, 3.5]] as const) { c.strokeStyle = col; c.lineWidth = lw * u; c.beginPath(); c.moveTo(x - dx + le * u, y - dy + le * u); c.lineTo(x + dx + le * u, y + dy + le * u); c.stroke(); }
+    gay(c, x - dx, y - dy, x + dx, y + dy, 6.5 * u, m);
   };
 
   return {
@@ -107,17 +110,16 @@ export function create(s: Stage): Game {
       const muon = bay >= 0 && dai - bay < M.bat[l], du = cam() >= phai;
       if (!over) s.prompt(!s.fresh || got > 5 ? '' : bay < 0 ? (nghi <= 0 ? 'Chạm quả bóng để tung lên' : '') : !du ? (phai > 1 ? `Chạm ${phai} que trên chiếu` : 'Nhặt một que, nhanh lên!') : l === 0 ? 'Đủ rồi, chờ bóng rơi vào tay' : muon ? 'Chạm bóng để bắt!' : 'Chờ bóng rơi xuống…', muon && du && l > 0);
       for (const q of ques) if (q.o === 'dat') veQue(c, q.x, q.y, q.a, q.m, bay >= 0 && !du && l === 0);
-      // Bạn Hoa ngồi chơi, tay phải cầm que, tay trái bắt bóng
-      const sz = 150 * u; shade(c, tay.x, h * 0.985, sz * 0.3);
-      kid(c, tay.x, h * 1.02, sz, HOA, { view: 'front', stride: 0, running: false, arm: bay >= 0 ? 0.7 : 0.25, mood: roi > 0 ? 'lo' : 'cuoi' });
-      ques.filter((q) => q.o === 'tay').forEach((q, i) => { const e = clamp(q.t / 0.18, 0, 1), tx = tay.x + (60 + i * 11) * u, ty = h * 0.9; veQue(c, lerp(q.x, tx, e), lerp(q.y, ty, e) - Math.sin(e * Math.PI) * 24, lerp(q.a, 1.35, e), q.m, false); });
-      const xong = ques.filter((q) => q.o === 'xong').length; for (let i = 0; i < xong; i++) veQue(c, w * 0.1 + i * 9 * u, h * 0.93, 1.45, '#d9b061', false);
+      // Bạn Hoa: một tay nắm que vừa nhặt, tay kia ngửa ra tung và đỡ quả bưởi non
+      const sz = 176 * u, r = 17 * u * (1 + nhip * 0.2), nh = bay >= 0 ? (bay < 0.18 ? -7 * (1 - bay / 0.18) : 0) : nhip * 4, X = tay.x - sz * 0.34, Y = tay.y + r * 0.9 + sz * 0.58, qx = X - sz * 0.27, qy = Y - sz * 0.53;
+      const xong = ques.filter((q) => q.o === 'xong').length; for (let i = 0; i < xong; i++) veQue(c, w * 0.8 + ((i * 7) % 5) * u, h * 0.955 - i * 6.5 * u, ((i * 5) % 3) * 0.05 - 0.05, '#d9b061', false);
+      shade(c, X, Y, sz * 0.24);
+      const que = ques.filter((q) => q.o === 'tay'); que.forEach((q, i) => { const e = clamp(q.t / 0.18, 0, 1), goc = -1.95 + (i - (que.length - 1) / 2) * 0.17; veQue(c, lerp(q.x, qx + Math.cos(goc) * 18 * u, e), lerp(q.y, qy + Math.sin(goc) * 14 * u, e) - Math.sin(e * Math.PI) * 24, lerp(q.a, goc, e), q.m, false); });
+      deo(c, X, Y, sz, HOA, { quay: 0.18, nhun: 0.1 + nhip * 0.1, tay: [[-27, -53], [34, -58 + nh]], siet: false, mood: roi > 0 ? 'lo' : 'cuoi' });
       // Quả bóng và vòng bắt bóng
-      if (bay >= 0 && du && l > 0) { c.strokeStyle = muon ? '#ffd23f' : 'rgba(255,253,246,.8)'; c.lineWidth = 6; c.beginPath(); c.arc(tay.x, tay.y, (30 + (muon ? 6 * Math.sin(clock * 20) : 0) + clamp((dai - bay - M.bat[l]) * 70, 0, 80)) * u, 0, TAU); c.stroke(); }
-      const r = 23 * u * (1 + nhip * 0.2); c.fillStyle = '#8fb84b'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(bx, by, r, 0, TAU); c.fill(); c.stroke();
-      c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.ellipse(bx - r * 0.35, by - r * 0.4, r * 0.28, r * 0.18, -0.6, 0, TAU); c.fill();
-      c.fillStyle = '#4f7d3a'; c.beginPath(); c.ellipse(bx + 2, by - r, r * 0.42, r * 0.17, -0.3, 0, TAU); c.fill(); c.stroke();
-      if (bay < 0 && nghi <= 0 && choRai <= 0 && !over) { c.strokeStyle = `rgba(255,210,63,${0.6 + 0.4 * Math.sin(clock * 6)})`; c.lineWidth = 5; c.beginPath(); c.arc(bx, by, r * 1.5, 0, TAU); c.stroke(); }
+      if (bay >= 0 && du && l > 0) { c.strokeStyle = muon ? '#ffd23f' : 'rgba(255,253,246,.8)'; c.lineWidth = 6; c.beginPath(); c.arc(tay.x, tay.y, (27 + (muon ? 6 * Math.sin(clock * 20) : 0) + clamp((dai - bay - M.bat[l]) * 70, 0, 80)) * u, 0, TAU); c.stroke(); }
+      if (!hinh(c, 'buoi', bx, by, r * 2.05, bay >= 0 ? bay * 4 : 0)) { c.fillStyle = '#8fb84b'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(bx, by, r, 0, TAU); c.fill(); c.stroke(); }
+      if (bay < 0 && nghi <= 0 && choRai <= 0 && !over) { c.strokeStyle = `rgba(255,210,63,${0.6 + 0.4 * Math.sin(clock * 6)})`; c.lineWidth = 5; c.beginPath(); c.arc(bx, by, r * 1.7, 0, TAU); c.stroke(); }
       // Câu đồng dao đang đọc
       if (loi.chu && loi.t < 2.2 && roi <= 0) {
         const e = clamp(loi.t / 0.15, 0, 1); c.globalAlpha = clamp((2.2 - loi.t) * 3, 0, 1); c.font = `400 ${(25 + 6 * e) * u}px Bungee, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';

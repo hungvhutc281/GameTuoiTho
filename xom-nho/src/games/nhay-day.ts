@@ -1,6 +1,9 @@
 // Nhảy dây theo trống: chạm để nhảy đúng lúc dây quét qua chân.
+import { deo } from '../art/nguoi-deo.ts';
+import { tayO } from '../art/nguoi-that.ts';
+import { thung } from '../art/vat-that.ts';
 import { phat, sfx } from '../audio.ts';
-import { BI, FRIENDS, HOA, INK, TEO, kid, type Ctx } from '../art/figures.ts';
+import { BI, FRIENDS, HOA, TEO, kid, type Ctx } from '../art/figures.ts';
 import { drum, paintCourt, shade } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
 import { TAU, clamp } from '../engine/util.ts';
@@ -61,13 +64,12 @@ export function create(s: Stage): Game {
     if (angle >= TAU) { angle -= TAU; turned = false; onGround(); }
   };
 
-  const rope = (c: Ctx) => {
-    const gy = s.h * 0.72, x1 = s.w * 0.17, x2 = s.w * 0.83, hy = gy - s.h * 0.13, R = gy - hy;
+  /** Hai đầu dây nằm trong nắm tay hai bạn quay. */
+  let d1: [number, number] = [0, 0], d2: [number, number] = [0, 0];
+  const rope = (c: Ctx, size: number) => {
+    const gy = s.h * 0.72, [x1, y1] = d1, [x2, y2] = d2, hy = (y1 + y2) / 2, R = gy - hy;
     const k = tripped > 0 ? 1 : Math.cos(angle), my = hy + R * 2 * (k > 0 ? k : k * 1.55);
-    c.lineCap = 'round';
-    for (const [col, lw] of [[INK, 7], ['#e0567a', 4]] as const) {
-      c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(x1, hy); c.bezierCurveTo(x1 + s.w * 0.12, my * 0.72 + hy * 0.28, x2 - s.w * 0.12, my * 0.72 + hy * 0.28, x2, hy); c.stroke();
-    }
+    thung(c, Math.max(5, size * 0.042), () => { c.moveTo(x1, y1); c.bezierCurveTo(x1 + s.w * 0.12, my * 0.72 + hy * 0.28, x2 - s.w * 0.12, my * 0.72 + hy * 0.28, x2, y2); });
   };
 
   return {
@@ -83,13 +85,14 @@ export function create(s: Stage): Game {
       shade(c, w * 0.14, gy, size * 0.24); shade(c, w * 0.86, gy, size * 0.24);
       const u = air < 0 ? 0 : air / hang(), lift = air < 0 ? 0 : 4 * u * (1 - u) * size * 0.42;
       shade(c, w / 2, gy, size * 0.26 * (1 - lift / size));
-      const swing = 0.25 + 0.22 * Math.cos(angle);
+      // Hai bạn quay dây: nắm tay đi vòng tròn theo dây
+      const vx = 27 + 5 * Math.sin(angle), vy = -52 + 9 * Math.cos(angle), lo = tripped > 0;
+      deo(c, w * 0.14, gy, size, TEO, { quay: 0.55, tay: [[-19, -38], lo ? [24, -42] : [vx, vy]], siet: true, mood: lo ? 'cuoi' : 'vui', blink: clock % 3 < 0.1 }); d1 = tayO(w * 0.14, gy, size, 1);
+      deo(c, w * 0.86, gy, size, HOA, { quay: -0.55, tay: [lo ? [-24, -42] : [-vx, vy], [19, -38]], siet: true, mood: 'vui', blink: clock % 3.7 < 0.1 }); d2 = tayO(w * 0.86, gy, size, 0);
       const front = angle > Math.PI; // dây xuống phía trước, lên phía sau
-      if (!front) rope(c);
+      if (!front) rope(c, size);
       kid(c, w / 2, gy - lift, size, BI, { view: 'front', stride: 0, running: false, arm: lift > 4 ? 0.7 : 0.1, mood: tripped > 0 ? 'lo' : clean >= 5 ? 'cuoi' : 'vui' });
-      kid(c, w * 0.14, gy, size, TEO, { view: 'front', stride: 0, running: false, arm: swing, mood: tripped > 0 ? 'cuoi' : 'vui', blink: clock % 3 < 0.1 });
-      kid(c, w * 0.86, gy, size, HOA, { view: 'front', stride: 0, running: false, arm: swing, mood: 'vui', blink: clock % 3.7 < 0.1 });
-      if (front || tripped > 0) rope(c);
+      if (front || tripped > 0) rope(c, size);
       if (beats === 0 && tripped <= 0) { // vòng báo thời điểm chạm cho người mới
         const left = clamp((TAU - angle) / TAU, 0, 1);
         c.strokeStyle = left < 0.24 ? '#ffd23f' : 'rgba(255,255,255,.8)'; c.lineWidth = 5;

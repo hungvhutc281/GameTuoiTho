@@ -1,6 +1,8 @@
 // Nét vẽ dùng chung cho các bước hướng dẫn: sân, chữ, mũi tên, ngón tay chỉ, đứa trẻ.
 import { INK, kid, type Ctx, type KidLook, type KidPose } from '../art/figures.ts';
 import { shade } from '../art/props.ts';
+import { gay } from '../art/hoi.ts';
+import { hinh } from '../art/vat-that.ts';
 import { TAU, clamp } from '../engine/util.ts';
 
 /** Vẽ một khung hình của bước, `t` là số giây từ lúc mở bước. */
@@ -34,6 +36,6 @@ export const tay = (c: Ctx, x: number, y: number, nhan: number) => {
   c.restore();
 };
 export const be = (c: Ctx, x: number, y: number, h: number, l: KidLook, p: Partial<KidPose> = {}, day = 0) => { shade(c, x, y, h * 0.2); if (!day) return kid(c, x, y, h, l, pose(p)); c.save(); c.translate(x, y); c.rotate(day); kid(c, 0, 0, h, l, pose(p)); c.restore(); };
-export const que = (c: Ctx, x: number, y: number, a: number, d: number, sang = false) => { for (const [m, k] of [[sang ? '#ffd23f' : INK, sang ? 11 : 8], [INK, 8], ['#d9b061', 4.6]] as const) { c.strokeStyle = m; c.lineWidth = k; c.beginPath(); c.moveTo(x - Math.cos(a) * d, y - Math.sin(a) * d * 0.7); c.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.7); c.stroke(); } };
-export const bong = (c: Ctx, x: number, y: number, r: number) => { c.fillStyle = '#8fb84b'; c.strokeStyle = INK; c.lineWidth = 2.6; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#4f7d3a'; c.beginPath(); c.ellipse(x + 1, y - r, r * 0.42, r * 0.17, -0.3, 0, TAU); c.fill(); };
+export const que = (c: Ctx, x: number, y: number, a: number, d: number, sang = false) => { const p = Math.cos(a) * d, q = Math.sin(a) * d * 0.7; if (sang) { c.lineCap = 'round'; c.strokeStyle = '#ffd23f'; c.lineWidth = 12; c.beginPath(); c.moveTo(x - p, y - q); c.lineTo(x + p, y + q); c.stroke(); } gay(c, x - p, y - q, x + p, y + q, 5.4); };
+export const bong = (c: Ctx, x: number, y: number, r: number) => { if (hinh(c, 'buoi', x, y, r * 2.2)) return; c.fillStyle = '#8fb84b'; c.strokeStyle = INK; c.lineWidth = 2.6; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#4f7d3a'; c.beginPath(); c.ellipse(x + 1, y - r, r * 0.42, r * 0.17, -0.3, 0, TAU); c.fill(); };
 export const day = (c: Ctx, mau: string, dayNet: number, ve: () => void) => { for (const [m, d] of [[INK, dayNet + 3], [mau, dayNet]] as const) { c.strokeStyle = m; c.lineWidth = d; c.beginPath(); ve(); c.stroke(); } };

@@ -2,6 +2,9 @@
 import type { Part } from '../content.ts';
 import { anh } from './anh.ts';
 import { BI, FRIENDS, HOA, TEO, chicken, kid, type Ctx, type KidPose } from './figures.ts';
+import { deo } from './nguoi-deo.ts';
+import { tayO } from './nguoi-that.ts';
+import { thung } from './vat-that.ts';
 import { MARBLES, kite, marble, paintCourt } from './props.ts';
 import { bed, buffalo, bucket, bunting, duck, elder, haystack, hills, lantern, lotusPond, mat, moon, paddies, starsky, well } from './que.ts';
 import { areca, bamboo, banana, banyan, clothesline, cloud, communalHouse, grass, house, jar, poly, seeded, sky } from './scenery.ts';
@@ -31,8 +34,8 @@ export function sanDinh(c: Ctx, w: number, h: number, bare = false) {
   if (bare) return;
   // Nhảy dây, bắn bi giữa sân
   const ky = h * 0.95, kh = h * 0.35, x1 = w * 0.1, x2 = w * 0.46;
-  c.strokeStyle = '#f6c343'; c.lineWidth = 3; c.beginPath(); c.moveTo(x1 + kh * 0.2, ky - kh * 0.5); c.quadraticCurveTo((x1 + x2) / 2, ky - kh * 2.1, x2 - kh * 0.2, ky - kh * 0.5); c.stroke();
-  kid(c, x1, ky, kh, HOA, pose({ arm: 0.4 })); kid(c, x2, ky, kh, FRIENDS[4], pose({ arm: 0.3 })); kid(c, (x1 + x2) / 2, ky - h * 0.05, kh, BI, pose({ arm: 1 }));
+  deo(c, x1, ky, kh, HOA, { quay: 0.5, tay: [[-19, -38], [25, -56]], siet: true, mood: 'cuoi' }); const [ax, ay] = tayO(x1, ky, kh, 1); deo(c, x2, ky, kh, FRIENDS[4], { quay: -0.5, tay: [[-25, -56], [19, -38]], siet: true, mood: 'cuoi' }); const [bx, by] = tayO(x2, ky, kh, 0);
+  thung(c, Math.max(2.6, kh * 0.045), () => { c.moveTo(ax, ay); c.bezierCurveTo(ax + (bx - ax) * 0.15, ky - kh * 1.95, bx - (bx - ax) * 0.15, ky - kh * 1.95, bx, by); }); kid(c, (x1 + x2) / 2, ky - h * 0.05, kh, BI, pose({ arm: 1 }));
   kid(c, w * 0.68, h * 0.97, kh * 0.98, TEO, pose({ mood: 'vui', arm: 0.5 }));
   [0, 1, 2, 3].forEach((i) => marble(c, w * (0.56 + i * 0.026), h * (0.95 + (i % 2) * 0.02), h * 0.016, MARBLES[i], i));
   chicken(c, w * 0.93, h * 0.95, h * 0.13, -1, 0.3, false);
@@ -47,8 +50,7 @@ export function hienNha(c: Ctx, w: number, h: number) {
   buffalo(c, w * 0.2, h * 0.66, h * 0.2, 1, 0, FRIENDS[5]);
   buffalo(c, w * 0.44, h * 0.53, h * 0.085, -1);
   kite(c, w * 0.42, h * 0.2, h * 0.16, -0.2, 0.4);
-  c.strokeStyle = 'rgba(43,29,21,.6)'; c.lineWidth = 1; c.beginPath(); c.moveTo(w * 0.42, h * 0.24); c.quadraticCurveTo(w * 0.36, h * 0.46, w * 0.31, h * 0.56); c.stroke();
-  kid(c, w * 0.3, h * 0.66, h * 0.14, BI, pose({ arm: 1 }));
+  kid(c, w * 0.3, h * 0.66, h * 0.14, BI, pose({ arm: 1, siet: true })); { const [x, y] = tayO(w * 0.3, h * 0.66, h * 0.14, 1); c.strokeStyle = 'rgba(43,29,21,.6)'; c.lineWidth = 1; c.beginPath(); c.moveTo(w * 0.42, h * 0.22); c.quadraticCurveTo(w * 0.38, h * 0.44, x, y); c.stroke(); }
   // Hiên nhà bên phải
   haystack(c, w * 0.53, h * 0.72, h * 0.3, rnd);
   house(c, w * 0.62, h * 0.76, Math.max(w * 0.44, m * 0.42), { tv: false });
@@ -127,7 +129,7 @@ export function congLang(c: Ctx, w: number, h: number) {
   poly(c, [w * 0.245, h * 0.085, w * 0.245, h * 0.05, w * 0.755, h * 0.05, w * 0.755, h * 0.085], '#e0a942', 2.2);
 }
 
-export const BANNER: Record<Part, (c: Ctx, w: number, h: number) => void> = { choi: sanDinh, tho: anh('banner', 0.62), lam: hienNha, chuyen: gocDa, toan: (c, w, h) => giengNuoc(c, w, h) };
+export const BANNER: Record<Part, (c: Ctx, w: number, h: number) => void> = { choi: sanDinh, tho: anh('banner', 0.44), lam: hienNha, chuyen: gocDa, toan: (c, w, h) => giengNuoc(c, w, h) };
 
 /** Nền làm đồ chơi: hiên nhà nhìn ra đồng ở trên, chiếu cói ở dưới. */
 export function porch(c: Ctx, w: number, h: number, top: number) {

@@ -1,4 +1,6 @@
 // Cướp cờ: quản trò gọi số, trúng số mình thì chạy lên lấy cờ mang về vạch, đừng để bạn kia chạm vào người.
+import { tayO } from '../art/nguoi-that.ts';
+import { trongTay } from '../art/vat-that.ts';
 import { chanChay, phat, sfx } from '../audio.ts';
 import { BI, FRIENDS, INK, kid, type Ctx, type KidLook } from '../art/figures.ts';
 import { chuVien, dayHoi, laCo } from '../art/hoi.ts';
@@ -55,7 +57,7 @@ export function create(s: Stage): Game {
     const c2 = q.findIndex((p) => p.co); if (c2 >= 0) { const p = q[c2], k = q[1 - c2]; if (dist(p, k) < tay()) { phat('bat', { to: 0.7 }); s.puff(p.x, p.y, 8, 5); s.shake(0.12); return thang(1 - c2, doi ? `${k.ten} chạm được rồi!` : c2 ? 'Chạm trúng, được điểm!' : 'Bị chạm rồi!'); } if (c2 ? p.y <= tren() + 2 : p.y >= duoi() - 2) return thang(c2, doi ? `${p.ten} mang cờ về!` : c2 ? 'Bạn kia mang cờ về rồi!' : 'Mang cờ về rồi!'); }
     if (dem > (doi ? 14 : 12) && c2 < 0) { if (++tranh > 9 && !doi) { over = true; return s.finish(diem[0], 'giằng co lâu quá', 1.2, thi || diem[0] > diem[1]); } phat('coi', { to: 0.6 }); s.float('Hòa, gọi số khác!', s.w / 2, s.h * 0.42, '#fff', 26, 1.1); pha = 'nghi'; cho = 1.1; }
   };
-  const ve = (c: Ctx, p: Quan, i: number) => { const h = H() * 1.08; shade(c, p.x, p.y, h * 0.2); kid(c, p.x, p.y, h, p.look, { view: i ? 'front' : 'back', stride: p.di ? p.buoc : 0, running: p.di, arm: p.co ? 1 : p.nhat > 0 ? 0 : 0.35, mood: vui[i] > 0 ? 'cuoi' : loT > 0 && i ? 'vui' : 'vui' }); if (p.co) laCo(c, p.x + h * 0.26, p.y - h * 0.5, h * 0.8, '#d3262f', clock); so(c, p.x, p.y - h * 0.4, h * 0.15, p.so, p.mau); };
+  const ve = (c: Ctx, p: Quan, i: number) => { const h = H() * 1.08; shade(c, p.x, p.y, h * 0.2); kid(c, p.x, p.y, h, p.look, { view: i ? 'front' : 'back', stride: p.di ? p.buoc : 0, running: p.di, arm: p.co ? 1 : p.nhat > 0 ? 0 : 0.35, siet: p.co, mood: vui[i] > 0 ? 'cuoi' : loT > 0 && i ? 'vui' : 'vui' }); if (p.co) { const t = tayO(p.x, p.y, h, 1); trongTay(c, [t], h * 0.03, () => laCo(c, t[0], t[1] + h * 0.2, h * 0.86, '#d3262f', clock)); } so(c, p.x, p.y - h * 0.4, h * 0.15, p.so, p.mau); };
   const so = (c: Ctx, x: number, y: number, r: number, n: number, mau: string) => { c.fillStyle = '#fffdf6'; c.strokeStyle = mau; c.lineWidth = r * 0.3; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.fillStyle = INK; c.font = `800 ${r * 1.5}px "Be Vietnam Pro", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(String(n), x, y + r * 0.08); };
   return {
     nhieuNgon: true,

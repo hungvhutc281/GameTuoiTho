@@ -1,5 +1,7 @@
 // Hình vẽ riêng của trò bắn bi: bi thủy tinh, bàn tay búng, vòng, lỗ, tam giác vạch trên đất.
 import { INK, star, type Ctx } from '../../art/figures.ts';
+import { hinhBi } from '../../art/props.ts';
+import { hinh } from '../../art/vat-that.ts';
 import { TAU, clamp, lerp } from '../../engine/util.ts';
 
 /** Màu ruột bi góp: [thủy tinh, cánh hoa, cánh hoa phụ]. */
@@ -15,7 +17,11 @@ export const biCai = (mau: string): [string, string, string] => [mau, '#fffdf6',
 
 /** Thân bi thủy tinh, bán kính 1, vẽ sẵn ra ảnh rồi xoay khi lăn. */
 export function thanBi(c: Ctx, r: number, mau: [string, string, string]) {
-  const [kinh, hoa, phu] = mau, g = c.createRadialGradient(r * 0.22, r * 0.3, r * 0.08, 0, 0, r);
+  const [kinh, hoa, phu] = mau, rieng = hoa === '#fffdf6';
+  c.save(); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.clip(); // bi chụp thật; bi của người chơi thì nhuộm theo màu của bạn đó
+  const that = hinh(c, hinhBi(rieng ? kinh : hoa), 0, 0, r * 2.08); if (that && rieng) { c.globalCompositeOperation = 'color'; c.globalAlpha = 0.85; c.fillStyle = kinh; c.fillRect(-r, -r, r * 2, r * 2); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
+  c.restore(); if (that) return;
+  const g = c.createRadialGradient(r * 0.22, r * 0.3, r * 0.08, 0, 0, r);
   g.addColorStop(0, pha(kinh, 0.55)); g.addColorStop(0.55, kinh); g.addColorStop(0.86, pha(kinh, -0.22)); g.addColorStop(1, pha(kinh, -0.5));
   c.fillStyle = g; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
   c.save(); c.beginPath(); c.arc(0, 0, r * 0.93, 0, TAU); c.clip();
@@ -35,7 +41,7 @@ export function bongBi(c: Ctx, r: number) {
   c.fillStyle = g; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill();
   c.strokeStyle = 'rgba(255,255,255,.7)'; c.lineWidth = r * 0.12; c.lineCap = 'round'; c.beginPath(); c.arc(0, 0, r * 0.74, 0.5, 1.25); c.stroke();
   c.fillStyle = 'rgba(255,255,255,.95)'; c.beginPath(); c.ellipse(-r * 0.36, -r * 0.42, r * 0.27, r * 0.17, -0.65, 0, TAU); c.fill(); c.beginPath(); c.arc(-r * 0.02, -r * 0.62, r * 0.07, 0, TAU); c.fill();
-  c.strokeStyle = INK; c.lineWidth = Math.max(1.3, r * 0.12); c.beginPath(); c.arc(0, 0, r - c.lineWidth / 2, 0, TAU); c.stroke();
+  c.strokeStyle = 'rgba(28,14,8,.6)'; c.lineWidth = Math.max(0.8, r * 0.05); c.beginPath(); c.arc(0, 0, r - c.lineWidth / 2, 0, TAU); c.stroke();
 }
 /** Bóng đổ của bi: thủy tinh nên lọt một vệt sáng màu xuống đất. */
 export function bongDo(c: Ctx, x: number, y: number, r: number, mau: string) {
@@ -78,13 +84,13 @@ export function tayBung(c: Ctx, x: number, y: number, r: number, goc: number, ke
   const s = r / 15, lui = -4 - keo * 11 + bat * 20;
   c.save(); c.translate(x, y); c.rotate(goc); c.scale(s, s);
   if (Math.cos(goc) < 0) c.scale(1, -1); // bắn sang trái thì lật tay cho thuận mắt
-  c.lineJoin = c.lineCap = 'round'; c.strokeStyle = INK;
-  const khoi = (vx: number, vy: number, w: number, h: number, k: number, mau: string, day = 2.8) => { c.fillStyle = mau; c.lineWidth = day; c.beginPath(); c.roundRect(vx, vy, w, h, k); c.fill(); c.stroke(); };
+  c.lineJoin = c.lineCap = 'round'; c.strokeStyle = 'rgba(112,62,32,.65)'; // da thật: sáng ở trên, đậm dần xuống dưới
+  const khoi = (vx: number, vy: number, w: number, h: number, k: number, mau: string) => { const g = c.createLinearGradient(0, vy, 0, vy + h); g.addColorStop(0, pha(mau, 0.18)); g.addColorStop(0.45, mau); g.addColorStop(1, pha(mau, -0.34)); c.fillStyle = g; c.lineWidth = 1; c.beginPath(); c.roundRect(vx, vy, w, h, k); c.fill(); c.stroke(); };
   c.fillStyle = 'rgba(58,30,12,.25)'; c.beginPath(); c.ellipse(-58, 16, 62, 22, 0, 0, TAU); c.fill();
   khoi(-132, -17, 60, 36, 9, ao); khoi(-84, -13, 24, 29, 8, da);
   khoi(-70, -21, 44, 42, 17, da);
   // Ba ngón nắm lại
-  c.lineWidth = 2.1; c.beginPath(); for (const k of [-9, 1, 11]) { c.moveTo(-62, k); c.quadraticCurveTo(-54, k + 2.5, -45, k); } c.stroke();
+  c.lineWidth = 1.5; c.beginPath(); for (const k of [-9, 1, 11]) { c.moveTo(-62, k); c.quadraticCurveTo(-54, k + 2.5, -45, k); } c.stroke();
   // Ngón trỏ khum giữ bi
   c.save(); c.translate(-33, 13); c.rotate(-0.12); khoi(-6, -6, 39, 12.5, 6.2, da); c.restore();
   // Ngón cái co rồi bật
