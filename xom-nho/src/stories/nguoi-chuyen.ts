@@ -92,7 +92,7 @@ function veWho(w: Who, i: number): Ve { const h = w.h ?? 1, be = h < 0.86, nu = 
 /** Đám đông dùng những bộ dáng nào. */
 const CAN_DAM: Can[] = [['nam', 'day'], ['nam', 'ngan'], ['nu', 'duoi'], ['ong', 'day'], ['ba', 'duoi'], ['betrai', 'ngan'], ['begai', 'bob']];
 export function nungWho(c: Clay, w: Who): boolean {
-  const i = dem++ % 6, key = JSON.stringify([w, i % 3, veWho(w, i).do, veWho(w, i).dang]); let r = luu.get(key);
+  const i = w.i ?? dem++ % 6, key = JSON.stringify([w, i % 3, veWho(w, i).do, veWho(w, i).dang]); let r = luu.get(key);
   if (!r) { const ve = veWho(w, i); if (!sanSang(ve)) return false; const n = new NguoiThat(ve), H = n.H, [tl, tr] = w.tay ?? [0.12, 0.12]; phuKien(n, { mu: w.mu, mau: w.mauMu, giap: w.mu === 'giap', vien: '#8a6a3a', choang: w.choang }); datDang(n, w.ngoi ? 'ghe' : 'dung', i * 1.7);
     if (w.ngoi) { n.dich[CHAN.T + 1] = 0.35; n.dich[CHAN.P + 1] = -0.35; } else { n.cho.T.z += (i % 3) * 0.07; n.cho.P.x -= (i % 2) * 0.05; n.dich[HONG] = (i % 3 - 1) * 0.05; }
     for (const [s, a] of [['P', tl], ['T', tr]] as const) { const g = s === 'T' ? 1 : -1, z = n.voi[s]; if (a < 0.22) { z.k = 0; continue; } z.k = 1; z.p.set(g * (0.1 + 0.05 * sin(a * PI)) * H, (0.81 - cos(a * PI) * 0.31 + (w.ngoi ? -0.44 * 0.5 : 0)) * H, (sin(a * PI) * 0.3 + 0.03) * H); z.khuyu.set(0.8 * g, -0.6, -0.2); n.dich[TAY[s] + 7] = s === 'T' && w.cam ? 0.95 : a > 0.8 ? 0.5 : 0.35; }

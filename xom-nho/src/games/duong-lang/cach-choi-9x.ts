@@ -1,4 +1,4 @@
-// Cách chơi sáu trò 9x, 2k: mỗi bước là một đoạn phim ngắn quay từ chính trò chơi, thêm ngón tay chỉ và mũi tên.
+// Cách chơi bảy trò 9x, 2k: mỗi bước là một đoạn phim ngắn quay từ chính trò chơi, thêm ngón tay chỉ và mũi tên.
 // Quay lại phim thì giữ khung 3 cột 4 hàng, mỗi hình 360x225, lưu ở public/img/9x.
 import type { Ctx } from '../../art/figures.ts';
 import { layAnh } from '../../art/anh.ts';
@@ -80,6 +80,15 @@ export const CACH9X: Record<string, CachChoi> = {
       { chu: 'Diễn xong phải dọn! Chạy dọc đường hội, nhặt hết giấy màu trước khi bác trưởng ban đi kiểm tra tới.', ve: (c, w, h, t) => { phim(c, w, h, t, 'phao-giay-3', 1.6); chu(c, 'Nhặt giấy!', w * 0.26, h * 0.16, 20); } }, ...BUOC_CHAY('bác trưởng ban', 'Tung', 'giay', 'mớ giấy'),
     ],
     that: { can: 'một tờ giấy vở hoặc giấy báo khổ lớn. Muốn có giấy màu bay thì thêm lõi giấy vệ sinh, một quả bóng bay và giấy vụn.', nguoi: 'một mình cũng làm được, càng đông càng vui.', meoTen: 'Ống tung giấy màu', meo: ['Buộc thắt đáy quả bóng bay, cắt bỏ phần đầu rồi bọc kín một đầu lõi giấy.', 'Bỏ giấy vụn vào ống.', 'Hướng ống lên trời, kéo núm bóng ra rồi thả tay: phụt!'], luat: ['Gập đôi tờ giấy theo chiều dài rồi mở ra lấy nếp.', 'Gập bốn góc vào nếp giữa, gập đôi tờ giấy lại theo chiều dài.', 'Gập đôi lần nữa, bẻ hai mũi nhọn xuống thành hình tam giác.', 'Cầm hai mũi nhọn, vung mạnh tay từ trên xuống: BỐP! Giấy bung ra kêu thật to.'], nho: 'Pháo giấy kêu nhờ hơi, không có thuốc nổ, nên an toàn. Đừng tự chế pháo diêm hay pháo có thuốc: rất dễ bỏng tay, hỏng mắt, và pháp luật cấm. Vung pháo giấy xa tai bạn, chơi xong nhớ nhặt sạch giấy.' },
+  },
+  'dot-rom': {
+    buoc: [
+      { chu: 'Kéo cần tròn đi quanh đống rơm, tới chỗ có vòng tròn. Giữ nút Bật lửa tới khi rơm bén, cầm lâu quá thì nóng tay.', ve: (c, w, h, t) => { phim(c, w, h, t, 'dot-rom-1', 2.4); const k = lap(t, 2.4); motNut(c, w, h, t, 'batlua', 'Bật lửa', k > 0.15 && k < 0.85); } },
+      { chu: 'Bấm nút nhỏ để đổi sang diêm. Kim chạy vào khoảng xanh thì quẹt, trúng vạch vàng là lửa cháy lâu hơn. Gió thổi hay bác Dần nhìn sang thì thả bật lửa ra, còn diêm thì giữ nút để che lửa.', ve: (c, w, h, t) => { phim(c, w, h, t, 'dot-rom-2', 2.4); const k = lap(t, 1.6); motNut(c, w, h, t, 'diem', 'Quẹt', k > 0.42 && k < 0.6); } },
+      { chu: 'Rơm bùng lên là chạy! Cứ một đoạn lại chui qua một khung ảnh, tách một cái là có tấm hình cất vào tập. Trên đường có kỷ vật tuổi thơ, nhớ nhặt.', ve: (c, w, h, t) => phim(c, w, h, t, 'dot-rom-3', 2.2) },
+      { chu: 'Chọn chạy 5, 10 hay 20 phút. Mệt thì bấm Xin dừng: nghỉ một lát rồi chạy tiếp, hoặc ra nhận lỗi, không tính là thua. Mỗi ván được vùng ra mấy lần khi bị tóm.', ve: (c, w, h, t) => { phim(c, w, h, t, 'dot-rom-4', 2); chu(c, 'Mệt thì xin dừng', w * 0.5, h * 0.15, 21); } }, ...BUOC_CHAY('bác', 'Ném khoai', 'khoai', 'củ khoai'),
+    ],
+    that: { can: 'một sân rộng hay bãi cỏ, vài tấm bìa cắt thành khung ảnh lớn và một cái điện thoại của bố mẹ để chụp. Không cần lửa.', nguoi: 'từ 4 bạn trở lên, có người lớn chụp ảnh.', meoTen: 'Khung ảnh bằng bìa', meo: ['Cắt thùng giấy thành khung chữ nhật rộng hơn vai một bạn.', 'Mỗi khung vẽ một cảnh: cây đa, cầu ao, đêm Trung thu.', 'Dựng các khung quanh sân, cách nhau chừng mười bước.'], luat: ['Oẳn tù tì chọn một bạn đi đuổi, đứng sau vạch đếm tới mười.', 'Các bạn khác chạy vòng quanh sân, phải chui qua từng khung.', 'Tới khung nào thì tạo dáng, đếm một hai ba rồi mới được chạy tiếp.', 'Ai bị chạm vào vai thì đổi vai. Ai mệt giơ tay hô "Xin dừng!" là được nghỉ.'], nho: 'Trò đốt rơm chỉ có trong máy thôi. Lửa rơm cháy rất nhanh, trẻ con không nghịch diêm và bật lửa. Thấy cháy thì tránh xa, gọi người lớn và gọi 114. Quần áo bén lửa thì nằm xuống, lăn tròn.' },
   },
   'nem-bun': {
     buoc: [

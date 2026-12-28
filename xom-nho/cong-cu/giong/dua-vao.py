@@ -1,5 +1,5 @@
 """Chép giọng đã thu vào app: public/am/giong (lời đọc), public/am/chuyen (chuyện kể), public/am/thoai (gói lời nhân vật của từng trò), và số hiệu bản ở src/am/ban-giong.ts, ban-thoai.ts.
-Chạy: python cong-cu/giong/dua-vao.py   Câu nào chưa thu bản có diễn cảm thì giữ nguyên tệp đang có trong app. Câu không còn trong app thì tệp bị bỏ ra."""
+Chạy: python cong-cu/giong/dua-vao.py   Câu nào máy này chưa thu thì giữ nguyên bản đang có trong app, kể cả trong gói lời của từng trò. Câu không còn trong app thì tệp bị bỏ ra."""
 import glob, hashlib, json, os, re, shutil, struct, sys
 O = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, O); sys.stdout.reconfigure(encoding='utf8'); import viec; from thu import cho, khoa, so_cu
 AM = os.path.join(viec.APP, 'public', 'am'); so = so_cu(); viec_ = viec.tat(); dung = lambda x: os.path.exists(cho(x['id'])) and so.get(x['id'], {}).get('khoa') == khoa(x)
@@ -24,12 +24,22 @@ for f in glob.glob(os.path.join(viec.APP, 'src', 'games', '*.ts')) + glob.glob(o
     ten = os.path.basename(f)[:-3]; ten = os.path.basename(os.path.dirname(f)) if ten == 'index' else ten
     if not ten.startswith(('cach-choi', 'chuyen')): nguon[ten] = open(f, encoding='utf8').read()
 for t, v, cam, chu, _, id, _ in viec.bang_thoai():
-    if not dung(xx['thoai/' + id]): continue
     for q in ([t] if t != 'san-dinh' else [n for n, s in nguon.items() if f"'{chu}'" in s]): tro.setdefault(q, []).append((chu, v, 'thoai/' + id, int(cam in GAP)))
-for q, ds in tro.items():
-    bang, than, vt = {}, b'', {}
+def goi_cu(q):
+    p = os.path.join(T, q + '.bin')
+    if not os.path.exists(p): return {}, b''
+    b = open(p, 'rb').read(); n = struct.unpack('>I', b[:4])[0]; return json.loads(b[4:4 + n]), b[4 + n:]
+for q, ds in list(tro.items()):
+    if not any(dung(xx[id]) for _, _, id, _ in ds):   # máy này chưa thu câu nào của trò thì để yên gói cũ
+        if not os.path.exists(os.path.join(T, q + '.bin')): del tro[q]
+        continue
+    bang, than, vt = {}, b'', {}; cu, than_cu = goi_cu(q)
     for chu, v, id, gap in ds:
-        if id not in vt: b = open(cho(id), 'rb').read(); vt[id] = [len(than), len(b), so[id]['giay'], gap]; than += b
+        if id not in vt:
+            if dung(xx[id]): b, giay = open(cho(id), 'rb').read(), so[id]['giay']
+            elif v in cu.get(chu, {}): o = cu[chu][v]; b, giay = than_cu[o[0]:o[0] + o[1]], o[2]
+            else: continue
+            vt[id] = [len(than), len(b), giay, gap]; than += b
         bang.setdefault(chu, {})[v] = vt[id]
     m = json.dumps(bang, ensure_ascii=False, separators=(',', ':')).encode(); open(os.path.join(T, q + '.bin'), 'wb').write(struct.pack('>I', len(m)) + m + than)
 for f in glob.glob(os.path.join(T, '*.bin')):

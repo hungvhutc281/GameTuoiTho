@@ -3,7 +3,7 @@ import hashlib, importlib.util, json, os, re, sys
 O = os.path.dirname(os.path.abspath(__file__)); APP = os.path.abspath(os.path.join(O, '..', '..'))
 def _nap(ten, p): sp = importlib.util.spec_from_file_location(ten, p); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 ck = _nap('chuyen_ke', os.path.join(O, '..', 'giong-doc', 'vai.py'))
-VAI = {'trai': 'Bé trai', 'gai': 'Bé gái', 'ong': 'Ông Nhâm', 'chu': 'Chú Bính', 'me': 'Mẹ gọi', 'bac': 'Bác trưởng ban'}   # người nói trong các trò, ai cũng giọng Bắc
+VAI = {'trai': 'Bé trai', 'gai': 'Bé gái', 'ong': 'Ông Nhâm', 'chu': 'Chú Bính', 'me': 'Mẹ gọi', 'bac': 'Bác trưởng ban', 'ba': 'Bà'}   # người nói trong các trò, ai cũng giọng Bắc
 
 # Lời của cô chủ nhà: (cảm xúc, lời diễn)
 CO = {
@@ -92,7 +92,7 @@ def bang_thoai():
     for l in open(os.path.join(O, 'thoai.txt'), encoding='utf8'):
         l = l.strip()
         if l.startswith('== '): tro = l[3:]
-        m = re.match(r'(be|trai|gai|ong|chu|me|bac) ([\w-]+): (.+)$', l)
+        m = re.match(r'(be|trai|gai|ong|chu|me|bac|ba) ([\w-]+): (.+)$', l)
         if not m: continue
         chu, _, dien = m[3].partition(' => '); dien = dien or chu
         for v in (('trai', 'gai') if m[1] == 'be' else (m[1],)): ai = VAI[v]; yield tro, v, m[2], chu, dien, ma(f'{ai}|{m[2]}|{dien}'), ai

@@ -16,7 +16,7 @@ import { veQue } from './que.ts';
 import { chuTo, chuVua } from './ve-tren.ts';
 
 const { sin, cos, max, hypot, atan2, abs, ceil } = Math;
-export type TenDoNem = 'dep' | 'dat' | 'bun' | 'sung' | 'xuong' | 'oi' | 'ngo' | 'giay' | 'cua' | 'que' | 'vong';
+export type TenDoNem = 'dep' | 'dat' | 'bun' | 'sung' | 'xuong' | 'oi' | 'ngo' | 'giay' | 'cua' | 'que' | 'vong' | 'khoai';
 /** v: bay nhanh mấy mét mỗi giây; g: rơi nặng hay nhẹ; ban: cách mục tiêu chừng này mét vẫn tính là trúng; nap: chờ mấy giây mới ném tiếp. */
 export interface LoaiDo { ten: string; hinh: Hinh; v: number; g: number; ban: number; nap: number; mau: string; ve: (c: Clay) => void }
 export const DO: Record<TenDoNem, LoaiDo> = {
@@ -29,6 +29,7 @@ export const DO: Record<TenDoNem, LoaiDo> = {
   que: { ten: 'Que tre', hinh: 'que', v: 9, g: 9, ban: 0.5, nap: 0.3, mau: '#d6b25e', ve: veQue },
   ngo: { ten: 'Bắp ngô', hinh: 'qua', v: 10, g: 13, ban: 0.55, nap: 0.45, mau: '#f2c14a', ve: (c) => NHO.ngo(c) },
   giay: { ten: 'Giấy màu', hinh: 'giay', v: 8, g: 9, ban: 0.8, nap: 0.6, mau: '#ff5a7a', ve: (c) => NHO.giay(c) },
+  khoai: { ten: 'Khoai nướng', hinh: 'khoai', v: 9, g: 13, ban: 0.6, nap: 0.6, mau: '#c9606e', ve: (c) => NHO.khoai(c) },
   cua: { ten: 'Con cua', hinh: 'cua', v: 8, g: 13, ban: 0.6, nap: 0.6, mau: '#c9602f', ve: (c) => NHO.cua(c) },
   oi: { ten: 'Ổi xanh', hinh: 'qua', v: 11, g: 13, ban: 0.55, nap: 0.45, mau: '#5f9d45', ve: (c) => { c.ball('#3f7f3c', 0, 0, 0, 0.12, 0.115, 0.12, 2); c.ball('#5f9d45', 0.03, 0.03, 0.06, 0.065, 0.065, 0.065, 1); } },
 };

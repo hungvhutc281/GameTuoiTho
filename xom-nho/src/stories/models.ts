@@ -10,7 +10,7 @@ const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 
 export type Mu = 'non' | 'rom' | 'khan' | 'vua' | 'long' | 'coi' | 'giap' | 'bui' | 'quan' | 'beo' | 'van' | 'hoa' | 'sung' | 'luc';
 export type Cam = 'giao' | 'co' | 'lau' | 'guom' | 'tre' | 'den' | 'cam' | 'sach' | 'gau' | 'dui' | 'trong' | 'thu' | 'but' | 'gay' | 'hoa' | 'banh' | 'dua' | 'quat' | 'cuoc' | 'bat' | 'co-do' | 'no' | 'cheo' | 'buoi' | 'bua' | 'roi' | 'dieu';
-export interface Who { ao?: string; quan?: string; dai?: boolean; mu?: Mu; mauMu?: string; h?: number; tay?: [number, number]; cam?: Cam; ngoi?: boolean; choang?: string; da?: string }
+export interface Who { /** Bản nung thứ mấy (0 tới 5), để trống thì tự đổi cho đám đông khỏi giống nhau. 3 là người già. */ i?: number; ao?: string; quan?: string; dai?: boolean; mu?: Mu; mauMu?: string; h?: number; tay?: [number, number]; cam?: Cam; ngoi?: boolean; choang?: string; da?: string }
 
 /** Mũ nón, khăn, búi tóc; tính theo đầu bán kính 0.155 ở độ cao 0.775. */
 export function hat(c: Clay, w: Mu, mu?: string) {

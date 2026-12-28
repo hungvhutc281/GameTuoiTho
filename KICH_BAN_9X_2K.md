@@ -1,6 +1,6 @@
-# GAME 9X, 2K: kịch bản sáu trò
+# GAME 9X, 2K: kịch bản bảy trò
 
-Sáu trò nghịch của tuổi thơ 9x, 2k, dựng 3D. Trò nào cũng có hai màn: màn một là trò nghịch riêng, đi lại tự do, có ngắm, có ném, có chỗ nấp. Màn hai là chạy về nhà với người đuổi (hoặc con chó) sát sau lưng, và vừa chạy vừa ngoái lại ném được.
+Bảy trò nghịch của tuổi thơ 9x, 2k, dựng 3D. Trò nào cũng có hai màn: màn một là trò nghịch riêng, đi lại tự do, có ngắm, có ném, có chỗ nấp. Màn hai là chạy về nhà với người đuổi (hoặc con chó) sát sau lưng, và vừa chạy vừa ngoái lại ném được.
 
 Con số và lời thoại dưới đây là bản đang chạy trong game. Muốn đổi thì sửa trong thư mục `xom-nho/src/games/duong-lang/`.
 
@@ -12,6 +12,7 @@ Con số và lời thoại dưới đây là bản đang chạy trong game. Mu�
 | 4 | Tắm sông, ao, hồ | Bơi đuổi bắt, té nước, nhảy ùm, lặn, nhặt dép | Mẹ cầm chổi lông gà | Con cua |
 | 5 | Pháo giấy ngày hội | Bắn bong bóng, ném dép đổ chồng lon, rồi gõ pháo theo nhịp trống | Bác trưởng ban | Mớ giấy màu |
 | 6 | Ném đất, ném bùn | Chạy trên ruộng ném nhau với phe xóm Trên, né và núp | Hai bạn phe xóm Trên | Cục bùn |
+| 7 | Đốt đống rơm | Nhóm lửa nướng khoai bằng bật lửa hay diêm, canh gió, canh bác Dần nhìn sang | Bác Dần, rồi chú Bính, bà Tý, ông Nhâm, chú Tuất thay nhau | Củ khoai |
 
 ## Bốn nhân vật
 
@@ -24,7 +25,7 @@ Người chơi chọn một bạn, ba bạn còn lại chạy cùng.
 | **Tèo** | Mũ cối, áo ba lỗ | Lì đòn, vấp ngã dậy nhanh |
 | **Na** | Tóc đuôi gà, áo vàng | Với được đồ ở làn bên cạnh |
 
-## Ngắm và ném: luật chung cho cả sáu trò
+## Ngắm và ném: luật chung cho cả bảy trò
 
 | Việc | Điện thoại | Máy tính |
 |---|---|---|
@@ -337,6 +338,46 @@ Chướng ngại xếp ngẫu nhiên mỗi ván, hàng nào cũng chừa ít nh�
 - *Bị bắt:* hai phe cười lăn ra ruộng, rồi rủ nhau ra giếng tắm chung.
 
 ---
+
+## 7. Đốt đống rơm
+
+**Cảnh:** cánh đồng vừa gặt xong, đống rơm cao gấp ba người, rổ khoai để bên cạnh. Bác Dần đang quét sân ở ngôi nhà gần đó.
+
+**Mở màn**
+
+- "Nướng khoai ăn không chúng mày?"
+- "Nhóm tí lửa cạnh đống rơm thôi nhé!"
+- "Khẽ thôi, bác Dần đang quét sân kìa!"
+
+**Màn một: nhóm lửa**
+
+1. Kéo cần tròn đi quanh đống rơm, tới chỗ có vòng tròn.
+2. **Bật lửa:** giữ nút tới khi rơm bén, cầm lâu quá thì nóng tay phải thả. **Diêm:** kim chạy vào khoảng xanh thì quẹt, trúng vạch vàng là que cháy lâu hơn. Diêm bén nhanh hơn nhưng chỉ có mấy que. Đổi qua lại bằng nút nhỏ.
+3. Gió thổi hay bác Dần nhìn sang thì thả bật lửa ra, còn diêm thì giữ nút để che lửa.
+4. Đủ chỗ bén thì gió lùa, cả đống rơm bùng lên. "Ối, cháy to quá rồi!" "Giời ơi, đống rơm nhà tao!"
+
+**Màn hai: chạy khắp làng, đi qua từng khung ảnh**
+
+- Chọn chạy 5, 10 hay 20 phút trước khi vào ván.
+- Cứ 168 mét là chui qua một khung ảnh gỗ, "tách" một cái, cả bọn có một tấm hình cất vào tập. Hai mươi cảnh: mùa gặt, quán tạp hóa, cổng trường mùa phượng, đê thả diều, sân bóng, đường tàu, ngõ phố, giếng làng, khói bếp chiều, quán điện tử, ti vi nhà hàng xóm, chiếu phim bãi, Trung thu, đom đóm, đêm mất điện, tắm mưa, đầm sen, chợ quê, đồng hoa cải, ngày Tết.
+- Mỗi cảnh có một kỷ vật để nhặt, có người làng đứng nói với theo, có nắng, mưa, đêm riêng.
+- Bác Dần hụt hơi thì chú Bính, bà Tý, ông Nhâm, chú Tuất ra đuổi thay.
+- Bị tóm thì vùng ra được mấy lần. Mệt thì bấm **Xin dừng**: đứng lại thở rồi chạy tiếp, hoặc ra nhận lỗi, không tính là thua.
+- Gần hết giờ thì cổng nhà hiện ra.
+
+| Mức | Phải nhóm | Vùng ra được, tính cho 5, 10, 20 phút |
+|---|---|---|
+| Dễ | 3 chỗ | 5, 10, 20 lần |
+| Trung bình | 3 chỗ | 4, 8, 16 lần |
+| Hơi khó | 3 chỗ | 2, 6, 15 lần |
+| Siêu khó | 4 chỗ | 1, 4, 12 lần |
+
+**Kết**
+
+- *Chạy đủ giờ:* lửa đã có cả xóm dập xong, tối ấy vẫn phải sang nhà bác Dần xin lỗi.
+- *Bị tóm:* khoanh tay nhận lỗi, chiều ra đánh đống rơm mới đền bác.
+- *Xin dừng:* bác cũng mệt lử, cười xòa rồi rủ về ăn khoai.
+- Ván nào cũng kết bằng tập ảnh tuổi thơ và lời nhắc: trò này chỉ nghịch trong máy, trẻ con không nghịch diêm và bật lửa, thấy cháy thì tránh xa, gọi người lớn, gọi 114.
 
 ## Món chơi thêm, phóng to thu nhỏ và độ mượt
 

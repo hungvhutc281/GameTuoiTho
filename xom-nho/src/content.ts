@@ -57,6 +57,7 @@ export const THO: Mon[] = [
   { id: 'tam-song', ten: 'Tắm sông, ao, hồ', note: 'Té nước, nhảy ùm, bơi bắt bạn', cau: 'Trưa hè, cả xóm ùm xuống khúc sông trước nhà. Có người lớn ngồi canh trên bờ mới được xuống nước, xưa thế nào nay vẫn thế.' },
   { id: 'phao-giay', ten: 'Pháo giấy ngày hội', note: 'Bắn bóng bay rồi gõ pháo theo trống', cau: 'Một tờ giấy vở gập vài đường, vung tay một cái là nghe BỐP. Pháo giấy kêu bằng hơi, không cần thuốc, không sợ bỏng.' },
   { id: 'nem-bun', ten: 'Ném đất, ném bùn', note: 'Chạy trên ruộng bùn, ngắm ném đón đầu', cau: 'Sau trận mưa, ruộng thành sân chơi. Đứa nào về nhà cũng chỉ còn trắng mỗi hàm răng.' },
+  { id: 'dot-rom', ten: 'Đốt đống rơm', note: 'Lửa bùng lên, chạy khắp làng qua từng khung ảnh', cau: 'Đống rơm sau mùa gặt là chỗ trốn, chỗ ngủ trưa, chỗ nướng khoai của cả xóm. Mười đứa 9x thì chín đứa từng một lần chạy bán sống bán chết quanh làng.' },
 ];
 
 export const DO: Mon[] = [

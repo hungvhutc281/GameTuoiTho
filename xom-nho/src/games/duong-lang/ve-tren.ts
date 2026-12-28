@@ -10,10 +10,12 @@ export const hop = (c: Ctx, x: number, y: number, w: number, h: number, r: numbe
 /** Chữ dài thì chữ nhỏ lại cho vừa `rong`. */
 export const vua = (c: Ctx, t: string, co: number, rong: number, phong = 'Bungee') => { c.font = `400 ${co}px ${phong}, "Be Vietnam Pro", sans-serif`; const w = c.measureText(t).width; return w > rong ? (co * rong) / w : co; };
 
-/** Bóng nói có đuôi chỉ vào người nói. */
-export function bongNoi(c: Ctx, chu: string, x: number, y: number, W: number, k = 1, tren = 130) {
+/** Bóng nói có đuôi chỉ vào người nói. `tranh` là những bóng đã vẽ trong khung hình này: đè lên nhau thì bóng sau nhích ra. */
+export function bongNoi(c: Ctx, chu: string, x: number, y: number, W: number, k = 1, tren = 130, tranh: { x: number; y: number; w: number; h: number }[] = []) {
   c.font = '700 14px "Be Vietnam Pro", sans-serif'; const toiDa = min(210, W * 0.56), tu = chu.split(' '), dong: string[] = ['']; for (const t of tu) { const th = dong[dong.length - 1] ? `${dong[dong.length - 1]} ${t}` : t; if (c.measureText(th).width > toiDa && dong[dong.length - 1]) dong.push(t); else dong[dong.length - 1] = th; }
-  const w = max(...dong.map((d) => c.measureText(d).width)) + 24, h = dong.length * 18 + 14, bx = clamp(x - w / 2, 8, W - w - 8), by = max(tren, y - h - 14), dx = clamp(x, bx + 16, bx + w - 16); c.save(); c.globalAlpha = min(1, k * 1.4); c.translate(dx, by + h); c.scale(0.7 + 0.3 * min(1, k * 1.6), 0.7 + 0.3 * min(1, k * 1.6)); c.translate(-dx, -by - h);
+  const w = max(...dong.map((d) => c.measureText(d).width)) + 24, h = dong.length * 18 + 14; let bx = clamp(x - w / 2, 8, W - w - 8), by = max(tren, y - h - 14);
+  const nep = () => { if (c.canvas.width < c.canvas.height && by < 346 && by + h > 240) bx = max(bx, min(62, W - w - 8)); }; nep(); /* màn dọc: chừa chỗ hai nút phóng to, thu nhỏ ở mép trái */
+  for (const o of tranh) if (bx < o.x + o.w + 3 && bx + w > o.x - 3 && by < o.y + o.h + 3 && by + h > o.y - 3) by = o.y - h - 5 >= tren ? o.y - h - 5 : o.y + o.h + 5; nep(); const dx = clamp(x, bx + 16, bx + w - 16); tranh.push({ x: bx, y: by, w, h }); c.save(); c.globalAlpha = min(1, k * 1.4); c.translate(dx, by + h); c.scale(0.7 + 0.3 * min(1, k * 1.6), 0.7 + 0.3 * min(1, k * 1.6)); c.translate(-dx, -by - h);
   c.fillStyle = '#fffdf6'; c.strokeStyle = INK; c.lineWidth = 2.5; c.lineJoin = 'round'; c.beginPath(); c.roundRect(bx, by, w, h, 13); c.fill(); c.stroke(); c.beginPath(); c.moveTo(dx - 8, by + h - 1.5); c.lineTo(dx + (x - dx) * 0.6, by + h + 12); c.lineTo(dx + 8, by + h - 1.5); c.fill(); c.beginPath(); c.moveTo(dx - 8, by + h); c.lineTo(dx + (x - dx) * 0.6, by + h + 12); c.lineTo(dx + 8, by + h); c.stroke(); dong.forEach((d, i) => chuVua(c, d, bx + w / 2, by + 16 + i * 18, 14)); c.restore();
 }
 
@@ -26,11 +28,11 @@ export function matCho(c: Ctx, x: number, y: number, r: number, mau = '#d9964a',
 export function matBe(c: Ctx, i: number, x: number, y: number, r: number) { c.save(); c.translate(x, y); const k = r / 21; c.scale(k, k); c.translate(0, 82); dau(c, NGUOI[i].look, { view: 'front', mood: 'lo', blink: false } as Parameters<typeof dau>[2]); c.restore(); }
 export function matNguoiLon(c: Ctx, x: number, y: number, r: number, toc = '#d9d4ca', da = '#e2a878') { c.save(); c.translate(x, y); c.scale(r / 20, r / 20); c.strokeStyle = INK; c.lineWidth = 2.6; c.fillStyle = da; c.beginPath(); c.arc(0, 0, 17, 0, TAU); c.fill(); c.stroke(); c.fillStyle = toc; c.beginPath(); c.arc(0, -2, 17, PI * 1.08, PI * 1.92); c.quadraticCurveTo(0, -9, -15.8, -6); c.fill(); c.stroke(); c.fillStyle = INK; c.lineCap = 'round'; for (const s of [-1, 1]) { c.beginPath(); c.arc(s * 6, 0, 2.4, 0, TAU); c.fill(); c.lineWidth = 3; c.beginPath(); c.moveTo(s * 11, -7); c.lineTo(s * 3, -4); c.stroke(); } c.fillStyle = '#7a1f1c'; c.beginPath(); c.ellipse(0, 9, 5.6, 4, 0, 0, TAU); c.fill(); c.restore(); }
 
-export interface So { pt: number; giay: number; gan: boolean; suc: number; nhanh: boolean; toc: string; ten: string; mau: number; t: number }
+export interface So { pt: number; giay: number; gan: boolean; suc: number; nhanh: boolean; toc: string; ten: string; mau: number; t: number; /** Chữ ở góc phải thay cho đồng hồ. */ phai?: string }
 /** Thanh khoảng cách dưới hàng ô điểm: mặt kẻ đuổi chạy từ trái tới mặt bạn ở bên phải. */
 export function bangDuoi(c: Ctx, w: number, y: number, o: So, veDuoi: (c: Ctx, x: number, y: number, r: number) => void, minh: number) {
   const W = min(w - 24, 380), x = (w - W) / 2, H = 50, x0 = x + 62, x1 = x + W - 34; hop(c, x, y, W, H, 14, 'rgba(255,253,246,.95)'); const nguy = o.pt < 25, mau = nguy ? '#d9382a' : o.pt < 50 ? '#e88a1c' : '#4d9a3c';
-  chuVua(c, nguy && sin(o.t * 12) > -0.3 ? 'SẮP BỊ TÓM!' : `Cách ${o.ten} ${o.pt}%`, x0 - 8, y + 14, 12.5, nguy ? '#b3261a' : INK, 'left'); chuVua(c, `${Math.floor(o.giay / 60)}:${String(Math.floor(o.giay % 60)).padStart(2, '0')}`, x + W - 58, y + 14, 12.5, INK, 'right');
+  chuVua(c, nguy && sin(o.t * 12) > -0.3 ? 'SẮP BỊ TÓM!' : `Cách ${o.ten} ${o.pt}%`, x0 - 8, y + 14, 12.5, nguy ? '#b3261a' : INK, 'left'); chuVua(c, o.phai ?? `${Math.floor(o.giay / 60)}:${String(Math.floor(o.giay % 60)).padStart(2, '0')}`, x + W - 58, y + 14, 12.5, INK, 'right');
   c.fillStyle = '#e4d6b8'; c.strokeStyle = INK; c.lineWidth = 2.2; c.beginPath(); c.roundRect(x0 - 8, y + 25, x1 - x0, 14, 7); c.fill(); c.stroke(); const L = (x1 - x0) * clamp(o.pt / 100, 0.03, 1); c.save(); c.beginPath(); c.roundRect(x0 - 8, y + 25, x1 - x0, 14, 7); c.clip(); c.fillStyle = mau; c.fillRect(x1 - 8 - L, y + 25, L, 14); c.fillStyle = 'rgba(255,255,255,.35)'; c.fillRect(x1 - 8 - L, y + 27, L, 4); c.restore(); c.strokeStyle = INK; c.lineWidth = 2.2; c.beginPath(); c.roundRect(x0 - 8, y + 25, x1 - x0, 14, 7); c.stroke();
   const lac = nguy ? sin(o.t * 30) * 1.6 : 0; veDuoi(c, x + 28 + lac, y + 27, 19); matBe(c, minh, x + W - 24, y + 27, 17);
 }

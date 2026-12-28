@@ -1,4 +1,5 @@
 // Người và chó trên đường làng. Trẻ con và người lớn chung một khung xương: hông, thân, đầu, tay gập sẵn, đùi và cẳng.
+import type { VaiNoi } from '../../am/thoai.ts';
 import { depThat } from './vat-that-3d.ts';
 import { CircleGeometry, Group, Mesh, MeshBasicMaterial, type MeshToonMaterial, type Object3D, Vector3 } from 'three';
 import { clamp, lerp } from '../../engine/util.ts';
@@ -19,7 +20,7 @@ const gocGan = (a: number) => a - TAU * Math.round(a / TAU);
 
 export type Toc = 'ngan' | 'dinh' | 'bim' | 'duoi' | 'bui' | 'bac';
 export type Mu = 'coi' | 'non' | 'luoi' | 'khan';
-export interface Dang { cao?: number; lon?: boolean; ao: string; aoIn?: string; balo?: boolean; quan: string; quanHoa?: string; dai?: boolean; da?: string; toc?: Toc; mu?: Mu; nu?: boolean; gia?: boolean; cam?: 'choi' | 'roi' | 'gio' | 'long'; dep?: string; dauTran?: boolean }
+export interface Dang { cao?: number; lon?: boolean; ao: string; aoIn?: string; balo?: boolean; quan: string; quanHoa?: string; dai?: boolean; da?: string; toc?: Toc; mu?: Mu; nu?: boolean; gia?: boolean; cam?: 'choi' | 'roi' | 'gio' | 'long'; dep?: string; dauTran?: boolean; /** Giọng riêng và cao thêm mấy nửa cung, không ghi thì theo tuổi và trai gái. */ giong?: [VaiNoi, number] }
 
 /** Bộ dáng và quần áo thật ứng với mỗi vai trong game. */
 function thatCua(d: Dang): Ve {

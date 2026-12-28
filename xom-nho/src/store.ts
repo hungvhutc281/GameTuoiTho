@@ -26,6 +26,8 @@ export interface Save {
   doc: Record<string, number>;
   /** Trò đã xem cách chơi rồi thì lần sau vào thẳng bảng chọn mức. */
   xem: Record<string, boolean>;
+  /** Tập ảnh tuổi thơ của trò Đốt đống rơm: 1 là đã chụp cảnh đó, 2 là nhặt được cả kỷ vật. */
+  anh9x?: Record<string, 1 | 2>;
   /** Kiểu chơi và mức đã thắng, khóa là "choi/ban-bi/1/3". */
   kieu: Record<string, boolean>;
 }

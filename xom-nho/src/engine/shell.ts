@@ -36,6 +36,8 @@ export interface Stage {
   /** Bản đồ đang chọn, và cả xóm đang chơi mấy bạn (tính cả bạn do máy đóng). */
   readonly canh: number;
   readonly soBan: number;
+  /** Chơi mấy phút, 0 nếu trò không cho chọn giờ. */
+  readonly phut: number;
   /** Khung chứa hai tấm vẽ, để trò 3D đặt thêm tấm của mình vào giữa. */
   readonly khung: HTMLElement;
   /** Thua liền mấy ván thì máy nhường 0, 1 hoặc 2 nấc. Chỉ có ở mức Dễ và Trung bình. */
@@ -47,7 +49,7 @@ export interface Stage {
   puff(x: number, y: number, n: number, size: number, color?: string): void;
   shake(s: number): void;
   /** Hết ván. Không truyền `won` thì tự so `value` với mục tiêu của mức. */
-  finish(value: number, sub?: string, delay?: number, won?: boolean): void;
+  finish(value: number, sub?: string, delay?: number, won?: boolean, nghi?: Nghi): void;
   /** Bảng điểm từng người, thay cho hai ô điểm. `toi` là người đang tới lượt. */
   bang(ds: { ten: string; mau: string; diem: number }[], toi: number): void;
   /** Hết ván nhiều người trên một sân: xếp hạng theo điểm. */
@@ -63,6 +65,9 @@ export interface Stage {
   /** Điểm trong cảnh đang nằm đâu trên màn hình, kể cả khi phóng to. */
   raMan(x: number, y: number): readonly [number, number];
 }
+
+/** Tự xin dừng giữa chừng: không tính thắng thua, bảng kết quả ghi lời riêng. */
+export interface Nghi { rank: string; title: string }
 
 export interface Game {
   layout?(): void;
@@ -125,7 +130,7 @@ export interface Info {
   /** Danh hiệu: khi thua, rồi khi thắng từng mức. */
   titles: [string, string, string, string, string];
   goals: [number, number, number, number];
-  goalText(goal: number, level: number): string;
+  goalText(goal: number, level: number, phut: number): string;
   /** Đích của ván chơi thử, mặc định bằng một phần ba đích mức Dễ. */
   thu?: number;
   /** Đạt mục tiêu là thắng ngay. Tắt khi phải chờ hết ván mới biết. */
@@ -135,6 +140,8 @@ export interface Info {
   kieu?: KieuChoi[];
   /** Nhiều bản đồ để chọn. */
   canh?: string[];
+  /** Chọn chơi mấy phút; số đầu là số chọn sẵn. */
+  phut?: number[];
   /** Chọn cả xóm có mấy bạn cùng chơi, thay cho hàng chọn mấy người. */
   soBan?: { tu: number; den: number; dau: number; loi: (n: number, kieu: number) => string };
   /** Luật theo số người cho bảng Cách chơi, nếu khác lời chung. */
@@ -170,7 +177,7 @@ const nhap = Object.assign(document.createElement('canvas'), { width: 1, height:
 const thua = new Map<string, number>();
 /** Số người và kiểu chơi đã chọn, giữ nguyên khi sang trò khác để cả nhóm khỏi chọn lại. */
 let nhom = 1;
-const kieuDaChon = new Map<string, number>(), canhDaChon = new Map<string, number>(), banDaChon = new Map<string, number>();
+const kieuDaChon = new Map<string, number>(), canhDaChon = new Map<string, number>(), phutDaChon = new Map<string, number>(), banDaChon = new Map<string, number>();
 const PHIM: Record<string, [number, number]> = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
 const MUC_NHOM = ['Nhẹ nhàng, ai cũng theo được', 'Vừa sức cả nhà', 'Nhanh hơn, dễ lỡ hơn', 'Chỉ dành cho tay cừ'];
 
@@ -210,10 +217,10 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   let hen = 0, daMoi = false;
   const daNhac = new Set<string>();
   let soCham = 0, lucCham = 0, paused = false, shake = 0, menuOpen = false;
-  interface Ket { value: number; sub?: string; won: boolean; diem?: number[]; them?: ThemXep }
+  interface Ket { value: number; sub?: string; won: boolean; nghi?: Nghi; diem?: number[]; them?: ThemXep }
   let done: Ket | null = null, wait = 0, level = 0, practice = false, so0 = 0, bangCu = '';
   const folk = part === 'choi' || part === 'tho', soNguoi = folk ? info.nguoi ?? [1, 2, 3, 4] : [1], giay = info.luotGiay ?? 60;
-  let kieu = kieuDaChon.get(info.id) ?? 0, canh = canhDaChon.get(info.id) ?? 0, soBan = banDaChon.get(info.id) ?? info.soBan?.dau ?? 1, n = Math.max(...soNguoi.filter((x) => x <= nhom));
+  let kieu = kieuDaChon.get(info.id) ?? 0, canh = canhDaChon.get(info.id) ?? 0, phut = phutDaChon.get(info.id) ?? info.phut?.[0] ?? 0, soBan = banDaChon.get(info.id) ?? info.soBan?.dau ?? 1, n = Math.max(...soNguoi.filter((x) => x <= nhom));
   /** Cuộc thi lần lượt: tới lượt thứ mấy, điểm từng người, còn bao nhiêu giây. */
   let thi: { luot: number; diem: number[]; con: number } | null = null;
   const K = () => info.kieu?.[kieu], chungDuoc = (x: number) => !!(K()?.chung ?? info.chung)?.includes(x), chung = () => n > 1 && chungDuoc(n);
@@ -222,7 +229,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   /** Thua từ hai ván liền ở mức Dễ hay Trung bình thì đích ngắn lại 20%, tối đa hai nấc. */
   const goalOf = (l: number) => Math.max(1, Math.ceil(info.goals[l] * (1 - 0.2 * nhuong(l))));
   const goal = () => (n > 1 && !practice ? Infinity : practice ? info.thu ?? Math.max(1, Math.ceil(info.goals[0] / 3)) : goalOf(level));
-  const dich = (l: number, g = goalOf(l)) => K()?.dich?.(l, soBan) ?? info.goalText(g, l);
+  const dich = (l: number, g = goalOf(l)) => K()?.dich?.(l, soBan) ?? info.goalText(g, l, phut);
   /** Mấy người thật ngồi trước máy. */
   const soThat = () => (practice ? 1 : K()?.chuyen ? soBan : n);
   let promptText = '';
@@ -242,6 +249,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     get nguoi() { return practice || !chung() ? 1 : n; },
     get ten() { return NGUOI[thi?.luot ?? 0].ten; },
     get canh() { return canh; },
+    get phut() { return phut; },
     get soBan() { return practice ? Math.min(4, soBan) : soBan; },
     get khung() { return scene; },
     get nhuong() { return n > 1 || practice ? 0 : nhuong(level); },
@@ -277,7 +285,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
       }
     },
     shake(s) { if (!calm) shake = Math.max(shake, s); },
-    finish(value, sub, delay = 0.9, won = value >= goal()) { if (!done) { done = { value, sub, won }; wait = delay; } },
+    finish(value, sub, delay = 0.9, won = value >= goal(), nghi) { if (!done) { done = { value, sub, won, nghi }; wait = delay; } },
     bang(ds, toi) {
       const s = ds.map((d, i) => `<span class="${i === toi && ds.length > 1 ? 'on' : ''}" style="--m:${d.mau}"><small>${d.ten}</small><b>${d.diem}</b></span>`).join('');
       if (s === bangCu) return;
@@ -401,11 +409,11 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     if (thi) { thi.diem.push(r.value); if (++thi.luot < n) { moiChoi(); return; } r.diem = thi.diem; thi = null; paintLuot(); }
     if (r.diem) { bangXep(over, { part, id: info.id, diem: r.diem, don, muc: chung() && info.chungMotMuc ? '' : MUC[level].toLowerCase(), ...r.them }, bg, () => batDau(level), choose); return; }
     const cu = goal(), nhe = nhuong(level);
-    if (r.won) thua.delete(khoa(level)); else thua.set(khoa(level), (thua.get(khoa(level)) ?? 0) + 1);
+    if (r.won) thua.delete(khoa(level)); else if (!r.nghi) thua.set(khoa(level), (thua.get(khoa(level)) ?? 0) + 1);
     const moi = goal();
     showEnding(over, {
       noi: r.won ? undefined : moi < cu ? `Ván sau cả xóm nới tay cho bạn: ${dich(level, moi).toLowerCase()}.` : info.nhuongText && nhuong(level) > nhe ? `${info.nhuongText(level, kieu)}.` : undefined,
-      part, id: info.id, level, won: r.won, value: r.value, sub: r.sub, unit: don, lead: K()?.lead ?? info.lead, kieu: info.kieu ? kieu : undefined,
+      part, id: info.id, level, won: r.won, nghi: r.nghi, value: r.value, sub: r.sub, unit: don, lead: K()?.lead ?? info.lead, kieu: info.kieu ? kieu : undefined,
       title: (K()?.titles ?? info.titles)[r.won ? level + 1 : 0], goal: dich(level, cu),
     }, bg, batDau, choose);
   }
@@ -439,6 +447,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
       cach: () => chiDan(), thu: choiThu, motNut, yen: yen === true,
       nguoi: info.soBan ? undefined : { dang: n, ds: soNguoi, loi: motMinh ? '' : luatNhom(n), doi: (x) => void hoiNhom(x).then((ok) => { if (ok && root.isConnected) { nhom = n = x; choose(true); } }) },
       ten: { chu: tenNhom(soThat()), du: !chuaDuTen(soThat()), sua: () => void hoiTen(0, soThat()).then((ok) => { if (ok && root.isConnected) choose(true); }) },
+      phut: info.phut && { ds: info.phut, dang: phut, doi: (x) => { phut = x; phutDaChon.set(info.id, x); choose(true); } },
       canh: info.canh && { ds: info.canh, dang: canh, doi: (x) => { canh = x; canhDaChon.set(info.id, x); choose(true); } },
       soBan: info.soBan && { ...info.soBan, dang: soBan, loi: info.soBan.loi(soBan, kieu), doi: (x) => { soBan = x; banDaChon.set(info.id, x); choose(true); } },
       kieu: info.kieu && { ds: info.kieu, dang: kieu, doi: (x) => { kieu = x; kieuDaChon.set(info.id, x); choose(true); } },

@@ -422,7 +422,7 @@ button.tinrow { width: 100%; text-align: left; }
 .bang b { font: var(--bien); font-size: 1.2rem; }
 .bang .on { translate: 0 5px; outline: 3px solid #ffd23f; }
 .co-bang .lives { display: none; }
-/* Sáu trò 9x, 2k: thanh khoảng cách nằm ngay dưới hàng ô điểm nên lời nhắc xuống thấp hơn. */
+/* Các trò 9x, 2k: thanh khoảng cách nằm ngay dưới hàng ô điểm nên lời nhắc xuống thấp hơn. */
 [data-tho] .prompt { top: calc(max(10px, env(safe-area-inset-top)) + 146px); }
 [data-tho] .dang-luot { bottom: auto; top: 172px; }
 [data-tro=ban-bi] .prompt, [data-tro=tron-tim-xom] .prompt { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); }
@@ -431,7 +431,7 @@ button.tinrow { width: 100%; text-align: left; }
 .stage:is([data-tro=da-cau], [data-tro=ca-kheo], [data-tro=bao-bo], [data-tro=dung-dang], [data-tro=keo-cua], [data-tro=nhay-sap], [data-tro=danh-du], [data-tro=day-gay], [data-tro=danh-khang]) .dang-luot { bottom: auto; top: 126px; }
 /* Chơi một mình: trò đã ghi tên ngay trên sân thì thôi, còn ô nằm phía trên thì nhường chỗ cho lời nhắc. */
 .dang-luot.mot { transition: opacity .15s; }
-.stage:is([data-tro=ban-bi], [data-tro=o-an-quan], [data-tro=dau-vat], [data-tro=day-gay], [data-tro=tron-tim-xom]) .mot { display: none; }
+.stage:is([data-tro=ban-bi], [data-tro=o-an-quan], [data-tro=dau-vat], [data-tro=day-gay], [data-tro=tron-tim-xom], [data-tro=dot-rom]) .mot { display: none; }
 .stage:is([data-tho], [data-tro=da-cau], [data-tro=ca-kheo], [data-tro=bao-bo], [data-tro=dung-dang], [data-tro=keo-cua], [data-tro=nhay-sap], [data-tro=danh-du], [data-tro=danh-khang]) .prompt.show ~ .mot { opacity: 0; }
 .choosing .dang-luot { opacity: 0; }
 /* Máy dọc: chữ lớn hiện ngay ngang ô tên, nên đưa ô tên lên góc phải, dưới thanh đo */
@@ -455,6 +455,20 @@ button.tinrow { width: 100%; text-align: left; }
 .lore { margin: 6px 0 14px; padding-top: 14px; font-size: .92rem; line-height: 1.5; border-top: 2px dashed var(--ink); text-wrap: pretty; }
 .next { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .next a { flex: 1 1 40%; padding: 10px; font-size: .92rem; line-height: 1.35; text-decoration: none; color: var(--ink); background: var(--voi-nhat); border: 2px solid var(--ink); border-radius: 12px; }
+/* Tập ảnh tuổi thơ và bảng Xin dừng, trò Đốt đống rơm */
+.tap-anh { padding: 14px 14px 4px; }
+.tap-anh h3 { margin: 4px 0 8px; font-size: 1.4rem; }
+.tap-anh .anh { display: flex; justify-content: safe center; align-items: center; gap: 12px; margin: 0 -14px 8px; padding: 8px 18px 12px; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.tap-anh figure { flex: 0 0 clamp(168px, 58%, 240px); padding: 8px 8px 10px; text-align: center; background: #fffdf6; border: 2px solid var(--ink); border-radius: 3px; box-shadow: 0 4px 0 rgb(43 29 21 / .22); scroll-snap-align: center; rotate: var(--n); }
+.tap-anh canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #e9dfc8; }
+.tap-anh figcaption { display: grid; gap: 2px; margin-top: 7px; line-height: 1.3; }
+.tap-anh figcaption span { font-size: .84rem; text-wrap: pretty; }
+.tap-anh figcaption i { justify-self: center; padding: 1px 9px; font-size: .8rem; font-style: normal; font-weight: 700; background: #ffd23f; border: 1.5px solid var(--ink); border-radius: 99px; }
+.tap-anh .sub { margin-bottom: 6px; font-size: .94rem; }
+.tap-anh .loi-dan { margin-bottom: 11px; padding: 7px 10px; font-size: .88rem; line-height: 1.4; background: var(--voi-nhat); border: 2px dashed var(--son); border-radius: 10px; text-wrap: pretty; }
+@media (max-height: 640px) and (orientation: portrait) { /* máy bé như iPhone SE đời đầu: ảnh nhỏ lại để nút Cất tập ảnh luôn thấy */
+  .tap-anh figure { flex-basis: 146px; } .tap-anh .anh { margin-bottom: 4px; padding: 4px 18px 8px; } .tap-anh h3 { margin: 0 0 4px; } .tap-anh .loi-dan { margin-bottom: 8px; padding: 5px 9px; font-size: .82rem; line-height: 1.32; }
+}
 /* Hướng dẫn cách chơi */
 .panel.chi { padding: 18px 16px 6px; }
 .chi h3 { margin-bottom: 10px; font-size: 1.35rem; }
@@ -632,6 +646,10 @@ button.tinrow { width: 100%; text-align: left; }
   .co-kieu .may button { padding-block: 5px; font-size: clamp(.66rem, 1.7vw, .92rem); }
   .co-kieu .kieu-loi { min-height: 2.8em; margin: 5px 0 6px; font-size: .8rem; }
   .over:has(.co-kieu) { padding-block: 6px; }
+  .tap-anh { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 14px; align-content: center; padding: 10px 12px 2px; }
+  .tap-anh > * { grid-column: 2; }
+  .tap-anh .anh { grid-column: 1; grid-row: 1 / span 6; margin: 0; padding: 6px 10px 10px; }
+  .tap-anh figure { flex-basis: min(82%, 210px); }
   .chi-hinh canvas { height: clamp(76px, 25vh, 128px); }
   .panel.chi { padding-block: 8px 0; }
   .gate canvas { height: 44vh; }

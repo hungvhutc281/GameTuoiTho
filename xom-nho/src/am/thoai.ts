@@ -3,7 +3,7 @@
 import { dangDoc, giaiMa, phatNoi } from '../audio.ts';
 import { BAN_THOAI, TRO_THOAI } from './ban-thoai.ts';
 
-export type VaiNoi = 'trai' | 'gai' | 'ong' | 'chu' | 'me' | 'bac';
+export type VaiNoi = 'trai' | 'gai' | 'ong' | 'ba' | 'chu' | 'me' | 'bac';
 /** Một mẩu trong gói: bắt đầu ở đâu, dài mấy byte, mấy giây, và có phải tiếng gọi, tiếng quát hay không. */
 type Mau = [tu: number, dai: number, giay: number, gap: 0 | 1];
 interface Goi { bang: Record<string, Partial<Record<VaiNoi, Mau>>>; byte: ArrayBuffer; goc: number; dem: Map<number, Promise<AudioBuffer> | null> }

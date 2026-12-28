@@ -1,4 +1,4 @@
-// Luật của đoạn rượt đuổi, dùng chung cho sáu trò 9x, 2k. Không vẽ gì ở đây nên chạy thử được hàng nghìn ván để canh độ khó.
+// Luật của đoạn rượt đuổi, dùng chung cho bảy trò 9x, 2k. Không vẽ gì ở đây nên chạy thử được hàng nghìn ván để canh độ khó.
 import { clamp } from '../../engine/util.ts';
 
 const { abs, max, min, floor } = Math;
@@ -19,13 +19,14 @@ export const VAT: Record<TenVat, { loai: Loai; nua: number; cao?: number; ten: s
   bosong: { loai: 'cao', nua: 0.35, ten: 'bờ sông' }, gay: { loai: 'ho', nua: 0.62, ten: 'nhịp cầu gãy' }, muongto: { loai: 'ho', nua: 1.35, ten: 'mương nước' },
   vach: { loai: 'cao', nua: 2.1, ten: 'lũy tre' }, tru: { loai: 'cao', nua: 0.45, ten: 'cổng làng' }, luy: { loai: 'cao', nua: 0.6, ten: 'lũy tre' },
 };
-export type TenDo = 'nho' | 'mia' | 'moi' | 'dep' | 'mo';
+export type TenDo = 'nho' | 'mia' | 'moi' | 'dep' | 'mo' | 'ky';
 /** Một vật trên đường. `lan` là -1, 0, 1, hoặc 9 khi chắn ngang cả đường. */
 export interface Vat { s: number; lan: number; k: TenVat; v: number; hang: number; xong: boolean; trung: boolean; so: number }
-/** Đồ nhặt: `nho` là món lặt vặt ăn điểm, `mia` nước mía hồi sức, `moi` để ném lừa kẻ đuổi, `dep` là chiếc dép vừa tuột, `mo` là tàu mo cau để ngồi trượt xuống dốc đê. */
-export interface Do { s: number; lan: number; y: number; k: TenDo; mat: boolean }
+/** Đồ nhặt: `nho` là món lặt vặt ăn điểm, `mia` nước mía hồi sức, `moi` để ném lừa kẻ đuổi, `dep` là chiếc dép vừa tuột, `mo` là tàu mo cau để ngồi trượt xuống dốc đê, `ky` là kỷ vật của khung ảnh thứ `anh`. */
+export interface Do { s: number; lan: number; y: number; k: TenDo; mat: boolean; anh?: number }
 /** Chuyện vui dọc đường, chỉ để cười chứ không tính thắng thua. */
 export interface Moc { s: number; k: 'dep' | 'nga' | 'them' | 're' | 'cua' | 'cong' | 'chang' | 'nap' | 'cau' | 'doc'; lan: number; xong: boolean }
+/** `dai` là mét thứ mấy thì tới đích; cuộc chạy tính giờ thì để `XA` cho tới lúc gần hết giờ. */
 export interface Duong { dai: number; vat: Vat[]; do: Do[]; moc: Moc[]; /** Độ cong của đường: [từ mét, cong bao nhiêu]. */ cong: [number, number][]; /** Lên dốc thì số âm, xuống dốc thì số dương, viết như `cong`. */ doc?: [number, number][]; /** Các chặng của chuyến chạy vòng quanh làng: bắt đầu từ mét nào. */ chang?: { s: number; k: string; ten: string }[]; /** Cầu tre: chỉ có một lối ở giữa, từ mét nào tới mét nào. */ cau?: [number, number]; /** Trượt mo cau tới mét nào thì hết dốc. */ moDen?: number }
 
 /** Mỗi khúc cảnh dài chừng này mét, chặng nào cũng dài tròn khúc để cảnh đổi đúng chỗ. */
@@ -40,7 +41,7 @@ export const TAI: Tai[] = [{ nhay: 1, ben: 1, day: 0.86, hut: 0 }, { nhay: 1.05,
 export interface De {
   dai: number; v: number; /** Hai hàng chướng ngại cách nhau mấy giây. */ nhip: number;
   /** Kẻ đuổi cách mấy mét lúc đầu, nhanh bằng mấy lần mình, và mỗi phút nhanh thêm bao nhiêu. */ cach: number; duoi: number; them: number;
-  hang: Partial<Record<KieuHang, number>>; vat: TenVat[]; tham?: number; /** Chạy qua nhiều chặng thì `hang` với `vat` lấy theo từng chặng. */ chang?: Chang[]; /** Lúc nấp trong rơm con chó đảo lại mấy lượt. */ dao?: number;
+  hang: Partial<Record<KieuHang, number>>; vat: TenVat[]; tham?: number; /** Chạy qua nhiều chặng thì `hang` với `vat` lấy theo từng chặng. */ chang?: Chang[]; /** Lúc nấp trong rơm con chó đảo lại mấy lượt. */ dao?: number; /** Cuộc chạy dài: được vùng ra mấy lần. */ mang?: number;
 }
 export type KieuHang = 'mot' | 'hai' | 'thap' | 'ngang' | 'cui' | 'mem' | 'cong' | 'cua' | 're' | 'doi' | 'chui';
 
@@ -83,6 +84,15 @@ export function taoDuong(d: De, r: () => number, day = false, dau = day ? 14 : 2
   for (const v of vat) if (v.v) v.s -= (v.v * DONG) / (d.v - v.v);
   vat.sort((a, b) => a.s - b.s); nhat.sort((a, b) => a.s - b.s); moc.sort((a, b) => a.s - b.s); cong.sort((a, b) => a[0] - b[0]); return { dai: d.dai, vat, do: nhat, moc, cong };
 }
+export const XA = 1e9;
+/** Nối thêm một quãng dài `k.dai` mét vào con đường, bắt đầu từ mét `s0`; phần đã chạy qua thì bỏ đi cho nhẹ. Trả về những mốc vừa thêm để bày biển báo, cổng. */
+export function noiDuong(d: Duong, k: Duong, s0: number, qua = -1e9): Moc[] {
+  const giu = <T extends { s: number }>(a: T[], b: T[], dem = 60) => { const con = a.filter((x) => x.s > qua - dem); a.length = 0; a.push(...con, ...b.map((x) => ({ ...x, s: x.s + s0 }))); }, hang = 1 + d.vat.reduce((a, v) => max(a, v.hang), 0);
+  for (const v of k.vat) v.hang += hang; giu(d.vat, k.vat); giu(d.do, k.do); const n = d.moc.filter((x) => x.s > qua - 60).length; giu(d.moc, k.moc);
+  let i = 0; while (i < d.cong.length - 1 && d.cong[i + 1][0] < qua - 60) i++; const cong = d.cong.slice(i); d.cong.length = 0; d.cong.push(...cong, ...k.cong.map(([s, c]): [number, number] => [s + s0, c])); return d.moc.slice(n);
+}
+/** Đặt đích ở mét `dai`, dọn chướng ngại quanh đó. */
+export function datDich(d: Duong, dai: number) { d.dai = dai; d.vat = d.vat.filter((v) => v.s < dai - 16); d.do = d.do.filter((o) => o.s < dai - 6); d.moc = d.moc.filter((m) => m.s < dai - 30); d.cong = [...d.cong.filter(([s]) => s < dai - 40), [dai - 30, 0]]; }
 
 /** Mấy mét cuối chặng chừa ra cho trò riêng của chặng đó. */
 const CHUA = { mo: 62, nap: 30, cau: 34 };
@@ -108,11 +118,11 @@ export function taoHanhTrinh(d: De, r: () => number): Duong {
 export const docTai = (d: Duong, s: number) => (d.doc ? congTai({ ...d, cong: d.doc }, s) : 0);
 export const congTai = (d: Duong, s: number) => { const c = d.cong; let i = 0; while (i < c.length - 1 && c[i + 1][0] < s) i++; const a = c[i], b = c[i + 1]; if (!b) return a[1]; const k = clamp((s - a[0]) / max(0.01, b[0] - a[0]), 0, 1); return a[1] + (b[1] - a[1]) * k * k * (3 - 2 * k); };
 
-export type Su = { t: 'nhay' | 'cui' | 'lan' | 'dat' | 'hetsuc' | 'tangtoc' | 'gan' | 'keo' | 'tat' | 'den' | 'bat' | 'truot' | 'nem' | 'trung' | 'hut' | 'chui' | 'mo' | 'bay' | 'nap' | 'thoat' | 'lothay' | 'hutho' | 'rung' } | { t: 'va' | 'giam' | 'vuot'; vat: Vat } | { t: 'nhat'; do: Do } | { t: 'moc'; moc: Moc };
+export type Su = { t: 'nhay' | 'cui' | 'lan' | 'dat' | 'hetsuc' | 'tangtoc' | 'gan' | 'keo' | 'tat' | 'den' | 'bat' | 'truot' | 'nem' | 'trung' | 'hut' | 'chui' | 'mo' | 'bay' | 'nap' | 'thoat' | 'lothay' | 'hutho' | 'rung' | /** Bị tóm mà vùng ra được. */ 'vung' } | { t: 'va' | 'giam' | 'vuot'; vat: Vat } | { t: 'nhat'; do: Do } | { t: 'moc'; moc: Moc };
 
 export interface Chay {
   d: De; duong: Duong; tai: Tai; t: number; s: number; v: number; lan: number; x: number; y: number; vy: number; cui: number; vap: number; ngai: number; cham: number;
-  suc: number; nhanh: boolean; cach: number; gan: number; choang: number; mat: 0 | 1; matLuc: number; nho: number; vuot: number; va: number; nang: number; xong: '' | 've' | 'bat'; nhayCho: number; cuiCho: number; truotTai: number[]; canh: number; chuoi: number; diemThuong: number; /** Ném ngược ra sau: còn bao lâu mới ném tiếp được, món đang bay còn mấy giây thì tới, có trúng không. */ nemCho: number; nemBay: number; nemTrung: boolean; nemDuoc: number; iv: number; id: number; im: number; ganNhat: number; /** Bạn vừa ngã phía trước, chạy sát qua thì kéo bạn dậy. */ nga: { s: number; lan: number } | null; /** Đang ngồi mo cau trượt tới mét này, 0 là không. */ mo: number; /** Đang nấp sau đống rơm. */ nap: Nap | null; napLan: number; /** Đã bay qua con mương dưới chân đê. */ daBay: boolean;
+  suc: number; nhanh: boolean; cach: number; gan: number; choang: number; mat: 0 | 1; matLuc: number; nho: number; vuot: number; va: number; nang: number; xong: '' | 've' | 'bat' | 'dung'; nhayCho: number; cuiCho: number; truotTai: number[]; canh: number; chuoi: number; diemThuong: number; /** Ném ngược ra sau: còn bao lâu mới ném tiếp được, món đang bay còn mấy giây thì tới, có trúng không. */ nemCho: number; nemBay: number; nemTrung: boolean; nemDuoc: number; iv: number; id: number; im: number; ganNhat: number; /** Bạn vừa ngã phía trước, chạy sát qua thì kéo bạn dậy. */ nga: { s: number; lan: number } | null; /** Đang ngồi mo cau trượt tới mét này, 0 là không. */ mo: number; /** Đang nấp sau đống rơm. */ nap: Nap | null; napLan: number; /** Đã bay qua con mương dưới chân đê. */ daBay: boolean; /** Còn mấy lần bị túm áo mà vùng ra được. */ mang: number;
 }
 /**
  * Nấp sau đống rơm: con chó đánh hơi quanh đống rơm, nó tới gần thì phải nín thở.
@@ -135,7 +145,7 @@ function buocNap(c: Chay, dt: number, bao: (e: Su) => void) {
   c.nap = null; c.ngai = 1.4; c.v = c.d.v * 0.6; c.choang = 0; c.s += 0.4; c.gan = 0; if (thay) { c.cach = min(max(c.cach, 3.8), 4.4); bao({ t: 'lothay' }); } else { c.cach = min(13, max(c.cach, 5) + 4); c.suc = 1; c.diemThuong += 40; bao({ t: 'thoat' }); }
 }
 export function taoChay(d: De, duong: Duong, tai: Tai, cach = d.cach): Chay {
-  return { d, duong, tai, t: 0, s: 0, v: d.v * 0.7, lan: 0, x: 0, y: 0, vy: 0, cui: 0, vap: 0, ngai: 0, cham: 0, suc: 1, nhanh: false, cach, gan: 0, choang: 0, mat: 0, matLuc: 0, nho: 0, vuot: 0, va: 0, nang: 0, xong: '', nhayCho: 0, cuiCho: 0, truotTai: [], canh: 0, chuoi: 0, diemThuong: 0, nemCho: 0, nemBay: 0, nemTrung: false, nemDuoc: 0, iv: 0, id: 0, im: 0, ganNhat: 99, nga: null, mo: 0, nap: null, napLan: 9, daBay: false };
+  return { d, duong, tai, t: 0, s: 0, v: d.v * 0.7, lan: 0, x: 0, y: 0, vy: 0, cui: 0, vap: 0, ngai: 0, cham: 0, suc: 1, nhanh: false, cach, gan: 0, choang: 0, mat: 0, matLuc: 0, nho: 0, vuot: 0, va: 0, nang: 0, xong: '', nhayCho: 0, cuiCho: 0, truotTai: [], canh: 0, chuoi: 0, diemThuong: 0, nemCho: 0, nemBay: 0, nemTrung: false, nemDuoc: 0, iv: 0, id: 0, im: 0, ganNhat: 99, nga: null, mo: 0, nap: null, napLan: 9, daBay: false, mang: 0 };
 }
 const G = 23, VY = 7.35;
 export const doi = (c: Chay, h: number, bao: (e: Su) => void) => { if (c.xong || c.nap || c.vap > 0.55) return; const l = clamp(c.lan + h, -1, 1), q = c.duong.cau; if (q && c.s > q[0] - 0.6 && c.s < q[1]) { bao({ t: 'rung' }); return; } if (l !== c.lan) { c.lan = l; c.canh = c.t; bao({ t: 'lan' }); } };
@@ -167,7 +177,7 @@ export function buocChay(c: Chay, dt: number, bao: (e: Su) => void) {
   while (c.iv < duong.vat.length && duong.vat[c.iv].xong) c.iv++;
   for (let i = c.iv; i < duong.vat.length; i++) {
     const v = duong.vat[i]; if (v.xong) continue; if (v.s - c.s < DONG && v.v) v.s += v.v * dt; const u = VAT[v.k], xa = v.s - c.s; if (xa > 9) { if (xa > 40) break; continue; }
-    if (xa < -(u.nua + 0.3)) { v.xong = true; if (!v.trung && !(v.k === 'vach' && v.so !== 7)) { const kia = duong.vat.some((q) => q !== v && q.hang === v.hang && (!q.xong || q.trung)); if (v.k === 'vach' && !kia) { const m = duong.moc.find((q) => q.k === 're'); if (m && c.lan === m.lan) { c.cach += 2.2; c.diemThuong += 30; bao({ t: 'tat' }); } } if (!kia) { c.vuot++; c.chuoi++; bao({ t: 'vuot', vat: v }); if (v.k === 'lo') { c.choang = max(c.choang, 0.5 + (v.so % 3) * 0.2); bao({ t: 'chui' }); } } if (v.k === 'bun' && abs(c.x - v.lan * LAN) < 0.8) c.truotTai.push(v.s); } continue; }
+    if (xa < -(u.nua + 0.3)) { v.xong = true; if (!v.trung && !(v.k === 'vach' && v.so !== 7)) { const kia = duong.vat.some((q) => q !== v && q.hang === v.hang && (!q.xong || q.trung)); if (v.k === 'vach' && !kia) { const m = duong.moc.find((q) => q.k === 're' && abs(q.s - v.s) < 60); if (m && c.lan === m.lan) { c.cach += 2.2; c.diemThuong += 30; bao({ t: 'tat' }); } } if (!kia) { c.vuot++; c.chuoi++; bao({ t: 'vuot', vat: v }); if (v.k === 'lo') { c.choang = max(c.choang, 0.5 + (v.so % 3) * 0.2); bao({ t: 'chui' }); } } if (v.k === 'bun' && abs(c.x - v.lan * LAN) < 0.8) c.truotTai.push(v.s); } continue; }
     if (v.trung || abs(xa) > u.nua + 0.2 || (v.lan !== 9 && abs(c.x - v.lan * LAN) > (u.loai === 'nhe' ? 0.7 : 0.82))) continue;
     const qua = u.loai === 'thap' ? c.y > (u.cao! * 0.72) / c.tai.nhay ** 3 : u.loai === 'ho' ? c.y > 0.02 || abs(xa) > u.nua * 0.72 : u.loai === 'treo' ? c.cui > 0 && c.y < 0.35 : u.loai === 'nhe' ? c.y > 0.06 : false; if (qua || (c.mo && u.loai === 'nhe')) continue;
     if (u.loai === 'nhe') { v.trung = true; c.cham = v.k === 'bun' ? 0.55 : 0.4; c.nang = v.k === 'bun' ? 0.52 : 0.72; c.chuoi = 0; if (v.k === 'thoc') c.diemThuong -= 5; bao({ t: 'giam', vat: v }); continue; }
@@ -178,7 +188,7 @@ export function buocChay(c: Chay, dt: number, bao: (e: Su) => void) {
   }
   // Nhặt đồ
   while (c.id < duong.do.length && (duong.do[c.id].mat || duong.do[c.id].s < c.s - 1)) c.id++;
-  for (let i = c.id; i < duong.do.length; i++) { const o = duong.do[i]; if (o.s > c.s + 1.2) break; if (o.mat || abs(o.s - c.s) > 0.75 || abs(o.lan * LAN - c.x) > (c.tai.hut ? 1.75 : 0.85) || abs(o.y - (c.y + 0.55)) > (c.tai.hut ? 1.3 : 0.95)) continue; o.mat = true; if (o.k === 'nho') c.nho++; else if (o.k === 'mia') { c.suc = min(1, c.suc + 0.55); } else if (o.k === 'moi') { c.choang = max(c.choang, 1.15); } else if (o.k === 'mo') { if (!c.mo) { c.mo = duong.moDen ?? c.s + 30; c.cui = 0; c.nhanh = false; bao({ t: 'mo' }); } } else c.mat = 0; bao({ t: 'nhat', do: o }); }
+  for (let i = c.id; i < duong.do.length; i++) { const o = duong.do[i]; if (o.s > c.s + 1.2) break; if (o.mat || abs(o.s - c.s) > 0.75 || abs(o.lan * LAN - c.x) > (c.tai.hut ? 1.75 : 0.85) || abs(o.y - (c.y + 0.55)) > (c.tai.hut ? 1.3 : 0.95)) continue; o.mat = true; if (o.k === 'nho') c.nho++; else if (o.k === 'mia') { c.suc = min(1, c.suc + 0.55); } else if (o.k === 'moi') { c.choang = max(c.choang, 1.15); } else if (o.k === 'mo') { if (!c.mo) { c.mo = duong.moDen ?? c.s + 30; c.cui = 0; c.nhanh = false; bao({ t: 'mo' }); } } else if (o.k === 'ky') c.diemThuong += 40; else c.mat = 0; bao({ t: 'nhat', do: o }); }
   while (c.im < duong.moc.length && duong.moc[c.im].s < c.s + 14) { const m = duong.moc[c.im++]; m.xong = true; if (m.k === 'dep') { if (!c.mat) { c.mat = 1; c.matLuc = c.t; duong.do.push({ s: c.s + d.v * 2.6, lan: m.lan, y: 0.35, k: 'dep', mat: false }); duong.do.sort((a, b) => a.s - b.s); c.id = 0; } else continue; } if (m.k === 'nga') { if (c.nga) continue; c.nga = { s: m.s, lan: m.lan }; } if (m.k === 'chang') { c.suc = min(1, c.suc + 0.3); c.diemThuong += 20; } if (m.k === 'nap') { c.napLan = m.lan; } bao({ t: 'moc', moc: m }); }
   if (c.nga && c.s >= c.nga.s - 0.3) { if (abs(c.x - c.nga.lan * LAN) < 0.95 && c.vap <= 0 && c.s < c.nga.s + 0.8) { c.nga = null; c.diemThuong += 25; c.cach += 0.7; bao({ t: 'keo' }); } else if (c.s > c.nga.s + 0.8) c.nga = null; }
   // Tới đống rơm mà đang ở đúng bên thì chui vào nấp
@@ -188,6 +198,7 @@ export function buocChay(c: Chay, dt: number, bao: (e: Su) => void) {
   c.choang = max(0, c.choang - dt); for (const q of c.truotTai) if (c.s - c.cach >= q) { c.truotTai.splice(c.truotTai.indexOf(q), 1); c.choang = max(c.choang, 0.75); bao({ t: 'truot' }); break; }
   const vd = c.choang > 0 ? d.v * 0.25 : d.v * (d.duoi + (d.them * c.t) / 60) * (c.cach > 13 ? 1 + (c.cach - 13) * 0.035 : c.cach < 2.2 ? 0.965 : 1); c.cach += (c.v - vd) * dt; c.ganNhat = min(c.ganNhat, c.cach);
   if (c.cach < 3.4 && c.gan === 0) { c.gan = 1; bao({ t: 'gan' }); } else if (c.cach > 5 && c.gan) c.gan = 0;
+  if (c.cach <= 0.3 && c.mang > 0) { c.mang--; c.cach = d.cach * 0.85; c.choang = 0.8; c.suc = max(c.suc, 0.6); c.ngai = max(c.ngai, 1.7); c.gan = 0; bao({ t: 'vung' }); return; }
   if (c.cach <= 0.3) { c.xong = 'bat'; bao({ t: 'bat' }); return; }
   if (c.s >= duong.dai) { c.xong = 've'; bao({ t: 'den' }); }
 }

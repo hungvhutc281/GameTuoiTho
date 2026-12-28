@@ -15,6 +15,7 @@ export interface Bay {
   cach: () => void; thu: () => void;
   nguoi?: { dang: number; ds: number[]; loi: string; doi: (n: number) => void };
   canh?: { dang: number; ds: string[]; doi: (n: number) => void };
+  phut?: { dang: number; ds: number[]; doi: (n: number) => void };
   soBan?: { dang: number; tu: number; den: number; loi: string; doi: (n: number) => void };
   kieu?: { ds: { ten: string; loi: string; hinh: (c: Ctx, w: number, h: number) => void }[]; dang: number; doi: (k: number) => void };
   /** Ai đang chơi, bấm vào thì sửa tên, tuổi. */
@@ -26,7 +27,7 @@ export interface Bay {
 }
 
 export function levelMenu(el: HTMLElement, part: Part, id: string, goal: (level: number) => string, choose: (level: number) => void, tap?: Bay, sao = (l: number) => wonAt(part, id, l)) {
-  const title = monOf(part, id)!.ten, k = tap?.kieu, ng = tap?.nguoi, ca = tap?.canh, sb = tap?.soBan, cuon = tap?.yen ? el.scrollTop : 0;
+  const title = monOf(part, id)!.ten, k = tap?.kieu, ng = tap?.nguoi, ca = tap?.canh, ph = tap?.phut, sb = tap?.soBan, cuon = tap?.yen ? el.scrollTop : 0;
   /** Bảng có thêm hàng kiểu chơi thì chật: màn hình thấp chỉ hiện phần trước dấu phẩy. */
   const ngan = (s: string) => { const i = k ? s.indexOf(', ') : -1; return i < 0 ? s : `${s.slice(0, i)}<span class="them">${s.slice(i)}</span>`; };
   el.hidden = false;
@@ -36,6 +37,7 @@ export function levelMenu(el: HTMLElement, part: Part, id: string, goal: (level:
       ${tap ? '<div class="pair"><button class="btn" data-cach>Cách chơi</button><button class="btn" data-thu>Chơi thử</button></div>' : ''}
       ${k ? `<div class="kieu" role="group" aria-label="Kiểu chơi">${k.ds.map((x, i) => `<button data-kieu="${i}" aria-pressed="${i === k.dang}"><canvas aria-hidden="true"></canvas><b>${x.ten}</b></button>`).join('')}</div><p class="kieu-loi">${k.ds[k.dang].loi}</p>` : ''}
       ${ca ? `<div class="may canh" role="group" aria-label="Chơi ở đâu">${ca.ds.map((x, i) => `<button data-canh="${i}" aria-pressed="${i === ca.dang}">${x}</button>`).join('')}</div>` : ''}
+      ${ph ? `<div class="may phut" role="group" aria-label="Chơi mấy phút">${ph.ds.map((x) => `<button data-phut="${x}" aria-pressed="${x === ph.dang}">${x} phút</button>`).join('')}</div>` : ''}
       ${sb ? `<div class="so-ban" role="group" aria-label="Cả xóm mấy bạn"><button data-bot aria-label="Bớt một bạn" ${sb.dang <= sb.tu ? 'disabled' : ''}>−</button><b aria-live="polite">${sb.dang} bạn</b><button data-them aria-label="Thêm một bạn" ${sb.dang >= sb.den ? 'disabled' : ''}>+</button></div><p class="may-loi">${sb.loi}</p>` : ''}
       ${ng ? `<div class="may" role="group" aria-label="Mấy người chơi">${ng.ds.map((x) => `<button data-nguoi="${x}" aria-pressed="${x === ng.dang}">${x} người</button>`).join('')}</div>${ng.loi ? `<p class="may-loi">${ng.loi}</p>` : ''}` : ''}
       ${tap ? `<button class="ten-nhom" data-ten><b>${tap.ten.chu}</b>${tap.ten.du ? '<span>Sửa</span>' : ''}</button>` : ''}
@@ -49,6 +51,7 @@ export function levelMenu(el: HTMLElement, part: Part, id: string, goal: (level:
   bam(el.querySelector('[data-cach]'), tap.cach); bam(el.querySelector('[data-thu]'), tap.thu);
   el.querySelectorAll<HTMLButtonElement>('[data-nguoi]').forEach((b) => bam(b, () => ng!.doi(Number(b.dataset.nguoi)), false));
   el.querySelectorAll<HTMLButtonElement>('[data-canh]').forEach((b) => bam(b, () => ca!.doi(Number(b.dataset.canh)), false));
+  el.querySelectorAll<HTMLButtonElement>('[data-phut]').forEach((b) => bam(b, () => ph!.doi(Number(b.dataset.phut)), false));
   bam(el.querySelector('[data-bot]'), () => sb!.doi(sb!.dang - 1), false); bam(el.querySelector('[data-them]'), () => sb!.doi(sb!.dang + 1), false);
   el.querySelectorAll<HTMLButtonElement>('[data-kieu]').forEach((b) => { const i = Number(b.dataset.kieu); bam(b, () => k!.doi(i), false); paintInto(b.querySelector('canvas')!, k!.ds[i].hinh); });
   el.scrollTop = cuon;
@@ -62,6 +65,8 @@ export interface Ending {
   /** 0 đến 3; lớn hơn là chế độ ngoài bốn mức, không tính thắng thua. */
   level: number;
   won: boolean;
+  /** Tự xin dừng: không ghi thắng thua. */
+  nghi?: { rank: string; title: string };
   value: number; unit: string; lead: string; title: string; goal: string;
   sub?: string;
   /** Lời báo ván sau được nới tay, khi thua mấy ván liền. */
@@ -90,15 +95,15 @@ export function showPractice(el: HTMLElement, ten: string, won: boolean, lam: { 
 
 /** Ghi kết quả rồi hiện bảng cuối ván. `play(level)` bắt đầu ván mới, `pick()` mở lại bảng chọn mức. */
 export function showEnding(el: HTMLElement, e: Ending, bg: HTMLCanvasElement, play: (level: number) => void, pick: () => void) {
-  const { part, id, level, won } = e, ranked = level < MUC.length, key = `${part}/${id}`;
+  const { part, id, level, won, nghi } = e, ranked = level < MUC.length, key = `${part}/${id}`;
   const old = save.bests[key] ?? 0;
   if (e.value > old) save.bests[key] = e.value;
   if (won && e.kieu !== undefined) save.kieu[`${key}/${e.kieu}/${level}`] = true;
-  if (ranked) record(part, id, level, won); else persist();
-  if (won) hieuThang(part, level); else hieuThua(part);
+  if (ranked && !nghi) record(part, id, level, won); else persist();
+  if (won) hieuThang(part, level); else if (nghi) { sfx.close(); sfx.clap(); } else hieuThua(part);
   const mon = monOf(part, id)!, set = part === 'toan' || part === 'tho' ? undefined : KY_VAT.find((k) => k[part] === id);
   const next = won && level < 3, ten = save.nguoi[0]?.ten ?? 'Bạn';
-  { const ds = won ? (next ? KHEN : KHEN.filter((_, i) => i !== 2)) : DONG_VIEN; doc(ds[Math.floor(Math.random() * ds.length)], { tre: won ? 2.1 : 1.7 }); }
+  { const ds = nghi ? [KHEN[3]] : won ? (next ? KHEN : KHEN.filter((_, i) => i !== 2)) : DONG_VIEN; doc(ds[Math.floor(Math.random() * ds.length)], { tre: won ? 2.1 : 1.7 }); }
   // Món đi cùng bộ kỷ vật, hoặc món kế tiếp cùng thể loại
   const more = set
     ? (['choi', 'lam', 'chuyen'] as const).filter((p) => p !== part).map((p) => ({ link: linkOf(p, set[p]), ten: monOf(p, set[p])!.ten }))
@@ -108,9 +113,9 @@ export function showEnding(el: HTMLElement, e: Ending, bg: HTMLCanvasElement, pl
   el.innerHTML = `
     <div class="panel ${won ? 'win' : ''}" role="dialog" aria-label="Kết quả">
       ${won && ranked ? '<canvas class="reo" aria-hidden="true"></canvas>' : ''}
-      <p class="rank">${ranked ? `${ten} ${won ? 'thắng' : 'chưa qua'} mức ${MUC[level]}` : 'Xong ván'}</p>
+      <p class="rank">${nghi ? nghi.rank : ranked ? `${ten} ${won ? 'thắng' : 'chưa qua'} mức ${MUC[level]}` : 'Xong ván'}</p>
       <h2><span>${e.value}</span> ${e.unit}</h2>
-      <p class="sub"><b>${e.title}</b><br>${won || !ranked ? hoa(e.sub) : `${e.sub ? `${hoa(e.sub)}. ` : ''}Cần: ${e.goal}`}${level === 3 && part !== 'choi' && part !== 'tho' ? `<br>Ván Siêu khó sau sẽ ${won ? 'gắt hơn' : 'nới tay'} một chút.` : ''}${e.noi ? `<br>${e.noi}` : ''}</p>
+      <p class="sub"><b>${nghi?.title ?? e.title}</b><br>${won || nghi || !ranked ? hoa(e.sub) : `${e.sub ? `${hoa(e.sub)}. ` : ''}Cần: ${e.goal}`}${level === 3 && part !== 'choi' && part !== 'tho' ? `<br>Ván Siêu khó sau sẽ ${won ? 'gắt hơn' : 'nới tay'} một chút.` : ''}${e.noi ? `<br>${e.noi}` : ''}</p>
       ${next ? `<button class="btn main" data-next>Lên mức ${MUC[level + 1]}</button><button class="btn" data-again>Chơi lại</button>` : '<button class="btn main" data-again>Chơi lại</button>'}
       <div class="pair"><button class="btn" data-pick>Đổi mức</button><button class="btn" data-share>Khoe</button></div>
       ${mon.cau ? `<p class="lore">${mon.cau}</p>` : ''}
@@ -121,5 +126,5 @@ export function showEnding(el: HTMLElement, e: Ending, bg: HTMLCanvasElement, pl
   on('[data-next]', () => { sfx.tap(); play(level + 1); });
   on('[data-again]', () => { sfx.tap(); play(level); });
   on('[data-pick]', () => { sfx.tap(); pick(); });
-  on('[data-share]', (b) => void shareResult(b, bg, { lead: e.lead, value: e.value, unit: e.unit, rank: ranked ? `${e.title}, mức ${MUC[level]}` : e.title }, linkOf(part, id)));
+  on('[data-share]', (b) => void shareResult(b, bg, { lead: e.lead, value: e.value, unit: e.unit, rank: ranked ? `${nghi?.title ?? e.title}, mức ${MUC[level]}` : e.title }, linkOf(part, id)));
 }
