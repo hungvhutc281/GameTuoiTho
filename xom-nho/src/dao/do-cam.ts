@@ -5,6 +5,7 @@ import { BIEN } from '../crafts/do-nghe.ts';
 import { mayYeu } from '../engine/loop.ts';
 import type { KhungDuong } from '../games/duong-lang/khung-duong.ts';
 import type { Nguoi } from '../games/duong-lang/nguoi3d.ts';
+import type { NhinDieu } from '../games/nhin-dieu.ts';
 import { luoi, toonUon, uon } from '../games/duong-lang/vat-lieu.ts';
 import { Clay } from '../stories/clay.ts';
 import type { TenVat } from '../nguoi/vat-3d.ts';
@@ -29,7 +30,7 @@ export function namTay(c: Cam, b: Cam, s = 0, cao = 0.47) {
 }
 export const buongTay = (c: Cam) => { c.ng.voiToi[0] = c.ng.voiToi[1] = null; };
 export interface Mon {
-  /** Chỗ thứ đang bay trên trời: máy ngước theo cho nó luôn nằm trong hình, khuất thì có mũi tên chỉ. */ troi?: Vector3;
+  /** Chỗ thứ đang bay trên trời: máy ngước theo cho nó luôn nằm trong hình, khuất thì có mũi tên chỉ. */ troi?: Vector3; /** Máy quay bay được lên sát thứ ấy mà nhìn xuống, và thứ ấy đang ở hướng nào tính từ bé. */ nhin?: { N: NhinDieu; huong(): number };
   /** Chỉnh tay, thân sau khi chân đã bước. */ tu?(c: Cam): void;
   /** Dáng đi riêng, thay cho đi bộ thường. */ di?(c: Cam): void;
   tick(c: Cam): void;

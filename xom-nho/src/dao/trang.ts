@@ -64,8 +64,8 @@ export function trangLang(root: HTMLElement, o: CauHinh): () => void {
       <button class="ban-do" data-canh-khac aria-label="Đổi cảnh khác"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9C74 8 92 25 91 50S73 91 50 91 9 74 9 50 27 9 50 9z" class="vong"/><g data-diem></g></svg><small>Đổi cảnh</small></button>
       <button class="so-ky" data-so aria-label="Sổ kỷ niệm">${SO_KY}<small data-ky></small></button>
       <button class="ve-sau" data-sau hidden aria-label="Nhìn thẳng về phía trước">${SAU_LUNG}<small>Nhìn thẳng</small></button>
-      <div class="the-sk${L0.phu?.length ? ' co-phu' : ''}" data-sk aria-live="polite"></div>
-      <div class="nut-phu" data-phu></div>
+      <div class="the-sk${L0.phu?.length ? ' co-phu' : ''}${L0.phu?.length === 4 ? ' bon' : ''}" data-sk aria-live="polite"></div>
+      <div class="nut-phu${L0.phu?.length === 4 ? ' bon' : ''}" data-phu></div>
       <button class="nut-mon" data-bam>${TAY}<b></b></button>
       <div class="over" data-over></div>
     </div>`;

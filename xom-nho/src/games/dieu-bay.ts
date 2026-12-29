@@ -1,13 +1,16 @@
 // Con diều trong cảnh 3D: thân diều, sợi dây từ tay người thả lên nút buộc, và bàn tay ghì, giật theo dây. Trò Thả diều và con diều mang đi khắp làng cùng dùng.
-import { BufferAttribute, BufferGeometry, DoubleSide, DynamicDrawUsage, Group, Mesh, MeshBasicMaterial, Vector3, type Camera, type Object3D } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, DoubleSide, DynamicDrawUsage, Group, Mesh, MeshBasicMaterial, Sprite, SpriteMaterial, Vector3, type Camera, type Object3D } from 'three';
 import type { MauDieu } from '../art/dieu-ve.ts';
 import { Dieu3D, NUT } from '../nguoi/dieu-3d.ts';
 import type { Nguoi } from './duong-lang/nguoi3d.ts';
+import { anhQuang } from './duong-lang/troi-dem.ts';
 import { choDieu, type LuatDieu } from './luat-dieu.ts';
 
 const { PI, sin, cos, min, max, exp } = Math;
-/** Bề rộng khung trời của diều, tính bằng mét trong cảnh, lúc diều ở xa nhất. */
+/** Bề rộng khung trời của diều, tính bằng mét trong cảnh, lúc diều đã ra xa chừng hai chục mét. */
 const KHUNG = 8.4;
+/** Đèn trên cánh diều: chỗ và màu. */
+const DEN_CANH: [number, number, string][] = [[-0.93, 0.02, '#ff5a3c'], [-0.5, 0.13, '#ffd23f'], [0, 0.36, '#fff1b0'], [0.5, 0.13, '#ffd23f'], [0.93, 0.02, '#ff5a3c'], [-0.2, -0.33, '#6ad0ff'], [0.2, -0.33, '#6ad0ff']];
 
 /** Sợi dây là một dải mảnh luôn quay mặt về máy, to chừng một hai chấm trên màn hình dù ở gần hay xa. */
 class DayDieu {
@@ -29,16 +32,23 @@ export class DieuBay {
   /** Tâm con diều. */ readonly tam = new Vector3(); /** Nút buộc dây dưới bụng diều. */ readonly nut = new Vector3();
   /** Phía gió thổi tới: 0 là về phía máy quay lúc đầu, PI là ra trước mặt. */ gio = PI;
   private g = new Group(); private D: Dieu3D; private day: DayDieu; private dayTay: DayDieu; private cha: Object3D; private t = 0; private quay = 0; private lat = 0; private cui = 0; private dau = true; private A = new Vector3(); private roi: { v: Vector3; t: number; tam: Vector3 } | null = null; private keoT = 0; private keoX = 0;
-  /** Màn hình nằm ngang thì kéo diều lại gần cho dễ nhìn: dưới 1 là gần hơn. */ thu = 1; /** Nhả ít dây đã thấy diều lên cao, xem choDieu. */ nhanh = 1; private get nho() { return 0.35 + 0.65 * this.thu; }
+  /** Màn hình nằm ngang thì kéo diều lại gần cho dễ nhìn: dưới 1 là gần hơn. */ thu = 1; /** Nhả ít dây đã thấy diều lên cao, và dốc của dây, xem choDieu. */ nhanh = 1; doc = 0.45; /** Diều cách người bao xa trong cảnh. */ xa = 9;
+  /** Diều nhấp nhả bao nhiêu mét: ở xa thì nhún rộng hơn cho mắt còn thấy. */ private get nho() { return (0.35 + 0.65 * this.thu) * (0.8 + this.xa / 34); }
   /** Diều sang ngang theo người mấy phần: bãi hẹp thì để dưới 1 cho diều khỏi ra khỏi hình. */ bam = 0.6;
   /** Trời tối thì dây sáng lên cho dễ thấy. */ toi = false;
+  private co: number;
   constructor(cha: Object3D, mau: MauDieu, yeu: boolean, co = 1.75) {
-    this.cha = cha; this.D = new Dieu3D(yeu, mau); this.g.rotation.order = 'YXZ'; this.g.scale.setScalar(co); this.g.add(this.D.root); this.day = new DayDieu(yeu ? 26 : 44); this.dayTay = new DayDieu(1); cha.add(this.g, this.day.m, this.dayTay.m);
+    this.cha = cha; this.co = co; this.D = new Dieu3D(yeu, mau); this.g.rotation.order = 'YXZ'; this.g.scale.setScalar(co); this.g.add(this.D.root); this.D.root.traverse((o) => { if (o instanceof Mesh) (o.material as MeshBasicMaterial).fog = false; }); /* bay xa mấy cũng không chìm vào sương */ this.day = new DayDieu(yeu ? 26 : 44); this.dayTay = new DayDieu(1); cha.add(this.g, this.day.m, this.dayTay.m);
   }
+  /** Cỡ con diều: máy lên sát diều thì vẽ nhỏ lại cho vừa màn hình. */ set tiLe(k: number) { this.g.scale.setScalar(this.co * k); }
+  private dem: Sprite[] = [];
+  /** Đêm tối thì buộc mấy ngọn đèn nhỏ lên cánh diều, bay cao mấy vẫn thấy. */
+  thapDen() { for (const [x, y, m] of DEN_CANH) { const s = new Sprite(new SpriteMaterial({ map: anhQuang(), color: m, transparent: true, depthWrite: false, blending: AdditiveBlending, fog: false })); s.position.set(x, y, 0.05); s.renderOrder = 6; this.dem.push(s); this.g.add(s); } }
+  private nhayDen() { this.dem.forEach((s, i) => { const k = 0.6 + 0.4 * sin(this.t * 3.4 + i * 1.9); s.scale.setScalar((0.2 + 0.16 * min(1.6, this.xa / 40)) * (0.85 + 0.3 * k)); s.material.opacity = 0.55 + 0.45 * k; }); }
   hien(on: boolean) { this.g.visible = this.day.m.visible = this.dayTay.m.visible = on; }
   /** Điểm trên khung trời của diều: `x` là lệch ngang, `y` là cao thấp so với con diều, cùng thước đo với luật bay. */
   diem(L: LuatDieu, goc: Vector3, x: number, y: number, ra: Vector3) {
-    const q = choDieu(L, this.nhanh), xa = q.xa * this.thu, len = 1.2 + (q.len - 1.2) * this.thu, u = KHUNG * (0.5 + (0.5 * xa) / 16), s = sin(this.gio), c = cos(this.gio); return ra.set(goc.x * this.bam + s * xa - c * x * u, len + y * u, goc.z + c * xa + s * x * u);
+    const q = choDieu(L, this.nhanh, this.doc), xa = q.xa * this.thu, len = 1.1 + (q.len - 1.1) * this.thu, u = KHUNG * min(1.5, 0.46 + (q.dai * this.thu) / 40), s = sin(this.gio), c = cos(this.gio); return ra.set(goc.x * this.bam + s * xa - c * x * u, len + y * u, goc.z + c * xa + s * x * u);
   }
   /** Bàn tay theo dây: tay phải cầm dây giơ cao, tay trái giữ cuộn; gọi sau khi chân đã bước. `theo` là góc từ mặt người tới con diều. */
   tay(ng: Nguoi, L: LuatDieu, dt: number, chay: number, theo: number) {
@@ -49,8 +59,8 @@ export class DieuBay {
   }
   /** `goc` là chỗ chân người đứng, `P` là bàn tay cầm dây, `T` là cuộn dây ở tay kia, `cam` là máy quay. */
   buoc(dt: number, L: LuatDieu, goc: Vector3, P: Vector3, T: Vector3, cam: Camera) {
-    const t = (this.t += dt), { A, tam } = this, yen = L.yen ? 0.25 : 1; if (this.roi) return this.troi(dt, L, P, T, cam);
-    this.diem(L, goc, L.x, 0, A); A.y += L.ny * 1.5 * this.nho + sin(t * 1.7) * 0.09 * yen; const c = cos(this.gio), s = sin(this.gio), nx = L.nx * 1.5 * this.nho + sin(t * 0.9) * 0.1 * yen; A.x -= c * nx; A.z += s * nx; A.y = max(A.y, 1.1);
+    this.nhayDen(); const t = (this.t += dt), { A, tam } = this, yen = L.yen ? 0.25 : 1; if (this.roi) return this.troi(dt, L, P, T, cam);
+    this.xa = choDieu(L, this.nhanh, this.doc).dai * this.thu; this.diem(L, goc, L.x, 0, A); A.y += L.ny * 1.5 * this.nho + sin(t * 1.7) * 0.09 * yen; const c = cos(this.gio), s = sin(this.gio), nx = L.nx * 1.5 * this.nho + sin(t * 0.9) * 0.1 * yen; A.x -= c * nx; A.z += s * nx; A.y = max(A.y, 1.1);
     if (this.dau) { tam.copy(A); this.dau = false; } else tam.lerp(A, 1 - exp(-dt / 0.07));
     const chao = L.chung > 0.55 ? (L.chung - 0.55) * 1.4 : 0, e = 1 - exp(-dt / 0.1); this.lat += (-(L.vx * 0.62 + L.nx * 0.36) + sin(t * 1.4) * 0.05 * yen + sin(t * 3.1) * 0.34 * chao - this.lat) * e; this.quay += (L.vx * 0.35 + L.nx * 0.2 + sin(t * 2.3) * 0.3 * chao - this.quay) * e; this.cui += (-0.16 + L.ny * 0.42 + 0.34 * L.chung + sin(t * 2.7) * 0.1 * chao - this.cui) * e;
     this.g.position.copy(tam); this.g.rotation.set(this.cui, this.gio + PI + this.quay, this.lat); this.D.dat(t, min(1, 0.25 + L.luong * 0.6) * (1 - 0.5 * L.chung)); this.g.updateMatrixWorld(); this.nut.set(...NUT).applyMatrix4(this.D.root.matrixWorld); this.veDay(L, P, T, cam);
@@ -70,5 +80,5 @@ export class DieuBay {
     const r = this.roi!; r.t += dt; r.v.y -= dt * 1.5; r.v.y = max(r.v.y, -2.2); this.tam.addScaledVector(r.v, dt); this.tam.x += cos(r.t * 2.4) * dt * 1.8; if (this.tam.y < 0.6) this.tam.y = 0.6; else this.g.rotation.z += cos(r.t * 3.4) * 1.9 * dt; this.g.rotation.x += dt * 0.25; this.g.position.copy(this.tam); this.D.dat(this.t, 0.25);
     const s = sin(this.gio), c = cos(this.gio), troi = min(1.6, r.t * 1.5), nga = min(1, r.t / 0.7); const mau = this.toi ? ([0.88, 0.84, 0.72] as const) : ([0.2, 0.16, 0.13] as const); this.day.dat(cam.position, mau, 0.00125, (k, q) => { const u = k ** 1.9, luon = nga * min(1, u * 7) * (0.3 * sin(u * 17 + 0.6) + 0.13 * sin(u * 43)); q.lerpVectors(P, r.tam, u); q.x += s * troi * u - c * luon; q.z += c * troi * u + s * luon; q.y = max(0.05, q.y - 5 * (r.t * min(1, u * 9)) ** 2); }); this.dayTay.dat(cam.position, mau, 0.0012, (u, q) => q.lerpVectors(T, P, u));
   }
-  don() { this.cha.remove(this.g, this.day.m, this.dayTay.m); this.D.don(); this.day.don(); this.dayTay.don(); }
+  don() { for (const s of this.dem) s.material.dispose(); this.cha.remove(this.g, this.day.m, this.dayTay.m); this.D.don(); this.day.don(); this.dayTay.don(); }
 }

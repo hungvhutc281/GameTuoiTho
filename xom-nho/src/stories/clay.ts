@@ -52,6 +52,8 @@ export class Clay {
     fn();
     this.m = keep;
   }
+  /** Điểm (x, y, z) của nhóm đang đặt nằm ở đâu trong cả lưới. */
+  diem(x: number, y: number, z: number): V3 { va.set(x, y, z).applyMatrix4(this.m); return [va.x, va.y, va.z]; }
   /** Vẽ nhóm khối không viền. */
   soft(fn: () => void) { const l = this.line; this.line = false; fn(); this.line = l; }
   private put(src: number[], color: string) {

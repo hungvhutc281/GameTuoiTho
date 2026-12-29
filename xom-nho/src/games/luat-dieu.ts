@@ -3,7 +3,7 @@
 // Nhả dây thì dây dài ra nhưng chùng xuống, diều trôi xa và tụt một chút. Phải chạy (nhất là chạy ra xa con diều) hoặc giật dây cho dây căng lại thì diều
 // mới no gió mà vọt lên. Dây căng quá thì đứt, chùng quá thì diều mất gió, chao rồi rơi. Muốn diều đứng im ở độ cao nào thì giữ yên ở đó.
 
-const { sin, cos, min, max, exp, sqrt, hypot, abs, sign, random } = Math;
+const { sin, cos, min, max, exp, sqrt, hypot, abs, sign, random, atan2 } = Math;
 const kep = (x: number, a: number, b: number) => (x < a ? a : x > b ? b : x), em = (dt: number, giay: number) => 1 - exp(-dt / giay);
 
 /** Tay người chơi đang làm gì. */
@@ -103,7 +103,7 @@ export const MET = 0.0349;
 /** Diều to chừng này, tính cả phần nhường cho người chơi. */
 const R = 0.07, TO: Record<VatTroi['k'], number> = { chim: 0.028, giong: 0.067, vong: 0.076 };
 export class TroiDieu {
-  readonly ds: VatTroi[] = Array.from({ length: 24 }, () => ({ on: false, k: 'chim', x: 0, cao: 0, vx: 0, qua: 0 })); private toi = 40; /** Vừa bị đụng, còn được tha mấy giây. */ tha = 0;
+  /** Đang ngắm từ trên con diều thì cò với mây giông tránh ra, chỉ còn vòng gió êm. */ nghi = false; readonly ds: VatTroi[] = Array.from({ length: 24 }, () => ({ on: false, k: 'chim', x: 0, cao: 0, vx: 0, qua: 0 })); private toi = 40; /** Vừa bị đụng, còn được tha mấy giây. */ tha = 0;
   private L: LuatDieu; private kho: number; constructor(L: LuatDieu) { this.L = L; this.kho = L.m.kho; }
   /** `gap` báo mỗi khi diều chạm phải vật nào. */
   buoc(dt: number, gap: (v: VatTroi) => void) {
@@ -115,11 +115,15 @@ export class TroiDieu {
     }
     for (const v of ds) {
       if (!v.on) continue; v.x += v.vx * dt; if (v.k === 'chim' && v.x * sign(v.vx) > L.rong + 0.1) v.vx *= -1; if (v.qua) v.qua += dt; if (v.qua > 0.9 || v.cao < L.cao - 26) { v.on = false; continue; }
-      if (L.yen || L.dut || v.qua) continue; const d = hypot(v.x - L.x - L.nx * 0.05, (v.cao - L.cao) * MET * 1.15); if (d > R + TO[v.k]) continue;
+      if (L.yen || L.dut || v.qua || (this.nghi && v.k !== 'vong')) continue; const d = hypot(v.x - L.x - L.nx * 0.05, (v.cao - L.cao) * MET * 1.15); if (d > R + TO[v.k]) continue;
       if (v.k === 'vong') { v.qua = 0.01; L.cang = max(0, L.cang - 35); L.chung = max(0, L.chung - 0.3); L.vCao += 5; gap(v); } else if (this.tha <= 0) { this.tha = 1.6; L.vCao = -7; L.chung = min(0.8, L.chung + 0.3); L.giat(sign(L.x - v.x) || 1, 0.4, 0.7); gap(v); }
     }
   }
 }
-/** Diều bay ở đâu trong cảnh 3D, tính từ chân người thả: lên cao thì xa dần nhưng dồn lại để lúc nào cũng còn nhìn rõ. `nhanh` lớn hơn 1 thì nhả ít dây đã thấy diều lên cao, dành cho phần đi dạo không tính mét. `z` âm là phía trước mặt. */
-export const choDieu = (L: LuatDieu, nhanh = 1) => ({ xa: 6.4 + 9.6 * (1 - exp((-L.xaDat * nhanh) / 80)), len: 1.2 + 10.6 * (1 - exp((-L.cao * nhanh) / 95)) });
+/** Diều bay ở đâu trong cảnh 3D, tính từ chân người thả. Dây càng dài thì diều càng ra xa thật, nên nhìn càng bé lại: 9 mét dây diều to cả sải tay, 500 mét dây chỉ còn như con chim.
+ * `dai` là đường chim bay từ người tới diều, `xa` và `len` là phần theo mặt đất và phần lên cao. `nhanh` lớn hơn 1 thì nhả ít dây đã thấy diều ra xa, dành cho phần đi dạo không tính mét.
+ * `doc` là dốc của dây so với ngoài đời: đứng dưới đất thì ép thấp xuống cho cả người lẫn diều cùng lọt khung hình, nhìn từ trên diều thì để gần như thật. */
+export const choDieu = (L: LuatDieu, nhanh = 1, doc = 0.45) => {
+  const dai = 5 + 0.95 * (L.dai * (1 - 0.14 * L.chung) * nhanh) ** 0.65, g = atan2(max(0, L.cao - 1.6), L.xaDat) * doc; return { dai, xa: dai * cos(g), len: 1.1 + dai * sin(g) };
+};
 export { kep, em, cos as cosin };

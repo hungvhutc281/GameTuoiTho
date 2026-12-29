@@ -9,10 +9,12 @@ import { coGiong, doc } from '../giong.ts';
 import { BAN_CHAY } from '../games/duong-lang/cuoc-chay.ts';
 import { CANH_9X, khucRieng, type Canh9x } from '../games/duong-lang/canh-9x.ts';
 import { KHUC, type Vung } from '../games/duong-lang/canh.ts';
+import { chiNguoi } from '../games/nhin-dieu.ts';
 import type { KhungDuong, VeKhuc } from '../games/duong-lang/khung-duong.ts';
 import { LoiBay } from '../games/duong-lang/loi-bay.ts';
 import type { Dang } from '../games/duong-lang/nguoi3d.ts';
 import { chuTo } from '../games/duong-lang/ve-tren.ts';
+import { anhQuang, anhTrang } from '../games/duong-lang/troi-dem.ts';
 import { uon } from '../games/duong-lang/vat-lieu.ts';
 import type { Stage } from '../engine/shell.ts';
 import { gomManh } from '../thu/gom.ts';
@@ -47,13 +49,6 @@ const KIEU_BAI: Record<string, KieuBai> = { 'dong-que': 'lang', 'ruoc-den': 'hoi
 /** Lưới đất của từng khúc đã nặn, đi theo khung đường vì đổi cảnh vẫn dùng lại khúc cũ. */
 const luoiCua = new WeakMap<KhungDuong, Map<string, LuoiDat>>();
 
-let quangT: CanvasTexture | null = null;
-const anhQuang = () => { if (quangT) return quangT; const el = document.createElement('canvas'); el.width = el.height = 64; const g = el.getContext('2d')!, q = g.createRadialGradient(32, 32, 1, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(0.25, 'rgba(255,255,255,.55)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); return (quangT = new CanvasTexture(el)); };
-/** Trăng rằm: mặt trăng có vệt xám như chú Cuội ngồi gốc đa, quanh trăng một quầng sáng. */
-const anhTrang = () => {
-  const el = document.createElement('canvas'); el.width = el.height = 256; const g = el.getContext('2d')!, q = g.createRadialGradient(128, 128, 40, 128, 128, 128); q.addColorStop(0, 'rgba(255,240,190,.75)'); q.addColorStop(0.45, 'rgba(255,232,170,.22)'); q.addColorStop(1, 'rgba(255,232,170,0)'); g.fillStyle = q; g.fillRect(0, 0, 256, 256);
-  const m = g.createRadialGradient(114, 112, 8, 128, 128, 58); m.addColorStop(0, '#fffdf0'); m.addColorStop(0.75, '#ffeeb8'); m.addColorStop(1, '#f6d98a'); g.fillStyle = m; g.beginPath(); g.arc(128, 128, 56, 0, TAU); g.fill(); g.clip(); g.fillStyle = 'rgba(196,160,96,.34)'; for (const [x, y, a, b, r] of [[148, 112, 24, 15, 0.5], [156, 134, 13, 17, 0], [138, 98, 13, 9, -0.4], [110, 146, 20, 11, 0.3], [98, 118, 9, 12, 0], [130, 160, 13, 7, 0], [122, 126, 7, 9, 0.6]]) { g.beginPath(); g.ellipse(x, y, a, b, r, 0, TAU); g.fill(); } return new CanvasTexture(el);
-};
 /** Mặt trời với quầng nắng. */
 const anhNang = (mau: string) => { const el = document.createElement('canvas'); el.width = el.height = 256; const g = el.getContext('2d')!, q = g.createRadialGradient(128, 128, 20, 128, 128, 128); q.addColorStop(0, mau); q.addColorStop(0.3, `${mau}90`); q.addColorStop(1, `${mau}00`); g.fillStyle = q; g.fillRect(0, 0, 256, 256); g.fillStyle = '#fffbe2'; g.beginPath(); g.arc(128, 128, 31, 0, TAU); g.fill(); return new CanvasTexture(el); };
 /** Khúc thứ mấy của vòng làng: khúc riêng của cảnh 9x hay khúc quen của một vùng. */
@@ -76,7 +71,7 @@ export class Dao {
     this.K = K; this.canh = canh; this.loai = loai; this.hs = (loai.goc ?? 0.3) < 0 ? -1 : 1; let lu = luoiCua.get(K); if (!lu) luoiCua.set(K, (lu = new Map())); this.luoi = lu;
     const ds = SU_KIEN[canh.id] ?? [], bai: number[] = [], nb = Math.ceil(ds.length / 2), n0 = canh.vong.length; for (let i = 0; i < n0; i++) { this.goc.push(this.vong.length); this.vong.push(canh.vong[i]); while (bai.length < round(((i + 1) * nb) / n0)) { bai.push(this.vong.length); this.vong.push(`#${bai.length - 1}`); } } this.dai = this.vong.length * KHUC;
     this.hoi = new HoiLang(K, ds.map((e, i): ChoSuKien => ({ e, khuc: bai[i >> 1], j: (i % 2) as 0 | 1 })), this.dai, KHUC); this.hoi.noi = (ng, chu) => { const ai = ng ?? (this.kit.doan.length ? pick(this.kit.doan) : this.be).ng; this.loi.noi(ai, chu, 2.6); };
-    K.doiTroi(canh.troi, true); K.xoay = { a: 0 }; if (canh.am) K.anhLua(canh.am); K.datNguon((i) => this.khuc(i)); this.xep();
+    K.doiTroi(canh.troi, true); K.xoay = { a: 0 }; K.bienKhuc = 98; if (canh.am) K.anhLua(canh.am); K.datNguon((i) => this.khuc(i)); this.xep();
     const kit = (this.kit = new Kit(K)), nguoi = (i: number): Cam => ({ ng: K.nguoi(XOM_DAO[i].dang), chinh: false, so: i, ten: XOM_DAO[i].ten, x: 0, y: 0, z: 0, h: PI, v: 0, P: new Vector3(), T: new Vector3(), di: 0 });
     const be = (this.be = nguoi(minh)); be.chinh = true; be.ten = ten; be.so = 0; be.z = -this.s; kit.be = be; K.nhanVat = be.ng; this.loi = new LoiBay(be.ng, () => false);
     const so = loai.soBan ?? max(loai.ban ?? 0, mayYeu() ? 3 : 5), khac = XOM_DAO.map((_, i) => i).filter((i) => i !== minh).slice(0, so);
@@ -158,7 +153,7 @@ export class Dao {
   nhip(dt: number, jx: number, jy: number) {
     const { be, kit, K, loai } = this; this.t += dt; const tien = kit.tien, khoa = kit.khoa > 0, truc = !!loai.hang || !!loai.truc, l = min(1, hypot(jx, jy)), xg = this.xemGi, muon = l > 0.12 && !khoa && this.nemT <= 0 && !xg && !this.nghi && !this.chup; kit.buoc(dt); if (this.nghi) { if (l < 0.12) this.nghi.cho = false; else if (!this.nghi.cho && l > 0.35) this.nghi = null; } if (xg) { if (l < 0.12) xg.cho = false; else if (!xg.cho && l > 0.35) this.thoiXem(); } this.gocNhinTheo(dt, muon ? jx * l : 0);
     // Bé
-    this.nhanhDan = clamp(this.nhanhDan + (l > 0.9 && muon ? dt * 0.9 : -dt * 2), 0, 1); const v0 = muon ? min(this.vMax, l * 2.5 + this.nhanhDan * 1.5) * (kit.nhanh > 0 ? 1.45 : 1) : 0, k = 1 - exp(-dt * (muon ? 7 : 9)); const ca = cos(this.aDi), sa = sin(this.aDi); let tx = muon ? ((jx * ca + jy * sa) / l) * v0 : 0, tz = muon ? ((jy * ca - jx * sa) / l) * v0 : 0; if (tien > 0) { tz = min(tz, -tien); tx *= 0.4; }
+    this.nhanhDan = clamp(this.nhanhDan + (l > 0.9 && muon ? dt * 0.9 : -dt * 2), 0, 1); const v0 = muon ? min(this.vMax, l * 2.5 + this.nhanhDan * 1.5) * (kit.nhanh > 0 ? 1.45 : 1) : 0, k = 1 - exp(-dt * (muon ? 7 : 9)); const aD = this.trenDieu ? this.aTren : this.aDi, ca = cos(aD), sa = sin(aD); let tx = muon ? ((jx * ca + jy * sa) / l) * v0 : 0, tz = muon ? ((jy * ca - jx * sa) / l) * v0 : 0; if (tien > 0) { tz = min(tz, -tien); tx *= 0.4; }
     this.vx += (tx - this.vx) * k; this.vz += (tz - this.vz) * k; if (tien > 0) this.vz = -tien; const x0 = be.x, z0 = be.z; if (xg) this.toiCho(dt); else if (kit.le < 2.3 || (tien > 0 && abs(x0) <= kit.le + 0.05)) { be.x = clamp(be.x + this.vx * dt, -kit.le, kit.le); if (abs(x0) > kit.le) be.x = x0 + (be.x - x0) * min(1, dt * 3); else if (abs(be.x) > kit.le - 0.001 && this.vx * be.x > 0) this.vx = 0; be.z += this.vz * dt; } else { const [x, z] = this.truot(x0, z0, this.vx * dt, this.vz * dt); be.x = x; be.z = z; if (dt > 0) { this.vx = (x - x0) / dt; this.vz = (z - z0) / dt; } } const dx = be.x - x0, dz = be.z - z0, buoc = hypot(dx, dz); be.v = dt > 0 ? be.v + (buoc / dt - be.v) * min(1, dt * 14) : 0; if (be.v < 0.05) be.v = 0; be.di += buoc; this.di += buoc; this.s = -be.z;
     const h0 = be.h, nhinVe = this.hoi.gan; if (this.nemT > 0) { this.yen = 0; this.nemT -= dt; be.h += gan(this.nemH - be.h) * min(1, dt * 12); if (this.nemT <= 0 || abs(gan(this.nemH - be.h)) < 0.2) { this.nemT = 0; this.bamThat(); } } else if (this.nghi || this.chup) { this.yen += dt; const g = this.nghi ? atan2(this.nghi.x - be.x, this.nghi.z - be.z) : this.a; be.h += gan(g - be.h) * min(1, dt * 7); } else if (xg) this.yen = xg.toi ? this.yen + dt : 0; else if (hypot(this.vx, this.vz) > 0.35) { this.yen = 0; let g = tien > 0 ? PI : atan2(this.vx, this.vz); if (this.hangTay) { const r = gan(g - this.phi - PI); g = this.phi + PI + (abs(r) < PI / 2 ? clamp(r, -0.3, 0.3) : Math.sign(r) * max(abs(r), PI - 0.3)); } be.h += gan(g - be.h) * min(1, dt * 10); } else { this.yen += dt; const g = khoa ? (truc || !this.tuDo ? PI : null) : nhinVe && this.yen > 0.5 && !truc && this.bamT > 2.6 ? atan2(nhinVe.x - be.x, nhinVe.z - be.z) : truc || (!this.tuDo && abs(be.x) < 2.75) ? PI : null; if (g !== null && (this.yen > 0.25 || khoa)) be.h += gan(g - be.h) * min(1, dt * 5); }
     be.h = h0 + clamp(be.h - h0, -dt * 13, dt * 13); /* quay người nhanh mấy cũng còn kịp thấy */ this.luiVe += ((muon ? max(0, cos(be.h - this.a)) : 0) - this.luiVe) * min(1, dt * 2);
@@ -173,7 +168,7 @@ export class Dao {
   /** Tiếng chân: chạy càng nhanh càng rõ, sân gạch vang hơn, bãi cỏ êm hơn; các bạn đi cùng thì nghe loáng thoáng. */
   private tiengChan() { const { be } = this, k = this.oVong(floor(this.s / KHUC)), gach = k[0] === '#' ? this.canh.id === 'ruoc-den' : /^(hoi|ngo|@tet|@trungthu)/.test(k), co = abs(be.x) > 3.1 && !gach, to = min(0.62, 0.16 + be.v * 0.115) * (co ? 0.72 : 1); phat(gach ? 'buocgach' : 'buoc', { to: gach ? to * 0.85 : to, cao: (random() - 0.5) * 2 }); if (this.kit.doan.length && random() < 0.6) phat(gach ? 'buocgach' : 'buoc', { to: to * 0.3, cao: 1 + random() * 3, tre: 0.06 + random() * 0.12, ben: random() < 0.5 ? -0.4 : 0.4 }); }
   /** Kéo ngón tay để xoay: `dx`, `dy` tính bằng điểm trên màn hình. */
-  keoXoay(dx: number, dy: number, w: number) { const k = clamp(2.5 / w, 0.0034, 0.0076); this.batTuDo(); this.aT -= dx * k; this.eT = clamp(this.eT + dy * k * 0.75, THAP, CAO); this.lauXoay = 0; }
+  keoXoay(dx: number, dy: number, w: number) { const k = clamp(2.5 / w, 0.0034, 0.0076); if (this.trenDieu) { this.vuotA -= dx * k; this.vuotE = clamp(this.vuotE + dy * k * 0.75, -0.6, 0.9); return; } this.batTuDo(); this.aT -= dx * k; this.eT = clamp(this.eT + dy * k * 0.75, THAP, CAO); this.lauXoay = 0; }
   private batTuDo() { if (this.tuDo) return; this.tuDo = true; this.aT = this.a; this.eT = this.e = NGANG; this.thangT = 0; }
   /** Đưa máy về sau lưng, nhìn dọc đường như lúc đầu. */
   veSauLung() { if (this.xemGi) this.thoiXem(); this.nghi = null; this.aT = this.a -= TAU * round(this.a / TAU); this.tuDo = false; this.yen = 0; this.lauXoay = 9; }
@@ -246,7 +241,7 @@ export class Dao {
     const { K, canh, t } = this, c = this.be, s = this.s, i0 = floor(s / KHUC); let n = 0;
     const den = (x: number, y: number, z: number, rr: number, mau: string) => { let m = this.quang[n]; if (!m) { m = new Mesh(new PlaneGeometry(2, 2), uon(new MeshBasicMaterial({ map: anhQuang(), transparent: true, depthWrite: false, blending: AdditiveBlending, fog: false }))); m.frustumCulled = false; m.renderOrder = 3; K.scene.add(m); this.quang.push(m); this.bo.push(m); } n++; m.visible = true; m.position.set(x, y, z); m.scale.setScalar(rr); m.quaternion.copy(K.cam.quaternion); (m.material as MeshBasicMaterial).color.set(mau); (m.material as MeshBasicMaterial).opacity = 0.6 + sin(t * 3 + x * 5 + z) * 0.05; };
     for (let i = i0 - 3; i <= i0 + 3; i++) {
-      const r = canh9x(this.oVong(i)); if (!r || !K.trongTam(-i * KHUC, -(i + 1) * KHUC, 14)) continue; const [o, k] = r;
+      const r = canh9x(this.oVong(i)); if (!r || !(this.trenDieu ? K.thayKhuc(i) : K.trongTam(-i * KHUC, -(i + 1) * KHUC, 14))) continue; const [o, k] = r;
       if (canh.troi === 3) for (const [q, x, y, z, rr, mau] of o.den ?? []) { if (q === k) den(x, y, -i * KHUC + z, rr, mau); }
       for (const e of o.khoi ?? []) if (e[0] === k && abs(i - i0) < 2 && random() < dt * 4) K.tron.them(e[1] + (random() - 0.5) * 0.2, e[2] + 1.5, -i * KHUC + e[3], 0.25 + random() * 0.3, 0.9 + random() * 0.4, 0, 0.26 + random() * 0.18, K.dem ? '#5a668f' : '#d8d2cc', 2.6, -0.12);
     }
@@ -263,8 +258,19 @@ export class Dao {
     this.mat = truoc; const dong = truoc && this.soTheo > 1 ? 1.18 : 1;
     this.aDich = truoc ? s * 2.5 : ben ? s * (loai.sau ? 0.3 : max(abs(g0) + 0.35, 0.95)) : g0; this.a += (this.aDich - this.a) * (1 - exp(-dt * (truoc ? 1.7 : muon ? 3.2 : 2.2)));
     const doc = K.cam.aspect < 0.8, D = (doc ? 4.3 : 4.1 + this.ngamT * 0.9) * (loai.xa ?? 1) * (1 + this.luiVe * 0.16) * (1 + (this.lui += (this.kit.lui - this.lui) * min(1, dt * 2.5))) * (this.dong += (dong - this.dong) * min(1, dt * 2)), a = this.a, e = (1 - cos(a)) / 2, D1 = D * (1 - e * 0.16), y = 2.25 + (loai.cao ?? 0) - e * 0.75, px = clamp(be.x * 0.75 + sin(a) * D1, -2.95, 2.95), nhin = 1.0 + (loai.cao ?? 0) * 0.5 + (doc ? 0.12 : 0.3), truocMat = (-1.5 * (1 - e) * max(0, cos(a)) ** 1.5 + 0.1 * e) * (1 - this.luiVe * 1.35);
-    const fov = K.gocNhin(doc ? 3.2 : 6.2, D + 1), P: [number, number, number] = [px, y, be.z + cos(a) * D1]; K.nhin(P, this.theoDieu(P, [be.x * (0.82 + e * 0.1), nhin + be.y * 0.5, be.z + truocMat], fov, dt), fov, dt, this.t < 0.1 ? 0 : 7);
+    const fov = K.gocNhin(doc ? 3.2 : 6.2, D + 1), P: [number, number, number] = [px, y, be.z + cos(a) * D1]; this.datMay(P, this.theoDieu(P, [be.x * (0.82 + e * 0.1), nhin + be.y * 0.5, be.z + truocMat], fov, dt), fov, dt, this.t < 0.1 ? 0 : 7);
   }
+  /** Đang nhìn từ trên con diều: góc bé vuốt thêm quanh diều. */ private vuotA = 0; private vuotE = 0; private kieuN = 0; private cp = new Vector3(); private ct = new Vector3();
+  private get trenDieu() { return !!this.mon.nhin?.N.kieu; }
+  /** Hướng máy lúc ở trên diều, cùng thước đo với góc máy dưới đất. */
+  private get aTren() { const q = this.mon.nhin!; return q.N.a + q.huong() - PI + this.vuotA; }
+  /** Đặt máy: thường thì theo bé, có con diều đang bay thì có thể bay lên sát diều mà nhìn xuống. */
+  private datMay(p: [number, number, number], t: [number, number, number], fov: number, dt: number, em: number) {
+    const { K, be } = this, D = this.mon.troi, q = this.mon.nhin; if (q && (this.xemGi || this.nghi || this.chup)) q.N.xuong(); const k = q?.N.k ?? 0; K.tamNhin = null; if (!q || !D || k <= 0) { K.nhin(p, t, fov, dt, em); return; }
+    if (q.N.kieu !== this.kieuN) { this.kieuN = q.N.kieu; if (q.N.kieu) { this.aGiu = q.N.a; this.vuotA = this.vuotE = 0; } } if (k > 0.5) K.tamNhin = [D.x, D.y, D.z];
+    const f = q.N.may(dt, this.cp.set(...p), this.ct.set(...t), fov, D, be.ng.root.position, this.aGiu + q.huong() - PI + this.vuotA, this.vuotE, K.cam.aspect < 0.8); K.nhin([this.cp.x, this.cp.y, this.cp.z], [this.ct.x, this.ct.y, this.ct.z], f, dt, max(em, 11 * k));
+  }
+  /** Góc gốc của lần nhìn từ trên diều gần nhất, giữ lại để lúc bay về máy không giật. */ private aGiu = PI;
   private D_ = 4; /** Chạy về phía máy thì máy lùi ra, chừa chỗ cho món ở trước mặt bé. */ private luiVe = 0;
   /** Máy xoay tròn quanh bé; vướng tường, vướng cây thì tự tiến lại gần. */
   private quayTron(dt: number) {
@@ -272,7 +278,7 @@ export class Dao {
     const k = 1 - exp(-dt * 2.4); this.truT += ((q ? 1 : 0) - this.truT) * k; const f = this.truT, cx = q ? q.cx : this.tru.x, cz = q ? q.cz : this.tru.z; if (q) this.tru.set(cx, 0, cz); const g = nenDat(be.x), px = be.x + (this.tru.x - be.x) * 0.36 * f, pz = be.z + (this.tru.z - be.z) * 0.36 * f, h0 = 1.05 + (loai.cao ?? 0) * 0.8 + g;
     const xa = (doc ? 4.3 : 4.1 + this.ngamT * 0.9) * (loai.xa ?? 1) * (1 + this.luiVe * 0.16) * (1 + (this.lui += (this.kit.lui - this.lui) * min(1, dt * 2.5))) * (1 + (0.16 + (q ? min(3, this.soTheo) * 0.06 : 0)) * f + max(0, e - 0.4) * 0.35), ux = sin(a) * cos(e), uy = sin(e), uz = cos(a) * cos(e), D1 = this.lui_(px, h0, pz, ux, uy, uz, xa); this.D_ += (min(D1, xa) - this.D_) * (1 - exp(-dt * (D1 < this.D_ ? 13 : 2.2))); const D = this.D_;
     const nhin = 1 + (loai.cao ?? 0) * 0.5 + (doc ? 0.12 : 0.3) - (doc ? 0.3 : 0.5) * f /* lúc xem thì nhìn thấp xuống, cảnh nhích lên trên thẻ chữ */ + g + max(0, 0.2 - e) * 6.2, truoc = (1.35 - 0.6 * f) * max(0, 1 - max(0, e - 0.5) * 1.6) * min(1, D / 4) * (1 - this.luiVe * 1.35);
-    const fov = K.gocNhin(doc ? 3.2 : 6.2, (doc ? 4.3 : 4.1) * (loai.xa ?? 1) + 1), P: [number, number, number] = [px + ux * D, max(0.42 + g, h0 + uy * D), pz + uz * D]; K.nhin(P, this.theoDieu(P, [px - sin(a) * truoc, nhin + be.y * 0.5, pz - cos(a) * truoc], fov, dt), fov, dt, this.t < 0.1 ? 0 : this.lauXoay < 0.4 ? 16 : 8);
+    const fov = K.gocNhin(doc ? 3.2 : 6.2, (doc ? 4.3 : 4.1) * (loai.xa ?? 1) + 1), P: [number, number, number] = [px + ux * D, max(0.42 + g, h0 + uy * D), pz + uz * D]; this.datMay(P, this.theoDieu(P, [px - sin(a) * truoc, nhin + be.y * 0.5, pz - cos(a) * truoc], fov, dt), fov, dt, this.t < 0.1 ? 0 : this.lauXoay < 0.4 ? 16 : 8);
   }
   /** Con diều đang bay thì máy ngước lên cho thấy cả người lẫn diều: chân người ở mép dưới, diều ở phía trên. Xoay đi hướng khác thì thôi. */
   private theoDieu(p: [number, number, number], t: [number, number, number], fov: number, dt: number): [number, number, number] {
@@ -283,7 +289,7 @@ export class Dao {
   private ngamT = 0; private mui: { x: number; y: number } | null = null;
   /** Diều khuất ngoài hình thì hiện mũi tên chỉ hướng; chạm vào là máy quay về phía diều. */
   private chiDieu(c: Ctx, st: Stage) {
-    this.mui = null; const D = this.mon.troi, { K } = this; if (!D || this.xemGi || this.chup) return; const [px, py, ok] = K.chieu(D.x, D.y, D.z), { w, h } = st; if (ok && px > 6 && px < w - 6 && py > 0 && py < h) { this.khuatT = 0; return; } if ((this.khuatT += 1) < 20) return;
+    this.mui = null; const D = this.mon.troi, { K } = this; if (!D || this.xemGi || this.chup) return; const n = this.mon.nhin?.N.k ?? 0; if (n > 0.1) { const p = this.be, [px, py, ok] = K.chieu(p.x, p.y + 1.6, p.z); if (n > 0.6 && ok && px > 0 && px < st.w && py > 30 && py < st.h) chiNguoi(c, this.be.ten, px, py, st.w, n, this.t); return; } const [px, py, ok] = K.chieu(D.x, D.y, D.z), { w, h } = st; if (ok && px > 6 && px < w - 6 && py > 0 && py < h) { this.khuatT = 0; return; } if ((this.khuatT += 1) < 20) return;
     const tren = ok && px > 0 && px < w && py <= 0, phai = this.huongToi(D.x, D.z) > 0, x = tren ? clamp(px, 120, w - 120) : phai ? w - 46 : w > h ? 46 : 104, y = tren ? (w > h ? 112 : 170) : h * (w > h ? 0.36 : 0.52), q = phai || tren ? 1 : -1; this.mui = { x, y }; c.save(); c.translate(x, y); c.fillStyle = 'rgba(255,253,246,.94)'; c.strokeStyle = '#2a1a12'; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath(); c.arc(0, 0, 28, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#ffd23f'; if (tren) c.rotate(-PI / 2); c.beginPath(); c.moveTo(q * 40, 0); c.lineTo(q * 25, -11); c.lineTo(q * 25, 11); c.closePath(); c.fill(); c.stroke(); if (tren) c.rotate(PI / 2);
     c.rotate(sin(this.t * 2) * 0.12); c.lineWidth = 2; c.fillStyle = '#e5432c'; c.beginPath(); c.moveTo(-19, 4); c.quadraticCurveTo(-10, -11, 0, -11); c.quadraticCurveTo(10, -11, 19, 4); c.quadraticCurveTo(9, 0, 0, 6); c.quadraticCurveTo(-9, 0, -19, 4); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-5, 9); c.lineTo(-5, 15); c.moveTo(5, 9); c.lineTo(5, 15); c.stroke(); c.restore();
   }
@@ -296,7 +302,7 @@ export class Dao {
     const an: Object3D[] = [], { be } = this; for (const o of [...this.con.map((q) => q.n.root), ...this.ban.map((b) => b.c.ng.root), ...this.kit.moiVat, ...this.bo]) o.traverse((x) => { if (!x.visible) { an.push(x); x.visible = true; } });
     this.con.forEach((q, i) => { q.n.root.position.set(be.x - 1.5 + i * 0.6, 0, be.z - 3 - i * 0.5); q.o = 1e9; }); this.K.ve(this.s, 0); for (const x of an) x.visible = false;
   }
-  ve(dt: number) { this.K.uonDuong(sin(this.s * 0.011) * 0.0016 * cos(this.a) ** 2, dt); this.K.ve(this.s, dt, this.nguoc); }
+  ve(dt: number) { const n = this.mon.nhin?.N.k ?? 0; this.K.nhinTren(n, 0.4); this.K.uonDuong(sin(this.s * 0.011) * 0.0016 * cos(this.a) ** 2 * (1 - n), dt, -0.0011 * n); this.K.ve(this.s, dt, this.nguoc); }
 
   /** Lớp chữ phía trên cảnh. */
   veTren(c: Ctx, st: Stage, dt: number) {

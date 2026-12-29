@@ -73,6 +73,8 @@ const BANG: Record<string, [Kieu, -1 | 1, number][][]> = {
   dinh: [[['cotco', 1, -6], ['cau', -1, -15.8]], [['cotco', -1, -7.5], ['cau', 1, -17]], [['quan', -1, -7], ['cotco', 1, -18]], [['cau', 1, -6], ['cotco', -1, -17.5]], [['cotco', 1, -6.5], ['cau', -1, -18.5]], [['cau', 1, -6], ['quan', -1, -20]]],
 };
 const X = 2.64;
+/** Chỗ treo đèn ban đêm ở từng chỗ buộc, để tối trời vẫn thấy cọc: (x, y, z) và có mái che để treo thẳng lên kèo không. */
+export const mocCho = (id: string, so: number): [number, number, number, boolean][] => (BANG[id]?.[so] ?? []).map(([k, s, z]) => (k === 'choi' ? [s * (X + 0.55), 2.36, z - 0.5, true] : k === 'diem' || k === 'quan' ? [s * (X + 0.45), 2.02, z - 0.7, true] : [s * X, k === 'neo' ? 1.42 : k === 'coc' ? 1.72 : 1.95, z, false]));
 /** Dựng những chỗ buộc của khúc thứ `so` ở nơi `id`. */
 export function* veChoBuoc(c: Clay, id: string, so: number, r: R): Generator<void> { for (const [k, s, z] of BANG[id]?.[so] ?? []) { const q = KIEU[k]; c.at(s * X, 0, z, 0, 1, () => { q.ve(c, s, r); dai(c, s, q.cao, q.r); }); yield; } }
 /** Chỗ buộc gần (x, z) nhất trong vòng `xa` mét; `n` là số kiểu khúc của nơi ấy. */

@@ -99,6 +99,7 @@ export interface Game {
   phim?(x: number, y: number): void;
   /** Phím phụ: Shift giữ để chạy nhanh, Ctrl để cúi. */
   /** Shift, Ctrl, và phím E cho món đồ thêm. */ phu?(k: 'nhanh' | 'cui' | 'them', down: boolean): void;
+  /** Phím V: sang góc nhìn kế tiếp. */ doiNhin?(): void;
   /** Hết ván: chép cảnh đang hiện vào tấm nền để làm ảnh khoe. Chỉ trò 3D cần. */
   chup?(c: Ctx, w: number, h: number): void;
   /** Máy vẽ không kịp, giảm bớt độ nét. */
@@ -605,6 +606,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     }
     if ((e.code === 'KeyQ' || e.code === 'KeyE') && xoayDuoc() && !e.ctrlKey && !e.altKey && !e.metaKey) { xoayTay.datPhim(e.type === 'keydown' && over.hidden ? (e.code === 'KeyQ' ? 1 : -1) : 0); return; }
     if ((e.key === 'Shift' || e.key === 'Control' || (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.altKey && !e.metaKey)) && game.phu && over.hidden) { if (!e.repeat) { e.preventDefault(); unlockAudio(); game.phu(e.key === 'Shift' ? 'nhanh' : e.key === 'Control' ? 'cui' : 'them', e.type === 'keydown'); } return; }
+    if (e.code === 'KeyV' && game.doiNhin && e.type === 'keydown' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey && over.hidden) { unlockAudio(); game.doiNhin(); return; }
     if (e.code !== 'Space' || e.repeat || !over.hidden || (e.target as Element).closest?.('button, a')) return;
     e.preventDefault();
     if (e.type === 'keydown') unlockAudio();

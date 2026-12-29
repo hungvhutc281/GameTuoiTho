@@ -56,7 +56,7 @@ export function taoTro(kb: KichBan) {
 
 /** Bốn bạn để chọn, bốn kiểu trời: trò nào cũng giống nhau. */
 export function thongTin(o: Omit<Info, 'part' | 'stats' | 'auto' | 'goals' | 'kieu' | 'canh' | 'luotGiay' | 'unit' | 'nen'> & { nenNgay?: Info['nen']; stats?: Info['stats'] }): Info {
-  return { ...o, part: 'tho', stats: o.stats ?? ['mét nữa', 'điểm'], auto: false, goals: [1, 1, 1, 1], luotGiay: 0, unit: 'điểm', canh: TROI.map((t) => t.ten), nen: (k) => (k === 3 ? 'dem' : o.nenNgay ? o.nenNgay(k) : 'lang'),
+  return { ...o, part: 'tho', stats: o.stats ?? ['mét nữa', 'điểm'], auto: false, goals: [1, 1, 1, 1], luotGiay: 0, unit: 'điểm', canh: TROI.slice(0, 4).map((t) => t.ten), nen: (k) => (k === 3 ? 'dem' : o.nenNgay ? o.nenNgay(k) : 'lang'),
     nhuongText: () => 'Ván sau người đuổi xuất phát xa hơn, chướng ngại thưa ra một chút',
     kieu: BAN_CHAY.map((b, i) => ({ ten: b.ten, loi: b.loi, hinh: (c: Ctx, w: number, h: number) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#a9dcf0'); g.addColorStop(0.62, '#f8ecc4'); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = '#cf9f6a'; c.beginPath(); c.moveTo(w * 0.2, h * 0.62); c.lineTo(w * 0.8, h * 0.62); c.lineTo(w * 1.2, h); c.lineTo(-w * 0.2, h); c.fill(); c.fillStyle = '#8fb657'; c.beginPath(); c.moveTo(0, h * 0.62); c.lineTo(w * 0.2, h * 0.62); c.lineTo(-w * 0.2, h); c.lineTo(0, h); c.fill(); c.beginPath(); c.moveTo(w, h * 0.62); c.lineTo(w * 0.8, h * 0.62); c.lineTo(w * 1.2, h); c.fill(); kid(c, w / 2, h * 1.02, h * 0.94, NGUOI[i].look, { view: 'front', stride: 0.6, running: i === 2, arm: [0.9, 0.7, 0.4, 0.8][i], mood: 'cuoi' }); } })) };
 }
