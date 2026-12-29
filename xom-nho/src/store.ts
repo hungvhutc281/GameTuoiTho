@@ -29,6 +29,8 @@ export interface Save {
   xem: Record<string, boolean>;
   /** Tập ảnh tuổi thơ của trò Đốt đống rơm: 1 là đã chụp cảnh đó, 2 là nhặt được cả kỷ vật. */
   anh9x?: Record<string, 1 | 2>;
+  /** Sổ kỷ niệm: những sự kiện ven đường làng đã dừng lại xem, xem dao/kho-su-kien.ts. */
+  kyNiem?: Record<string, 1>;
   /** Con diều sáo từng bạn đã làm, xem games/xuong-dieu.ts. */
   dieu?: (MauDieu | null)[];
   /** Kiểu chơi và mức đã thắng, khóa là "choi/ban-bi/1/3". */

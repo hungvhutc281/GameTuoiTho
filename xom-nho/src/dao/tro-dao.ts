@@ -219,6 +219,7 @@ export const TRO_DAO: Record<string, Loai> = {
     },
   },
   'lo-co': {
+    truc: true,
     nut: 'Lò cò', hinh: 'lo', moi: 'Vẽ ô phấn trên đường rồi lò cò, mỗi ô ngân một nốt đàn!', vat: ['ngoi'], goc: 0.4,
     tao(d) {
       return () => {
@@ -235,6 +236,7 @@ export const TRO_DAO: Record<string, Loai> = {
     },
   },
   'bat-de': {
+    truc: true,
     nut: 'Bắt dê', hinh: 'de', moi: 'Bịt mắt lại, nghe tiếng dê kêu ở đâu thì vồ ở đấy!', thu: ['de'], goc: 0.4,
     tao(d) {
       const loi = lan(['Hụt rồi! Dê chạy mất!', 'Be be! Dê ở bên này cơ!', 'Bắt được rồi! Ôm chặt nào!']);
@@ -384,6 +386,7 @@ export const TRO_DAO: Record<string, Loai> = {
     },
   },
   'dau-vat': {
+    truc: true,
     nut: 'Múa xe đài', hinh: 'vat', moi: 'Thắt đai đỏ, ra sới múa một vòng xe đài cho oai!', goc: 0.5,
     tao(d) {
       const loi = lan(['Đô vật ra sới, trống nổi lên!', 'Hạc bay giữa trời, đứng một chân!', 'Ai lên đấu nào?']);

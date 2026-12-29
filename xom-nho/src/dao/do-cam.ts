@@ -14,6 +14,8 @@ import type { TenThu } from '../thu/thu.ts';
 const { PI, sin, cos, min, max, hypot, random, exp } = Math, TAU = PI * 2;
 export const TRE = '#d2a94e';
 
+/** Mặt đất cao bao nhiêu: mặt đường thấp, bãi ven đường nhô lên một chút. */
+export const nenDat = (x: number) => 0.05 * max(0, min(1, (Math.abs(x) - 2.75) / 0.4));
 /** Người đang cầm món. `chinh` là bé, còn lại là các bạn đi cùng. */
 export interface Cam { ng: Nguoi; chinh: boolean; so: number; ten: string; x: number; y: number; z: number; /** Hướng mặt. */ h: number; /** Đang đi nhanh cỡ nào. */ v: number; /** Lòng bàn tay phải, tay trái. */ P: Vector3; T: Vector3; /** Số bước đã đi, tính bằng mét. */ di: number }
 export interface Mon {
@@ -30,6 +32,7 @@ export interface Loai {
   /** Lúc mới vào cảnh thì mời bé làm gì. */ moi: string;
   /** Các bạn đi cùng cũng cầm một chiếc. */ chung?: boolean;
   /** Cần sẵn mấy bạn mới chơi được. */ ban?: number;
+  /** Món tính theo trục đường làng: lúc chơi thì bé và các bạn luôn quay dọc đường. */ truc?: boolean;
   /** Các bạn đi thành hàng ra sao: lệch ngang, lùi sau (âm là lên trước), quay mặt lại hay không. */ hang?: (i: number) => [number, number, boolean?];
   /** Máy vòng ra trước mặt thì các bạn từ số này trở đi lùi ra sau lưng bé như chụp ảnh cả nhóm. Không có `hang` thì ai cũng lùi. */ lui?: number;
   /** Bám đuôi theo đúng lối bé đi, cách nhau bao xa. */ duoi?: number;
@@ -88,13 +91,13 @@ export class Kit {
     g.setAttribute('position', P); g.setAttribute('uv', new BufferAttribute(U, 2)); g.setIndex(ix); const m = this.them(this.tam(g, vl)), Q = new Vector3(); return { m, cap(f) { for (let j = 0, k = 0; j <= nv; j++) for (let i = 0; i <= nu; i++, k++) { f(i / nu, j / nv, Q); P.setXYZ(k, Q.x, Q.y, Q.z); } P.needsUpdate = true; g.computeVertexNormals(); } };
   }
   /** Bóng tròn mờ dưới đất cho vật đang bay. */
-  bong(r: number) { const m = this.them(new Mesh(new CircleGeometry(1, 16), this.mau('#1c0f08', { sang: true, mo: 0.26 }))); m.rotation.x = -PI / 2; m.frustumCulled = false; m.renderOrder = 1; return (p: Vector3) => { m.position.set(p.x, 0.036, p.z); m.scale.setScalar(r / (1 + p.y * 0.5)); }; }
+  bong(r: number) { const m = this.them(new Mesh(new CircleGeometry(1, 16), this.mau('#1c0f08', { sang: true, mo: 0.26 }))); m.rotation.x = -PI / 2; m.frustumCulled = false; m.renderOrder = 1; return (p: Vector3) => { m.position.set(p.x, 0.036 + nenDat(p.x), p.z); m.scale.setScalar(r / (1 + p.y * 0.5)); }; }
 
   // ---------- Chỗ đứng ----------
   /** Hướng `x` ngang (dương là phía tay trái), `y` lên, `z` ra trước mặt, đổi sang hướng trong cảnh. */
   huong(c: Cam, x: number, y: number, z: number, ra: Vector3) { const s = sin(c.h), k = cos(c.h); return ra.set(x * k + z * s, y, z * k - x * s); }
   /** Chỗ tính từ chân người. */
-  cho(c: Cam, x: number, y: number, z: number, ra: Vector3) { this.huong(c, x, y, z, ra); ra.x += c.x; ra.y += c.y; ra.z += c.z; return ra; }
+  cho(c: Cam, x: number, y: number, z: number, ra: Vector3) { this.huong(c, x, y, z, ra); ra.x += c.x; ra.y += c.y + nenDat(c.x); ra.z += c.z; return ra; }
   dat(o: Object3D, c: Cam, x: number, y: number, z: number, g = 0) { this.cho(c, x, y, z, o.position); o.rotation.y = c.h + g; }
   /** Bạn đứng gần nhất, trong đoàn hay chưa. */
   gan(): Cam | null { return this.doan[0] ?? null; }

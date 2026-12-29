@@ -3,6 +3,7 @@
 import { BackSide, BufferGeometry, ConeGeometry, CylinderGeometry, BoxGeometry, Color, DataTexture, Float32BufferAttribute, Matrix3, Matrix4, Mesh, MeshToonMaterial, NearestFilter, Quaternion, RedFormat, ShaderMaterial, SphereGeometry, Vector3, Euler, TorusGeometry, type MeshToonMaterialParameters } from 'three';
 
 export type V3 = [number, number, number];
+const min_ = Math.min;
 const va = new Vector3(), vb = new Vector3(), vc = new Vector3(), e1 = new Vector3(), e2 = new Vector3(), q = new Quaternion(), eu = new Euler(), UP = new Vector3(0, 1, 0), tint = new Color(), nm = new Matrix3();
 /** Bốn bậc sáng tối như tô màu truyện tranh. */
 const steps = new DataTexture(new Uint8Array([150, 205, 246, 255]), 4, 1, RedFormat); steps.minFilter = steps.magFilter = NearestFilter; steps.needsUpdate = true;
@@ -103,6 +104,8 @@ export class Clay {
     }
   }
   get size() { return this.pos.length / 9; }
+  /** Đi qua từng mặt tam giác từ mặt thứ `tu`, nhiều nhất `n` mặt: chín số toạ độ và màu. Trả về mặt kế tiếp, hết thì -1. */
+  quet(tu: number, n: number, f: (p: readonly number[], i: number, r: number, g: number, b: number) => void) { const het = min_(this.size, tu + n); for (let k = tu; k < het; k++) f(this.pos, k * 9, this.col[k * 9], this.col[k * 9 + 1], this.col[k * 9 + 2]); return het >= this.size ? -1 : het; }
   mesh(mat = material) {
     const g = new BufferGeometry();
     g.setAttribute('position', new Float32BufferAttribute(this.pos, 3)); g.setAttribute('normal', new Float32BufferAttribute(this.nor, 3)); g.setAttribute('color', new Float32BufferAttribute(this.col, 3));

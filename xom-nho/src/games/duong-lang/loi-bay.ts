@@ -21,6 +21,7 @@ const NEN: Record<string, string> = { '#b9f07c': '#dcf5b8', '#ffb0a0': '#ffd3c7'
 const VAO = 0.24, RA = 0.2;
 
 export class LoiBay {
+  /** Mép phải bị cột nút che mấy điểm ảnh: thẻ dừng lệch sang trái chừng ấy. */ lePhai = 0;
   private nay: The | null = null; private di: The[] = []; private cho: The[] = []; private y = -1; private ho = { W: 0, H: 0, x0: 0, x1: 0 };
   /** Người chơi, để lấy mặt cho thẻ báo tin. `duoi` cho biết ai là kẻ đang đuổi. */
   private me: Nguoi | null; private duoi: (ai: Nguoi | Cho) => boolean;
@@ -48,7 +49,7 @@ export class LoiBay {
   }
   /** `y` là mép trên của hàng thẻ. `an`: thời gian vẫn trôi nhưng không vẽ, lúc đang nhòm qua ống nhòm. */
   ve(c: Ctx, K: KhungDuong, s: Stage, dt: number, y: number, an = false) {
-    const thap = s.h < 480, k = this.khoang(s), nhac = s.dayNhac, tren = thap && k.x1 - k.x0 > 210, x0 = tren ? k.x0 : 0, x1 = tren ? k.x1 : s.w, rong = min(x1 - x0 - 20, 350); y = tren ? 10 : nhac && nhac < s.h / 2 ? max(y, nhac + 8) : y; this.y = this.y < 0 || !this.nay ? y : this.y + (y - this.y) * min(1, dt * 12);
+    const thap = s.h < 480, k = this.khoang(s), nhac = s.dayNhac, tren = thap && k.x1 - k.x0 > 210, x0 = tren ? k.x0 : 0, x1 = tren ? k.x1 : s.w - this.lePhai, rong = min(x1 - x0 - 20, 350); y = tren ? 10 : nhac && nhac < s.h / 2 ? max(y, nhac + 8) : y; this.y = this.y < 0 || !this.nay ? y : this.y + (y - this.y) * min(1, dt * 12);
     for (const x of this.cho) x.doi += dt; this.cho = this.cho.filter((x) => x.doi < 2.4); const n = this.nay;
     if (n) { n.t += dt; if (n.t >= n.dai || (this.cho.length && n.t > (n.gap ? n.dai * 0.8 : n.tin ? 0.75 : 0.95))) { n.ra = 0; this.di.push(n); this.nay = null; } }
     if (!this.nay && this.cho.length) { this.nay = this.cho.shift()!; this.nay.t = dt; } for (const x of this.di) x.ra += dt; this.di = this.di.filter((x) => x.ra < RA); if (an) return;

@@ -20,12 +20,12 @@ const gocGan = (a: number) => a - TAU * Math.round(a / TAU);
 
 export type Toc = 'ngan' | 'dinh' | 'bim' | 'duoi' | 'bui' | 'bac';
 export type Mu = 'coi' | 'non' | 'luoi' | 'khan';
-export interface Dang { cao?: number; lon?: boolean; ao: string; aoIn?: string; balo?: boolean; quan: string; quanHoa?: string; dai?: boolean; da?: string; toc?: Toc; mu?: Mu; nu?: boolean; gia?: boolean; cam?: 'choi' | 'roi' | 'gio' | 'long'; dep?: string; dauTran?: boolean; /** Giọng riêng và cao thêm mấy nửa cung, không ghi thì theo tuổi và trai gái. */ giong?: [VaiNoi, number] }
+export interface Dang { cao?: number; lon?: boolean; ao: string; aoIn?: string; balo?: boolean; quan: string; quanHoa?: string; dai?: boolean; da?: string; toc?: Toc; mu?: Mu; nu?: boolean; gia?: boolean; cam?: 'choi' | 'roi' | 'gio' | 'long'; dep?: string; dauTran?: boolean; /** Giọng riêng và cao thêm mấy nửa cung, không ghi thì theo tuổi và trai gái. */ giong?: [VaiNoi, number]; /** Người đứng xem ở xa: lưới thưa hơn cho nhẹ máy. */ nhe?: boolean }
 
 /** Bộ dáng và quần áo thật ứng với mỗi vai trong game. */
 function thatCua(d: Dang): Ve {
   const dang: TenDang = d.lon ? (d.gia ? (d.nu ? 'ba' : 'ong') : d.nu ? 'nu' : 'nam') : d.nu ? 'begai' : 'betrai', toc: TenToc | undefined = d.nu ? (d.lon ? 'duoi' : d.toc === 'duoi' ? 'duoi' : d.toc === 'bim' ? 'bim' : 'bob') : d.dauTran ? undefined : d.toc === 'dinh' || !d.lon && !d.mu ? 'day' : 'ngan';
-  return { dang, toc: dang === 'ong' && toc ? 'day' : toc, cao: d.cao ?? (d.lon ? 1.85 : 1.3), da: d.da, bui: d.lon && d.nu ? 'thap' : undefined, mauToc: d.gia ? '#d9d4ca' : undefined, lod: mayYeu() ? 2 : nacVe() >= 2 ? 1 : 0, boc: uon,
+  return { dang, toc: dang === 'ong' && toc ? 'day' : toc, cao: d.cao ?? (d.lon ? 1.85 : 1.3), da: d.da, bui: d.lon && d.nu ? 'thap' : undefined, mauToc: d.gia ? '#d9d4ca' : undefined, lod: mayYeu() ? 2 : d.nhe || nacVe() >= 2 ? 1 : 0, boc: uon,
     do: d.lon ? { ao: d.ao, quan: d.quan, tay: d.gia || d.nu || d.cam ? 'dai' : 'coc', ong: 'rong', khuy: '#4a3626', hoa: d.nu && !d.gia ? '#f3d9d0' : undefined } : { ao: d.ao, quan: d.quan, tay: d.balo ? 'khong' : 'coc', ong: d.nu ? 'lung' : 'dui', in: d.nu ? undefined : d.aoIn, hoa: d.nu ? d.aoIn : undefined, vien: d.balo ? '#cfc8b8' : undefined, quanHoa: d.quanHoa } };
 }
 const DEP = '#f3d27a';
@@ -37,7 +37,7 @@ export function dep(c: Clay, col = DEP, s = 1) {
 export class Nguoi {
   readonly root = new Group(); readonly than = new Group(); readonly dau = new Group(); readonly tay: Group[] = []; readonly dui: Group[] = []; readonly cang: Group[] = []; readonly bong: Mesh;
   /** Người thật bên trong; không tải được thì vẫn là hình nặn cũ. */
-  readonly that: NguoiThat | null = null; private goc3 = new Group(); private kieuTu: 'chay' | 'dung' | 'cu' = 'cu'; private kieuDung = 'yen'; private tDung = 0; private vChay = 0; private gap = [1.2, 1.2]; private bamDat: 0 | 1 = 1; private moc = new Float32Array(24); private chuKi = Math.random(); private truoc = 0; private noiDen = 0; private gioTay = false;
+  readonly that: NguoiThat | null = null; private goc3 = new Group(); private kieuTu: 'chay' | 'dung' | 'cu' = 'cu'; private kieuDung = 'yen'; private tayDung: string | undefined; private tDung = 0; private vChay = 0; private gap = [1.2, 1.2]; private bamDat: 0 | 1 = 1; private moc = new Float32Array(24); private chuKi = Math.random(); private truoc = 0; private noiDen = 0; private gioTay = false;
   private mat!: Mesh; private matVl!: MeshToonMaterial; private depM: Object3D[] = []; private nu: boolean; private gia: boolean; private hongY: number; private tl: number; readonly cam = new Group();
   buoc = 0; cao: number; readonly d: Dang;
   constructor(d: Dang) {
@@ -100,7 +100,7 @@ export class Nguoi {
   private ghi(kieu: 'chay' | 'dung' | 'cu', bam: 0 | 1 = 1, gap = 1.2) { if (!this.that) return; this.kieuTu = kieu; this.bamDat = bam; this.gap[0] = this.gap[1] = gap; this.nhom8().forEach((g, i) => { this.moc[i * 3] = g.rotation.x; this.moc[i * 3 + 1] = g.rotation.y; this.moc[i * 3 + 2] = g.rotation.z; }); }
   private dongBo() {
     const n = this.that!, now = performance.now(), dt = min(0.06, max(0, (now - this.truoc) / 1000)), lau = now - this.truoc > 400; this.truoc = now; const G = this.nhom8(), khac = (i: number) => abs(G[i].rotation.x - this.moc[i * 3]) + abs(G[i].rotation.y - this.moc[i * 3 + 1]) + abs(G[i].rotation.z - this.moc[i * 3 + 2]) > 0.02, cu = this.kieuTu === 'cu', d = n.dich;
-    if (this.kieuTu === 'dung') { datDang(n, this.kieuDung, this.tDung); n.nhanh = 11; } else { thaTay(n); n.ghim = 0; n.bam = this.bamDat; n.nhanh = 30; if (this.kieuTu === 'chay') buocDi(d, this.chuKi, this.vChay, this.cao); else the({}, d); }
+    if (this.kieuTu === 'dung') { datDang(n, this.kieuDung, this.tDung, false, this.tayDung); n.nhanh = 11; } else { thaTay(n); n.ghim = 0; n.bam = this.bamDat; n.nhanh = 30; if (this.kieuTu === 'chay') buocDi(d, this.chuKi, this.vChay, this.cao); else the({}, d); }
     if (cu || khac(0)) { const r = this.than.rotation, xh = r.x * 0.5 * clamp((abs(r.x) - 0.2) / 0.7, 0, 1); d[XHONG] = xh; d[LUNG] = r.x - xh; d[LUNG + 1] = r.y; d[LUNG + 2] = r.z; } if (cu) d[HONG + 1] = this.than.position.y / this.hongY - 1;
     if (cu || khac(1)) { const r = this.dau.rotation; d[DAU] = r.x; d[DAU + 1] = r.y; d[DAU + 2] = r.z; }
     for (const i of [0, 1] as const) { const s = i ? 'T' : 'P'; if (cu || khac(2 + i) || (this.gioTay && i)) { const r = this.tay[i].rotation, b = TAY[s]; n.voi[s].k = 0; d[b] = r.x; d[b + 1] = r.y; d[b + 2] = r.z; d[b + 3] = r.x < -2 && !this.d.cam ? min(0.45, this.gap[i]) : this.gap[i]; d[b + 4] = 0.2; d[b + 7] = 0.55; }
@@ -132,7 +132,12 @@ export class Nguoi {
     for (const i of [0, 1]) { const s = i ? 1 : -1; this.em(this.dui[i], chum ? -1.7 : 0, 0, chum ? s * 0.18 : s * 0.03, e); this.em(this.cang[i], chum ? 2.05 : 0.03, 0, 0, e); }
     const T: Record<string, [V3, V3]> = { yen: [[0.35, 0, -0.16], [0.35, 0, 0.16]], vay: [[0.35, 0, -0.16], [-2.7 + 0, 0, 0.3 + sin(t * 11) * 0.4]], chum: [[-0.35, 0, -0.2], [-0.35, 0, 0.2]], ngoi: [[-0.35, 0, -0.2], [-0.35, 0, 0.2]], huyt: [[0.35, 0, -0.16], [-1.72, 0, -0.5]], mat: [[-2.0, 0, 0.42], [-2.0, 0, -0.42]], lac: [[0.3, 0, -0.2], [-2.3 + sin(t * 15) * 0.4, 0, 0.1]], reo: [[-2.8 + sin(t * 9) * 0.2, 0, -0.35], [-2.8 - sin(t * 9) * 0.2, 0, 0.35]], chong: [[0.1, 0.9, -0.95], [0.1, -0.9, 0.95]], chi: [[0.35, 0, -0.16], [-1.35, 0, 0.12]], tho: [[-0.62, 0, -0.1], [-0.62, 0, 0.1]], hai: [[-2.75, 0, -0.1], [-2.75 + sin(t * 10) * 0.12, 0, 0.1]] };
     T[kieu].forEach((p, i) => this.em(this.tay[i], ...p, e));
-  this.kieuDung = kieu; this.tDung = t; this.ghi('dung'); }
+  this.kieuDung = kieu; this.tayDung = undefined; this.tDung = t; this.ghi('dung'); }
+  /** Bất kỳ cử chỉ nào trong tu-the.ts; `tay` là mượn hai tay của cử chỉ khác, như ngồi xếp bằng mà thổi sáo. Không có người thật thì dùng dáng gần giống nhất của hình nặn. */
+  cuChi(dt: number, t: number, ten: string, tay?: string) {
+    if (!this.that) { this.dung(dt, t, /^(chum|ngoi|quy|ghe|nam)$/.test(ten) ? 'ngoi' : /^(vay|reo|chi|chong|hai|tho|mat|lac|huyt)$/.test(ten) ? (ten as 'vay') : 'yen'); return; }
+    this.root.rotation.z = 0; this.kieuDung = ten; this.tayDung = tay; this.tDung = t; this.ghi('dung');
+  }
   /** Bơi sải: người nằm sấp, tay quạt vòng, chân đập. `root` đặt thấp hơn mặt nước một chút. */
   boi(dt: number, v: number) {
     const k = this.buoc += dt * (2.2 + v * 2.6), e = min(1, dt * 12); this.than.position.y = lerp(this.than.position.y, this.hongY + 0.02 + sin(k * 2) * 0.02, e); this.em(this.than, 1.22, sin(k) * 0.22, 0, e); this.em(this.dau, -0.95, sin(k) * 0.2, 0, e);
