@@ -38,13 +38,13 @@ export function create(s: Stage): Game {
   const cuoi = new Map<Be, number>();
   K.doiBan(ai, kieu === 0); K.co_(s.w, s.h);
 
-  let phong = 1;
+  let phong = 1, goc = 0, dichGoc = 0, ngua = 0, dichNgua = 0; // góc máy quay quanh người chơi
   const ti = () => s.w / s.h, tam = (rong: number) => max(13, rong / (0.7677 * ti()));
   const nhin = (): Nhin => {
     if (buoc === 'chon') return { x: 0, z: 0.4, xa: 36.5 / (0.7677 * ti()), nghieng: 1.36, em: 5 };
     const p = kieu === 0 ? V.be[0] : V.bong, dem = V.bong.pha === 'dem';
-    if (dem && kieu !== 0) return { x: V.bong.x, z: V.bong.z + 1, xa: tam(muc < 2 ? 13 : 10) / phong, nghieng: 0.9, em: 2.4 };
-    return { x: clamp(p.x, -12.5, 12.5), z: clamp(p.z, -11.6, 11.2) + 0.3, xa: tam(kieu === 0 ? 9 : 10.6) / phong, nghieng: 0.9 - (phong - 1) * 0.16, y: kieu === 0 ? 0.4 : 1, em: 6 };
+    if (dem && kieu !== 0) return { x: V.bong.x, z: V.bong.z + 1, xa: tam(muc < 2 ? 13 : 10) / phong, nghieng: 0.9 + ngua, xoay: goc, em: 2.4 };
+    return { x: clamp(p.x, -12.5, 12.5), z: clamp(p.z, -11.6, 11.2) + 0.3, xa: tam(kieu === 0 ? 9 : 10.6) / phong, nghieng: clamp(0.9 - (phong - 1) * 0.16 + ngua, 0.42, 1.4), xoay: goc, y: kieu === 0 ? 0.4 : 1, em: 6 };
   };
 
   // ---------- Chuyền máy: từng người chọn chỗ trốn ----------
@@ -171,16 +171,18 @@ export function create(s: Stage): Game {
   };
 
   const buocChoi = (dt: number, c: Ctx) => {
-    clock += dt; tim2 = max(0, tim2 - dt * 4); truocVe = 0;
+    clock += dt; tim2 = max(0, tim2 - dt * 4); truocVe = 0; const em = 1 - Math.exp(-dt * 11); goc += (dichGoc - goc) * em; ngua += (dichNgua - ngua) * em;
     if (buoc === 'moi') { K.ve(V, nhin(), clock, dt, hien, false); moi(); return; }
     if (buoc === 'chon') { K.ve(V, nhin(), clock, dt, hien, false); veChon(c); s.prompt(''); s.stat(0, V.T); s.stat(1, ai.length); return; }
-    const x = kx || ky ? kx / (hypot(kx, ky) || 1) : joy.x, z = kx || ky ? ky / (hypot(kx, ky) || 1) : joy.y; if (x || z) daChay += dt;
-    if (!over) { const p = V.be[0], B = V.bong, px = p.x, pz = p.z, bx = B.x, bz = B.z; chay(V, dt, { x, z }, bao); if (kieu === 0) chan(dt, hypot(p.x - px, p.z - pz) > dt * 0.6); buocBong(dt, hypot(B.x - bx, B.z - bz) > dt * 0.4, kieu === 0 ? hypot(B.x - p.x, B.z - p.z) : 5, kieu === 0 ? (B.x - p.x) / 8 : 0); } else for (const b of V.be) if (b.vai === 'thay') b.toc = 0;
+    const jx = kx || ky ? kx / (hypot(kx, ky) || 1) : joy.x, jz = kx || ky ? ky / (hypot(kx, ky) || 1) : joy.y, S = sin(goc), C = cos(goc), x = jx * C + jz * S, z = jz * C - jx * S; if (x || z) // máy xoay hướng nào thì kéo lên vẫn là chạy ra xa
+      daChay += dt;
+    if (!over) { const p = V.be[0], B = V.bong, px = p.x, pz = p.z, bx = B.x, bz = B.z; chay(V, dt, { x, z }, bao); if (kieu === 0) chan(dt, hypot(p.x - px, p.z - pz) > dt * 0.6); buocBong(dt, hypot(B.x - bx, B.z - bz) > dt * 0.4, kieu === 0 ? hypot(B.x - p.x, B.z - p.z) : 5, kieu === 0 ? ((B.x - p.x) * C - (B.z - p.z) * S) / 8 : 0); } else for (const b of V.be) if (b.vai === 'thay') b.toc = 0;
     K.ve(V, nhin(), clock, dt, hien); dauHieu(c, dt); s.prompt(nhac(), V.bong.pha === 'quet'); s.stat(0, max(0, Math.ceil(V.T - V.t))); s.stat(1, conLai(V));
   };
 
   return {
-    layout() { K.co_(s.w, s.h); }, phong(z) { phong = z; },
+    chamMan: true, layout() { K.co_(s.w, s.h); }, phong(z) { phong = z; }, xoay(a, b) { if (buoc === 'chon') return; dichGoc += a; dichNgua = clamp(dichNgua + b, -0.45, 0.45); },
+    soi: () => ({ goc, x: V.be[0].x, z: V.be[0].z, bong: V.bong.pha }),
     paint(c, w, h) { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f0b98a'); g.addColorStop(1, '#98bd5c'); c.fillStyle = g; c.fillRect(0, 0, w, h); },
     frame(dt, c) {
       if (!dt) { // sau bảng chọn: bay lượn quanh sân cho bé ngắm, chỉ vẽ chừng 24 hình mỗi giây

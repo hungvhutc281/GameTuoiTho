@@ -1,5 +1,10 @@
 // Trốn tìm: đếm năm mười, rồi để ý chỗ nào ló đầu, cười khúc khích hay lay động mà chạm vào.
-import { phat, sfx } from '../audio.ts';
+import { chanChay, phat, sfx } from '../audio.ts';
+import type { San3D } from './san/san-3d.ts';
+import { mon } from './duong-lang/canh.ts';
+import { hat } from './tron-tim-xom/mon.ts';
+import * as MH from '../stories/models.ts';
+import { MAY } from '../engine/util.ts';
 import { BI, FRIENDS, HOA, INK, TEO, chicken, kid, type Ctx, type KidLook } from '../art/figures.ts';
 import { shade, speech } from '../art/props.ts';
 import { haystack, well } from '../art/que.ts';
@@ -18,7 +23,7 @@ const M = { lo: [1.9, 1.35, 0.95, 0.72], cach: [1.5, 2.3, 3, 3.6], phat: [0, 1, 
 
 export function create(s: Stage): Game {
   const l = Math.min(3, s.level), { w, h } = s, u = Math.min(w / 390, h / 740), co = 88 * u;
-  const goc = { x: w * 0.13, y: h * 0.93 };
+  const goc = { x: w * 0.13, y: h * 0.93 }, M3 = co / 1.25, giua = (k: number): [number, number] => (s.san ? [w / 2, h * 0.5] : [w / 2, h * k]), chanB = chanChay(0.24, 0.3);
   const LOAI: Kieu[] = ['da', 'cui', 'bui', 'chum', 'rom', 'gieng', 'thung', 'cong', 'chuoi'];
   const chos: Cho[] = LOAI.map((k, i) => ({ k, x: w * [0.2, 0.5, 0.82][i % 3] + (i >= 3 && i < 6 ? w * 0.02 : 0), y: h * [0.43, 0.61, 0.8][Math.floor(i / 3)], lac: 0, mo: 0 }));
   const anh: HTMLCanvasElement[] = [];
@@ -37,7 +42,7 @@ export function create(s: Stage): Game {
     const k = -b.ho / M.lo[l]; return k >= 1 ? 0 : Math.sin(k * Math.PI) ** 0.5;
   };
   const cho = (b: Ban) => chos[b.cho];
-  const viTri = (b: Ban) => { const c = cho(b), k = b.kieu === 0 ? lo(b) : 0; return b.vai === 'nap' ? { x: c.x + b.phe * k * 40 * u, y: c.y - 2 } : { x: b.x, y: b.y }; };
+  const viTri = (b: Ban) => { const c = cho(b), k = b.kieu === 0 ? lo(b) : 0; if (s.san && b.vai === 'nap') { const S = Math.sin(MAY.a), C = Math.cos(MAY.a), n = b.phe * lerp(0.2, BE[c.k], k) * M3, sau = 0.45 * M3; return { x: c.x + C * n - S * sau, y: c.y - S * n - C * sau }; } return b.vai === 'nap' ? { x: c.x + b.phe * k * 40 * u, y: c.y - 2 } : { x: b.x, y: b.y }; };
 
   const thay = (b: Ban) => {
     const p = viTri(b); b.vai = 'thay'; b.dt = 0; b.x = p.x; b.y = p.y; got++;
@@ -45,12 +50,12 @@ export function create(s: Stage): Game {
     s.float(pick(['Thấy rồi nhé!', 'Ra đây nào!', 'Bắt quả tang!']), b.x, b.y - co * 1.1, '#ffd23f', 26, 1);
   };
 
-  const cham = (x: number, y: number) => {
-    if (over || pha !== 'tim' || nguoi > 0) return;
-    const chay = bans.find((b) => b.vai === 'chay' && Math.hypot(b.x - x, b.y - co * 0.45 - y) < 58 * u);
+  const cham = (x0: number, y0: number) => {
+    if (over || pha !== 'tim' || nguoi > 0) return; const [x, y] = s.san ? s.man(x0, y0) : [x0, y0], ra = (px: number, py: number, cao: number) => (s.san ? s.raMan(px, py, cao * M3) : ([px, py - (cao === 0.55 ? co * 0.45 : 34 * u)] as const));
+    const chay = bans.find((b) => { if (b.vai !== 'chay') return false; const p = ra(b.x, b.y, 0.55); return Math.hypot(p[0] - x, p[1] - y) < (s.san ? 60 : 58 * u); });
     if (chay) { thay(chay); s.stat(0, got); return; }
-    let i = -1, gan = 66 * u;
-    chos.forEach((c, k) => { const d = Math.hypot(c.x - x, c.y - 34 * u - y); if (d < gan) { gan = d; i = k; } });
+    let i = -1, gan = s.san ? 76 : 66 * u;
+    chos.forEach((c, k) => { const p = ra(c.x, c.y, 0.5), d = Math.hypot(p[0] - x, p[1] - y); if (d < gan) { gan = d; i = k; } });
     if (i < 0) return;
     const c = chos[i], b = bans.find((k) => k.vai === 'nap' && k.cho === i);
     c.lac = 1; nguoi = 0.28; if (!phat('ao')) sfx.scoop();
@@ -60,7 +65,7 @@ export function create(s: Stage): Game {
   };
 
   const step = (dt: number) => {
-    clock += dt; t += dt; nguoi = Math.max(0, nguoi - dt);
+    clock += dt; t += dt; if (!over && ((pha === 'dem' && t < 2.6) || bans.some((b) => b.vai === 'chay'))) chanB(dt, true); nguoi = Math.max(0, nguoi - dt);
     for (const c of chos) c.lac = Math.max(0, c.lac - dt * 2);
     if (meo) { meo.t += dt; meo.x += meo.dir * 150 * u * dt; if (meo.t > 2.4) meo = null; }
     if (over) return;
@@ -68,7 +73,7 @@ export function create(s: Stage): Game {
       const dai = van === 1 ? 3.6 : 2.6, k = clamp(t / (dai * 0.82), 0, 1);
       bans.forEach((b, i) => { const c = cho(b), e = clamp(k * 1.25 - i * 0.05, 0, 1); b.x = lerp(w * (0.3 + i * 0.1), c.x, e); b.y = lerp(h * 0.95, c.y, e); });
       if (Math.floor((t - dt) / (dai / 4)) !== Math.floor(t / (dai / 4))) sfx.flute([392, 440, 523, 587][Math.floor(t / (dai / 4)) % 4], 0.3, 0.09);
-      if (t > dai) { pha = 'tim'; t = 0; sfx.drum(1); s.float('Đi tìm nào!', w / 2, h * 0.32, '#ffd23f', 34, 1); }
+      if (t > dai) { pha = 'tim'; t = 0; sfx.drum(1); s.float('Đi tìm nào!', ...giua(0.32), '#ffd23f', 34, 1); }
       return;
     }
     if (pha === 'xong') { if (t > 1.5) vanMoi(); return; }
@@ -82,7 +87,7 @@ export function create(s: Stage): Game {
           if (b.kieu === 1) sfx.cuoi(); else if (b.kieu === 2) { cho(b).lac = 1; if (!phat('ao', { to: 0.8 })) sfx.scoop(); }
         }
         if (b.ho < -M.lo[l]) b.ho = M.cach[l] * rand(0.6, 1.4);
-        if (b.t > M.vung[l] + (b.cho % 4) * 1.5) { b.vai = 'chay'; b.dt = 0; b.x = cho(b).x; b.y = cho(b).y; for (let k = 0; k < 7; k++) phat('buoc', { to: 0.6, tre: k * 0.17 }); s.float('Bạn ấy vùng chạy kìa!', w / 2, h * 0.3, '#ffb0a0', 22, 1); }
+        if (b.t > M.vung[l] + (b.cho % 4) * 1.5) { b.vai = 'chay'; b.dt = 0; b.x = cho(b).x; b.y = cho(b).y; for (let k = 0; k < 7; k++) phat('buoc', { to: 0.6, tre: k * 0.17 }); s.float('Bạn ấy vùng chạy kìa!', ...giua(0.3), '#ffb0a0', 22, 1); }
       } else if (b.vai === 'chay') {
         const dx = goc.x - b.x, dy = goc.y - b.y, d = Math.hypot(dx, dy), v = [150, 165, 200, 235][l] * u * dt;
         if (d < v + 24) { b.vai = 'thoat'; b.dt = 0; sfx.caught(); s.float('Ù! Về tới gốc cây', goc.x + 60, goc.y - 90 * u, '#ffb0a0', 23, 1.1); } else { b.x += (dx / d) * v; b.y += (dy / d) * v; }
@@ -94,7 +99,7 @@ export function create(s: Stage): Game {
     }
     s.stat(1, Math.max(0, Math.ceil(left)));
     if (left <= 0) { over = true; s.finish(got, 'hết giờ', 1.2); return; }
-    if (bans.every((b) => b.vai === 'thay' || b.vai === 'thoat') && bans.every((b) => b.dt > 0.5)) { pha = 'xong'; t = 0; sfx.clap(); sfx.reo(); s.float('Tìm hết rồi!', w / 2, h * 0.32, '#b9f07c', 30, 1.2); }
+    if (bans.every((b) => b.vai === 'thay' || b.vai === 'thoat') && bans.every((b) => b.dt > 0.5)) { pha = 'xong'; t = 0; sfx.clap(); sfx.reo(); s.float('Tìm hết rồi!', ...giua(0.32), '#b9f07c', 30, 1.2); }
   };
 
   /** Hình của một chỗ nấp, vẽ một lần rồi dùng lại; chân đặt ở giữa đáy ô vuông `q`. */
@@ -114,7 +119,31 @@ export function create(s: Stage): Game {
 
   /** Phóng to rồi thì chạm về phía nào, cảnh trôi về phía đó. */
   const nhinO: [number, number] = [w / 2, h * 0.6];
+  // ---------- Sân 3D: chín chỗ nấp thật giữa sân nhà lúc nhá nhem tối ----------
+  /** Phải ló ra bao xa thì mới thò khỏi chỗ nấp, tính bằng mét. */
+  const BE: Record<Kieu, number> = { da: 0.75, cui: 0.85, bui: 0.85, chum: 0.95, rom: 0.95, gieng: 0.9, thung: 0.9, cong: 0.95, chuoi: 0.8 };
+  const NAN: Record<Kieu, [Parameters<typeof mon>[1], number]> = { da: ['bia', 0.95], cui: ['cui', 0.74], bui: ['bui', 0.76], chum: ['chum', 0.7], rom: ['rom', 0.6], gieng: ['gieng', 0.68], thung: ['thung', 0.76], cong: ['rao', 0.46], chuoi: ['chuoi', 0.55] };
+  const ve3 = (d: San3D, _c: Ctx, dt: number) => {
+    chos.forEach((p) => {
+      const z = p.lac > 0 ? Math.sin(clock * 34) * 0.07 * p.lac : 0, [ten, co_] = NAN[p.k], P = d.P(p.x, p.y); d.vat(`cho${p.k}`, (k) => mon(k, ten, hat(31 + p.k.length * 7), 0, 0, 0, co_, 1), P, [0, 0, z]);
+      if (p.lac > 0.5 && dt && Math.random() < 0.5) d.k.det.them(P[0] + (Math.random() - 0.5) * 0.9, 0.9, P[2] + (Math.random() - 0.5) * 0.5, (Math.random() - 0.5) * 1.4, 1 + Math.random(), (Math.random() - 0.5) * 1.4, 0.05, ['#8fae3f', '#c9862f', '#d9b061'][Math.floor(Math.random() * 3)], 0.8, 5);
+    });
+    bans.forEach((b, i) => {
+      if (b.vai === 'thoat' && b.dt > 1.4) return; const id = `b${i}`;
+      if (pha === 'dem') { if (t < (van === 1 ? 3.6 : 2.6) * 0.86) d.kid(b.x, b.y, co, b.look, { view: 'back', stride: clock * 16, running: true, arm: 0, mood: 'vui' }, { id }); return; }
+      const nap = b.vai === 'nap'; if (nap && (b.kieu !== 0 || lo(b) <= 0.02)) return; const p = viTri(b);
+      if (b.vai === 'chay') d.kid(p.x, p.y, co, b.look, { view: 'front', stride: clock * 17, running: true, arm: 0, mood: 'cuoi' }, { id });
+      else if (nap) d.deo(p.x, p.y, co, b.look, { nhun: 0.25, tay: [[-17, -70], [17, -70]], mood: 'cuoi' }, { id, gap: true, yaw: MAY.a - b.phe * 0.25, nghieng: -b.phe * 0.16 * lo(b) });
+      else d.tu(p.x, p.y, co, b.look, 'reo', { id, yaw: MAY.a, cao: b.vai === 'thay' ? Math.abs(Math.sin(b.dt * 10)) * 0.16 * M3 : 0, noi: true, net: 'cuoi2' });
+    });
+    if (meo) d.thu(meo.x, meo.y, 0.5 * M3, meo.dir, { ten: 'ga', viec: 'chay', mieng: 1 }, { id: 'meo' });
+    if (pha === 'tim' && !over) for (const b of bans) if (b.vai === 'nap' && b.kieu === 1 && b.ho <= 0) d.chu('Hí hí!', d.P(cho(b).x, cho(b).y, 1.55 * M3), 20, '#ffd23f');
+    // Gốc cau để đếm và để chạy về
+    const g = d.P(goc.x, goc.y); d.vat('cau', (k) => MH.palm(k, 4.6, 0.12), [g[0] - 0.34, 0, g[2]], 0.6); d.vong(g, 0.62, '#ffd23f', 0.05, 0.8);
+    if (pha === 'dem') d.tu(goc.x, goc.y, co * 1.05, BI, 'mat', { id: 'ta', yaw: -1.57 }); else d.tu(goc.x, goc.y, co * 1.05, BI, over ? 'reo' : 'chi', { id: 'ta', yaw: Math.PI * 0.8, net: 'cuoi2' });
+  };
   return {
+    san: { kieu: 'mat', nen: 'nau', lang: 'nha', troi: 1, nghieng: h > w ? 50 : 40, met: () => M3, khung: () => [w * 0.07, h * 0.4 - 0.2 * M3, w * 0.95, h * 0.93], rong: () => [-0.6 * M3, h * 0.4 - 1.2 * M3, w + 0.6 * M3, h + 0.6 * M3], cao: 1.3, sat: h > w ? 0.86 : 0.88, theo: 0.12, le: h > w ? [0.15, 0.04] : [0.17, 0.04], ve: ve3 },
     layout() { anh.length = 0; for (const c of chos) anh.push(s.layer(Q, Q, (k) => veCho(k, c.k, Q))); },
     paint(c) {
       const rnd = seeded(510), g = h * 0.33;
@@ -132,6 +161,7 @@ export function create(s: Stage): Game {
     frame(dt, c) {
       step(dt);
       if (!over) s.prompt(pha === 'dem' ? DEM[Math.min(3, Math.floor((t / (van === 1 ? 3.6 : 2.6)) * 4))] : pha === 'tim' && s.fresh && got === 0 ? 'Chỗ nào ló đầu, cười hí hí thì chạm vào' : '');
+      if (!s.ve3(c)) {
       const xep: { y: number; ve: () => void }[] = [];
       chos.forEach((p, i) => xep.push({ y: p.y, ve: () => {
         const z = p.lac > 0 ? Math.sin(clock * 34) * 4 * u * p.lac : 0;
@@ -150,11 +180,12 @@ export function create(s: Stage): Game {
       xep.sort((a, b) => a.y - b.y).forEach((q) => q.ve());
       if (pha === 'tim' && !over) for (const b of bans) if (b.vai === 'nap' && b.kieu === 1 && b.ho <= 0) speech(c, pick(['Hí hí!']), cho(b).x, cho(b).y - Q * 0.62, w, clamp(Math.min(-b.ho * 6, (M.lo[l] + b.ho) * 5), 0, 1));
       kid(c, goc.x, goc.y + 26 * u, co * 1.12, BI, { view: pha === 'dem' ? 'back' : 'front', stride: 0, running: false, arm: pha === 'dem' ? 0.7 : 0.3, mood: 'vui' });
+      }
       if (pha === 'dem' && over === false) { // úp mặt vào gốc cây: mức càng khó thì càng ít hé mắt
         c.fillStyle = `rgba(30,14,22,${[0.35, 0.55, 0.74, 0.86][l] * clamp(t * 4, 0, 1)})`; c.fillRect(0, 0, w, h);
       }
     },
-    down(x, y) { nhinO[0] = x; nhinO[1] = y; cham(x, y); }, tam: () => nhinO,
+    down(x, y) { nhinO[0] = x; nhinO[1] = y; cham(x, y); }, tam: () => nhinO, soi: () => ({ pha, over, got, left, bans: bans.map((b) => { const p = viTri(b); return { vai: b.vai, kieu: b.kieu, lo: lo(b), p: s.raMan(p.x, p.y, 0.7 * M3), c: s.raMan(cho(b).x, cho(b).y, 0.5 * M3) }; }) }),
   };
 }
 

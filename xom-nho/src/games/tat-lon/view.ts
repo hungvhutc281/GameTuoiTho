@@ -1,4 +1,7 @@
 import { BI, TEO, INK, can as drawCan, chicken, dep as drawDep, kid, type Ctx, type LoaiLon } from '../../art/figures.ts';
+import type { San3D } from '../san/san-3d.ts';
+import type { V3 } from '../../stories/clay.ts';
+import { NGUOI } from '../../engine/nguoi.ts';
 import { deo } from '../../art/nguoi-deo.ts';
 import { paintYard } from '../../art/scenery.ts';
 import { dog } from '../../art/que.ts';
@@ -13,6 +16,8 @@ const LON = 0.74, DEP = 0.7;
 /** Bàn tay phải của Bi theo thước 100 của người: đứng chờ, vung hết ra sau, vẩy tới trước. */
 const TAY_CHO = [21, -43], TAY_VUNG = [37, -60], TAY_VAY = [13, -80];
 
+/** Bạn nhỏ trong luật cao 2,2 đơn vị, ngoài sân cao 1,3 mét. */
+export const MET = 2.2 / 1.3;
 export interface Aim { active: boolean; angle: number; power: number }
 
 /** Vẽ một khung hình của trò tạt lon. Nền nằm ở canvas riêng nên không phải vẽ lại. */
@@ -30,6 +35,8 @@ export class View {
   private keo = 0;
   /** Lon đang chơi: Coca hay bò húc. */
   loai: LoaiLon = Math.random() < 0.5 ? 'coca' : 'bohuc';
+  /** Sân 3D đang mở (nếu có). Trong sân, x giữ nguyên, trục sâu là -z. */
+  private d: San3D | null = null; private tay3: V3 = [0, 0.6, 0]; private vui = 0;
   /** Bàn tay cầm dép đang ở đâu trên màn hình. */
   readonly tay = { x: 0, y: 0 };
 
@@ -49,6 +56,8 @@ export class View {
   }
 
   private scale(z: number) { return this.f / (Math.max(-3.6, z) + CAM_BACK); }
+  /** Một điểm trên sân nằm ở đâu trên màn hình. */
+  private o(x: number, y: number, z: number): readonly [number, number] { if (this.d) { const q = this.d.man(this.d.P(x, -z, y)); return [q[0], q[1]]; } return [this.px(x, z), this.py(y, z)]; }
   private px(x: number, z: number) { return this.w / 2 + x * this.scale(z); }
   private py(y: number, z: number) { return this.hz + (CAM_HEIGHT - y) * this.scale(z); }
 
@@ -58,12 +67,13 @@ export class View {
   say(text: string, life = 1.6) { this.bubble.text = text; this.bubble.t = 0; this.bubble.life = life; }
 
   /** Chỗ mắt nên nhìn khi phóng to: lúc ngắm thì nhìn cả đường ném, lúc chạy thì theo Bi. */
-  tam(g: { phase: string; bi: { x: number; z: number } }): [number, number] { const chay = g.phase !== 'aim'; return [this.px(chay ? g.bi.x * 0.8 : 0, chay ? g.bi.z : 1), chay ? this.py(0.6, g.bi.z) : this.h * 0.6]; }
+  tam(g: { phase: string; bi: { x: number; z: number } }): [number, number] { const chay = g.phase !== 'aim'; if (this.s.san) return chay ? [g.bi.x * 0.8, -g.bi.z - 1.6] : [0, -3.1]; return [this.px(chay ? g.bi.x * 0.8 : 0, chay ? g.bi.z : 1), chay ? this.py(0.6, g.bi.z) : this.h * 0.6]; }
   float(text: string, x: number, y: number, z: number, color = '#fff', size = 24, life = 1.1) {
-    this.s.float(text, this.px(x, z), this.py(y, z), color, size, life);
+    if (this.s.san) this.s.float(text, x, -z - 0.9 * MET, color, size, life); else this.s.float(text, this.px(x, z), this.py(y, z), color, size, life);
   }
 
   puff(x: number, z: number, n: number, force: number) {
+    if (this.s.san) { this.s.puff(x, -z, n, 5); return; }
     this.s.puff(this.px(x, z), this.py(0, z), n, this.scale(z) * (0.08 + force * 0.1));
   }
 
@@ -77,6 +87,7 @@ export class View {
     const k = 1 - Math.exp(-dt * 9);
     this.ring.x += (tx - this.ring.x) * k;
     this.ring.z += (tz - this.ring.z) * k;
+    this.d = null; if (this.s.ve3(c)) { if (g.wind) this.leaves(g.wind); this.d = this.san; if (g.phase === 'run') this.timer(g); this.drawBubble(g, dt); this.d = null; return; }
     this.chalk();
     if (g.wind) this.leaves(g.wind);
     if (g.phase === 'aim' && aim.active) this.preview(g, aim);
@@ -100,6 +111,37 @@ export class View {
     if (g.phase === 'run') this.timer(g);
     this.drawBubble(g, dt);
   }
+
+  private san: San3D | null = null;
+  /** Bày cả sân: vạch, lon, dép, Tèo, Bi, gà, cún. */
+  ve3(d: San3D, c: Ctx, g: TatLon, aim: Aim, dt: number) {
+    this.san = d; const t = this.clock, P = (x: number, y: number, z: number) => d.P(x, -z, y), H = 1.3 * MET, R = P(this.ring.x, 0, this.ring.z); d.vong(R, RING_RADIUS / MET, '#fffcf0', 0.045, 0.95);
+    const lonO = (k: LoaiLon, p: V3, r: number, nam: boolean) => { d.monThat(k, [p[0], p[1] + (nam ? 0.08 : 0), p[2]], nam ? [0, r * 0.3, Math.PI / 2] : [0, t * 0.2, r], 2.7); };
+    if (!(g.teo.state === 'carry' && g.canHeld)) { const b = g.can, nam = !g.canUp && !g.canHeld; lonO(this.loai, P(b.x, b.y, b.z), nam && b.rest ? 1 : b.rot, nam && b.rest); d.bongDat(P(b.x, 0, b.z), 0.15); if (g.phase === 'aim' && g.streak < 1 && this.s.fresh) d.chi(P(b.x, g.thap ? 2.1 : 0.9, b.z), 0.2); }
+    g.chong.forEach((q, i) => { const nam = !g.thap; lonO(i ? this.loai : this.loai === 'coca' ? 'bohuc' : 'coca', P(q.x, q.y * (nam ? 1 : 0.62), q.z), nam && q.rest ? 1 : nam ? q.rot : Math.sin(t * 3 + i) * 0.02, nam && q.rest); });
+    // Tèo canh lon
+    const T = g.teo, hoang = T.state === 'react', cuoi = g.phase === 'miss' || g.phase === 'caught', yaw = Math.atan2(g.bi.x - T.x, T.z - g.bi.z + 0.01);
+    if (T.state === 'place') d.deo(T.x, -T.z, H, TEO, { nhun: 0.95, tay: [[-9, -30], [9, -30]], mood: 'lo' }, { id: 'teo', yaw });
+    else { const om = g.canHeld, n = T.moving !== 0 ? d.kid(T.x, -T.z, H, TEO, { view: 'front', stride: T.stride * 1.4, running: true, arm: 0, mood: hoang ? 'lo' : 'vui', siet: om }, { id: 'teo', dang: om ? { tay: [[-10, -52], [10, -52]] } : {} }) : cuoi ? d.tu(T.x, -T.z, H, TEO, 'reo', { id: 'teo', yaw, noi: true, net: 'cuoi2' }) : d.kid(T.x, -T.z, H, TEO, { view: 'front', stride: 0, running: false, arm: hoang ? 0.7 : 0, mood: hoang ? 'lo' : 'vui', siet: om }, { id: 'teo', yaw, dang: om ? { tay: [[-10, -52], [10, -52]] } : {} }); if (om && n) { const a = n.tay(0), b = n.tay(1); lonO(this.loai, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 0.12, (a[2] + b[2]) / 2], 0, false); } }
+    // Bi ném dép
+    const b = g.bi, nem = g.phase === 'aim' || (g.phase === 'fly' && g.t < 0.4), goc = Math.PI - (aim.active || g.phase === 'fly' ? this.huong : 0);
+    if (nem) {
+      const vay = g.phase === 'fly' ? Math.min(1, g.t / 0.16) : 0, p = vay ? this.luc : this.keo, k = vay * (2 - vay), dao = Math.sin(t * 2.2) * (1 - p), o = (i: 0 | 1) => { const a = TAY_CHO[i] + (TAY_VUNG[i] - TAY_CHO[i]) * p; return a + (TAY_VAY[i] - a) * k; }; if (!vay) { this.luc = p; if (aim.active) this.huong = aim.angle + g.sway; else this.huong *= 0.9; }
+      const n = d.deo(b.x, -b.z, H, BI, { nhun: 0.06 + p * 0.34 * (1 - k * 0.6), chan: [[-9 - p * 3, -4], [9 + p * 3, -2]], tay: [[-20 - p * 5, -46 - p * 18], [o(0) + dao * 0.7, o(1) + dao]], siet: true, mood: 'vui' }, { id: 'bi', yaw: goc + p * 0.45 * (1 - k * 1.6), do_: -p * 0.2 + k * 0.32 });
+      if (n && !vay) { this.tay3 = n.tay(1); const q = d.man(this.tay3); this.tay.x = q[0]; this.tay.y = q[1]; d.monThat('dep', [this.tay3[0], this.tay3[1] - 0.02, this.tay3[2]], [0.3 - p * 1.1, goc, 0.2], 1.15); }
+    } else {
+      const chay = g.phase === 'run' && b.speed > 0.5, n = chay ? d.kid(b.x, -b.z, H, BI, { view: 'back', stride: b.stride, running: true, arm: 0, mood: b.stumble > 0 ? 'lo' : 'cuoi', barefoot: true }, { id: 'bi' }) : d.tu(b.x, -b.z, H, BI, g.phase === 'settle' || g.phase === 'home' ? 'reo' : g.phase === 'caught' ? 'hai' : 'dung', { id: 'bi', yaw: b.back || g.phase === 'home' || g.phase === 'caught' ? 0 : Math.PI, net: g.phase === 'caught' ? 'lo' : 'cuoi2' });
+      if (n && g.hasDep) d.monThat('dep', n.tay(1), [0.2, Math.PI, 0], 1.15); if (b.stumble > 0) for (let i = 0; i < 3; i++) { const a = t * 7 + (i * TAU) / 3, q = P(b.x, 0, b.z); d.qua([q[0] + Math.cos(a) * 0.3, 1.5 + Math.sin(a * 2) * 0.04, q[2] + Math.sin(a) * 0.3], 0.05, '#ffd23f'); }
+    }
+    // Chiếc dép đang bay hay nằm trên sân
+    if (g.phase !== 'aim' && !g.hasDep) { const q = g.dep, roi = g.phase === 'fly' ? Math.max(0, 1 - g.t / 0.2) : 0, e = P(q.x, q.y + 0.06, q.z); d.monThat('dep', [e[0] + (this.tay3[0] - e[0]) * roi, e[1] + (this.tay3[1] - e[1]) * roi, e[2] + (this.tay3[2] - e[2]) * roi], q.y > 0.1 ? [q.rot, 0.3, q.rot * 0.4] : [0, q.rot, 0], 1.15); d.bongDat(P(q.x, 0, q.z), 0.12); if (g.phase === 'run') d.chi(P(q.x, 0, q.z), 0.35); }
+    if (g.phase === 'aim' && aim.active && aim.power >= MIN_POWER) { const v = launch(aim.angle + g.sway, aim.power), L = ((v.vy + Math.sqrt(v.vy * v.vy + 2 * GRAVITY * 0.4)) / GRAVITY) * g.previewShare; for (let i = 1; i <= 11; i++) { const e = (L * i) / 11, y = Math.max(0.06, 0.9 + v.vy * e - (GRAVITY / 2) * e * e); d.qua(P(v.vx * e, y, v.vz * e), 0.055 - i * 0.002, i % 2 ? '#ffd23f' : '#fff3c4'); } }
+    for (const [k, q] of [g.blocker, g.runner].entries()) if (q.on) d.thu(q.x, -q.z, 0.52 * MET, q.dir, { ten: k ? 'gamai' : 'ga', viec: q.speed || q.scared > 0 ? 'chay' : 'an', mieng: q.scared > 0 ? 1 : 0 }, { id: `ga${k}`, cao: q.y });
+    if (g.cho.on) { const q = g.cho, n = d.thu(q.x, -q.z, 0.62 * MET, q.dir, { ten: 'cho', mau: '#d99b52', mieng: q.xong && q.t < 0.9 ? 1 : 0 }, { id: 'cun' }); void n; }
+    this.vui = Math.max(0, this.vui - dt); if (g.phase === 'settle' || g.phase === 'home') this.vui = 1;
+    for (let i = 0; i < 8; i++) { const q = i % 2 ? 1 : -1, z = 2 + Math.floor(i / 2) * 2.1; d.tu(q * (4.4 + (i % 3) * 0.3), -z, (1.18 + (i % 3) * 0.06) * MET, NGUOI[4 + ((i * 3 + 1) % 10)].look, this.vui > 0 ? 'reo' : i % 3 ? 'votay' : 'vay', { id: `x${i}`, yaw: -q * 1.4, noi: this.vui > 0 || i % 4 === 0, net: 'cuoi2' }); } void c;
+  }
+  private huong = 0;
 
   private shadow(x: number, z: number, r: number, lift = 0) {
     const s = this.scale(z), c = this.c, k = 1 / (1 + lift * 0.5);
@@ -221,7 +263,7 @@ export class View {
 
   private timer(g: TatLon) {
     const c = this.c, k = g.deadline ? g.timeLeft / g.deadline : 0;
-    const w = 84, x = Math.min(this.w - w - 8, Math.max(8, this.px(g.teo.x, g.teo.z) - w / 2)), y = this.py(2.65, g.teo.z);
+    const w = 84, T = this.o(g.teo.x, 2.65, g.teo.z), x = Math.min(this.w - w - 8, Math.max(8, T[0] - w / 2)), y = Math.max(74, T[1]);
     c.fillStyle = INK; c.beginPath(); c.roundRect(x - 3, y - 3, w + 6, 16, 8); c.fill();
     c.fillStyle = '#6b5344'; c.beginPath(); c.roundRect(x, y, w, 10, 5); c.fill();
     c.fillStyle = k > 0.5 ? '#7cc04f' : k > 0.25 ? '#f3b52f' : '#e5482f';
@@ -247,7 +289,7 @@ export class View {
     c.font = '700 15px "Be Vietnam Pro", sans-serif';
     c.textAlign = 'center'; c.textBaseline = 'middle';
     const w = c.measureText(b.text).width + 24, h = 32;
-    const ax = this.px(g.teo.x, g.teo.z), ay = this.py(2.3, g.teo.z);
+    const [ax, ay0] = this.o(g.teo.x, 2.4, g.teo.z), ay = Math.max(this.d ? 150 : 0, ay0);
     const x = Math.min(this.w - w - 8, Math.max(8, ax - w / 2)), y = ay - h - 10;
     c.globalAlpha = Math.min(1, (b.life - b.t) / 0.2, b.t / 0.08);
     c.fillStyle = '#fffdf6'; c.strokeStyle = INK; c.lineWidth = 2.2; c.lineJoin = 'round';

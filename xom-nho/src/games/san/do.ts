@@ -71,3 +71,32 @@ export const roiQuay = (c: Clay) => { c.bar('#d9b061', [-0.3, 0.03, 0.06], [0.12
 /** Viên kẹo gói giấy bóng, tâm ở gốc. */
 export const vienKeo = (mau: string) => (c: Clay) => { c.ball(mau, 0, 0, 0, 0.09, 0.07, 0.07, 1); for (const q of [-1, 1]) c.at(q * 0.13, 0, 0, 0, 1, () => c.sheet(mau, 2, 2, (u, v) => [(u - 0.5) * 0.09 * 1, (v - 0.5) * 0.1 * (q > 0 ? 0.4 + u : 1.4 - u), 0])); c.soft(() => c.ball('#fffdf6', 0.02, 0.04, 0.045, 0.02, 0.02, 0.02, 0)); };
 export const giotNuoc = (c: Clay) => { c.ball('#3f9fd8', 0, 0, 0, 0.075, 0.075, 0.075, 1); c.cone('#3f9fd8', 0.068, 0.13, 0, 0.03, 0, 10); c.soft(() => c.ball('#e6f6ff', 0.025, 0.02, 0.055, 0.018, 0.025, 0.015, 0)); };
+/** Bao đay có vạch sơn màu của từng bạn, miệng bao ở ngang hông. */
+export const baoDay = (mau: string) => (c: Clay) => c.soft(() => { const f = (u: number, v: number): [number, number, number] => { const a = u * TAU, r = (0.262 - 0.05 * v + 0.03 * sin(v * PI)) * (1 + 0.055 * sin(a * 5 + v * 2.4) * (0.35 + v) + 0.03 * sin(a * 9 - v * 3)); return [cos(a) * r * 1.14, 0.015 + v * 0.57 - v * v * v * 0.07 * sin(a) * sin(a), sin(a) * r * 0.95]; }, sang = (h: string, k: number) => '#' + [1, 3, 5].map((i) => Math.round(Math.min(255, parseInt(h.slice(i, i + 2), 16) * k)).toString(16).padStart(2, '0')).join(''); c.sheet((u, v) => sang(v > 0.24 && v < 0.4 ? mau : v > 0.93 ? '#a5834b' : '#cdab70', 0.9 + 0.13 * sin(u * TAU * 5 + v * 2.4 + 1.2)), 40, 14, f, true); for (const g of [-1, 1]) c.ball('#bf9a5e', g * 0.27, 0.045, 0, 0.06, 0.045, 0.07, 1); c.cyl('#8a6a3a', 0.25, 0.26, 0.012, 0, 0.01, 0, 14); });
+/** Bó rơm nằm ngang chắn đường, dài theo trục z. */
+export const boRom = (c: Clay) => c.soft(() => { c.bar('#dfae4a', [0, 0.17, -0.42], [0, 0.17, 0.42], 0.165, 0.165, 12); for (let i = 0; i < 34; i++) { const a = i * 2.4, z = -0.4 + ((i * 0.37) % 0.62); c.bar(['#f0cf7a', '#cf9d3c', '#e6bd5e'][i % 3], [cos(a) * 0.168, 0.17 + sin(a) * 0.168, z], [cos(a + 0.2) * 0.176, 0.17 + sin(a + 0.2) * 0.176, z + 0.26], 0.012, 0.008, 4); } for (const z of [-0.2, 0.2]) c.bar('#a9803c', [0, 0.17, z - 0.022], [0, 0.17, z + 0.022], 0.178, 0.178, 12); c.soft(() => { for (const g of [-1, 1]) for (let i = 0; i < 11; i++) { const a = i * 2.4, r = 0.03 + (i % 4) * 0.035; c.bar(i % 2 ? '#f0cf7a' : '#cf9d3c', [cos(a) * r, 0.17 + sin(a) * r, g * 0.4], [cos(a) * r * 1.6, 0.17 + sin(a) * r * 1.6, g * (0.52 + (i % 3) * 0.05)], 0.012, 0.006, 4); } }); });
+/** Khúc mía tím có mắt. */
+export const khucMia = (c: Clay) => { c.bar('#7d3650', [0, 0, 0], [0, 0.46, 0], 0.036, 0.034, 10); for (let i = 0; i < 4; i++) c.bar('#d8c08a', [0, 0.05 + i * 0.12, 0], [0, 0.063 + i * 0.12, 0], 0.039, 0.039, 10); c.bar('#f3e6bd', [0, 0.458, 0], [0, 0.464, 0], 0.031, 0.031, 10); };
+/** Cột tre nhỏ có hai đầu cờ, làm cọc vòng lại. */
+export const cocCo = (c: Clay) => { c.bar(M.TRE, [0, 0, 0], [0, 1.5, 0], 0.03, 0.026, 8); for (let i = 0; i < 5; i++) c.bar(i % 2 ? '#fffdf6' : '#d3262f', [0, 0.1 + i * 0.13, 0], [0, 0.23 + i * 0.13, 0], 0.036, 0.036, 8); c.tri('#ffd23f', [0, 1.48, 0], [0, 1.18, 0], [0.42, 1.33, 0.03], true); };
+/** Kèn loe bằng đồng, miệng thổi ở gốc, loa quay về phía z dương. */
+export const kenLoa = (c: Clay) => { c.bar('#d9a326', [0, 0, 0], [0, 0, 0.4], 0.018, 0.03, 10); c.bar('#ffd23f', [0, 0, 0.38], [0, 0, 0.56], 0.032, 0.12, 14); c.ring('#c98a1a', 0.12, 0.014, 0, 0, 0.56, 0, 0); for (const z of [0.12, 0.2, 0.28]) c.ball('#8a5a12', 0, 0.03, z, 0.012, 0.012, 0.012, 0); };
+/** Cái mõ gỗ tròn, miệng xẻ ngang. */
+export const moGo = (c: Clay) => { c.ball('#a5612d', 0, 0, 0, 0.13, 0.1, 0.1, 2); c.box('#2b1408', 0.21, 0.024, 0.02, 0, -0.045, 0.086); c.ring('#7a4320', 0.03, 0.012, 0, 0.11, 0, 0, 0); };
+/** Giỏ tre đựng ếch, có quai. */
+export const gioEch = (c: Clay) => { c.cyl('#b98a45', 0.1, 0.17, 0.12, 0, 0.14, 0, 12); c.cyl('#c99c56', 0.17, 0.12, 0.14, 0, 0, 0, 12); for (const y of [0.05, 0.11, 0.17, 0.23]) c.ring('#8a5f27', y < 0.14 ? 0.12 + y * 0.35 : 0.215 - y * 0.42, 0.008, 0, y, 0); c.ring('#7a5320', 0.105, 0.012, 0, 0.265, 0); };
+/** Cọc gỗ lim đầu bịt sắt, gốc ở y = -0.6. */
+export const cocLim = (c: Clay) => { c.bar('#6b4326', [0, -0.6, 0], [0.05, 0.46, 0], 0.085, 0.075, 8); c.bar('#b9c3c7', [0.05, 0.45, 0], [0.085, 0.78, 0], 0.078, 0.006, 8); c.bar('#7f898d', [0.047, 0.42, 0], [0.052, 0.48, 0], 0.086, 0.086, 8); };
+/** Thuyền chiến của giặc, mũi quay về phía z dương. */
+export const thuyenGiac = (c: Clay) => { M.boat(c, { l: 1.75, w: 0.56, col: '#7c4a2a', sail: '#3a4a78', cabin: true }); c.at(0, 0, -0.62, 0, 1, () => { c.bar(M.TRE, [0, 0.2, 0], [0, 0.95, 0], 0.014); c.sheet('#22283a', 3, 1, (u, v) => [u * 0.36, 0.95 - v * 0.2, sin(u * 5) * 0.03], true); }); };
+export const thuyenMac = (c: Clay) => { M.boat(c, { l: 1.75, w: 0.56, col: '#7c4a2a', sail: '#fffdf6', cabin: true }); };
+/** Thuyền nhẹ của quân ta: hai tay chèo, cờ đỏ. */
+export const thuyenTa = (c: Clay) => { M.boat(c, { l: 1.35, w: 0.42, col: '#d9a94f', row: 2, crew: { ao: '#8a3a2c', quan: '#4a3a30', mu: 'khan' } }); c.bar(M.TRE, [0, 0.15, -0.5], [0, 0.95, -0.5], 0.014); c.sheet('#d3262f', 4, 1, (u, v) => [u * 0.42, 0.95 - v * 0.26, -0.5 + sin(u * 5) * 0.04], true); };
+/** Cồn cát mọc lau giữa dòng. */
+export const conCat = (c: Clay) => { c.ball('#c9b98a', 0, 0, 0, 1.15, 0.14, 0.85, 2); c.ball('#7ba35a', 0, 0.05, 0, 0.8, 0.15, 0.55, 1); c.soft(() => { for (let i = 0; i < 9; i++) { const a = i * 2.4, r = 0.12 * Math.sqrt(i) * 1.6, x = cos(a) * r, z = sin(a) * r; c.bar('#8f9a4a', [x, 0.1, z], [x + 0.08, 0.75 + (i % 3) * 0.1, z], 0.014, 0.008, 4); c.ball('#f3ead2', x + 0.1, 0.84 + (i % 3) * 0.1, z, 0.04, 0.12, 0.04, 0); } }); };
+/** Lính ta đứng trên bờ. */
+export const linhBo = (c: Clay) => { M.person(c, M.LINH); };
+/** Rổ tre nông đựng quân đã ăn, miệng rộng 0,5 mét. */
+export const roQuan = (c: Clay) => { c.cyl('#c99c56', 0.25, 0.17, 0.1, 0, 0, 0, 18); c.cyl('#8a5f27', 0.225, 0.225, 0.004, 0, 0.098, 0, 18); for (const [y, r] of [[0.02, 0.184], [0.05, 0.212], [0.096, 0.25]] as const) c.ring(y > 0.09 ? '#e2bb75' : '#a5752f', r, y > 0.09 ? 0.016 : 0.007, 0, y, 0, PI / 2); };
+/** Hòn đá sần, bán kính 1. */
+export const hoDa3 = (c: Clay) => { c.ball('#9b9384', 0, 0.35, 0, 1, 0.68, 0.9, 0); c.ball('#b3aa98', -0.28, 0.6, -0.12, 0.56, 0.4, 0.5, 0); c.ball('#7d7567', 0.5, 0.2, 0.4, 0.5, 0.36, 0.42, 0); };

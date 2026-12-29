@@ -105,6 +105,8 @@ export interface Game {
   cham?(): void;
   /** Nút phóng to, thu nhỏ của trò 3D: `z` là 1 thì như thường, trò tự đưa máy quay lại gần hay ra xa. */
   phong?(z: number): void;
+  /** Trò 3D tự có máy quay: nhận góc xoay quanh sân và góc ngửa máy (rađian), để cũng có nút xoay 360 độ. */
+  xoay?(a: number, b: number): void;
   /** Nút phóng to của trò vẽ phẳng: khung chung phóng cả sân quanh điểm này, thường là chỗ nhân vật đang đứng. */
   tam?(): readonly [number, number];
   /** Cả trò chỉ bấm nút và kéo cần trên màn, không chạm vào vật trong cảnh: điểm chạm giữ nguyên theo màn hình khi phóng to. */
@@ -227,14 +229,14 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
 
   const phong = new Phong($('[data-phong]')!, info.id);
   let san3: San3D | null = null, dangTaiSan = false, choVe = false, chamCu = [0, 0, 0, 0];
-  const xoayTay = new XoayTay($('[data-phong]')!, (a, b) => san3?.xoay(a, b));
-  const sv = () => (game?.san ? san3 : null);
+  const xoayTay = new XoayTay($('[data-phong]')!, (a, b) => (game?.xoay ? game.xoay(a, b) : san3?.xoay(a, b)));
+  const sv = () => (game?.san ? san3 : null), xoayDuoc = () => !!sv() || !!game?.xoay;
   /** Dựng sân 3D lúc còn ở bảng chọn mức. Máy yếu quá hay mạng hỏng thì thôi, chơi trên tranh phẳng. */
   const taiSan = () => {
     if (san3 || dangTaiSan || khongCard()) return; dangTaiSan = true;
     void Promise.all([import('../games/san/san-3d.ts'), napNguoi()]).then(([m, ok]) => { if (!ok || !root.isConnected) return; san3 = new m.San3D(scene); if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__san = san3; if (sv()) { nhapPhong(); if (!loop.running) render(0); } }).catch((e) => console.warn('Chưa dựng được sân 3D', e));
   };
-  const nhapPhong = () => { const d = sv(); phong.khoang(d ? [0.72, 2.8] : game.phong ? [0.62, 2.1] : game.tam ? [1, 2.2] : null); xoayTay.hien(!!d); if (d) { bg.style.transform = ''; d.phong = phong.z; } else game.phong?.(phong.z); };
+  const nhapPhong = () => { const d = sv(); phong.khoang(d ? [0.72, 2.8] : game.phong ? [0.62, 2.1] : game.tam ? [1, 2.2] : null); xoayTay.hien(xoayDuoc()); if (d) { bg.style.transform = ''; d.phong = phong.z; } else game.phong?.(phong.z); };
   let w = 0, h = 0, quality = 1, netNen = 1, yenLau = 0;
   /**
    * Ngón nào đang chạm: mã của trình duyệt đổi ra số thứ tự 1, 2, 3. Trò chơi chỉ được biết số thứ tự.
@@ -262,7 +264,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const soThat = () => (practice ? 1 : K()?.chuyen ? soBan : n);
   let promptText = '', dayNhac = 0;
   /** Điện thoại xoay ngang: lời nhắc nằm chung hàng với các nút, nên đặt vào đúng khoảng còn trống giữa hai nhóm nút. */
-  const choNhac = () => { promptEl.style.left = promptEl.style.maxWidth = promptEl.style.top = ''; if (h > 479 || w < h || info.id === 'tha-dieu') return; const bg = root.querySelector('.bang')?.getBoundingClientRect(); if (bg?.width) { promptEl.style.top = `${bg.bottom + 6}px`; return; } let a = 0, b = w; for (const e of $('.hud')!.children) { const r = e.getBoundingClientRect(); if (!r.width) continue; if (r.left + r.width / 2 < w / 2) a = Math.max(a, r.right); else b = Math.min(b, r.left); } if (b - a > 150) { promptEl.style.left = `${(a + b) / 2}px`; promptEl.style.maxWidth = `${Math.min(b - a - 14, w * 0.44)}px`; } };
+  const choNhac = () => { promptEl.style.left = promptEl.style.maxWidth = promptEl.style.top = promptEl.style.bottom = ''; if (h > 479 || w < h || info.id === 'tha-dieu') return; const bg = root.querySelector('.bang')?.getBoundingClientRect(); if (bg?.width) { promptEl.style.top = `${bg.bottom + 6}px`; promptEl.style.bottom = 'auto'; return; } let a = 0, b = w; for (const e of $('.hud')!.children) { const r = e.getBoundingClientRect(); if (!r.width) continue; if (r.left + r.width / 2 < w / 2) a = Math.max(a, r.right); else b = Math.min(b, r.left); } if (b - a > 150) { promptEl.style.left = `${(a + b) / 2}px`; promptEl.style.maxWidth = `${Math.min(b - a - 14, w * 0.44)}px`; } };
   // Mảng cấp sẵn, dùng lại liên tục để trình duyệt không phải dọn bộ nhớ giữa ván.
   const floats: Float[] = Array.from({ length: 10 }, () => ({ text: '', x: 0, y: 0, t: 9, life: 1, size: 20, color: '#fff' }));
   const dust: Dust[] = Array.from({ length: 48 }, () => ({ x: 0, y: 0, vx: 0, vy: 0, t: 9, life: 1, r: 1, color: '' }));
@@ -325,7 +327,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     bang(ds, toi) {
       const s = ds.map((d, i) => `<span class="${i === toi && ds.length > 1 ? 'on' : ''}" style="--m:${d.mau}"><small>${d.ten}</small><b>${d.diem}</b></span>`).join('');
       if (s === bangCu) return;
-      bangCu = bangEl.innerHTML = s; bangEl.hidden = false; stageEl.classList.add('co-bang');
+      bangCu = bangEl.innerHTML = s; const moi = bangEl.hidden; bangEl.hidden = false; stageEl.classList.add('co-bang'); if (moi && promptText) choNhac(); // lời nhắc hiện trước bảng điểm thì dời xuống dưới bảng
     },
     tongKet(diem, sub, delay = 1.2, them) { if (!done) { done = { value: 0, sub, won: true, diem, them }; wait = delay; } },
     moBang(ve) {
@@ -371,7 +373,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   };
 
   const render = (dt: number) => {
-    const d3 = sv(), phang = d3 ? undefined : game.tam, z0 = phong.z; phong.nhip(dt, w, h, phang?.()); if (d3) { xoayTay.nhip(dt); d3.phong = phong.z; datGhim(null); d3.mo(game.san!, w, h, dt, game.tam?.()); choVe = true; }
+    const d3 = sv(), phang = d3 ? undefined : game.tam, z0 = phong.z; phong.nhip(dt, w, h, phang?.()); if (d3 || game.xoay) xoayTay.nhip(dt); if (d3) { d3.phong = phong.z; datGhim(null); d3.mo(game.san!, w, h, dt, game.tam?.()); choVe = true; }
     c.setTransform(quality, 0, 0, quality, 0, 0);
     c.clearRect(0, 0, w, h);
     if (phang) { chinhNen(dt); const q = quality * phong.z; c.setTransform(q, 0, 0, q, quality * phong.x, quality * phong.y); datGhim(phong.z > 1.001 ? c : null, quality); } else if (z0 !== phong.z) game.phong?.(phong.z);
@@ -569,7 +571,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     unlockAudio();
     if (paused) { paused = false; stage.prompt(''); loop.start(); return; }
     if (!over.hidden || (e.target as Element).closest('.round')) return;
-    if (sv()) { // chuột phải, ngón rê ở nửa trên màn hình, hay ngón thứ hai là để xoay máy quay
+    if (xoayDuoc()) { // chuột phải, ngón rê ở nửa trên màn hình, hay ngón thứ hai là để xoay máy quay
       const r = stageEl.getBoundingClientRect(), tren = game.chamMan && stage.nguoi < 2 && e.clientY - r.top < h * 0.46;
       if (e.button === 2 || tren || (ngon.size && !game.nhieuNgon && !game.nhieuTay && e.pointerType !== 'mouse')) { if (tren && e.button !== 2 && !ngon.size) chamTren.set(e.pointerId, [e.clientX, e.clientY, e.timeStamp]); xoayTay.xuong(e.pointerId, e.clientX, e.clientY); try { stageEl.setPointerCapture(e.pointerId); } catch { /* ngón đã nhấc */ } return; }
     }
@@ -601,7 +603,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
       if (e.type === 'keyup') giuPhim.delete(e.code); else if (over.hidden) { giuPhim.add(e.code); e.preventDefault(); unlockAudio(); }
       const v = [...giuPhim].reduce((s, k) => [s[0] + PHIM[k][0], s[1] + PHIM[k][1]], [0, 0]); game.phim(Math.sign(v[0]), Math.sign(v[1])); return;
     }
-    if ((e.code === 'KeyQ' || e.code === 'KeyE') && sv() && !e.ctrlKey && !e.altKey && !e.metaKey) { xoayTay.datPhim(e.type === 'keydown' && over.hidden ? (e.code === 'KeyQ' ? 1 : -1) : 0); return; }
+    if ((e.code === 'KeyQ' || e.code === 'KeyE') && xoayDuoc() && !e.ctrlKey && !e.altKey && !e.metaKey) { xoayTay.datPhim(e.type === 'keydown' && over.hidden ? (e.code === 'KeyQ' ? 1 : -1) : 0); return; }
     if ((e.key === 'Shift' || e.key === 'Control' || (e.key.toLowerCase() === 'e' && !e.ctrlKey && !e.altKey && !e.metaKey)) && game.phu && over.hidden) { if (!e.repeat) { e.preventDefault(); unlockAudio(); game.phu(e.key === 'Shift' ? 'nhanh' : e.key === 'Control' ? 'cui' : 'them', e.type === 'keydown'); } return; }
     if (e.code !== 'Space' || e.repeat || !over.hidden || (e.target as Element).closest?.('button, a')) return;
     e.preventDefault();

@@ -1,4 +1,5 @@
 // Hình vẽ riêng của trò bắn bi: bi thủy tinh, bàn tay búng, vòng, lỗ, tam giác vạch trên đất.
+import { CanvasTexture, Mesh, MeshPhongMaterial, SphereGeometry, SRGBColorSpace } from 'three';
 import { INK, star, type Ctx } from '../../art/figures.ts';
 import { hinhBi } from '../../art/props.ts';
 import { hinh } from '../../art/vat-that.ts';
@@ -34,6 +35,12 @@ export function thanBi(c: Ctx, r: number, mau: [string, string, string]) {
     }
   }
   c.restore(); c.globalAlpha = 1;
+}
+/** Viên bi thủy tinh tròn thật, bán kính 1, ruột ba cánh hoa xoắn quanh. */
+export function bi3(mau: [string, string, string]) {
+  const [kinh, hoa, phu] = mau, W = 192, H = 96, el = document.createElement('canvas'); el.width = W; el.height = H; const c = el.getContext('2d')!, g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, pha(kinh, -0.2)); g.addColorStop(0.5, pha(kinh, 0.3)); g.addColorStop(1, pha(kinh, -0.2)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  for (const [m, le, day] of [[hoa, 0, 0.5], [phu, 0.17, 0.2]] as const) { c.fillStyle = m; for (let i = -1; i < 4; i++) { c.beginPath(); for (let k = 0; k <= 20; k++) { const v = k / 20, x = ((i + le) / 3 + v * 0.42 - day * 0.17 * Math.sin(v * Math.PI)) * W; if (k) c.lineTo(x, v * H); else c.moveTo(x, 0); } for (let k = 20; k >= 0; k--) { const v = k / 20; c.lineTo(((i + le) / 3 + v * 0.42 + day * 0.17 * Math.sin(v * Math.PI)) * W, v * H); } c.fill(); } }
+  const t = new CanvasTexture(el); t.colorSpace = SRGBColorSpace; const m = new Mesh(new SphereGeometry(1, 22, 16), new MeshPhongMaterial({ map: t, shininess: 130, specular: '#ffffff', emissive: '#3a2a20' })); m.castShadow = true; return m;
 }
 /** Lớp bóng loáng đứng yên phía trên thân bi. */
 export function bongBi(c: Ctx, r: number) {

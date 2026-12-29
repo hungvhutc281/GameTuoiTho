@@ -58,7 +58,7 @@ export interface CanhSan {
   /** Bày người và vật. `c` là tấm trong suốt nằm trên cùng, theo toạ độ màn hình. */
   ve(d: San3D, c: Ctx, dt: number): void;
 }
-export interface Cho { /** Chân cách mặt đất bao nhiêu điểm. */ cao?: number; /** Lùi ra sau (âm) hay ra trước, tính bằng điểm; chỉ cho sân nhìn ngang. */ z?: number; /** Mặt quay về hướng nào (rađian, 0 là về phía người xem). */ yaw?: number; /** Tay chân tính theo chính người ấy (x dương là bên phải của bạn ấy), dùng ở sân nhìn ngang. */ than?: boolean; /** Xoay người ngay theo `yaw`, không quay từ từ. */ gap?: boolean; /** Tên riêng, để hai bạn mặc giống nhau không đổi chỗ cho nhau. */ id?: string; /** Ngả cả người ra trước quanh bàn chân, rađian. */ do_?: number; /** Sửa thêm vào dáng: chỗ hai bàn tay (thước 100 của tranh), khom, nói... */ dang?: Partial<Dang> }
+export interface Cho { /** Chân cách mặt đất bao nhiêu điểm. */ cao?: number; /** Lùi ra sau (âm) hay ra trước, tính bằng điểm; chỉ cho sân nhìn ngang. */ z?: number; /** Mặt quay về hướng nào (rađian, 0 là về phía người xem). */ yaw?: number; /** Tay chân tính theo chính người ấy (x dương là bên phải của bạn ấy), dùng ở sân nhìn ngang. */ than?: boolean; /** Xoay người ngay theo `yaw`, không quay từ từ. */ gap?: boolean; /** Tên riêng, để hai bạn mặc giống nhau không đổi chỗ cho nhau. */ id?: string; /** Ngả cả người ra trước quanh bàn chân, rađian. */ do_?: number; /** Ngả cả người sang bên phải của bạn ấy, rađian. */ nghieng?: number; /** Sửa thêm vào dáng: chỗ hai bàn tay (thước 100 của tranh), khom, nói... */ dang?: Partial<Dang> }
 
 interface NguoiSan { dung?: boolean; m: Mau; x: number; z: number; vx: number; vz: number; yaw: number; khung: number; moi: boolean; d: Dang | null; tuoi: boolean }
 interface ConSan { s: ThuSong; goc: Group; x: number; z: number; v: number; nhip: number; yaw: number; khung: number; pha: number }
@@ -117,7 +117,7 @@ export class San3D {
     const p = this.k.toiDat(px, py); if (!p) return [this.x0 - sin(MAY.a) * 40 * m, this.y0 - cos(MAY.a) * 40 * m]; return [this.x0 + p[0] * m, this.y0 + p[2] * m];
   }
   /** Chỗ hiện chữ bay: ngay trên đầu người đang đứng quanh đó. */
-  choChu(x: number, y: number): [number, number] { const m = this.met, p = this.g?.kieu === 'ngang' ? this.P(x, y) : this.P(x, y + m * 0.9, m * 1.35), q = this.man(p); const le = min(120, this.w * 0.29); return [kep(q[0], le, this.w - le), kep(q[1], 90, this.h - 60)]; }
+  choChu(x: number, y: number): [number, number] { const m = this.met, p = this.g?.kieu === 'ngang' ? this.P(x, y) : this.P(x, y + m * 0.9, m * ((this.g?.cao ?? 0) > 2 ? this.g!.cao! - 0.35 : 1.35)), q = this.man(p); const le = min(120, this.w * 0.29); return [kep(q[0], le, this.w - le), kep(q[1], 90, this.h - 60)]; }
 
   // ---------- Máy quay ----------
   xoay(da: number, du = 0) { this.dichGoc += da; this.dichNgua = kep(this.dichNgua + du, -0.62, 0.6); }
@@ -167,7 +167,7 @@ export class San3D {
     const s = h / this.met / (100 * m.u); m.goc.scale.setScalar(s); m.goc.position.set(...p); m.goc.rotation.set(0, yaw, 0); this.dem++;
     // Sân đông thì mỗi khung chỉ dời khớp cho nửa số bạn, còn chỗ đứng vẫn đi từng khung
     if (!n.d || this.demCu < 13 || !((this.dem + this.so) & 1) || n.dung) { n.dung = false; if (!tu) datDang(m, d, this.t); else { thaTayTu(m.n); for (const v of m.do_.values()) v.visible = false; cuChi(m.n, tu.ten, tu.t ?? this.t + m.lech, tu.noi, tu.tay); m.n.mat = VE_MAT[tu.net ?? 'vui2']; if (tu.noi) { const e = abs(sin(this.t * 7.3 + m.lech) * 0.6 + sin(this.t * 11.7) * 0.4); m.n.mat = { ...m.n.mat, ha: 0.1 + e * 0.55, cuoi: 0.5 }; } m.n.nhip(0); } }
-    m.goc.rotation.set(o.do_ ?? 0, yaw, 0, 'YXZ'); n.d = d;
+    m.goc.rotation.set(o.do_ ?? 0, yaw, o.nghieng ?? 0, 'YXZ'); n.d = d;
     M0.makeScale((h / this.met) * 0.2, 1, (h / this.met) * 0.17).setPosition(p[0], (this.g!.kieu === 'ngang' ? 0 : 0) + 0.022, p[2]); this.bong.them(M0, '#1c0f08'); return new Nguoi3(n);
   }
   kid(x: number, y: number, h: number, l: KidLook, p: KidPose, o: Cho = {}) { return this.nguoi(x, y, h, l, dangKid(p), o); }

@@ -4,8 +4,9 @@ import { thoai } from '../../am/thoai.ts';
 import { keu, sanVat } from '../../am/vat.ts';
 import { play, type Game, type Info, type Stage } from '../../engine/shell.ts';
 import { clamp, pick } from '../../engine/util.ts';
+import { MAY } from '../../engine/util.ts';
 import { MAX_ANGLE, MIN_POWER, TatLon, type GameEvent } from './logic.ts';
-import { View, type Aim } from './view.ts';
+import { MET, View, type Aim } from './view.ts';
 
 const LINES = {
   hello: ['Ném đi, tớ canh lon cho!', 'Trúng được mới là lạ nhé!'],
@@ -31,6 +32,9 @@ export function create(s: Stage): Game {
     let dx = startX - x, dy = y - startY; // kéo xuống dưới là ném lên trên
     if (dy < 0) { dx = -dx; dy = -dy; }   // người quen vuốt lên vẫn ném đúng hướng
     aim.power = Math.min(1, Math.hypot(dx, dy) / view.pull);
+    if (s.san) { // sân đang xoay thì đổi hướng kéo trên màn ra hướng ném ngoài sân
+      const S = Math.sin(MAY.a), C = Math.cos(MAY.a), vx = startX - x, vy = y - startY; let X = vx * C - vy * S, F = vx * S + vy * C; if (F < 0) { X = -X; F = -F; } dx = X; dy = F;
+    }
     aim.angle = clamp(Math.atan2(dx, Math.max(dy, 1)), -MAX_ANGLE, MAX_ANGLE);
   };
 
@@ -97,6 +101,7 @@ export function create(s: Stage): Game {
   };
 
   return {
+    san: { kieu: 'mat', nen: 'nau', lang: 'dinh', nghieng: s.h > s.w ? 27 : 23, met: () => MET, khung: () => { const x = s.h > s.w ? 2.7 : 3.4, chay = game.phase !== 'aim'; return chay ? [-x, -3.4, x, 2.2] : [-x, -(game.homeZ + 1.2) / 2 - 0.4, x, (game.homeZ + 1.2) / 2]; }, rong: () => [-5.2, -11.5, 5.2, 1.6], cao: 1.5, sat: 1, theo: 1, le: s.h > s.w ? [0.2, 0.16] : [0.18, 0.06], vach: (c) => { c.fillStyle = 'rgba(255,252,240,.9)'; c.fillRect(-4.6, -0.3, 9.2, 0.11); }, ve: (d, c, dt) => view.ve3(d, c, game, aim, dt) },
     layout: () => view.layout(),
     paint: (c) => view.paint(c),
     frame(dt, c) {
