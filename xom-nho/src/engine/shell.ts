@@ -262,7 +262,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const soThat = () => (practice ? 1 : K()?.chuyen ? soBan : n);
   let promptText = '', dayNhac = 0;
   /** Điện thoại xoay ngang: lời nhắc nằm chung hàng với các nút, nên đặt vào đúng khoảng còn trống giữa hai nhóm nút. */
-  const choNhac = () => { promptEl.style.left = promptEl.style.maxWidth = ''; if (h > 479 || w < h || info.id === 'tha-dieu') return; let a = 0, b = w; for (const e of $('.hud')!.children) { const r = e.getBoundingClientRect(); if (!r.width) continue; if (r.left + r.width / 2 < w / 2) a = Math.max(a, r.right); else b = Math.min(b, r.left); } if (b - a > 150) { promptEl.style.left = `${(a + b) / 2}px`; promptEl.style.maxWidth = `${Math.min(b - a - 14, w * 0.44)}px`; } };
+  const choNhac = () => { promptEl.style.left = promptEl.style.maxWidth = promptEl.style.top = ''; if (h > 479 || w < h || info.id === 'tha-dieu') return; const bg = root.querySelector('.bang')?.getBoundingClientRect(); if (bg?.width) { promptEl.style.top = `${bg.bottom + 6}px`; return; } let a = 0, b = w; for (const e of $('.hud')!.children) { const r = e.getBoundingClientRect(); if (!r.width) continue; if (r.left + r.width / 2 < w / 2) a = Math.max(a, r.right); else b = Math.min(b, r.left); } if (b - a > 150) { promptEl.style.left = `${(a + b) / 2}px`; promptEl.style.maxWidth = `${Math.min(b - a - 14, w * 0.44)}px`; } };
   // Mảng cấp sẵn, dùng lại liên tục để trình duyệt không phải dọn bộ nhớ giữa ván.
   const floats: Float[] = Array.from({ length: 10 }, () => ({ text: '', x: 0, y: 0, t: 9, life: 1, size: 20, color: '#fff' }));
   const dust: Dust[] = Array.from({ length: 48 }, () => ({ x: 0, y: 0, vx: 0, vy: 0, t: 9, life: 1, r: 1, color: '' }));
@@ -563,13 +563,15 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   function buong() { xoayTay.buong(); for (const [ma, so] of [...ngon]) { ngon.delete(ma); game.up?.(0, 0, false, so); } }
   const at = (e: PointerEvent) => { const r = stageEl.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, d = sv(); if (d) { if (game.chamMan) return [x, y] as const; const q = d.cham(x, y); chamCu = [q[0], q[1], x, y]; return q; } return game.tam && !game.chamMan ? [(x - phong.x) / phong.z, (y - phong.y) / phong.z] as const : [x, y] as const; };
   const lan = (e: WheelEvent) => { if (!over.hidden || phong.el.hidden) return; e.preventDefault(); phong.lan(e.deltaMode ? e.deltaY * 30 : e.deltaY); };
+  /** Ngón đặt ở nửa trên sân 3D: rê thì xoay máy, còn chạm rồi nhấc ngay thì vẫn là một lần chạm của trò. */
+  const chamTren = new Map<number, [number, number, number]>();
   const down = (e: PointerEvent) => {
     unlockAudio();
     if (paused) { paused = false; stage.prompt(''); loop.start(); return; }
     if (!over.hidden || (e.target as Element).closest('.round')) return;
     if (sv()) { // chuột phải, ngón rê ở nửa trên màn hình, hay ngón thứ hai là để xoay máy quay
       const r = stageEl.getBoundingClientRect(), tren = game.chamMan && stage.nguoi < 2 && e.clientY - r.top < h * 0.46;
-      if (e.button === 2 || tren || (ngon.size && !game.nhieuNgon && !game.nhieuTay && e.pointerType !== 'mouse')) { xoayTay.xuong(e.pointerId, e.clientX, e.clientY); try { stageEl.setPointerCapture(e.pointerId); } catch { /* ngón đã nhấc */ } return; }
+      if (e.button === 2 || tren || (ngon.size && !game.nhieuNgon && !game.nhieuTay && e.pointerType !== 'mouse')) { if (tren && e.button !== 2 && !ngon.size) chamTren.set(e.pointerId, [e.clientX, e.clientY, e.timeStamp]); xoayTay.xuong(e.pointerId, e.clientX, e.clientY); try { stageEl.setPointerCapture(e.pointerId); } catch { /* ngón đã nhấc */ } return; }
     }
     // Trên màn không còn ngón nào mà app vẫn tưởng còn: lần nhấc tay trước bị trình duyệt nuốt mất. Nhả ngón cũ ra, không thì cần đi bị kẹt luôn. Hai ngón đặt xuống cùng lúc thì không tính
     if (ngon.size && (e.pointerType === 'mouse' || !coCham ? e.isPrimary : !soCham && e.timeStamp - lucCham > 50)) buong();
@@ -584,7 +586,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   const move = (e: PointerEvent) => { if (xoayTay.di(e.pointerId, e.clientX, e.clientY)) return; const so = ngon.get(e.pointerId); if (so) game.move?.(...at(e), so); };
   const up = (e: PointerEvent) => {
     unlockAudio(); // iPhone đời cũ chỉ mở tiếng khi nhấc tay
-    if (xoayTay.len(e.pointerId)) return;
+    if (xoayTay.len(e.pointerId)) { const c = chamTren.get(e.pointerId); chamTren.delete(e.pointerId); if (c && e.type === 'pointerup' && e.timeStamp - c[2] < 320 && Math.hypot(e.clientX - c[0], e.clientY - c[1]) < 9 && !ngon.size && !paused && over.hidden) { game.down?.(...at(e), 1); if (!game.nhieuTay) game.up?.(...at(e), true, 1); } return; }
     const so = ngon.get(e.pointerId); if (!so) return;
     ngon.delete(e.pointerId);
     game.up?.(...at(e), e.type === 'pointerup', so);

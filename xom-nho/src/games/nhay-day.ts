@@ -2,10 +2,13 @@
 import { deo } from '../art/nguoi-deo.ts';
 import { tayO } from '../art/nguoi-that.ts';
 import { thung } from '../art/vat-that.ts';
-import { phat, sfx } from '../audio.ts';
+import { chanChay, phat, sfx } from '../audio.ts';
 import { BI, FRIENDS, HOA, TEO, kid, type Ctx } from '../art/figures.ts';
 import { drum, paintCourt, shade, vienSoi } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import type { San3D } from './san/san-3d.ts';
+import type { V3 } from '../stories/clay.ts';
+import { honSoi, trongCai } from './san/do.ts';
 import { TAU, clamp } from '../engine/util.ts';
 
 
@@ -82,11 +85,27 @@ export function create(s: Stage): Game {
     thung(c, Math.max(5, size * 0.042), () => { c.moveTo(x1, y1); c.bezierCurveTo(x1 + s.w * 0.12, my * 0.72 + hy * 0.28, x2 - s.w * 0.12, my * 0.72 + hy * 0.28, x2, y2); });
   };
 
+  // ---------- Sân 3D ----------
+  const ve3 = (d: San3D, c: Ctx, dt: number) => {
+    const S = coNguoi(), gy = s.h * 0.72, X = s.w / 2, A = S * 1.12, lo = tripped > 0, u = air < 0 ? 0 : air / hang(), lift = air < 0 ? 0 : 4 * u * (1 - u) * S * 0.36, bay = lift > 4, cx = 30 + 4 * Math.sin(angle), cy = -52 + 10 * Math.cos(angle);
+    const a = d.deo(X - A, gy, S, TEO, { quay: 1.4, nhun: 0.06, tay: [[-9, -40], lo ? [27, -42] : [cx, cy]], siet: true, mood: lo ? 'cuoi' : 'vui' }, { yaw: 1.25, id: 'q1' }), b = d.deo(X + A, gy, S, HOA, { quay: -1.4, nhun: 0.06, tay: [lo ? [-27, -42] : [-cx, cy], [9, -40]], siet: true, mood: 'vui' }, { yaw: -1.25, id: 'q2' });
+    if (a && b) { const p = a.tay(1), q = b.tay(0), k = Math.cos(angle), by = (p[1] + q[1]) / 2, R = (by - 0.03) * (k > 0 ? 1 : 1) + ((1 - k) / 2) * 0.42, ps: V3[] = []; for (let i = 0; i <= 20; i++) { const v = i / 20, r = Math.sin(v * Math.PI) ** 0.75 * R; ps.push([p[0] + (q[0] - p[0]) * v, lo ? Math.max(0.03, p[1] + (q[1] - p[1]) * v - r) : Math.max(0.025, p[1] + (q[1] - p[1]) * v - k * r), p[2] + (q[2] - p[2]) * v + (lo ? 0.16 * Math.sin(v * Math.PI) : -Math.sin(angle) * r)]); } d.day(ps, 0.017, '#d9a441'); if (k > 0.985 && !lo && dt) d.bui(X + (Math.random() - 0.5) * S * 0.7, gy, 1); }
+    const lech = doiT * S * 0.27, bx = X - lech, goc = xoay >= 0 ? Math.min(1, xoay) * TAU : 0;
+    d.deo(bx, gy, S, BI, { nhun: nhat > 0 ? 0.95 * Math.sin((nhat / 0.32) * Math.PI) : lo ? 0.3 : bay ? 0.02 : 0.1 + beatHit * 0.08, chan: bay ? [[-6, -13], [7, -8]] : undefined, tay: nhat > 0 ? [[-16, -44], [22, -22]] : lo ? [[-20, -58], [20, -58]] : bay ? [[-30, -60 - 14 * u], [30, -60 - 14 * u]] : [[-19, -46], [19, -46]], mood: lo ? 'lo' : clean >= 5 || xoay >= 0 ? 'cuoi' : 'vui' }, { yaw: goc, gap: xoay >= 0, cao: lift, id: 'ta', do_: lo ? 0.16 : 0 });
+    if (doiT > 0) { const px = X + lech + (1 - doiT) * S * 2.1, chay = doiT < 1; if (chay) d.kid(px, gy, S * 0.95, FRIENDS[1], { view: 'front', stride: clock * 12, running: true, arm: 0, mood: 'cuoi' }, { yaw: doi > 0 ? -1.5 : 1.5, z: (1 - doiT) * 0.9 * d.met, id: 'ban' }); else d.deo(px, gy, S * 0.95, FRIENDS[1], { nhun: bay ? 0.02 : 0.1, chan: bay ? [[-7, -8], [6, -13]] : undefined, tay: bay ? [[-29, -66], [29, -66]] : [[-19, -46], [19, -46]], mood: 'cuoi' }, { yaw: 0, cao: lift, id: 'ban' }); }
+    if (soi) { const e = Math.min(1, soi.t * 2.4), p = d.P(soi.x, gy, Math.abs(Math.sin(e * Math.PI * 2)) * (1 - e) * 60, 0.22 * d.met); d.vat('soi', honSoi, p, 0.7); d.vong([p[0], 0, p[2]], 0.17 + 0.03 * Math.sin(clock * 8), '#ffd23f', 0.04); }
+    const crowd = 2 + Math.min(4, Math.floor(beats / 8)); for (let i = 0; i < crowd; i++) { const q = [-1.05, 1.15, -0.5, 1.7, -1.6, 0.1][i]; d.tu(X + q * S * 0.95, gy, S * 0.95, FRIENDS[(i + 2) % FRIENDS.length], clean >= 5 ? 'reo' : i % 2 ? 'votay' : 'vay', { id: `x${i}`, z: -(1.75 + (i % 2) * 0.3) * d.met, yaw: -q * 0.25, noi: beatHit > 0.4, net: 'cuoi2' }); }
+    const pT = d.P(X + S * 0.62, gy, 0, -2.2 * d.met); if (!d.khuat(pT)) d.vat('trong', trongCai, pT, -0.2, 0.9 + beatHit * 0.04);
+    if (beats === 0 && !lo) { const o = d.P(X, gy, S * 0.55), m = d.man(o), r = (d.tiLe(o) / d.met) * S, left = clamp((TAU - angle) / TAU, 0, 1); c.strokeStyle = left < 0.24 ? '#ffd23f' : 'rgba(255,255,255,.8)'; c.lineWidth = 5; c.beginPath(); c.arc(m[0], m[1], r * (0.62 + left * 0.7), 0, TAU); c.stroke(); }
+  };
+
   return {
+    san: { kieu: 'ngang', nen: 'gach', lang: 'nha', nghieng: s.h > s.w ? 17 : 14, met: () => coNguoi() / 1.3, khung: () => { const S = coNguoi(), x = s.h > s.w ? 1.4 : 1.9; return [s.w / 2 - S * x, s.h * 0.72 - S * 1.55, s.w / 2 + S * x, s.h * 0.72]; }, rong: () => { const S = coNguoi(); return [s.w / 2 - S * 2.6, s.h * 0.72 - S * 1.6, s.w / 2 + S * 2.6, s.h * 0.72]; }, sau: 0.9, le: s.h > s.w ? [0.2, 0.17] : [0.17, 0.08], ve: ve3 },
     paint: (c, w, h) => paintCourt(c, w, h, h * 0.46, 'gach', 40),
     frame(dt, c) {
       step(dt);
       if (!over) s.prompt(beats === 0 && tripped <= 0 ? 'Chạm để nhảy khi dây sắp chạm đất' : s.fresh && !daXoay && beats > 3 && beats < 9 ? 'Đang bay mà chạm lần nữa là xoay một vòng!' : '');
+      if (doiT > 0 && doiT < 1) chanChay(0.2, 0.3, true); if (s.ve3(c)) return;
       const { w, h } = s, gy = h * 0.72, size = Math.min(h * 0.2, w * 0.42);
       // Khán giả đông dần
       const crowd = Math.min(5, Math.floor(beats / 8));

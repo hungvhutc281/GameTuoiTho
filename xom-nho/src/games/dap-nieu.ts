@@ -2,10 +2,14 @@
 import { gay, nutTo } from '../art/hoi.ts';
 import { tayO } from '../art/nguoi-that.ts';
 import { trongTay } from '../art/vat-that.ts';
-import { phat, sfx } from '../audio.ts';
+import { chanChay, phat, sfx } from '../audio.ts';
 import { BI, HOA, INK, TEO, kid, type Ctx } from '../art/figures.ts';
 import { paintCourt, pot, potSign, shade } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import { NGUOI } from '../engine/nguoi.ts';
+import type { San3D } from './san/san-3d.ts';
+import type { V3 } from '../stories/clay.ts';
+import { giotNuoc, vienKeo } from './san/do.ts';
 import { TAU, clamp, lerp, rand } from '../engine/util.ts';
 
 interface Keo { x: number; y: number; vx: number; vy: number; day: number; mau: string; a: number }
@@ -23,7 +27,7 @@ export function create(s: Stage): Game {
   // Đập trúng thì kẹo đổ ra, chạm mà nhặt; đủ sáu cái đổi được một gậy. Chưa chắc niêu nào thì gõ thử nghe tiếng.
   let keos: Keo[] = [], nhat = 0, tong = 0, goNghi = 0, nGo = 0, soGo = 0, dua = false;
   const doKeo = (x: number, y: number) => { const M = ['#e5482f', '#ffd23f', '#5fae4a', '#4fa6d8', '#e58ac0']; keos = Array.from({ length: 7 + s.level }, (_, i) => ({ x, y, vx: rand(-0.42, 0.42) * s.w, vy: rand(-260, -60), day: s.h * rand(0.6, 0.76), mau: M[i % 5], a: rand(0, 6) })); };
-  const nhatKeo = (px: number, py: number) => { let g = -1, d0 = 48; keos.forEach((k, i) => { const [x, y] = s.raMan(k.x, k.y), d = Math.hypot(x - px, y - py); if (d < d0) { d0 = d; g = i; } }); if (g < 0) return; const k = keos[g]; keos.splice(g, 1); nhat++; tong++; sfx.pickup(); if (nhat >= 6) { nhat = 0; if (sticks < 3) { s.lives(++sticks); s.float('Đủ sáu kẹo, đổi thêm một gậy!', s.w / 2, s.h * 0.5, '#b9f07c', 21, 1.4); } else s.float('Đầy túi kẹo rồi!', s.w / 2, s.h * 0.5, '#ffd23f', 24, 1.2); sfx.reo(); } else s.float(`Kẹo ${nhat}/6`, k.x, k.y - 24, '#ffd23f', 18, 0.5); };
+  const nhatKeo = (px: number, py: number) => { let g = -1, d0 = 48; keos.forEach((k, i) => { const [x, y] = raKeo(k), d = Math.hypot(x - px, y - py); if (d < d0) { d0 = d; g = i; } }); if (g < 0) return; const k = keos[g]; keos.splice(g, 1); nhat++; tong++; sfx.pickup(); if (nhat >= 6) { nhat = 0; if (sticks < 3) { s.lives(++sticks); s.float('Đủ sáu kẹo, đổi thêm một gậy!', s.w / 2, s.h * 0.5, '#b9f07c', 21, 1.4); } else s.float('Đầy túi kẹo rồi!', s.w / 2, s.h * 0.5, '#ffd23f', 24, 1.2); sfx.reo(); } else s.float(`Kẹo ${nhat}/6`, k.x, s.san ? keo3(k)[1] : k.y - 24, '#ffd23f', 18, 0.5); };
   const goThu = () => {
     nGo = 1; if (phase !== 'di' || over || goNghi > 0) return; goNghi = 1.3; soGo++; const X = s.w / 2, Y = s.h * 0.66, p = pots.find((q) => Math.abs(q.x - x) < half * 0.95);
     if (t < walk * 0.55) { phat('vut', { to: 0.3 }); s.float('Còn xa, gậy chưa chạm tới!', X, Y, '#ffe0b0', 19, 0.9); }
@@ -33,6 +37,27 @@ export function create(s: Stage): Game {
   };
   const veKeo = (c: Ctx, k: Keo) => { const r = Math.min(13, s.w * 0.03); c.save(); c.translate(k.x, k.y); c.rotate(k.a); c.fillStyle = k.mau; c.strokeStyle = INK; c.lineWidth = 2; for (const g of [-1, 1]) { c.beginPath(); c.moveTo(g * r * 0.8, 0); c.lineTo(g * r * 1.7, -r * 0.62); c.lineTo(g * r * 1.5, 0); c.lineTo(g * r * 1.7, r * 0.62); c.closePath(); c.fill(); c.stroke(); } c.beginPath(); c.ellipse(0, 0, r, r * 0.78, 0, 0, TAU); c.fill(); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 2.4; c.beginPath(); c.arc(0, 0, r * 0.5, 3.6, 5); c.stroke(); c.restore(); };
   const oNut = () => { const bh = Math.min(74, s.h * 0.11); return { go: { x: s.w * 0.245, w: s.w * 0.19 }, dap: { x: s.w * 0.45, w: s.w * 0.31 }, h: bh }; };
+
+  // ---------- Sân 3D: dàn tre treo niêu ở cuối sân, bạn nhỏ bịt mắt đi từ đầu sân tới ----------
+  const M3 = () => (s.w * 0.92) / 3.95, Y0 = () => s.h * 0.72, ZD = -2.6, CAO = 1.95, MAU = ['#e5482f', '#ffd23f', '#5fae4a', '#4fa6d8', '#e58ac0'], NKEO = MAU.map((m) => vienKeo(m));
+  /** Viên kẹo rơi: trong tranh là x, y; ngoài sân là ngang, sâu và cao. */
+  const keo3 = (k: Keo): [number, number, number] => { const z = ZD + 0.35 + clamp((k.day / s.h - 0.6) / 0.16, 0, 1) * 1.7, cao = clamp((k.day - k.y) / Math.max(1, k.day - barY() - 26), 0, 1.6) * (CAO - 0.5); return [k.x, Y0() + z * M3(), (cao + 0.07) * M3()]; };
+  const raKeo = (k: Keo) => { if (!s.san) return s.raMan(k.x, k.y); const q = keo3(k); return s.raMan(q[0], q[1], q[2]); };
+  const ve3 = (d: San3D, c: Ctx, dt: number) => {
+    const m = d.met, z = (v: number) => Y0() + v * m, L = d.P(s.w * 0.04, z(ZD)), R = d.P(s.w * 0.96, z(ZD)), bar = CAO + 0.62;
+    for (const p of [L, R]) { d.gay([p[0], 0, p[2] - 0.35], [p[0], bar + 0.18, p[2] + 0.04], 0.05, '#c9a04a'); d.gay([p[0], 0, p[2] + 0.35], [p[0], bar + 0.18, p[2] - 0.04], 0.05, '#b98a3e'); } d.gay([L[0] - 0.2, bar, L[2]], [R[0] + 0.2, bar, R[2]], 0.05, '#d9b061');
+    for (const p of pots) { const q = d.P(p.x, z(ZD)), a = Math.sin(clock * 2 + p.x) * 0.05; if (p.broken) { d.gay([q[0], bar, q[2]], [q[0] + Math.sin(clock * 4) * 0.04, CAO + 0.24, q[2]], 0.01, '#e9d3a0'); continue; } const dx = Math.sin(a) * 0.7; d.gay([q[0], bar, q[2]], [q[0] + dx, CAO + 0.02, q[2]], 0.01, '#e9d3a0'); d.monThat('nieu', [q[0] + dx, CAO - 0.36, q[2]], [0, clock * 0.4 + p.lac, a], 1.5); const b: V3 = [q[0] + dx, CAO - 0.62 + Math.sin(clock * 3 + p.lac) * 0.02, q[2] + 0.02]; if (phase === 'nhin' || phase === 'mo') d.vat(p.kind === 'keo' ? 'bkeo' : 'bnuoc', p.kind === 'keo' ? NKEO[0] : giotNuoc, b, Math.sin(clock * 1.6) * 0.7, 1.9); }
+    if (vo) { const q = d.P(vo.x, z(ZD)), nuoc = vo.kind === 'nuoc'; for (let i = 0; i < 26; i++) { const a = Math.random() * TAU, v = 0.6 + Math.random() * 1.7; if (nuoc && i > 7) d.k.tron.them(q[0], CAO - 0.2, q[2], Math.cos(a) * v * 0.7, 0.6, Math.sin(a) * v * 0.7, 0.05 + Math.random() * 0.04, '#4fa6d8', 0.9); else d.k.det.them(q[0], CAO - 0.2, q[2], Math.cos(a) * v, 1 + Math.random() * 1.4, Math.sin(a) * v, 0.07 + Math.random() * 0.06, nuoc || i % 3 ? '#b8653a' : MAU[i % 5], 1.2, 6); } vo = null; }
+    const k = phase === 'nhin' ? 0 : phase === 'di' ? clamp(t / walk, 0, 1) : 1, zz = lerp(0.9, ZD + 0.62, k), dap = phase === 'mo' ? 1 - swing : 0, bit = !(phase === 'nhin' && t < 0.9), len = phase === 'mo' ? Math.sin(Math.min(1, dap * 2.2) * Math.PI * 0.5) : 0, vui1 = phase === 'mo' && pots.some((p) => p.broken && p.kind === 'keo');
+    const L1 = { ...BI, hat: bit ? ('bitmat' as const) : undefined }, n = phase === 'di' ? d.kid(x, z(zz), 1.3 * m, L1, { view: 'back', stride: stride * 0.55, running: true, arm: 0, siet: true, mood: 'vui' }, { yaw: Math.PI, id: 'ta', dang: { toc: 1, tay: [[-17, -68], [20, -66 - Math.sin(clock * 3) * 5]] } }) : d.deo(x, z(zz), 1.3 * m, L1, { nhun: phase === 'mo' ? 0.1 : 0.05, tay: phase === 'mo' ? [[-20, -60], [16, -62 - (1 - Math.abs(len - 0.4)) * 40]] : [[-19, -44], [20, -50]], siet: true, mood: vui1 ? 'cuoi' : wet > 0 ? 'lo' : 'vui' }, { yaw: Math.PI, id: 'ta' });
+    if (n) { const h = n.tay(1), g = phase === 'mo' ? lerp(0.5, -1.15, swing) : 0.35 + Math.sin(clock * 2) * 0.06, e: V3 = [h[0] + 0.03, h[1] + Math.cos(g) * 0.95, h[2] - Math.sin(g) * 0.95]; d.gay([h[0], h[1] - Math.cos(g) * 0.1, h[2] + Math.sin(g) * 0.1], e, 0.02, '#d9b061'); }
+    for (const [i, look] of [HOA, TEO].entries()) d.tu(s.w * (i ? 0.95 : 0.05), z(ZD + 0.95), 1.22 * m, look, phase === 'mo' ? 'reo' : phase === 'di' ? 'chi' : 'vay', { id: `c${i}`, yaw: i ? -0.7 : 0.7, noi: phase === 'di', net: 'cuoi2' });
+    for (let i = 0; i < 6; i++) { const q = i < 3 ? -1 : 1; d.tu(s.w / 2 + q * 2.45 * m, z(-1.5 + (i % 3) * 0.95), (1.2 + (i % 3) * 0.05) * m, NGUOI[4 + ((i * 3 + 1) % 10)].look, vui1 ? 'reo' : i % 2 ? 'votay' : 'vay', { id: `x${i}`, yaw: -q * 1.35, noi: phase === 'di' || vui1, net: 'cuoi2' }); }
+    for (const o of keos) { const q = keo3(o), p = d.P(q[0], q[1], q[2]), i = Math.max(0, MAU.indexOf(o.mau)); d.vat(`keo${i}`, NKEO[i], p, [0, o.a, o.a * 0.5], 1.1); d.bongDat(p, 0.1); if (o.y >= o.day) d.vong(p, 0.2, '#ffd23f', 0.03, 0.8); }
+    if (wet > 0 && dt && Math.random() < 0.6) { const p = d.P(x, z(zz)); d.k.tron.them(p[0] + (Math.random() - 0.5) * 0.4, 1.3 * Math.random() + 0.2, p[2] + (Math.random() - 0.5) * 0.3, 0, -0.5, 0, 0.03, '#4fa6d8', 0.5); } void c;
+  };
+  let vo: Pot | null = null; // niêu vừa vỡ, chờ tung mảnh sành ra
+  const chanDi = chanChay(0.42, 0.3);
 
   const begin = () => {
     keos = []; goNghi = 0;
@@ -61,12 +86,12 @@ export function create(s: Stage): Game {
     phase = 'mo'; const early = t < walk; t = 0; swing = 1;
     const hit = early ? undefined : pots.find((p) => Math.abs(p.x - x) < half * 0.82);
     if (hit) {
-      hit.broken = true; phat('gay', { to: 0.6 }); sfx.smash(); s.shake(0.25); s.puff(hit.x, barY() + 20, 12, 7, '#b8653a'); navigator.vibrate?.(40);
-      if (hit.kind === 'keo') { got++; sfx.close(); sfx.reo(); doKeo(hit.x, barY() + 26); s.puff(hit.x, barY() + 30, 10, 6, '#ffd23f'); s.float('Trúng niêu kẹo!', hit.x, barY() - 40, '#ffd23f', 30, 1.4); }
-      else { wet = 1; sfx.splash(); phat('cuoi', { to: 0.8, tre: 0.4 }); s.puff(hit.x, barY() + 30, 14, 6, '#4fa6d8'); s.float('Ướt như chuột!', hit.x, barY() - 40, '#a9dcff', 28, 1.4); }
+      hit.broken = true; vo = hit; const yN = s.san ? Y0() + ZD * M3() : barY(); phat('gay', { to: 0.6 }); sfx.smash(); s.shake(0.25); s.puff(hit.x, yN + 20, 12, 7, '#b8653a'); navigator.vibrate?.(40);
+      if (hit.kind === 'keo') { got++; sfx.close(); sfx.reo(); doKeo(hit.x, barY() + 26); s.puff(hit.x, yN + 30, 10, 6, '#ffd23f'); s.float('Trúng niêu kẹo!', hit.x, yN - 40, '#ffd23f', 30, 1.4); }
+      else { wet = 1; sfx.splash(); phat('cuoi', { to: 0.8, tre: 0.4 }); s.puff(hit.x, yN + 30, 14, 6, '#4fa6d8'); s.float('Ướt như chuột!', hit.x, yN - 40, '#a9dcff', 28, 1.4); }
     } else {
       sticks--; if (!phat('vut')) sfx.whoosh(); phat('oa', { to: 0.55, tre: 0.2 }); s.lives(sticks);
-      s.float(early ? 'Vung gậy sớm quá!' : 'Đập trượt rồi!', s.w / 2, barY() - 40, '#ffb0a0', 28, 1.4);
+      s.float(early ? 'Vung gậy sớm quá!' : 'Đập trượt rồi!', s.w / 2, s.san ? Y0() + ZD * M3() : barY() - 40, '#ffb0a0', 28, 1.4);
       if (sticks <= 0) { over = true; s.finish(got, `${round - from} lần vung gậy`, 1.6); }
     }
     s.stat(0, got);
@@ -80,7 +105,7 @@ export function create(s: Stage): Game {
     nGo = Math.max(0, nGo - dt * 5); goNghi = Math.max(0, goNghi - dt); if (dua && phase !== 'mo') for (const p of pots) p.x = p.x0 + Math.sin(clock * 1.5 + p.lac) * half * 0.5;
     for (const k of keos) { if (k.y < k.day || k.vy < 0) { k.vy += 900 * dt; k.x = clamp(k.x + k.vx * dt, 20, s.w - 20); k.y += k.vy * dt; k.a += dt * 6; if (k.y >= k.day) { k.y = k.day; k.vy = k.vy > 160 ? -k.vy * 0.35 : 0; k.vx *= 0.5; } } }
     if (phase === 'mo') { if (t > (pots.some((p) => p.broken && p.kind === 'keo') ? (keos.length ? 3.4 : 0.9) : 1.45) && !over) begin(); return; }
-    stride += dt * 9;
+    stride += dt * 9; chanDi(dt, true);
     // Bịt mắt thì đi hay bị lệch
     const drift = Math.min(0.26, 0.045 + round * 0.012) * s.w * (Math.sin(clock * 0.9 + veer) + 0.6 * Math.sin(clock * 2.1 + veer * 2));
     x = clamp(x + (side * s.w * 0.31 + drift) * dt, s.w * 0.06, s.w * 0.94);
@@ -127,6 +152,7 @@ export function create(s: Stage): Game {
   };
 
   return {
+    san: { kieu: 'mat', nen: 'nau', lang: 'hoi', nghieng: s.h > s.w ? 24 : 18, met: M3, khung: () => { const m = M3(); return [s.w / 2 - 1.95 * m, Y0() + (ZD - 0.1) * m, s.w / 2 + 1.95 * m, Y0() + 0.8 * m]; }, rong: () => { const m = M3(); return [s.w / 2 - 4 * m, Y0() + (ZD - 3.4) * m, s.w / 2 + 4 * m, Y0() + 4 * m]; }, cao: 2.6, sat: s.h > s.w ? 0.98 : 1, theo: 0, le: s.h > s.w ? [0.2, 0.14] : [0.15, 0.2], ve: ve3 },
     paint(c, w, h) {
       paintCourt(c, w, h, h * 0.36, 'nau', 5);
       c.strokeStyle = INK; c.lineWidth = 13; c.lineCap = 'round'; const y = barY() - Math.min(w * 0.17, 74, h * 0.17) * 1.6;
@@ -136,7 +162,7 @@ export function create(s: Stage): Game {
     frame(dt, c) {
       step(dt);
       const { w, h } = s, ps = Math.min(half * 1.75, w * 0.17, h * 0.17);
-      if (phase !== 'di' || blind < 0.9) {
+      if (!s.ve3(c) && (phase !== 'di' || blind < 0.9)) {
         for (const p of pots) {
           if (p.broken) { c.strokeStyle = INK; c.lineWidth = 2; c.beginPath(); c.moveTo(p.x, barY() - ps * 1.6); c.lineTo(p.x, barY() - ps * 0.8); c.stroke(); continue; }
           pot(c, p.x, barY(), ps, '', Math.sin(clock * 2 + p.x) * 0.05); potSign(c, p.x, barY() + ps * 0.18, ps * 0.42, p.kind);
@@ -169,11 +195,11 @@ export function create(s: Stage): Game {
     },
     move(px, py) { if (phase === 'mo') nhatKeo(px, py); if (side) side = px < s.w / 2 ? -1 : 1; },
     up() { side = 0; },
-    chamMan: true, tam: () => [phase === 'nhin' ? s.w / 2 : x, s.h * (phase === 'di' ? 0.6 : 0.52)],
+    chamMan: true, tam: () => [phase === 'nhin' ? s.w / 2 : x, s.san ? Y0() - 1.4 * M3() : s.h * (phase === 'di' ? 0.6 : 0.52)],
     space(d) { if (d) strike(); },
     phu(_k, d) { if (d) goThu(); },
     phim(x) { side = Math.sign(x); },
-    soi: () => ({ phase, t, walk, x, half, pots: pots.map((p) => [p.x, p.kind, p.broken]), keos: keos.map((k) => s.raMan(k.x, k.y)), dua, sticks, got, over }),
+    soi: () => ({ phase, t, walk, x, half, pots: pots.map((p) => [p.x, p.kind, p.broken]), keos: keos.map((k) => raKeo(k)), dua, sticks, got, over }),
   };
 }
 

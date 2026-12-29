@@ -1,13 +1,16 @@
 // Kéo co: nghe trống hô "dô ta", chạm đúng nhịp để kéo; đội bạn giật mạnh thì giữ tay để ghì.
 import { tayXoay } from '../art/nguoi-that.ts';
 import { thung, trongTay } from '../art/vat-that.ts';
-import { phat, sfx } from '../audio.ts';
+import { chanChay, phat, sfx } from '../audio.ts';
 import { BI, FRIENDS, HOA, INK, TEO, kid, type Ctx, type KidLook } from '../art/figures.ts';
 import { deo } from '../art/nguoi-deo.ts';
 import { drum, paintCourt, shade } from '../art/props.ts';
 import { bunting } from '../art/que.ts';
 import { NGUOI } from '../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import type { San3D } from './san/san-3d.ts';
+import type { V3 } from '../stories/clay.ts';
+import { noDo, trongCai } from './san/do.ts';
 import { TAU, clamp, rand } from '../engine/util.ts';
 
 /** `keo`: sức kéo mỗi nhịp của đội bạn. `dep`, `duoc`: lệch bao nhiêu giây thì vẫn tính là đúng nhịp, tạm được. */
@@ -117,8 +120,23 @@ export function create(s: Stage): Game {
     });
   };
 
+  // ---------- Sân 3D ----------
+  const co3 = () => Math.min(s.h * 0.15, s.w * 0.27), dat = () => s.h * 0.54, lech3 = () => hien * co3() * 0.75, mat3 = (phe: 1 | -1) => (over || nghi > 0 ? ((phe === 1) === (pos > 0) ? 'cuoi' : 'lo') : ghi > 0 && phe === 1 && !giu ? 'lo' : 'vui');
+  const ve3 = (d: San3D) => {
+    const S = co3(), y = dat(), X = s.w / 2, nam: V3[] = [], run = Math.abs(pos - hien) > 0.02, vuiL = nghi > 0 || dung >= 4;
+    for (const [k, col, r] of [[0, '#fffdf6', 0.09], [-0.75, mauTa, 0.07], [0.75, mauBan, 0.07]] as const) { const p = d.P(X + k * S, y); d.vet([p[0], 0, -0.75], [p[0], 0, 0.75], r, col); }
+    for (const phe of [1, -1] as const) (phe === 1 ? traiDoi : phaiDoi).forEach((look, i) => {
+      const x = X - phe * S * (0.54 + i * 0.52) - lech3(), b = run ? Math.sin(clock * 9 + i * 1.7) * 5 : 0, luc = ghi > 0 ? 0.13 : 0, k = d.deo(x, y, S, look, { quay: phe * 1.45, nhun: 0.26 + mo * 0.12 + (ghi > 0 ? 0.16 : 0), chan: [[-15 + b, -3 - Math.max(0, b)], [13 + b, -3 - Math.max(0, -b)]], tay: phe === 1 ? [[13, -46], [25, -46]] : [[-25, -46], [-13, -46]], siet: true, mood: mat3(phe) }, { id: `k${phe}${i}`, yaw: phe * 1.3, z: -0.1 * d.met, do_: -(0.17 + mo * 0.11 + luc) * (phe === 1 ? 1 : 0.8) });
+      if (k) nam.push(k.tay(0), k.tay(1)); if (mo > 0.9 || (ghi > 0 && Math.random() < 0.1)) d.bui(x + phe * S * 0.14, y, 1);
+    });
+    if (nam.length > 1) { nam.sort((a, b) => a[0] - b[0]); const t0 = nam[0], t1 = nam[nam.length - 1], rung = ghi > 0 ? Math.sin(clock * 50) * 0.018 : 0, mx = d.P(X - lech3(), y)[0], cao = nam.reduce((a, p) => a + p[1], 0) / nam.length, giua: V3 = [mx, cao - 0.03 + rung, 0.05], ps: V3[] = [[t0[0] - 0.95, 0.03, 0.22], [t0[0] - 0.6, 0.05, 0.12], [t0[0] - 0.22, t0[1] * 0.62, t0[2]], ...nam.filter((p) => p[0] < mx), giua, ...nam.filter((p) => p[0] >= mx), [t1[0] + 0.22, t1[1] * 0.62, t1[2]], [t1[0] + 0.6, 0.05, 0.12], [t1[0] + 0.95, 0.03, 0.22]]; d.day(ps, 0.024, '#c79f62'); d.vat('no', noDo, giua, 0, 1.15); }
+    for (let i = 0; i < 6; i++) { const q = i - 2.5; d.tu(X + (q + Math.sign(q) * 0.55) * S * 0.72, y, S * 0.94, FRIENDS[(i * 2 + 1) % FRIENDS.length], vuiL ? 'reo' : i % 2 ? 'votay' : 'vay', { id: `x${i}`, z: -(2.1 + (i % 2) * 0.35) * d.met, yaw: -q * 0.12, noi: vuiL || i % 3 === 0, net: 'cuoi2' }); }
+    const p = d.P(X, y, 0, -2.5 * d.met); if (!d.khuat(p)) d.vat('trong', trongCai, p, 0, 1 + trong * 0.035); d.tu(X + S * 0.56, y, S, FRIENDS[4], 'trong', { id: 'gt', z: -2.35 * d.met, yaw: -1.35, net: 'vui2' });
+  };
+
   ghiBang();
   return {
+    san: { kieu: 'ngang', nen: 'co', lang: 'hoi', goc: s.h > s.w ? 0.42 : 0, nghieng: s.h > s.w ? 24 : 20, met: () => co3() / 1.3, khung: () => { const S = co3(), x = s.h > s.w ? 1.72 : 2.4; return [s.w / 2 - S * x, dat() - S * 1.35, s.w / 2 + S * x, dat()]; }, rong: () => { const S = co3(); return [s.w / 2 - S * 3.4, dat() - S * 1.35, s.w / 2 + S * 3.4, dat()]; }, sat: s.h > s.w ? 0.9 : 1, sau: s.h > s.w ? 0.5 : 1, le: s.h > s.w ? [0.22, 0.34] : [0.16, 0.34], ve: ve3 },
     nhieuTay: hai,
     paint(c, w, h) {
       paintCourt(c, w, h, h * 0.26, 'co', 40);
@@ -132,12 +150,13 @@ export function create(s: Stage): Game {
       step(dt);
       const { w, h } = s, y = h * 0.54, size = Math.min(h * 0.15, w * 0.27), ry = y - size * 0.45;
       if (!over) s.prompt(nghi > 0 ? '' : ghi > 0 ? (giu ? 'Giữ chặt, giữ chặt!' : 'Đè tay để ghì lại!') : t < 0 && nhip < 3 ? 'Nghe trống nào…' : hai ? (lau < 5 && keo === 1 ? s.nguoi === 4 ? 'Mỗi bên đủ hai bạn cùng chạm!' : `${NGUOI[0].ten} chạm trái, ${NGUOI[1].ten} chạm phải` : '') : s.fresh && dung < 3 ? 'Vòng khít vào nhau thì chạm!' : '', ghi > 0);
-      nam = []; doi(c, phaiDoi, -1, y - 4, size); doi(c, traiDoi, 1, y, size);
+      if (Math.abs(v) + Math.abs(pos - hien) > 0.09 && !over) chanChay(0.3, 0.26);
+      if (!s.ve3(c)) { nam = []; doi(c, phaiDoi, -1, y - 4, size); doi(c, traiDoi, 1, y, size);
       // Dây thừng và nơ đỏ
       const mx = w / 2 - hien * w * 0.13, rung = ghi > 0 ? Math.sin(clock * 50) * 1.6 : 0;
       nam.sort((a, b) => a[0] - b[0]); const dau: [number, number] = [mx - w * 0.47, y - 5], cuoi: [number, number] = [mx + w * 0.47, y - 9], di = [dau, ...nam, cuoi]; // đuôi dây thả xuống đất, qua từng nắm tay
       trongTay(c, nam, size * 0.02, () => thung(c, Math.max(6, size * 0.055), () => { c.moveTo(dau[0], dau[1]); for (let i = 1; i < di.length - 1; i++) { const p = di[i], q = di[i + 1], giua = p[0] < mx && q[0] > mx; if (giua) { c.lineTo(p[0], p[1]); c.quadraticCurveTo(mx, ry + rung + 2, q[0], q[1]); } else c.quadraticCurveTo(p[0], p[1], i === di.length - 2 ? q[0] : (p[0] + q[0]) / 2, i === di.length - 2 ? q[1] : (p[1] + q[1]) / 2); } }));
-      c.fillStyle = '#c9202a'; c.strokeStyle = 'rgba(92,10,14,.85)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(mx - 7, ry - 6); c.lineTo(mx + 7, ry - 6); c.lineTo(mx + 9, ry + 30); c.lineTo(mx, ry + 22); c.lineTo(mx - 9, ry + 30); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#c9202a'; c.strokeStyle = 'rgba(92,10,14,.85)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(mx - 7, ry - 6); c.lineTo(mx + 7, ry - 6); c.lineTo(mx + 9, ry + 30); c.lineTo(mx, ry + 22); c.lineTo(mx - 9, ry + 30); c.closePath(); c.fill(); c.stroke(); }
       // Vòng nhịp: hai vòng khít nhau là đúng nhịp
       s.tren(c, () => { const cy = h * 0.81, r = Math.min(58, h * 0.075, w * 0.15), { k: kNay, o } = lech(), tren = o < 0 ? -o / d.nhip : 1 - o / d.nhip;
       if (hai) { c.strokeStyle = 'rgba(255,253,246,.65)'; c.lineWidth = 3; c.setLineDash([4, 10]); c.beginPath(); c.moveTo(w / 2, h * 0.69); c.lineTo(w / 2, h); c.stroke(); c.setLineDash([]); }
@@ -162,8 +181,9 @@ export function create(s: Stage): Game {
     },
     down(x) { if (hai) { keoHai(x < s.w / 2 ? 1 : -1); return; } giu = true; keoDay(); },
     up() { giu = false; },
-    chamMan: true, tam: () => [s.w / 2 - hien * s.w * 0.13, s.h * 0.48],
+    chamMan: true, tam: () => [s.w / 2 - (s.san ? lech3() : hien * s.w * 0.13), s.h * 0.48],
     space(k) { if (hai) return; giu = k; if (k) keoDay(); },
+    soi: () => ({ ...lech(), t, da, ghi, ta, ban, pos, over, nghi }),
   };
 }
 

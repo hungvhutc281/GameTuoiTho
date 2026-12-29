@@ -6,6 +6,9 @@ import { deo } from '../art/nguoi-deo.ts';
 import { tayO } from '../art/nguoi-that.ts';
 import { TOP_COLORS, paintCourt, shade, top, whip } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import type { San3D } from './san/san-3d.ts';
+import type { V3 } from '../stories/clay.ts';
+import { conQuay, roiQuay } from './san/do.ts';
 import { veJoy } from '../engine/can.ts';
 import { Joy, TAU, clamp, dist, lerp, rand } from '../engine/util.ts';
 
@@ -21,7 +24,7 @@ export function create(s: Stage): Game {
   const ren = ngan('quay');
   let giat = 9, vut = 0, tayQ: [number, number] = [0, 0]; // giây từ lúc giật dây, đà vụt roi, bàn tay cầm quay
   const C = () => ({ x: s.w / 2, y: s.h * 0.56, r: Math.min(s.w * 0.45, s.h * 0.3) });
-  const K = 0.62; // vòng tròn trên đất nhìn nghiêng nên dẹt lại
+  let K = 0.62; // tranh phẳng: vòng tròn trên đất nhìn nghiêng nên dẹt lại; sân 3D thì tròn thật
   const size = () => s.w * 0.15;
   const off = (o: { x: number; y: number }) => { const q = C(); return Math.hypot(o.x - q.x, (o.y - q.y) / K) / q.r; };
 
@@ -128,7 +131,31 @@ export function create(s: Stage): Game {
     gay(c, hx - Math.cos(a) * 6 * m, hy - Math.sin(a) * 6 * m, ex, ey, 3.6 * m); c.lineCap = 'round'; for (const [mau, d] of [['#7a5a2c', 3], ['#e9d3a0', 1.7]] as const) { c.strokeStyle = mau; c.lineWidth = d; c.beginPath(); c.moveTo(ex, ey); if (v > 0.05) c.quadraticCurveTo(ex + 20 * m * v, ey - 14 * m, lerp(ex, me.x, v * 0.55), lerp(ey, me.y, v * 0.55)); else c.bezierCurveTo(ex - 10 * m, ey + 4 * m, ex - 12 * m, ey + 20 * m, ex - 6 * m, ey + 34 * m); c.stroke(); }
   };
 
+  // ---------- Sân 3D ----------
+  const M3 = () => C().r / 1.25, NAN = TOP_COLORS.map((m) => conQuay(m[0]));
+  const quay3 = (d: San3D, i: number, p: V3, spin: number, nx: number, nz: number, k = 0.44) => { const o = d.vat(`quay${i}`, NAN[i], p, 0, k); o.rotation.order = 'XZY'; o.rotation.set(nx, spin, nz); };
+  const ve3 = (d: San3D, _c: Ctx, dt: number) => {
+    const m = d.met, q = C(), O = d.P(q.x, q.y), by = q.y - q.r - 0.34 * m, k = clamp(giat / 0.28, 0, 1), v = Math.sin(vut * Math.PI), lac = Math.sin(clock * 3) * 2;
+    for (const p of whips) if (p.on && (p.t > 2 || Math.sin(clock * 16) > 0)) { const g = d.P(p.x, p.y); d.vat('roi', roiQuay, [g[0], 0.05 + Math.abs(Math.sin(clock * 3 + p.x)) * 0.06, g[2]], clock * 1.2, 1.15); d.vong(g, 0.34, '#b9f07c', 0.045); }
+    // Bạn nhỏ đứng mép vòng
+    const nhin = Math.atan2(me.x - q.x, me.y - by), n = !ready ? d.deo(q.x, by, 1.3 * m, BI, { nhun: 0.18, tay: [[-22, -48 - lac], [27, -62 + lac]], cam: [null, 'quay'], camTo: 1.7, siet: true, mood: 'vui' }, { yaw: 0, id: 'ta' })
+      : d.deo(q.x, by, 1.3 * m, BI, { nhun: 0.1 + v * 0.18, tay: [[-20, -42], k < 1 ? [30 - 26 * k, -62 + 16 * k] : [24 - v * 10, -56 - v * 34 + lac * 0.4]], siet: true, mood: over || me.e < 22 ? 'lo' : v > 0 ? 'cuoi' : 'vui' }, { yaw: clamp(nhin, -0.9, 0.9), id: 'ta', do_: v * 0.2 });
+    let t1: V3 = [O[0], 0.8, O[2] - 1.2]; if (n) { t1 = n.tay(1); if (!ready) { const t0 = n.tay(0); d.dayVong([t1[0], t1[1] - 0.04, t1[2] + 0.03], t0, 0.09, 0.008, '#e9d3a0', 10); d.day([t0, [t0[0] - 0.03, t0[1] - 0.12, t0[2] + 0.02], [t0[0] + 0.01, t0[1] - 0.25, t0[2]]], 0.007, '#e9d3a0'); }
+      else if (k >= 1) { const e = d.P(me.x, me.y), dx = e[0] - t1[0], dz = e[2] - t1[2], L = Math.hypot(dx, dz) || 1, len = 0.7 - v * 1.1, E: V3 = [t1[0] + (dx / L) * 0.34, t1[1] + len * 0.42, t1[2] + (dz / L) * 0.34]; d.gay([t1[0] - (dx / L) * 0.06, t1[1] - len * 0.07, t1[2] - (dz / L) * 0.06], E, 0.015, '#d9b061'); if (v > 0.05) d.dayVong(E, [E[0] + (e[0] - E[0]) * v, Math.max(0.12, E[1] * (1 - v) + 0.15), E[2] + (e[2] - E[2]) * v], -0.12, 0.007, '#e9d3a0', 9); else d.day([E, [E[0] + 0.03, E[1] - 0.14, E[2] + 0.02], [E[0] + 0.01, E[1] - 0.32, E[2] + 0.05], [E[0] + 0.05, E[1] - 0.48, E[2] + 0.03]], 0.007, '#e9d3a0'); } }
+    for (const o of [me, ...foes]) {
+      if (!o.on && o.out <= 0) continue; const p = d.P(o.x, o.y), weak = clamp(1 - o.e / 45, 0, 1), w1 = clock * (7 - weak * 3) + o.col, ng = 0.04 + weak * 0.32;
+      if (o === me && over) { quay3(d, 0, [p[0], 0.17, p[2]], 0, 0, 1.45); d.bongDat(p, 0.24); continue; }
+      const roi = o === me ? clamp(1 - giat / 0.3, 0, 1) : 0; if (roi > 0) { quay3(d, 0, [lerp(p[0], t1[0], roi), lerp(p[1], t1[1], roi) + Math.sin(roi * Math.PI) * 0.35, lerp(p[2], t1[2], roi)], o.a, 0.2, 0.3, 0.44 * (1 - roi * 0.45)); continue; }
+      d.bongDat(p, 0.2); if (o === me) { const kk = o.e / 100; d.cung(p, 0.33, 1, '#4a3a2c', 0.011); d.cung([p[0], 0.012, p[2]], 0.33, kk, kk > 0.5 ? '#7cc04f' : kk > 0.25 ? '#f3b52f' : '#e5482f', 0.024); if (safe > 0 && Math.sin(clock * 26) < 0) continue; }
+      if (o.on) quay3(d, o.col, p, o.a, Math.cos(w1) * ng + clamp(o.vy / (4 * m), -0.22, 0.22), Math.sin(w1) * ng - clamp(o.vx / (4 * m), -0.22, 0.22)); else quay3(d, o.col, [p[0], 0.12, p[2]], o.a, 0, 1.4 * (1 - o.out / 0.8)); if (o.on && dt && Math.random() < 0.05 + Math.hypot(o.vx, o.vy) / (40 * m)) d.bui(o.x, o.y, 1);
+    }
+    if (!ready) { const kk = (clock * 0.9) % 1; d.mui([O[0] - 0.75, 0, O[2]], Math.PI / 2, 0.35 + kk * 1.15, '#fff3c4', 1 - kk * 0.7); }
+    if (joy.on && ready) { const p = d.P(me.x, me.y), L = Math.hypot(joy.x, joy.y); if (L > 0.1) d.mui([p[0] + (joy.x / L) * 0.36, 0, p[2] + (joy.y / L) * 0.36], Math.atan2(joy.x, joy.y), 0.22 + 0.3 * L, '#ffd23f'); }
+    d.xem(6, 2.15, time > 3 && giat < 0.8 + 0 * downed, { tu: -2.05, den: 2.05, x: q.x, y: q.y });
+  };
+  const vach = (c: Ctx) => { const q = C(), m = M3(); c.fillStyle = 'rgba(255,232,190,.35)'; c.strokeStyle = 'rgba(255,252,240,.95)'; c.lineWidth = 0.05 * m; c.beginPath(); c.arc(q.x, q.y, q.r, 0, TAU); c.fill(); c.stroke(); c.lineWidth = 0.025 * m; c.beginPath(); c.arc(q.x, q.y, q.r * 0.25, 0, TAU); c.stroke(); };
   return {
+    san: { kieu: 'mat', nen: 'nau', lang: 'nha', nghieng: s.h > s.w ? 45 : 38, tron: true, met: M3, khung: () => { const q = C(), r = q.r * 1.02; return [q.x - r, q.y - r - (ready ? 0 : 0.7 * M3()), q.x + r, q.y + r]; }, rong: () => { const q = C(), r = 2.4 * M3(); return [q.x - r, q.y - r, q.x + r, q.y + r]; }, cao: 0.6, sat: 1, theo: 0.18, le: s.h > s.w ? [0.22, 0.2] : [0.2, 0.1], vach, ve: ve3 },
     paint(c, w, h) {
       paintCourt(c, w, h, h * 0.2, 'nau', 66);
       const q = C();
@@ -137,8 +164,8 @@ export function create(s: Stage): Game {
       c.lineWidth = 2; c.strokeStyle = 'rgba(255,252,240,.5)'; c.beginPath(); c.ellipse(q.x, q.y, q.r * 0.25, q.r * 0.25 * K, 0, 0, TAU); c.stroke();
     },
     frame(dt, c) {
-      step(dt);
-      const q = C(), sz = size(); banNho(c);
+      K = s.san ? 1 : 0.62; step(dt);
+      const q = C(), sz = size(); if (!s.ve3(c)) { banNho(c);
       for (const p of whips) if (p.on && (p.t > 2 || Math.sin(clock * 16) > 0)) whip(c, p.x, p.y, sz * 0.62, clock);
       const all = [me, ...foes].filter((t) => t.on || t.out > 0).sort((a, b) => a.y - b.y);
       for (const t of all) {
@@ -161,13 +188,14 @@ export function create(s: Stage): Game {
         c.strokeStyle = '#fff3c4'; c.lineWidth = 7; c.lineCap = 'round'; c.globalAlpha = 1 - k;
         const ax = q.x - sz + k * sz * 2.4, ay = q.y; c.beginPath(); c.moveTo(q.x - sz, ay); c.lineTo(ax, ay); c.moveTo(ax - 13, ay - 12); c.lineTo(ax, ay); c.lineTo(ax - 13, ay + 12); c.stroke(); c.globalAlpha = 1;
       }
-      if (joy.on && ready) { c.strokeStyle = INK; c.globalAlpha = 0.5; c.lineWidth = 3; c.beginPath(); c.moveTo(me.x, me.y); c.lineTo(me.x + joy.x * sz * 0.9, me.y + joy.y * sz * 0.9 * K); c.stroke(); c.globalAlpha = 1; }
+      if (joy.on && ready) { c.strokeStyle = INK; c.globalAlpha = 0.5; c.lineWidth = 3; c.beginPath(); c.moveTo(me.x, me.y); c.lineTo(me.x + joy.x * sz * 0.9, me.y + joy.y * sz * 0.9 * K); c.stroke(); c.globalAlpha = 1; } }
       if (ready && !over) veJoy(c, s.w, s.h, joy, time < 5 && s.fresh, clock);
       if (!over) s.prompt(!ready ? 'Vuốt thật nhanh để giật dây' : time < 5 && s.fresh ? 'Kéo để lái, nhặt roi cho quay khỏe' : me.e < 22 ? 'Sắp đổ! Nhặt roi mau' : '', ready && me.e < 22);
     },
     down(x, y) { if (ready) joy.down(x, y); else { swipeX = x; swipeY = y; swipeT = clock; } },
     move(x, y) { joy.move(x, y); },
-    chamMan: true, tam: () => (ready ? [me.x, me.y] : [C().x, C().y - C().r * 0.7]),
+    chamMan: true, tam: () => (ready ? [me.x, me.y] : [C().x, C().y - (s.san ? 0 : C().r * 0.7)]),
+    soi: () => ({ ready, me: [me.x, me.y], e: me.e, on: me.on, foes: foes.filter((f) => f.on).map((f) => [f.x, f.y]), whips: whips.filter((p) => p.on).map((p) => [p.x, p.y]), over, time }),
     phim(x, y) { if (ready) joy.phim(x, y); },
     up(x, y, ok) {
       if (ready) { joy.up(); return; }

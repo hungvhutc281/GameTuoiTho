@@ -20,6 +20,7 @@ import { luoi, toonUon } from '../duong-lang/vat-lieu.ts';
 import { dungLang, type KieuLang } from './lang.ts';
 import { tamCo, veSan, type Nen } from './mat-san.ts';
 import { muiChi } from './do.ts';
+import { NGUOI } from '../../engine/nguoi.ts';
 import { coVat, dungVat, taiVat, type TenVat } from '../../nguoi/vat-3d.ts';
 
 const { PI, sin, cos, abs, min, max, hypot, tan, exp, atan2 } = Math, TAU = PI * 2, kep = (x: number, a: number, b: number) => min(b, max(a, x));
@@ -40,6 +41,8 @@ export interface CanhSan {
   sau?: number;
   /** Mặt đất và làng trải rộng tới đâu, khi máy quay chỉ cần nhìn quanh một nhóm nhỏ đang đi lại trong đó. */
   rong?(): readonly [number, number, number, number];
+  /** Số này đổi thì máy quay nhảy thẳng tới chỗ mới chứ không lướt theo. */
+  cat?(): number;
   /** Máy quay tự xoay theo người đang đi: góc cộng thêm vào góc người chơi xoay. */
   quay?(): number;
   /** Sân tròn thì không cần chừa bốn góc. */
@@ -55,7 +58,7 @@ export interface CanhSan {
   /** Bày người và vật. `c` là tấm trong suốt nằm trên cùng, theo toạ độ màn hình. */
   ve(d: San3D, c: Ctx, dt: number): void;
 }
-export interface Cho { /** Chân cách mặt đất bao nhiêu điểm. */ cao?: number; /** Lùi ra sau (âm) hay ra trước, tính bằng điểm; chỉ cho sân nhìn ngang. */ z?: number; /** Mặt quay về hướng nào (rađian, 0 là về phía người xem). */ yaw?: number; /** Tên riêng, để hai bạn mặc giống nhau không đổi chỗ cho nhau. */ id?: string; /** Ngả cả người ra trước quanh bàn chân, rađian. */ do_?: number; /** Sửa thêm vào dáng: chỗ hai bàn tay (thước 100 của tranh), khom, nói... */ dang?: Partial<Dang> }
+export interface Cho { /** Chân cách mặt đất bao nhiêu điểm. */ cao?: number; /** Lùi ra sau (âm) hay ra trước, tính bằng điểm; chỉ cho sân nhìn ngang. */ z?: number; /** Mặt quay về hướng nào (rađian, 0 là về phía người xem). */ yaw?: number; /** Tay chân tính theo chính người ấy (x dương là bên phải của bạn ấy), dùng ở sân nhìn ngang. */ than?: boolean; /** Xoay người ngay theo `yaw`, không quay từ từ. */ gap?: boolean; /** Tên riêng, để hai bạn mặc giống nhau không đổi chỗ cho nhau. */ id?: string; /** Ngả cả người ra trước quanh bàn chân, rađian. */ do_?: number; /** Sửa thêm vào dáng: chỗ hai bàn tay (thước 100 của tranh), khom, nói... */ dang?: Partial<Dang> }
 
 interface NguoiSan { dung?: boolean; m: Mau; x: number; z: number; vx: number; vz: number; yaw: number; khung: number; moi: boolean; d: Dang | null; tuoi: boolean }
 interface ConSan { s: ThuSong; goc: Group; x: number; z: number; v: number; nhip: number; yaw: number; khung: number; pha: number }
@@ -90,7 +93,7 @@ export class San3D {
   private nen: Mesh | null = null; private tham: Mesh; private lang: { nhom: Group; ten: string; R: number; gen: Generator<void> | null } | null = null;
   /** Góc máy đang đứng và góc muốn tới, tính quanh sân; `ngua` là chúc xuống thêm bao nhiêu. */
   goc = 0; private dichGoc = 0; private ngua = 0; private dichNgua = 0; phong = 1;
-  private D = 12; private ox = 0; private oy = 0; private tx = 0; private tz = 0; private coKhung = false; private cam_ = new Vector3();
+  private D = 12; private ox = 0; private oy = 0; private tx = 0; private tz = 0; private coKhung = false; private catCu = 0; private cam_ = new Vector3(); private nhinT = new Vector3();
   private bo = new Map<string, NguoiSan[]>(); private thu_ = new Map<string, ConSan[]>(); private do_ = new Map<string, { o: Object3D; khung: number }[]>();
   private thanh: Loat; private cau: Loat; private bong: Loat; private c: Ctx | null = null; private dangLam = 0; private dem = 0; private demCu = 0; private xin = new Set<string>(); private t = 0; private dt = 0; private daNap = false;
   constructor(khung: HTMLElement) {
@@ -114,7 +117,7 @@ export class San3D {
     const p = this.k.toiDat(px, py); if (!p) return [this.x0 - sin(MAY.a) * 40 * m, this.y0 - cos(MAY.a) * 40 * m]; return [this.x0 + p[0] * m, this.y0 + p[2] * m];
   }
   /** Chỗ hiện chữ bay: ngay trên đầu người đang đứng quanh đó. */
-  choChu(x: number, y: number): [number, number] { const m = this.met, p = this.g?.kieu === 'ngang' ? this.P(x, y) : this.P(x, y + m * 0.9, m * 1.35), q = this.man(p); return [kep(q[0], 40, this.w - 40), kep(q[1], 90, this.h - 60)]; }
+  choChu(x: number, y: number): [number, number] { const m = this.met, p = this.g?.kieu === 'ngang' ? this.P(x, y) : this.P(x, y + m * 0.9, m * 1.35), q = this.man(p); const le = min(120, this.w * 0.29); return [kep(q[0], le, this.w - le), kep(q[1], 90, this.h - 60)]; }
 
   // ---------- Máy quay ----------
   xoay(da: number, du = 0) { this.dichGoc += da; this.dichNgua = kep(this.dichNgua + du, -0.62, 0.6); }
@@ -127,7 +130,7 @@ export class San3D {
     // Phóng to thì máy tiến lại gần và nhìn vào chỗ nhân vật
     const z = this.phong, lun = !dung && this.h < 480, sat = g.sat ?? (ngang ? 1 : dung ? 0.78 : lun ? 0.76 : 0.9), gan = min(1, kep(g.theo ?? (ngang ? 0 : dung ? 0.5 : lun ? 0.55 : 0.3), 0, 1) + kep((z - 1) / 0.8, 0, 1)), D = min((this.D * sat) / z, ngang ? (this.lang?.R ?? 20) - 1 : 40), q0 = D / this.D; let X = (C * this.ox - S * sp * this.oy) * q0, Y = cp * this.oy * q0, Z = (-S * this.ox - C * sp * this.oy) * q0;
     const q = tam ? this.P(tam[0], tam[1]) : [0, 0, 0], f = this.coKhung && dt ? 1 - exp(-dt * 5) : 1; this.tx += (q[0] - this.tx) * f; this.tz += (q[2] - this.tz) * f; X += this.tx * gan; Z += this.tz * gan; if (z > 1) Y += 0.5 * kep(z - 1, 0, 1);
-    this.cam_.set(X + S * cp * D, max(0.4, Y + sp * D), Z + C * cp * D); this.coKhung = true; k.phong = 1; k.nhin([this.cam_.x, this.cam_.y, this.cam_.z], [X, Y, Z], fov, 0, 0); k.cam.position.copy(this.cam_); k.cam.fov = fov; k.cam.lookAt(X, Y, Z); k.cam.updateProjectionMatrix(); k.cam.updateMatrixWorld();
+    this.cam_.set(X + S * cp * D, max(0.4, Y + sp * D), Z + C * cp * D); this.coKhung = true; k.phong = 1; k.nhin([this.cam_.x, this.cam_.y, this.cam_.z], [X, Y, Z], fov, 0, 0); k.cam.position.copy(this.cam_); k.cam.fov = fov; k.cam.lookAt(X, Y, Z); this.nhinT.set(X, Y, Z); k.cam.updateProjectionMatrix(); k.cam.updateMatrixWorld();
   }
 
   // ---------- Mỗi khung hình ----------
@@ -137,6 +140,7 @@ export class San3D {
     const [a, b, c, d] = g.rong?.() ?? g.khung(), m = g.met(); this.met = m; this.x0 = (a + c) / 2; this.y0 = g.kieu === 'ngang' ? d : (b + d) / 2;
     const khoa = [a, b, c, d, m, g.nen, g.lang ?? 0, g.troi ?? 0].map((x) => (typeof x === 'number' ? Math.round(x) : x)).join(); if (doi) { this.dichGoc = g.goc ?? 0; this.goc = this.dichGoc; this.dichNgua = this.ngua = 0; }
     if (khoa !== this.cu || doi) { if (khoa !== this.cu) { this.cu = khoa; this.k.doiTroi(g.troi ?? 0, true); this.coKhung = false; this.datLang(); } this.veNen(); }
+    const cat = g.cat?.() ?? 0; if (cat !== this.catCu) { this.catCu = cat; this.coKhung = false; }
     this.k.uonDuong(0, 9, -0.0011); this.datMay(dt, tam); this.so++; this.demCu = this.dem; this.dem = 0; this.dangLam = dt ? 1 : 3; this.thanh.mo(); this.cau.mo(); this.bong.mo();
   }
   /** Bày xong thì cất thứ thừa rồi vẽ. */
@@ -156,9 +160,9 @@ export class San3D {
   private nguoi(x: number, y: number, h: number, l: KidLook, d: Dang, o: Cho, tu?: { ten: string; noi?: boolean; tay?: string; net?: string; t?: number }): Nguoi3 | null {
     const p = this.P(x, y, o.cao, o.z), n = this.lay(l, p[0], p[2], o.id); if (!n) return null; const m = n.m, dt = this.dt; if (o.dang) Object.assign(d, o.dang); if (o.yaw !== undefined) { d.yaw = o.yaw; d.back = cos(o.yaw) < 0; d.theo = false; }
     if (dt > 0) { const e = 1 - exp(-dt * 9); n.vx += ((p[0] - n.x) / dt - n.vx) * e; n.vz += ((p[2] - n.z) / dt - n.vz) * e; } n.x = p[0]; n.z = p[2]; const nhanh = hypot(n.vx, n.vz), dich = d.theo && d.chay !== null && nhanh > 0.45 ? atan2(n.vx, n.vz) : d.yaw;
-    if (n.moi) { n.yaw = dich; n.moi = false; } else n.yaw += gocNgan(dich - n.yaw) * (1 - exp(-dt * 11)); const yaw = (d.yaw = gocNgan(n.yaw)); if (d.theo && d.chay !== null) d.back = false;
+    if (n.moi || o.gap) { n.yaw = dich; n.moi = false; } else n.yaw += gocNgan(dich - n.yaw) * (1 - exp(-dt * 11)); const yaw = (d.yaw = gocNgan(n.yaw)); if (d.theo && d.chay !== null) d.back = false;
     // Sân nhìn từ trên: chỗ hai tay, hai chân tính theo chính người ấy (x dương là bên phải của bạn ấy, luôn ở phía trước mặt) nên quay hướng nào cũng đúng. Sân nhìn ngang thì tính theo tranh.
-    if (this.g!.kieu !== 'ngang') { d.yaw = PI; d.theo = false; }
+    if (this.g!.kieu !== 'ngang' || o.than) { d.yaw = PI; d.theo = false; }
     if (!d.nham && d.chay === null && (this.t + m.lech * 0.37) % (3.1 + (m.lech % 5) * 0.4) < 0.12) d.nham = true;
     const s = h / this.met / (100 * m.u); m.goc.scale.setScalar(s); m.goc.position.set(...p); m.goc.rotation.set(0, yaw, 0); this.dem++;
     // Sân đông thì mỗi khung chỉ dời khớp cho nửa số bạn, còn chỗ đứng vẫn đi từng khung
@@ -169,7 +173,14 @@ export class San3D {
   kid(x: number, y: number, h: number, l: KidLook, p: KidPose, o: Cho = {}) { return this.nguoi(x, y, h, l, dangKid(p), o); }
   deo(x: number, y: number, h: number, l: KidLook, p: Deo, o: Cho = {}) { return this.nguoi(x, y, h, l, dangDeo(p), o); }
   /** Dáng có sẵn trong tu-the.ts: ngoi, chum, cuoi, votay, vay, chong, keo, nhay, da, nem... `tay` là ghép dáng tay của kiểu khác. */
-  tu(x: number, y: number, h: number, l: KidLook, ten: string, o: Cho & { noi?: boolean; tay?: string; net?: string; t?: number } = {}) { return this.nguoi(x, y, h, l, { ...TRONG, yaw: o.yaw ?? 0 }, { ...o, yaw: o.yaw ?? 0 }, { ten, noi: o.noi, tay: o.tay, net: o.net, t: o.t }); }
+  tu(x: number, y: number, h: number, l: KidLook, ten: string, o: Cho & { noi?: boolean; tay?: string; net?: string; t?: number } = {}) { if (o.id?.startsWith('x') && this.khuat(this.P(x, y, 0, o.z))) return null; return this.nguoi(x, y, h, l, { ...TRONG, yaw: o.yaw ?? 0 }, { ...o, yaw: o.yaw ?? 0 }, { ten, noi: o.noi, tay: o.tay, net: o.net, t: o.t }); }
+  /** Chỗ `p` nằm ngay trước ống kính, che mất người chơi: người đứng xem (tên riêng bắt đầu bằng x), cái trống ở đó thì tạm lánh đi. */
+  khuat(p: V3) { const c = this.cam_, S = sin(MAY.a), C = cos(MAY.a), dx = p[0] - c.x, dz = p[2] - c.z, xa = -(dx * S + dz * C), ngang = abs(dx * C - dz * S), L = -((this.nhinT.x - c.x) * S + (this.nhinT.z - c.z) * C); return xa < L * 0.86 && (xa < 1 || ngang / xa < 0.2) && c.y + ((this.nhinT.y - c.y) * xa) / max(0.5, L) < 1.7; }
+  /** Người đứng xem thành vòng cung cách tâm `R` mét, mặt quay vào tâm. Góc 0 là phía sau sân. */
+  xem(so: number, R: number, vui: boolean, o: { tu?: number; den?: number; x?: number; y?: number; lech?: number } = {}) {
+    const m = this.met, a0 = o.tu ?? -1, a1 = o.den ?? 1, ngang = this.g!.kieu === 'ngang';
+    for (let i = 0; i < so; i++) { const a = so > 1 ? a0 + ((a1 - a0) * i) / (so - 1) : (a0 + a1) / 2, r = R + (i % 2) * 0.28, z = -cos(a) * r * m; this.tu((o.x ?? this.x0) + sin(a) * r * m, ngang ? this.y0 : (o.y ?? this.y0) + z, (1.2 + (i % 3) * 0.05) * m, NGUOI[4 + ((i * 3 + (o.lech ?? 0)) % 10)].look, vui ? 'reo' : i % 3 ? 'votay' : 'vay', { id: `xem${i}`, z: ngang ? z : 0, yaw: -a, noi: vui || i % 3 === 0, net: 'cuoi2' }); }
+  }
   co(x: number, y: number, h: number, p: CoDang, o: Cho = {}) { return this.nguoi(x, y, h, LOOK_CO, dangCo(p), o); }
 
   // ---------- Con vật ----------
@@ -197,6 +208,8 @@ export class San3D {
   gay(a: V3, b: V3, r: number, mau: string) { V0.set(...a); V1.set(...b).sub(V0); const l = V1.length(); if (l < 1e-4) return; V0.addScaledVector(V1, 0.5); M0.compose(V0, Q0.setFromUnitVectors(UP, V1.divideScalar(l)), V2.set(r, l, r)); this.thanh.them(M0, mau); }
   /** Dây mềm đi qua các điểm. */
   day(ps: readonly V3[], r: number, mau: string) { for (let i = 1; i < ps.length; i++) { this.gay(ps[i - 1], ps[i], r, mau); if (i < ps.length - 1 && r > 0.012) this.qua(ps[i], r, mau); } }
+  /** Cung tròn nằm trên mặt đất quanh `p`, dài `k` phần vòng (0 tới 1), như đồng hồ sức. */
+  cung(p: V3, r: number, k: number, mau: string, day = 0.02) { const n = Math.round(30 * kep(k, 0, 1)); for (let i = 0; i < n; i++) { const a = (i / 30) * TAU, b = ((i + 1) / 30) * TAU; this.gay([p[0] + sin(a) * r, 0.03, p[2] - cos(a) * r], [p[0] + sin(b) * r, 0.03, p[2] - cos(b) * r], day, mau); } }
   /** Dây võng giữa hai điểm, `vong` là chỗ giữa hạ xuống mấy mét. */
   dayVong(a: V3, b: V3, vong: number, r: number, mau: string, n = 12) { this.day(Array.from({ length: n + 1 }, (_, i): V3 => { const k = i / n; return [a[0] + (b[0] - a[0]) * k, max(0.02, a[1] + (b[1] - a[1]) * k - sin(k * PI) * vong), a[2] + (b[2] - a[2]) * k]; }), r, mau); }
   qua(p: V3, r: number | readonly [number, number, number], mau: string) { M0.makeScale(...((typeof r === 'number' ? [r, r, r] : r) as V3)).setPosition(...p); this.cau.them(M0, mau); }
@@ -217,7 +230,7 @@ export class San3D {
 
   // ---------- Chữ ----------
   /** Chữ viền nằm trên đầu một điểm trong sân. */
-  chu(s: string, p: V3, co = 18, mau = '#fffdf6') { const q = this.man(p); if (!q[2] || !this.c) return; chuVien(this.c, s, kep(q[0], 30, this.w - 30), q[1], co, mau); }
+  chu(s: string, p: V3, co = 18, mau = '#fffdf6') { const q = this.man(p); if (!q[2] || !this.c || q[0] < -24 || q[0] > this.w + 24) return; chuVien(this.c, s, kep(q[0], 30, this.w - 30), q[1], co, mau); }
 
   // ---------- Nền và làng ----------
   veNen() {

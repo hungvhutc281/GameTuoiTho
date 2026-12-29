@@ -9,6 +9,8 @@ import { areca, banana, house, jar, seeded } from '../art/scenery.ts';
 import { KEO_CUA, hatChu } from '../engine/dong-dao.ts';
 import { NGUOI } from '../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import type { San3D } from './san/san-3d.ts';
+import { buaGo, cuaXe, giaX, khucTron, nemGo, tamVan, vachMuc } from './san/do.ts';
 import { clamp, lerp } from '../engine/util.ts';
 
 const GIAY = 60, LOI = KEO_CUA.flatMap((c, k) => c.split(' ').map((chu) => ({ chu, k })));
@@ -55,11 +57,30 @@ export function create(s: Stage): Game {
     deo(c, px, y, H, look, { nhun: 0.72, nga, quay: -g * 0.75, chan: [[(g > 0 ? -21 : -5), -3], [(g > 0 ? 5 : 21), -3]], tay: [[(x - px) / m, (goY() - goH() * 0.55 - y) / m - 3], [(x - px) / m, (goY() - goH() * 0.55 - y) / m + 7]], mood: vui > 0 ? 'cuoi' : ket < 0 ? 'lo' : 'vui', blink: g > 0 && ngu > 0 });
     if (g > 0 && ngu > 0) for (let i = 0; i < 3; i++) { const q = (clock * 0.55 + i / 3) % 1; c.globalAlpha = 1 - q; chuVien(c, 'z', px + H * 0.16 + q * 26 + Math.sin(q * 7) * 5, y - H * 0.66 - q * H * 0.42, 15 + q * 13, '#d8ecff'); c.globalAlpha = 1; }
   };
+  // ---------- Sân 3D: khúc gỗ gác trên hai giá chữ X, hai bạn ngồi hai bên kéo chung một chiếc cưa ----------
+  const H3 = () => Math.min(s.h * 0.27, s.w * 0.46, 205), dat3 = () => goY() + goH() * 1.25;
+  const ve3 = (d: San3D) => {
+    const S = H3(), y = dat3(), X = s.w / 2, m = d.met, gx = (tay[0].x + tay[1].x) / 2 * 0.24, lung = ket < 0 ? Math.sin(clock * 60) * 0.012 : 0, rG = 0.17, tG = 0.66, yC = tG + rG - 0.03 - cat * rG * 1.86 + lung, roiT = roi > 0 ? 0.7 - roi : 0, V = d.P(X, y);
+    d.vat('go', khucTron, [V[0], tG, -1.02], 0); d.vat('gox', khucTron, [V[0] + roiT * 0.25, roi > 0 ? Math.max(0.17, tG - roiT * roiT * 3) : tG, 0.012], [0, 0, -roiT * 2.2], [1, 1, 0.46]); if (roi <= 0) d.vat('muc', vachMuc, [V[0], tG, 0.004]); d.vat('gia', giaX, [V[0], 0, -0.86]); d.vat('gia', giaX, [V[0], 0, -0.16]);
+    if (coMat() && roi <= 0) { const my = tG + rG * (0.9 - matO * 1.86); for (const q of [-1, 1]) d.qua([V[0] + q * Math.sqrt(Math.max(0.002, rG * rG - (my - tG) ** 2)), my, 0.02], [0.03, 0.045, 0.06], '#5a3418');
+      if (vuong() || (nem >= 3 && cat < matO + 0.3)) { const ny = tG + rG + 0.05 - nem * 0.022 + nemT * 0.1; d.vat('nem', nemGo, [V[0], ny, 0]); if (vuong()) { const g = nemT > 0 ? 0.05 : 0.75 + Math.sin(clock * 7) * 0.1; d.vat('bua', buaGo, [V[0] + 0.02, ny + 0.11 + g * 0.18, 0.02], [0, -0.7, g]); } } }
+    d.vat('cua', cuaXe, [V[0] + gx, yC, 0.004], [0, 0, (tay[0].x - tay[1].x) * 0.03]);
+    for (const g of [-1, 1] as const) {
+      const T = tay[g < 0 ? 0 : 1], px = g * 1.12, hx = gx + g * 0.75, ngu1 = g > 0 && ngu > 0, k = clamp(T.x * g, -1, 1), tx = (hx - px) / 0.013, ty = -(yC + 0.1) / 0.013;
+      d.deo(X + px * m, y, S, doi ? NGUOI[g < 0 ? 0 : 1].look : g < 0 ? BI : FRIENDS[0], { nhun: 0.62, quay: -g, chan: g > 0 ? [[-17, -3], [8, -3]] : [[-8, -3], [17, -3]], tay: [[tx, ty - 5], [tx, ty + 5]], siet: !ngu1, mood: vui > 0 ? 'cuoi' : ket < 0 ? 'lo' : 'vui', blink: ngu1 }, { yaw: -g * 1.35, id: `t${g}`, do_: ngu1 ? 0.16 + Math.sin(clock * 2) * 0.05 : -k * 0.2, z: 0.02 * m });
+      if (ngu1) for (let i = 0; i < 3; i++) { const q = (clock * 0.55 + i / 3) % 1; d.chu('z', d.P(X + (px + 0.1 + q * 0.3) * m, y, (1.05 + q * 0.6) * m), 15 + q * 13, '#d8ecff'); }
+    }
+    for (let i = 0; i < Math.min(9, van); i++) d.vat('van', tamVan, [V[0] + 1.5 + (i % 2) * 0.05, (i % 9) * 0.04, -1.55], 0.25 + (i % 3) * 0.06); if (dung > 0.5 && Math.abs(T0v()) > 0.6 && roi <= 0 && Math.random() < 0.4) d.k.tron.them(V[0] + (Math.random() - 0.5) * 0.3, tG - 0.1, 0.03, (Math.random() - 0.5) * 0.5, 0.2, 0.3 + Math.random() * 0.4, 0.016, '#f0d29a', 0.5);
+    d.vong([V[0], 0, 0.1], 0.2 + Math.min(0.35, van * 0.05 + cat * 0.12), '#f0d29a', 0.6, 0.85); d.xem(5, 2.6, vui > 0, { tu: -0.75, den: 0.75 });
+  };
+  let vCu = 0, vMuot = 0; const T0v = () => vMuot;
   return {
+    san: { kieu: 'ngang', nen: 'nau', lang: 'nha', nghieng: 19, met: () => H3() / 1.3, khung: () => { const m = H3() / 1.3, x = s.h > s.w ? 1.5 : 2; return [s.w / 2 - x * m, dat3() - 1.45 * m, s.w / 2 + x * m, dat3()]; }, rong: () => { const m = H3() / 1.3; return [s.w / 2 - 2.9 * m, dat3() - 1.45 * m, s.w / 2 + 2.9 * m, dat3()]; }, sau: 0.8, le: s.h > s.w ? [0.35, 0.21] : [0.36, 0.22], ve: ve3 },
     nhieuNgon: true,
     paint(c, w, h) { paintCourt(c, w, h, h * 0.4, 'nau', 5); house(c, w * 0.34, h * 0.41, w * 0.5); areca(c, w * 0.66, h * 0.41, h * 0.24, 0.08); banana(c, w * 0.04, h * 0.42, h * 0.13); haystack(c, w * 0.86, h * 0.43, h * 0.13, seeded(4)); jar(c, w * 0.52, h * 0.42, h * 0.05); },
     frame(dt, c) {
-      step(dt); const { w, h } = s, gx = (tay[0].x + tay[1].x) / 2, bien = Math.min(w * 0.1, 44), y = goY(), cw = w * 0.5, X = w / 2 + gx * bien;
+      step(dt); const { w, h } = s, gx = (tay[0].x + tay[1].x) / 2, bien = Math.min(w * 0.1, 44), y = goY(), cw = w * 0.5, X = w / 2 + gx * bien; vMuot = lerp(vMuot, (tay[0].x - vCu) / Math.max(dt, 1e-3), 0.3); vCu = tay[0].x;
+      if (!s.ve3(c)) {
       const lung = ket < 0 ? Math.sin(clock * 60) * 2 : 0; c.save(); if (roi > 0) c.translate(0, (0.7 - roi) * 10);
       khucGo(c, w / 2, y, goW(), goH(), cat); c.restore();
       if (coMat() && roi <= 0) { // mắt gỗ sẫm màu trên khúc gỗ, và chiếc nêm đang đóng
@@ -69,7 +90,7 @@ export function create(s: Stage): Game {
       }
       for (const g of [-1, 1]) { c.strokeStyle = INK; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(w / 2 + g * goW() * 0.3 - 13, y + goH() * 0.98); c.lineTo(w / 2 + g * goW() * 0.3 + 13, y + goH() * 0.42); c.moveTo(w / 2 + g * goW() * 0.3 + 13, y + goH() * 0.98); c.lineTo(w / 2 + g * goW() * 0.3 - 13, y + goH() * 0.42); c.stroke(); c.strokeStyle = '#8a5a2c'; c.lineWidth = 5; c.stroke(); }
       tho(c, -1, X - cw / 2, doi ? NGUOI[0].look : BI, tay[0].x); tho(c, 1, X + cw / 2, doi ? NGUOI[1].look : FRIENDS[0], tay[1].x);
-      cua(c, X, y - goH() * 0.42 + cat * goH() * 0.86 + lung, cw);
+      cua(c, X, y - goH() * 0.42 + cat * goH() * 0.86 + lung, cw); }
       s.tren(c, () => { thanh(c, w * 0.2, h * 0.335, w * 0.6, 14, cat, '#e0a23c'); chuThuong(c, `Đang xẻ ${VAN[van % VAN.length]}`, w / 2, h * 0.312, 15, '#fffdf6');
       if (!doi) { const q = Math.max(0, chu), dong = LOI[q % LOI.length].k, dau0 = LOI.findIndex((o) => o.k === dong); chuVien(c, KEO_CUA[dong], w / 2, h * 0.215, Math.min(24, w * 0.06), '#fffdf6'); c.fillStyle = '#ffd23f'; c.fillRect(w / 2 - 70 + ((q % LOI.length) - dau0) * 36, h * 0.237, 30, 5); if (loiT > 0) chuVien(c, loiNoi, w * 0.66, h * 0.27, 19, '#ffd23f'); } else chuVien(c, 'Kéo qua, kéo lại cho đều nhau', w / 2, h * 0.225, Math.min(19, w * 0.046), '#fffdf6');
       // Rãnh kéo: vệt mờ là nhịp bạn mình, nút tròn là tay bạn
