@@ -45,6 +45,7 @@ export function diLang(root: HTMLElement, part: Part, id: string): () => void {
       <div class="hud"><a class="round" href="${ve}" aria-label="Quay về ${m.ten}">${backIcon}</a><div class="tally"><span>Bạn</span><b data-ban>0/5</b></div><div class="phong" data-phong></div><i class="cach"></i><button class="round" data-nhac aria-label="Đổi bài nhạc">${nhacIcon(true)}</button><button class="round" data-anh aria-label="Chụp ảnh">${MAY_ANH}</button>${nutTieng()}</div>
       <p class="prompt" aria-live="polite"></p>
       <button class="ban-do" data-canh-khac aria-label="Đổi cảnh khác"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 9C74 8 92 25 91 50S73 91 50 91 9 74 9 50 27 9 50 9z" class="vong"/><g data-diem></g></svg><small>Đổi cảnh</small></button>
+      <div class="nut-phu" data-phu></div>
       <button class="nut-mon" data-bam>${TAY}<b></b></button>
       <div class="over" data-over></div>
     </div>`;
@@ -110,8 +111,9 @@ export function diLang(root: HTMLElement, part: Part, id: string): () => void {
   }, () => { K?.cham(); size(); });
 
   /* ---- Tay bấm ---- */
+  /** Đang giữ nút nào thì ghi lại, để mất ngón, mở bảng hay ẩn trang là thả hết. */ const nhaNut = new Set<() => void>();
   const ngon = new Map<number, 1>(); let soCham = 0, lucCham = 0; const coCham = 'ontouchstart' in window, dangChoi = () => over.hidden && !!dao;
-  function buong() { ngon.clear(); joy.up(); }
+  function buong() { ngon.clear(); joy.up(); for (const f of nhaNut) f(); }
   const at = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
   const down = (e: PointerEvent) => {
     unlockAudio(); if (!dangChoi() || (e.target as Element).closest('button, a')) return; if (!loop.running) loop.start();
@@ -126,7 +128,14 @@ export function diLang(root: HTMLElement, part: Part, id: string): () => void {
     if (e.code !== 'Space' || !dangChoi()) return; if ((e.target as Element).closest?.('a')) return; e.preventDefault(); if (e.type === 'keydown' && !e.repeat) { unlockAudio(); bam(); }
   };
   const an = () => { if (document.hidden) { loop.stop(); buong(); giu.clear(); joy.phim(0, 0); } else if (dangChoi()) loop.start(); };
-  nut.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); unlockAudio(); nut.classList.add('an'); bam(); }); for (const k of ['pointerup', 'pointercancel', 'pointerleave'] as const) nut.addEventListener(k, () => nut.classList.remove('an')); nut.onclick = (e) => { if (!e.detail && e.isTrusted && document.activeElement === nut) bam(); };
+  /** Nút giữ được: nhấn thì gọi `xuong`, nhấc ngón, trượt mất ngón hay bị ngắt đều gọi `len` đúng một lần. */
+  const nutGiu = (n: HTMLButtonElement, xuong: () => void, len: () => void) => {
+    let id: number | null = null; const nha = () => { if (id === null) return; id = null; nhaNut.delete(nha); n.classList.remove('an'); len(); };
+    n.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); unlockAudio(); if (!dangChoi()) return; nha(); id = e.pointerId; nhaNut.add(nha); n.classList.add('an'); try { n.setPointerCapture(e.pointerId); } catch { /* ngón đã nhấc */ } xuong(); });
+    for (const k of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) n.addEventListener(k, (e) => { if (e.pointerId === id) nha(); });
+  };
+  nutGiu(nut, () => { bam(); dao!.giuNut(true); }, () => dao?.giuNut(false));
+  $<HTMLElement>('[data-phu]').innerHTML = (L0.phu ?? []).map((p) => `<button>${p.hinh}<b>${p.ten}</b></button>`).join(''); root.querySelectorAll<HTMLButtonElement>('[data-phu] button').forEach((n, i) => { nutGiu(n, () => { if (!loop.running) loop.start(); dao!.bamPhu(i, true); }, () => dao?.bamPhu(i, false)); n.onclick = (e) => { if (!e.detail && e.isTrusted && dangChoi()) { dao!.bamPhu(i, true); dao!.bamPhu(i, false); } }; }); nut.onclick = (e) => { if (!e.detail && e.isTrusted && document.activeElement === nut) bam(); };
   $<HTMLButtonElement>('[data-nhac]').onclick = () => { unlockAudio(); sfx.tap(); if (!dangChoi()) return; baiSo++; tuDoi = false; batNhac(true); };
   $<HTMLButtonElement>('[data-canh-khac]').onclick = () => { unlockAudio(); sfx.tap(); if (dangChoi()) moBang(); };
   $<HTMLButtonElement>('[data-anh]').onclick = () => {

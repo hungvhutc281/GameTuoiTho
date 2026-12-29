@@ -81,9 +81,14 @@ export class Dao {
   /** Bấm nút trên màn hình. */
   bam() {
     const { kit, be } = this, r = this.mon.kich?.(be); kit.doan.forEach((c, i) => { const b = this.ban.find((x) => x.c === c); if (b?.mon) this.treBan.push({ b, t: 0.14 * (i + 1) }); }); this.bamT = 0;
-    if (typeof r === 'string') { const ai = /^(Ông|Bé|Bà): /.exec(r); if (ai) this.khiLoi(r); else this.loi.noi(be.ng, r, 2); if (coGiong(r)) doc(r); be.ng.net('cuoi', 2); }
+    this.cauMon(r);
     let co = false; for (const b of this.ban) if (!b.theo && !b.reo && hypot(b.c.x - be.x, b.c.z - be.z) < 6.5) { b.reo = 1.7 + (co ? 0.6 : 0); b.chao = 9; if (!co) { const chu = pick(THEO); setTimeout(() => { if (!this.het) this.loi.noi(b.c.ng, chu, 1.9); }, 900); setTimeout(() => sfx.reo(), 500); } co = true; }
   }
+  /** Bé nói hoặc ông bà nói câu món vừa trả về. */
+  private cauMon(r: string | void) { if (typeof r !== 'string') return; if (/^(Ông|Bé|Bà): /.test(r)) this.khiLoi(r); else this.loi.noi(this.be.ng, r, 2); if (coGiong(r)) doc(r); this.be.ng.net('cuoi', 2); }
+  /** Nút phụ thứ `i`, và lúc giữ, thả nút chính. */
+  bamPhu(i: number, nhan: boolean) { if (nhan) this.bamT = 0; this.cauMon(this.mon.phu?.(i, nhan, this.be)); }
+  giuNut(nhan: boolean) { this.mon.giu?.(nhan, this.be); }
   private hoang() { for (const q of this.con) if (q.n.root.visible && hypot(q.n.root.position.x - this.be.x, q.n.root.position.z - this.be.z) < 11) { if (q.so <= 0) phat(q.v.ten === 'cho' ? 'cho' : q.v.ten === 'trau' ? 'trau' : q.v.ten === 'meo' ? 'vut' : 'ga', { to: 0.5, tre: 0.15 }); q.so = 1.9; } for (const b of this.ban) if (!b.theo) b.vui = 1; }
 
   /** Một nhịp. `jx`, `jy` là cần điều khiển, kéo lên là tiến. */

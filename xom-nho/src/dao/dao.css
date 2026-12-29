@@ -5,6 +5,11 @@
 .nut-mon svg { width: 34px; height: 34px; }
 .nut-mon b { max-width: 90px; font-size: .92rem; line-height: 1.12; text-wrap: balance; }
 .nut-mon.an { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.nut-phu { position: absolute; right: calc(max(16px, env(safe-area-inset-right)) + 16px); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 130px); display: grid; gap: 12px; }
+.nut-phu button { display: grid; place-items: center; align-content: center; width: 76px; height: 76px; padding: 4px; color: var(--ink); background: #ffd23f; border: 3px solid var(--ink); border-radius: 50%; box-shadow: 0 4px 0 var(--ink); touch-action: none; -webkit-tap-highlight-color: transparent; }
+.nut-phu svg { width: 26px; height: 26px; }
+.nut-phu b { max-width: 64px; font-size: .8rem; line-height: 1.1; text-wrap: balance; }
+.nut-phu button.an { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .nut-mon.moi::before { content: ''; position: absolute; inset: -11px; border: 5px solid #ffd23f; border-radius: 50%; animation: moi-bam 1.1s ease-in-out infinite; pointer-events: none; }
 @keyframes moi-bam { 50% { opacity: .15; transform: scale(1.09); } }
 .ban-do { position: absolute; right: max(12px, env(safe-area-inset-right)); top: calc(max(10px, env(safe-area-inset-top)) + 58px); display: grid; justify-items: center; gap: 1px; width: 84px; padding: 6px 4px 5px; color: var(--ink); background: rgba(255, 253, 246, .92); border: 2.5px solid var(--ink); border-radius: 16px; }
@@ -13,7 +18,7 @@
 .ban-do .vong { fill: #cfe6b4; stroke: #d9a45f; stroke-width: 9; }
 .ban-do .ban { stroke: var(--ink); stroke-width: 2.5; }
 .ban-do .be { fill: #ffd23f; stroke: var(--ink); stroke-width: 3.5; }
-.choosing .ban-do, .choosing .nut-mon, .dao.choosing [data-nhac], .dao.choosing [data-anh], .dao.choosing .tally { visibility: hidden; }
+.choosing .ban-do, .choosing .nut-mon, .choosing .nut-phu, .dao.choosing [data-nhac], .dao.choosing [data-anh], .dao.choosing .tally { visibility: hidden; }
 .dao .prompt { max-width: min(100% - 220px, 460px); border-radius: 18px; text-wrap: balance; }
 @media (max-aspect-ratio: 1/1) { .dao .prompt { left: 10px; right: 96px; width: auto; max-width: none; translate: 0 -10px; padding: 9px 12px; font-size: .95rem; } .dao .prompt.show { translate: 0; } }
 
@@ -39,7 +44,7 @@
 @media (max-width: 350px) { .dao .hud .round { width: 38px; height: 38px; } .nut-mon { width: 94px; height: 94px; } .nut-mon b { font-size: .82rem; } .canh-luoi small { display: none; } }
 @media (max-height: 480px) {
   .dao .over { padding-top: 12px; padding-bottom: 12px; } .panel.chon-canh { max-width: 760px; padding: 10px 12px 6px; } .canh-luoi { grid-template-columns: repeat(4, 1fr); gap: 8px; } .canh-luoi small { display: none; } .chon-canh h3 { font-size: 1.15rem; margin-bottom: 0; } .mon-gi { margin-bottom: 7px; } .ai-di { margin: 10px 0 2px; } .ai-di button { grid-auto-flow: column; align-items: center; justify-content: center; padding: 5px 2px; }
-  .ban-do { top: 58px; width: 66px; padding: 4px 2px 3px; } .ban-do svg { width: 42px; height: 42px; } .ban-do small { font-size: .68rem; } .nut-mon { width: 92px; height: 92px; } .nut-mon b { font-size: .84rem; }
+  .ban-do { top: 58px; width: 66px; padding: 4px 2px 3px; } .ban-do svg { width: 42px; height: 42px; } .ban-do small { font-size: .68rem; } .nut-mon { width: 92px; height: 92px; } .nut-mon b { font-size: .84rem; } .nut-phu { right: calc(max(16px, env(safe-area-inset-right)) + 102px); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 8px); grid-auto-flow: column; gap: 9px; } .nut-phu button { width: 68px; height: 68px; }
   /* Máy nằm ngang: lời nhắc nằm dưới hàng nút, thẻ lời thoại bay ở giữa hàng nút */
   .dao .prompt { top: calc(max(10px, env(safe-area-inset-top)) + 50px); max-width: calc(100% - 190px); padding: 6px 14px; font-size: .92rem; }
 }

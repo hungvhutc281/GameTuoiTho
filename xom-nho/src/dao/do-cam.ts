@@ -21,9 +21,12 @@ export interface Mon {
   /** Dáng đi riêng, thay cho đi bộ thường. */ di?(c: Cam): void;
   tick(c: Cam): void;
   /** Bấm nút. Trả về câu hiện lên. */ kich?(c: Cam): string | void;
+  /** Giữ nút đỏ rồi thả ra. */ giu?(nhan: boolean, c: Cam): void;
+  /** Nút phụ thứ `i` trong `Loai.phu`: đặt ngón là `nhan`, nhấc ngón hay mất ngón là không. */ phu?(i: number, nhan: boolean, c: Cam): string | void;
 }
 export interface Loai {
   /** Chữ trên nút, hình trên nút. */ nut: string; hinh: string;
+  /** Những nút tròn nhỏ xếp dọc phía trên nút chính; `hinh` là mã svg. */ phu?: { ten: string; hinh: string }[];
   /** Lúc mới vào cảnh thì mời bé làm gì. */ moi: string;
   /** Các bạn đi cùng cũng cầm một chiếc. */ chung?: boolean;
   /** Cần sẵn mấy bạn mới chơi được. */ ban?: number;
