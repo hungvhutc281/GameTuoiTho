@@ -53,7 +53,7 @@ export async function banThuCong(root: HTMLElement, id: string) {
   root.innerHTML = `
     <main class="ban">
       <header class="ban-top"><a class="round" href="${linkOf('lam', id)}" aria-label="Quay lại">${backIcon}</a><div><b>${m.ten}</b><span class="bar" data-bar role="img"></span></div><button class="round" data-am></button></header>
-      <div class="mat" data-mat><canvas class="nen"></canvas><canvas class="viec" aria-label="Bàn làm ${m.ten}"></canvas><canvas class="ba" hidden></canvas><p class="dan" data-loi aria-live="polite"></p></div>
+      <div class="mat" data-mat><canvas class="nen"></canvas><canvas class="viec" aria-label="Bàn làm ${m.ten}"></canvas><canvas class="ba" hidden></canvas><button class="xoay-vong" data-vong hidden aria-label="Đi một vòng quanh cảnh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 13.500C5 17 8.200 19 12 19s7.500-2.200 7.500-5.200S16.200 9 12 9c-1.300 0-2.500.2-3.600.6" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round"/><path d="M10.500 5.500L6.700 9.900l5 2.600z" fill="currentColor"/></svg><b>360°</b></button><p class="dan" data-loi aria-live="polite"></p></div>
       <div class="khay" data-khay></div>
     </main>`;
   const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
@@ -229,12 +229,12 @@ export async function banThuCong(root: HTMLElement, id: string) {
     bar.innerHTML = mon.buoc.map(() => '<i class="done"></i>').join(''); loi.textContent = 'Đang mang ra sân…'; khay.innerHTML = ''; thoiDoc();
     const ba = $<HTMLCanvasElement>('.ba'); ba.hidden = false; viec.hidden = true; loop.stop(); hieuThang('lam', 1); record('lam', id, 0, true);
     let anh = '';
-    try { const { choi3d, sanChoi } = await import('./choi.ts'); await sanChoi(id); if (gone) return; const v = choi3d(ba, id, b, (s) => { loi.textContent = s; if (coGiong(s)) doc(s); }); choi = v; loi.textContent = mon.xong; doc(mon.xong, { tre: 1.3 }); setTimeout(() => { if (gone) return; anh = v.chup(480, 480); catTu(id, anh); }, 700);
+    try { const { choi3d, sanChoi } = await import('./choi.ts'); await sanChoi(id); if (gone) return; const v = choi3d(ba, id, b, (s) => { loi.textContent = s; if (coGiong(s)) doc(s); }); choi = v; const vong = $<HTMLButtonElement>('[data-vong]'); vong.hidden = false; vong.onclick = () => { unlockAudio(); sfx.tap(); v.vong(); }; loi.textContent = mon.xong; doc(mon.xong, { tre: 1.3 }); setTimeout(() => { if (gone) return; anh = v.chup(480, 480); catTu(id, anh); }, 700);
       const nhan = () => { unlockAudio(); const s = v.nhan(); if (s) { loi.textContent = s; if (coGiong(s)) doc(s); } }; let d: XY | null = null; ba.onpointerdown = (e) => { d = [e.clientX, e.clientY]; }; ba.onpointerup = (e) => { if (d && Math.hypot(e.clientX - d[0], e.clientY - d[1]) < 10) nhan(); d = null; };
       khay.innerHTML = `<div class="ban-nut"><button class="btn main big" data-dong>${mon.dong}</button></div><div class="ban-nut"><a class="btn di-lang" href="#/lam/${id}/lang">Mang đi khắp làng</a></div><div class="ban-nut"><button class="btn" data-anh>Lưu ảnh</button><button class="btn" data-lai>Làm lại</button><a class="btn" href="#/hien-nha">Món khác</a></div>`;
       khay.querySelector<HTMLButtonElement>('[data-dong]')!.onclick = nhan;
       khay.querySelector<HTMLButtonElement>('[data-anh]')!.onclick = () => { sfx.tap(); luuAnh(v.chup(1080, 1080, 'image/jpeg'), `${id}-cua-be.jpg`); };
-      khay.querySelector<HTMLButtonElement>('[data-lai]')!.onclick = () => { choi?.stop(); choi = null; const moi = ba.cloneNode() as HTMLCanvasElement; ba.replaceWith(moi); moi.hidden = true; viec.hidden = false; b = baiMoi(); n = 0; nghi = 0; vaoBuoc(); loop.start(); };
+      khay.querySelector<HTMLButtonElement>('[data-lai]')!.onclick = () => { choi?.stop(); choi = null; vong.hidden = true; const moi = ba.cloneNode() as HTMLCanvasElement; ba.replaceWith(moi); moi.hidden = true; viec.hidden = false; b = baiMoi(); n = 0; nghi = 0; vaoBuoc(); loop.start(); };
     } catch (err) { console.warn('Không dựng được cảnh 3D', err); ba.hidden = true; viec.hidden = false; n = mon.buoc.length - 1; k = 1; loop.stop(); khung(0); loi.textContent = 'Xong rồi, đẹp quá!'; khay.innerHTML = `<div class="ban-nut"><a class="btn main" href="#/lam/${id}/lang">Mang đi khắp làng</a><a class="btn" href="#/hien-nha">Món khác</a></div>`; }
   };
 

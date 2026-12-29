@@ -61,6 +61,7 @@ export const THO: Mon[] = [
 ];
 
 export const DO: Mon[] = [
+  { id: 'dieu-sao', ten: 'Diều sáo Việt Nam', note: 'Tự vẽ hay để máy ghép mẫu' },
   { id: 'qua-cau-giay', ten: 'Quả cầu giấy', note: '5 phút, dễ' },
   { id: 'thuyen-giay', ten: 'Thuyền giấy', note: '5 phút, dễ' },
   { id: 'dien-thoai-ong-bo', ten: 'Điện thoại ống bơ', note: '10 phút, dễ' },

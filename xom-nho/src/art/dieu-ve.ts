@@ -11,7 +11,12 @@ export const TEN_VE: Record<TenVe, string> = { chuot: 'Chuột', trau: 'Trâu', 
 export const laGiap = (h: TenVe) => (CON_GIAP as readonly string[]).includes(h);
 /** Một hình vẽ trên vải. `x` luôn từ -1 tới 0: ở giữa thân thì là 0, trên cánh thì tự có thêm hình soi gương ở cánh kia. */
 export interface HinhVe { h: TenVe; x: number; y: number; /** Bề ngang, tính theo nửa sải cánh. */ to: number; mau?: string; xoay?: number }
-export interface MauDieu { nen: string; mui: string; hinh: HinhVe[]; so: number; ong: string }
+/** Kiểu ghép vải ở thân diều. Không có `kieu` thì thân một màu, mũi cánh màu khác. `mot`: cả con diều đúng một màu. */
+export const KIEU_VAI = [['hai', 'Hai màu'], ['mot', 'Một màu'], ['caro', 'So le'], ['doc', 'Sọc dọc'], ['tia', 'Tia nắng'], ['vay', 'Vảy cá'], ['song', 'Sóng nước']] as const;
+export type KieuVai = (typeof KIEU_VAI)[number][0];
+/** `mau2`: màu xen với màu vải khi ghép so le, sọc, tia, vảy, sóng. */
+export interface MauDieu { nen: string; mui: string; hinh: HinhVe[]; so: number; ong: string; kieu?: KieuVai; mau2?: string }
+export const coXen = (d: MauDieu) => !!d.kieu && d.kieu !== 'hai' && d.kieu !== 'mot';
 
 export const MAU_VAI: [string, string][] = [['#d4de68', 'Mạ non'], ['#e2402c', 'Đỏ'], ['#f7bd2e', 'Vàng'], ['#f0822a', 'Cam'], ['#f394b6', 'Hồng'], ['#8a5cb6', 'Tím'], ['#2d69bd', 'Xanh lam'], ['#4db4dc', 'Da trời'], ['#2f9959', 'Lá cây'], ['#fff5df', 'Trắng ngà']];
 /** Thân ống và miệng ống. */
@@ -71,6 +76,17 @@ export const cacBan = (q: HinhVe): { x: number; lat: boolean }[] => (abs(q.x) < 
 const vienCanh = (c: Ctx, thut = 0) => { const N = 96, P = (x: number, y: number) => c.lineTo((x + 1) * PX, (DINH - y) * PX); c.beginPath(); for (let i = -N; i <= N; i++) { const u = abs(i) / N; P(i / N, cong(TREN, u) - thut); } for (let i = N; i >= -N; i--) { const u = abs(i) / N; P(i / N, cong(DUOI, u) + thut); } c.closePath(); };
 /** Đường lượn ngăn thân với mũi cánh, `x` là chỗ gần sống diều nhất. */
 const luon = (c: Ctx, x: number, ben: number) => { const X = (q: number) => PX + ben * q * PX; c.beginPath(); c.moveTo(X(x + 0.17), -4); c.bezierCurveTo(X(x - 0.02), PX * 0.1, X(x - 0.05), PX * 0.25, X(x + 0.11), LA_Y - 2); c.lineTo(X(1.02), LA_Y - 2); c.lineTo(X(1.02), -4); c.closePath(); };
+/** Nền vải ghép màu trong khung `w` x `h`, đối xứng qua giữa; `o` là cỡ một ô. */
+export function veKieu(c: Ctx, d: MauDieu, w: number, h: number, o: number) {
+  c.fillStyle = d.nen; c.fillRect(0, 0, w, h); if (!coXen(d)) return; const m = w / 2, n = Math.ceil(m / o) + 1, k = d.kieu; c.save(); c.beginPath(); c.rect(0, 0, w, h); c.clip(); c.fillStyle = d.mau2 ?? d.mui; c.strokeStyle = 'rgba(42,15,12,.5)'; c.lineWidth = max(1, o * 0.035);
+  const to = () => { c.fill(); c.stroke(); };
+  if (k === 'doc') for (let i = -n; i <= n; i++) { if (i & 1) { c.beginPath(); c.rect(m + (i - 0.5) * o, -4, o, h + 8); to(); } }
+  else if (k === 'caro') for (let j = 0; j * o < h; j++) for (let i = -n; i <= n; i++) { if ((i + j) & 1) { c.beginPath(); c.rect(m + (i - 0.5) * o, j * o, o, o); to(); } }
+  else if (k === 'tia') for (let i = -n; i <= n; i++) { if (i & 1) { c.beginPath(); c.moveTo(m + (i - 0.5) * o * 1.5, -4); c.lineTo(m + (i + 0.5) * o * 1.5, -4); c.lineTo(m + (i + 0.5) * o * 0.6, h + 4); c.lineTo(m + (i - 0.5) * o * 0.6, h + 4); c.closePath(); to(); } }
+  else if (k === 'vay') { const cao = o * 0.52, r = o * 0.6; for (let j = Math.ceil(h / cao) + 1; j >= -1; j--) { c.fillStyle = j & 1 ? d.mau2 ?? d.mui : d.nen; for (let i = -n; i <= n; i++) { c.beginPath(); c.arc(m + (i + (j & 1 ? 0.5 : 0)) * o, j * cao - r * 0.4, r, 0, TAU); to(); } } }
+  else for (let j = 0, b = o * 0.62; j * b < h + b; j += 2) { const y = (x: number, q: number) => (j + q) * b + sin((abs(x - m) / o) * PI + PI / 2) * o * 0.17; c.beginPath(); for (let x = -4; x <= w + 4; x += 6) c.lineTo(x, y(x, 0)); for (let x = w + 4; x >= -4; x -= 6) c.lineTo(x, y(x, 1)); c.closePath(); to(); }
+  c.restore();
+}
 let vaiMoc: HTMLCanvasElement | null = null;
 /** Sợi vải, nếp nhăn, bóng nan tre phía sau: lớp phủ dùng chung cho mọi màu vải. */
 function lopVai() {
@@ -85,19 +101,22 @@ function lopVai() {
 }
 /** Vẽ cả tờ vải.*/
 export function veVai(e: HTMLCanvasElement, d: MauDieu) {
-  if (e.width !== VAI_W) { e.width = VAI_W; e.height = VAI_H; } const c = e.getContext('2d')!, dai = mauDai(d); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, VAI_W, VAI_H);
-  c.fillStyle = d.nen; c.fillRect(0, 0, VAI_W, LA_Y); for (const b of [-1, 1]) { luon(c, 0.62, b); c.fillStyle = dai; c.fill(); c.strokeStyle = MUC; c.lineWidth = 2.5; c.stroke(); luon(c, 0.7, b); c.fillStyle = d.mui; c.fill(); c.stroke(); }
+  if (e.width !== VAI_W) { e.width = VAI_W; e.height = VAI_H; } const c = e.getContext('2d')!, mot = d.kieu === 'mot', mui = mot ? d.nen : d.mui, dai = mot ? pha(d.nen, '#2a0f0c', 0.14) : mauDai(d); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, VAI_W, VAI_H);
+  veKieu(c, d, VAI_W, LA_Y, PX * 0.1); if (!mot) for (const b of [-1, 1]) { luon(c, 0.62, b); c.fillStyle = dai; c.fill(); c.strokeStyle = MUC; c.lineWidth = 2.5; c.stroke(); luon(c, 0.7, b); c.fillStyle = d.mui; c.fill(); c.stroke(); }
+  // Vải ghép nhiều màu thì mỗi hình nằm trên một miếng tròn, nhìn mới rõ
+  if (coXen(d)) for (const q of d.hinh) for (const b of cacBan(q)) { c.beginPath(); c.arc((b.x + 1) * PX, (DINH - q.y) * PX, q.to * PX * 0.57, 0, TAU); c.fillStyle = d.nen; c.strokeStyle = MUC; c.lineWidth = 3; c.fill(); c.stroke(); }
   for (const q of d.hinh) for (const b of cacBan(q)) { c.save(); c.translate((b.x + 1) * PX, (DINH - q.y) * PX); if (b.lat) c.scale(-1, 1); c.rotate(q.xoay ?? 0); c.scale(q.to * PX, q.to * PX); veHinh(c, q.h, q.mau); c.restore(); }
   // Viền may gấp mép, có đường chỉ
-  c.save(); vienCanh(c); c.clip(); vienCanh(c); c.strokeStyle = pha(d.mui, '#2a0f0c', 0.22); c.lineWidth = 15; c.stroke(); vienCanh(c, 0.0155); c.strokeStyle = 'rgba(255,248,225,.75)'; c.lineWidth = 1.8; c.setLineDash([7, 5]); c.stroke(); c.restore();
-  c.fillStyle = d.mui; c.fillRect(0, LA_Y, VAI_W, VAI_H - LA_Y); c.fillStyle = dai; c.fillRect(0, LA_Y, 40, VAI_H - LA_Y); c.fillStyle = MUC; c.fillRect(40, LA_Y, 2.5, VAI_H - LA_Y);
+  c.save(); vienCanh(c); c.clip(); vienCanh(c); c.strokeStyle = pha(mui, '#2a0f0c', 0.22); c.lineWidth = 15; c.stroke(); vienCanh(c, 0.0155); c.strokeStyle = 'rgba(255,248,225,.75)'; c.lineWidth = 1.8; c.setLineDash([7, 5]); c.stroke(); c.restore();
+  c.fillStyle = mui; c.fillRect(0, LA_Y, VAI_W, VAI_H - LA_Y); c.fillStyle = dai; c.fillRect(0, LA_Y, 40, VAI_H - LA_Y); c.fillStyle = MUC; c.fillRect(40, LA_Y, 2.5, VAI_H - LA_Y);
   c.drawImage(lopVai(), 0, 0);
-}/** Chờ tờ con giáp tải xong, dành cho nơi chỉ dựng con diều một lần. Mạng yếu quá thì thôi không chờ nữa. */
+}
+/** Chờ tờ con giáp tải xong, dành cho nơi chỉ dựng con diều một lần. Mạng yếu quá thì thôi không chờ nữa. */
 export const napGiap = () => new Promise<void>((xong) => { if (giapSan()) return xong(); const thoi = khiCoNguoi(() => { if (to12) het(); }), hen = setTimeout(() => het(), 4000), het = () => { clearTimeout(hen); thoi(); xong(); }; });
 
 const canGiap = (d: MauDieu) => d.hinh.some((q) => laGiap(q.h));
 /** Khóa của một mẫu diều: hai mẫu giống nhau thì dùng chung tờ vải. Đổi khi tờ con giáp vừa tải xong. */
-export const khoaDieu = (d: MauDieu) => JSON.stringify([d.nen, d.mui, d.hinh, canGiap(d) && !!giapSan()]);
+export const khoaDieu = (d: MauDieu) => JSON.stringify([d.nen, d.mui, d.kieu, d.mau2, d.hinh, canGiap(d) && !!giapSan()]);
 const khoVai = new Map<string, HTMLCanvasElement>();
 export function layVai(d: MauDieu): HTMLCanvasElement { const k = khoaDieu(d); let e = khoVai.get(k); if (e) { khoVai.delete(k); khoVai.set(k, e); return e; } if (khoVai.size > 3) { const [cu, x] = khoVai.entries().next().value!; khoVai.delete(cu); e = x; } else e = document.createElement('canvas'); veVai(e, d); khoVai.set(k, e); return e; }
 
@@ -141,4 +160,24 @@ export const MAU_SAN: { ten: string; d: MauDieu }[] = [
   { ten: 'Gà gáy sáng', d: { nen: '#fff5df', mui: LAM, so: 3, ong: '#7a3b1c', hinh: [{ h: 'mattroi', x: 0, y: 0.035, to: 0.28, mau: '#f0822a' }, { h: 'ga', x: -0.36, y: 0.02, to: 0.33 }] } },
   { ten: 'Đêm trăng', d: { nen: LAM, mui: '#8a5cb6', so: 9, ong: '#2b2320', hinh: [{ h: 'trang', x: 0, y: 0.03, to: 0.33, mau: VANG }, { h: 'sao', x: -0.33, y: 0.05, to: 0.17, mau: '#fff5df' }, { h: 'sao', x: -0.5, y: -0.03, to: 0.12, mau: VANG }] } },
 ];
+/* ---- Mẫu ngẫu nhiên: máy tự ghép màu, kiểu vải và hình ---- */
+export const LOAI_NGAU = [['tatca', 'Tất cả'], ['sole', 'So le'], ['mot', 'Một màu'], ['hoa', 'Hoa văn'], ['giap', 'Con giáp']] as const;
+export type LoaiNgau = (typeof LOAI_NGAU)[number][0];
+const M: Record<string, string> = { M: '#d4de68', D: '#e2402c', V: '#f7bd2e', C: '#f0822a', H: '#f394b6', T: '#8a5cb6', L: '#2d69bd', S: '#4db4dc', X: '#2f9959', N: '#fff5df' };
+/** Các bộ màu đi được với nhau: vải, mũi cánh, màu xen, hai màu hình. */
+const BO_MAU = 'VDNDL DVNVN LVSVN SDNDV MDNDL NDSDL NLVCD XVMVN HTNTL TVHVN CLVLN SHNLD LDNVN NXMXD VXNDX HDNDL MTNTD DNVVN VLSLD CXVNV TNHNV LNSNV'.split(' ').map((x) => [...x].map((k) => M[k]));
+/** Các cách xếp hình trên cánh: chỗ, cao thấp, to nhỏ. Hình nào lệch giữa thì có đôi ở cánh kia. */
+const XEP: [number, number, number][][] = [
+  [[0, 0.03, 0.34], [-0.36, 0.02, 0.3]], [[0, 0.03, 0.35], [-0.31, 0.035, 0.2], [-0.5, 0.01, 0.14]], [[0, 0.03, 0.3], [-0.24, 0.085, 0.14], [-0.38, -0.05, 0.16], [-0.53, 0.05, 0.13]],
+  [[-0.17, 0.02, 0.27], [-0.46, 0.01, 0.22]], [[0, 0.03, 0.37]], [[0, 0.03, 0.25], [-0.21, 0.03, 0.19], [-0.38, 0.02, 0.16], [-0.52, 0.01, 0.12]], [[0, 0.03, 0.34], [-0.27, 0.1, 0.13], [-0.27, -0.07, 0.13], [-0.45, 0.02, 0.21]],
+];
+const bo = <T>(a: readonly T[]) => a[floor(Math.random() * a.length)], khac = <T>(a: readonly T[], b: T) => { let x = bo(a); for (let i = 0; i < 9 && x === b; i++) x = bo(a); return x; };
+/** Ghép một mẫu mới theo loại đang chọn, giữ nguyên số sáo của `d`. */
+export function mauNgau(loai: LoaiNgau, d: MauDieu): MauDieu {
+  const o = loai === 'tatca' ? bo(['sole', 'sole', 'mot', 'hoa', 'hoa', 'giap', 'giap'] as const) : loai, [nen, m1, m2, a, b] = khac(BO_MAU, BO_MAU.find((x) => x[0] === d.nen)!), dao = Math.random() < 0.35;
+  const kieu: KieuVai = o === 'mot' ? 'mot' : o === 'sole' ? khac(['caro', 'caro', 'doc', 'tia', 'vay', 'song'] as const, d.kieu as 'caro') : bo(['hai', 'hai', 'hai', 'doc', 'tia', 'vay', 'song'] as const);
+  const xep = o === 'giap' ? bo([XEP[0], XEP[0], XEP[3], XEP[4]]) : o === 'sole' ? bo([XEP[1], XEP[2], XEP[5], XEP[6], XEP[0], []]) : o === 'mot' ? bo([...XEP, []]) : bo(XEP), con = bo(CON_GIAP), h1 = bo(HOA_VAN), h2 = o === 'mot' ? h1 : khac(HOA_VAN, h1), giapGiua = Math.random() < 0.4;
+  const hinh = xep.map(([x, y, to], i): HinhVe => { const g = o === 'giap' && (xep.length === 1 || (giapGiua ? i === 0 : i === (xep === XEP[3] ? 0 : 1))); return g ? { h: con, x, y, to: to * (xep.length === 1 ? 1.2 : 1.1) } : { h: i & 1 ? h2 : h1, x, y, to, mau: o === 'mot' || !(i & 1) ? a : b }; });
+  return { nen, mui: dao && kieu !== 'mot' ? m2 : m1, mau2: dao ? m1 : m2, kieu, hinh, so: d.so, ong: bo(MAU_ONG)[0] };
+}
 export const chepMau = (d: MauDieu): MauDieu => ({ ...d, hinh: d.hinh.map((q) => ({ ...q })) });

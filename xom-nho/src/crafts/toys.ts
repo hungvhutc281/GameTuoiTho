@@ -3,6 +3,7 @@ import { INK, star, type Ctx } from '../art/figures.ts';
 import { lantern } from '../art/que.ts';
 import { poly } from '../art/scenery.ts';
 import { arc, type Toy } from './game.ts';
+import { DIEU_SAO } from './dieu-sao.ts';
 import { TOYS_MOI } from './toys-moi.ts';
 import { TOYS_TET } from './toys-tet.ts';
 
@@ -60,6 +61,7 @@ const RIM: XY[] = Array.from({ length: 11 }, (_, i) => { const a = -Math.PI / 2 
 const bulb = (c: Ctx, x: number, y: number, on: boolean) => { if (on) { const g = c.createRadialGradient(x, y, 0.02, x, y, 0.5); g.addColorStop(0, 'rgba(255,224,120,.95)'); g.addColorStop(1, 'rgba(255,224,120,0)'); c.fillStyle = g; c.fillRect(x - 0.5, y - 0.5, 1, 1); } P(c, [x - 0.06, y, x + 0.06, y, x + 0.06, y + 0.2, x - 0.06, y + 0.2], '#fffdf6'); c.beginPath(); c.moveTo(x - 0.045, y); c.quadraticCurveTo(x - 0.05, y - 0.08, x, y - 0.15); c.quadraticCurveTo(x + 0.05, y - 0.08, x + 0.045, y); c.closePath(); c.fillStyle = '#ffb52e'; c.fill(); c.strokeStyle = INK; c.lineWidth = LW * 0.8; c.stroke(); };
 
 export const TOYS: Toy[] = [
+  DIEU_SAO,
   {
     id: 'qua-cau-giay', lead: 'Tớ làm quả cầu giấy được',
     steps: [

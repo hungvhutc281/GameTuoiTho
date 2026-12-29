@@ -55,7 +55,7 @@ const NHAC_TOAN: Record<string, TenNhac> = {
   'nghe-dem': 'ru-em', 'cho-lon': 'dung-dang', 'meo-ca': 'hien-nha', 'chim-se': 'dong-que', 'nhat-trung': 'san-choi', 'de-qua-cau': 'bac-kim-thang', 'ech-nhay': 'lo-co', 'ong-hoa': 'da-cau', 'tau-hoa': 'thi-dau', 'xe-khach': 'xom-nho',
   'cho-xuong': 'bat-de', 'dieu-hinh': 'tha-dieu', 'lat-san': 'hoi-lang', 'can-dua': 'dap-nieu', 'voi-tam': 'bao-bo', 'ngua-dua': 'co-lau', 'cu-dem': 'dem-trang', 'boc-lich': 'danh-du', 'ruoc-den': 'den-ong-sao', 'boc-bi': 'ban-bi',
 };
-const LAM: Record<string, TenNen> = { 'banh-chung': 'lua', 'dau-lan': 'hoi', 'qua-con': 'hoi', 'neu-nho': 'gio', 'dieu-giay': 'gio', 'thuyen-giay': 'suoi', 'trong-lon': 'hoi', 'den-ong-sao': 'dem' };
+const LAM: Record<string, TenNen> = { 'banh-chung': 'lua', 'dau-lan': 'hoi', 'qua-con': 'hoi', 'neu-nho': 'gio', 'dieu-giay': 'gio', 'dieu-sao': 'gio', 'thuyen-giay': 'suoi', 'trong-lon': 'hoi', 'den-ong-sao': 'dem' };
 /** Bài riêng của từng món: trùng tên với món đó, xem cong-cu/am-thanh/dongdao.py. */
 const rieng = (id: string, thay: TenNhac): TenNhac => (id in NHAC ? (id as TenNhac) : thay);
 /** Nhạc lúc bị rượt trong game 9x: mỗi trò một bài chạy khác nhau. */
@@ -69,7 +69,7 @@ const MAC: Phoi = { nhac: 'san-choi', nen: 'san' };
 export function khiMon(part: Part, id: string, choi: boolean, nen?: TenNen) {
   void can('chung', ...(part === 'choi' ? ['san', 'not'] as const : part === 'tho' ? ['san', 'not', 'thu', ...(id === 'phao-giay' || id === 'dot-rom' ? ['nghe' as const] : [])] as const : part === 'lam' ? ['nghe', 'san', 'not'] as const : ['san', 'not'] as const));
   if (part === 'toan') { const nghe = id === 'nghe-dem'; return khongKhi(NHAC_TOAN[id] ?? rieng(id, 'gieng-nuoc'), TOAN[id] ?? 'lang', nghe ? 0.09 : 0.3, nghe ? 0.1 : 0.35); } // trò nghe tiếng thì nhạc chỉ thoảng qua
-  if (part === 'lam') return khongKhi(rieng(id, 'hien-nha'), LAM[id] ?? 've', 0.36, 0.16);
+  if (part === 'lam') return khongKhi(rieng(id === 'dieu-sao' ? 'tha-dieu' : id, 'hien-nha'), LAM[id] ?? 've', 0.36, 0.16);
   dang = [part, id, choi, nen]; const chay = choi ? doan : null, p = chay || (TRO[id] ?? MAC), to = p.toNen ?? 0.4;
   khongKhi(choi && p.im ? null : chay ? DUOI[id] ?? p.nhac : rieng(id, p.nhac), nen ?? p.nen, choi ? (p.khe ? 0.13 : 0.3) : 0.44, to);
 }

@@ -17,7 +17,9 @@ const hang = (m: Mon) => `<li><a class="row" href="${linkOf('chuyen', m.id)}"><i
 /** Chuyện ngày Tết là chuyện dân gian, không có năm nên đứng riêng, không nằm trên dòng lịch sử. */
 const chuyenTet = () => `<h2 data-chang>Chuyện ngày Tết</h2><ol class="timeline">${CHUYEN.filter((m) => m.tet).map(hang).join('')}</ol>`;
 const moMon = (part: Part, ds: Mon[]) => `<ul class="mons">${ds.map((m) => card(part, m)).join('')}</ul>`;
-const doTet = () => `<h2>Làm đồ ngày Tết</h2>${moMon('lam', DO.filter((m) => m.tet))}<h2>Đồ chơi quanh năm</h2>${moMon('lam', DO.filter((m) => !m.tet))}`;
+/** Món được yêu thích nhất đứng riêng trên cùng. */
+const DAU = 'dieu-sao', dauMuc = () => { const m = monOf('lam', DAU)!; return `<a class="mon mon-dau" href="${linkOf('lam', DAU)}"><canvas data-icon="${DAU}" aria-hidden="true"></canvas><span><b>${m.ten}</b><small>${m.note}</small>${pips('lam', DAU)}</span></a>`; };
+const doTet = () => `<h2>Làm đồ ngày Tết</h2>${moMon('lam', DO.filter((m) => m.tet))}<h2>Đồ chơi quanh năm</h2>${moMon('lam', DO.filter((m) => !m.tet && m.id !== DAU))}`;
 const toan = () => NHOM_TOAN.map(([ten, ds]) => `<h2>${ten}</h2>${moMon('toan', ds.map((id) => monOf('toan', id)!))}`).join('');
 
 /** Hàng nút nhảy thẳng tới từng chặng, vì danh sách rất dài. */
@@ -40,7 +42,7 @@ export function list(root: HTMLElement, part: Part) {
   root.innerHTML = `
     <main class="page">
       <header class="banner"><canvas data-banner aria-hidden="true"></canvas><a class="round" href="#/" aria-label="Về xóm">${backIcon}</a><div><h1>${k.loai}</h1><p>${k.ten}</p></div>${nutTieng()}</header>
-      ${part === 'chuyen' ? nhayChang() + chuyenTet() + timeline() : part === 'lam' ? ke() + doTet() : part === 'toan' ? toan() : moMon(part, DANH_MUC[part])}
+      ${part === 'chuyen' ? nhayChang() + chuyenTet() + timeline() : part === 'lam' ? dauMuc() + ke() + doTet() : part === 'toan' ? toan() : moMon(part, DANH_MUC[part])}
     </main>`;
   const offs = [paintInto(root.querySelector('[data-banner]')!, BANNER[part])];
   root.querySelectorAll<HTMLCanvasElement>('[data-icon]').forEach((el) => offs.push(paintInto(el, part === 'lam' ? toyIcon(el.dataset.icon!) : ICON[el.dataset.icon!])));

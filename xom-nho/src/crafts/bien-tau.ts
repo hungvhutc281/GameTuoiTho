@@ -5,6 +5,7 @@ import { TAU, canh, da, dongDau, tron } from './do-nghe.ts';
 import { PN, TRANH, matNa } from './mon.ts';
 
 export const BIEN_TAU: Record<string, string[]> = {
+  'dieu-sao': ['Ghép vải so le hai màu, đứng xa vẫn nhận ra diều nhà mình.', 'Vẽ con giáp tuổi của cả nhà lên hai cánh.', 'Gắn ba ống sáo dài ngắn khác nhau, nghe thử ống nào trầm, ống nào bổng.'],
   'qua-cau-giay': ['Trộn giấy báo, giấy gói quà, lá chuối khô thành tua ba lớp.', 'Tô đầu tua mỗi sợi một màu, lúc cầu xoay sẽ thành vòng màu.', 'Làm quả cầu tí hon bằng cúc áo cho búp bê.'],
   'thuyen-giay': ['Vẽ cửa sổ, mỏ neo, tên thuyền lên giấy trước khi gấp.', 'Tô kín mặt giấy bằng bút sáp, thuyền lâu thấm nước hơn.', 'Gấp cả một đoàn thuyền to nhỏ, buộc chỉ nối đuôi nhau.'],
   'dien-thoai-ong-bo': ['Biến hai ống thành hai con thú: dán tai, vẽ mắt mũi.', 'Thử dây chỉ, dây len, dây cước xem dây nào nghe rõ nhất.', 'Làm ống thứ ba, buộc vào giữa dây để ba bạn cùng nghe.'],

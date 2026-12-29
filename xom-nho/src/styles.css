@@ -172,6 +172,9 @@ button.tinrow { width: 100%; text-align: left; }
 .mon b { padding: 8px 11px 0; }
 .mon small { flex: 1; padding-bottom: 7px; }
 .mon .pips { padding: 0 11px; }
+/* Món đứng đầu danh mục: thẻ to nằm ngang, hình bên trái, tên bên phải */
+.mon-dau { flex-direction: row; align-items: stretch; height: auto; margin: 14px 0 4px; padding: 0; } .mon-dau canvas { flex: 0 0 56%; width: 56%; aspect-ratio: 172 / 104; border-bottom: 0; border-right: 2.5px solid var(--ink); }
+.mon-dau > span { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; padding: 8px 0; } .mon-dau b { padding-top: 0; font-size: clamp(1.02rem, 4.6vw, 1.5rem); text-wrap: balance; } .mon-dau small { flex: none; }
 /* Hàng nút nhảy tới từng thời ở trang kể chuyện. */
 .nhay { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .nhay button { min-height: 40px; padding: 6px 13px; font: inherit; font-size: 0.9rem; font-weight: 700; color: var(--ink); background: #fff8e6; border: 2.5px solid var(--ink); border-radius: 999px; cursor: pointer; }
@@ -234,6 +237,7 @@ button.tinrow { width: 100%; text-align: left; }
 .ban-top b { display: block; line-height: 1.25; }
 .ban-top .bar { padding: 5px 0 1px; }
 .mat { position: relative; flex: 1 1 0; min-height: 210px; overflow: hidden; background: #ecd59a; border-bottom: 3px solid var(--ink); touch-action: none; }
+.xoay-vong { position: absolute; right: 10px; bottom: 10px; z-index: 2; display: flex; align-items: center; gap: 5px; padding: 6px 13px 6px 9px; font-size: .95rem; color: var(--ink); background: #fffdf6; border: 2.5px solid var(--ink); border-radius: 99px; box-shadow: 0 3px 0 var(--ink); } .xoay-vong[hidden] { display: none; } .xoay-vong svg { width: 24px; height: 24px; } .xoay-vong:active { translate: 0 2px; box-shadow: 0 1px 0 var(--ink); }
 .mat canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 .dan { position: absolute; left: 50%; top: 9px; translate: -50% 0; width: max-content; max-width: calc(100% - 24px); padding: 7px 17px 8px; text-align: center; font-size: 1.06rem; font-weight: 700; line-height: 1.32; text-wrap: balance; background: var(--trang); border: 2.5px solid var(--ink); border-radius: 18px; pointer-events: none; }
 .khay { display: grid; gap: 9px; align-content: center; min-height: 88px; padding: 11px 12px max(12px, env(safe-area-inset-bottom)); background: var(--voi-nhat); }
@@ -401,7 +405,7 @@ button.tinrow { width: 100%; text-align: left; }
 .kieu [aria-pressed=true], .may [aria-pressed=true] { color: #fff; background: var(--ve); }
 .kieu [aria-pressed=true] { box-shadow: 0 0 0 2.5px var(--ve); }
 .kieu:has(> :nth-child(3):last-child), .kieu:has(> :nth-child(5):last-child) { grid-template-columns: repeat(3, 1fr); }
-.may.canh button { font-size: .86rem; }
+.may.canh button { font-size: .86rem; } .xuong .may.ngau button { padding-block: 8px !important; }
 /* Năm bản đồ trên màn hẹp thì xếp ba trên hai dưới, tên nào cũng đọc được trọn */
 @media (max-width: 560px) {
   .may.canh:has(> :nth-child(5):last-child) { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); }
@@ -635,6 +639,7 @@ button.tinrow { width: 100%; text-align: left; }
 /* Điện thoại xoay ngang: hàng trên cùng chứa luôn lời nhắc, bảng chọn mức xếp hai cột */
 @media (max-height: 479px) and (min-aspect-ratio: 1/1) {
   .hud { inset-inline: max(12px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-right)); }
+  .stage[data-tro=tha-dieu] .prompt { max-width: clamp(168px, 31vw, 42%); left: 47%; }
   .prompt { top: max(12px, env(safe-area-inset-top)); max-width: 42%; padding: 8px 15px; font-size: .94rem; }
   .choosing :is(.bang, .tally, .lives) { visibility: hidden; }
   .over { padding: 12px 64px; }
@@ -675,7 +680,7 @@ button.tinrow { width: 100%; text-align: left; }
 .xuong h3 { margin: 0 0 4px; font: var(--bien); font-size: clamp(1.05rem, 5.4vw, 1.5rem); line-height: 1.15; color: var(--son); }
 .xuong ol { display: flex; justify-content: center; gap: 5px; margin: 0; padding: 0; list-style: none; }
 .xuong li { padding: 1px 9px; font-size: .74rem; font-weight: 700; background: var(--trang); border: 2px solid var(--ink); border-radius: 99px; }
-.xuong li.dang { color: #fff; background: var(--ve); } .xuong li.roi { background: #cfe3b4; } .xuong[data-chang='4'] ol { visibility: hidden; height: 0; }
+.xuong li.dang { color: #fff; background: var(--ve); } .xuong li.roi { background: #cfe3b4; } .xuong:is([data-chang='4'], [data-chang='5']) ol { visibility: hidden; height: 0; }
 .xuong .ban { flex: 1 1 0; width: 100%; min-height: 110px; max-height: 78vw; margin: auto 0; border: 3px solid var(--ink); border-radius: 14px; touch-action: none; cursor: pointer; }
 .xuong p { margin: 0; font-weight: 600; line-height: 1.35; text-wrap: balance; }
 .xuong .viec { font-size: 1.1rem; font-weight: 700; color: var(--son); }
@@ -696,6 +701,9 @@ button.tinrow { width: 100%; text-align: left; }
 .noi-tha button { position: relative; grid-column: span 2; padding: 0; overflow: hidden; background: var(--trang); border: 2.5px solid var(--ink); border-radius: 12px; } .noi-tha button:nth-child(-n + 2) { grid-column: span 3; }
 .noi-tha img { display: block; width: 100%; height: clamp(44px, 9.5vh, 96px); object-fit: cover; object-position: 50% 70%; } .noi-tha b { display: block; padding: 2px 0 3px; font-size: .86rem; line-height: 1.3; }
 .noi-tha [aria-pressed=true] { box-shadow: 0 0 0 3px var(--son); } .noi-tha [aria-pressed=true] b { color: #fff; background: var(--son); }
+.sua-hinh.ba { grid-template-columns: repeat(3, 1fr); } .kieu-vai [aria-pressed=true] { box-shadow: 0 0 0 3px var(--son); } .kieu-vai canvas { border-radius: 9px; }
+.nut-ngau { display: flex; align-items: center; justify-content: center; gap: 8px; justify-self: center; padding: 7px 18px; font-weight: 700; background: #ffe9a8; border: 2.5px solid var(--ink); border-radius: 99px; } .nut-ngau svg { width: 24px; height: 24px; }
+.xuong .hai-loi .btn.big { padding-inline: 6px; font-size: clamp(.98rem, 4.6vw, 1.25rem); }
 .pair.ba { grid-template-columns: repeat(3, 1fr); gap: 7px; } .pair.ba .btn { padding-inline: 4px; font-size: clamp(.8rem, 3.7vw, 1rem); white-space: nowrap; }
 @media (max-height: 640px) and (max-aspect-ratio: 1/1) { .xuong { gap: 5px; } .xuong p { font-size: .88rem; } .xuong .viec { font-size: 1rem; } .hinh-ve button { flex-basis: 58px; } .hinh-ve canvas { width: 40px; height: 40px; } .xuong .btn { padding: 9px 8px; } .xuong footer .btn.big { padding: 11px 12px 9px; } }
 @media (min-width: 640px) and (max-aspect-ratio: 1/1) { .xuong { padding-inline: 6vw; gap: 12px; } .xuong .do, .xuong footer { width: min(100%, 620px); margin-inline: auto; } .hinh-ve button { flex-basis: 84px; } .hinh-ve canvas { width: 66px; height: 66px; } }
@@ -705,4 +713,5 @@ button.tinrow { width: 100%; text-align: left; }
   .noi-tha img { height: clamp(38px, 13vh, 110px); }
 }
 @media (min-aspect-ratio: 1/1) and (max-height: 479px) { .xuong { gap: 4px 12px; padding-block: 6px; } .xuong h3 { font-size: 1.15rem; } .xuong li { font-size: .68rem; line-height: 1.35; } .xuong p { font-size: .86rem; } .xuong footer .btn { padding: 8px 8px; font-size: .95rem; } .xuong footer .btn.big { padding: 9px 12px 7px; font-size: 1.1rem; } .hinh-ve button { flex-basis: 54px; } .hinh-ve canvas { width: 38px; height: 38px; } .sua-hinh button { padding: 4px 0; } .xuong .may button { padding: 5px 2px; font-size: .84rem; } .noi-tha b { font-size: .74rem; } }
+@media (min-aspect-ratio: 1/1) and (max-width: 740px) { .xuong .pair .btn { padding-inline: 3px; font-size: .82rem; } .xuong .pair.ba { gap: 5px; } .sua-hinh.ba button { font-size: .8rem; } .xuong .may.ngau { grid-auto-flow: row; grid-template-columns: repeat(6, 1fr); } .xuong .may.ngau button { grid-column: span 2; padding: 5px 0 !important; } .xuong .may.ngau button:nth-child(n + 4) { grid-column: span 3; border-top: 2.5px solid var(--ink); } .xuong .may.ngau button:nth-child(4) { border-left: 0; } }
 @media (min-aspect-ratio: 1/1) and (min-height: 620px) { .xuong { gap: 14px 28px; padding: 18px max(26px, calc(50vw - 760px)); } .xuong h3 { font-size: 1.8rem; } .xuong li { padding: 3px 13px; font-size: .95rem; } .xuong .ban { max-height: 42vw; } .xuong .do { gap: 16px; } .hang-mau > span { font-size: 1rem; } .hinh-ve small, .noi-tha b { font-size: .95rem; } .xuong .loi-xuong { padding-top: 3vh; } .hinh-ve { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; } .hinh-ve canvas { width: 72px; height: 72px; } .xuong p { font-size: 1.1rem; } }

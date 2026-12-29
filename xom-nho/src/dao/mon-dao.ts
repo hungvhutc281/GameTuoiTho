@@ -8,6 +8,7 @@ import { DANG_HE, PL, canhCC, cau, loThung, matSao, quayBia, thanhPham, veTranh 
 import { MAM, VITRI, bong, con, phao } from '../crafts/tet.ts';
 import type { Clay, V3 } from '../stories/clay.ts';
 import * as M from '../stories/models.ts';
+import { DIEU_DAO } from './dieu-dao.ts';
 import { TRE, doi, lan, muot, quayDat, que, vong, type Cam, type Kit, type Loai } from './do-cam.ts';
 
 const { PI, sin, cos, abs, max, min, hypot, sqrt, floor, exp, random } = Math;
@@ -20,6 +21,8 @@ const thanLon = (c: Ctx, b: Bai, o: string, l: string, lo = false) => { to(c, PL
 const mamDoi = (c: Clay) => { c.cyl('#a8301f', 0.94, 0.8, 0.1, 0, 0, 0, 24); c.ring('#f2c14a', 0.94, 0.035, 0, 0.1, 0); };
 
 export const MON_DAO: Record<string, LoaiMon> = {
+  // Con diều sáo làm trong xưởng: thả y như trò Thả diều ở tro-dao.ts
+  'dieu-sao': { ...DIEU_DAO, nhac: 'tha-dieu', tao: (d) => DIEU_DAO.tao(d) },
   'dieu-giay': {
     nut: 'Lượn diều', hinh: 'dieu', moi: 'Chạy lên cho diều no gió, bấm nút cho diều lượn vòng!', cao: 0.5, xa: 1.12, goc: 0.12, sau: true,
     tao(d, b) {

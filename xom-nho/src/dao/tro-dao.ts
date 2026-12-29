@@ -1,17 +1,15 @@
 // Hai mươi chín trò dân gian mang ra đường làng: bé cầm đúng đồ chơi của trò, bấm nút là chơi một miếng, có bạn thì chơi cùng.
 import { Vector3 } from 'three';
-import { saoDieu } from '../am/sao-dieu.ts';
 import { not, phat, sfx } from '../audio.ts';
 import { mat, o as luoiO } from '../crafts/choi.ts';
 import { DUNG_DANG, KEO_CUA, KIM_THANG, hatChu } from '../engine/dong-dao.ts';
 import { vatThat } from '../games/duong-lang/vat-that-3d.ts';
 import { uon } from '../games/duong-lang/vat-lieu.ts';
-import { dieuCua } from '../games/canh-dieu.ts';
-import { Dieu3D, NUT } from '../nguoi/dieu-3d.ts';
 import { doiMu } from '../nguoi/mu.ts';
 import type { Clay } from '../stories/clay.ts';
 import { ThuSong } from '../thu/song.ts';
 import { TRE, bung, coBay, lan, muot, quayDat, vong, type Cam, type Kit, type Loai } from './do-cam.ts';
+import { DIEU_DAO } from './dieu-dao.ts';
 import { tangCau } from './mon-dao.ts';
 
 const { PI, sin, cos, abs, max, min, floor, exp, random } = Math, TAU = PI * 2;
@@ -126,23 +124,7 @@ export const TRO_DAO: Record<string, Loai> = {
       };
     },
   },
-  'tha-dieu': {
-    nut: 'Nhả dây', hinh: 'dieu', moi: 'Chạy lên cho diều no gió, càng lên cao tiếng sáo càng ngân!', dieu: true, tuHat: true, cao: 0.6, xa: 1.18, goc: 0.12, sau: true, vat: ['cuon'],
-    tao(d) {
-      const loi = lan(['Diều lên cao, sáo ngân vang cả đồng!', 'Nhả thêm dây, diều lên nữa nào!', 'Nghe kìa, tiếng sáo vi vu!']);
-      return (c) => {
-        const mau = dieuCua(0), D = new Dieu3D(d.yeu, mau), day = d.day('#fffdf6', 0.006, 12), g = d.nhom(0.95, D.root), sao = saoDieu(() => {}), cuon = d.nhom(1, vatThat('cuon', 1.4)), A = new Vector3(), Z = new Vector3(), Q = new Vector3(c.x, 1.7, c.z - 2); let cao = 0.2, them = 0, gio = 0.5; sao.tai(mau.so, true); sao.vao(); d.khiDon.push(() => { sao.tat(); D.don(); });
-        return {
-          tu: (q) => { q.ng.tay[0].rotation.set(-1.75 + sin(d.t * 2) * 0.1, 0, -0.1); q.ng.tay[1].rotation.set(-1, 0, -0.25); },
-          tick(q) {
-            them = max(0, them - d.dt * 0.12); gio += ((q.v > 1.4 ? 1 : 0.55) - gio) * d.dt; const to = min(1, (q.v > 1.4 ? 0.62 : q.v > 0.2 ? 0.45 : 0.3) + them); cao += (to - cao) * d.dt * (to > cao ? 0.5 : 0.25); A.set(q.x * 0.5 - 0.5 + sin(d.t * 0.5) * 0.7, 2.2 + cao * 3 + sin(d.t * 0.9) * 0.15, q.z - 4.2 - cao * 3.6); Q.lerp(A, 1 - exp(-d.dt * 2.6)); D.dat(d.t, gio); g.position.copy(Q); g.rotation.set(0.12 - cao * 0.1, sin(d.t * 0.8) * 0.14, -(A.x - Q.x) * 0.25 + sin(d.t * 0.63) * 0.1); g.updateMatrixWorld();
-            Z.set(...NUT).applyMatrix4(D.root.matrixWorld); day.dat((v, r) => { r.lerpVectors(q.P, Z, v); r.y -= sin(v * PI) * (0.5 - gio * 0.34); }); cuon.position.copy(q.T); cuon.rotation.set(0, d.t * (them > 0 ? 9 : 0), PI / 2); sao.chinh(0.25 + cao * 0.75, gio, Q.x / 4);
-          },
-          kich() { them = min(0.6, them + 0.4); phat('vut', { to: 0.4, cao: -5 }); return loi(); },
-        };
-      };
-    },
-  },
+  'tha-dieu': DIEU_DAO,
   'rong-ran': {
     nut: 'Lên mây', hinh: 'rong', moi: 'Nối đuôi nhau làm rồng rắn, uốn lượn khắp đường làng!', ban: 3, duoi: 0.78, goc: 0.55, xa: 1.1, tuHat: false,
     tao(d) {

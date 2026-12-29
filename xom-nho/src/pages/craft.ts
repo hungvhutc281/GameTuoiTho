@@ -20,14 +20,15 @@ export function playCraft(root: HTMLElement, id: string) {
 }
 
 export function craftPage(root: HTMLElement, id: string) {
-  const toy = TOYS.find((t) => t.id === id)!, m = monOf('lam', id)!, set = KY_VAT.find((k) => k.lam === id);
+  const toy = TOYS.find((t) => t.id === id)!, m = monOf('lam', id)!, set = KY_VAT.find((k) => k.lam === id), dieu = id === 'dieu-sao';
   root.innerHTML = `
     <main class="page craft">
       ${topbar(m.ten, KHU.lam.link, `Về ${KHU.lam.ten}`)}
       <canvas class="toy" role="img" aria-label="${m.ten} đã làm xong"></canvas>
       <div class="strip" aria-hidden="true" style="--n:${toy.steps.length}">${toy.steps.map((_, i) => `<canvas data-step="${i + 1}"></canvas>`).join('')}</div>
-      <a class="btn main big" href="${linkOf('lam', id)}/ban">Vào bàn thủ công</a>
-      <p class="under">Bé tự tay làm từng bước theo ý mình, rồi mang ra chơi.</p>
+      <a class="btn main big" href="${linkOf('lam', id)}/ban">${dieu ? 'Vào xưởng làm diều' : 'Vào bàn thủ công'}</a>
+      <p class="under">${dieu ? 'Buộc khung, phất vải, tự vẽ hoặc để máy ghép mẫu ngẫu nhiên, gắn sáo rồi đem đi thả.' : 'Bé tự tay làm từng bước theo ý mình, rồi mang ra chơi.'}</p>
+      ${dieu ? `<a class="btn" href="${linkOf('choi', 'tha-dieu')}">Đem đi thả</a>` : ''}
       <a class="btn di-lang" href="${linkOf('lam', id)}/lang">Mang đi khắp làng</a>
       <a class="btn" href="${linkOf('lam', id)}/thu">Thử tài khéo tay ${pips('lam', id)}</a>
       ${id === 'dien-thoai-ong-bo' ? '<div data-phone></div>' : ''}

@@ -2,6 +2,7 @@
 import { CO, HINH, TAU, baiMoi, dongDau, giay, lop, type Bai } from './do-nghe.ts';
 import { DANG_HE, MON } from './mon.ts';
 import { MAM } from './tet.ts';
+import { save } from '../store.ts';
 
 const KHOA = 'xom-nho-mon', SO = 5, NHO = 320;
 interface Goi { id: string; o: Bai['o']; lo: Bai['lo']; nan: Bai['nan']; lop: Record<string, string> }
@@ -34,6 +35,7 @@ function mau(id: string): Bai {
 }
 
 export async function layBai(id: string): Promise<{ b: Bai; cua: 'be' | 'mau' }> {
+  if (id === 'dieu-sao') return { b: baiMoi(), cua: save.dieu?.[0] ? 'be' : 'mau' }; // con diều nằm trong save.dieu, xem games/xuong-dieu.ts
   if (vua?.id === id) return { b: chep(vua.b), cua: 'be' };
   const g = doc().find((x) => x.id === id); if (!g) return { b: mau(id), cua: 'mau' };
   const b = baiMoi(); b.o = g.o ?? {}; b.lo = g.lo ?? []; b.nan = g.nan ?? [];

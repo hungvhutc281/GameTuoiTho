@@ -1,7 +1,7 @@
 // Mang món đồ bé vừa làm ra sân chơi: hình bé tô thành da của mô hình 3D, bạn trong xóm chơi cùng.
 import { BufferGeometry, CanvasTexture, DoubleSide, Float32BufferAttribute, Group, Mesh, MeshBasicMaterial, SRGBColorSpace, Vector3, type Object3D } from 'three';
 import { INK, type Ctx } from '../art/figures.ts';
-import { phat, sfx } from '../audio.ts';
+import { chanChay, phat, sfx } from '../audio.ts';
 import { Clay, toon, type V3 } from '../stories/clay.ts';
 import type { DienVien } from '../stories/dien-vien.ts';
 import { docChuyen } from '../stories/kich-ban.ts';
@@ -252,6 +252,8 @@ export function choi3d(canvas: HTMLCanvasElement, id: string, b: Bai, bao: (s: s
     anh(ve) { const S = 640, el = document.createElement('canvas'); el.width = el.height = S; const c = el.getContext('2d')!; c.setTransform(S / 2 / BIEN, 0, 0, S / 2 / BIEN, S / 2, S / 2); c.lineCap = c.lineJoin = 'round'; c.strokeStyle = INK; ve(c); const t = new CanvasTexture(el); t.colorSpace = SRGBColorSpace; t.anisotropy = 4; anh.push(t); return t; },
     da: (map, sang = false) => (sang ? new MeshBasicMaterial({ map, transparent: true, alphaTest: 0.35, side: DoubleSide }) : (toon({ map, transparent: true, alphaTest: 0.35, side: DoubleSide }) as unknown as MeshBasicMaterial)),
   });
-  sk.mo(Object.assign(docChuyen(VAI + canh.kich), { nam: 1990 }), 0, undefined, canh.them);
-  return { nhan: () => canh.nhan(), chup: (w: number, h: number, kieu?: string) => sk.chup(w, h, kieu), stop() { sk.stop(); anh.forEach((t) => t.dispose()); } };
+  // Bạn nào đang chạy thì nghe tiếng chân, chạy một lúc rồi nghỉ, bấm chơi lại thì chạy tiếp
+  const chay = / chay\b/.test(canh.kich); const chan = chanChay(0.29, 0.3); let conChay = 6;
+  sk.mo(Object.assign(docChuyen(VAI + canh.kich), { nam: 1990 }), 0, undefined, (k, ai) => { const f = canh.them(k, ai); if (chay) k.ticks.push({ o: k.root, f: (_o, _t, _b, dt) => { conChay -= dt; chan(dt, conChay > 0); } }); return f; });
+  return { nhan: () => { conChay = 3; return canh.nhan(); }, vong: () => sk.vong(), goc: () => sk.goc, chup: (w: number, h: number, kieu?: string) => sk.chup(w, h, kieu), stop() { sk.stop(); anh.forEach((t) => t.dispose()); } };
 }

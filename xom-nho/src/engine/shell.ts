@@ -183,6 +183,9 @@ const nhap = Object.assign(document.createElement('canvas'), { width: 1, height:
 const thua = new Map<string, number>();
 /** Số người và kiểu chơi đã chọn, giữ nguyên khi sang trò khác để cả nhóm khỏi chọn lại. */
 let nhom = 1;
+/** Vừa làm xong món đồ ở mục Làm đồ chơi thì vào thẳng sân, khỏi mở xưởng lần nữa. */
+let thang = '';
+export const vaoThang = (id: string, canh: number) => { thang = id; canhDaChon.set(id, canh); };
 const kieuDaChon = new Map<string, number>(), canhDaChon = new Map<string, number>(), phutDaChon = new Map<string, number>(), banDaChon = new Map<string, number>();
 const PHIM: Record<string, [number, number]> = { ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1], ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0] };
 const MUC_NHOM = ['Nhẹ nhàng, ai cũng theo được', 'Vừa sức cả nhà', 'Nhanh hơn, dễ lỡ hơn', 'Chỉ dành cho tay cừ'];
@@ -603,7 +606,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
   void vaoTro(info.id);
   choose();
   const moi = folk && !save.xem[info.id] && !save.tries[`${part}/${info.id}`];
-  if (info.xuong) { daMoi = true; vaoXuong(0, () => { choose(true); if (moi) chiDan(); }); } // làm đồ xong mới học cách chơi
+  if (info.xuong) { daMoi = true; const sau = () => { choose(true); if (moi) chiDan(); }; if (thang === info.id) sau(); else vaoXuong(0, sau); thang = ''; } // làm đồ xong mới học cách chơi
   else if (moi) chiDan(); // lần đầu thì chỉ cách chơi trước
   else { daMoi = true; doc(loiMoi(part, monOf(part, info.id)!), { tre: 0.3 }); }
   const ro = new ResizeObserver(() => { const r = stageEl.getBoundingClientRect(); if (r.width !== w || r.height !== h) resize(); });
