@@ -1,5 +1,5 @@
 // Thả diều: làm con diều sáo của mình trước (xuong-dieu.ts), rồi ra đồng thả trong cảnh 3D xoay nhìn được khắp bốn phía.
-// Nhả dây thì dây thõng xuống, chạy cho dây căng lại là diều vọt lên; giật dây thì diều nhấp nhả theo tay; lên cao vừa ý thì giữ cho diều đứng im. Luật ở luat-dieu.ts.
+// Thả tự do: nhả dây tới đâu diều lên tới đó, chạy thì lên nhanh hơn, dây không đứt, diều không tự rơi; giật dây thì diều nhấp nhả theo tay; lên cao vừa ý thì giữ cho diều đứng im. Luật ở luat-dieu.ts.
 // Dọc đường có bụi tre, cọc, nhà nhỏ buộc được dây (cho-buoc.ts): buộc xong thì rảnh tay đi quanh, ngồi ngắm diều.
 import { Color, Mesh, MeshBasicMaterial, SRGBColorSpace, Sprite, SpriteMaterial, Texture, TorusGeometry, Vector3 } from 'three';
 import { saoDieu } from '../am/sao-dieu.ts';
@@ -64,7 +64,7 @@ export function create(s: Stage): Game {
   S.dieu?.don(); const D = (S.dieu = new DieuBay(K.scene, mau, yeu)); D.toi = dem || noi.gio3d === 1; if (dem) { D.thapDen(); S.den ??= new DenDem(K.scene, yeu); } S.den?.hien(dem, !!noi.domdom); if (S.cuon.parent !== K.scene) K.scene.add(S.cuon);
   while (S.chim.length < (yeu ? 3 : 5)) { const c = new ThuSong('chim', { cao: 0.95, boc: (m) => { (m as { fog?: boolean }).fog = false; return m; }, nhe: true }); c.viec = 'bay'; K.scene.add(c.root); S.chim.push(c); } if (!S.may) void taiMay(S); for (const c of S.chim) c.root.visible = false; for (const c of [...S.cum, ...S.vong]) c.visible = false; S.quan.visible = false;
   // ---- Người thả ----
-  const G = new Vector3(0, 0, 0), P = new Vector3(), Tt = new Vector3(), Q = new Vector3(); let h = PI, v = 0, vx = 0, vz = 0, di = 0, t = 0, lives = 3, best = 0, started = false, over = false, keu = 0, cham = 0, cuonQ = 0, dungT = 0;
+  const G = new Vector3(0, 0, 0), P = new Vector3(), Tt = new Vector3(), Q = new Vector3(); let h = PI, v = 0, vx = 0, vz = 0, di = 0, t = 0, lives = 3, best = 0, started = false, over = false, cham = 0, /* đã mấy giây không nhả dây */ lauNha = 0, cuonQ = 0, dungT = 0;
   // ---- Buộc dây vào cọc, bụi tre, nhà ven đường: `cot` là chỗ đang buộc, `toiCot` là chỗ đang đi tới để buộc hay để cởi, `kB` là nút buộc đã chuyển từ tay sang cọc mấy phần ----
   const soK = soKieu(cho, noi.vung), nutB = new Vector3(), treo = new Vector3(), goc = new Vector3(), chanC = new Vector3(), Pd = new Vector3(), Td = new Vector3(); let cot: ChoBuoc | null = null, toiCot: ChoBuoc | null = null, canh_: ChoBuoc | null = null, kB = 0, diT = 0, buocT = 0, rBuoc = 0, daBuoc = false; const XA_BUOC = 3.1, XA_DI = 16;
   // ---- Tay người chơi: mỗi ngón một việc ----
@@ -104,12 +104,9 @@ export function create(s: Stage): Game {
     if (started && !over) {
       const chay = min(1, v / 4.1), nha = (!!nNha || nhaPhim) && !cot; L.buoc(dt, { nha: nha && !L.yen, chay, xa: v > 0.2 ? clamp(vz / max(0.5, hypot(vx, vz)), -1, 1) : 0, ngang: clamp(mx, -1, 1) * (dich ? 1 : 0) }, (e) => {
         if (e === 'giogiat') { if (!phat('vut', { cao: -7 })) sfx.whoosh(); phat('co', { to: 0.8, tre: 0.1 }); s.float('Gió giật!', s.w / 2, s.h * 0.3, '#ffb0a0', 28, 1.3); }
-        else if (e === 'dut') { D.dut(); sfx.snap(); s.shake(0.2); s.float('Đứt dây rồi!', s.w / 2, s.h * 0.4, '#ffb0a0', 34, 1.3); end('căng quá đứt dây'); }
-        else if (e === 'matgio') s.float('Diều mất gió!', s.w / 2, s.h * 0.34, '#ffb0a0', 28, 1.2);
-        else if (e === 'chamdat') { lives--; s.lives(lives); s.shake(0.15); phat('roi', { to: 0.6 }); s.float('Diều rơi rồi!', s.w / 2, s.h * 0.36, '#ffb0a0', 28, 1.2); const q = D.tam; for (let i = 0; i < 14; i++) K.tron.them(q.x + Math.random() - 0.5, 0.2, q.z + Math.random() - 0.5, Math.random() * 2 - 1, 1 + Math.random(), Math.random() * 2 - 1, 0.2, '#d8c39a', 0.7, 2); if (lives <= 0) end('diều rơi ba lần'); else L.tungLai(); }
-      });
+      }); lauNha = nha || cot || L.yen ? 0 : lauNha + dt;
       if (!over) T.buoc(dt, (q) => { D.diem(L, goc, q.x, (q.cao - L.cao) * MET, Q); const [px, py] = K.chieu(Q.x, Q.y, Q.z); if (q.k === 'vong') { sfx.pickup(); s.float('Gió êm!', px, py - 26, '#b9f07c', 21, 0.9); return; } lives--; s.lives(lives); s.shake(0.2); if (q.k === 'chim') { if (!phat('chimbay')) sfx.cluck(); } else if (!phat('sam')) sfx.drum(1); s.float(q.k === 'chim' ? (dem ? 'Đụng vạc!' : 'Đụng cò!') : 'Mây giông!', px, max(s.h * 0.3, py + 34), '#ffb0a0', 26); if (lives <= 0) end('va chạm ba lần'); });
-      best = max(best, L.cao); s.stat(0, round(best)); if (L.cang > 74 && (keu -= dt) < 0) { keu = 0.25 - (L.cang - 74) * 0.005; sfx.creak(); } if (L.cao > 60 && (cham -= dt) < 0) { cham = 1.3; phat('co', { to: 0.04 + min(0.08, L.cang * 0.001), cao: L.cang / 25 }); }
+      best = max(best, L.cao); s.stat(0, round(best)); if (L.cao > 60 && (cham -= dt) < 0) { cham = 1.3; phat('co', { to: 0.07, cao: 1 + L.luong }); }
       const len = clamp(L.cao / min(Number.isFinite(s.goal) ? s.goal : 300, 420), 0, 1), dx = D.tam.x - K.cam.position.x, dz = D.tam.z - K.cam.position.z; sao.chinh(len, clamp(0.25 + L.luong * 0.5 + abs(L.ny) * 0.2 - L.chung * 0.25, 0, 1), clamp(sin(gan(atan2(dx, -dz) + a)) * 0.8, -0.8, 0.8));
     } else if (!started) { L.x = sin(t * 0.8) * 0.03; L.ny = sin(t * 1.3) * 0.12; L.cao = 6 + sin(t * 0.5) * 0.6; }
     cuonQ += (nNha || nhaPhim) && !L.yen && !over ? dt * 17 : 0;
@@ -117,7 +114,7 @@ export function create(s: Stage): Game {
   /** Đặt người, diều, chim, mây vào chỗ. */
   const bay = (dt: number) => {
     const ranh = !!cot && kB >= 1; rBuoc = ranh && v < 0.25 ? rBuoc + dt : 0; be.dat(G.x, 0, G.z, h, 1, 1); if (v > 0.25) { be.chay(dt, v); dungT = 0; } else { if (rBuoc > 6) be.cuChi(dt, t, 'ngoi'); else be.dung(dt, t, ranh ? 'chong' : 'yen'); dungT += dt; }
-    const theo = gan(PI - h); if (ranh) { if (v < 0.25) be.dau.rotation.x = -0.42 + sin(t * 0.7) * 0.05; } else if (cot) { for (const i of [0, 1]) be.tay[i].rotation.set(-1.32 + sin(t * 17 + i * 2) * 0.16, 0, (i ? 1 : -1) * -0.22); be.dau.rotation.x = 0.1; } else if (!over || !L.dut) D.tay(be, L, dt, v > 0.25 ? 1 : 0, theo); else be.net('buon' as 'vui'); if (!over) be.net(L.cang > 74 || L.lau > 0.6 ? ('lo' as 'vui') : L.yen || L.cao > 60 ? 'cuoi' : 'vui');
+    const theo = gan(PI - h); if (ranh) { if (v < 0.25) be.dau.rotation.x = -0.42 + sin(t * 0.7) * 0.05; } else if (cot) { for (const i of [0, 1]) be.tay[i].rotation.set(-1.32 + sin(t * 17 + i * 2) * 0.16, 0, (i ? 1 : -1) * -0.22); be.dau.rotation.x = 0.1; } else D.tay(be, L, dt, v > 0.25 ? 1 : 0, theo); be.net(over && lives <= 0 ? ('buon' as 'vui') : L.yen || L.cao > 60 ? 'cuoi' : 'vui');
     be.root.updateMatrixWorld(); const n = be.that; if (n) { n.long('P', P); n.long('T', Tt); } else { const c = cos(h), q = sin(h); P.set(G.x - 0.24 * c + 0.3 * q, 1.25, G.z + 0.24 * q + 0.3 * c); Tt.set(G.x + 0.24 * c + 0.3 * q, 0.75, G.z - 0.24 * q + 0.3 * c); } { const e = kB * kB * (3 - 2 * kB); Pd.lerpVectors(P, nutB, e); Td.lerpVectors(Tt, treo, e); goc.lerpVectors(G, chanC, e); S.quan.visible = kB > 0.5; S.cuon.position.copy(Td); S.cuon.rotation.set(0, kB > 0.5 ? PI / 2 : h + cuonQ, PI / 2); }
     let nc = 0, nm = 0, nv = 0; for (const q of T.ds) { if (!q.on) continue; D.diem(L, goc, q.x, (q.cao - L.cao) * MET, Q); if (Q.y < 0.8 || Q.y > D.tam.y + 17 || (N.k > 0.1 && Q.distanceTo(K.cam.position) < 7)) continue; if (q.k === 'chim') { const c = S.chim[nc]; if (c) { nc++; c.root.visible = true; c.root.position.copy(Q); c.root.rotation.y += gan((q.vx > 0 ? PI / 2 : -PI / 2) - c.root.rotation.y) * min(1, dt * 6 + (dt ? 0 : 1)); c.v = 4; c.tick(t + q.cao, dt); } } else if (q.k === 'giong') veGiong(nm++, q); else veVong(nv++, q); }
     for (; nc < S.chim.length; nc++) S.chim[nc].root.visible = false; for (; nm < S.cum.length; nm++) S.cum[nm].visible = false; for (; nv < S.vong.length; nv++) S.vong[nv].visible = false;
@@ -150,14 +147,14 @@ export function create(s: Stage): Game {
   const chiBe = (c: Ctx) => { if (N.k < 0.6) return; const [px, py, ok] = K.chieu(G.x, 1.75, G.z); if (!ok || px < 0 || px > s.w || py < 30 || py > s.h) return; chiNguoi(c, s.ten, px, py, s.w, N.k, t); };
   let mui: Nut | null = null;
   const veNut = (c: Ctx) => {
-    const n = nuts(), moi = !started, chung = L.chung > 0.5 && !L.yen; joy.o = n.can; veCan(c, n.can, joy.on ? joy.x : jPhim[0], joy.on ? joy.y : jPhim[1], joy.on || !!(jPhim[0] || jPhim[1]), (started && chung) || (s.fresh && moi && t > 5), t);
-    veNutTron(c, n.nha, { hinh: 'cuon', chu: cot ? 'Cởi dây' : L.yen ? 'Bay tiếp' : 'Nhả dây', bam: !!nNha || nhaPhim, sang: moi || (L.cang > 74 && !nNha), mau: '#e5432c', mauChu: '#fff', phim: CHAM ? undefined : 'Dấu cách' }, t);
-    veNutTron(c, { x: n.giat.x + L.kx * 7, y: n.giat.y + L.ky * 7, r: n.giat.r }, { hinh: 'giat', chu: 'Giật', bam: !!nGiat, sang: chung && L.lau > 0.4, mo: !!cot && hypot(G.x - cot.x, G.z - cot.z) > 2.4, phim: CHAM ? undefined : 'Shift' }, t); const tay = L.yen && !cot; veNutTron(c, n.giu, { hinh: 'giu', chu: tay ? 'Đang giữ' : 'Giữ yên', bam: tay, mau: tay ? '#8fd46a' : undefined, mo: !!cot || (!L.yen && L.cao < CAO_GIU), phim: CHAM ? undefined : 'E' }, t);
+    const n = nuts(), moi = !started; joy.o = n.can; veCan(c, n.can, joy.on ? joy.x : jPhim[0], joy.on ? joy.y : jPhim[1], joy.on || !!(jPhim[0] || jPhim[1]), s.fresh && moi && t > 5, t);
+    veNutTron(c, n.nha, { hinh: 'cuon', chu: cot ? 'Cởi dây' : L.yen ? 'Bay tiếp' : 'Nhả dây', bam: !!nNha || nhaPhim, sang: moi || (s.fresh && best < 32 && lauNha > 2.5), mau: '#e5432c', mauChu: '#fff', phim: CHAM ? undefined : 'Dấu cách' }, t);
+    veNutTron(c, { x: n.giat.x + L.kx * 7, y: n.giat.y + L.ky * 7, r: n.giat.r }, { hinh: 'giat', chu: 'Giật', bam: !!nGiat, mo: !!cot && hypot(G.x - cot.x, G.z - cot.z) > 2.4, phim: CHAM ? undefined : 'Shift' }, t); const tay = L.yen && !cot; veNutTron(c, n.giu, { hinh: 'giu', chu: tay ? 'Đang giữ' : 'Giữ yên', bam: tay, mau: tay ? '#8fd46a' : undefined, mo: !!cot || (!L.yen && L.cao < CAO_GIU), phim: CHAM ? undefined : 'E' }, t);
     const sat = !!canh_ && L.cao >= CAO_GIU && hypot(G.x - canh_.x, G.z - canh_.z) < XA_BUOC; veNutTron(c, n.buoc, { hinh: 'buoc', chu: cot ? 'Cởi dây' : 'Buộc dây', bam: !!cot || !!toiCot, mau: cot ? '#8fd46a' : undefined, sang: sat && started && (!daBuoc || L.yen), mo: !cot && !toiCot && !sat, phim: CHAM ? undefined : 'Ctrl' }, t);
-    veNutTron(c, n.nhin, { hinh: 'nhin', chu: 'Góc nhìn', bam: N.kieu > 0, mau: N.kieu ? '#a9dcf0' : undefined, sang: started && s.fresh && !daNhin && best > 32 && !L.lau && t % 6 < 3, phim: CHAM ? undefined : 'V' }, t);
+    veNutTron(c, n.nhin, { hinh: 'nhin', chu: 'Góc nhìn', bam: N.kieu > 0, mau: N.kieu ? '#a9dcf0' : undefined, sang: started && s.fresh && !daNhin && best > 32 && t % 6 < 3, phim: CHAM ? undefined : 'V' }, t);
   };
   const gioBay = (c: Ctx) => { const { w, h: H } = s, m = min(1, L.con * 2, (2.4 - L.con) * 4), U = min(w, H * 0.66); c.lineCap = 'round'; for (let i = 0; i < 8; i++) { const r = (n: number) => { const x = sin(n * 127.1 + 11.7) * 43758.5453; return x - floor(x); }, k = (t * (0.9 + r(i) * 0.6) + i * 0.29) % 1, d = U * (0.16 + r(i + 20) * 0.16), ben = L.huong * (cos(a) < 0 ? -1 : 1), gx = ben > 0 ? k * (w + d * 2) - d : w + d - k * (w + d * 2), yy = H * (0.2 + i * 0.06), q = ben * d; c.strokeStyle = `rgba(255,255,255,${0.55 * m * sin(k * PI)})`; c.lineWidth = 1.4 + r(i + 9) * 1.8; c.beginPath(); c.moveTo(gx - q / 2, yy); c.bezierCurveTo(gx - q / 6, yy - U * 0.024, gx + q / 6, yy + U * 0.02, gx + q / 2, yy); c.stroke(); } };
-  const loiNhac = () => { return over ? '' : !started ? 'Giữ nút Nhả dây cho diều bay ra' : toiCot ? '' : cot ? (buocT > 6 ? '' : 'Dây buộc chắc rồi, thong thả ngắm diều thôi!') : L.yen ? 'Diều đang đứng im giữa trời' : L.cang > 74 ? 'Dây sắp đứt! Nhả dây ra' : L.lau > 0.3 || L.chung > 0.72 ? 'Dây thõng rồi! Chạy cho dây căng' : s.fresh && best < 45 && L.chung > 0.35 ? 'Kéo cần chạy, dây căng là diều vọt lên' : !daBuoc && L.cao > CAO_GIU + 6 && canh_ && hypot(G.x - canh_.x, G.z - canh_.z) < XA_BUOC ? 'Có chỗ buộc dây kìa, bấm Buộc dây!' : s.fresh && !daNhin && best > 32 && best <= 50 ? 'Bấm Góc nhìn để ngắm làng từ trên con diều' : s.fresh && !daXoay && best > 50 && best < 80 ? 'Vuốt màn hình để ngắm bốn phía' : ''; };
+  const loiNhac = () => { return over ? '' : !started ? 'Giữ nút Nhả dây cho diều bay ra' : toiCot ? '' : cot ? (buocT > 6 ? '' : 'Dây buộc chắc rồi, thong thả ngắm diều thôi!') : L.yen ? 'Diều đang đứng im giữa trời' : s.fresh && best < 32 && lauNha > 2.5 && lauNha < 9 ? 'Giữ nút Nhả dây, nhả tới đâu diều lên tới đó' : !daBuoc && L.cao > CAO_GIU + 6 && canh_ && hypot(G.x - canh_.x, G.z - canh_.z) < XA_BUOC ? 'Có chỗ buộc dây kìa, bấm Buộc dây!' : s.fresh && !daNhin && best > 32 && best <= 50 ? 'Bấm Góc nhìn để ngắm làng từ trên con diều' : s.fresh && !daXoay && best > 50 && best < 80 ? 'Vuốt màn hình để ngắm bốn phía' : ''; };
 
   let duHinh = false, truoc = 0;
   return {
@@ -168,7 +165,7 @@ export function create(s: Stage): Game {
       if (!dt) { const now = performance.now(); if (!K.xayDan() || now - truoc < 40) { if (truoc) return; } const d = truoc ? min(0.1, (now - truoc) / 1000) : 0.04; truoc = now; t += d; if (!started) { L.x = sin(t * 0.8) * 0.03; L.cao = 26 + sin(t * 0.5) * 2; L.dai = 40; L.buoc(0, { nha: false, chay: 0, xa: 0, ngang: 0 }); } canh(d); return; }
       if (!duHinh) { while (!K.xayDan()); dungXa(); duHinh = true; if (!started) { L.cao = 6; L.dai = 9; } } truoc = 0;
       buoc(dt); canh(dt); if (L.con > 0 && !L.yen) gioBay(c); mui = null; if (!over) { const khuat = chiDieu(c); chiCot(c); chiBe(c); veNut(c); const [px, py, ok] = K.chieu(D.tam.x, D.tam.y - 1.5, D.tam.z); if (started && ok && !khuat && L.cao > 16) { const x = clamp(px, 62, s.w - 62), y = max(150, py + 10); chuTo(c, `cao ${round(L.cao)} m`, x, y, 17, L.yen ? '#b9f07c' : '#fffdf6'); chuTo(c, `dây ${round(L.dai)} m`, x, y + 19, 14, '#ffe79a'); } }
-      s.prompt(loiNhac(), !over && (L.cang > 74 || L.lau > 0.3));
+      s.prompt(loiNhac());
     },
     bu(dt) { if (!duHinh) return; K.khongVe = true; buoc(dt); canh(dt); K.khongVe = false; },
     down(x, y, n) {
@@ -184,7 +181,7 @@ export function create(s: Stage): Game {
     up(_x, _y, ok, n) { joy.up(n); if (n === nNha) nNha = 0; if (n === nXoay) nXoay = 0; if (n === nGiat) { nGiat = 0; L.kx = L.ky = 0; if (!daGiat && ok) giat(0, 1, 0.65); } },
     space(d) { nhaPhim = d && !over; if (nhaPhim) bamNha(); }, phim(x, y) { jPhim = [x, y]; }, phu(k, d) { if (!d) return; if (k === 'nhanh') giat(jPhim[0], jPhim[0] ? 0.4 : 1, 0.75); else if (k === 'them') bamGiu(); else bamBuoc(); },
     chup(c, w, h2) { K.chup(c, w, h2); }, cham() { K.cham(); },
-    soi: () => ({ luat: L, nhin: N.kieu, k: N.k, may: [...K.cam.position.toArray()], mat: K.tam, lenh: K.lenh, cot, kB, toiCot, canhCot: canh_, dayTu: [...Pd.toArray()], nuts: nuts(), cao: L.cao, dai: L.dai, chung: L.chung, cang: L.cang, x: L.x, yen: L.yen, ny: L.ny, nx: L.nx, lives, over, started, a: a0, v, g: [G.x, G.z], nut: [...D.nut.toArray()], tam: [...D.tam.toArray()], dang: h, dungT, vat: T.ds.filter((q) => q.on).map((q) => [q.k, q.x, q.cao]), xa: D.xa, h: sign(L.vx) }),
+    soi: () => ({ luat: L, nhin: N.kieu, k: N.k, may: [...K.cam.position.toArray()], mat: K.tam, lenh: K.lenh, cot, kB, toiCot, canhCot: canh_, dayTu: [...Pd.toArray()], nuts: nuts(), cao: L.cao, dai: L.dai, chung: L.chung, x: L.x, yen: L.yen, ny: L.ny, nx: L.nx, lives, over, started, a: a0, v, g: [G.x, G.z], nut: [...D.nut.toArray()], tam: [...D.tam.toArray()], dang: h, dungT, vat: T.ds.filter((q) => q.on).map((q) => [q.k, q.x, q.cao]), xa: D.xa, h: sign(L.vx) }),
   };
 }
 

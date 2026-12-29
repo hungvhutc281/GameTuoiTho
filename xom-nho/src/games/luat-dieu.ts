@@ -1,7 +1,7 @@
 // Luật bay của con diều, dùng chung cho trò Thả diều và cho con diều bé mang đi khắp làng. Chỉ có số, không vẽ, không kêu, nên chạy thử được ngoài trình duyệt.
 //
-// Nhả dây thì dây dài ra nhưng chùng xuống, diều trôi xa và tụt một chút. Phải chạy (nhất là chạy ra xa con diều) hoặc giật dây cho dây căng lại thì diều
-// mới no gió mà vọt lên. Dây căng quá thì đứt, chùng quá thì diều mất gió, chao rồi rơi. Muốn diều đứng im ở độ cao nào thì giữ yên ở đó.
+// Thả tự do: nhả dây tới đâu diều bay lên tới đó, chạy thì dây ra nhanh hơn. Dây không bao giờ đứt, diều không bao giờ mất gió mà rơi, nên không có chuyện canh dây căng hay chùng.
+// Sợi dây chỉ võng nhẹ lúc đang nhả cho giống thật. Muốn diều đứng im ở độ cao nào thì giữ yên ở đó. Khó hay dễ là ở cò với mây giông trên đường bay.
 
 const { sin, cos, min, max, exp, sqrt, hypot, abs, sign, random, atan2 } = Math;
 const kep = (x: number, a: number, b: number) => (x < a ? a : x > b ? b : x), em = (dt: number, giay: number) => 1 - exp(-dt / giay);
@@ -15,36 +15,30 @@ export interface TayDieu {
 }
 export interface MucDieu {
   /** Gió đều mạnh cỡ nào. */ gio: number;
-  /** Cơn gió giật căng thêm bao nhiêu phần. */ giat: number;
-  /** Dây chịu lực kém đi bao nhiêu: số càng lớn càng dễ căng. */ cang: number;
-  /** Chùng hẳn được mấy giây thì diều mới rơi. */ chiu: number;
   /** Cò, mây giông dày và nhanh thêm bao nhiêu. */ kho: number;
 }
 export const MUC_DIEU: MucDieu[] = [
-  { gio: 0.66, giat: 0.4, cang: 0.86, chiu: 3.4, kho: 0 },
-  { gio: 0.6, giat: 0.55, cang: 0.94, chiu: 2.8, kho: 0.25 },
-  { gio: 0.56, giat: 0.7, cang: 1.02, chiu: 2.3, kho: 0.55 },
-  { gio: 0.52, giat: 0.85, cang: 1.1, chiu: 1.9, kho: 0.9 },
+  { gio: 0.66, kho: 0 },
+  { gio: 0.6, kho: 0.25 },
+  { gio: 0.56, kho: 0.55 },
+  { gio: 0.52, kho: 0.9 },
 ];
 
-export type SuDieu = 'giogiat' | 'dut' | 'matgio' | 'chamdat' | 'cangday';
+export type SuDieu = 'giogiat';
 /** Muốn giữ diều đứng im thì diều phải lên quá chừng này mét. */
 export const CAO_GIU = 12;
 
 export class LuatDieu {
   readonly m: MucDieu;
   /** Dây đã nhả, mét. */ dai = 9;
-  /** Dây chùng tới đâu: 0 căng như dây đàn, 1 võng xuống tận đất. */ chung = 0.2;
+  /** Dây đang võng xuống chừng nào, chỉ để vẽ cho giống thật: 0 là thẳng, 1 là chạm đất. */ chung = 0.2;
   /** Diều cao bao nhiêu mét, và đang lên xuống nhanh cỡ nào. */ cao = 6; vCao = 0;
-  /** Lực căng của dây, tới 100 là đứt. */ cang = 12;
   /** Diều lệch ngang, tính bằng bề rộng khung trời. */ x = 0; vx = 0;
   /** Diều nhấp nhả quanh chỗ của nó theo tay giật: ngang và lên xuống. */ nx = 0; ny = 0; private vnx = 0; private vny = 0;
   /** Tay đang kéo dây lệch về đâu, mỗi chiều -1 tới 1; `ky` dương là ghì xuống. */ kx = 0; ky = 0;
   /** Đang giữ diều đứng im. */ yen = false;
   /** Gió thổi vào mặt diều, 0 tới chừng 1,6. */ luong = 0.6;
   /** Cơn gió giật còn mấy giây, thổi về bên nào. */ con = 0; huong = 1; private toi = 13;
-  /** Chùng hẳn đã mấy giây. */ lau = 0;
-  /** Đã đứt dây, đã rơi mất diều. */ dut = false;
   /** Vết giật đang chạy dọc sợi dây lên con diều: đã đi được mấy phần, mạnh cỡ nào, về phía nào. */ song = { u: 2, k: 0, x: 0, y: 0 };
   /** Lái được sang bên bao xa. */ rong = 0.43;
   private t = 0;
@@ -54,36 +48,27 @@ export class LuatDieu {
   giat(x: number, y: number, k: number) {
     const d = hypot(x, y) || 1, nx = x / d, ny = y / d; k = kep(k, 0.2, 1);
     this.vnx += nx * 6.5 * k; this.vny -= ny * 6.5 * k; this.song = { u: 0, k, x: nx, y: -ny };
-    if (this.dut || this.yen) return; // đang giữ yên thì diều chỉ nhún rồi về chỗ cũ
-    this.chung = max(0, this.chung - 0.17 * k); this.vCao += (3.6 + 2.4 * abs(ny)) * k * (1 - 0.5 * this.chung); this.vx += nx * 0.62 * k; this.cang += 9 * k * (1 - this.chung) * this.m.cang;
+    if (this.yen) return; // đang giữ yên thì diều chỉ nhún rồi về chỗ cũ
+    this.chung = max(0, this.chung - 0.17 * k); this.vCao += (3.6 + 2.4 * abs(ny)) * k * (1 - 0.5 * this.chung); this.vx += nx * 0.62 * k;
   }
   /** Bật hay thôi giữ yên. Trả về có giữ được không. */
-  giuYen(on: boolean) { if (on && (this.dut || this.cao < CAO_GIU)) return false; this.yen = on; return true; }
+  giuYen(on: boolean) { if (on && this.cao < CAO_GIU) return false; this.yen = on; return true; }
   /** Gió thổi ngay một cơn. */
   noiGio(huong = random() < 0.5 ? -1 : 1) { this.con = 2.4; this.huong = huong; this.toi = 9 + random() * 5; }
-  /** Cho diều bay lại sau khi rơi xuống đất. */
-  tungLai() { this.dai = max(9, min(this.dai, 12)); this.cao = 6; this.vCao = 3; this.chung = 0.15; this.cang = 15; this.lau = 0; this.yen = false; }
 
   buoc(dt: number, v: TayDieu, bao: (s: SuDieu) => void = () => {}) {
     const { m } = this; this.t += dt; this.song.u += dt * 2.6; this.nhun(dt);
-    if (this.dut) return;
     // Gió: thổi đều, thỉnh thoảng giật một cơn. Chạy thì có thêm gió vào mặt diều, chạy ra xa con diều là được nhiều nhất
     if (this.con > 0) this.con = max(0, this.con - dt); else if (this.cao > 45 && !this.yen && (this.toi -= dt) <= 0) { this.noiGio(); bao('giogiat'); }
     const g = min(1, this.con * 2, (2.4 - this.con) * 4), cg = this.con > 0 ? g : 0, loi = 0.7 + 0.3 * v.xa, luong = m.gio * (1 + 0.1 * sin(this.t * 0.7) + 0.05 * sin(this.t * 1.9)) + v.chay * loi * 0.72 + cg * 0.4; this.luong += (luong - this.luong) * em(dt, 0.25);
+    this.chung += ((this.yen ? 0.1 : v.nha ? 0.36 - 0.28 * v.chay : 0.12 - 0.07 * v.chay) - this.chung) * em(dt, 0.7);
     if (this.yen) { // đứng im: giữ nguyên dây, nguyên chỗ, chỉ khẽ đung đưa
-      this.vCao *= exp(-dt / 0.12); this.cao += this.vCao * dt; this.vx *= exp(-dt / 0.12); this.x += this.vx * dt; this.chung += (0.1 - this.chung) * em(dt, 0.6); this.cang += (26 - this.cang) * em(dt, 0.5); this.lau = 0; return;
+      this.vCao *= exp(-dt / 0.12); this.cao += this.vCao * dt; this.vx *= exp(-dt / 0.12); this.x += this.vx * dt; return;
     }
-    const nhanh = 6 + this.dai * 0.012; if (v.nha) this.dai += nhanh * dt;
-    this.chung = kep(this.chung + ((v.nha ? 0.6 : 0) - 0.07 * this.luong - 0.62 * v.chay * loi - max(0, this.ky) * 0.25 - (v.nha ? 0 : 0.08 * this.chung)) * dt, 0, 1);
-    // Thõng lâu quá thì mất hẳn gió: dây dài mấy cũng rơi, phải chạy hay giật cho căng lại mới cứu được.
-    // Dây càng căng diều càng bám sát đầu gió mà đứng cao; dây chùng thì diều ngả ra xa rồi tụt
-    const no = min(1, this.luong / 0.72), goc = (0.2 + 0.86 * no) * (1 - 0.8 * this.chung ** 1.4), dich = 1.3 + this.dai * (1 - 0.14 * this.chung) * sin(goc), len = (5.6 + this.dai * 0.012) * (0.55 + 0.45 * no) * (1 - 0.55 * this.chung) + v.chay * loi * 2.2, xuong = 1.6 + 4.2 * this.chung + (this.lau > m.chiu ? 9 + this.dai * 0.05 : 0);
-    this.vCao += ((this.lau > m.chiu ? -xuong : kep((dich - this.cao) * 1.6, -xuong, len)) - this.vCao) * em(dt, 0.3); this.cao += this.vCao * dt; const het = 1.3 + this.dai * 0.985; if (this.cao > het) { this.cao = het; this.vCao = min(this.vCao, 0); }
-    if (this.chung > 0.9 && !v.chay) { if (this.lau <= m.chiu && this.lau + dt > m.chiu) bao('matgio'); this.lau += dt; } else this.lau = max(0, this.lau - dt * (this.chung < 0.75 ? 6 : 1.5));
-    if (this.cao < 2.6) { bao('chamdat'); return; }
-    // Lực căng: gió, chạy và tay ghì cùng kéo; đang nhả dây thì đỡ căng
-    const keo = (this.luong * 50 + v.chay * loi * 24 + cg * m.giat * 62 + max(0, this.ky) * 20 + min(12, this.cao * 0.03)) * m.cang * (1 - 0.92 * this.chung) - (v.nha ? 34 : 0), k0 = this.cang; this.cang = kep(this.cang + kep((keo - this.cang) * 2.4, -75, 40) * dt, 0, 100); if (k0 <= 74 && this.cang > 74) bao('cangday');
-    if (this.cang >= 99) { this.dut = true; this.yen = false; bao('dut'); return; }
+    // Dây ra tới đâu diều lên tới đó, chạy thì dây ra nhanh gần gấp rưỡi. Gió mạnh thì diều đứng dốc hơn một chút
+    if (v.nha) this.dai += (5 + this.dai * 0.01) * (1 + 0.45 * v.chay) * dt;
+    const no = min(1, this.luong / 0.72), dich = 1.3 + this.dai * (1 - 0.14 * this.chung) * sin(0.78 + 0.28 * no), len = 7 + this.dai * 0.014 + v.chay * loi * 2.2;
+    this.vCao += (kep((dich - this.cao) * 1.6, -2.4, len) - this.vCao) * em(dt, 0.3); this.cao = max(3, this.cao + this.vCao * dt); const het = this.dai * 0.985; if (this.cao > het) { this.cao = het; this.vCao = min(this.vCao, 0); }
     // Sang ngang: diều theo người chạy, theo tay giật và theo cơn gió
     const day = v.ngang * 0.5 + this.kx * 0.3 + (this.con > 0 ? this.huong * 0.2 * g : 0); this.vx += (day - this.vx) * em(dt, abs(day) > 0.02 ? 0.14 : 0.3); const x = this.x + this.vx * dt; this.x = kep(x, -this.rong, this.rong); if (this.x !== x) this.vx *= 0.4;
   }
@@ -115,8 +100,8 @@ export class TroiDieu {
     }
     for (const v of ds) {
       if (!v.on) continue; v.x += v.vx * dt; if (v.k === 'chim' && v.x * sign(v.vx) > L.rong + 0.1) v.vx *= -1; if (v.qua) v.qua += dt; if (v.qua > 0.9 || v.cao < L.cao - 26) { v.on = false; continue; }
-      if (L.yen || L.dut || v.qua || (this.nghi && v.k !== 'vong')) continue; const d = hypot(v.x - L.x - L.nx * 0.05, (v.cao - L.cao) * MET * 1.15); if (d > R + TO[v.k]) continue;
-      if (v.k === 'vong') { v.qua = 0.01; L.cang = max(0, L.cang - 35); L.chung = max(0, L.chung - 0.3); L.vCao += 5; gap(v); } else if (this.tha <= 0) { this.tha = 1.6; L.vCao = -7; L.chung = min(0.8, L.chung + 0.3); L.giat(sign(L.x - v.x) || 1, 0.4, 0.7); gap(v); }
+      if (L.yen || v.qua || (this.nghi && v.k !== 'vong')) continue; const d = hypot(v.x - L.x - L.nx * 0.05, (v.cao - L.cao) * MET * 1.15); if (d > R + TO[v.k]) continue;
+      if (v.k === 'vong') { v.qua = 0.01; L.dai += 6; L.vCao += 5; gap(v); } else if (this.tha <= 0) { this.tha = 1.6; L.vCao = -7; L.chung = min(0.7, L.chung + 0.3); L.giat(sign(L.x - v.x) || 1, 0.4, 0.7); gap(v); }
     }
   }
 }

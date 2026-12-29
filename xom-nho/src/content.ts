@@ -23,7 +23,7 @@ export const TRO: Mon[] = [
   { id: 'nhay-day', ten: 'Nhảy dây theo trống', note: 'Chạm đúng nhịp', cau: 'Năm 40, Hai Bà Trưng dấy binh khởi nghĩa, đóng đô ở Mê Linh.' },
   { id: 'dap-nieu', ten: 'Đập niêu', note: 'Bịt mắt, nghe bạn chỉ', cau: 'Truyền thuyết kể Lang Liêu dâng vua Hùng bánh chưng, bánh giầy làm từ hạt gạo và được truyền ngôi.' },
   { id: 'ban-bi', ten: 'Bắn bi', note: 'Bốn kiểu: vòng, lỗ, tam giác, chạm bi', cau: 'Tương truyền cậu bé Lương Thế Vinh đổ nước vào hố sâu cho quả bưởi nổi lên. Năm 1463 ông đỗ Trạng nguyên.' },
-  { id: 'tha-dieu', ten: 'Thả diều', note: 'Giữ dây, né mây giông', cau: 'Tương truyền cậu bé Nguyễn Hiền mê thả diều. Khoa thi năm 1247, cậu đỗ Trạng nguyên khi khoảng 12, 13 tuổi.' },
+  { id: 'tha-dieu', ten: 'Thả diều', note: 'Thả dây tự do, né mây giông', cau: 'Tương truyền cậu bé Nguyễn Hiền mê thả diều. Khoa thi năm 1247, cậu đỗ Trạng nguyên khi khoảng 12, 13 tuổi.' },
   { id: 'rong-ran', ten: 'Rồng rắn lên mây', note: 'Dắt đoàn, che cho đuôi', cau: 'Năm 1282, Trần Quốc Toản còn nhỏ nên không được dự hội nghị Bình Than, về nhà tự chiêu mộ quân đánh giặc.' },
   { id: 'danh-quay', ten: 'Đánh quay', note: 'Giữ con quay đứng lâu', cau: 'Từ năm 1965, nhiều trẻ em miền Bắc đội mũ rơm đi học ở nơi sơ tán.' },
   { id: 'co-lau', ten: 'Cờ lau tập trận', note: 'Vẽ đường đi cướp cờ', cau: 'Tương truyền Đinh Bộ Lĩnh thuở nhỏ lấy bông lau làm cờ tập trận. Năm 968 ông lên ngôi, đặt tên nước là Đại Cồ Việt.' },
