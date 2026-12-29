@@ -657,3 +657,511 @@ trai cuoi: Chạy chậm quá! => Ha ha! Chạy chậm quá!
 trai ngac: Nhanh thế! => Ơ! Nhanh thế!
 trai quyet: Lần sau biết tay tớ!
 trai buon: Thua keo này thôi! => Ôi... thua keo này thôi!
+
+== di-bo
+trai vui: Tớ vừa vót xong cái chong chóng này!
+trai vui: Tớ ra đây hóng gió cho mát.
+trai cuoi: Đi luôn! Ngồi mãi chồn chân lắm rồi!
+gai vui: Tớ đang nhặt hoa rụng để xâu vòng.
+gai vui: Tớ đang đếm xem có mấy con đom đóm.
+gai cuoi: Đợi tớ buộc lại tóc đã. Xong rồi, đi thôi!
+trai do: Tớ đang gặm bắp ngô. Cắn một miếng không?
+trai vui: Mẹ vừa cho tớ bắp ngô nướng, thơm lắm!
+trai cuoi: Vừa đi vừa gặm ngô, sướng nhất đời!
+gai vui: Trời nắng quá, tớ ngồi bóng râm tí.
+gai vui: Trăng sáng thế này mà ngủ sớm thì phí.
+gai cuoi: Đi chứ! Tớ có lá sen che nắng đây.
+gai cuoi: Đi chứ! Tớ cầm đèn soi đường cho.
+trai do: Các anh các chị đi đâu thế?
+trai vui: Em xin phép mẹ rồi, cho em đi với!
+trai cuoi: Hoan hô! Em đi được xa lắm đấy! => A! Hoan hô! Em đi được xa lắm đấy!
+gai vui: Em đang ru búp bê ngủ.
+gai vui: Búp bê của em chưa buồn ngủ.
+gai cuoi: Cho cả búp bê của em đi cùng nhé!
+be do: Đi bộ quanh làng với tớ không?
+be do: Đi dạo một vòng không?
+be vui: Cả bọn đang đi chơi, đi cùng nhé!
+be vui: Xong việc chưa? Đi chơi đi!
+be vui: Đi với bọn tớ cho vui!
+be goi: Ơi! Các bạn ơi!
+be goi: Có ai ở đấy không? Đi chơi nào!
+be goi: Ú u! Tớ ở đây này!
+be goi: Ơi! Tớ ở đằng này!
+be goi: Tớ đây! Lại đây đi!
+be goi: Ơi! Chờ tớ một tí!
+be do: Giải được câu đố này thì tớ đi!
+be do: Khoan, đố bạn một câu đã!
+be do: Đáp đúng thì tớ theo luôn!
+be cuoi: Đúng chỗ này rồi! Thích quá!
+be cuoi: Đây rồi! Tớ mong mãi đấy!
+be cuoi: Hay quá! Xem mãi không chán!
+be cuoi: Cảm ơn cả bọn đã đưa tớ tới!
+be cuoi: Về tớ phải kể cho bà nghe mới được!
+be cuoi: Đẹp hơn cả tớ tưởng!
+be diu: Không phải chỗ này, nhưng xem tí cũng vui!
+be diu: Chưa đúng rồi. Nhớ lại lời tớ nói xem!
+be diu: Gần giống thôi. Đi tìm tiếp đi!
+be lo: Chờ tớ với, mỏi chân quá!
+be lo: Đi chậm thôi, tớ hụt hơi rồi!
+be lo: Nghỉ tí đi, chân tớ như đeo đá ấy!
+be do: Đợi với! Bỏ tớ lại à?
+be goi: Quay lại đón tớ với!
+be vui: May quá, bạn quay lại!
+be vui: Tưởng bị bỏ quên rồi chứ!
+be vui: Ngồi đây mát thật!
+be vui: Chia nhau cái bánh đa này!
+be vui: Uống ngụm nước rồi đi tiếp.
+be vui: Khoai còn nóng, thổi đi đã!
+be vui: Duỗi chân ra một tí, sướng quá!
+be vui: Miếng to nhất phần em bé nhé!
+be vui: Nắm tay nhau cho khỏi lạc!
+be vui: Dàn hàng ngang nào!
+be vui: Tay ai mà ấm thế!
+be do: Đua tới chỗ cắm cờ không?
+be do: Ai tới cờ trước là nhất xóm!
+be goi: Chuẩn bị… chạy! => Chuẩn bị... chạy!
+be ngac: Bạn chạy nhanh như gió ấy!
+be ngac: Thua rồi! Bạn khỏe thật đấy!
+be cuoi: Tớ về nhất rồi nhé!
+be cuoi: Suýt nữa thì bạn thắng!
+be ngac: Ối, dép tớ đứt quai rồi!
+be ngac: Khoan đã, quai dép tuột mất rồi!
+be diu: Để tớ buộc tạm sợi dây chuối cho.
+be diu: Đưa đây, tớ xỏ lại quai cho.
+be cuoi: Đi được rồi! Cảm ơn bạn nhé!
+be cuoi: Chắc hơn cả dép mới!
+be ngac: Kìa, có gì vui lắm! Lại gần xem đi!
+be goi: Dừng lại xem một tí đi!
+be ngac: Ơ, đông người thế kia kìa!
+be goi: Vào xem đi, tớ thích chỗ này!
+be goi: Lại đây mà xem này!
+be goi: Đứng sát vào nào! Cười lên!
+be goi: Một, hai, ba, cười!
+be cuoi: Đúng rồi! Giỏi thật!
+be cuoi: Chuẩn luôn! Đi nhanh lên nào!
+be cuoi: Biết ngay là bạn đoán được!
+be cuoi: Sai rồi, nghĩ lại xem!
+be cuoi: Ha ha, không phải đâu! => Ha ha! không phải đâu!
+be vui: Chịu à? Để tớ nói cho nhé:
+me goi: Sắp tới giờ cơm rồi đấy nhé!
+me goi: Sắp tới giờ ngủ rồi đấy nhé!
+me goi: Về ăn cơm thôi con ơi!
+me goi: Muộn rồi, về ngủ thôi con ơi!
+be vui: Dung dăng dung dẻ
+be vui: Dắt trẻ đi chơi
+be vui: Đến ngõ nhà trời
+be vui: Lạy cậu lạy mợ
+be vui: Cho cháu về quê
+be vui: Cho dê đi học
+be vui: Cho cóc ở nhà
+be vui: Cho gà bới bếp
+be vui: Con mèo mà trèo cây cau
+be vui: Hỏi thăm chú chuột đi đâu vắng nhà
+be vui: Chú chuột đi chợ đường xa
+be vui: Mua mắm mua muối giỗ cha con mèo
+be vui: Ông giẳng ông giăng
+be vui: Xuống chơi với tôi
+be vui: Có bầu có bạn
+be vui: Có ván cơm xôi
+be vui: Có nồi cơm nếp
+be vui: Có trâu cày ruộng
+be vui: Có muống thả ao
+be vui: Ông sao trên trời
+be vui: Nhong nhong nhong nhong
+be vui: Ngựa ông đã về
+be vui: Cắt cỏ Bồ Đề
+be vui: Cho ngựa ông ăn
+be vui: Cái Bống là cái bống bang
+be vui: Khéo sảy khéo sàng cho mẹ nấu cơm
+be vui: Mẹ Bống đi chợ đường trơn
+be vui: Bống ra gánh đỡ chạy cơn mưa ròng
+be vui: Thằng Bờm có cái quạt mo
+be vui: Phú ông xin đổi ba bò chín trâu
+be vui: Bờm rằng Bờm chẳng lấy trâu
+be vui: Phú ông xin đổi ao sâu cá mè
+be vui: Bờm rằng Bờm chẳng lấy mè
+be vui: Phú ông xin đổi nắm xôi, Bờm cười
+
+== di-bo-dong-que
+be vui: Mai được nghỉ học, đi câu cá nhé!
+be vui: Đi chứ! Tớ đào giun cho.
+be vui: Nhớ lấy con to to ấy!
+be do: Bạn thích mùa nào nhất?
+be vui: Mùa hè, được nghỉ ba tháng liền!
+be vui: Tớ thích Tết, có bánh chưng với áo mới.
+be vui: Bà tớ bảo ăn cơm không được bỏ thừa.
+be vui: Bà tớ cũng bảo thế. Hạt gạo là hạt ngọc mà.
+be vui: Con mèo nhà tớ đẻ năm con rồi.
+be vui: Cho tớ xin một con nhé!
+be vui: Đợi nó mở mắt đã.
+be vui: Áo này là áo của anh tớ để lại đấy.
+be vui: Áo tớ cũng thế, mặc vào mát lắm!
+be vui: Ông tớ bảo cây đa này già hơn cả ông.
+be vui: Thế thì nó phải biết nhiều chuyện lắm.
+be vui: Giá mà nó biết kể nhỉ!
+be vui: Tớ biết đường tắt đấy.
+be vui: Lần trước đi đường tắt, lội cả xuống ruộng!
+be vui: Đi đường làng cho chắc!
+be vui: Chiều nay mẹ tớ nấu canh cua.
+be vui: Nhà tớ có cà pháo.
+be vui: Ghép lại là được một mâm rồi!
+be vui: Đi chậm thôi, chân em ngắn lắm!
+be vui: Ừ, cả bọn chờ em nhé.
+trai vui: Chong chóng của tớ quay tít rồi này!
+be vui: Chạy nhanh nữa là nó kêu vù vù đấy!
+gai do: Tớ nhặt được bông hoa này, đẹp chưa?
+be vui: Đẹp! Cài lên tóc đi.
+be do: Mai tới lượt ai trực nhật ấy nhỉ?
+be vui: Hình như là… tớ! => Hình như là... tớ!
+be vui: Thế thì về ngủ sớm đi!
+be do: Sau này lớn rồi, còn đi với nhau thế này không?
+be vui: Còn chứ! Hẹn nhau ở cổng làng nhé.
+be vui: Ngoắc tay nào!
+be do: Con chó nhà ông Sửu có ở ngoài không đấy?
+be khe: Nó ngủ rồi, đi khẽ thôi.
+be khe: Suỵt! => Suỵt...
+be vui: Nhà bà tớ có cây ổi sai lắm.
+be vui: Hôm nào xin bà mấy quả nhé.
+be vui: Nhớ mang theo muối ớt!
+be vui: Tớ thuộc bảng cửu chương bảy rồi.
+be do: Bảy tám?
+be do: Năm mươi… sáu! Đúng không? => Năm mươi... sáu! Đúng không?
+be do: Da cóc mà bọc trứng gà, bổ ra thơm phức cả nhà muốn ăn.
+be vui: Quả mít!
+be do: Con gì ăn no, bụng to mắt híp, mồm kêu ụt ịt?
+be vui: Con lợn!
+be do: Áo xanh lạt buộc vuông vuông, trong đỗ trong thịt, Tết thường có em.
+be vui: Bánh chưng!
+be do: Trong nhà có bà hay quét.
+be vui: Cái chổi!
+be do: Có răng mà chẳng có mồm, nhai cỏ nhồm nhoàm, cơm chẳng chịu ăn.
+be vui: Cái liềm!
+be do: Con gì mắt sáng trong veo, thích nằm sưởi nắng, thích trèo cây cau?
+be vui: Con mèo!
+be do: Con gì đuôi ngắn tai dài, mắt hồng lông mượt, có tài chạy nhanh?
+be vui: Con thỏ!
+be do: Cái gì đi thì đứng, đứng thì đổ?
+be vui: Xe đạp!
+be do: Trong đầm gì đẹp nhất, lá xanh, bông trắng, nhị vàng?
+be vui: Hoa sen!
+be do: Bốn chân mà chẳng biết đi, quanh năm đứng yên cho bé ngồi lên.
+be vui: Cái ghế!
+be do: Áo vàng nhiều lớp, tóc râu đỏ hoe, hạt xếp hàng đều như răng bé?
+be vui: Bắp ngô!
+be do: Không cánh mà bay, có đuôi có dây, gió to thì thích, trời mưa thì sầu.
+be vui: Cái diều!
+be do: Lá tròn như cái ô xanh, mưa rơi không ướt, giữa đầm che cá.
+be vui: Lá sen!
+be vui: Tới chỗ các bà bán rau bán cá, tớ thèm bánh rán!
+be vui: Tớ khát rồi, tới chỗ có gầu múc nước mát lạnh đi!
+be vui: Tới chỗ có tông đơ lách cách, gương treo trên cây ấy!
+be vui: Tớ thèm thứ kéo dài dẻo quẹo, ngọt lịm ấy!
+be vui: Nóng quá! Tìm chỗ có chuông leng keng mát lạnh đi!
+be vui: Tìm chỗ có hai ô quan to với mấy chục viên sỏi ấy!
+be vui: Tới chỗ mấy bạn nhảy qua sợi dây chun ấy!
+be vui: Tới chỗ mấy bạn bò ra đất ngắm viên thủy tinh ấy!
+be vui: Tới chỗ các cụ hô chiếu tướng, râu rung rung ấy!
+be vui: Tớ muốn xem bà gấp lá xanh thành con chim phượng!
+be vui: Tới chỗ có con gà, con lợn bằng bột cắm trên que!
+be vui: Tới chỗ đọc a, bờ, cờ dưới bóng cây ấy!
+be vui: Tới cái sân vàng óng, có bầy gà rình ăn vụng ấy!
+be vui: Tới chỗ thình thịch, chày nện vào cối ấy!
+be vui: Tới chỗ ông vót nan, tay luồn thoăn thoắt ấy!
+be vui: Tới chỗ có chậu nước tìm lỗ thủng, bơm xì xịch ấy!
+be vui: Tớ có đôi dép đứt này, tới chỗ đổi được kẹo đi!
+be vui: Tới chỗ hai xóm giằng nhau một sợi dây thừng ấy!
+be vui: Tới chỗ có cái lông gà bay lên bay xuống ấy!
+be vui: Tới chỗ có mấy ô vẽ bằng gạch non, nhảy một chân ấy!
+be vui: Tới vườn bà có quả thơm lắm, phải lấy sào mới tới!
+be vui: Tớ muốn có tấm hình! Tới chỗ bác đeo cái hộp đen ấy!
+be vui: Tới cái sạp có cả trăm quyển tranh cho thuê ấy!
+be vui: Tới chỗ các chú hét vào cái hộp biết nói: Sút! Vào!
+be vui: Tới chỗ có cô dâu ngồi sau xe đạp ấy!
+
+== di-bo-ruoc-den
+be vui: Mai được nghỉ học, đi câu cá nhé!
+be vui: Đi chứ! Tớ đào giun cho.
+be vui: Nhớ lấy con to to ấy!
+be do: Bạn thích mùa nào nhất?
+be vui: Mùa hè, được nghỉ ba tháng liền!
+be vui: Tớ thích Tết, có bánh chưng với áo mới.
+be vui: Bà tớ bảo ăn cơm không được bỏ thừa.
+be vui: Bà tớ cũng bảo thế. Hạt gạo là hạt ngọc mà.
+be vui: Con mèo nhà tớ đẻ năm con rồi.
+be vui: Cho tớ xin một con nhé!
+be vui: Đợi nó mở mắt đã.
+be vui: Sợ ma thì nắm tay tớ này.
+be vui: Ai thèm sợ! Mà… nắm tay cũng được. => Ai thèm sợ! Mà... nắm tay cũng được.
+be vui: Đom đóm bỏ vào vỏ trứng là thành cái đèn đấy.
+be vui: Xem một tí rồi thả nó ra nhé.
+be vui: Ừ, kẻo nó nhớ nhà.
+be vui: Áo này là áo của anh tớ để lại đấy.
+be vui: Áo tớ cũng thế, mặc vào mát lắm!
+be vui: Ông tớ bảo cây đa này già hơn cả ông.
+be vui: Thế thì nó phải biết nhiều chuyện lắm.
+be vui: Giá mà nó biết kể nhỉ!
+be vui: Tớ biết đường tắt đấy.
+be vui: Lần trước đi đường tắt, lội cả xuống ruộng!
+be vui: Đi đường làng cho chắc!
+be vui: Chiều nay mẹ tớ nấu canh cua.
+be vui: Nhà tớ có cà pháo.
+be vui: Ghép lại là được một mâm rồi!
+be vui: Đi chậm thôi, chân em ngắn lắm!
+be vui: Ừ, cả bọn chờ em nhé.
+be do: Mai tới lượt ai trực nhật ấy nhỉ?
+be vui: Hình như là… tớ! => Hình như là... tớ!
+be vui: Thế thì về ngủ sớm đi!
+be do: Sau này lớn rồi, còn đi với nhau thế này không?
+be vui: Còn chứ! Hẹn nhau ở cổng làng nhé.
+be vui: Ngoắc tay nào!
+be do: Con chó nhà ông Sửu có ở ngoài không đấy?
+be khe: Nó ngủ rồi, đi khẽ thôi.
+be khe: Suỵt! => Suỵt...
+be vui: Nhà bà tớ có cây ổi sai lắm.
+be vui: Hôm nào xin bà mấy quả nhé.
+be vui: Nhớ mang theo muối ớt!
+be vui: Tớ thuộc bảng cửu chương bảy rồi.
+be do: Bảy tám?
+be do: Năm mươi… sáu! Đúng không? => Năm mươi... sáu! Đúng không?
+be do: Da cóc mà bọc trứng gà, bổ ra thơm phức cả nhà muốn ăn.
+be vui: Quả mít!
+be do: Con gì ăn no, bụng to mắt híp, mồm kêu ụt ịt?
+be vui: Con lợn!
+be do: Áo xanh lạt buộc vuông vuông, trong đỗ trong thịt, Tết thường có em.
+be vui: Bánh chưng!
+be do: Trong nhà có bà hay quét.
+be vui: Cái chổi!
+be do: Có răng mà chẳng có mồm, nhai cỏ nhồm nhoàm, cơm chẳng chịu ăn.
+be vui: Cái liềm!
+be do: Con gì mắt sáng trong veo, thích nằm sưởi nắng, thích trèo cây cau?
+be vui: Con mèo!
+be do: Con gì đuôi ngắn tai dài, mắt hồng lông mượt, có tài chạy nhanh?
+be vui: Con thỏ!
+be do: Cái gì đi thì đứng, đứng thì đổ?
+be vui: Xe đạp!
+be do: Trong đầm gì đẹp nhất, lá xanh, bông trắng, nhị vàng?
+be vui: Hoa sen!
+be do: Bốn chân mà chẳng biết đi, quanh năm đứng yên cho bé ngồi lên.
+be vui: Cái ghế!
+be do: Áo vàng nhiều lớp, tóc râu đỏ hoe, hạt xếp hàng đều như răng bé?
+be vui: Bắp ngô!
+be do: Không cánh mà bay, có đuôi có dây, gió to thì thích, trời mưa thì sầu.
+be vui: Cái diều!
+be do: Lá tròn như cái ô xanh, mưa rơi không ướt, giữa đầm che cá.
+be vui: Lá sen!
+be vui: Tới sân đình nghe các cụ bàn chuyện cả làng đi!
+be vui: Tìm con gì đầu to sặc sỡ, nhảy theo tiếng trống ấy!
+be vui: Tớ thèm bưởi với hồng trên mâm cỗ trông trăng rồi!
+be vui: Tới chỗ dán giấy bóng kính lên khung tre năm cánh!
+be vui: Tới chỗ có tấm vải trắng to, người chạy được trên đó!
+be vui: Tới chỗ chú Tễu cười trên mặt ao ấy, hay lắm!
+be vui: Tới chiếu hoa có người vẽ mặt, trống tom tom chát!
+be vui: Nghe tùng tùng tùng vang cả làng, tìm người đánh đi!
+be vui: Tới chỗ nồi to sôi sùng sục, cả nhà thức canh lửa!
+be vui: Tới quán có tay bấm bốn nút tạch tạch ấy!
+be vui: Tới đoàn người xách ánh sáng đi vòng quanh sân ấy!
+be vui: Tìm cái đèn có đàn ngựa chạy mãi không mỏi chân!
+be vui: Tới chỗ đẩy vỏ hộp sữa có nến, đục đầy lỗ sáng ấy!
+be vui: Tớ thích thứ tròn tròn, buông tay ra là bay mất!
+be vui: Tới chỗ ném cái vòng tre, trúng cổ chai là có quà!
+be vui: Tớ muốn cưỡi con ngựa không ăn cỏ, chạy vòng tròn ấy!
+be vui: Tới chỗ bịt mắt đập cái nồi đất, vỡ ra toàn kẹo!
+be vui: Tới chỗ đèn dầu leo lét, ai cũng co chân lên ấy!
+be vui: Tới chỗ than đỏ, quạt phành phạch, thơm nức mũi ấy!
+be vui: Tới chỗ ông mài mực, viết chữ lên giấy đỏ ấy!
+be vui: Tới chỗ que cháy tóe sao li ti trên tay ấy!
+be vui: Tới chỗ liền anh liền chị hát đối nhau đi!
+be vui: Tới chỗ hai người đứng trên bàn, nhún bổng lên trời ấy!
+be vui: Tới chỗ gõ khuôn gỗ cộp một cái ra bông hoa ngọt!
+be vui: Tới hàng có mặt nạ, trống ếch, tàu thủy sắt tây ấy!
+
+== di-bo-trang-sao
+be vui: Hôm qua tớ được mười điểm chính tả đấy!
+be vui: Giỏi thế! Thảo nào cười suốt từ nãy.
+be vui: Mẹ thưởng cho hẳn quả trứng luộc.
+be vui: Lớn lên tớ lái máy bay.
+be vui: Tớ làm thầy giáo làng.
+be vui: Tớ thì làm người dẫn cả bọn đi chơi!
+be do: Nhìn lên trăng xem có thấy chú Cuội không?
+be vui: Thấy! Chú đang ngồi gốc đa.
+be vui: Trâu của chú ăn lúa rồi kìa!
+be vui: Hôm nào cả bọn sang làng bên chơi nhé.
+be vui: Phải xin phép mẹ đã.
+be vui: Nhớ rủ cả tớ đấy!
+be do: Có mùi khoai nướng ở đâu ấy nhỉ?
+be vui: Mũi thính như cún!
+be vui: Đi theo mùi là tới nơi.
+be vui: Hát bài gì đi cho đỡ mỏi chân!
+be vui: Được, cả bọn cùng hát nhé!
+be vui: Bi của tớ thua hết rồi.
+be vui: Mai tớ cho mượn năm viên.
+be vui: Bạn tốt nhất xóm!
+be vui: Nghe tiếng dế kìa, rích rích rích.
+be vui: Nó đang gọi bạn đấy.
+be vui: Giống mình lúc nãy gọi nhau.
+gai vui: Búp bê của em mỏi chân rồi.
+be vui: Thế thì em bế nó lên.
+gai vui: Em bế từ nãy đấy chứ!
+trai do: Ngô ngọt thật đấy, ai cắn một miếng không?
+be vui: Cho tớ hai hàng hạt thôi!
+be vui: Hôm nọ mưa to, tắm mưa vui nhỉ!
+be vui: Về bị mẹ mắng một trận.
+be vui: Nhưng mà vẫn vui!
+be vui: Có ông sao vừa rơi kìa! Ước đi!
+be vui: Ước rồi, nhưng không nói đâu.
+be vui: Tớ ước mai lại được đi chơi.
+be do: Đếm xem đi được bao nhiêu bước rồi?
+be vui: Một nghìn, hay hai nghìn ấy.
+be vui: Đếm lại từ đầu đi!
+be vui: Bác Bính bảo ra Tết làng có hội đấy.
+be do: Có đánh đu không?
+be vui: Có cả kéo co nữa!
+be vui: Gió mát quá, dang tay ra đi!
+be vui: Như sắp bay lên ấy!
+be vui: Bay về nhà ăn cơm luôn!
+be do: Thân em nửa chuột nửa chim, ngày treo chân ngủ, tối tìm mồi bay.
+be vui: Con dơi!
+be do: Con gì mào đỏ, gáy ò ó o, gọi người thức dậy?
+be vui: Con gà trống!
+be do: Vừa bằng hạt đỗ, ăn giỗ cả làng.
+be vui: Con ruồi!
+be do: Ngày rằm tròn vành vạnh, mồng một trốn đi đâu mất?
+be vui: Mặt trăng!
+be do: Cây gì nhiều đốt, làm đũa, làm nôi, làm cả sáo diều?
+be vui: Cây tre!
+be do: Con gì nhỏ bé mà hát khỏe ghê, suốt cả mùa hè râm ran trong lá?
+be vui: Con ve!
+be do: Con gì có cánh mà lại biết bơi, ngày xuống ao chơi, đêm về đẻ trứng?
+be vui: Con vịt!
+be do: Con gì nghiến răng là trời đổ mưa?
+be vui: Con cóc!
+be do: Hạt gì chín vàng ngoài đồng, xay ra trắng ngần, nấu lên dẻo thơm?
+be vui: Hạt lúa!
+be do: Con gì cõng nhà trên lưng, trời mưa mới bò ra chơi?
+be vui: Con ốc sên!
+be do: Mình tròn, mặt bịt da trâu, gõ vào tùng tùng, trường nào cũng có.
+be vui: Cái trống!
+be do: Cái gì ngày nằm góc bếp, tối tới thì thắp sáng cả nhà?
+be vui: Cây đèn dầu!
+be do: Con gì đi thì ngang, có hai càng to tướng?
+be vui: Con cua!
+be vui: Tới chỗ cả nhà trải chiếu, ngửa cổ nhìn trời ấy!
+be vui: Nghe vi vu trên cao không? Tìm người cầm dây đi!
+be vui: Tới cái sân cả xóm chụm đầu trước cái hộp sáng ấy!
+be vui: Tớ muốn bắt thứ nhấp nháy như sao mà bay là là ấy!
+be vui: Tới đống rơm có bạn nằm đếm một, hai, ba tới nghìn!
+be vui: Tới nghe bà kể vì sao có người ngồi trên trăng!
+be vui: Nghe ộp ộp chưa? Tìm bác cầm đèn đi rón rén ấy!
+be vui: Tới bờ ao có tấm lưới vuông, nhấc lên là cá nhảy!
+be vui: Tới chỗ mất điện, bàn tay hóa thành con chim ấy!
+be vui: Tới đống lửa có thứ vùi trong tro, bóc ra bỏng tay!
+be vui: Tới chỗ quật bó lúa bồm bộp dưới trăng ấy!
+be vui: Tới chỗ hai người kéo dây, hất cả trăng lên ruộng!
+be khe: Khẽ thôi, tới chỗ có tiếng à ơi kẽo kẹt ấy!
+be vui: Có ai thổi ống tre nghe hay quá, tới đi!
+be vui: Tìm cây đàn chỉ có mỗi một dây đi!
+be vui: Khát rồi, tới chỗ có ấm ủ trong giỏ với kẹo lạc ấy!
+be vui: Bịt tai vào! Tới chỗ nổ bùm một cái, thơm lừng ấy!
+be vui: Tới chỗ có bạn úp mặt vào cây đếm năm, mười ấy!
+be vui: Tới chỗ túm áo nhau thành cái đuôi dài ấy!
+be vui: Tới nhà bạn chăm nhất xóm, đèn bé bằng hạt đỗ ấy!
+be vui: Tới chỗ có mùi lúa non gói lá sen ấy!
+be vui: Tới cái hiên có nhà vải trắng, nằm trong khỏi muỗi!
+be vui: Tới bờ nước có những ngọn nến biết bơi ấy!
+be vui: Tới chỗ bịt mắt đi tìm con be be ấy!
+be vui: Tới chỗ cả nhà nín thở nghe cái hộp kể chuyện khuya!
+
+== di-bo-canh-dong
+be vui: Hôm qua tớ được mười điểm chính tả đấy!
+be vui: Giỏi thế! Thảo nào cười suốt từ nãy.
+be vui: Mẹ thưởng cho hẳn quả trứng luộc.
+be vui: Đám mây kia giống con trâu quá!
+be vui: Không, giống cái bánh mì chứ!
+be vui: Hai bạn đói bụng rồi đấy.
+be vui: Lớn lên tớ lái máy bay.
+be vui: Tớ làm thầy giáo làng.
+be vui: Tớ thì làm người dẫn cả bọn đi chơi!
+be vui: Đố bạn đi mà không giẫm vào bóng mình đấy!
+be ngac: Ơ, khó thật!
+be vui: Nhảy lên thì được một tí thôi.
+be vui: Hôm nào cả bọn sang làng bên chơi nhé.
+be vui: Phải xin phép mẹ đã.
+be vui: Nhớ rủ cả tớ đấy!
+be do: Có mùi khoai nướng ở đâu ấy nhỉ?
+be vui: Mũi thính như cún!
+be vui: Đi theo mùi là tới nơi.
+be vui: Hát bài gì đi cho đỡ mỏi chân!
+be vui: Được, cả bọn cùng hát nhé!
+be vui: Bi của tớ thua hết rồi.
+be vui: Mai tớ cho mượn năm viên.
+be vui: Bạn tốt nhất xóm!
+gai vui: Búp bê của em mỏi chân rồi.
+be vui: Thế thì em bế nó lên.
+gai vui: Em bế từ nãy đấy chứ!
+trai do: Ngô ngọt thật đấy, ai cắn một miếng không?
+be vui: Cho tớ hai hàng hạt thôi!
+gai vui: Vào đi chung lá sen với tớ cho mát.
+be vui: Lá sen to bằng cái ô ấy nhỉ!
+be vui: Hôm nọ mưa to, tắm mưa vui nhỉ!
+be vui: Về bị mẹ mắng một trận.
+be vui: Nhưng mà vẫn vui!
+be do: Đếm xem đi được bao nhiêu bước rồi?
+be vui: Một nghìn, hay hai nghìn ấy.
+be vui: Đếm lại từ đầu đi!
+be vui: Bác Bính bảo ra Tết làng có hội đấy.
+be do: Có đánh đu không?
+be vui: Có cả kéo co nữa!
+be vui: Gió mát quá, dang tay ra đi!
+be vui: Như sắp bay lên ấy!
+be vui: Bay về nhà ăn cơm luôn!
+be do: Thân em nửa chuột nửa chim, ngày treo chân ngủ, tối tìm mồi bay.
+be vui: Con dơi!
+be do: Con gì mào đỏ, gáy ò ó o, gọi người thức dậy?
+be vui: Con gà trống!
+be do: Vừa bằng hạt đỗ, ăn giỗ cả làng.
+be vui: Con ruồi!
+be do: Ngày rằm tròn vành vạnh, mồng một trốn đi đâu mất?
+be vui: Mặt trăng!
+be do: Cây gì nhiều đốt, làm đũa, làm nôi, làm cả sáo diều?
+be vui: Cây tre!
+be do: Con gì nhỏ bé mà hát khỏe ghê, suốt cả mùa hè râm ran trong lá?
+be vui: Con ve!
+be do: Con gì có cánh mà lại biết bơi, ngày xuống ao chơi, đêm về đẻ trứng?
+be vui: Con vịt!
+be do: Con gì nghiến răng là trời đổ mưa?
+be vui: Con cóc!
+be do: Hạt gì chín vàng ngoài đồng, xay ra trắng ngần, nấu lên dẻo thơm?
+be vui: Hạt lúa!
+be do: Con gì cõng nhà trên lưng, trời mưa mới bò ra chơi?
+be vui: Con ốc sên!
+be do: Mình tròn, mặt bịt da trâu, gõ vào tùng tùng, trường nào cũng có.
+be vui: Cái trống!
+be do: Cái gì ngày nằm góc bếp, tối tới thì thắp sáng cả nhà?
+be vui: Cây đèn dầu!
+be do: Con gì đi thì ngang, có hai càng to tướng?
+be vui: Con cua!
+be vui: Lên đê đi! Có cánh giấy đang no gió ấy!
+be vui: Tìm bạn ngồi trên lưng trâu mà thổi sáo ấy!
+be vui: Tới chỗ các cô đội nón, liềm đưa xoèn xoẹt ấy!
+be vui: Tới cái máy đạp chân kêu rù rù, thóc bắn rào rào!
+be vui: Tới chỗ rón rén úp tay bắt con nhảy tanh tách ấy!
+be vui: Tới chỗ thò tay xuống hang, cẩn thận bị kẹp ấy!
+be vui: Tới chỗ chụp cái lồng tre xuống nước bắt cá ấy!
+be vui: Tới chỗ lấy hai cái dép làm khung thành ấy!
+be vui: Tới chỗ kỳ lưng cho bạn có hai cái sừng ấy!
+be vui: Tới chỗ quân ta phất bông lau, hô xung phong ấy!
+be vui: Tới chỗ tung bóng nhặt que, miệng đếm một mốt ấy!
+be vui: Đói rồi! Tới chỗ giở nắm cơm, cà muối ngoài ruộng ấy!
+be vui: Tới chỗ có khói lam với mùi cá nướng ấy!
+be vui: Tới chỗ người ngồi thuyền giữa lá to lá nhỏ ấy!
+be vui: Tới chỗ các cô lom khom, hàng mạ xanh thẳng tắp ấy!
+be vui: Tới chỗ hô vắt, vắt! Đất lật lên từng luống ấy!
+be vui: Tới chỗ lộn nhào không đau, tóc dính đầy rơm ấy!
+be vui: Tới cái xe bánh gỗ, chở cao như cái nhà vàng ấy!
+be khe: Suỵt! Tới chỗ nhìn cái phao, nó chìm là giật ấy! => Suỵt... Tới chỗ nhìn cái phao, nó chìm là giật ấy!
+be vui: Tới chỗ cả bọn vẫy tay lên trời gọi bác phi công ấy!
+be vui: Tìm ông đứng giữa ruộng, đội nón mà không biết nói!
+be vui: Tới con mương có đoàn tàu gấp bằng giấy vở ấy!
+be vui: Tới đám cưới mà cô dâu cài hoa dại, chú rể sún răng!
+be vui: Tớ muốn đi cái xe không bánh, bạn kéo bạn ngồi ấy!
+be vui: Tới cánh đồng vàng rực, ai cũng tạo dáng chụp hình!

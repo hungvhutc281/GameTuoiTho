@@ -1,5 +1,6 @@
 // Đi bộ quanh làng: gặp bạn bè dọc đường, rủ nhau cùng đi, đưa từng bạn tới chỗ bạn ấy ước được xem, hát đồng dao, đố vui, đua nhau, ngồi nghỉ.
 // Đường đi, máy quay, sự kiện ven đường dùng chung với phần Mang đi khắp làng (dao.ts, trang.ts). Ở đây chỉ có luật chơi, bảng chọn và chuyện trò giữa các bạn.
+import { themGoi } from '../am/thoai.ts';
 import { phat, sfx, unlockAudio } from '../audio.ts';
 import { thoai } from '../am/thoai.ts';
 import { INK } from '../art/figures.ts';
@@ -36,7 +37,7 @@ interface Dua { z: number; huong: number; t: number; ban: Ban[]; xong: boolean; 
 export function mount(root: HTMLElement): () => void {
   const toiDa = mayYeu() ? 4 : 5; chon.so = min(chon.so, toiDa);
   let D: Dao | null = null, ui: UiLang | null = null, monBe: Mon | null = null, met: Ban | null = null, dua: Dua | null = null, dep: { b: Ban; giup: number } | null = null, uoc: Uoc[] = [];
-  let kieu = 0, muc = 0, T = 0, tong = 0, het = 0, thang = false, suc = 1, hen = 12, soHat = 0, soDo = 0, soXem = 0, dangXem = '', dem = false, bao = 0, goiT = 0, chonDich = -1, lauDich = 0, nhip = 0, dangBe = 0, dangTen: [string, string] = ['dung', 'huyt'], nghiT = 0, daChup = false, veAnh: HTMLCanvasElement | null = null, baiDo = -1, moMan = 0;
+  let kieu = 0, muc = 0, canhSo = 0, T = 0, tong = 0, het = 0, thang = false, suc = 1, hen = 12, soHat = 0, soDo = 0, soXem = 0, dangXem = '', dem = false, bao = 0, goiT = 0, chonDich = -1, lauDich = 0, nhip = 0, dangBe = 0, dangTen: [string, string] = ['dung', 'huyt'], nghiT = 0, daChup = false, veAnh: HTMLCanvasElement | null = null, baiDo = -1, moMan = 0;
   let hat: { bai: number; cau: number; t: number } | null = null, hang: { ai: Cam; chu: string }[] = [], hangT = 0, chuyenCu: number[] = []; const doCu: number[] = [], keuKia = new Set<string>(), saiO = new Set<string>();
   let met_: ReturnType<typeof metQua> | null = null, co: ReturnType<typeof coDich> | null = null, dut: ReturnType<typeof depDut> | null = null;
   let dv: { ai: Cam; dung: number; t: number; tong: number; xong: (dung: boolean) => void; khoa: boolean; ban: Ban | null } | null = null, hop: HTMLElement | null = null, the: HTMLElement | null = null, gio: HTMLElement | null = null;
@@ -90,7 +91,7 @@ export function mount(root: HTMLElement): () => void {
 
   /* ---- Đố vui ---- */
   function doVui(ban: Ban | null = null) {
-    const ds = L.CAU_DO; do baiDo = floor(random() * ds.length); while (doCu.includes(baiDo)); doCu.push(baiDo); if (doCu.length > 14) doCu.shift(); const q = ds[baiDo], ai = ban?.c ?? nguoiNoi(), xep = [1, 2, 3].sort(() => random() - 0.5);
+    const ds = L.CAU_DO; do baiDo = floor(random() * ds.length); while (doCu.includes(baiDo) || !L.cuaCanh(baiDo, canhSo)); doCu.push(baiDo); if (doCu.length > 8) doCu.shift(); const q = ds[baiDo], ai = ban?.c ?? nguoiNoi(), xep = [1, 2, 3].sort(() => random() - 0.5);
     const giay = ban ? 22 : 18; dv = { ai, dung: xep.indexOf(1), t: giay, tong: giay, khoa: false, ban, xong: (dung) => { if (ban) { if (dung) nhanLoi(ban); else setTimeout(() => { if (D && !het && !dv && !ban.theo && gan(ban) < 9) doVui(ban); }, 1500); } else if (dung) { suc = min(1, suc + 0.35); if (T) { T += 8; tong += 8; ui!.nhan('Đáp đúng, được thêm 8 giây!', 2.2, true); } } } };
     hop!.innerHTML = `<small>${ai.ten} đố:</small><p>${q[0]}</p><div>${xep.map((k, i) => `<button data-dap="${i}">${q[k]}</button>`).join('')}</div><i class="gio-do"><i></i></i>`; hop!.classList.add('mo'); root.querySelector('.stage')!.classList.add('dang-do'); noi(ai, q[0]); phat('phach', { to: 0.4 });
   }
@@ -117,7 +118,7 @@ export function mount(root: HTMLElement): () => void {
 
   /* ---- Chuyện dọc đường ---- */
   function chuyenTro() {
-    const ds = theo().filter((b) => !b.toi), ten = ds.map((b) => b.c.ten), ung = L.CHUYEN.map((c, i) => ({ c, i })).filter(({ c, i }) => !chuyenCu.includes(i) && (!c.khi || (c.khi === 'dem') === dem) && (!c.ai || c.ai.some((a) => ten.includes(a)))); if (!ung.length) { chuyenCu = []; return; }
+    const ds = theo().filter((b) => !b.toi), ten = ds.map((b) => b.c.ten), ung = L.CHUYEN.map((c, i) => ({ c, i })).filter(({ c, i }) => !chuyenCu.includes(i) && L.cuaCanh(i, canhSo) && (!c.khi || (c.khi === 'dem') === dem) && (!c.ai || c.ai.some((a) => ten.includes(a)))); if (!ung.length) { chuyenCu = []; return; }
     const { c, i } = pick(ung), a = (c.ai && ds.find((b) => c.ai!.includes(b.c.ten))) || pick(ds), khac = ds.filter((b) => b !== a), b2 = khac.length ? pick(khac).c : a.c, vai = [D!.be, a.c, b2], [q, ...con] = c.l.map(([v, chu]) => ({ ai: vai[v], chu })); chuyenCu.push(i); noi(q.ai, q.chu, con);
   }
   function chuyenMoi() {
@@ -197,7 +198,7 @@ export function mount(root: HTMLElement): () => void {
     },
     truoc() { L0.soBan = chon.so; kieu = chon.kieu; muc = kieu ? 0 : chon.muc; D = null; },
     vao(d, u) {
-      D = d; ui = u; dem = CANH_LANG.find((c) => c.id === d.canh.id)!.troi === 3; uoc = []; hang = []; hangT = 0; hat = null; dua = null; dep = null; met = null; het = 0; suc = 1; hen = 16; soHat = soDo = soXem = 0; dangXem = ''; bao = 0; goiT = 0; chonDich = -1; dangBe = 0; T = tong = 0; keuKia.clear(); saiO.clear(); theCu = ''; dongDo(); moMan = 0; d.khiRu = () => false; const n = d.ban.length;
+      D = d; ui = u; canhSo = CANH_LANG.findIndex((c) => c.id === d.canh.id); dem = CANH_LANG[canhSo].troi === 3; void themGoi(`di-bo-${d.canh.id}`); uoc = []; hang = []; hangT = 0; hat = null; dua = null; dep = null; met = null; het = 0; suc = 1; hen = 16; soHat = soDo = soXem = 0; dangXem = ''; bao = 0; goiT = 0; chonDich = -1; dangBe = 0; T = tong = 0; keuKia.clear(); saiO.clear(); theCu = ''; dongDo(); moMan = 0; d.khiRu = () => false; const n = d.ban.length;
       const ds = d.hoi.ds, cho = xepVan(d.dai, ds.map(met0), muc, n, random); if (kieu) cho.forEach((q, k) => { q.b = 34 + ((k + 0.35) / n) * (d.dai - 70); });
       cho.forEach((q, k) => { const b = d.ban[k], g = L.GAP[b.c.ten]; b.s = q.b; b.dangCho = g?.viec ?? 'ngoi'; b.chaoRieng = g ? (dem ? g.dem : g.ngay) : undefined; if (!kieu) uoc.push({ b, c: ds[q.i], s: q.u, biet: muc < 2, xong: false, gan: new Set() }); });
       if (!kieu) T = tong = gioVan(muc, duongNgan(d.dai, d.s, cho), n); root.querySelector('.ban-do')!.classList.toggle('giau-ban', kieu === 0 && muc === 3); d.khiDu = () => { ui!.nhan(kieu ? 'Đủ cả bọn rồi! Đi trọn một vòng làng rồi chụp chung tấm ảnh nhé.' : 'Đủ cả bọn rồi! Đưa từng bạn tới chỗ bạn ấy ước nhé.', 4, true); }; veGio(); veThe();

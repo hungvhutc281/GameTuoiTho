@@ -148,7 +148,7 @@ Trò thứ tám của Game 9x, 2k, đường dẫn `#/tho/di-bo`. Bé ra đườ
 - **Hai kiểu:** "Rủ cả xóm" có bốn mức khó, "Đi dạo thong thả" không tính giờ, đi trọn một vòng làng rồi chụp ảnh chung. Chọn từ 2 tới 5 bạn, bốn cảnh giống phần Mang đi khắp làng.
 - **Trong ván:** mỗi bạn muốn xem một trong 100 sự kiện ven đường, thẻ góc trái chỉ hướng và quãng đường. Hai mức đầu nói thẳng tên chỗ, từ mức Hơi khó thì bạn chỉ gợi ý và phải giải câu đố bạn mới đi. Mức Dễ không tính giờ. Từ mức Trung bình đi nhanh lâu là mỏi: có bạn tụt lại, phải quay lại đón rồi nghỉ chân hoặc nắm tay đi chậm. Dọc đường có đua tới lá cờ, đứt quai dép, đố vui, đồng dao, chuyện trò.
 - **Luật và mức khó:** ở `src/dao/di-bo-luat.ts` (`MUC_DI`: số bạn, đi nhanh được bao lâu, hệ số giờ). Đổi số thì thử lại bằng vài trăm ván mô phỏng trước khi đưa lên: người chơi vừa tay thắng mức Trung bình chừng 9 trên 10 ván, Hơi khó chừng 8 trên 10, Siêu khó chừng 1 trên 10.
-- **Lời thoại, câu đố, đồng dao:** ở `di-bo-loi.ts`. Sửa chữ nào thì sửa cả dòng ấy trong mục `== di-bo` của `cong-cu/giong/thoai.txt` rồi thu lại giọng.
+- **Lời thoại, câu đố, đồng dao:** ở `di-bo-loi.ts`. Sửa chữ nào thì sửa cả dòng ấy trong `cong-cu/giong/thoai.txt` rồi thu lại giọng. Lời dùng ở cảnh nào cũng có nằm trong mục `== di-bo`; gợi ý chỗ xem, chuyện trò và câu đố chia theo cảnh (`== di-bo-dong-que`, `-ruoc-den`, `-trang-sao`, `-canh-dong`), vào cảnh nào mới tải gói ấy bằng `themGoi`.
 - **Đồ cầm tay:** `di-bo-do.ts`, ngày một bộ, đêm đổi sang đèn. Nắm tay dùng `namTay` trong `do-cam.ts`: hai bàn tay cùng với tới một điểm giữa hai bạn.
 
 ## Mang đi khắp làng

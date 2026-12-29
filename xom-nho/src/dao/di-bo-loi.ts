@@ -36,6 +36,8 @@ export const DONG_DAO: readonly (readonly string[])[] = [
 
 /** Chuyện phiếm dọc đường. Số đứng đầu là ai nói: 0 là bé, 1 và 2 là hai bạn đi cùng. `ai` là chuyện riêng của bạn nào. */
 export interface Chuyen { l: readonly (readonly [0 | 1 | 2, string])[]; khi?: 'ngay' | 'dem'; ai?: readonly string[] }
+/** Chuyện trò và câu đố chia đôi: mỗi cảnh một nửa, cảnh ngày kia cảnh đêm nọ nửa còn lại, nên giọng nói cũng chỉ tải một nửa. */
+export const cuaCanh = (i: number, canh: number) => i % 2 === (canh > 1 ? 1 : 0);
 export const CHUYEN: readonly Chuyen[] = [
   { l: [[1, 'Mai được nghỉ học, đi câu cá nhé!'], [0, 'Đi chứ! Tớ đào giun cho.'], [2, 'Nhớ lấy con to to ấy!']] },
   { l: [[1, 'Hôm qua tớ được mười điểm chính tả đấy!'], [0, 'Giỏi thế! Thảo nào cười suốt từ nãy.'], [1, 'Mẹ thưởng cho hẳn quả trứng luộc.']] },
