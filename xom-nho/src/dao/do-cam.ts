@@ -29,6 +29,7 @@ export function namTay(c: Cam, b: Cam, s = 0, cao = 0.47) {
 }
 export const buongTay = (c: Cam) => { c.ng.voiToi[0] = c.ng.voiToi[1] = null; };
 export interface Mon {
+  /** Chỗ thứ đang bay trên trời: máy ngước theo cho nó luôn nằm trong hình, khuất thì có mũi tên chỉ. */ troi?: Vector3;
   /** Chỉnh tay, thân sau khi chân đã bước. */ tu?(c: Cam): void;
   /** Dáng đi riêng, thay cho đi bộ thường. */ di?(c: Cam): void;
   tick(c: Cam): void;
@@ -46,7 +47,7 @@ export interface Loai {
   /** Các bạn đi thành hàng ra sao: lệch ngang, lùi sau (âm là lên trước), quay mặt lại hay không. */ hang?: (i: number) => [number, number, boolean?];
   /** Máy vòng ra trước mặt thì các bạn từ số này trở đi lùi ra sau lưng bé như chụp ảnh cả nhóm. Không có `hang` thì ai cũng lùi. */ lui?: number;
   /** Bám đuôi theo đúng lối bé đi, cách nhau bao xa. */ duoi?: number;
-  /** Máy quay: đứng lệch sang bên bao nhiêu, xa gấp mấy, cao thêm bao nhiêu. */ goc?: number; xa?: number; cao?: number; /** Máy luôn ở sau lưng, vì món bay phía trước. */ sau?: boolean;
+  /** Máy quay: đứng lệch sang bên bao nhiêu, xa gấp mấy, cao thêm bao nhiêu. */ goc?: number; xa?: number; cao?: number; /** Máy luôn ở sau lưng, vì món bay phía trước. */ sau?: boolean; /** Món ném, đánh ra phía trước: bấm nút thì bé quay mặt về phía đang nhìn rồi mới ném, để món không bay vào máy. */ nem?: boolean;
   thu?: TenThu[]; vat?: TenVat[]; dieu?: boolean;
   /** Món tự hát thì tắt nhạc nền. */ tuHat?: boolean; /** Món tự lo cho các bạn nhún nhảy. */ tuNhun?: boolean; nen?: TenNen; nhac?: TenNhac;
   tao(d: Kit): (c: Cam) => Mon;
@@ -122,6 +123,19 @@ export class Kit {
   don() { for (const f of this.khiDon) f(); for (const o of [...this.ds]) this.bo(o); for (const t of this.tex) t.dispose(); for (const m of this.vl) m.dispose(); this.den_?.dispose(); quangT?.dispose(); quangT = null; }
 }
 
+/** Đổi hướng `x` ngang, `y` lên, `z` ra trước mặt theo góc quay `h` đã chốt sẵn. */
+export const theoGoc = (h: number, x: number, y: number, z: number, ra: Vector3) => ra.set(x * cos(h) + z * sin(h), y, z * cos(h) - x * sin(h));
+/** Đang nằm dưới đất mà cầm lại thì món bay vòng về tay, không nhảy vụt một cái; ở xa quá thì hiện dần trong tay. Gọi sau khi đã đặt chỗ cho món. */
+export function veTay(d: Kit, vat: Object3D) {
+  let u = 1, to = 0; const A = new Vector3(), T = new Vector3();
+  return (trongTay: boolean) => { if (!to) to = vat.scale.x; if (!trongTay) { A.copy(vat.position); u = 0; vat.scale.setScalar(to); return; } if (u >= 1) return; T.copy(vat.position); const xa = A.distanceTo(T); u = min(1, u + d.dt / (0.24 + min(xa, 5) * 0.06)); if (xa < 5) vong(A, T, muot(u), 0.25 + xa * 0.12, vat.position); else vat.scale.setScalar(to * max(0.01, muot(u))); };
+}
+/** Món đẩy, dắt ở xa trước mặt thì vòng theo từ từ khi bé quay người, không quất vèo một cái. `ve` là đang quay về phía máy bao nhiêu phần. */
+export function vongTheo(d: Kit, k = 5) {
+  let M: Cam | null = null, h = 0;
+  return (c: Cam) => { if (!M) { M = Object.create(c) as Cam; h = c.h; } h += (c.h - h - TAU * Math.round((c.h - h) / TAU)) * (1 - exp(-d.dt * k)); M.h = h; return { M, ve: max(0, cos(h - (d.K.xoay?.a ?? 0))) }; };
+}
+
 /** Que cầm trong tay phải, món gắn ở ngọn. `dau` là chỗ ngọn que. */
 export function que(d: Kit, vat: Object3D, o: { dai: number; ngang?: number; truoc?: number; duoi?: number; mau?: string; r?: number; tay?: number; lun?: number }) {
   const s = d.soi(o.mau ?? TRE, o.r ?? 0.014), A = new Vector3(), H = new Vector3(), dau = new Vector3();
@@ -137,16 +151,16 @@ export const doi = (c: Cam) => { c.ng.tay[0].rotation.set(-2.75, 0, -0.42); c.ng
 
 /** Món tung ra trước rồi quay tít dưới đất: con quay gỗ, con quay bìa. */
 export function quayDat(d: Kit, vat: Object3D, o: { cao: number; keu: () => void; tay?: number; nghieng?: number }) {
-  let u = -1, w = 0, goc = 0; const A = new Vector3(), B = new Vector3(), bong = d.bong(0.22), Q = new Vector3();
+  let u = -1, w = 0, goc = 0; const A = new Vector3(), B = new Vector3(), bong = d.bong(0.22), Q = new Vector3(), ve = veTay(d, vat);
   return {
     get w() { return w; }, get dang() { return u >= 0; },
     tu(c: Cam) { c.ng.tay[0].rotation.set(u >= 0 && u < 0.3 ? -0.4 : o.tay ?? -0.9, 0, -0.1); },
     tha(c: Cam) { if (u >= 0 && u < 0.6) return false; u = 0; A.copy(c.P); d.cho(c, -0.35, o.cao, 1.35, B); w = 27; o.keu(); return true; },
     tick(c: Cam) {
-      if (u < 0) { vat.position.copy(c.P); vat.position.y += 0.05; vat.rotation.set(0.3, c.h, 0.2); bong(Q.set(c.x, 9, c.z)); return; }
+      if (u < 0) { vat.position.copy(c.P); vat.position.y += 0.05; vat.rotation.set(0.3, c.h, 0.2); ve(true); bong(Q.set(c.x, 9, c.z)); return; }
       u += d.dt; if (u < 0.36) { vong(A, B, u / 0.36, 0.35, vat.position); } else { w = max(0, w - d.dt * 3.4); vat.position.copy(B); if (Math.random() < d.dt * w * 0.5) d.K.tron.them(B.x, 0.04, B.z, (random() - 0.5) * 1.4, 0.5, (random() - 0.5) * 1.4, 0.03, '#d9b98a', 0.4); }
       goc += w * d.dt; const yeu = max(0, 1 - w / 9), la = (0.05 + yeu * (o.nghieng ?? 0.5)) * min(1, w + 0.4), a = d.t * (1.4 + yeu * 4); vat.rotation.set(sin(a) * la, 0, cos(a) * la); vat.rotateY(-goc); if (u > 0.36) { const r = 0.12 * yeu; vat.position.x += cos(a) * r; vat.position.z += sin(a) * r; }
-      bong(vat.position); if (u > 0.36 && (w <= 0.05 || hypot(c.x - B.x, c.z - B.z) > 6.5)) { u = -1; w = 0; }
+      ve(false); bong(vat.position); if (u > 0.36 && (w <= 0.05 || hypot(c.x - B.x, c.z - B.z) > 6.5)) { u = -1; w = 0; }
     },
   };
 }

@@ -9,7 +9,8 @@ import { MAM, VITRI, bong, con, phao } from '../crafts/tet.ts';
 import type { Clay, V3 } from '../stories/clay.ts';
 import * as M from '../stories/models.ts';
 import { DIEU_DAO } from './dieu-dao.ts';
-import { TRE, doi, lan, muot, quayDat, que, vong, type Cam, type Kit, type Loai } from './do-cam.ts';
+import { GioDieu } from './gio-dieu.ts';
+import { TRE, doi, lan, muot, quayDat, que, theoGoc, veTay, vong, vongTheo, type Cam, type Kit, type Loai } from './do-cam.ts';
 
 const { PI, sin, cos, abs, max, min, hypot, sqrt, floor, exp, random } = Math;
 type LoaiMon = Omit<Loai, 'tao'> & { tao(d: Kit, b: Bai): (c: Cam) => ReturnType<ReturnType<Loai['tao']>> };
@@ -27,13 +28,14 @@ export const MON_DAO: Record<string, LoaiMon> = {
     nut: 'Lượn diều', hinh: 'dieu', moi: 'Chạy lên cho diều no gió, bấm nút cho diều lượn vòng!', cao: 0.5, xa: 1.12, goc: 0.12, sau: true,
     tao(d, b) {
       const da = d.da(d.anh('dieu', (c) => thanhPham('dieu-giay', c, b))), g0 = mat(luoiO(12), phang((x, y) => -abs(x) * 0.22 - max(0, y - 0.6) * 0.2)), loi = lan(['Diều lượn một vòng!', 'Lên cao nữa nào!', 'Gió to rồi, nhả dây ra!', 'Diều của bé bay cao nhất xóm!']);
-      return (c) => {
-        const g = d.nhom(0.62, d.tam(g0, da)), day = d.day('#fffdf6', 0.006, 9), A = new Vector3(), Z = new Vector3(), Q = new Vector3(c.x, 1.6, c.z); let u = 9, cao = 0.25, kh = 0;
+      return () => {
+        const g = d.nhom(0.62, d.tam(g0, da)), day = d.day('#fffdf6', 0.006, 9), A = new Vector3(), Z = new Vector3(), Q = new Vector3(0, 1.6, -2), G = new GioDieu(); let u = 9, cao = 0.25, kh = 0; g.rotation.order = 'YXZ';
         return {
+          troi: g.position,
           tu: (q) => { q.ng.tay[0].rotation.set(-1.7 + sin(d.t * 2) * 0.12, 0, -0.1); },
           tick(q) {
             u += d.dt / 1.3; cao += ((q.v > 1.4 ? 1 : q.v > 0.2 ? 0.55 : 0.32) - cao) * d.dt * 0.5; kh = max(0, kh - d.dt * 0.18); const e = u < 1 ? muot(u) * TAU : 0, k = min(1, cao + kh);
-            A.set(q.x * 0.6 - 0.35 + sin(d.t * 0.6) * 0.5, 2.1 + k * 1.7 + sin(d.t * 1.1) * 0.12, q.z - 3.5 - k * 1.4); Q.lerp(A, 1 - exp(-d.dt * 3)); g.position.copy(Q); g.position.x += sin(e) * 0.75; g.position.y += (1 - cos(e)) * 0.42; g.rotation.set(-0.16, sin(d.t * 0.9) * 0.24, -cos(d.t * 0.7) * 0.16 - e);
+            G.buoc(d, q); const gs = sin(G.gio), gc = cos(G.gio), xa = 3.5 + k * 1.4, ng = 0.1 - sin(d.t * 0.6) * 0.38; A.set(gs * xa + gc * ng, 2.1 + k * 1.7 + sin(d.t * 1.1) * 0.12, gc * xa - gs * ng); Q.lerp(A, 1 - exp(-d.dt * 4)); g.position.set(G.goc.x + Q.x, Q.y, G.goc.z + Q.z); g.position.x -= gc * sin(e) * 0.75; g.position.z += gs * sin(e) * 0.75; g.position.y += (1 - cos(e)) * 0.42; g.rotation.set(-0.16, G.gio + PI + sin(d.t * 0.9) * 0.24, -cos(d.t * 0.7) * 0.16 - e);
             Z.set(0, 0.2, 0.02).applyMatrix4(g.matrixWorld.compose(g.position, g.quaternion, g.scale)); day.dat((v, r) => { r.lerpVectors(q.P, Z, v); r.y -= sin(v * PI) * (0.36 - k * 0.2); });
           },
           kich() { u = 0; kh = 0.5; if (!phat('vut', { cao: -5 })) sfx.whoosh(); phat('co', { to: 0.7, tre: 0.15 }); return loi(); },
@@ -58,10 +60,10 @@ export const MON_DAO: Record<string, LoaiMon> = {
       const da = d.da(d.anh('lon', (c) => thanLon(c, b, 'boc', 'mat', true)), true), loi = lan(['Đèn lăn, hoa nắng chạy theo!', `Đếm thử xem: ${b.lo.length} đốm sáng của ${b.lo.length} cái lỗ!`]);
       return () => {
         const s = 0.3, g = d.nhom(s, d.nan((k) => { lonO(k); k.cyl('#fff0a8', 0.09, 0.09, 0.4, 0, -0.5, 0); k.cone('#ffb52e', 0.08, 0.26, 0, -0.1, 0); k.rope('#9aa3a8', Array.from({ length: 9 }, (_, i): V3 => [cos((i / 8) * PI) * 0.6, 0.62 + sin((i / 8) * PI) * 0.6, 0]), 0.03); k.cyl('#aeb7ba', 0.6, 0.6, 0.03, 0, -0.64, 0, 20); }), d.tam(ong(0.62, -0.62, 0.62), da)), banh = [-0.36, 0.36].flatMap((z) => [-0.52, 0.52].map((x) => { const m = d.nan((k) => { k.bar('#a9713a', [-0.06, 0, 0], [0.06, 0, 0], 0.2, 0.2, 12); k.box('#fbe3a0', 0.14, 0.05, 0.3, 0, -0.025); }); m.position.set(x, -0.78, z); g.add(m); return m; }));
-        const can = d.soi(TRE, 0.013), A = new Vector3(), dom = d.dom((b.lo.length ? b.lo : [[0, 0]] as XY[]).flatMap((l) => [0, PI].map((q): [number, number, number] => { const a = Math.asin(max(-1, min(1, l[0] / 0.62))) + q, r = 0.5 + (0.6 - l[1]) * 0.62; return [sin(a) * r * 1.2, cos(a) * r, 0.13]; })), '#ffe08a'), sang = d.quang('#ffcf6a', 0.95); let u = 9, x = 0;
+        const can = d.soi(TRE, 0.013), A = new Vector3(), dom = d.dom((b.lo.length ? b.lo : [[0, 0]] as XY[]).flatMap((l) => [0, PI].map((q): [number, number, number] => { const a = Math.asin(max(-1, min(1, l[0] / 0.62))) + q, r = 0.5 + (0.6 - l[1]) * 0.62; return [sin(a) * r * 1.2, cos(a) * r, 0.13]; })), '#ffe08a'), sang = d.quang('#ffcf6a', 0.95), theo = vongTheo(d); let u = 9, x = 0;
         return {
           tu: (q) => { q.ng.tay[0].rotation.set(-0.62, 0, -0.16); },
-          tick(q) { u += d.dt; const e = u < 1.7 ? sin((u / 1.7) * PI) * 1.9 : 0, dx = e - x; x = e; d.dat(g, q, -0.36, 0.98 * s, 0.86 + e); g.rotation.z = sin(d.t * 9) * 0.03 * min(1, q.v + e); for (const m of banh) m.rotation.x += (q.v * d.dt + dx) / 0.06; d.cho(q, -0.36, 0.78 * s, 0.64 + e * 0.96, A); if (e < 0.05) { can.m.visible = true; can(q.P, A); } else can.m.visible = false; dom.position.set(g.position.x, 0.05, g.position.z); dom.rotation.y = q.h + sin(d.t * 0.8) * 0.12; (dom.material as MeshBasicMaterial).opacity = d.dem ? 0.9 : 0.25; sang.dat(g.position, d.dem ? 0.55 : 0.12); d.den(q, A.copy(g.position).setY(0.5), '#ffcf6a'); },
+          tick(q) { u += d.dt; const { M, ve } = theo(q), e = u < 1.7 ? sin((u / 1.7) * PI) * 1.9 * (1 - ve * 0.95) : 0, dx = e - x; x = e; d.dat(g, M, -0.36 + ve * 0.32, 0.98 * s, 0.86 + e); g.rotation.z = sin(d.t * 9) * 0.03 * min(1, q.v + e); for (const m of banh) m.rotation.x += (q.v * d.dt + dx) / 0.06; d.cho(M, -0.36 + ve * 0.32, 0.78 * s, 0.64 + e * 0.96, A); if (e < 0.05) { can.m.visible = true; can(q.P, A); } else can.m.visible = false; dom.position.set(g.position.x, 0.05, g.position.z); dom.rotation.y = q.h + sin(d.t * 0.8) * 0.12; (dom.material as MeshBasicMaterial).opacity = d.dem ? 0.9 : 0.25; sang.dat(g.position, d.dem ? 0.55 : 0.12); d.den(q, A.copy(g.position).setY(0.5), '#ffcf6a'); },
           kich(q) { if (u < 1.2) return; u = 0; if (!q.chinh) return; if (!phat('cuakeo', { to: 0.3 })) sfx.creak(); phat('bupbe', { to: 0.35 }); return loi(); },
         };
       };
@@ -87,7 +89,7 @@ export const MON_DAO: Record<string, LoaiMon> = {
     },
   },
   'con-quay-bia': {
-    nut: 'Quay tít', hinh: 'quay', moi: 'Thả con quay xuống sân, xem các màu trộn vào nhau!',
+    nem: true, nut: 'Quay tít', hinh: 'quay', moi: 'Thả con quay xuống sân, xem các màu trộn vào nhau!',
     tao(d, b) {
       const net = d.anh('bia', (c) => quayBia(c, b)), mo = d.anh('biamo', (c) => { for (let i = 0; i < 26; i++) { c.save(); c.globalAlpha = 1 / (i + 1); c.rotate((i / 26) * 1.1); c.drawImage(net.image as HTMLCanvasElement, -BIEN, -BIEN, BIEN * 2, BIEN * 2); c.restore(); } }), loi = lan(['Nhìn kìa, các màu trộn vào nhau!', 'Quay tít, thành màu khác rồi!', 'Bé đoán xem ra màu gì?']);
       return () => {
@@ -150,7 +152,7 @@ export const MON_DAO: Record<string, LoaiMon> = {
     },
   },
   'phao-dat': {
-    nut: 'Ném pháo', hinh: 'no', moi: 'Giơ cao rồi ném úp xuống đường, nổ bùm một cái!', goc: 0.4,
+    nem: true, nut: 'Ném pháo', hinh: 'no', moi: 'Giơ cao rồi ném úp xuống đường, nổ bùm một cái!', goc: 0.4,
     tao(d, b) {
       const da = d.da(d.anh('phaodat', (c) => thanhPham('phao-dat', c, b))), m = b.o.dat, loi = lan(['BÙM! Nổ to nhất sân!', 'ĐÙNG! Gà chạy hết rồi!', 'ĐOÀNG! Vỡ một lỗ to ghê!']);
       return () => {
@@ -161,7 +163,7 @@ export const MON_DAO: Record<string, LoaiMon> = {
             u += d.dt; d.cho(q, 0, 0.72, 0.36, A); if (u < 0.45) { const k = muot(u / 0.4); g.position.lerpVectors(A, d.cho(q, 0, 1.62, 0.12, B), k); g.rotation.set(k * PI, q.h, 0); d.cho(q, -0.1, 0.06, 1.25, B); } else if (u < 0.66) { d.cho(q, 0, 1.62, 0.12, A); vong(A, B, (u - 0.45) / 0.21, 0.05, g.position); g.rotation.set(PI, q.h, 0); } else if (u < 1.9) g.visible = false; else { g.visible = true; g.position.copy(A); g.rotation.set(0.5, q.h, 0); g.scale.setScalar(0.21 * min(1, (u - 1.9) * 4)); }
             if (u > 0.66 && no) { no = false; if (!phat('no', { cao: 5 })) sfx.smash(); sfx.drum(1); d.bui(B, m, 26, 2.3); d.bui(B, '#e8c48a', 12, 1.6); d.K.rung(0.55); d.hoang(); d.nhun = 0.5; vo.visible = true; vo.position.copy(B).setY(0.02); setTimeout(() => sfx.reo(), 260); d.chu('BÙM!', '#ffd23f'); }
           },
-          kich() { if (u < 2.2) return; u = 0; no = true; sfx.whoosh(); return loi(); },
+          kich() { if (u < 2.2) return; u = 0; no = true; d.khoa = 0.7; sfx.whoosh(); return loi(); },
         };
       };
     },
@@ -171,8 +173,8 @@ export const MON_DAO: Record<string, LoaiMon> = {
     tao(d, b) {
       const da = d.da(d.anh('trau', (c) => thanhPham('trau-la', c, b))), hinh = mat(luoiO(8), phang()), loi = lan(['Họ họ, trâu đi cày!', 'Trâu của bé ăn cỏ no rồi!', 'Hai con đua nhau về chuồng!']);
       return (c) => {
-        const s = c.chinh ? 0.46 : 0.34, g = d.nhom(s, ...[-2, -1, 0, 1, 2].map((z) => { const m = d.tam(hinh, da); m.position.z = z * 0.035; return m; })), day = d.day('#b98f45', 0.009, 5), M0 = new Vector3(); let u = 9, x = 0;
-        return { tu: (q) => { q.ng.tay[0].rotation.set(-0.8, 0, -0.2); }, tick(q) { u += d.dt; const e = u < 1.8 ? sin((u / 1.8) * PI) * 1.7 : 0; x += (e - x) * min(1, d.dt * 8); const di = min(1, q.v * 0.8 + (u < 1.8 ? 1 : 0)); d.cho(q, -0.55, 0.7 * s + abs(sin(d.t * 10 + c.so)) * 0.06 * di, 0.85 + x, g.position); g.rotation.set(0, q.h - PI / 2 + 0.62, sin(d.t * 10 + c.so) * 0.07 * di); M0.copy(g.position); M0.y += 0.12; day.dat((k, r) => { r.lerpVectors(q.P, M0, k); r.y -= sin(k * PI) * 0.12; }); if (q.chinh && di > 0.5 && random() < d.dt * 8) d.K.tron.them(g.position.x, 0.05, g.position.z, (random() - 0.5) * 0.6, 0.5, 0.4, 0.05, '#d9b98a', 0.5); }, kich(q) { u = 0; if (!q.chinh) return; phat('trau', { to: 0.7 }); for (const t of [0, 0.16, 0.32]) phat('buoc', { to: 0.4, tre: t }); return loi(); } };
+        const s = c.chinh ? 0.46 : 0.34, g = d.nhom(s, ...[-2, -1, 0, 1, 2].map((z) => { const m = d.tam(hinh, da); m.position.z = z * 0.035; return m; })), day = d.day('#b98f45', 0.009, 5), M0 = new Vector3(), theo = vongTheo(d); let u = 9, x = 0;
+        return { tu: (q) => { q.ng.tay[0].rotation.set(-0.8, 0, -0.2); }, tick(q) { u += d.dt; const e = u < 1.8 ? sin((u / 1.8) * PI) * 1.7 : 0; const { M, ve } = theo(q); x += (e * (1 - ve * 0.95) - x) * min(1, d.dt * 8); const di = min(1, q.v * 0.8 + (u < 1.8 ? 1 : 0)); d.cho(M, -0.55 + ve * 0.5, 0.7 * s + abs(sin(d.t * 10 + c.so)) * 0.06 * di, 0.85 + x, g.position); g.rotation.set(0, M.h - PI / 2 + 0.62, sin(d.t * 10 + c.so) * 0.07 * di); M0.copy(g.position); M0.y += 0.12; day.dat((k, r) => { r.lerpVectors(q.P, M0, k); r.y -= sin(k * PI) * 0.12; }); if (q.chinh && di > 0.5 && random() < d.dt * 8) d.K.tron.them(g.position.x, 0.05, g.position.z, (random() - 0.5) * 0.6, 0.5, 0.4, 0.05, '#d9b98a', 0.5); }, kich(q) { u = 0; if (!q.chinh) return; phat('trau', { to: 0.7 }); for (const t of [0, 0.16, 0.32]) phat('buoc', { to: 0.4, tre: t }); return loi(); } };
       };
     },
   },
@@ -269,18 +271,18 @@ export const MON_DAO: Record<string, LoaiMon> = {
     },
   },
   'qua-con': {
-    nut: 'Tung còn', hinh: 'con', moi: 'Quay còn lấy đà rồi tung qua vòng tròn trên ngọn tre!', cao: 0.3, xa: 1.1,
+    nem: true, nut: 'Tung còn', hinh: 'con', moi: 'Quay còn lấy đà rồi tung qua vòng tròn trên ngọn tre!', cao: 0.3, xa: 1.1,
     tao(d, b) {
       const da = d.da(d.anh('con', (c) => con(c, b))), cua = (s: number) => mat(luoiO(12, -0.75, -0.75, 0.75, 0.75), (x, y) => [x, -y, s * sqrt(max(0, 0.56 - x * x - y * y))]);
       return () => {
-        const g = d.nhom(0.15, d.nan((c) => { c.rope('#c23a24', [[0, 0.7, 0], [0.1, 1.3, 0.1], [0, 1.9, 0]], 0.05); TUA.forEach((m, i) => { const a = (i - 2) * 0.5; for (const e of [-0.08, 0.08]) c.bar(m, [sin(a) * 0.7, -cos(a) * 0.7, e], [sin(a) * 1.2, -cos(a) * 1.55, e * 2], 0.05, 0.03); }); }), d.tam(cua(1), da), d.tam(cua(-1), da)), Y = 3, cot = d.vat((c) => { c.bar(TRE, [0, 0, 0], [0, Y - 0.36, 0], 0.05, 0.034); c.ring('#e5382c', 0.36, 0.04, 0, Y, 0, 0); c.ring('#f6c343', 0.3, 0.016, 0, Y, 0.01, 0); for (let i = 0; i < 5; i++) c.bar(TUA[i], [-0.2 + i * 0.1, Y - 0.36, 0], [-0.24 + i * 0.12, Y - 0.7, 0.02], 0.014); }), day = d.soi('#c23a24', 0.007), B = new Vector3(), Q = new Vector3(), A = new Vector3(); let u = 9, dem = 0, no = false; cot.visible = false;
+        const g = d.nhom(0.15, d.nan((c) => { c.rope('#c23a24', [[0, 0.7, 0], [0.1, 1.3, 0.1], [0, 1.9, 0]], 0.05); TUA.forEach((m, i) => { const a = (i - 2) * 0.5; for (const e of [-0.08, 0.08]) c.bar(m, [sin(a) * 0.7, -cos(a) * 0.7, e], [sin(a) * 1.2, -cos(a) * 1.55, e * 2], 0.05, 0.03); }); }), d.tam(cua(1), da), d.tam(cua(-1), da)), Y = 3, cot = d.vat((c) => { c.bar(TRE, [0, 0, 0], [0, Y - 0.36, 0], 0.05, 0.034); c.ring('#e5382c', 0.36, 0.04, 0, Y, 0, 0); c.ring('#f6c343', 0.3, 0.016, 0, Y, 0.01, 0); for (let i = 0; i < 5; i++) c.bar(TUA[i], [-0.2 + i * 0.1, Y - 0.36, 0], [-0.24 + i * 0.12, Y - 0.7, 0.02], 0.014); }), day = d.soi('#c23a24', 0.007), B = new Vector3(), Q = new Vector3(), A = new Vector3(); let u = 9, dem = 0, no = false, h0 = PI; cot.visible = false; const ve = veTay(d, g), F = new Vector3();
         return {
           tu: (q) => { q.ng.tay[0].rotation.set(u < 0.25 ? -2.6 : -1.5, 0, -0.35); },
           tick(q) {
-            u += d.dt; const len = muot(min(1, u / 0.3)) * (1 - muot((u - 2.6) / 0.5)); cot.visible = len > 0.01; cot.scale.set(1, max(0.01, len), 1); if (u < 0.3) { d.cho(q, 0, 0, 4.4, cot.position); cot.position.y = 0; B.copy(cot.position); B.y = Y; A.copy(q.P); }
-            if (u > 0.35 && u < 1.15) { vong(A, B, (u - 0.35) / 0.8, 0.9, g.position); g.rotation.z = -u * 9; day.m.visible = false; } else if (u >= 1.15 && u < 1.9) { const e = u - 1.15; g.position.copy(B); g.position.y = max(0.1, Y + 0.4 * e - 4.6 * e * e); g.position.z -= e * 1.6 * 1; if (no) { no = false; dem++; sfx.right(); sfx.clap(); d.giay(B, TUA, 30); d.nhun = 0.6; d.chu(dem > 1 ? `Trúng ${dem} lần!` : 'Trúng rồi!'); } } else { const a = d.t * 6.5; d.cho(q, -0.34, 0.95 + cos(a) * 0.4, 0.25 + sin(a) * 0.4, Q); g.position.copy(Q); g.rotation.z = -a; day.m.visible = true; day(q.P, Q); }
+            u += d.dt; const len = muot(min(1, u / 0.3)) * (1 - muot((u - 2.6) / 0.5)); cot.visible = len > 0.01; cot.scale.set(1, max(0.01, len), 1); if (u < 0.3) { d.cho(q, 0, 0, 4.4, cot.position); cot.position.y = 0; h0 = q.h; B.copy(cot.position); B.y = Y; A.copy(q.P); }
+            if (u > 0.35 && u < 1.15) { vong(A, B, (u - 0.35) / 0.8, 0.9, g.position); g.rotation.z = -u * 9; day.m.visible = false; ve(false); } else if (u >= 1.15 && u < 1.9) { const e = u - 1.15; g.position.copy(B); g.position.y = max(0.1, Y + 0.4 * e - 4.6 * e * e); g.position.add(theoGoc(h0, 0, 0, e * 1.6, F)); ve(false); if (no) { no = false; dem++; sfx.right(); sfx.clap(); d.giay(B, TUA, 30); d.nhun = 0.6; d.chu(dem > 1 ? `Trúng ${dem} lần!` : 'Trúng rồi!'); } } else { const a = d.t * 6.5; d.cho(q, -0.34, 0.95 + cos(a) * 0.4, 0.25 + sin(a) * 0.4, Q); g.position.copy(Q); g.rotation.z = -a; ve(true); day.m.visible = true; day(q.P, g.position); }
           },
-          kich() { if (u < 2.8) return; u = 0; no = true; if (!phat('vut')) sfx.whoosh(); return 'Còn bay lên này!'; },
+          kich() { if (u < 2.8) return; u = 0; no = true; d.khoa = 1.2; if (!phat('vut')) sfx.whoosh(); return 'Còn bay lên này!'; },
         };
       };
     },

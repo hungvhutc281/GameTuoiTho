@@ -30,6 +30,7 @@ export class DieuBay {
   /** Phía gió thổi tới: 0 là về phía máy quay lúc đầu, PI là ra trước mặt. */ gio = PI;
   private g = new Group(); private D: Dieu3D; private day: DayDieu; private dayTay: DayDieu; private cha: Object3D; private t = 0; private quay = 0; private lat = 0; private cui = 0; private dau = true; private A = new Vector3(); private roi: { v: Vector3; t: number; tam: Vector3 } | null = null; private keoT = 0; private keoX = 0;
   /** Màn hình nằm ngang thì kéo diều lại gần cho dễ nhìn: dưới 1 là gần hơn. */ thu = 1; /** Nhả ít dây đã thấy diều lên cao, xem choDieu. */ nhanh = 1; private get nho() { return 0.35 + 0.65 * this.thu; }
+  /** Diều sang ngang theo người mấy phần: bãi hẹp thì để dưới 1 cho diều khỏi ra khỏi hình. */ bam = 0.6;
   /** Trời tối thì dây sáng lên cho dễ thấy. */ toi = false;
   constructor(cha: Object3D, mau: MauDieu, yeu: boolean, co = 1.75) {
     this.cha = cha; this.D = new Dieu3D(yeu, mau); this.g.rotation.order = 'YXZ'; this.g.scale.setScalar(co); this.g.add(this.D.root); this.day = new DayDieu(yeu ? 26 : 44); this.dayTay = new DayDieu(1); cha.add(this.g, this.day.m, this.dayTay.m);
@@ -37,7 +38,7 @@ export class DieuBay {
   hien(on: boolean) { this.g.visible = this.day.m.visible = this.dayTay.m.visible = on; }
   /** Điểm trên khung trời của diều: `x` là lệch ngang, `y` là cao thấp so với con diều, cùng thước đo với luật bay. */
   diem(L: LuatDieu, goc: Vector3, x: number, y: number, ra: Vector3) {
-    const q = choDieu(L, this.nhanh), xa = q.xa * this.thu, len = 1.2 + (q.len - 1.2) * this.thu, u = KHUNG * (0.5 + (0.5 * xa) / 16), s = sin(this.gio), c = cos(this.gio); return ra.set(goc.x * 0.6 + s * xa - c * x * u, len + y * u, goc.z + c * xa + s * x * u);
+    const q = choDieu(L, this.nhanh), xa = q.xa * this.thu, len = 1.2 + (q.len - 1.2) * this.thu, u = KHUNG * (0.5 + (0.5 * xa) / 16), s = sin(this.gio), c = cos(this.gio); return ra.set(goc.x * this.bam + s * xa - c * x * u, len + y * u, goc.z + c * xa + s * x * u);
   }
   /** Bàn tay theo dây: tay phải cầm dây giơ cao, tay trái giữ cuộn; gọi sau khi chân đã bước. `theo` là góc từ mặt người tới con diều. */
   tay(ng: Nguoi, L: LuatDieu, dt: number, chay: number, theo: number) {
