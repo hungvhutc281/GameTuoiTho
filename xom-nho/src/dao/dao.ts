@@ -21,7 +21,7 @@ import { ThuSong, TuDo } from '../thu/song.ts';
 import { hat } from '../games/tron-tim-xom/mon.ts';
 import { CANH_LANG, type CanhLang, type VatNuoi } from './canh-dao.ts';
 import { LuoiDat, XA_DUONG, datXa, giongBai, nenBai, tangCua, type KieuBai } from './dat.ts';
-import { Kit, muot, nenDat, type Cam, type Loai, type Mon } from './do-cam.ts';
+import { Kit, TAM_TAY, muot, nenDat, type Cam, type Loai, type Mon } from './do-cam.ts';
 import { SU_KIEN } from './kho-su-kien.ts';
 import { HoiLang, chiaNguoi, nanSuKien, type ChoSuKien, type Dien } from './su-kien.ts';
 
@@ -39,6 +39,8 @@ const HANG: [number, number][] = [[1.25, -0.5], [-1.25, -0.35], [1.55, -1.75], [
 const SAU: [number, number][] = [[-1.05, 0.55], [1.05, 0.55], [-1.75, 1.25], [1.75, 1.25], [0.15, 1.45]];
 /** Lúc dừng xem: cả bọn dàn hai bên bé, không ai che mất đám đông. */
 const DUNG_XEM: [number, number][] = [[0.95, 0.12], [-0.95, 0.12], [1.8, 0.42], [-1.8, 0.42], [0.5, 0.95]], DANG_XEM = ['ngoi', 'chum', 'ngoi', 'ngoi', 'chum'];
+/** Nắm tay nhau: bạn thứ mấy đứng cách bé bao xa về bên phải. */
+export const LECH_TAY = [1, -1, 2, -2, 3].map((k) => k * TAM_TAY);
 /** Góc ngẩng của máy: thấp nhất thì nhìn lên trời, cao nhất thì nhìn từ trên xuống. */
 const NGANG = 0.296, THAP = -0.14, CAO = 1.05;
 const KIEU_BAI: Record<string, KieuBai> = { 'dong-que': 'lang', 'ruoc-den': 'hoi', 'trang-sao': 'dem', 'canh-dong': 'dong' };
@@ -57,7 +59,7 @@ const anhNang = (mau: string) => { const el = document.createElement('canvas'); 
 /** Khúc thứ mấy của vòng làng: khúc riêng của cảnh 9x hay khúc quen của một vùng. */
 const canh9x = (k: string): [Canh9x, number] | null => { const m = /^@([a-z]+)(\d)$/.exec(k), o = m && CANH_9X.find((x) => x.id === m[1]); return o ? [o, Number(m![2])] : null; };
 
-interface Ban { c: Cam; s: number; ben: number; theo: boolean; /** Vừa xem khoe, đang reo rồi mới chạy lại. */ reo: number; chao: number; mon: Mon | null; vui: number }
+export interface Ban { c: Cam; s: number; ben: number; theo: boolean; /** Vừa xem khoe, đang reo rồi mới chạy lại. */ reo: number; chao: number; mon: Mon | null; vui: number; /** Tách khỏi đoàn, tới chỗ riêng này. */ toi?: [number, number] | null; /** Mỏi chân: chỉ đi được nhanh chừng này. */ cham?: number; /** Dáng lúc đứng chờ hay đứng ở chỗ riêng. */ dangCho?: string; /** Câu chào riêng lúc bé tới gần. */ chaoRieng?: string }
 interface Con { v: VatNuoi; n: ThuSong; td: TuDo; so: number; o: number }
 
 export class Dao {
@@ -67,6 +69,7 @@ export class Dao {
   /** Đang dừng xem cùng cả bọn ở sự kiện nào. */ xemGi: { d: Dien; x: number; z: number; dang: string; toi: boolean; t: number; cho: boolean; cx: number; cz: number } | null = null; khiXem: (d: Dien | null) => void = () => {};
   private vx = 0; private vz = 0; private yen = 0; private di = 0; private nhanhDan = 0; private a = 0; private aDich = 0; private ngo = 0; private bamT = 9; private hs: number; private vet: [number, number][] = []; private buoc = 0; private khucCu = 1e9;
   private quang: Mesh[] = []; private domdom: Points | null = null; private trang: Mesh | null = null; private sao: Points[] = []; private bang: Mesh | null = null; private bangT = 4; private lui = 0; /** Máy đang ở trước mặt bé; đông bạn thì lùi thêm cho đủ người. */ private mat = false; private dong = 1; private dieu: Object3D[] = []; private con: Con[] = []; private bo: Object3D[] = []; private bay: { chu: string; mau: string; t: number }[] = []; private t = 0; private du = false; private treBan: { b: Ban; t: number }[] = [];
+  /** Trò Đi bộ quanh làng tự quyết lúc nào thì bạn đi cùng. */ khiRu: ((b: Ban) => boolean) | null = null; /** Đi nhanh nhất chừng này. */ vMax = 9; /** Cả bọn dàn hàng ngang nắm tay nhau. */ hangTay = false; /** Đứng quay mặt về máy chụp chung. */ chup = false; /** Đang ngồi quây lại nghỉ chân ở đâu. */ nghi: { x: number; z: number; cho: boolean } | null = null;
   /** Báo ra ngoài: bạn đi cùng đổi số, câu của món. */
   khiBan: (n: number) => void = () => {}; khiLoi: (chu: string) => void = () => {}; khiDu: () => void = () => {};
   constructor(K: KhungDuong, canh: CanhLang, loai: Loai, minh: number, ten: string) {
@@ -76,7 +79,7 @@ export class Dao {
     K.doiTroi(canh.troi, true); K.xoay = { a: 0 }; if (canh.am) K.anhLua(canh.am); K.datNguon((i) => this.khuc(i)); this.xep();
     const kit = (this.kit = new Kit(K)), nguoi = (i: number): Cam => ({ ng: K.nguoi(XOM_DAO[i].dang), chinh: false, so: i, ten: XOM_DAO[i].ten, x: 0, y: 0, z: 0, h: PI, v: 0, P: new Vector3(), T: new Vector3(), di: 0 });
     const be = (this.be = nguoi(minh)); be.chinh = true; be.ten = ten; be.so = 0; be.z = -this.s; kit.be = be; K.nhanVat = be.ng; this.loi = new LoiBay(be.ng, () => false);
-    const so = max(loai.ban ?? 0, mayYeu() ? 3 : 5), khac = XOM_DAO.map((_, i) => i).filter((i) => i !== minh).slice(0, so);
+    const so = loai.soBan ?? max(loai.ban ?? 0, mayYeu() ? 3 : 5), khac = XOM_DAO.map((_, i) => i).filter((i) => i !== minh).slice(0, so);
     khac.forEach((i, k) => { const c = nguoi(i); c.so = k + 1; this.ban.push({ c, s: 26 + (this.dai * k) / so, ben: k % 2 ? 1 : -1, theo: false, reo: 0, chao: k * 0.4, mon: null, vui: 0 }); });
     kit.noi = (ai, chu) => { this.loi.noi(ai.ng, chu, 2.2); }; kit.chu = (s, mau = '#fffdf6') => { this.bay = this.bay.slice(-1); for (const f of this.bay) f.t = max(f.t, 1.16); this.bay.push({ chu: s, mau, t: 0 }); }; kit.hoang = () => this.hoang(); kit.ngo = (g) => { this.ngo = max(this.ngo, g); };
     this.tao = loai.tao(kit); this.mon = this.tao(be); for (let i = 0; i < (loai.ban ?? 0); i++) this.nhap(this.ban[i], true); this.vet = [[be.x, be.z]];
@@ -106,10 +109,12 @@ export class Dao {
   /** Máy lùi được bao xa tính từ người, trước khi chạm tường hay tán cây. */
   private lui_(px: number, py: number, pz: number, ux: number, uy: number, uz: number, D: number) { let cham = 0; for (let d = 0.7; d < D + 0.3; d += 0.3) { const x = px + ux * d, y = py + uy * d, z = pz + uz * d, q = y < 5.6 && abs(x) < 12.9 ? this.o(x, z) : null; if (q && q[0].tang[q[1]] & (1 << tangCua(y))) { if (++cham > 1) return max(1.35, d - 0.75); } else cham = 0; } return D; }
   /** Bạn nhập đoàn. `ngay`: có sẵn từ đầu, đứng luôn vào chỗ. */
-  private nhap(b: Ban, ngay = false) { if (b.theo) return; b.theo = true; const { be, kit } = this, i = kit.doan.length; kit.doan.push(b.c); if (this.loai.chung) b.mon = this.tao(b.c); if (ngay) { const [x, z] = this.choDung(i); b.c.x = x; b.c.z = z; b.c.h = be.h; } this.khiBan(this.soTheo); if (!ngay && this.soTheo === this.ban.length && !this.du) { this.du = true; setTimeout(() => { if (this.het) return; sfx.home(); sfx.reo(); kit.nhun = 2.4; kit.chu('Đủ cả xóm rồi!', '#ffd23f'); for (const p of [be, ...kit.doan]) kit.giay(new Vector3(p.x, 1.5, p.z), HOI, 16); this.khiDu(); }, 1500); } }
+  private nhap(b: Ban, ngay = false) { if (b.theo) return; b.theo = true; const { be, kit } = this, i = kit.doan.length; kit.doan.push(b.c); if (this.loai.chung) b.mon = this.tao(b.c); if (ngay) { const [x, z] = this.choDung(i); b.c.x = x; b.c.z = z; b.c.h = be.h; } this.khiBan(this.soTheo); if (!ngay && this.soTheo === this.ban.length && !this.du) { this.du = true; setTimeout(() => { if (this.het) return; sfx.home(); sfx.reo(); kit.nhun = 2.4; if (!this.khiRu) kit.chu('Đủ cả xóm rồi!', '#ffd23f'); for (const p of [be, ...kit.doan]) kit.giay(new Vector3(p.x, 1.5, p.z), HOI, 16); this.khiDu(); }, 1500); } }
   private het = false;
   private choDung(i: number): [number, number] {
-    const { be, loai } = this; if (loai.duoi) { const xa = loai.duoi * (i + 1); let d = 0, q = this.vet[this.vet.length - 1] ?? [be.x, be.z]; for (let k = this.vet.length - 1; k > 0; k--) { const a = this.vet[k], b = this.vet[k - 1], l = hypot(a[0] - b[0], a[1] - b[1]); if (d + l >= xa) { const f = (xa - d) / l; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; } d += l; q = b; } return [q[0], q[1] + (xa - d)]; }
+    const { be, loai } = this; if (this.nghi) { const n = this.kit.doan.length + 1, g = atan2(be.x - this.nghi.x, be.z - this.nghi.z) + ((i + 1) / n) * TAU, r = max(0.82, 0.31 * n); for (const f of [1, 0.8]) { const x = this.nghi.x + sin(g) * r * f, z = this.nghi.z + cos(g) * r * f; if (this.duoc(x, z)) return [x, z]; } return [this.nghi.x + sin(g) * 0.7, this.nghi.z + cos(g) * 0.7]; }
+    if (this.chup) { const [x, d] = SAU[i % 5], k = cos(this.a), s = sin(this.a); for (const f of [1, 0.7]) { const px = be.x + (x * k - d * s) * f, pz = be.z - (x * s + d * k) * f; if (this.duoc(px, pz)) return [px, pz]; } return [be.x + x * 0.6 * k, be.z - x * 0.6 * s]; }
+    if (this.hangTay && !this.xemGi) { const x = LECH_TAY[i % 5], k = cos(this.phi), s = sin(this.phi); return [be.x + x * k, be.z - x * s]; } if (loai.duoi) { const xa = loai.duoi * (i + 1); let d = 0, q = this.vet[this.vet.length - 1] ?? [be.x, be.z]; for (let k = this.vet.length - 1; k > 0; k--) { const a = this.vet[k], b = this.vet[k - 1], l = hypot(a[0] - b[0], a[1] - b[1]); if (d + l >= xa) { const f = (xa - d) / l; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; } d += l; q = b; } return [q[0], q[1] + (xa - d)]; }
     if (this.mat && (!loai.hang || i >= (loai.lui ?? 9))) { const [x, z] = SAU[i % 5]; return [clamp(be.x + x, -2.75, 2.75), be.z + z]; }
     const h = loai.hang?.(i), xem = !h && (!!this.xemGi || (this.hoi.gan && this.yen > 0.9)); let [x, z] = h ?? (xem ? DUNG_XEM : HANG)[i % 5]; if (loai.hang) return [abs(be.x) > 2.75 ? be.x + x : clamp(be.x + x, -2.75, 2.75), be.z + z];
     const g = xem ? this.goi : this.phi, k = cos(g), s = sin(g), ax = x * k + z * s, az = z * k - x * s; for (const f of [1, 0.72, 0.45]) { x = be.x + ax * f; z = be.z + az * f; if (abs(x) <= 2.75 || this.duoc(x, z)) return [x, z]; const q = clamp(x, -2.5, 2.5); if (abs(be.x) <= 2.75 && f === 1) return [q, z]; } return [be.x + ax * 0.3, be.z + az * 0.3];
@@ -121,8 +126,10 @@ export class Dao {
   bam() {
     const { kit, be } = this, r = this.mon.kich?.(be); kit.doan.forEach((c, i) => { const b = this.ban.find((x) => x.c === c); if (b?.mon) this.treBan.push({ b, t: 0.14 * (i + 1) }); }); this.bamT = 0;
     this.cauMon(r);
-    let co = false; for (const b of this.ban) if (!b.theo && !b.reo && hypot(b.c.x - be.x, b.c.z - be.z) < 6.5) { b.reo = 1.7 + (co ? 0.6 : 0); b.chao = 9; if (!co) { const chu = pick(THEO); setTimeout(() => { if (!this.het) this.loi.noi(b.c.ng, chu, 1.9); }, 900); setTimeout(() => sfx.reo(), 500); } co = true; }
+    let co = false; for (const b of this.ban) if (!b.theo && !b.reo && hypot(b.c.x - be.x, b.c.z - be.z) < 6.5 && (!this.khiRu || this.khiRu(b))) { b.reo = 1.7 + (co ? 0.6 : 0); b.chao = 9; if (!co) { const chu = pick(THEO); setTimeout(() => { if (!this.het) this.loi.noi(b.c.ng, chu, 1.9); }, 900); setTimeout(() => sfx.reo(), 500); } co = true; }
   }
+  /** Bạn nhận lời: reo lên một lúc rồi chạy lại nhập đoàn. */
+  ru(b: Ban, giay = 1.2) { if (!b.theo && !b.reo) { b.reo = giay; b.chao = 9; sfx.reo(); } }
   /** Bé nói hoặc ông bà nói câu món vừa trả về. */
   private cauMon(r: string | void) { if (typeof r !== 'string') return; if (/^(Ông|Bé|Bà): /.test(r)) this.khiLoi(r); else this.loi.noi(this.be.ng, r, 2); if (coGiong(r)) doc(r); this.be.ng.net('cuoi', 2); }
   /** Nút phụ thứ `i`, và lúc giữ, thả nút chính. */
@@ -132,11 +139,11 @@ export class Dao {
 
   /** Một nhịp. `jx`, `jy` là cần điều khiển, kéo lên là tiến. */
   nhip(dt: number, jx: number, jy: number) {
-    const { be, kit, K, loai } = this; this.t += dt; const tien = kit.tien, khoa = kit.khoa > 0, truc = !!loai.hang || !!loai.truc, l = min(1, hypot(jx, jy)), xg = this.xemGi, muon = l > 0.12 && !khoa && !xg; kit.buoc(dt); if (xg) { if (l < 0.12) xg.cho = false; else if (!xg.cho && l > 0.35) this.thoiXem(); } this.gocNhinTheo(dt, muon ? jx * l : 0);
+    const { be, kit, K, loai } = this; this.t += dt; const tien = kit.tien, khoa = kit.khoa > 0, truc = !!loai.hang || !!loai.truc, l = min(1, hypot(jx, jy)), xg = this.xemGi, muon = l > 0.12 && !khoa && !xg && !this.nghi && !this.chup; kit.buoc(dt); if (this.nghi) { if (l < 0.12) this.nghi.cho = false; else if (!this.nghi.cho && l > 0.35) this.nghi = null; } if (xg) { if (l < 0.12) xg.cho = false; else if (!xg.cho && l > 0.35) this.thoiXem(); } this.gocNhinTheo(dt, muon ? jx * l : 0);
     // Bé
-    this.nhanhDan = clamp(this.nhanhDan + (l > 0.9 && muon ? dt * 0.9 : -dt * 2), 0, 1); const v0 = muon ? (l * 2.5 + this.nhanhDan * 1.5) * (kit.nhanh > 0 ? 1.45 : 1) : 0, k = 1 - exp(-dt * (muon ? 7 : 9)); const ca = cos(this.aDi), sa = sin(this.aDi); let tx = muon ? ((jx * ca + jy * sa) / l) * v0 : 0, tz = muon ? ((jy * ca - jx * sa) / l) * v0 : 0; if (tien > 0) { tz = min(tz, -tien); tx *= 0.4; }
-    this.vx += (tx - this.vx) * k; this.vz += (tz - this.vz) * k; if (tien > 0) this.vz = -tien; const x0 = be.x, z0 = be.z; if (xg) this.toiCho(dt); else if (kit.le < 2.3 || (tien > 0 && abs(x0) <= kit.le + 0.05)) { be.x = clamp(be.x + this.vx * dt, -kit.le, kit.le); if (abs(x0) > kit.le) be.x = x0 + (be.x - x0) * min(1, dt * 3); be.z += this.vz * dt; } else { const [x, z] = this.truot(x0, z0, this.vx * dt, this.vz * dt); be.x = x; be.z = z; if (dt > 0) { this.vx = (x - x0) / dt; this.vz = (z - z0) / dt; } } const dx = be.x - x0, dz = be.z - z0, buoc = hypot(dx, dz); be.v = dt > 0 ? be.v + (buoc / dt - be.v) * min(1, dt * 14) : 0; if (be.v < 0.05) be.v = 0; be.di += buoc; this.di += buoc; this.s = -be.z;
-    const nhinVe = this.hoi.gan; if (xg) this.yen = xg.toi ? this.yen + dt : 0; else if (hypot(this.vx, this.vz) > 0.35) { this.yen = 0; const g = tien > 0 ? PI : atan2(this.vx, this.vz); be.h += gan(g - be.h) * min(1, dt * 10); } else { this.yen += dt; const g = khoa ? (truc || !this.tuDo ? PI : null) : nhinVe && this.yen > 0.5 && !truc && this.bamT > 2.6 ? atan2(nhinVe.x - be.x, nhinVe.z - be.z) : truc || (!this.tuDo && abs(be.x) < 2.75) ? PI : null; if (g !== null && (this.yen > 0.25 || khoa)) be.h += gan(g - be.h) * min(1, dt * 5); }
+    this.nhanhDan = clamp(this.nhanhDan + (l > 0.9 && muon ? dt * 0.9 : -dt * 2), 0, 1); const v0 = muon ? min(this.vMax, l * 2.5 + this.nhanhDan * 1.5) * (kit.nhanh > 0 ? 1.45 : 1) : 0, k = 1 - exp(-dt * (muon ? 7 : 9)); const ca = cos(this.aDi), sa = sin(this.aDi); let tx = muon ? ((jx * ca + jy * sa) / l) * v0 : 0, tz = muon ? ((jy * ca - jx * sa) / l) * v0 : 0; if (tien > 0) { tz = min(tz, -tien); tx *= 0.4; }
+    this.vx += (tx - this.vx) * k; this.vz += (tz - this.vz) * k; if (tien > 0) this.vz = -tien; const x0 = be.x, z0 = be.z; if (xg) this.toiCho(dt); else if (kit.le < 2.3 || (tien > 0 && abs(x0) <= kit.le + 0.05)) { be.x = clamp(be.x + this.vx * dt, -kit.le, kit.le); if (abs(x0) > kit.le) be.x = x0 + (be.x - x0) * min(1, dt * 3); else if (abs(be.x) > kit.le - 0.001 && this.vx * be.x > 0) this.vx = 0; be.z += this.vz * dt; } else { const [x, z] = this.truot(x0, z0, this.vx * dt, this.vz * dt); be.x = x; be.z = z; if (dt > 0) { this.vx = (x - x0) / dt; this.vz = (z - z0) / dt; } } const dx = be.x - x0, dz = be.z - z0, buoc = hypot(dx, dz); be.v = dt > 0 ? be.v + (buoc / dt - be.v) * min(1, dt * 14) : 0; if (be.v < 0.05) be.v = 0; be.di += buoc; this.di += buoc; this.s = -be.z;
+    const nhinVe = this.hoi.gan; if (this.nghi || this.chup) { this.yen += dt; const g = this.nghi ? atan2(this.nghi.x - be.x, this.nghi.z - be.z) : this.a; be.h += gan(g - be.h) * min(1, dt * 7); } else if (xg) this.yen = xg.toi ? this.yen + dt : 0; else if (hypot(this.vx, this.vz) > 0.35) { this.yen = 0; let g = tien > 0 ? PI : atan2(this.vx, this.vz); if (this.hangTay) { const r = gan(g - this.phi - PI); g = this.phi + PI + (abs(r) < PI / 2 ? clamp(r, -0.3, 0.3) : Math.sign(r) * max(abs(r), PI - 0.3)); } be.h += gan(g - be.h) * min(1, dt * 10); } else { this.yen += dt; const g = khoa ? (truc || !this.tuDo ? PI : null) : nhinVe && this.yen > 0.5 && !truc && this.bamT > 2.6 ? atan2(nhinVe.x - be.x, nhinVe.z - be.z) : truc || (!this.tuDo && abs(be.x) < 2.75) ? PI : null; if (g !== null && (this.yen > 0.25 || khoa)) be.h += gan(g - be.h) * min(1, dt * 5); }
     if (be.v > 0.6 && !xg) this.phi += gan((this.tuDo ? this.a : 0) - this.phi) * min(1, dt * 2.2); if (be.ng.that) be.ng.that.nhinToi = nhinVe && !muon ? VE.set(xg?.cx ?? nhinVe.x, 0.95, xg?.cz ?? nhinVe.z) : null;
     if (this.loai.duoi) { const c = this.vet[this.vet.length - 1]; if (!c || hypot(c[0] - be.x, c[1] - be.z) > 0.12) { this.vet.push([be.x, be.z]); if (this.vet.length > 90) this.vet.shift(); } }
     this.nhipB += buoc / (0.52 + 0.12 * be.v); if (floor(this.nhipB) !== this.buoc) { this.buoc = floor(this.nhipB); if (!this.mon.di && be.v > 0.4) this.tiengChan(); }
@@ -151,7 +158,7 @@ export class Dao {
   keoXoay(dx: number, dy: number, w: number) { const k = clamp(2.5 / w, 0.0034, 0.0076); this.batTuDo(); this.aT -= dx * k; this.eT = clamp(this.eT + dy * k * 0.75, THAP, CAO); this.lauXoay = 0; }
   private batTuDo() { if (this.tuDo) return; this.tuDo = true; this.aT = this.a; this.eT = this.e = NGANG; this.thangT = 0; }
   /** Đưa máy về sau lưng, nhìn dọc đường như lúc đầu. */
-  veSauLung() { if (this.xemGi) this.thoiXem(); this.aT = this.a -= TAU * round(this.a / TAU); this.tuDo = false; this.yen = 0; this.lauXoay = 9; }
+  veSauLung() { if (this.xemGi) this.thoiXem(); this.nghi = null; this.aT = this.a -= TAU * round(this.a / TAU); this.tuDo = false; this.yen = 0; this.lauXoay = 9; }
   /** Góc máy mỗi khung hình: theo ngón tay, theo phím; đi chéo thì máy lượn theo; đi thẳng dọc đường một lúc thì trả về kiểu thường. */
   private gocNhinTheo(dt: number, ngang: number) {
     const { be, hoi } = this; if (this.dangXoay) this.lauXoay = 0; else this.lauXoay += dt; if (this.xoayPhim) { this.batTuDo(); this.aT += this.xoayPhim * dt * 1.9; this.lauXoay = 0; }
@@ -162,6 +169,10 @@ export class Dao {
     const k = 1 - exp(-dt * (this.lauXoay < 0.3 ? 18 : 8)); this.a += (this.aT - this.a) * k; this.e += (this.eT - this.e) * k; this.aDi += gan(this.a - this.aDi) * min(1, dt * 14);
     this.thangT = be.v > 1.2 && abs(be.x) < 2.4 && this.lauXoay > 2 && abs(gan(this.a - (this.loai.goc ?? 0.3))) < 0.42 && abs(ngang) < 0.35 ? this.thangT + dt : 0; if (this.thangT > 1.6) this.veSauLung();
   }
+  /** Một chỗ ở hướng nào so với hướng máy đang nhìn: 0 là ngay trước mặt, dương là chếch sang phải. */
+  huongToi(x: number, z: number) { const dx = x - this.be.x, dz = z - this.be.z, k = cos(this.a), s = sin(this.a); return atan2(dx * k - dz * s, -(dx * s + dz * k)); }
+  /** Quây lại ngồi nghỉ ngay chỗ đang đứng. */
+  ngoiXuong() { if (this.nghi || this.xemGi) return; const { be } = this; this.hangTay = false; this.vx = this.vz = 0; const n = this.kit.doan.length + 1, r = max(0.82, 0.31 * n); this.nghi = { x: be.x + sin(be.h) * r, z: be.z + cos(be.h) * r, cho: true }; if (!this.duoc(this.nghi.x, this.nghi.z)) this.nghi = { x: be.x * 0.6, z: be.z - 0.6, cho: true }; }
   /** Rủ cả bọn dừng lại xem: bé tự bước tới chỗ ngồi xem. */
   batDauXem() {
     const d = this.hoi.gan; if (!d || this.xemGi) return null; const [x, z, dang] = d.e.xem ?? [1.7, 3.1, 'dung'], [cx, cz] = d.S.ra(d.e.tam?.[0] ?? 0, d.e.tam?.[2] ?? 0), truc = !!this.loai.hang || !!this.loai.truc, [px, pz] = d.S.ra(x, z); this.batTuDo(); this.lauXoay = 9; this.gan_ = 9; this.vx = this.vz = 0;
@@ -173,23 +184,26 @@ export class Dao {
   /** Đặt mọi người vào chỗ, cử động tay chân, rồi mới đặt món theo bàn tay. */
   private dat(dt: number, dau = false) {
     const { be, kit, t } = this, L = this.dai; if (dau) kit.buoc(0);
-    if (this.xemGi?.toi && this.xemGi.dang) this.ngoiXem(be, this.xemGi.dang, dt); else this.dang(be, this.mon, dt, 'yen'); if (kit.nhun > 0) be.ng.net('cuoi');
+    if (this.xemGi?.toi && this.xemGi.dang && !this.chup) this.ngoiXem(be, this.xemGi.dang, dt); else if (this.nghi) this.ngoiNghi(be, dt); else this.dang(be, this.mon, dt, this.chup ? 'reo' : 'yen'); if (kit.nhun > 0 || this.hangTay) be.ng.net('cuoi');
     this.ban.forEach((b, j) => {
       const c = b.c; b.vui = max(0, b.vui - dt); if (!b.theo) { // đứng ven đường chờ xem
         const z = -(b.s + round((this.s - b.s) / L) * L), xa = hypot(be.x - b.ben * 1.95, be.z - z), hien = xa < 34; if (!b.reo) { c.x = b.ben * 1.95; c.z = z; } c.ng.hien(hien); if (!hien) return; c.v = 0; c.h += gan(atan2(be.x - c.x, be.z - c.z) - c.h) * min(1, dt * 5);
         if (b.reo > 0) { b.reo -= dt; c.y = abs(sin(t * 8 + j)) * 0.14; this.dang(c, null, dt, 'reo'); c.ng.net('cuoi'); if (b.reo <= 0) { b.reo = 0; this.nhap(b); } return; }
-        c.y = 0; if (xa < 6.5) { b.chao -= dt; if (b.chao < 0) { b.chao = 9; this.loi.noi(c.ng, GOI[(j + floor(t)) % GOI.length], 2.1); } } this.dang(c, null, dt, xa < 8 ? 'vay' : 'yen'); c.ng.net(xa < 8 ? 'vui' : 'binh' as 'vui'); return;
+        c.y = 0; if (xa < 6.5) { b.chao -= dt; if (b.chao < 0) { b.chao = 9; this.loi.noi(c.ng, b.chaoRieng ?? GOI[(j + floor(t)) % GOI.length], 2.1); } } if (b.dangCho && xa > 5) this.ngoiXem(c, b.dangCho, dt, false); else this.dang(c, null, dt, xa < 8 ? 'vay' : 'yen'); c.ng.net(xa < 8 ? 'vui' : 'binh' as 'vui'); return;
       }
-      c.ng.hien(true); const i = kit.doan.indexOf(c), [tx, tz] = this.choDung(i), dx = tx - c.x, dz = tz - c.z, d = hypot(dx, dz), v = min(d * 4.5, be.v + 0.6 + d * 1.5, 7), e = dt > 0 && d > 0.02 ? min(1, (v * dt) / d) : 0; const cx0 = c.x, cz0 = c.z; if (d > 3.2 || abs(c.x) < 2.7 && abs(tx) < 2.76) { c.x += dx * e; c.z += dz * e; } else { const [x, z] = this.truot(c.x, c.z, dx * e, dz * e); c.x = x; c.z = z; } const di = hypot(c.x - cx0, c.z - cz0), that = dt > 0 ? di / dt : 0; c.v += (that - c.v) * min(1, dt * 10); if (c.v < 0.08) c.v = 0; c.di += di;
+      c.ng.hien(true); const i = kit.doan.indexOf(c), [tx0, tz0] = b.toi ?? this.choDung(i), sat = !b.toi && !this.xemGi && (this.hangTay || !!this.loai.hang) ? 0.22 : 0, tx = tx0 + this.vx * sat, tz = tz0 + this.vz * sat, /* đi thành hàng thì đón trước một nhịp cho khỏi tụt sau */ dx = tx - c.x, dz = tz - c.z, d = hypot(dx, dz), v = min(d * 4.5, b.toi ? 7 : be.v + 0.6 + d * 1.5, b.cham ?? 7), e = dt > 0 && d > 0.02 ? min(1, (v * dt) / d) : 0; const cx0 = c.x, cz0 = c.z; if (d > 3.2 || abs(c.x) < 2.7 && abs(tx) < 2.76) { c.x += dx * e; c.z += dz * e; } else { const [x, z] = this.truot(c.x, c.z, dx * e, dz * e); c.x = x; c.z = z; } const di = hypot(c.x - cx0, c.z - cz0), that = dt > 0 ? di / dt : 0; c.v += (that - c.v) * min(1, dt * 10); if (c.v < 0.08) c.v = 0; c.di += di;
+      if ((this.nghi || this.chup || (b.toi && b.dangCho)) && c.v < 0.35) { const g = this.nghi ? atan2(this.nghi.x - c.x, this.nghi.z - c.z) : this.chup ? this.a : atan2(be.x - c.x, be.z - c.z); c.h += gan(g - c.h) * min(1, dt * 8); if (c.ng.that) c.ng.that.nhinToi = null; if (this.nghi) this.ngoiNghi(c, dt); else if (b.toi && b.dangCho) this.ngoiXem(c, b.dangCho, dt, false); else { c.y = i % 2 ? abs(sin(t * 7 + i)) * 0.1 : 0; this.dang(c, null, dt, i % 2 ? 'reo' : 'vay'); } c.ng.net(this.chup ? 'cuoi' : 'vui'); return; }
       const nguoc = !!this.loai.hang?.(i)[2] && be.v < 0.4 && c.v < 0.8, ngam = !this.loai.hang && !this.loai.truc && (this.xemGi?.toi || (this.hoi.gan && this.yen > 0.9)) ? this.xemGi?.d ?? this.hoi.gan : null, g = nguoc ? be.h + PI : c.v > 0.5 ? atan2(dx, dz) : ngam ? atan2((this.xemGi?.cx ?? ngam.x) - c.x, (this.xemGi?.cz ?? ngam.z) - c.z) : be.h; if (c.ng.that) c.ng.that.nhinToi = ngam ? VE : null; c.h += gan(g - c.h) * min(1, dt * 8); if (kit.nhun > 0 && !this.loai.tuNhun) c.y = abs(sin(t * 9 + i * 1.3)) * 0.16; else if (!b.mon) c.y = max(0, c.y - dt * 1.5);
-      if (this.xemGi?.toi && this.xemGi.dang && c.v < 0.25) this.ngoiXem(c, DANG_XEM[i % 5], dt); else this.dang(c, b.mon, dt, kit.nhun > 0 && c.v < 0.5 && !b.mon ? 'reo' : 'yen'); c.ng.net(kit.nhun > 0 ? 'cuoi' : 'vui');
+      if (this.xemGi?.toi && this.xemGi.dang && c.v < 0.25) this.ngoiXem(c, DANG_XEM[i % 5], dt); else this.dang(c, b.mon, dt, kit.nhun > 0 && c.v < 0.5 && !b.mon ? 'reo' : 'yen'); c.ng.net(kit.nhun > 0 || this.hangTay ? 'cuoi' : 'vui');
     });
     for (const q of this.treBan) q.t -= dt; for (const q of this.treBan) if (q.t <= 0) q.b.mon?.kich?.(q.b.c); this.treBan = this.treBan.filter((q) => q.t > 0);
     const ds: [Cam, Mon | null][] = [[be, this.mon], ...this.ban.filter((b) => b.theo).map((b): [Cam, Mon | null] => [b.c, b.mon])];
     for (const [c, m] of ds) m?.tu?.(c); for (const [c] of ds) { c.ng.root.updateMatrixWorld(); const n = c.ng.that; if (n) { n.long('P', c.P); n.long('T', c.T); } else { kit.cho(c, -0.24, 0.66, 0.24, c.P); kit.cho(c, 0.24, 0.66, 0.24, c.T); } }
     for (const [c, m] of ds) m?.tick(c); kit.xong(dt);
   }
-  private ngoiXem(c: Cam, dang: string, dt: number) { const g = nenDat(c.x); c.y = 0; c.ng.dat(c.x, g, c.z, c.h, 1, 1); c.ng.cuChi(dt, this.t + c.so * 1.3, dang, dang === 'dung' ? undefined : (this.t * 0.11 + c.so * 0.37) % 1 < 0.16 ? 'votay' : undefined); c.ng.bong.position.y = 0.036 + g; }
+  /** Ngồi quây tròn, lúc ăn, lúc nói, lúc cười. */
+  private ngoiNghi(c: Cam, dt: number) { const g = nenDat(c.x), k = (this.t * 0.09 + c.so * 0.29) % 1; c.y = 0; c.ng.dat(c.x, g, c.z, c.h, 1, 1); c.ng.cuChi(dt, this.t + c.so * 1.3, 'ngoi', k < 0.5 ? 'an' : k < 0.62 ? 'votay' : undefined); c.ng.net(k > 0.5 && k < 0.75 ? 'cuoi' : 'vui'); c.ng.bong.position.y = 0.036 + g; }
+  private ngoiXem(c: Cam, dang: string, dt: number, vo = true) { const g = nenDat(c.x); c.y = 0; c.ng.dat(c.x, g, c.z, c.h, 1, 1); c.ng.cuChi(dt, this.t + c.so * 1.3, dang, dang === 'dung' || !vo ? undefined : (this.t * 0.11 + c.so * 0.37) % 1 < 0.16 ? 'votay' : undefined); c.ng.bong.position.y = 0.036 + g; }
   private dang(c: Cam, m: Mon | null, dt: number, kieu: 'yen' | 'vay' | 'reo') { const g = nenDat(c.x); c.ng.dat(c.x, c.y + g, c.z, c.h, 1, 1); c.ng.bong.position.y = 0.036 + g; if (m?.di) m.di(c); else if (c.v > 0.15) c.ng.chay(dt, c.v); else c.ng.dung(dt, this.t + c.so, kieu); }
 
   private nuoi(q: Con, dt: number) {
@@ -227,7 +241,7 @@ export class Dao {
 
   /** Máy quay: đi sau lưng, bấm nút thì tạt sang bên cho thấy món, đứng yên một lúc thì vòng ra trước mặt. */
   private quay(dt: number, muon: boolean) {
-    const { be, loai, K } = this, s = this.hs, g0 = loai.goc ?? 0.3; K.xoay!.a = this.a; if (this.tuDo || abs(be.x) > 2.75) { this.ngo = max(0, this.ngo - dt); this.bamT += dt; this.quayTron(dt); return; } this.truT = 0; this.e = NGANG; this.a -= TAU * round((this.a - g0) / TAU); this.ngo = max(0, this.ngo - dt); this.bamT += dt; const truoc = !loai.sau && !muon && be.v < 0.6 && (this.ngo > 0 || (this.yen > 5 && this.bamT > 6 && !this.kit.khoa)), ben = !muon && (this.bamT < 2.6 || this.kit.khoa > 0) && be.v < 1.4;
+    const { be, loai, K } = this, s = this.hs, g0 = loai.goc ?? 0.3; K.xoay!.a = this.a; if (this.nghi) { this.batTuDo(); if (this.lauXoay > 1.5) { this.aT += dt * 0.13; this.eT += (0.4 - this.eT) * min(1, dt * 1.5); } } if (this.tuDo || abs(be.x) > 2.75) { this.ngo = max(0, this.ngo - dt); this.bamT += dt; this.quayTron(dt); return; } this.truT = 0; this.e = NGANG; this.a -= TAU * round((this.a - g0) / TAU); this.ngo = max(0, this.ngo - dt); this.bamT += dt; const truoc = !loai.sau && !muon && be.v < 0.6 && (this.ngo > 0 || (this.yen > 5 && this.bamT > 6 && !this.kit.khoa)), ben = !muon && (this.bamT < 2.6 || this.kit.khoa > 0) && be.v < 1.4;
     this.mat = truoc; const dong = truoc && this.soTheo > 1 ? 1.18 : 1;
     this.aDich = truoc ? s * 2.5 : ben ? s * (loai.sau ? 0.3 : max(abs(g0) + 0.35, 0.95)) : g0; this.a += (this.aDich - this.a) * (1 - exp(-dt * (truoc ? 1.7 : muon ? 3.2 : 2.2)));
     const doc = K.cam.aspect < 0.8, D = (doc ? 4.3 : 4.1) * (loai.xa ?? 1) * (1 + (this.lui += (this.kit.lui - this.lui) * min(1, dt * 2.5))) * (this.dong += (dong - this.dong) * min(1, dt * 2)), a = this.a, e = (1 - cos(a)) / 2, D1 = D * (1 - e * 0.16), y = 2.25 + (loai.cao ?? 0) - e * 0.75, px = clamp(be.x * 0.75 + sin(a) * D1, -2.95, 2.95), nhin = 1.0 + (loai.cao ?? 0) * 0.5 + (doc ? 0.12 : 0.3), truocMat = -1.5 * (1 - e) * max(0, cos(a)) ** 1.5 + 0.1 * e;

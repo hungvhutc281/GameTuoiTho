@@ -18,6 +18,16 @@ export const TRE = '#d2a94e';
 export const nenDat = (x: number) => 0.05 * max(0, min(1, (Math.abs(x) - 2.75) / 0.4));
 /** Người đang cầm món. `chinh` là bé, còn lại là các bạn đi cùng. */
 export interface Cam { ng: Nguoi; chinh: boolean; so: number; ten: string; x: number; y: number; z: number; /** Hướng mặt. */ h: number; /** Đang đi nhanh cỡ nào. */ v: number; /** Lòng bàn tay phải, tay trái. */ P: Vector3; T: Vector3; /** Số bước đã đi, tính bằng mét. */ di: number }
+/** Hai bạn đứng cạnh nhau mà nắm tay thì cách nhau chừng này. */
+export const TAM_TAY = 0.64;
+const diemTay = new WeakMap<Cam, [Vector3, Vector3]>();
+/** `c` nắm tay bạn `b` đứng cạnh: hai bàn tay cùng với tới một điểm giữa hai người. `s` là đung đưa ra trước bao nhiêu mét, `cao` là tay cao mấy phần người. */
+export function namTay(c: Cam, b: Cam, s = 0, cao = 0.47) {
+  const dx = b.x - c.x, dz = b.z - c.z, d = Math.hypot(dx, dz); if (d < 0.2 || d > 1.05) return; const ngang = (-Math.cos(c.h) * dx + Math.sin(c.h) * dz) / d; if (Math.abs(ngang) < 0.45) return; const i = ngang > 0 ? 0 : 1;
+  let o = diemTay.get(c); if (!o) diemTay.set(c, (o = [new Vector3(), new Vector3()])); const H = Math.max(c.ng.cao, b.ng.cao), k = 0.5 + 0.042 / d, /* cánh tay hơi co nên với quá một chút mới chạm */ fx = -dz / d, fz = dx / d, truoc = fx * Math.sin(c.h) + fz * Math.cos(c.h) > 0 ? s : -s;
+  c.ng.voiToi[i] = o[i].set(c.x + dx * k + fx * truoc, (c.y + b.y + nenDat(c.x) + nenDat(b.x)) / 2 + H * cao + Math.abs(s) * 0.22, c.z + dz * k + fz * truoc);
+}
+export const buongTay = (c: Cam) => { c.ng.voiToi[0] = c.ng.voiToi[1] = null; };
 export interface Mon {
   /** Chỉnh tay, thân sau khi chân đã bước. */ tu?(c: Cam): void;
   /** Dáng đi riêng, thay cho đi bộ thường. */ di?(c: Cam): void;
@@ -31,7 +41,7 @@ export interface Loai {
   /** Những nút tròn nhỏ xếp dọc phía trên nút chính; `hinh` là mã svg. */ phu?: { ten: string; hinh: string }[];
   /** Lúc mới vào cảnh thì mời bé làm gì. */ moi: string;
   /** Các bạn đi cùng cũng cầm một chiếc. */ chung?: boolean;
-  /** Cần sẵn mấy bạn mới chơi được. */ ban?: number;
+  /** Cần sẵn mấy bạn mới chơi được. */ ban?: number; /** Trong làng có đúng mấy bạn. */ soBan?: number;
   /** Món tính theo trục đường làng: lúc chơi thì bé và các bạn luôn quay dọc đường. */ truc?: boolean;
   /** Các bạn đi thành hàng ra sao: lệch ngang, lùi sau (âm là lên trước), quay mặt lại hay không. */ hang?: (i: number) => [number, number, boolean?];
   /** Máy vòng ra trước mặt thì các bạn từ số này trở đi lùi ra sau lưng bé như chụp ảnh cả nhóm. Không có `hang` thì ai cũng lùi. */ lui?: number;

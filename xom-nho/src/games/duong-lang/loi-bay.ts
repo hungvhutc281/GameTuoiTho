@@ -22,7 +22,7 @@ const VAO = 0.24, RA = 0.2;
 
 export class LoiBay {
   /** Mép phải bị cột nút che mấy điểm ảnh: thẻ dừng lệch sang trái chừng ấy. */ lePhai = 0;
-  private nay: The | null = null; private di: The[] = []; private cho: The[] = []; private y = -1; private ho = { W: 0, H: 0, x0: 0, x1: 0 };
+  private nay: The | null = null; private di: The[] = []; private cho: The[] = []; private y = -1; private ho = { W: 0, H: 0, x0: 0, x1: 0, n: 0 };
   /** Người chơi, để lấy mặt cho thẻ báo tin. `duoi` cho biết ai là kẻ đang đuổi. */
   private me: Nguoi | null; private duoi: (ai: Nguoi | Cho) => boolean;
   constructor(me: Nguoi | null = null, duoi: (ai: Nguoi | Cho) => boolean = (ai) => ai instanceof Cho || !!ai.d.lon) { this.me = me; this.duoi = duoi; }
@@ -37,7 +37,7 @@ export class LoiBay {
 
   /** Máy nằm ngang thì hàng trên cùng còn trống ở giữa, từ sau các nút bên trái tới nút dừng bên phải. */
   private khoang(s: Stage) {
-    const o = this.ho; if (o.W === s.w && o.H === s.h && o.x1) return o; o.W = s.w; o.H = s.h; o.x0 = 0; o.x1 = s.w; const hud = s.khung.closest('.stage')?.querySelector('.hud'); if (!hud || s.h >= 480) return o;
+    const o = this.ho; if (o.W === s.w && o.H === s.h && o.x1 && ++o.n % 45) return o; /* ô điểm dài ra ngắn lại thì chỗ trống cũng đổi, nên lâu lâu đo lại */ o.W = s.w; o.H = s.h; o.x0 = 0; o.x1 = s.w; const hud = s.khung.closest('.stage')?.querySelector('.hud'); if (!hud || s.h >= 480) return o;
     const g = s.khung.getBoundingClientRect(), ds = [...hud.children].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0).map((r) => [r.left - g.left, r.right - g.left]).sort((a, b) => a[0] - b[0]); let r = 0, a = 0, b = 0;
     for (const [p, q] of [...ds, [s.w, s.w]]) { if (p - r > b - a) { a = r; b = p; } r = max(r, q); } o.x0 = a; o.x1 = b; return o;
   }

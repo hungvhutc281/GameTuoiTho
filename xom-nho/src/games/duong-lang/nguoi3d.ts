@@ -37,6 +37,7 @@ export function dep(c: Clay, col = DEP, s = 1) {
 export class Nguoi {
   readonly root = new Group(); readonly than = new Group(); readonly dau = new Group(); readonly tay: Group[] = []; readonly dui: Group[] = []; readonly cang: Group[] = []; readonly bong: Mesh;
   /** Người thật bên trong; không tải được thì vẫn là hình nặn cũ. */
+  /** Bàn tay phải, tay trái với tới đúng một điểm trong làng, như lúc nắm tay bạn. Để trống thì tay làm việc khác. */ readonly voiToi: [Vector3 | null, Vector3 | null] = [null, null];
   readonly that: NguoiThat | null = null; private goc3 = new Group(); private kieuTu: 'chay' | 'dung' | 'cu' = 'cu'; private kieuDung = 'yen'; private tayDung: string | undefined; private tDung = 0; private vChay = 0; private gap = [1.2, 1.2]; private bamDat: 0 | 1 = 1; private moc = new Float32Array(24); private chuKi = Math.random(); private truoc = 0; private noiDen = 0; private gioTay = false;
   private mat!: Mesh; private matVl!: MeshToonMaterial; private depM: Object3D[] = []; private nu: boolean; private gia: boolean; private hongY: number; private tl: number; readonly cam = new Group();
   buoc = 0; cao: number; readonly d: Dang;
@@ -105,6 +106,7 @@ export class Nguoi {
     if (cu || khac(1)) { const r = this.dau.rotation; d[DAU] = r.x; d[DAU + 1] = r.y; d[DAU + 2] = r.z; }
     for (const i of [0, 1] as const) { const s = i ? 'T' : 'P'; if (cu || khac(2 + i) || (this.gioTay && i)) { const r = this.tay[i].rotation, b = TAY[s]; n.voi[s].k = 0; d[b] = r.x; d[b + 1] = r.y; d[b + 2] = r.z; d[b + 3] = r.x < -2 && !this.d.cam ? min(0.45, this.gap[i]) : this.gap[i]; d[b + 4] = 0.2; d[b + 7] = 0.55; }
       if (cu || khac(4 + i) || khac(6 + i)) { const r = this.dui[i].rotation, b = CHAN[s], k = this.cang[i].rotation.x; if (!cu) n.ghim = 0; d[b] = r.x; d[b + 1] = r.y; d[b + 2] = r.z; d[b + 3] = k; d[b + 4] = clamp(-(r.x + k) * 0.5, -0.5, 0.5); } if (i && this.cam.children.length) d[TAY.T + 7] = 0.95; }
+    for (const i of [0, 1] as const) { const p = this.voiToi[i]; if (!p) continue; const s = i ? 'T' : 'P', v = n.voi[s]; if (i === 0 || !this.voiToi[0]) this.root.updateWorldMatrix(true, false); v.k = 1; this.root.worldToLocal(v.p.copy(p)); v.khuyu.set(i ? 0.5 : -0.5, -0.85, -0.3); d[TAY[s] + 7] = 0.62; }
     n.noi = now < this.noiDen; n.nhip(lau ? 0 : dt);
   }
   /** `trai`, `phai`: còn đi dép bên nào. */

@@ -2,7 +2,7 @@
 import type { Ctx } from './figures.ts';
 
 /** Trình duyệt giữ ảnh một ngày. Thay ảnh trong public/img/9x thì tăng số này để ai cũng thấy ảnh mới ngay. */
-const PHIEN = 3;
+const PHIEN = 4;
 const kho = new Map<string, HTMLImageElement>();
 export const layAnh = (ten: string) => { let a = kho.get(ten); if (!a) { a = new Image(); a.decoding = 'async'; a.src = `./img/9x/${ten}.webp?v=${PHIEN}`; kho.set(ten, a); } return a; };
 /** `cy` là phần muốn giữ khi phải cắt bớt trên dưới: 0 là mép trên, 1 là mép dưới. `k` phóng to thêm. */

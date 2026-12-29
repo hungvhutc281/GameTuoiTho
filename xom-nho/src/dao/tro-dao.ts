@@ -8,7 +8,7 @@ import { uon } from '../games/duong-lang/vat-lieu.ts';
 import { doiMu } from '../nguoi/mu.ts';
 import type { Clay } from '../stories/clay.ts';
 import { ThuSong } from '../thu/song.ts';
-import { TRE, bung, coBay, lan, muot, quayDat, vong, type Cam, type Kit, type Loai } from './do-cam.ts';
+import { TAM_TAY, TRE, bung, buongTay, coBay, lan, muot, namTay, quayDat, vong, type Cam, type Kit, type Loai } from './do-cam.ts';
 import { DIEU_DAO } from './dieu-dao.ts';
 import { tangCau } from './mon-dao.ts';
 
@@ -286,13 +286,13 @@ export const TRO_DAO: Record<string, Loai> = {
     tao(d) { return () => tangCau(d, d.nhom(1.35, d.nan((c) => { for (let i = 0; i < 4; i++) c.cyl(i % 2 ? '#c23a24' : '#f2c14a', 0.05, 0.05, 0.012, 0, i * 0.013, 0, 16); c.cyl('#5f7f34', 0.014, 0.02, 0.05, 0, 0.05, 0, 8); c.soft(() => { for (let i = 0; i < 5; i++) { const a = (i / 5) * TAU, x = cos(a), z = sin(a), m = ['#fffdf6', '#e5382c', '#fffdf6', '#2f9e6a', '#fffdf6'][i]; c.rope(m, [[x * 0.01, 0.08, z * 0.01], [x * 0.035, 0.16, z * 0.035], [x * 0.09, 0.25, z * 0.09]], 0.028, 0.02); } }); })), { cao: 0.14, keu: () => { if (!phat('cau')) sfx.slap(0.5); } }); },
   },
   'dung-dang': {
-    nut: 'Ngồi thụp', hinh: 'tay', moi: 'Nắm tay nhau thành hàng, vung vẩy dung dăng dung dẻ!', ban: 2, hang: (i) => [[0.82, -0.82, 1.64, -1.64, 0.4][i] ?? 0, i === 4 ? -1.2 : 0], lui: 4, goc: 0.12, xa: 1.1,
+    nut: 'Ngồi thụp', hinh: 'tay', moi: 'Nắm tay nhau thành hàng, vung vẩy dung dăng dung dẻ!', ban: 2, hang: (i) => [([1, -1, 2, -2, 0.5][i] ?? 0) * TAM_TAY, i === 4 ? -1.2 : 0], lui: 4, goc: 0.12, xa: 1.1,
     tao(d) {
       return () => {
         const h = hat(d, DUNG_DANG, 'tranh', 0.33); let ngoi = 0, pha = 0;
-        const nam = (c: Cam, trai: boolean, phai: boolean) => { const s = sin(pha) * 0.62; c.ng.tay[0].rotation.set(phai ? s : 0.2, 0, phai ? -0.62 : -0.2); c.ng.tay[1].rotation.set(trai ? s : 0.2, 0, trai ? 0.62 : 0.2); };
+        const nam = (c: Cam, q?: Cam) => { if (q) namTay(c, q, sin(pha) * 0.3, ngoi > 0 ? 0.32 : 0.47); };
         return {
-          tu(c) { const n = d.doan.length; if (ngoi > 0) { for (const p of [c, ...d.doan]) p.ng.dung(d.dt, d.t, 'chum'); } nam(c, n > 0, n > 1); d.doan.forEach((p, i) => { if (i < 4) nam(p, i === 1 || i === 3 || (i === 0 && n > 2), i === 0 || i === 2 || (i === 1 && n > 3)); }); },
+          tu(c) { if (ngoi > 0) { for (const p of [c, ...d.doan]) p.ng.dung(d.dt, d.t, 'chum'); } for (const p of [c, ...d.doan]) buongTay(p); const P = d.doan; nam(c, P[0]); nam(c, P[1]); [c, c, P[0], P[1]].forEach((q, i) => { if (P[i]) { nam(P[i], q); if (i < 2) nam(P[i], P[i + 2]); } }); },
           tick(c) { h.tick(c.v > 0.3 && ngoi <= 0); pha += d.dt * (c.v > 0.3 || h.to ? 4.75 : 1.6); const t = ngoi; ngoi = max(0, ngoi - d.dt); if (t > 0 && !ngoi) { d.nhun = 0.7; sfx.reo(); } if (h.xong && h.dong.startsWith('Ngồi thụp') && !ngoi) { ngoi = 1.2; d.khoa = 1.2; sfx.drum(0.8); } },
           kich() { if (ngoi > 0) return; ngoi = 1.3; d.khoa = 1.3; DUNG_DANG[8].split(' ').forEach((s, i) => hatChu(s, 'tranh', { to: 0.6, tre: i * 0.18 })); phat('trongcon', { to: 0.8, tre: 0.7 }); h.lai(); return 'Ngồi thụp xuống đây!'; },
         };

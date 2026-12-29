@@ -31,6 +31,7 @@ const TRO: Record<string, Phoi> = {
   'phao-giay': { nhac: 'hoi-lang', nen: 'hoi', im: true, toNen: 0.35 },
   'nem-bun': { nhac: 'san-choi', nen: 'dong' },
   'dot-rom': { nhac: 'tha-dieu', nen: 'dong', khe: true, toNen: 0.5 },
+  'di-bo': { nhac: 'dung-dang', nen: 'lang', toNen: 0.5 },
   'tam-song': { nhac: 'gieng-nuoc', nen: 'suoi', toNen: 0.55 },
   'be-ngo': { nhac: 'dong-que', nen: 'dong', khe: true, toNen: 0.55 },
   'trom-oi': { nhac: 'dong-que', nen: 'lang', khe: true, toNen: 0.5 },
@@ -67,7 +68,7 @@ const MAC: Phoi = { nhac: 'san-choi', nen: 'san' };
 
 /** Không khí của một trò, một món đồ chơi hay một bài toán. `choi` là đang trong ván, khác với lúc đang chọn mức. */
 export function khiMon(part: Part, id: string, choi: boolean, nen?: TenNen) {
-  void can('chung', ...(part === 'choi' ? ['san', 'not'] as const : part === 'tho' ? ['san', 'not', 'thu', ...(id === 'phao-giay' || id === 'dot-rom' ? ['nghe' as const] : [])] as const : part === 'lam' ? ['nghe', 'san', 'not'] as const : ['san', 'not'] as const));
+  void can('chung', ...(part === 'choi' ? ['san', 'not'] as const : part === 'tho' ? ['san', 'not', 'thu', ...(id === 'phao-giay' || id === 'dot-rom' || id === 'di-bo' ? ['nghe' as const] : [])] as const : part === 'lam' ? ['nghe', 'san', 'not'] as const : ['san', 'not'] as const));
   if (part === 'toan') { const nghe = id === 'nghe-dem'; return khongKhi(NHAC_TOAN[id] ?? rieng(id, 'gieng-nuoc'), TOAN[id] ?? 'lang', nghe ? 0.09 : 0.3, nghe ? 0.1 : 0.35); } // trò nghe tiếng thì nhạc chỉ thoảng qua
   if (part === 'lam') return khongKhi(rieng(id === 'dieu-sao' ? 'tha-dieu' : id, 'hien-nha'), LAM[id] ?? 've', 0.36, 0.16);
   dang = [part, id, choi, nen]; const chay = choi ? doan : null, p = chay || (TRO[id] ?? MAC), to = p.toNen ?? 0.4;

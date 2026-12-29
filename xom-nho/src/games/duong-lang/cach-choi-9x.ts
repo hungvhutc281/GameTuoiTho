@@ -1,4 +1,4 @@
-// Cách chơi bảy trò 9x, 2k: mỗi bước là một đoạn phim ngắn quay từ chính trò chơi, thêm ngón tay chỉ và mũi tên.
+// Cách chơi tám trò 9x, 2k: mỗi bước là một đoạn phim ngắn quay từ chính trò chơi, thêm ngón tay chỉ và mũi tên.
 // Quay lại phim thì giữ khung 3 cột 4 hàng, mỗi hình 360x225, lưu ở public/img/9x.
 import type { Ctx } from '../../art/figures.ts';
 import { layAnh } from '../../art/anh.ts';
@@ -89,6 +89,15 @@ export const CACH9X: Record<string, CachChoi> = {
       { chu: 'Chọn chạy 5, 10 hay 20 phút. Mệt thì bấm Xin dừng: nghỉ một lát rồi chạy tiếp, hoặc ra nhận lỗi, không tính là thua. Mỗi ván được vùng ra mấy lần khi bị tóm.', ve: (c, w, h, t) => { phim(c, w, h, t, 'dot-rom-4', 2); chu(c, 'Mệt thì xin dừng', w * 0.5, h * 0.15, 21); } }, ...BUOC_CHAY('bác', 'Ném khoai', 'khoai', 'củ khoai'),
     ],
     that: { can: 'một sân rộng hay bãi cỏ, vài tấm bìa cắt thành khung ảnh lớn và một cái điện thoại của bố mẹ để chụp. Không cần lửa.', nguoi: 'từ 4 bạn trở lên, có người lớn chụp ảnh.', meoTen: 'Khung ảnh bằng bìa', meo: ['Cắt thùng giấy thành khung chữ nhật rộng hơn vai một bạn.', 'Mỗi khung vẽ một cảnh: cây đa, cầu ao, đêm Trung thu.', 'Dựng các khung quanh sân, cách nhau chừng mười bước.'], luat: ['Oẳn tù tì chọn một bạn đi đuổi, đứng sau vạch đếm tới mười.', 'Các bạn khác chạy vòng quanh sân, phải chui qua từng khung.', 'Tới khung nào thì tạo dáng, đếm một hai ba rồi mới được chạy tiếp.', 'Ai bị chạm vào vai thì đổi vai. Ai mệt giơ tay hô "Xin dừng!" là được nghỉ.'], nho: 'Trò đốt rơm chỉ có trong máy thôi. Lửa rơm cháy rất nhanh, trẻ con không nghịch diêm và bật lửa. Thấy cháy thì tránh xa, gọi người lớn và gọi 114. Quần áo bén lửa thì nằm xuống, lăn tròn.' },
+  },
+  'di-bo': {
+    buoc: [
+      { chu: 'Kéo cần tròn để đi dọc đường làng. Thấy bạn đứng ven đường thì lại gần, bấm nút đỏ Rủ đi cùng. Có bạn đố một câu, đáp trúng thì bạn mới đi.', ve: (c, w, h, t) => { phim(c, w, h, t, 'di-bo-1', 4.2); const k = lap(t, 4.2); if (k < 0.3) canKeo(c, h, t); else motNut(c, w, h, t, 'chan', 'Rủ bạn', k > 0.36 && k < 0.5); } },
+      { chu: 'Mỗi bạn muốn xem một thứ trong làng. Tấm thẻ ở góc trái chỉ hướng và chỉ còn bao xa. Tới nơi thì bấm Xem cùng, ngồi xem một lúc là bạn ấy vui.', ve: (c, w, h, t) => { phim(c, w, h, t, 'di-bo-2', 4.2); const k = lap(t, 4.2); tay(c, w * 0.5, h * 0.84, k > 0.04 && k < 0.14 ? 1 : 0); if (k > 0.35) chu(c, 'Cùng ngồi xem!', w * 0.5, h * 0.15, 21); } },
+      { chu: 'Bấm Nắm tay để cả bọn dàn hàng ngang, đi chậm nhưng không ai mỏi. Bạn nào mỏi chân sẽ tụt lại: quay lại đón, rồi bấm Nghỉ chân cho cả bọn ngồi ăn quà.', ve: (c, w, h, t) => { phim(c, w, h, t, 'di-bo-3', 2); chu(c, 'Dắt tay nhau đi!', w * 0.5, h * 0.15, 21); } },
+      { chu: 'Đang đi mà bạn rủ đua tới lá cờ thì bấm nút đỏ thật nhanh. Kéo màn hình để nhìn quanh bốn phía. Đưa mọi bạn đi xem đủ rồi về trước giờ mẹ gọi là thắng.', ve: (c, w, h, t) => { phim(c, w, h, t, 'di-bo-4', 2.6); motNut(c, w, h, t, 'set', 'Chạy!', Math.sin(t * 22) > 0); } },
+    ],
+    that: { can: 'một con đường làng, ngõ xóm hay công viên ít xe, đôi dép đi êm chân và một chai nước.', nguoi: 'từ 3 bạn trở lên, có người lớn đi cùng.', meoTen: 'Bản đồ kỷ niệm quanh xóm', meo: ['Vẽ con đường quanh xóm lên một tờ giấy to.', 'Mỗi bạn chấm một chỗ mình thích: cây đa, quán nước, ao cá.', 'Đi tới đâu thì dán một chiếc lá hay vẽ một hình nhỏ vào chỗ đó.'], luat: ['Hẹn nhau ở đầu ngõ, đếm đủ người rồi mới đi.', 'Lần lượt mỗi bạn dẫn cả bọn tới chỗ mình đã chấm.', 'Tới nơi, bạn ấy kể một chuyện về chỗ đó, hoặc đố cả bọn một câu.', 'Vừa đi vừa đọc đồng dao, ai mỏi thì cả bọn cùng ngồi nghỉ, không bỏ bạn lại sau.'], nho: 'Đi sát lề đường, nắm tay em nhỏ, không ra gần bờ ao và nhớ dặn bố mẹ đi đâu, mấy giờ về.' },
   },
   'nem-bun': {
     buoc: [

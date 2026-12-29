@@ -42,10 +42,10 @@ export const nho = { canh: 0, minh: 0 };
 
 /** Phần riêng của một trò dùng chung trang này. */
 export interface Tro {
-  /** Chọn mức, chọn kiểu, đặt trên các cảnh. */ bang(): string; /** Gắn việc cho các nút vừa thêm vào bảng. */ gan(bang: HTMLElement): void;
-  /** Vừa vào cảnh, trước khi mở màn. */ vao(d: Dao, u: UiLang): void; /** Màn đã mở. */ mo?(): void; nhip(dt: number): void; /** Thay chữ đếm bạn trên hàng nút. */ dem?(n: number, tong: number): string;
+  /** Chọn mức, chọn kiểu, đặt trên các cảnh. */ bang(): string; /** Gắn việc cho các nút vừa thêm vào bảng. */ gan(bang: HTMLElement, u: UiLang): void; /** Bé vừa chọn xong, sắp dựng cảnh. */ truoc?(): void;
+  /** Vừa vào cảnh, trước khi mở màn. */ vao(d: Dao, u: UiLang): void; /** Màn đã mở. */ mo?(): void; nhip(dt: number): void; /** Thay chữ đếm bạn trên hàng nút. */ dem?(n: number, tong: number): string; /** Vẽ thêm lên trên cảnh. */ ve?(c: CanvasRenderingContext2D, w: number, h: number): void;
 }
-export interface UiLang { root: HTMLElement; nhan(chu: string, giay?: number, manh?: boolean): void; moBang(): void; dung(): void; tiep(): void; over: HTMLElement; ten: string }
+export interface UiLang { root: HTMLElement; nhan(chu: string, giay?: number, manh?: boolean): void; moBang(): void; /** Vào lại cảnh đang chọn, bắt đầu ván mới. */ vao(): void; dung(): void; tiep(): void; over: HTMLElement; ten: string }
 export interface CauHinh { id: string; ten: string; /** Quay về đâu. */ ve: string; tieuDe: string; hoi: string; L0: Loai; lay(): Promise<Loai>; /** Nhắc khi món đang cầm là món mẫu. */ mau?(): boolean; tro?: Tro; rieng: TenNhac; canChup: string }
 
 export function diLang(root: HTMLElement, part: Part, id: string): () => void {
@@ -94,7 +94,7 @@ export function trangLang(root: HTMLElement, o: CauHinh): () => void {
       <div class="canh-luoi">${CANH_LANG.map((o, i) => `<button data-i="${i}" aria-pressed="${i === nho.canh}" style="--a:${o.mau[0]};--b:${o.mau[1]};--c:${o.mau[2]}"><img src="./img/dao/${o.id}.webp?v=1" alt="" width="320" height="200" loading="eager"><b>${o.ten}</b><small>${o.loi}</small></button>`).join('')}</div>
       <div class="ai-di" role="group" aria-label="Ai đi">${XOM_DAO.slice(0, 4).map((x, i) => `<button data-ai="${i}" aria-pressed="${i === nho.minh}" style="--m:${x.dang.ao}">${x.dang.nu ? 'Bạn gái' : 'Bạn trai'} <i></i></button>`).join('')}</div>
       ${dao ? '<button class="btn" data-thoi>Chơi tiếp</button>' : ''}</div>`;
-    tro?.gan(over); over.querySelectorAll<HTMLImageElement>('img').forEach((a) => { a.onerror = () => a.remove(); });
+    tro?.gan(over, ui); over.querySelectorAll<HTMLImageElement>('img').forEach((a) => { a.onerror = () => a.remove(); });
     over.querySelectorAll<HTMLButtonElement>('[data-ai]').forEach((b) => { b.onclick = () => { unlockAudio(); sfx.tap(); nho.minh = Number(b.dataset.ai); over.querySelectorAll('[data-ai]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); }; });
     over.querySelectorAll<HTMLButtonElement>('[data-i]').forEach((b) => { b.onclick = () => { unlockAudio(); sfx.home(); nho.canh = Number(b.dataset.i); void vao(); }; });
     const thoi = over.querySelector<HTMLButtonElement>('[data-thoi]'); if (thoi) thoi.onclick = () => { unlockAudio(); sfx.tap(); dongBang(); };
@@ -108,9 +108,9 @@ export function trangLang(root: HTMLElement, o: CauHinh): () => void {
     baiSo = 0; tuDoi = !L0.tuHat; batNhac(); thanh(0.12);
     try {
       const [l] = await tai; if (!con()) return; loai = l; thanh(0.4); await nghi(); if (!con()) return;
-      dao?.don(); dao = null; K ??= new KhungDuong(scene); K.nhanVat = null; size(); dao = new Dao(K, o, l, nho.minh, ten); let i = 0;
+      dao?.don(); dao = null; tro?.truoc?.(); K ??= new KhungDuong(scene); K.nhanVat = null; size(); dao = new Dao(K, o, l, nho.minh, ten); let i = 0;
       while (![K.xayDan(), dao.hoi.dungNguoi()].every(Boolean)) { thanh(0.45 + 0.5 * (1 - 0.8 ** ++i)); await nghi(); if (!con()) return; }
-      const D = dao; D.khiBan = (n) => { $('[data-ban]').textContent = tro?.dem?.(n, D.ban.length) ?? `${n}/${D.ban.length}`; }; D.khiXem = () => veSk(true); tro?.vao(D, ui); D.khiBan(D.soTheo); D.khiLoi = (chu) => nhan(chu, 3.2, true); D.khiDu = () => nhan('Đủ cả xóm đi cùng rồi! Bấm nút cho cả bọn cùng chơi nhé.', 4.5, true);
+      const D = dao; D.khiBan = (n) => { $('[data-ban]').textContent = tro?.dem?.(n, D.ban.length) ?? `${n}/${D.ban.length}`; }; D.khiXem = () => veSk(true); tro?.vao(D, ui); D.khiBan(D.soTheo); D.khiLoi = (chu) => nhan(chu, 3.2, true); if (!tro) D.khiDu = () => nhan('Đủ cả xóm đi cùng rồi! Bấm nút cho cả bọn cùng chơi nhé.', 4.5, true);
       veDiem(); size(); D.nhip(1 / 60, 0, 0); await Promise.race([K.hamNong(), new Promise((r) => setTimeout(r, 4000))]); if (!con()) return; K.napHinh(); for (const x of [D.be.ng, ...D.ban.map((q) => q.c.ng), ...(mayYeu() ? [] : D.hoi.nguoi)]) K.chanDung(x); D.veNhap();
       for (let j = 0; j < 14 && (j < 2 || K.conMat); j++) { D.nhip(1 / 60, 0, 0); D.ve(1 / 60); thanh(0.95 + j * 0.004); await nghi(); if (!con()) return; } t = 0; daDi = daBam = false; dongBang(); tro?.mo?.(); nhan(l.moi, 5); if (o_.mau?.()) setTimeout(() => { if (con() && dangChoi() && !nhac.classList.contains('show')) nhan('Đây là món mẫu. Bé tự làm thì món của bé sẽ ở đây.', 4); }, 9000); if (coGiong(l.moi)) doc(l.moi, { tre: 0.4 });
     } catch (e) { console.error(e); if (con()) { over.innerHTML = `<div class="panel yen"><h3>Chưa tới được</h3><p>Máy chưa dựng được cảnh làng. Bé thử lại nhé.</p><button class="btn main" data-lai>Thử lại</button><a class="btn" href="${o_.ve}">Quay về</a></div>`; over.querySelector<HTMLButtonElement>('[data-lai]')!.onclick = () => location.reload(); } }
@@ -134,12 +134,12 @@ export function trangLang(root: HTMLElement, o: CauHinh): () => void {
     const d = dao!.xemGi?.d ?? dao!.hoi.gan, yen = d && dao!.be.v < 0.4; ganLau = yen ? ganLau + dt : 0; const cn = !!d?.e.nhac && d.xa < 7.2; if (cn !== nhuong) { nhuong = cn; const o = CANH_LANG[nho.canh], ds = dsBai(o), b = ds[baiSo % ds.length]; khongKhi(b, L0.nen ?? o.nen, nhuong ? 0.09 : 0.5, b ? 0.3 : 0.42); }
     if (d && ganLau > (dao!.xemGi ? 3.2 : 4.5) && !daXem(d.e.id)) { ghiKy(d.e.id); veKy(); choChup = d.e.id; sfx.right(); nhan(`Thêm một kỷ niệm: ${d.e.ten}!`, 2.8, true); diem.querySelector(`[data-sk-id="${d.e.id}"]`)?.classList.add('roi'); const n = soKy(); if (n === TONG_KY) { sfx.reo(); setTimeout(() => nhan('Cả trăm kỷ niệm tuổi thơ đã vào sổ rồi!', 5, true), 3000); } }
   };
-  const ui: UiLang = { root, nhan, moBang: () => moBang(), dung: () => { buong(); loop.stop(); el.classList.add('choosing'); over.hidden = false; }, tiep: () => dongBang(), over, ten };
+  const ui: UiLang = { root, nhan, moBang: () => moBang(), vao: () => void vao(), dung: () => { buong(); loop.stop(); el.classList.add('choosing'); over.hidden = false; }, tiep: () => dongBang(), over, ten };
   let nhipDo = 0;
   const loop = createLoop((dt, thieu) => {
     if (!dao || !K) return; t += dt; xenBai(dt); phong.nhip(dt, w, h); K.phong = phong.z; const l = Math.hypot(joy.x, joy.y); if (l > 0.2) daDi = true;
     for (let con = thieu; con > 0.001; con -= 0.05) dao.nhip(Math.min(0.05, con), joy.x, joy.y); dao.nhip(dt, joy.x, joy.y); tro?.nhip(dt); if (gone || !dao || !over.hidden) return; dao.ve(dt); if (choChup && !K.khongVe) { chupKy(choChup, K); choChup = ''; }
-    c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h); veJoy(c, w, h, joy, !daDi, t, 6); dao.veTren(c, st, dt); if (++nhipDo % 6 === 0) { banDo(); veSk(); veSau.hidden = !dao.tuDo; } nhipSk(dt); if (!daXoay && t > 9 && !nhacXoay && !nhac.classList.contains('show')) { nhacXoay = true; nhan('Kéo tay trên màn hình để xoay nhìn quanh nhé!', 4); } nut.classList.toggle('moi', !daBam && t > 1.5);
+    c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h); veJoy(c, w, h, joy, !daDi, t, 6); dao.veTren(c, st, dt); tro?.ve?.(c, w, h); if (++nhipDo % 6 === 0) { banDo(); veSk(); veSau.hidden = !dao.tuDo; } nhipSk(dt); if (!daXoay && t > 9 && !nhacXoay && !nhac.classList.contains('show')) { nhacXoay = true; nhan('Kéo tay trên màn hình để xoay nhìn quanh nhé!', 4); } nut.classList.toggle('moi', !daBam && t > 1.5);
   }, () => { K?.cham(); size(); });
 
   /* ---- Tay bấm ---- */

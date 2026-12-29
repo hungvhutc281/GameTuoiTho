@@ -58,6 +58,7 @@ const GAMES: Record<string, () => Promise<{ mount(root: HTMLElement): Cleanup }>
   'phao-giay': () => import('./games/duong-lang/phao-giay.ts'),
   'nem-bun': () => import('./games/duong-lang/nem-bun.ts'),
   'dot-rom': () => import('./games/duong-lang/dot-rom.ts'),
+  'di-bo': () => import('./dao/di-bo.ts'),
 };
 
 /** Trò vẽ phẳng: tải người thật cùng lúc với trò, chờ thêm nhiều nhất 2,5 giây. Mạng chậm hơn thì vào chơi với nét vẽ trước, người thật tới sau. */
@@ -69,7 +70,7 @@ const kem = async <T>(tro: Promise<T>, ds?: TenThu[]) => { const n = Promise.all
 const lang = async (r: HTMLElement, part: Part, id: string) => (await import('./dao/trang.ts')).diLang(r, part, id);
 const ITEM: Record<Part, (root: HTMLElement, id: string, extra?: string) => Promise<Cleanup>> = {
   choi: async (r, id, extra) => { if (extra === 'lang') return lang(r, 'choi', id); const g = kem(GAMES[id](), THU_CUA[id]); if (id === 'tron-tim-xom' || id === 'tha-dieu') await Promise.all([import('./nguoi/san.ts').then((m) => m.sanNguoi(id === 'tha-dieu' ? m.CAN_9X : m.CAN_XOM)).catch(() => {}), thu(THU_CUA[id])]); return (await g).mount(r); },
-  tho: async (r, id) => { const g = kem(GAMES[id](), THU_9X); await Promise.all([import('./nguoi/san.ts').then((m) => m.sanNguoi(id === 'dot-rom' ? m.CAN_DOT : m.CAN_9X)).catch(() => {}), thu(THU_9X)]); return (await g).mount(r); },
+  tho: async (r, id) => { const g = kem(GAMES[id](), THU_9X); await Promise.all([import('./nguoi/san.ts').then((m) => m.sanNguoi(id === 'dot-rom' || id === 'di-bo' ? m.CAN_DOT : m.CAN_9X)).catch(() => {}), thu(THU_9X)]); return (await g).mount(r); },
   lam: async (r, id, extra) => { if (extra === 'lang') return lang(r, 'lam', id); if (id === 'dieu-sao' && extra === 'ban') return (await import('./crafts/ban-dieu.ts')).banDieu(r); const p = await import('./pages/craft.ts'); if (extra === 'ban') return (await import('./crafts/ban.ts')).banThuCong(r, id); return extra === 'thu' ? p.playCraft(r, id) : p.craftPage(r, id); },
   chuyen: async (r, id, extra) => { const p = await import('./pages/story.ts'); return extra === 'do' ? p.storyQuiz(r, id) : p.story(r, id); },
   toan: async (r, id) => (await kem(import('./math/index.ts'), THU_CUA[id])).mount(r, id),
