@@ -8,3 +8,5 @@ CREATE TABLE IF NOT EXISTS choi (khach TEXT NOT NULL, mon TEXT NOT NULL, lan INT
 CREATE TABLE IF NOT EXISTS ngay (ngay TEXT NOT NULL, khach TEXT NOT NULL, PRIMARY KEY (ngay, khach)) WITHOUT ROWID;
 -- Cộng sẵn số lượt mở từng món
 CREATE TABLE IF NOT EXISTS mon (mon TEXT PRIMARY KEY, lan INTEGER NOT NULL) WITHOUT ROWID;
+-- Đếm lần nhập sai mật khẩu quản lý, mang là địa chỉ mạng đã băm. Tự xóa sau 15 phút
+CREATE TABLE IF NOT EXISTS sai (mang TEXT PRIMARY KEY, luc INTEGER NOT NULL, n INTEGER NOT NULL) WITHOUT ROWID;

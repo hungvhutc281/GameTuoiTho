@@ -16,6 +16,7 @@ interface Han { limit(o: { key: string }): Promise<{ success: boolean }> }
 
 const NGHI = 30 * 60_000; // nghỉ quá nửa tiếng rồi mở lại mới tính là một lần vào mới
 const NHO = 30 * 86_400; // nhớ đăng nhập 30 ngày, tính bằng giây
+const SAI = 8, KHOA = 15 * 60_000; // nhập sai chừng này lần thì mạng đó phải đợi hết 15 phút
 const TOI_DA = 3000; // trang quản lý hiện nhiều nhất chừng này khách
 const LA_ID = /^[0-9a-f]{32}$/;
 const TEN_MON: Record<string, [ten: string, loai: string]> = Object.fromEntries(PARTS.flatMap((p) => DANH_MUC[p].map((m) => [`${p}/${m.id}`, [m.ten, KHU[p].loai]])));
@@ -63,10 +64,21 @@ async function ky(env: Env, s: string) {
 const giong = (a: string, b: string) => { let k = a.length ^ b.length; for (let i = 0; i < a.length; i++) k |= a.charCodeAt(i) ^ b.charCodeAt(i); return k === 0; };
 const banh = (v: string, giay: number) => ({ 'Set-Cookie': `so=${v}; Path=/; Max-Age=${giay}; HttpOnly; Secure; SameSite=Strict` });
 
+/** Địa chỉ mạng đã băm, để đếm lần nhập sai mà không lưu địa chỉ thật. IPv6 lấy nửa đầu vì một nhà có cả dải nửa sau. */
+const maMang = (r: Request, env: Env) => { const m = mang(r); return ky(env, `mang:${m.includes(':') ? m.split(':').slice(0, 4).join(':') : m}`); };
+
 async function dangNhap(r: Request, env: Env) {
   if (!(await env.HAN_VAO.limit({ key: mang(r) })).success) return json({ loi: 'Thử nhiều lần quá. Đợi một phút rồi nhập lại.' }, 429);
+  // Bộ đếm sẵn của Cloudflare đếm lỏng, nên đếm thêm trong cơ sở dữ liệu. Cộng trước rồi mới so mật khẩu, gửi dồn cùng lúc cũng không lọt
+  const ai = await maMang(r, env), luc = Date.now();
+  const [, dem] = await env.DB.batch([
+    env.DB.prepare('DELETE FROM sai WHERE luc < ?1').bind(luc - KHOA),
+    env.DB.prepare('INSERT INTO sai (mang, luc, n) VALUES (?1, ?2, 1) ON CONFLICT DO UPDATE SET n = n + 1 RETURNING n').bind(ai, luc),
+  ]);
+  if ((dem.results[0] as { n: number }).n > SAI) return json({ loi: 'Nhập sai nhiều lần quá. Đợi 15 phút rồi thử lại.' }, 429);
   const mk = (await doc(r))?.matKhau;
   if (typeof mk !== 'string' || !giong(await ky(env, `mk:${mk.trim()}`), await ky(env, `mk:${env.MAT_KHAU}`))) return json({ loi: 'Mật khẩu chưa đúng.' }, 401);
+  await env.DB.prepare('DELETE FROM sai WHERE mang = ?1').bind(ai).all();
   const han = String(Math.floor(Date.now() / 1000) + NHO);
   return json({ ok: true }, 200, banh(`${han}.${await ky(env, `so:${han}`)}`, NHO));
 }

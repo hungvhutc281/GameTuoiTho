@@ -185,6 +185,7 @@ Làm xong một món đồ chơi, hay chơi xong một trò dân gian, thì có 
 - **Ghi gì:** mỗi máy một dòng, gồm mã ngẫu nhiên, tên và tuổi nhân vật chính, loại máy, lần đầu và lần gần nhất vào, số lần vào, những món đã mở. Không ghi địa chỉ mạng, vị trí hay tên các bạn chơi cùng. Một người chơi hai máy thì thành hai dòng.
 - **Dòng ghi ở bảng nhập tên:** phải luôn nói đúng những gì được gửi đi. Ghi thêm thứ gì thì sửa dòng đó trong `src/ho-ten.ts`.
 - **Sửa máy chủ hay trang quản lý:** sửa trong `so-khach/` rồi bấm đúp `so-khach/DUA_LEN.bat`. Thêm món mới vào app cũng nên chạy lại để trang quản lý hiện đúng tên món.
-- **Đổi mật khẩu:** bấm đúp `so-khach/DOI_MAT_KHAU.bat`.
+- **Đổi mật khẩu:** bấm đúp `so-khach/DOI_MAT_KHAU.bat`. Đổi xong thì mọi máy đang đăng nhập đều bị đẩy ra.
+- **Ai xem được:** chỉ người có mật khẩu. Nhập sai 8 lần thì mạng đó phải đợi 15 phút.
 - **Đổi tên miền của app:** thêm địa chỉ mới vào `NGUON` trong `so-khach/wrangler.jsonc`, không thì sổ khách không nhận.
 - **Chạy thử trên máy nhà:** trong `so-khach/` tạo `.dev.vars` có dòng `MAT_KHAU=thu`, chạy `npx wrangler@4.160.0 d1 execute xom-nho-so-khach --local --file bang.sql` rồi `npx wrangler@4.160.0 dev --var NGUON:http://localhost:4173`. Dựng app với `VITE_SO_KHACH=http://localhost:8787`.
