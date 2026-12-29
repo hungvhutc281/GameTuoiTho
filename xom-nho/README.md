@@ -16,6 +16,7 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 - **Khi sửa code:** `npm run dev`
 - **Đưa lên mạng:** bấm đúp `DUA_LEN_MANG.bat` (Cloudflare Workers, tệp tĩnh miễn phí). Cấu hình ở `wrangler.jsonc`.
 - **Đổi tên miền:** sửa `VITE_SITE` trong `.env` để ảnh xem trước trên Zalo, Facebook trỏ đúng chỗ, rồi đưa lên lại.
+- **Xem ai đã vào chơi:** mở https://xom-nho-so-khach.road-mailman-3e5.workers.dev rồi nhập mật khẩu. Xem mục Sổ khách.
 - **Máy chủ khác:** `npm run build`, rồi chép thư mục `dist` lên máy chủ web tĩnh bất kỳ.
 
 ## Cấu trúc
@@ -60,6 +61,8 @@ Web app gồm năm thể loại, món nào cũng có bốn mức Dễ, Trung bì
 | `src/games/duong-lang/nut-bam.ts` | Vị trí và hình các nút trên màn hình của game 9x |
 | `src/ho-ten.ts` | Bảng nhập tên, tuổi: hỏi nhân vật chính khi vào app lần đầu, hỏi các bạn cùng chơi khi chọn từ hai người |
 | `src/store.ts` | Tiến trình, tên và tuổi người chơi, lưu trên máy người chơi |
+| `src/so-khach.ts` | Báo cho sổ khách biết có người mở link, nhập tên hoặc mở một món |
+| `so-khach/` | Sổ khách: máy chủ nhỏ (Cloudflare Workers, cơ sở dữ liệu D1) và trang quản lý |
 | `public/img/chuyen/` | Ảnh chụp sẵn từng chuyện, dùng cho danh sách và máy không có 3D |
 
 ## Độ khó
@@ -176,3 +179,12 @@ Làm xong một món đồ chơi, hay chơi xong một trò dân gian, thì có 
 - **Một sân trốn tìm mới:** thêm một mục vào `BAN_DO` trong `src/games/tron-tim-xom/ban-do.ts`. Đồ vật có sẵn ở `LOAI`.
 - **Một bài toán mới:** thêm đề vào `src/math/de-moi-2.ts`, cảnh vào `canh-2.ts`, tiếng vào `T` trong `tieng.ts`, tên bài vào `TOAN` và `NHOM_TOAN` trong `content.ts`, hình nhỏ vào `src/art/icons-toan.ts`, nhạc vào `NHAC_TOAN` trong `src/am/phoi.ts`, rồi thu giọng câu hỏi.
 - **Một trò mới:** viết `src/games/<id>.ts` theo mẫu `dap-nieu.ts`, thêm vào `TRO` trong `content.ts`, `GAMES` trong `main.ts`, hình vào `ICON` trong `icons.ts` các bước hướng dẫn vào `CACH` trong `cach-choi.ts`, nhạc và tiếng nền vào `src/am/phoi.ts`.
+
+## Sổ khách
+
+- **Ghi gì:** mỗi máy một dòng, gồm mã ngẫu nhiên, tên và tuổi nhân vật chính, loại máy, lần đầu và lần gần nhất vào, số lần vào, những món đã mở. Không ghi địa chỉ mạng, vị trí hay tên các bạn chơi cùng. Một người chơi hai máy thì thành hai dòng.
+- **Dòng ghi ở bảng nhập tên:** phải luôn nói đúng những gì được gửi đi. Ghi thêm thứ gì thì sửa dòng đó trong `src/ho-ten.ts`.
+- **Sửa máy chủ hay trang quản lý:** sửa trong `so-khach/` rồi bấm đúp `so-khach/DUA_LEN.bat`. Thêm món mới vào app cũng nên chạy lại để trang quản lý hiện đúng tên món.
+- **Đổi mật khẩu:** bấm đúp `so-khach/DOI_MAT_KHAU.bat`.
+- **Đổi tên miền của app:** thêm địa chỉ mới vào `NGUON` trong `so-khach/wrangler.jsonc`, không thì sổ khách không nhận.
+- **Chạy thử trên máy nhà:** trong `so-khach/` tạo `.dev.vars` có dòng `MAT_KHAU=thu`, chạy `npx wrangler@4.160.0 d1 execute xom-nho-so-khach --local --file bang.sql` rồi `npx wrangler@4.160.0 dev --var NGUON:http://localhost:4173`. Dựng app với `VITE_SO_KHACH=http://localhost:8787`.

@@ -1,10 +1,11 @@
 // Tên và tuổi của người chơi. Vào app lần đầu thì hỏi nhân vật chính; trò nào chọn từ hai người thì hỏi tiếp các bạn cùng chơi.
-// Tất cả chỉ nằm trên máy này, xem store.ts.
+// Tên, tuổi nhân vật chính được gửi tới sổ khách, xem so-khach.ts. Tên các bạn chơi cùng chỉ nằm trên máy này.
 import { HOI_TEN } from './am/loi.ts';
 import { kid } from './art/figures.ts';
 import { sfx, unlockAudio } from './audio.ts';
 import { NGUOI } from './engine/nguoi.ts';
 import { doc } from './giong.ts';
+import { ghiKhach } from './so-khach.ts';
 import { persist, save, type HoTen } from './store.ts';
 import { paintInto } from './ui.ts';
 
@@ -17,7 +18,8 @@ let daHoi = 1;
 
 /** Chỉ giữ chữ, số, dấu cách và gạch nối: tên được ghép thẳng vào HTML ở nhiều bảng. Chữ đầu mỗi tiếng viết hoa. */
 export const sachTen = (s: string) => [...s.normalize('NFC').replace(/[^\p{L}\p{M}\p{N} -]/gu, '').replace(/\s+/g, ' ').trim()].slice(0, DAI).join('').trim().replace(/(^|[ -])(\p{Ll})/gu, (_, a: string, b: string) => a + b.toUpperCase());
-export const coTen = () => !!save.nguoi[0];
+/** Khách nhập tên từ hồi tên chỉ lưu trên máy thì hỏi lại một lần, tên cũ điền sẵn, để họ đọc dòng ghi mới rồi mới gửi. */
+export const coTen = () => !!save.nguoi[0] && !!save.daBao;
 export const chuaDuTen = (n: number) => n > daHoi;
 const tenTuoi = (p: HoTen) => `${p.ten}, ${p.tuoi} tuổi`;
 /** "Minh, 7 tuổi" của nhân vật chính. */
@@ -48,7 +50,7 @@ export function hoiTen(tu: number, den: number, vao = false): Promise<boolean> {
     <p class="loi-nhap" role="alert"></p>
     <button class="btn main ${vao ? 'big' : ''}" type="submit">${vao ? 'Bắt đầu chơi' : 'Xong'}</button>
     ${vao ? '' : '<button class="btn" type="button" data-thoi>Thôi</button>'}
-    <p class="ghi">Tên và tuổi chỉ lưu trên máy này.</p></form>`;
+    <p class="ghi">${tu ? 'Tên và tuổi chỉ lưu trên máy này.' : `Tên, tuổi${mot ? '' : ' của nhân vật chính'} và món đã mở được gửi cho người làm Xóm Nhỏ để biết ai ghé chơi. Dùng tên gọi ở nhà cũng được.`}</p></form>`;
   document.body.append(d);
   const hang = [...d.querySelectorAll('fieldset')], loi = d.querySelector('.loi-nhap')!, oTen = (f: Element) => f.querySelector<HTMLInputElement>('[name=ten]')!, oTuoi = (f: Element) => f.querySelector<HTMLInputElement>('[name=tuoi]')!;
   const offs = hang.map((f) => paintInto(f.querySelector('canvas')!, (c, w, h) => { c.clearRect(0, 0, w, h); kid(c, w / 2, h * 1.62, h * 1.6, NGUOI[+f.dataset.i!].look, { view: 'front', stride: 0, running: false, arm: 0.2, mood: 'cuoi' }); }));
@@ -66,7 +68,7 @@ export function hoiTen(tu: number, den: number, vao = false): Promise<boolean> {
       moi.push({ ten, tuoi });
     }
     while (save.nguoi.length < tu) save.nguoi.push(null);
-    save.nguoi.splice(tu, moi.length, ...moi); persist(); daHoi = Math.max(daHoi, den);
+    save.nguoi.splice(tu, moi.length, ...moi); if (!tu) save.daBao = true; persist(); if (!tu) ghiKhach(); daHoi = Math.max(daHoi, den);
     return true;
   };
 

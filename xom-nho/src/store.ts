@@ -1,4 +1,4 @@
-// Tiến trình lưu ngay trên máy người chơi, không gửi đi đâu.
+// Tiến trình lưu ngay trên máy người chơi. Chỉ tên, tuổi nhân vật chính và món vừa mở được gửi tới sổ khách, xem so-khach.ts.
 import type { MauDieu } from './art/dieu-ve.ts';
 import type { KY_VAT, Part } from './content.ts';
 
@@ -12,6 +12,10 @@ export interface HoTen { ten: string; tuoi: number }
 export interface Save {
   /** Người đầu là nhân vật chính, sau đó là các bạn cùng chơi. `null` là bạn để trống tên. */
   nguoi: (HoTen | null)[];
+  /** Mã ngẫu nhiên của máy này trong sổ khách. */
+  ma?: string;
+  /** Đã bấm nhận tên ở bảng có dòng nói rõ tên, tuổi được gửi đi. Chưa bấm thì không gửi tên. */
+  daBao?: boolean;
   /** Kỷ lục theo tên trò. */
   bests: Record<string, number>;
   /** Số lần chơi và số lần thắng ở từng mức, khóa là "choi/tat-lon". */

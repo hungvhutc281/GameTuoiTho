@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Sổ khách Xóm Nhỏ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317423d'/%3E%3Cpath d='M9 8h14v16H9z' fill='%23fbe3a0'/%3E%3Cpath d='M12 13h8M12 17h8' stroke='%2317423d' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: light; --nen: #f6f1e4; --giay: #fffdf7; --muc: #2b1d15; --nhat: #6b5a4e; --ke: #e2d8c3; --luc: #17423d; --cot: #2a7d70; --cot-dam: #17423d; --vang: #fbe3a0; --son: #a52c18; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--nen); color: var(--muc); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  [hidden] { display: none !important; }
+  h1, h2, p, dl, dd, ul, ol { margin: 0; padding: 0; }
+  h1 { font-size: 1.25rem; line-height: 1.3; } h2 { font-size: 1.05rem; line-height: 1.3; }
+  button, input, select { font: inherit; color: inherit; }
+  button, select, input { min-height: 44px; border: 1px solid #b9aa92; border-radius: 8px; background: var(--giay); padding: 0 14px; }
+  button { cursor: pointer; font-weight: 600; } button:hover { background: #f3ead3; } button:disabled { opacity: .6; cursor: default; }
+  button.chinh { background: var(--luc); border-color: var(--luc); color: #fff; } button.chinh:hover { background: #22584f; }
+  :focus-visible { outline: 3px solid #d08a1d; outline-offset: 2px; }
+  .nhat { color: var(--nhat); font-size: .9rem; } .loi { color: var(--son); font-weight: 600; }
+
+  #cua { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+  #cua form { width: min(100%, 360px); display: grid; gap: 14px; background: var(--giay); border: 1px solid var(--ke); border-radius: 12px; padding: 24px; }
+  #cua label { display: grid; gap: 6px; font-weight: 600; }
+
+  header { background: var(--luc); color: #fff; }
+  header > div, main { width: min(100%, 1120px); margin: 0 auto; padding: 0 16px; }
+  header > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-block: 12px; }
+  header h1 { margin-right: auto; } header p { font-size: .9rem; color: #d5e5df; }
+  header button { background: transparent; color: #fff; border-color: #6f9a91; } header button:hover { background: #22584f; }
+  main { display: grid; gap: 24px; padding-block: 20px 48px; }
+
+  #tong { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--giay); border: 1px solid var(--ke); border-radius: 12px; }
+  #tong div { padding: 14px 16px; } #tong div + div { border-left: 1px solid var(--ke); }
+  #tong dt { color: var(--nhat); font-size: .9rem; } #tong dd { font-size: 1.8rem; font-weight: 700; line-height: 1.25; }
+
+  .hai { display: grid; grid-template-columns: 3fr 2fr; gap: 24px; } .hai > * { min-width: 0; }
+  #cot { position: relative; display: flex; height: 176px; margin-top: 10px; border-bottom: 1px solid #b9aa92; }
+  #cot button { position: relative; flex: 1; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+  #cot i { width: min(24px, calc(100% - 4px)); background: var(--cot); border-radius: 4px 4px 0 0; }
+  #cot button:hover i, #cot button:focus-visible i { background: var(--cot-dam); }
+  #cot b { font-size: .85rem; line-height: 1.4; }
+  #truc { display: flex; color: var(--nhat); font-size: .78rem; } #truc span { flex: 1; min-width: 0; text-align: center; white-space: nowrap; }
+  #meo { position: absolute; z-index: 1; top: 0; transform: translateX(-50%); padding: 5px 10px; border-radius: 6px; background: var(--muc); color: #fff; font-size: .85rem; white-space: nowrap; pointer-events: none; }
+  #mon { list-style: none; margin-top: 8px; } #mon li { display: flex; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--ke); } #mon span { flex: 1; min-width: 0; } #mon b { font-variant-numeric: tabular-nums; }
+
+  .loc { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; } .loc input { flex: 1 1 200px; min-width: 0; }
+  table { width: 100%; border-collapse: collapse; background: var(--giay); border: 1px solid var(--ke); }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--ke); vertical-align: middle; }
+  th { font-size: .88rem; color: var(--nhat); font-weight: 600; background: #f3ead3; }
+  .so { text-align: right; font-variant-numeric: tabular-nums; }
+  td.ten { font-weight: 700; overflow-wrap: anywhere; } td.ten.trong { font-weight: 400; color: var(--nhat); }
+  .dang { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 6px; background: var(--vang); font-size: .8rem; font-weight: 600; white-space: nowrap; }
+  td button { min-height: 38px; padding: 0 12px; }
+  #them { margin-top: 12px; }
+
+  dialog { width: min(calc(100% - 32px), 460px); max-height: calc(100dvh - 32px); border: 0; border-radius: 12px; padding: 20px; background: var(--giay); color: var(--muc); }
+  dialog::backdrop { background: rgba(20, 30, 28, .55); }
+  dialog ul { list-style: none; margin: 12px 0 18px; } dialog li { display: flex; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--ke); } dialog li > div { flex: 1; min-width: 0; }
+  .nut { display: flex; flex-wrap: wrap; gap: 10px; } .nut .xoa { color: var(--son); border-color: var(--son); margin-left: auto; }
+
+  @media (max-width: 720px) {
+    #tong { grid-template-columns: 1fr 1fr; } #tong div:nth-child(3) { border-left: 0; } #tong div:nth-child(n+3) { border-top: 1px solid var(--ke); }
+    .hai { grid-template-columns: minmax(0, 1fr); }
+    header p { order: 3; width: 100%; } header h1 { font-size: 1.05rem; } header button { padding: 0 10px; font-size: .9rem; } header > div { gap: 6px 8px; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody { display: block; }
+    tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 1px 12px; padding: 11px 12px; border-bottom: 1px solid var(--ke); }
+    td { display: block; padding: 0; border: 0; text-align: left !important; grid-column: 1; font-size: .92rem; }
+    td.ten { font-size: 1.05rem; } td[data-t]::before { content: attr(data-t) ": "; color: var(--nhat); }
+    td[data-t]:empty { display: none; }
+    td.xem { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+    #truc span:nth-child(even) { visibility: hidden; }
+  }
+</style>
+</head>
+<body>
+<div id="cua" hidden>
+  <form>
+    <h1>Sổ khách Xóm Nhỏ</h1>
+    <label>Mật khẩu quản lý<input id="mk" type="password" autocomplete="current-password" required></label>
+    <p class="loi" id="loi-vao" role="alert" hidden></p>
+    <button class="chinh" type="submit">Đăng nhập</button>
+  </form>
+</div>
+
+<div id="trong" hidden>
+  <header><div>
+    <h1>Sổ khách Xóm Nhỏ</h1>
+    <p id="luc" role="status"></p>
+    <button id="moi" type="button">Cập nhật</button>
+    <button id="ra" type="button">Đăng xuất</button>
+  </div></header>
+  <main>
+    <dl id="tong">
+      <div><dt>Đã mở link</dt><dd id="t-khach"></dd></div>
+      <div><dt>Đã nhập tên</dt><dd id="t-ten"></dd></div>
+      <div><dt>Khách hôm nay</dt><dd id="t-nay"></dd></div>
+      <div><dt>Tổng số lần vào</dt><dd id="t-lan"></dd></div>
+    </dl>
+    <div class="hai">
+      <section aria-labelledby="h-ngay">
+        <h2 id="h-ngay">Số khách mỗi ngày, 14 ngày gần đây</h2>
+        <div id="cot"></div><div id="truc" aria-hidden="true"></div>
+      </section>
+      <section aria-labelledby="h-mon">
+        <h2 id="h-mon">Món được mở nhiều nhất</h2>
+        <ol id="mon"></ol>
+      </section>
+    </div>
+    <section aria-labelledby="h-ds">
+      <h2 id="h-ds">Danh sách khách</h2>
+      <div class="loc">
+        <input id="tim" type="search" placeholder="Tìm theo tên" aria-label="Tìm theo tên">
+        <select id="loc" aria-label="Lọc khách"><option value="">Tất cả khách</option><option value="co">Đã nhập tên</option><option value="chua">Chưa nhập tên</option><option value="nay">Vào hôm nay</option></select>
+        <select id="xep" aria-label="Sắp xếp"><option value="cuoi">Vào gần đây nhất</option><option value="dau">Khách mới nhất</option><option value="lan">Vào nhiều lần nhất</option></select>
+        <button id="tai" type="button">Tải về Excel</button>
+      </div>
+      <p class="nhat" id="dem" role="status"></p>
+      <table>
+        <thead><tr><th scope="col">Tên</th><th scope="col" class="so">Tuổi</th><th scope="col">Lần đầu vào</th><th scope="col">Lần gần nhất</th><th scope="col" class="so">Số lần vào</th><th scope="col">Máy</th><th scope="col"><span class="nhat">Chi tiết</span></th></tr></thead>
+        <tbody id="ds"></tbody>
+      </table>
+      <button id="them" type="button" hidden>Xem thêm</button>
+    </section>
+  </main>
+</div>
+
+<dialog id="bang" aria-labelledby="b-ten">
+  <h2 id="b-ten"></h2><p class="nhat" id="b-tt"></p>
+  <ul id="b-mon"></ul>
+  <p class="loi" id="b-loi" role="alert" hidden></p>
+  <div class="nut"><button id="b-dong" type="button">Đóng</button><button id="b-xoa" class="xoa" type="button">Xóa khách này</button></div>
+</dialog>
+
+<script>
+  'use strict';
+  const $ = (id) => document.getElementById(id), TRANG = 100;
+  let so = null, hien = TRANG, dangXem = null, hoiXoa = false;
+  // Mọi chữ của khách đều đưa vào bằng textContent, không ghép HTML
+  const the = (ten, chu, lop) => { const e = document.createElement(ten); if (chu != null) e.textContent = chu; if (lop) e.className = lop; return e; };
+  const gio = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const ngayDu = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const ngayKhoa = (t) => new Date(t + 7 * 3600e3).toISOString().slice(0, 10);
+  const nghin = (n) => Number(n).toLocaleString('vi-VN');
+  const luc = (t) => { const k = ngayKhoa(t); return (k === ngayKhoa(so.luc) ? 'Hôm nay' : k === ngayKhoa(so.luc - 864e5) ? 'Hôm qua' : ngayDu.format(t)) + ', ' + gio.format(t); };
+  const tenKhach = (k) => k.ten || 'Chưa nhập tên';
+
+  async function goi(duong, gui) {
+    const r = await fetch(duong, gui === undefined ? {} : { method: 'POST', body: JSON.stringify(gui) });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401 && duong !== '/dang-nhap') { moCua(); throw Object.assign(new Error('Trình duyệt không giữ được đăng nhập, kiểm tra xem có đang chặn cookie không.'), { het: true }); }
+    if (!r.ok) throw new Error(d.loi || 'Máy chủ đang bận, thử lại sau.');
+    return d;
+  }
+  const noiLoi = (e) => (e instanceof TypeError ? 'Không nối được mạng.' : e.message);
+  function moCua() { so = null; if ($('bang').open) $('bang').close(); $('trong').hidden = true; $('cua').hidden = false; $('ds').replaceChildren(); $('mk').focus(); }
+
+  async function nap(tuCua) {
+    $('moi').disabled = true;
+    try {
+      so = await goi('/so-lieu');
+      $('cua').hidden = true; $('trong').hidden = false;
+      $('luc').textContent = 'Số liệu lúc ' + gio.format(so.luc);
+      veTong(); veCot(); veMon(); veDs();
+    } catch (e) {
+      if (!so && $('trong').hidden && $('cua').hidden) $('cua').hidden = false;
+      if ($('cua').hidden) { $('trong').hidden = false; $('luc').textContent = noiLoi(e); }
+      else if (tuCua || !e.het) { $('loi-vao').textContent = noiLoi(e); $('loi-vao').hidden = false; }
+    } finally { $('moi').disabled = false; }
+  }
+  function veTong() {
+    $('t-khach').textContent = nghin(so.tong.khach); $('t-ten').textContent = nghin(so.tong.coTen);
+    $('t-nay').textContent = nghin(so.ngay.at(-1).n); $('t-lan').textContent = nghin(so.tong.lan);
+  }
+  function veCot() {
+    const dinh = Math.max(1, ...so.ngay.map((d) => d.n)), noi = so.ngay.findLastIndex((d) => d.n === dinh), cot = $('cot'), meo = the('div', null); meo.id = 'meo'; meo.hidden = true;
+    const nut = so.ngay.map((d, i) => {
+      const b = the('button'), [, m, n] = d.ngay.split('-'), chu = `Ngày ${n}/${m}: ${nghin(d.n)} khách`; b.type = 'button'; b.setAttribute('aria-label', chu);
+      if (d.n && (i === noi || i === so.ngay.length - 1)) b.append(the('b', nghin(d.n)));
+      const c = the('i'); c.style.height = d.n ? Math.max(4, d.n / dinh * 140) + 'px' : '0'; b.append(c);
+      const mo = () => { meo.textContent = chu; meo.hidden = false; const nua = meo.offsetWidth / 2, x = b.offsetLeft + b.offsetWidth / 2; meo.style.left = Math.min(cot.clientWidth - nua, Math.max(nua, x)) + 'px'; };
+      b.onpointerenter = b.onfocus = b.onclick = mo; b.onpointerleave = b.onblur = () => { meo.hidden = true; };
+      return b;
+    });
+    cot.replaceChildren(...nut, meo);
+    $('truc').replaceChildren(...so.ngay.map((d) => the('span', d.ngay.slice(8) + '/' + d.ngay.slice(5, 7))));
+  }
+  function veMon() {
+    $('mon').replaceChildren(...(so.mon.length ? so.mon.map((m) => { const li = the('li'); li.append(the('span', m.ten), the('b', nghin(m.lan) + ' lượt')); return li; }) : [the('li', 'Chưa ai mở món nào.', 'nhat')]));
+  }
+  const khongDau = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();
+  function dsLoc() {
+    const q = khongDau($('tim').value.trim()), l = $('loc').value, x = $('xep').value, nay = ngayKhoa(so.luc);
+    return so.khach.filter((k) => (!q || (k.ten && khongDau(k.ten).includes(q))) && (l === 'co' ? k.ten : l === 'chua' ? !k.ten : l === 'nay' ? ngayKhoa(k.cuoi) === nay : true)).sort((a, b) => b[x] - a[x] || b.cuoi - a.cuoi);
+  }
+  function veDs() {
+    const ds = dsLoc(), o = (chu, nhan, lop) => { const td = the('td', chu, lop); if (nhan) td.dataset.t = nhan; return td; };
+    $('dem').textContent = !so.khach.length ? 'Chưa có khách nào. Ai mở link chơi thì tên hiện ở đây.' : !ds.length ? 'Không có khách nào khớp.' : `${nghin(ds.length)} khách` + (so.tong.khach > so.khach.length ? `, trong ${nghin(so.khach.length)} khách gần đây nhất` : '');
+    $('ds').replaceChildren(...ds.slice(0, hien).map((k) => {
+      const tr = the('tr'), ten = o(tenKhach(k), '', 'ten' + (k.ten ? '' : ' trong')); if (so.luc - k.cuoi < 6e5) ten.append(the('span', 'Vừa chơi', 'dang'));
+      const xem = o(null, '', 'xem'), b = the('button', 'Xem'); b.type = 'button'; b.setAttribute('aria-label', 'Xem ' + tenKhach(k)); b.onclick = () => xemKhach(k); xem.append(b);
+      tr.append(ten, o(k.tuoi ?? '', 'Tuổi', 'so'), o(luc(k.dau), 'Lần đầu'), o(luc(k.cuoi), 'Gần nhất'), o(nghin(k.lan), 'Số lần vào', 'so'), o(k.may, 'Máy'), xem);
+      return tr;
+    }));
+    $('them').hidden = ds.length <= hien;
+  }
+  async function xemKhach(k) {
+    dangXem = k; hoiXoa = false; $('b-xoa').textContent = 'Xóa khách này'; $('b-loi').hidden = true;
+    $('b-ten').textContent = tenKhach(k) + (k.tuoi ? `, ${k.tuoi} tuổi` : '');
+    $('b-tt').textContent = `Vào ${nghin(k.lan)} lần bằng ${k.may}. Lần gần nhất: ${luc(k.cuoi)}.` + (k.tao ? ` Nhập tên: ${luc(k.tao)}.` : '');
+    $('b-mon').replaceChildren(the('li', 'Đang tải…', 'nhat')); $('bang').showModal();
+    try {
+      const { mon } = await goi('/khach?id=' + k.id); if (dangXem !== k) return;
+      $('b-mon').replaceChildren(...(mon.length ? mon.map((m) => { const li = the('li'), d = the('div', m.ten); d.append(the('div', `${m.loai ? m.loai + ', ' : ''}${luc(m.cuoi)}`, 'nhat')); li.append(d, the('b', nghin(m.lan) + ' lượt')); return li; }) : [the('li', 'Chưa mở món nào.', 'nhat')]));
+    } catch (e) { if (dangXem === k) $('b-mon').replaceChildren(the('li', noiLoi(e), 'loi')); }
+  }
+  $('b-xoa').onclick = async () => {
+    if (!hoiXoa) { hoiXoa = true; $('b-xoa').textContent = 'Bấm lần nữa để xóa hẳn'; return; }
+    $('b-xoa').disabled = true;
+    try { await goi('/xoa', { id: dangXem.id }); $('bang').close(); await nap(); } catch (e) { $('b-loi').textContent = noiLoi(e); $('b-loi').hidden = false; }
+    $('b-xoa').disabled = false;
+  };
+  $('b-dong').onclick = () => $('bang').close(); $('bang').onclose = () => { dangXem = null; };
+
+  // Dấu chấm phẩy và BOM để Excel bản tiếng Việt mở ra đúng cột, đúng dấu
+  $('tai').onclick = () => {
+    const o = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; }, day = (t) => (t ? `${ngayDu.format(t)} ${gio.format(t)}` : '');
+    const hang = [['Tên', 'Tuổi', 'Lần đầu vào', 'Lần gần nhất', 'Nhập tên lúc', 'Số lần vào', 'Máy'], ...dsLoc().map((k) => [k.ten, k.tuoi, day(k.dau), day(k.cuoi), day(k.tao), k.lan, k.may])];
+    const a = the('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + hang.map((h) => h.map(o).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = `so-khach-xom-nho-${ngayKhoa(Date.now())}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  for (const id of ['tim', 'loc', 'xep']) $(id).oninput = () => { hien = TRANG; veDs(); };
+  $('them').onclick = () => { hien += TRANG; veDs(); };
+  $('moi').onclick = () => nap();
+  $('ra').onclick = async () => { try { await goi('/dang-xuat', {}); moCua(); } catch (e) { $('luc').textContent = noiLoi(e); } };
+  document.querySelector('#cua form').onsubmit = async (e) => {
+    e.preventDefault(); const b = e.target.querySelector('button'); b.disabled = true; $('loi-vao').hidden = true;
+    try { await goi('/dang-nhap', { matKhau: $('mk').value }); $('mk').value = ''; await nap(true); } catch (x) { $('loi-vao').textContent = noiLoi(x); $('loi-vao').hidden = false; }
+    b.disabled = false;
+  };
+  // Tự cập nhật mỗi phút khi đang mở xem
+  setInterval(() => { if (so && !document.hidden && !$('bang').open) nap(); }, 60000);
+  void nap();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  // Sổ khách: máy chủ nhỏ ghi ai đã vào Xóm Nhỏ và trang quản lý để xem. Đưa lên bằng DUA_LEN.bat.
+  "name": "xom-nho-so-khach",
+  "main": "may-chu.ts",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Chỉ nhận lượt ghi từ những trang này. Đổi tên miền thì thêm vào đây.
+  "vars": { "NGUON": "https://xom-nho.onrender.com,https://xom-nho.road-mailman-3e5.workers.dev" },
+  "d1_databases": [{ "binding": "DB", "database_name": "xom-nho-so-khach", "database_id": "79104383-4fbf-408e-8fd2-4c971a5e10be" }],
+  // Chặn gửi dồn dập và dò mật khẩu, đếm theo từng địa chỉ mạng, không lưu lại địa chỉ
+  "ratelimits": [
+    { "name": "HAN_GHI", "namespace_id": "4101", "simple": { "limit": 120, "period": 60 } },
+    { "name": "HAN_VAO", "namespace_id": "4102", "simple": { "limit": 8, "period": 60 } }
+  ]
+}

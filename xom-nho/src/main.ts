@@ -16,6 +16,7 @@ import { coTen, hoiTen } from './ho-ten.ts';
 import { home } from './pages/home.ts';
 import { veNutAm } from './am-luong.ts';
 import { moCong } from './mo-cong.ts';
+import { ghiKhach, ghiMon } from './so-khach.ts';
 
 type Cleanup = void | (() => void);
 type Page = (root: HTMLElement) => Cleanup | Promise<Cleanup>;
@@ -95,6 +96,7 @@ let visit = 0;
 async function show() {
   const path = location.hash.slice(1) || '/';
   const [title, page] = find(path);
+  const [, phan, ma] = path.split('/'); ghiMon((PARTS as string[]).includes(phan) && ma && monOf(phan as Part, ma) ? `${phan}/${ma}` : '');
   const mine = ++visit;
   cleanup?.();
   cleanup = undefined;
@@ -116,6 +118,7 @@ addEventListener('hashchange', () => void show());
 addEventListener('click', (e) => { if ((e.target as Element).closest?.('a[href^="#"]')) sfx.tap(); }, true);
 // Chữ trên canvas cần phông sẵn sàng; chờ tối đa 1,2 giây rồi vẫn chạy.
 const fonts = Promise.all([document.fonts.load('400 20px Bungee', 'Đ'), document.fonts.load('700 16px "Be Vietnam Pro"', 'Đ')]);
+ghiKhach();
 // Cổng phủ lên trước, trang đầu dựng sẵn ở dưới. Khách mới thì vào cổng xong mới hỏi tên, có tên rồi mới dựng trang.
 void Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).catch(() => {}).then(() => { const vao = moCong(); return coTen() ? undefined : vao.then(() => hoiTen(0, 1, true)); }).then(show);
 // Trang đầu hiện xong mới tải tiếng và phần mã hay dùng, để không giành mạng với chữ và hình.
