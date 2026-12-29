@@ -6,6 +6,8 @@ import { chuVien, dayHoi, gayPhet, hangXem, phet } from '../art/hoi.ts';
 import { paintCourt, shade } from '../art/props.ts';
 import { NGUOI } from '../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import type { San3D } from './san/san-3d.ts';
+import { gayPhet3, loDat, quaPhet } from './san/do.ts';
 import { veJoy } from '../engine/can.ts';
 import { Joy, TAU, clamp, dist, lerp, rand } from '../engine/util.ts';
 
@@ -57,7 +59,24 @@ export function create(s: Stage): Game {
     for (const f of [0, 1] as const) { const g = lo(f); if (dist(q, g) < R() * 0.86) { q.x = g.x; q.y = g.y; q.vx = q.vy = 0; return vao(f); } }
   };
   const gayCong = (c: Ctx, p: Cau, h: number) => { const a = Math.atan2(p.gy, p.gx), v = p.vung > 0 ? Math.sin(p.vung * Math.PI) * 1.1 : 0, g = p.gx >= 0 ? 1 : -1; gayPhet(c, tayO(p.x, p.y, h, 1), h, a * 0.35 + g * (0.35 - v), g); };
+  // ---------- Sân 3D ----------
+  const vach = (c: Ctx) => {
+    const { w } = s, b = L(), m = (b.y0 + b.y1) / 2; c.strokeStyle = '#fffdf6'; c.lineWidth = 5; c.strokeRect(b.x0 - 14, b.y0 - 14, b.x1 - b.x0 + 28, b.y1 - b.y0 + 28); c.lineWidth = 3; c.beginPath(); c.moveTo(b.x0 - 14, m); c.lineTo(b.x1 + 14, m); c.stroke(); c.beginPath(); c.arc(w / 2, m, H() * 0.75, 0, TAU); c.stroke();
+    for (const f of [0, 1]) { const g = lo(f); c.fillStyle = f ? 'rgba(194,58,36,.35)' : 'rgba(47,87,164,.35)'; c.beginPath(); c.arc(g.x, g.y, R() * 1.8, 0, TAU); c.fill(); }
+  };
+  const ve3 = (d: San3D) => {
+    const h = H() * 1.02, b = L(); for (const f of [0, 1]) d.vat('lo', loDat, d.P(lo(f).x, lo(f).y), f, R() / d.met);
+    if (!doi && !over) d.chi(d.P(lo(0).x, lo(0).y), 0.75);
+    { const trongLo = nghi > 0 && nghi < 1.9 && vui.some((v) => v > 0), r = (qr() * 1.05) / d.met; const o = d.vat('phet', quaPhet, d.P(q.x, q.y, trongLo ? -qr() * 0.5 : qr() * 1.05), [lan, Math.atan2(q.vx, q.vy), 0], r); void o; d.bongDat(d.P(q.x, q.y), r * 1.15); }
+    ng.forEach((p, i) => {
+      const yaw = Math.atan2(p.gx, p.gy), v = p.vung > 0 ? Math.sin(p.vung * Math.PI) : 0, k = d.kid(p.x, p.y, h, p.look, { view: 'front', stride: p.di ? p.buoc : 0, running: p.di, arm: 0, siet: true, mood: vui[p.phe] > 0 ? 'cuoi' : 'vui' }, { id: `p${i}`, yaw, dang: { tay: [[-4, -48 - v * 14], [10, -44 - v * 18]] } });
+      if (k) d.vat('gay-phet', gayPhet3, k.tay(1), [-v * 1.5, yaw, 0]);
+      if (nguoiChoi(i)) { const P = d.P(p.x, p.y); d.vong(P, 0.4, '#ffd23f', 0.05); if (dist(p, q) < h * 0.72 && nghi <= 0) d.mui(d.P(q.x, q.y), yaw, 0.95, '#ffd23f'); }
+    });
+    for (let i = 0; i < 6; i++) { const t = i % 2 ? 1 : -1, x = t < 0 ? b.x0 - 14 - H() * 0.55 : b.x1 + 14 + H() * 0.55, y = b.y0 + (b.y1 - b.y0) * (0.2 + 0.3 * (i >> 1)), vuiM = Math.max(...vui) > 0; d.kid(x, y, h * 0.95, NGUOI[(i * 2 + 5) % NGUOI.length].look, { view: 'front', stride: 0, running: false, arm: vuiM || Math.sin(clock * 1.3 + i * 2) > 0.7 ? 1 : 0.1, mood: 'cuoi', noi: vuiM || i % 3 === 0 }, { id: `x${i}`, yaw: -t * Math.PI / 2, cao: vuiM ? Math.abs(Math.sin(clock * 8 + i)) * 7 : 0 }); }
+  };
   return {
+    san: { kieu: 'mat', nen: 'nau', lang: 'hoi', troi: 2, met: () => H() * 0.785, khung: () => { const b = L(); return [b.x0 - 14, b.y0 - 14, b.x1 + 14, b.y1 + 14]; }, sat: doi ? 1 : undefined, theo: doi ? 0 : undefined, vach, ve: ve3 },
     nhieuNgon: true,
     layout() { if (q.x) xep(-1); },
     paint(c, w, h) {
@@ -65,10 +84,10 @@ export function create(s: Stage): Game {
       for (const f of [0, 1]) { const g = lo(f), r = R(); c.fillStyle = f ? 'rgba(194,58,36,.35)' : 'rgba(47,87,164,.35)'; c.beginPath(); c.arc(g.x, g.y, r * 1.7, 0, TAU); c.fill(); c.fillStyle = '#c79a62'; c.strokeStyle = INK; c.lineWidth = 3; c.beginPath(); c.arc(g.x, g.y, r * 1.12, 0, TAU); c.fill(); c.stroke(); c.fillStyle = '#2f1c10'; c.beginPath(); c.arc(g.x, g.y + 2, r * 0.9, 0, TAU); c.fill(); }
     },
     frame(dt, c) {
-      step(dt); const { w, h } = s; hangXem(c, w, h * 0.2, h * 0.06, clock, Math.max(...vui), 10);
+      step(dt); const { w, h } = s; if (!s.ve3(c)) { hangXem(c, w, h * 0.2, h * 0.06, clock, Math.max(...vui), 10);
       const thuTu = [...ng.keys()].sort((a, b) => ng[a].y - ng[b].y); let veQ = false; const veP = () => { veQ = true; shade(c, q.x, q.y + qr() * 0.6, qr()); phet(c, q.x, q.y, qr() * (nghi > 0 && nghi < 1.9 && vui.some((v) => v > 0) ? 0.7 : 1), lan); };
       for (const i of thuTu) { const p = ng[i]; if (!veQ && q.y < p.y) veP(); const hh = H(); if (nguoiChoi(i)) { c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.beginPath(); c.ellipse(p.x, p.y, hh * 0.32, hh * 0.13, 0, 0, TAU); c.stroke(); if (dist(p, q) < hh * 0.72 && nghi <= 0) { const g = lo(p.phe), a = Math.atan2(p.gy, p.gx); c.save(); c.translate(q.x, q.y); c.rotate(a); c.setLineDash([7, 7]); c.strokeStyle = 'rgba(255,210,63,.9)'; c.lineWidth = 4; c.beginPath(); c.moveTo(12, 0); c.lineTo(hh * 0.95, 0); c.stroke(); c.restore(); void g; } } shade(c, p.x, p.y, hh * 0.2); kid(c, p.x, p.y, hh, p.look, { view: p.gy < 0 ? 'back' : 'front', stride: p.di ? p.buoc : 0, running: p.di, arm: 0.2 + p.vung * 0.5, siet: true, mood: vui[p.phe] > 0 ? 'cuoi' : 'vui' }); gayCong(c, p, hh); }
-      if (!veQ) veP();
+      if (!veQ) veP(); }
       s.tren(c, () => { if (!doi) chuVien(c, nghi > 1 && dau ? 'Chuẩn bị' : `${vang ? 'Hiệp phụ ' : ''}${Math.max(0, Math.ceil(con))}`, w / 2, h * 0.935 + 6, 20, '#fffdf6'); else for (const i of [0, 1]) if (!joy[i].on) { c.globalAlpha = 0.7; chuVien(c, `${NGUOI[i].ten}: kéo ở nửa ${i ? 'trên' : 'dưới'}, thả tay để vụt`, w / 2, i ? h * 0.265 : h * 0.93, 14, '#fffdf6'); c.globalAlpha = 1; } });
       if (!over && !doi) veJoy(c, w, h, joy[0], s.fresh && diem[0] + diem[1] < 1 && Math.hypot(joy[0].x, joy[0].y) < 0.1, clock);
       if (!over && !doi) s.prompt(s.fresh && diem[0] + diem[1] < 1 ? (dist(ng[0], q) < H() * 0.72 && nghi <= 0 ? 'Thả tay ra để vụt mạnh!' : 'Kéo để chạy, lùa phết về lỗ phía trên') : '');

@@ -3,9 +3,10 @@
 import { DirectionalLight, DoubleSide, Euler, Group, HemisphereLight, Mesh, MeshLambertMaterial, MeshPhongMaterial, OrthographicCamera, Quaternion, Scene, SphereGeometry, Vector3, WebGLRenderer } from 'three';
 import { bam, hoaBong, noDo, veBan, veCoBong } from './ban-nho.ts';
 import type { CamTay, Ctx, KidLook, KidPose } from '../art/figures.ts';
-import { BONG, TAY_CUOI, baoCoNguoi, datTay, type DieuDang, type ThuDang, type VeThat } from '../art/nguoi-that.ts';
+import { BONG, TAY_CUOI, baoCoNguoi, datTay, type CoDang, type DieuDang, type ThuDang, type VeThat } from '../art/nguoi-that.ts';
 import { coThu, taiThu } from '../thu/kho-thu.ts';
 import { ThuSong, type ViecThu } from '../thu/song.ts';
+import type { Deo } from '../art/nguoi-deo.ts';
 import { LOAI, type TenThu } from '../thu/thu.ts';
 import { khongCard, nacVe } from '../engine/loop.ts';
 import { doiMu } from './mu.ts';
@@ -22,23 +23,27 @@ type P = readonly [number, number];
 const DINH = 97, CHUC = 0.13, CS = cos(CHUC), SN = sin(CHUC);
 
 /** Mọi thứ cần để đặt dáng, gom chung cho kid() và deo(). */
-interface Dang { back: boolean; mood: KidPose['mood']; nham: boolean; /** Hướng xoay người. */ yaw: number; quay: number; nga: number; nhun: number; chan?: readonly [P, P]; tay: readonly [P | null, P | null]; nam: number; chay: number | null; reo: boolean; bam: boolean; noi: boolean; /** Được tự xoay theo hướng đang di chuyển. */ theo: boolean; cam?: CamTay; camTo?: number; bung?: KidPose['bung']; siet?: boolean }
+export interface Dang { back: boolean; mood: KidPose['mood']; nham: boolean; /** Hướng xoay người. */ yaw: number; quay: number; nga: number; nhun: number; chan?: readonly [P, P]; tay: readonly [P | null, P | null]; nam: number; chay: number | null; reo: boolean; bam: boolean; noi: boolean; /** Đang đi, đang chạy thì nhanh mấy mét một giây, để sải chân cho vừa. */ toc?: number; /** Được tự xoay theo hướng đang di chuyển. */ theo: boolean; cam?: CamTay; camTo?: number; bung?: KidPose['bung']; siet?: boolean }
 /** Tay bên trái, bên phải theo người xem là tay nào của nhân vật. Đang chạy thì người tự xoay hướng nên theo dáng gốc, để món đồ ở nguyên một tay. */
-const benTay = (d: Dang, i: 0 | 1): Ben => ((i === 1) === (d.theo ? !d.back : cos(d.yaw) >= 0) ? 'T' : 'P');
+export const benTay = (d: Dang, i: 0 | 1): Ben => ((i === 1) === (d.theo ? !d.back : cos(d.yaw) >= 0) ? 'T' : 'P');
 
-const khoaLook = (l: KidLook) => `${l.shirt}${l.shorts}${l.skin}${+!!l.tank}${+!!l.star}${+!!l.bow}${l.hat ?? ''}`;
+export const khoaLook = (l: KidLook) => `${l.shirt}${l.shorts}${l.skin}${+!!l.tank}${+!!l.star}${+!!l.bow}${l.hat ?? ''}`;
 
 /** Cô Bống trong trò trốn tìm cũng đứng chung một khung với các bạn. */
 const LOOK_CO: KidLook = { shirt: '#e0567a', shorts: '#3a2a4d', skin: '#f0c9a4', hat: 'cobong' }, veCua = (l: KidLook, lod: 0 | 1 | 2): Ve => (l.hat === 'cobong' ? veCoBong(1.62, lod) : veBan(l, lod));
-interface Mau { n: NguoiThat; goc: Group; u: number; dung: number; lech: number; /** Đồ đã đưa vào tay, khóa là bên tay và tên món. */ do_: Map<string, Group> }
+export interface Mau { n: NguoiThat; goc: Group; u: number; dung: number; lech: number; /** Đồ đã đưa vào tay, khóa là bên tay và tên món. */ do_: Map<string, Group> }
 const mau = new Map<string, Mau>(); let hinh: WebGLRenderer | null = null, canh: Scene, may: OrthographicCamera, W = 0, H = 0, hong = false;
-function layMau(l: KidLook, lod: 0 | 1 | 2): Mau | null {
-  const k = khoaLook(l) + lod; let m = mau.get(k); if (m) return m; const ve = veCua(l, lod); if (!sanSang(ve)) return null;
+/** Dựng một người theo dáng vẽ của trò, chưa đặt vào cảnh nào: tranh phẳng chụp ảnh họ, còn sân 3D thì thả thẳng họ vào sân. */
+export function dungMau(l: KidLook, lod: 0 | 1 | 2): Mau | null {
+  const ve = veCua(l, lod); if (!sanSang(ve)) return null;
   const n = new NguoiThat(ve), goc = new Group(); goc.add(n.root); n.tho = 0; const to = l.hat === 'khan' ? 1.06 : l.hat === 'cobong' ? 1.1 : 1.17; n.t.x.dau.scale.setScalar(to); // đầu to hơn chút: ở cỡ nhỏ mới thấy được nét mặt
   if (l.hat === 'non') doiMu(n, 'non'); else if (l.hat === 'khan') doiMu(n, 'khan', '#20263f'); else if (l.hat === 'bitmat') doiMu(n, 'bitmat', '#d9402f');
   if (l.hat === 'cobong') hoaBong(n); if (l.bow && ve.dang === 'begai') noDo(n);
-  goc.traverse((o) => { o.castShadow = o.receiveShadow = false; }); goc.visible = false; canh.add(goc);
-  m = { n, goc, u: (n.H * (1 + n.so_1 * (to - 1)) * CS) / DINH, dung: 0, lech: bam(k) % 97, do_: new Map() }; mau.set(k, m);
+  return { n, goc, u: (n.H * (1 + n.so_1 * (to - 1)) * CS) / DINH, dung: 0, lech: bam(khoaLook(l) + lod) % 97, do_: new Map() };
+}
+function layMau(l: KidLook, lod: 0 | 1 | 2): Mau | null {
+  const k = khoaLook(l) + lod; let m = mau.get(k) ?? null; if (m) return m; m = dungMau(l, lod); if (!m) return null;
+  m.goc.traverse((o) => { o.castShadow = o.receiveShadow = false; }); m.goc.visible = false; canh.add(m.goc); mau.set(k, m);
   if (mau.size > 26) { const [cu, x] = [...mau].filter(([q]) => q !== k).sort((a, b) => a[1].dung - b[1].dung)[0]; canh.remove(x.goc); x.n.don(); mau.delete(cu); } // bộ ít dùng nhất nhường chỗ
   return m;
 }
@@ -66,11 +71,11 @@ function thangLai(m: Mau) { for (const [k, h] of m.do_) { const q = h.visible &&
 /* ---- Đặt dáng ---- */
 /** Đưa một điểm trên tranh vào không gian của người: `z` mét về phía mặt đang nhìn. */
 function vao(m: Mau, yaw: number, x: number, y: number, z: number): [number, number, number] { const X = x * m.u, Z = z * cos(yaw), Y = (-y * m.u + Z * SN) / CS, c = cos(yaw), s = sin(yaw); return [X * c - Z * s, Y, X * s + Z * c]; }
-function datDang(m: Mau, d: Dang, t: number) {
+export function datDang(m: Mau, d: Dang, t: number) {
   // Tay với không tới món đồ thì rướn cả người theo, như người thật
   if (d.chay === null) { let ru = 0; for (const i of [0, 1] as const) { const p = d.tay[i]; if (!p) continue; const vx = (i ? 11 : -11) + d.nga * 40, vy = -76 + d.nhun * 28, xa = hypot(p[0] - vx, p[1] - vy) - 38; if (xa > 0) ru += (sign(p[0] - vx) * min(xa, 22)) / 62; } if (ru) d.nga += ru * 0.62; }
   const n = m.n, a = n.dich, H0 = n.H, yaw = d.yaw, truoc = cos(yaw) >= 0, q = t + m.lech, L = n.L * n.root.scale.x; m.goc.rotation.y = yaw; thaTayTu(n); const ben = (i: 0 | 1): Ben => ((i === 1) === truoc ? 'T' : 'P');
-  if (d.chay !== null) { buocDi(a, d.chay / TAU, d.mood === 'thuong' ? 1.2 : 3.6, H0); n.ghim = 0; n.bam = 1; }
+  if (d.chay !== null) { buocDi(a, d.chay / TAU, d.toc ?? (d.mood === 'thuong' ? 1.2 : 3.6), H0); n.ghim = 0; n.bam = 1; }
   else {
     // Đứng: dồn chân này sang chân kia, thở, ngó nghiêng rất nhẹ
     the({}, a); n.ghim = 1; n.bam = 0; const ch = d.chan ?? [[-6.4, -3], [6.4, -3]], duoi = max(ch[0][1], ch[1][1]), hx = (ch[0][0] + ch[1][0]) / 2, tam = vao(m, yaw, hx, 0, 0), len = (-(duoi + 3) * m.u) / CS; let ha = d.nhun * 0.6 + 0.012;
@@ -176,26 +181,31 @@ function veDieu(c: Ctx, x: number, y: number, s: number, o: DieuDang): [number, 
 }
 
 const CO = { dang: 'nu', toc: 'duoi' } as const; let taiCo: Promise<void> | null = null;
-const V: VeThat = {
-  thu: veThu, dieu: veDieu,
-  kid(c, x, y, h, look, p) {
+/** Đổi tư thế trò ghi (kiểu tranh phẳng) ra dáng của người thật. Sân 3D cũng dùng chung mấy hàm này. */
+export function dangKid(p: KidPose): Dang {
     const back = p.view === 'back', up = p.arm, r = p.huong ?? 0, yaw = back ? PI - r * 1.25 : r * 1.25, tay = (g: number, k: number): P => [g * (17 + (1 - k) * 3.4), -38 - k * 48], vay = up > 0.7 && !p.running ? sin(performance.now() / 130) * 1.6 : 0;
     const P: P | null = !p.bam && up > (p.running ? 0.45 : 0.12) ? [tay(1, up)[0] + vay, tay(1, up)[1]] : null, reo = !p.running && p.mood === 'cuoi' && up >= 0.95;
-    return ve(c, x, y, h, look, { back, mood: p.mood, nham: !!p.blink, yaw, quay: 0, nga: 0, nhun: 0, tay: [reo ? [-19 - vay, -84] : null, P], nam: up > 0.7 ? 0.25 : 0.4, chay: p.running ? p.stride : null, reo, bam: !!p.bam, noi: !!p.noi, theo: p.huong === undefined, cam: p.cam, camTo: p.camTo, bung: p.bung, siet: p.siet });
-  },
+    return { back, mood: p.mood, nham: !!p.blink, yaw, quay: 0, nga: 0, nhun: 0, tay: [reo ? [-19 - vay, -84] : null, P], nam: up > 0.7 ? 0.25 : 0.4, chay: p.running ? p.stride : null, reo, bam: !!p.bam, noi: !!p.noi, theo: p.huong === undefined, cam: p.cam, camTo: p.camTo, bung: p.bung, siet: p.siet };
+}
+export function dangCo(o: CoDang): Dang { const n = o.nhin ?? 0; return { back: false, mood: o.do_ ? 'thuong' : o.che ? 'cuoi' : 'vui', nham: !!o.che, yaw: n * 0.55, quay: n, nga: 0, nhun: o.che ? 0.12 : 0, tay: o.che ? [[-5, -84], [5, -84]] : o.do_ ? [null, [31, -70]] : [null, null], nam: o.che ? 0.12 : 0.4, chay: null, reo: false, bam: false, noi: !!o.che, theo: false }; }
+export function dangDeo(o: Deo): Dang {
+  const back = o.view === 'back', quay = o.quay ?? 0, T = o.tay, sat = T && hypot(T[0][0] - T[1][0], T[0][1] - T[1][1]) < 18;
+  return { back, mood: o.mood ?? 'vui', nham: !!o.blink, yaw: back ? PI - quay * 0.7 : quay * 0.8, quay, nga: o.nga ?? 0, nhun: kep(o.nhun ?? 0, 0, 1.1), chan: o.chan, tay: T ?? [null, null], nam: sat ? 1 : 0.6, chay: null, reo: false, bam: false, noi: !!o.noi, theo: false, cam: o.cam, camTo: o.camTo, siet: o.siet };
+}
+export { LOOK_CO };
+const V: VeThat = {
+  thu: veThu, dieu: veDieu,
+  kid: (c, x, y, h, look, p) => ve(c, x, y, h, look, dangKid(p)),
   ong(c, x, y, h, t) {
     if (!hinh || hong) return false; const m = layOng(); if (!m) return false; const z = c.getTransform(), tl = (hypot(z.a, z.b) * h) / 80, q = max(0.5, min(5, tl * 1.4)), n = m.n; cuChi(n, 'ngoi', t, true, 'dung'); const v = n.voi.T; v.k = 1; v.p.set(0.2 * n.H, 0.42 * n.H, 0.2 * n.H); v.khuyu.set(0.8, -0.6, -0.2); n.dich[TAY.T + 7] = 1; n.dich[TAY.T + 4] = 0.8; n.mat = { cuoi: 0.8, ha: 0.12 + 0.3 * abs(sin(t * 6)) }; n.nhip(0);
     m.goc.visible = true; m.goc.updateMatrixWorld(true); n.long('T', m.quat.position); m.quat.rotation.set(-0.15, 0.25, -0.35 - sin(t * 2.4) * 0.25); const k: Khung = { x0: -48, y0: -86, x1: 48, y1: 14 }, w = ceil(96 * q), hh = ceil(100 * q); if (w > W || hh > H) { W = max(W, w); H = max(H, hh); hinh.setSize(W, H, false); }
     may.left = k.x0 * m.u; may.right = may.left + (w / q) * m.u; may.top = -k.y0 * m.u; may.bottom = may.top - (hh / q) * m.u; may.updateProjectionMatrix(); hinh.setViewport(0, 0, w, hh); hinh.setScissor(0, 0, w + 4, hh + 4); hinh.render(canh, may); m.goc.visible = false; const s = h / 80; c.drawImage(hinh.domElement, 0, H - hh, w, hh, x + k.x0 * s, y + k.y0 * s, (w / q) * s, (hh / q) * s); return true;
   },
   co(c, x, y, h, o) {
-    if (!sanSang(CO)) { taiCo ??= sanNguoi([[CO.dang, CO.toc]], 20000).then(baoCoNguoi); return false; } const n = o.nhin ?? 0;
-    return ve(c, x, y, h, LOOK_CO, { back: false, mood: o.do_ ? 'thuong' : o.che ? 'cuoi' : 'vui', nham: !!o.che, yaw: n * 0.55, quay: n, nga: 0, nhun: o.che ? 0.12 : 0, tay: o.che ? [[-5, -84], [5, -84]] : o.do_ ? [null, [31, -70]] : [null, null], nam: o.che ? 0.12 : 0.4, chay: null, reo: false, bam: false, noi: !!o.che, theo: false });
+    if (!sanSang(CO)) { taiCo ??= sanNguoi([[CO.dang, CO.toc]], 20000).then(baoCoNguoi); return false; }
+    return ve(c, x, y, h, LOOK_CO, dangCo(o));
   },
-  deo(c, x, y, h, look, o) {
-    const back = o.view === 'back', quay = o.quay ?? 0, T = o.tay, sat = T && hypot(T[0][0] - T[1][0], T[0][1] - T[1][1]) < 18;
-    return ve(c, x, y, h, look, { back, mood: o.mood ?? 'vui', nham: !!o.blink, yaw: back ? PI - quay * 0.7 : quay * 0.8, quay, nga: o.nga ?? 0, nhun: kep(o.nhun ?? 0, 0, 1.1), chan: o.chan, tay: T ?? [null, null], nam: sat ? 1 : 0.6, chay: null, reo: false, bam: false, noi: !!o.noi, theo: false, cam: o.cam, camTo: o.camTo, siet: o.siet });
-  },
+  deo: (c, x, y, h, look, o) => ve(c, x, y, h, look, dangDeo(o)),
 };
 /** Ông ngồi xếp bằng kể chuyện, phe phẩy quạt mo. */
 let ongKe: { n: NguoiThat; goc: Group; quat: Group; u: number } | null = null;

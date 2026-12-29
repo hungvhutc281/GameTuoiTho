@@ -25,5 +25,5 @@ function ve(c: Ctx, o: O, jx: number, jy: number, dung: boolean, moi: boolean, t
 
 /** Cho trò dùng `Joy`: cần nằm sẵn ở góc, chạm chỗ khác thì chạy tới chỗ đó. Kéo bằng chuột thì chỉ hiện trong lúc kéo. */
 export function veJoy(c: Ctx, w: number, h: number, joy: Joy, moi: boolean, t: number, nang = 34) {
-  if (!CHAM && !joy.on) return; const o = choCan(w, h, nang), [x, y] = joy.tam; if (CHAM) joy.o = o; veCan(c, joy.on ? { x, y, r: o.r } : o, joy.x, joy.y, joy.on, moi, t);
+  if (!CHAM && !joy.on) return; const o = choCan(w, h, nang), [x, y] = joy.tam; if (CHAM) joy.o = o; veCan(c, joy.on ? { x, y, r: o.r } : o, joy.rx, joy.ry, joy.on, moi, t);
 }

@@ -5,6 +5,7 @@ import { paintCourt, shade } from '../art/props.ts';
 import { nutTo } from '../art/hoi.ts';
 import { goat } from '../art/que.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import type { San3D } from './san/san-3d.ts';
 import { veJoy } from '../engine/can.ts';
 import { Joy, TAU, clamp, dist, rand } from '../engine/util.ts';
 
@@ -18,7 +19,7 @@ const MUC_DE = { so: [2, 2, 2, 3], tam: [104, 84, 68, 56], chay: [58, 88, 112, 1
 
 export function create(s: Stage): Game {
   const u = Math.min(s.w / 390, s.h / 700), l = Math.min(3, s.level), joy = new Joy();
-  const O = { x: s.w / 2, y: s.h * 0.56, rx: s.w * 0.44, ry: s.h * 0.31 };
+  const O = { x: s.w / 2, y: s.h * 0.56, rx: Math.min(s.w * 0.44, s.h * 0.56), ry: s.h * 0.31 };
   const me = { x: O.x, y: O.y + O.ry * 0.3, nhip: 0, chay: false, dir: 1 };
   const tam = MUC_DE.tam[l] * u;
   let left = GIAY, got = 0, clock = 0, over = false, dem = 0, gia = 6, mach = 0, mo = 0, buoc = 0;
@@ -98,16 +99,40 @@ export function create(s: Stage): Game {
     }
   };
 
+  // ---------- Sân 3D ----------
+  const MAU_DE = ['#fffaf0', '#c98f5a', '#8a8078'], looks = [HOA, TEO, ...FRIENDS];
+  const ve3 = (d: San3D, c: Ctx) => {
+    const n = 14, size = 78 * u; // các bạn nắm tay nhau thành vòng, quay mặt vào trong
+    for (let i = 0; i < n; i++) { const a = (i / n) * TAU - Math.PI / 2, x = O.x + Math.cos(a) * O.rx * 1.06, y = O.y + Math.sin(a) * O.ry * 1.08, nhun = Math.abs(Math.sin(clock * 4 + i)), vui = mach > 0.05; d.deo(x, y, size, looks[i % looks.length], { mood: 'cuoi', nhun: 0.04 + nhun * 0.1, noi: (i + Math.floor(clock * 0.7)) % 4 === 0, tay: vui ? [[-22, -92], [22, -92]] : [[-25, -47 - nhun * 5], [25, -47 - nhun * 5]] }, { yaw: Math.atan2(O.x - x, O.y - y), id: `v${i}`, cao: vui ? nhun * 9 * u : 0 }); }
+    const lao = vo >= 0, ng = lao ? Math.min(1, vo * 7) * 1.15 : nam > 0 ? 1.45 * Math.min(1, nam * 6) : 0;
+    if (ng) d.deo(me.x, me.y, 84 * u, MAT, { mood: nam > 0 ? 'lo' : 'cuoi', tay: [[-13, -88], [13, -88]] }, { yaw: Math.atan2(vx, vy), do_: ng, cao: lao ? Math.sin((vo / 0.3) * Math.PI) * 24 * u : 5 * u, id: 'ta' });
+    else d.kid(me.x, me.y, 84 * u, MAT, { view: 'front', stride: me.nhip, running: me.chay, arm: 0, mood: mach > 0 ? 'cuoi' : 'vui' }, { id: 'ta', yaw: me.chay ? undefined : huongTa, dang: { tay: [[-13 + Math.sin(clock * 3) * 4, -62 - Math.sin(clock * 2.3) * 5], [13 + Math.sin(clock * 2.6) * 4, -62 + Math.sin(clock * 2) * 5]] } });
+    if (me.chay) huongTa = Math.atan2(joy.x, joy.y);
+    des.forEach((q, i) => { if (q.xong > 0 && q.xong < 0.35) return; const duc = l > 0 && i === 1; d.thu(q.x, q.y, (duc ? 56 : 48) * u, q.dir, { ten: 'de', mau: MAU_DE[i % 3], mieng: q.keu > MUC_DE.keu[l] - 0.5 ? 1 : 0, net: q.da > 0 || q.lao > 0 ? 'gian' : undefined, viec: q.xong > 0 ? 'dung' : undefined }, { id: `d${i}`, cao: q.xong > 0 ? Math.abs(Math.sin(clock * 12)) * 9 * u : 0, yaw: q.da > 0 || q.lao > 0 ? Math.atan2(q.da > 0 ? me.x - q.x : q.vx, q.da > 0 ? me.y - q.y : q.vy) : undefined }); if (q.da > 0 && Math.random() < 0.3) d.bui(q.x - q.dir * 14 * u, q.y, 1); });
+    // Khăn bịt mắt: tối dần ra ngoài tầm nhìn
+    const g0 = d.P(me.x, me.y, 34 * u), p = d.man(g0), k = d.tiLe(g0) / d.met; if (mo > 0.02) { const g = c.createRadialGradient(p[0], p[1], tam * 0.6 * k, p[0], p[1], tam * 1.7 * k); g.addColorStop(0, 'rgba(58,14,18,0)'); g.addColorStop(1, `rgba(58,14,18,${[0.66, 0.84, 0.9, 0.93][l] * mo})`); c.fillStyle = g; c.fillRect(0, 0, s.w, s.h); }
+    for (const q of songs) { const v = d.P(q.x, q.y, 24 * u), m = d.man(v), z = d.tiLe(v) / d.met; veSong(c, q, m[0], m[1], Math.max(0.75, z) * u); }
+  };
+  let huongTa = 0;
+  /** Vòng tiếng kêu loang ra, tâm ở (x, y) trên tấm vẽ. */
+  const veSong = (c: Ctx, q: Song, x: number, y0: number, z: number) => {
+    const k = q.t / 1.3, a = (1 - k) * mo; c.globalAlpha = a; c.lineWidth = 5; c.strokeStyle = q.gia ? '#ffb0a0' : '#ffd23f';
+    for (const r of [0, 0.32]) { const e = k - r * 0.6; if (e > 0) { c.beginPath(); c.arc(x, y0, (12 + e * 62) * z, 0, TAU); c.stroke(); } }
+    c.font = `400 ${22 * z}px Bungee, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 5; c.strokeStyle = INK; c.lineJoin = 'round';
+    const chu = q.chu ?? (q.gia ? 'Be… hí hí' : 'Be be!'), y = y0 - (24 + k * 14) * z; c.strokeText(chu, x, y); c.fillStyle = q.gia ? '#ffb0a0' : '#fff3c4'; c.fillText(chu, x, y); c.globalAlpha = 1;
+  };
+  const vach = (c: Ctx) => { c.strokeStyle = 'rgba(255,252,240,.8)'; c.lineWidth = 4; c.setLineDash([10, 9]); c.beginPath(); c.ellipse(O.x, O.y, O.rx, O.ry, 0, 0, TAU); c.stroke(); c.setLineDash([]); };
+
   return {
+    san: { kieu: 'mat', nen: 'nau', lang: 'dinh', met: () => 64.6 * u, khung: () => [O.x - O.rx * 1.12, O.y - O.ry * 1.12, O.x + O.rx * 1.12, O.y + O.ry * 1.12], tron: true, vach, ve: ve3 },
     paint(c, w, h) {
-      paintCourt(c, w, h, h * 0.17, 'nau', 27);
-      c.strokeStyle = 'rgba(255,252,240,.8)'; c.lineWidth = 4; c.setLineDash([10, 9]); c.beginPath(); c.ellipse(O.x, O.y, O.rx, O.ry, 0, 0, TAU); c.stroke(); c.setLineDash([]);
+      paintCourt(c, w, h, h * 0.17, 'nau', 27); vach(c);
     },
     frame(dt, c) {
       step(dt);
       const { w, h } = s;
       if (!over) s.prompt(got === 0 && mong ? (clock < 3 ? 'Kéo ngón tay để đi' : 'Nghe "be be" ở đâu thì chạy tới đó') : mong && got && !daVo ? 'Tới gần thì bấm Vồ, ôm luôn con dê!' : mong && got > 1 && !daMo ? 'Bấm Gõ mõ là con dê nào cũng kêu lên' : '');
-      vong(c, false);
+      if (!s.ve3(c)) { vong(c, false);
       const xep = [{ y: me.y, ve: () => { shade(c, me.x, me.y, 18 * u); const ng = vo >= 0 ? Math.min(1, vo * 7) * 1.15 : nam > 0 ? 1.5 * Math.min(1, nam * 6) : 0; if (ng) { c.save(); c.translate(me.x, me.y - (vo >= 0 ? Math.sin((vo / 0.3) * Math.PI) * 26 * u : 0)); c.rotate(ng * me.dir); kid(c, 0, 0, 84 * u, MAT, { view: 'front', stride: 0, running: false, arm: 1, mood: nam > 0 ? 'lo' : 'cuoi' }); c.restore(); return; } kid(c, me.x, me.y, 84 * u, MAT, { view: 'front', stride: me.nhip, running: me.chay, arm: 0.85, mood: mach > 0 ? 'cuoi' : 'vui' }); } },
         ...des.map((d) => ({ y: d.y, ve: () => { if (d.xong > 0 && d.xong < 0.35) return; shade(c, d.x, d.y, 20 * u); if (d.da > 0) { c.fillStyle = 'rgba(200,170,120,.7)'; for (const q of [0, 1, 2]) { c.beginPath(); c.arc(d.x - d.dir * (22 + q * 9 + ((clock * 60) % 9)) * u, d.y - q * 3 * u, (5 - q) * u, 0, TAU); c.fill(); } } goat(c, d.x + (d.da > 0 ? Math.sin(clock * 50) * 2 * u - d.dir * 6 * u : 0), d.y - (d.xong > 0 ? Math.abs(Math.sin(clock * 12)) * 9 : 0), (l > 0 && d === des[1] ? 67 : 58) * u, d.dir, d.xong > 0 ? 0 : d.nhip, ['#fffaf0', '#c98f5a', '#8a8078'][des.indexOf(d) % 3]); } }))];
       xep.sort((a, b) => a.y - b.y).forEach((q) => q.ve());
@@ -118,14 +143,7 @@ export function create(s: Stage): Game {
         g.addColorStop(0, 'rgba(66,16,20,0)'); g.addColorStop(1, `rgba(66,16,20,${(l === 0 ? 0.86 : 0.95) * mo})`);
         c.fillStyle = g; c.fillRect(0, 0, w, h);
       }
-      for (const q of songs) {
-        const k = q.t / 1.3, a = (1 - k) * mo;
-        c.globalAlpha = a; c.lineWidth = 5; c.strokeStyle = q.gia ? '#ffb0a0' : '#ffd23f';
-        for (const r of [0, 0.32]) { const e = k - r * 0.6; if (e > 0) { c.beginPath(); c.arc(q.x, q.y - 20 * u, (12 + e * 62) * u, 0, TAU); c.stroke(); } }
-        c.font = `400 ${22 * u}px Bungee, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 5; c.strokeStyle = INK; c.lineJoin = 'round';
-        const chu = q.chu ?? (q.gia ? 'Be… hí hí' : 'Be be!'), y = q.y - (44 + k * 14) * u; c.strokeText(chu, q.x, y); c.fillStyle = q.gia ? '#ffb0a0' : '#fff3c4'; c.fillText(chu, q.x, y);
-        c.globalAlpha = 1;
-      }
+      for (const q of songs) veSong(c, q, q.x, q.y - 20 * u, u); }
       if (!over) { veJoy(c, w, h, joy, got === 0 && !me.chay, clock); const a = nut(0), b = nut(1); nutTo(c, a.x, a.y, a.w, a.h, 'Vồ!', voNghi > 0 || nam > 0 ? '#9a8a78' : '#c23a24', nVo, 23); nutTo(c, b.x, b.y, b.w, b.h, moNghi > 0 ? `Mõ ${Math.ceil(moNghi)}` : 'Gõ mõ', moNghi > 0 ? '#9a8a78' : '#1f6f66', nMo, 18); }
     },
     chamMan: true, tam: () => [me.x, me.y - 30 * u],

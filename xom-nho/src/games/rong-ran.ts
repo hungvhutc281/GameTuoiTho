@@ -6,6 +6,8 @@ import { house } from '../art/scenery.ts';
 import { nutTo } from '../art/hoi.ts';
 import { deo } from '../art/nguoi-deo.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import type { San3D } from './san/san-3d.ts';
+import { laThuoc, nhaTranh } from './san/do.ts';
 import { veJoy } from '../engine/can.ts';
 import { Joy, TAU, clamp, dist, pick, rand } from '../engine/util.ts';
 
@@ -108,7 +110,29 @@ export function create(s: Stage): Game {
     else if (go(home, 100 * u)) { doc.prize = null; doc.mode = 'hat'; doc.t = 2; }
   };
 
+  // ---------- Sân 3D ----------
+  let yawDau = Math.PI;
+  const ve3 = (d: San3D, c: Ctx) => {
+    const { w } = s, u = U(), size = 62 * u, tl = tail(), danger = doc.mode === 'duoi' && dist(doc, tl) < 130 * u;
+    d.vat('nha-thay', nhaTranh, d.P(w / 2, top() - 86 * u));
+    if (la.co) { const p = d.P(la.x, la.y); d.vong(p, (0.36 + Math.sin(clock * 5) * 0.04), '#b9f07c', 0.05); d.vat('la', laThuoc, d.P(la.x, la.y, 6 * u + Math.abs(Math.sin(clock * 3)) * 5 * u), clock, 1.25); }
+    if (vai.t > 0) for (let i = 0; i < 5; i++) if (vai.t > i * 0.5) d.vat('la', laThuoc, d.P(vai.x + Math.cos(i * 1.9) * 17 * u, vai.y + Math.sin(i * 1.9) * 15 * u), i, 0.7);
+    if (giang > 0) { d.vong(d.P(head.x, head.y), (74 * u) / d.met, '#b9f07c', 9, 0.2); d.vong(d.P(head.x, head.y), (74 * u) / d.met, '#b9f07c', 0.08); }
+    if (doc.mode === 'duoi') d.vong(d.P(tl.x, tl.y), (25 * u) / d.met, danger ? '#e5482f' : '#ffd23f', 0.06);
+    waiting.forEach((k, i) => { if (k.t > 0) d.kid(k.x, k.y, size * 0.92 * Math.min(1, 0.3 + k.t * 3), k.look, { view: 'front', stride: 0, running: false, arm: 1, mood: 'cuoi' }, { cao: Math.abs(Math.sin(clock * 5 + k.x)) * 5 * u, yaw: Math.atan2(head.x - k.x, head.y - k.y), id: `c${i}` }); });
+    if (head.moving) yawDau = Math.atan2(head.dx, head.dy);
+    for (let i = line.length; i >= 1; i--) { const p = at(i), q = i > 1 ? at(i - 1) : head, x = q.x - p.x, y = q.y - p.y; d.kid(p.x, p.y, size * 0.92, line[i - 1], { view: 'front', stride: head.stride + i, running: head.moving, arm: 0.35, bam: true, noi: doc.mode === 'hat' && i % 3 === 0, mood: i === line.length && danger ? 'lo' : 'vui' }, { yaw: Math.hypot(x, y) > 1 ? Math.atan2(x, y) : yawDau, id: `d${i}` }); }
+    d.kid(head.x, head.y, size * 1.08, BI, { view: 'front', stride: head.stride, running: head.moving, arm: 0.55, noi: doc.mode === 'hat' && doc.t < 6.8, mood: danger ? 'lo' : 'cuoi' }, { yaw: yawDau, id: 'ta', dang: giang > 0 ? { tay: [[-34, -72], [34, -72]] } : undefined });
+    const nhat = doc.mode === 'nhat' && dist(doc, vai) < 6, chay = doc.mode === 'duoi' || doc.mode === 'dat' || doc.mode === 'nhat';
+    if (nhat) d.deo(doc.x, doc.y, size * 1.18, DOCTOR, { nhun: 0.85, nga: Math.sin(clock * 5) * 0.06, tay: [[-13 + Math.sin(clock * 9) * 4, -14], [13 - Math.sin(clock * 9) * 4, -14]], mood: 'cuoi' }, { id: 'thay' });
+    else d.kid(doc.x, doc.y, size * 1.18, DOCTOR, { view: 'front', stride: doc.stride, running: chay, arm: 0, noi: doc.mode === 'hat' && doc.t >= 6.8, mood: doc.mode === 'choang' ? 'lo' : doc.mode === 'duoi' ? 'cuoi' : 'thuong' }, { id: 'thay', dang: doc.mode === 'duoi' ? { tay: [[-15, -70], [15, -70]] } : undefined });
+    if (doc.prize) d.kid(doc.x + 18 * u, doc.y + 6 * u, size * 0.9, doc.prize, { view: 'front', stride: doc.stride, running: true, arm: 0, mood: 'lo' }, { id: 'bat' });
+    if (doc.mode === 'choang') for (let i = 0; i < 3; i++) { const a = clock * 7 + (i * TAU) / 3; d.qua(d.P(doc.x + Math.cos(a) * 15 * u, doc.y + Math.sin(a) * 15 * u, size * 1.26), 0.06, '#ffd23f'); }
+    if (!over && doc.mode === 'hat') { const thay = doc.t >= 6.8, o = thay ? doc : head, q = d.man(d.P(o.x, o.y, size * (thay ? 1.3 : 1.2))); speech(c, thay ? 'Thầy có nhà!' : SONG[verse], q[0], q[1], w); }
+  };
+
   return {
+    san: { kieu: 'mat', nen: 'co', lang: 'dong', met: () => 51.5 * U(), khung: () => [16, top() + 10, s.w - 16, s.h - 10], sat: s.h > s.w ? 0.68 : 0.8, theo: 0.62, ve: ve3 },
     paint(c, w, h) {
       paintCourt(c, w, h, h * 0.24, 'co', 82);
       house(c, w * 0.3, h * 0.285, w * 0.4, { tv: false });
@@ -119,6 +143,7 @@ export function create(s: Stage): Game {
       const { w } = s, u = U(), size = 62 * u;
       const crew: { x: number; y: number; draw: () => void }[] = [];
       const tl = tail(), danger = doc.mode === 'duoi' && dist(doc, tl) < 130 * u;
+      if (!s.ve3(c)) {
       if (la.co) { c.strokeStyle = 'rgba(185,240,124,.9)'; c.lineWidth = 3; c.beginPath(); c.ellipse(la.x, la.y, (17 + Math.sin(clock * 5) * 2) * u, 8 * u, 0, 0, TAU); c.stroke(); veLa(c, la.x, la.y, 17 * u); }
       if (vai.t > 0) for (let i = 0; i < 5; i++) if (vai.t > i * 0.5) veLa(c, vai.x + Math.cos(i * 1.9) * 17 * u, vai.y + Math.sin(i * 1.9) * 8 * u, 9 * u);
       if (giang > 0) { c.strokeStyle = '#b9f07c'; c.lineWidth = 5; c.fillStyle = 'rgba(185,240,124,.18)'; c.beginPath(); c.ellipse(head.x, head.y, 74 * u, 32 * u, 0, 0, TAU); c.fill(); c.stroke(); }
@@ -140,7 +165,7 @@ export function create(s: Stage): Game {
       if (!over && doc.mode === 'hat') {
         if (doc.t < 6.8) speech(c, SONG[verse], head.x, head.y - size * 1.12, w);
         else speech(c, 'Thầy có nhà!', doc.x, doc.y - size * 1.22, w);
-      }
+      } }
       if (!over) { veJoy(c, w, s.h, joy, !seen, clock); const a = nut(0), b = nut(1); nutTo(c, a.x, a.y, a.w, a.h, 'Giang tay!', giangNghi > 0 ? '#9a8a78' : '#c23a24', nG, 20); if (thuoc) nutTo(c, b.x, b.y, b.w, b.h, 'Vãi lá thuốc', '#3f8a3a', nT, 18); }
       if (!over) s.prompt(!seen ? 'Kéo để dắt đoàn đi đón bạn' : danger ? 'Quay lại che đuôi, giang tay ra!' : soGiang < 1 && doc.mode === 'duoi' ? 'Thầy tới gần thì chạm Giang tay!' : '', danger);
     },

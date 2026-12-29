@@ -6,6 +6,9 @@ import { FRIENDS, HOA, INK, TEO, kid, type Ctx } from '../art/figures.ts';
 import { deo } from '../art/nguoi-deo.ts';
 import { paintCourt, shade } from '../art/props.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import type { San3D } from './san/san-3d.ts';
+import type { V3 } from '../stories/clay.ts';
+import { manhNgoi } from './san/do.ts';
 import { TAU, clamp, lerp, rand } from '../engine/util.ts';
 
 /** Các hàng ô từ gần tới xa; hàng hai ô thì đáp cả hai chân. */
@@ -55,7 +58,7 @@ export function create(s: Stage): Game {
   let bayTrung = false;
   const viTri = () => { const n = HANG.length, k = (chay * LUOT.ngoi[l]) % (n * 2); return clamp(k < n ? k : n * 2 - k, 0, n - 0.001); };
 
-  const cham = (px: number, py: number) => {
+  const cham = (px: number, py: number): void | false => {
     if (over || pha === 'nga' || pha === 'mung' || pha === 'bay') return;
     if (pha === 'nem') { if (t > 0.25) nem(); return; }
     if (bay < 1) { if (bay > 0.45) cho = [px, py]; return; }
@@ -78,6 +81,7 @@ export function create(s: Stage): Game {
       if (q.r === hang) continue;
       nga(n === muc ? 'Ô có ngói mà!' : 'Lộn ô rồi!'); return;
     }
+    return false; // chạm ra ngoài ô thì để xoay máy quay
   };
   let giam = false;
 
@@ -120,20 +124,42 @@ export function create(s: Stage): Game {
 
   const chuO = (c: Ctx, n: number) => { const q = o(n); c.fillText(n === 9 ? 'TRĂNG' : String(n), q.x + q.w / 2, q.y + q.h * 0.32); };
 
+  // ---------- Sân 3D ----------
+  const vach = (c: Ctx) => {
+    c.strokeStyle = '#fffdf6'; c.fillStyle = 'rgba(255,253,246,.13)'; c.lineWidth = 4.5; c.lineJoin = 'round';
+    for (const n of HANG.flat()) { const q = o(n); c.beginPath(); if (n === 9) { c.moveTo(q.x - q.w * 0.3, q.y + q.h); c.bezierCurveTo(q.x - q.w * 0.3, q.y - q.h * 0.25, q.x + q.w * 1.3, q.y - q.h * 0.25, q.x + q.w * 1.3, q.y + q.h); c.closePath(); } else c.rect(q.x, q.y, q.w, q.h); c.fill(); c.stroke(); }
+    c.fillStyle = 'rgba(255,253,246,.92)'; c.textAlign = 'center'; c.textBaseline = 'middle'; for (const n of HANG.flat()) { c.font = `400 ${rh * (n === 9 ? 0.24 : 0.34)}px Bungee, sans-serif`; chuO(c, n); }
+    c.beginPath(); c.moveTo(s.w * 0.24, y0 + 9); c.lineTo(s.w * 0.76, y0 + 9); c.stroke();
+  };
+  let tay3: V3 = [0, 1, 0];
+  const ve3 = (d: San3D, c: Ctx) => {
+    const r = ke(), nhat = pha === 'di' && phaiNhat(), sang = l === 0 || s.fresh, size = 104 * u, to = (n: number, mau: string, mo: number) => { const q = o(n); d.o(q.x + 3, q.y + 3, q.w - 6, q.h - 6, mau, mo); };
+    [[-2.2, 0.3, TEO], [2.2, 0.42, FRIENDS[4]], [-2.25, 0.68, FRIENDS[2]]].forEach(([dx, y, look], i) => d.tu(s.w / 2 + (dx as number) * 80 * u, s.h * (y as number), 94 * u, look as typeof TEO, pha === 'mung' ? 'reo' : i === 1 ? 'chi' : 'votay', { yaw: (dx as number) < 0 ? 1.3 : -1.3, id: `x${i}`, noi: i === 2 || pha === 'nga', net: pha === 'nga' ? 'cuoi2' : 'vui2' }));
+    if (pha === 'nem') { to(muc, '#ffd23f', 0.35 + 0.2 * Math.sin(clock * 7)); const v = Math.min(HANG.length - 1, Math.floor(viTri())); for (const n of HANG[v]) to(n, v === hangNgoi() ? '#8ff07c' : '#fffdf6', v === hangNgoi() ? 0.85 : 0.6); }
+    else if (pha === 'di' && sang && bay >= 1 && !nhat && r >= 0) for (const n of HANG[r]) if (n !== muc) to(n, '#ffd23f', 0.42 + 0.22 * Math.sin(clock * 8));
+    if (pha !== 'nem' && pha !== 'mung' && !cam) { const k = pha === 'bay' ? clamp(t / 0.5, 0, 1) : 1, b = d.P(ngoi.x, ngoi.y, 1.5), p: V3 = [lerp(tay3[0], b[0], k), lerp(tay3[1], b[1], k) + Math.sin(k * Math.PI) * 0.6, lerp(tay3[2], b[2], k)]; d.vat('ngoi', manhNgoi, p, [pha === 'bay' ? k * 9 : 0, 0.6 + k * 5, 0]); if (nhat) d.vong([p[0], 0, p[2]], 0.26 + 0.05 * Math.sin(clock * 9), '#ffd23f', 0.05); }
+    const cao = Math.sin(clamp(bay, 0, 1) * Math.PI) * 34 * u + (pha === 'mung' ? Math.abs(Math.sin(t * 9)) * 16 * u : 0), mot = pha === 'di' && !hai, lac = Math.sin(clock * (8 + nghieng * 9)) * (0.03 + nghieng * 0.3), truoc = ve || pha === 'mung' || pha === 'nga', o_ = { yaw: truoc ? 0 : Math.PI, cao, id: 'hoa', do_: pha === 'nga' ? Math.min(1.35, t * 6) : undefined };
+    const n = pha === 'nem' || pha === 'bay' ? d.deo(x, y, size, HOA, { nhun: 0.14, nga: pha === 'bay' ? 0 : 0.06, chan: [[-7, -5], [7, -2]], tay: [[-22, -44], pha === 'bay' ? [15, -80] : [28, -52 - 6 * Math.sin(clock * 5)]], mood: 'vui' }, o_)
+      : mot || bay < 1 ? d.deo(x, y, size, HOA, { nhun: bay < 1 ? 0.05 : 0.16, nga: mot ? lac : 0, chan: [[-3, -3], [6, bay < 1 && hai ? -9 : -25]], tay: [[-27, -56 - 6 * Math.sin(clock * 6)], [27, -56 + 6 * Math.sin(clock * 6)]], mood: can < 0.4 ? 'lo' : 'vui' }, o_)
+      : d.kid(x, y, size, HOA, { view: 'front', stride: 0, running: false, arm: pha === 'mung' ? 1 : 0.6, mood: pha === 'nga' ? 'lo' : pha === 'mung' ? 'cuoi' : can < 0.4 ? 'lo' : 'vui' }, o_);
+    if (n && (pha === 'nem' || cam)) { tay3 = n.tay(truoc ? 0 : 1); d.vat('ngoi', manhNgoi, [tay3[0], tay3[1] - 0.02, tay3[2]], [1.1, truoc ? 0 : Math.PI, 0.2]); }
+    if (pha === 'di' && hang >= 0 && bay >= 1) { const q = d.man(d.P(x, y, size * 1.22)); thanh(c, q[0], q[1], Math.max(u, 0.7)); }
+  };
+  /** Thanh thăng bằng. */
+  const thanh = (c: Ctx, tx: number, by: number, u: number) => { const bw = 58 * u; c.fillStyle = 'rgba(43,29,21,.6)'; c.beginPath(); c.roundRect(tx - bw / 2 - 2, by - 2, bw + 4, 12 * u + 4, 7); c.fill(); c.fillStyle = can > 0.5 ? '#8fc06a' : can > 0.25 ? '#f2bd3a' : '#dd5a44'; c.beginPath(); c.roundRect(tx - bw / 2, by, Math.max(4, bw * can), 12 * u, 6); c.fill(); };
+
   return {
+    san: { kieu: 'mat', nen: 'gach', lang: 'nha', met: () => 80 * u, khung: () => { const q = o(9), W = Math.max(rong(3) * 2.1, 3.2 * 80 * u); return [s.w / 2 - W / 2, q.y, s.w / 2 + W / 2, nha.y + 14 * u]; }, rong: () => { const W = 5.6 * 80 * u; return [s.w / 2 - W / 2, y1 - 30 * u, s.w / 2 + W / 2, nha.y + 30 * u]; }, sat: s.h > s.w ? 0.86 : 0.95, theo: 0.4, vach, ve: ve3 },
     paint(c, w, h) {
       paintCourt(c, w, h, h * 0.13, 'gach', 77);
       for (const [px, look] of [[0.12, TEO], [0.88, FRIENDS[4]], [0.1, FRIENDS[2]]] as const) kid(c, w * px, h * (px === 0.1 ? 0.62 : 0.4), 92 * u, look, { view: 'front', stride: 0, running: false, arm: 0.6, mood: 'cuoi' });
-      c.strokeStyle = '#fffdf6'; c.fillStyle = 'rgba(255,253,246,.13)'; c.lineWidth = 4.5; c.lineJoin = 'round';
-      for (const n of HANG.flat()) { const q = o(n); c.beginPath(); if (n === 9) { c.moveTo(q.x - q.w * 0.3, q.y + q.h); c.bezierCurveTo(q.x - q.w * 0.3, q.y - q.h * 0.25, q.x + q.w * 1.3, q.y - q.h * 0.25, q.x + q.w * 1.3, q.y + q.h); c.closePath(); } else c.rect(q.x, q.y, q.w, q.h); c.fill(); c.stroke(); }
-      c.fillStyle = 'rgba(255,253,246,.92)'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      for (const n of HANG.flat()) { c.font = `400 ${rh * (n === 9 ? 0.24 : 0.34)}px Bungee, sans-serif`; chuO(c, n); }
-      c.beginPath(); c.moveTo(w * 0.24, y0 + 9); c.lineTo(w * 0.76, y0 + 9); c.stroke();
+      vach(c);
     },
     frame(dt, c) {
       step(dt);
       const r = ke(), nhat = pha === 'di' && phaiNhat(), sang = l === 0 || s.fresh;
       if (!over) s.prompt(pha === 'nem' ? `Chạm khi vệt sáng tới ô ${muc === 9 ? 'trăng' : muc}` : pha === 'di' && s.fresh ? (nhat ? 'Chạm miếng ngói để nhặt' : hang < 0 && !ve ? 'Chạm từng ô để nhảy, chừa ô có ngói' : '') : nhat ? 'Nhặt ngói!' : '', nhat);
+      if (s.ve3(c)) return;
       const to = (n: number, col: string) => { const q = o(n); c.fillStyle = col; c.fillRect(q.x + 3, q.y + 3, q.w - 6, q.h - 6); };
       if (pha === 'nem') { to(muc, `rgba(255,210,63,${0.35 + 0.2 * Math.sin(clock * 7)})`); const v = Math.min(HANG.length - 1, Math.floor(viTri())); for (const n of HANG[v]) to(n, v === hangNgoi() ? 'rgba(143,240,124,.85)' : 'rgba(255,253,246,.62)'); }
       else if (pha === 'di' && sang && bay >= 1 && !nhat && r >= 0) for (const n of HANG[r]) if (n !== muc) to(n, `rgba(255,210,63,${0.42 + 0.22 * Math.sin(clock * 8)})`);
@@ -153,10 +179,10 @@ export function create(s: Stage): Game {
       else kid(c, 0, 0, size, HOA, { view, ...do_, stride: 0, running: false, arm: pha === 'mung' ? 1 : 0.6, mood: pha === 'nga' ? 'lo' : pha === 'mung' ? 'cuoi' : can < 0.4 ? 'lo' : 'vui' });
       c.restore(); if (pha === 'nem') tayN = tayO(x, y, size, 1);
       if (pha === 'di' && hang >= 0 && bay >= 1) { // thanh thăng bằng
-        const bw = 58 * u, by = y - size - 16 * u; c.fillStyle = 'rgba(43,29,21,.6)'; c.beginPath(); c.roundRect(x - bw / 2 - 2, by - 2, bw + 4, 12 * u + 4, 7); c.fill();
-        c.fillStyle = can > 0.5 ? '#8fc06a' : can > 0.25 ? '#f2bd3a' : '#dd5a44'; c.beginPath(); c.roundRect(x - bw / 2, by, Math.max(4, bw * can), 12 * u, 6); c.fill();
+        thanh(c, x, y - size - 16 * u, u);
       }
     },
+    soi: () => { const r = ke(), q = HANG[r] ? giua(r, muc) : nha; return { pha, muc, hang, ve, cam, r, dich: hangNgoi(), v: Math.floor(viTri()), nhat: phaiNhat(), oKe: [q.x, q.y], ngoi, got, mang, bay, over }; },
     down: cham, tam: () => [lerp(s.w / 2, x, 0.6), pha === 'nem' ? Math.min(s.h * 0.78, o(muc).y + rh * 0.5 + s.h * 0.14) : lerp(s.h * 0.5, y - 50 * u, 0.75)],
     space(k) { if (k && pha === 'nem') cham(0, 0); },
   };

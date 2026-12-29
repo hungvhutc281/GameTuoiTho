@@ -9,6 +9,8 @@ import { areca, banana, bamboo, cloud, house, seeded, sky } from '../art/scenery
 import { DUNG_DANG, hatChu } from '../engine/dong-dao.ts';
 import { NGUOI } from '../engine/nguoi.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import type { San3D } from './san/san-3d.ts';
+import { gieng, vungNuoc } from './san/do.ts';
 import { TAU, clamp, lerp } from '../engine/util.ts';
 
 /** Một chữ trong câu hát. `loai`: 0 chỉ hát, 1 vung tay, 2 ngồi thụp, 3 câu lừa, đừng ngồi, 4 nhảy qua vũng nước. */
@@ -40,7 +42,7 @@ export function create(s: Stage): Game {
     clock += dt; vui = Math.max(0, vui - dt); cuoi = Math.max(0, cuoi - dt); lun[0] = Math.max(0, lun[0] - dt * 5); lun[1] = Math.max(0, lun[1] - dt * 5); lun[2] = Math.max(0, lun[2] - dt * 5); nhayT = Math.max(0, nhayT - dt * 2.2); uot = Math.max(0, uot - dt); vung = lerp(vung, vungDich, Math.min(1, dt * 11)); ngoi = lerp(ngoi, ngoiDich, Math.min(1, dt * 13)); if (ngoiDich && (lech += dt) > 0.75) { ngoiDich = 0; lech = 0; } if (!ngoiDich) lech = 0;
     if (over) return; t += dt;
     while (i < ds.length && ds[i].t <= t) { const k = ds[i++]; hatChu(k.chu, 'tranh', { to: k.loai ? 0.62 : 0.4 }); if (k.loai !== 2) phat('buoc', { to: 0.24 }); if (k.loai === 1) sfx.drum(0.22); if (k.loai === 2) sfx.drum(0.6); if (k.loai === 3) phat('cuoi', { to: 0.35 }); }
-    for (const k of ds) if (k.loai && !k.xong && t - k.t > W) { if (k.loai === 3) k.xong = 1; else { k.xong = -1; if (k.loai === 4) { uot = 1.2; sfx.splash(); s.puff(s.w / 2, Y(), 14, 7, '#6fb4d8'); } mat(k.loai === 2 ? 'Quên ngồi rồi!' : k.loai === 4 ? 'Ùm! Giẫm vào vũng nước!' : 'Lỡ một nhịp'); if (over) return; } }
+    for (const k of ds) if (k.loai && !k.xong && t - k.t > W) { if (k.loai === 3) k.xong = 1; else { k.xong = -1; if (k.loai === 4) { uot = 1.2; sfx.splash(); if (!s.san) s.puff(s.w / 2, Y(), 14, 7, '#6fb4d8'); } mat(k.loai === 2 ? 'Quên ngồi rồi!' : k.loai === 4 ? 'Ùm! Giẫm vào vũng nước!' : 'Lỡ một nhịp'); if (over) return; } }
     if (t > dich - 1.4 && ds[ds.length - 1].t < t) { soan(dich); }
     while (ds.length > 40 && i > 36 && ds[36].t > ds[0].t && ds[35].t < t - 0.8) { ds.splice(0, 36); i -= 36; }
     dau = i;
@@ -54,7 +56,24 @@ export function create(s: Stage): Game {
     if (sau.length) chuThuong(c, sau.map((q) => ((q.loai === 2 || q.loai === 3) && l ? '…' : q.chu)).join(' '), w / 2, y0 + H0 * 0.86, Math.min(16, w * 0.042), '#8a6f4d');
   };
 
+  // ---------- Sân 3D: cả bọn nắm tay đi vòng quanh sân, máy quay đi giật lùi phía trước ----------
+  const M = () => H() / 1.3, RR = 4.2, V = 0.95; let quang = 0;
+  const cho = (q: number, ngang = 0): [number, number] => { const a = q / RR, r = RR * M() + ngang; return [s.w / 2 + Math.sin(a) * r, Y() - Math.cos(a) * r]; };
+  const ve3 = (d: San3D, _c: Ctx, dt: number) => {
+    const H1 = H(), n = 5, b = H1 * 0.38, di = !over && t > -0.5; if (di) quang += V * dt; const yaw = Math.PI / 2 - quang / RR;
+    d.vat('gieng', gieng, d.P(s.w / 2, Y()), 0.4);
+    for (const k of ds) if (k.loai === 4) { const con = k.t - t; if (con > D * 9 || con < -1.6) continue; const q = quang + con * V, p = cho(q); d.vat('vung', vungNuoc, d.P(p[0], p[1]), Math.PI / 2 - q / RR, 1); }
+    const cao4 = Math.sin(Math.min(1, nhayT) * Math.PI) * H1 * 0.3, len = Math.max(0, vung), lui = Math.max(0, -vung), tay = (g: number): [number, number] => [g * (b / H1) * 53, lerp(lerp(-40, -66, len), -46, lui * 0.5) + ngoi * 16];
+    for (let k = 0; k < n; k++) { // ngón tay hai bạn cạnh nhau chạm nhau, bạn ngoài cùng vung tay một mình
+      const p = cho(quang, -(k - (n - 1) / 2) * b), look = NGUOI[[3, 1, 0, 2, 4][k]].look, T: [[number, number], [number, number]] = [k ? tay(-1) : [-20, -40 - len * 20 + ngoi * 14], k < n - 1 ? tay(1) : [20, -40 - len * 20 + ngoi * 14]], mood = vui > 0 || cuoi > 0 ? 'cuoi' : 'vui', h = H1 * (k === 2 ? 1.05 : 0.97), o = { yaw, id: `b${k}`, cao: cao4 * (1 - Math.abs(k - 2) * 0.08) };
+      if (di && ngoi < 0.08 && cao4 < 2) d.kid(p[0], p[1], h, look, { view: 'front', stride: 0, running: true, arm: 0, mood, noi: t > 0 }, { ...o, dang: { chay: (quang / 1.02 + (k % 2) * 0.5) * TAU, toc: 1.25, tay: T, nga: vung * 0.05 } });
+      else d.deo(p[0], p[1], h, look, { nhun: ngoi, nga: vung * 0.07, tay: T, chan: cao4 > 2 ? [[-9, -9], [9, -2]] : [[-7, -3], [7, -3]], mood, noi: !over && t > 0 }, o);
+      if (uot > 1.1) for (let i = 0; i < 3; i++) d.k.tron.them(d.P(p[0], p[1])[0], 0.1, d.P(p[0], p[1])[2], (Math.random() - 0.5) * 3, 2 + Math.random() * 1.6, (Math.random() - 0.5) * 3, 0.06, '#8ecbe6', 0.6);
+    }
+  };
   return {
+    san: { kieu: 'mat', nen: 'co', lang: 'nha', nghieng: 17, met: M, rong: () => { const r = 7.4 * M(); return [s.w / 2 - r, Y() - r, s.w / 2 + r, Y() + r]; }, khung: () => { const r = 1.85 * M(); return [s.w / 2 - r, Y() - r * 0.3, s.w / 2 + r, Y() + r * 0.3]; }, cao: 1.45, sat: 1, theo: 1, le: [0.4, 0.19], quay: () => Math.PI / 2 - quang / RR,
+      vach: (c) => { c.strokeStyle = '#cfa06b'; c.lineWidth = 3.6 * M(); c.beginPath(); c.arc(s.w / 2, 0 + Y(), RR * M(), 0, TAU); c.stroke(); c.strokeStyle = 'rgba(160,112,66,.35)'; c.lineWidth = 0.12 * M(); for (const q of [-0.9, 0.9]) { c.beginPath(); c.arc(s.w / 2, Y(), (RR + q) * M(), 0, TAU); c.stroke(); } }, ve: ve3 },
     nhieuTay: true,
     paint(c, w, h) {
       sky(c, w, h * 0.5, [[0, '#8ed0ea'], [1, '#fdeec4']]); cloud(c, w * 0.2, h * 0.13, w * 0.24); cloud(c, w * 0.82, h * 0.1, w * 0.2); hills(c, w, h * 0.47, h * 0.09, '#8fb98a', seeded(5)); paddies(c, w, h * 0.46, h, seeded(8));
@@ -63,6 +82,7 @@ export function create(s: Stage): Game {
     },
     frame(dt, c) {
       step(dt); const { w, h } = s, y = Y(), H1 = H(), n = 5, d = Math.min(w * 0.19, H1 * 0.46);
+      if (!s.ve3(c)) {
       for (let k = 0; k < 9; k++) { const z = (k / 9 + clock * (over ? 0 : 0.11)) % 1, q = z * z, yy = lerp(h * 0.5, h * 1.02, q), g = k % 2 ? 1 : -1, x = w / 2 + g * w * (0.05 + q * (0.42 + (k % 3) * 0.1)); c.fillStyle = k % 3 ? '#6f9a4a' : '#f4d35e'; c.beginPath(); c.ellipse(x, yy, 3 + q * 15, 2 + q * 5, 0, 0, TAU); c.fill(); }
       for (const k of ds) if (k.loai === 4) { // vũng nước trôi lại gần, đúng nhịp nhảy thì tới chân
         const con = k.t - t, xa = D * 9; if (con > xa || con < -0.7) continue; const q = 1 - con / xa, z = Math.min(1.25, q * q), yy = lerp(h * 0.505, y, z), rx = lerp(w * 0.05, w * 0.47, z), ry = Math.max(2, rx * 0.17); if (yy > h) continue;
@@ -70,7 +90,7 @@ export function create(s: Stage): Game {
       }
       const cao4 = Math.sin(Math.min(1, nhayT) * Math.PI) * H1 * 0.3, len = Math.max(0, vung), lui = Math.max(0, -vung), tay = (g: number): [number, number] => [g * (d / H1) * 50, lerp(lerp(-40, -66, len), -46, lui * 0.5) + ngoi * 16]; const nh = 1 - clamp(Math.abs(t < 0 ? 1 : 0), 0, 1);
       for (let k = 0; k < n; k++) { const x = w / 2 + (k - (n - 1) / 2) * d, p = NGUOI[[3, 1, 0, 2, 4][k]], b = Math.sin(clock * (Math.PI / D0) + k * 0.4) * 5 * nh; shade(c, x, y, H1 * 0.15 * (1 - cao4 / H1)); if (uot > 0) { c.fillStyle = 'rgba(111,180,216,.85)'; for (let i = 0; i < 3; i++) { const q = (1.2 - uot) * 1.4, a = -Math.PI / 2 + (i - 1) * 0.7; c.beginPath(); c.arc(x + Math.cos(a) * q * 34, y - 10 + Math.sin(a) * q * 44 + q * q * 40, 4, 0, TAU); c.fill(); } }
-        deo(c, x, y - cao4 * (1 - Math.abs(k - 2) * 0.08), H1 * (k === 2 ? 1.05 : 0.97), p.look, { nhun: ngoi, nga: vung * 0.07, tay: [k ? tay(-1) : [-20, -40 - len * 20 + ngoi * 14], k < n - 1 ? tay(1) : [20, -40 - len * 20 + ngoi * 14]], chan: cao4 > 2 ? [[-9, -9], [9, -2]] : [[-7, -3 - Math.max(0, b) * (1 - ngoi)], [7, -3 - Math.max(0, -b) * (1 - ngoi)]], mood: vui > 0 || cuoi > 0 ? 'cuoi' : 'vui', noi: !over && t > 0 }); }
+        deo(c, x, y - cao4 * (1 - Math.abs(k - 2) * 0.08), H1 * (k === 2 ? 1.05 : 0.97), p.look, { nhun: ngoi, nga: vung * 0.07, tay: [k ? tay(-1) : [-20, -40 - len * 20 + ngoi * 14], k < n - 1 ? tay(1) : [20, -40 - len * 20 + ngoi * 14]], chan: cao4 > 2 ? [[-9, -9], [9, -2]] : [[-7, -3 - Math.max(0, b) * (1 - ngoi)], [7, -3 - Math.max(0, -b) * (1 - ngoi)]], mood: vui > 0 || cuoi > 0 ? 'cuoi' : 'vui', noi: !over && t > 0 }); } }
       s.tren(c, () => dai(c)); const bh = s.h - 14 - nutY(); const sapNhay = ds.some((k) => k.loai === 4 && !k.xong && k.t - t < D * 2 && k.t - t > -W); nutTo(c, 10, nutY(), w * 0.42 - 14, bh, 'Vung tay', '#1f6f66', lun[0], 21); nutTo(c, w * 0.42 + 2, nutY(), w * 0.29 - 8, bh, 'Nhảy', sapNhay ? '#2f8fd0' : '#2f6fa4', lun[2], 22); nutTo(c, w * 0.71, nutY(), w * 0.29 - 10, bh, 'Ngồi', '#c23a24', lun[1], 22);
       if (t < 0 && !over) s.tren(c, () => chuVien(c, t < -0.8 ? 'Nắm tay nhau nào' : 'Đi!', w / 2, h * 0.47, 28));
       if (!over) s.prompt(s.fresh && vong < 2 && t < D * 14 ? 'Ô vàng: vung tay. Ô đỏ: ngồi thụp' : soNhay < 2 && ds.some((k) => k.loai === 4 && !k.xong && k.t - t < D * 7 && k.t > t) ? 'Có vũng nước! Tới ô xanh thì chạm Nhảy' : '');
@@ -79,7 +99,7 @@ export function create(s: Stage): Game {
     space(d) { if (d) bam(1); },
     phim(_x, y) { if (y > 0) bam(2); else if (y < 0) bam(3); },
     phu(_k, d) { if (d) bam(3); },
-    chamMan: true, tam: () => [s.w / 2, Y() - H() * 0.5],
+    chamMan: true, tam: () => (s.san ? cho(quang) : [s.w / 2, Y() - H() * 0.5]),
     soi: () => { const k = ds.find((q) => q.loai && !q.xong && t - q.t < W); return { k: k ? { con: k.t - t, loai: k.loai, id: k } : null, D, y: nutY() + 30, over }; },
   };
 }

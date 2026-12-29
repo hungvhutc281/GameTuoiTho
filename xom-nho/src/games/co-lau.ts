@@ -8,6 +8,8 @@ import { paintCourt, reed, shade } from '../art/props.ts';
 import { seeded } from '../art/scenery.ts';
 import { buffalo } from '../art/que.ts';
 import { play, type Game, type Info, type Stage } from '../engine/shell.ts';
+import type { San3D } from './san/san-3d.ts';
+import { buiLau, laCoDo } from './san/do.ts';
 import { TAU, clamp, dist, rand } from '../engine/util.ts';
 
 const OURS: KidLook[] = [{ shirt: '#d3462f', shorts: '#5b3a24', skin: '#e3ae7e' }, { shirt: '#d3462f', shorts: '#39344e', skin: '#c98a58' }, { shirt: '#d3462f', shorts: '#4a5b3c', skin: '#efbd8f', bow: true }];
@@ -112,8 +114,26 @@ export function create(s: Stage): Game {
 
   const flag = (c: Ctx, x: number, y: number, h: number) => reed(c, x, y, h, Math.sin(clock * 3) * 4, '#d3262f');
 
+  // ---------- Sân 3D ----------
+  const vach = (c: Ctx) => { const { w, h } = s; c.fillStyle = 'rgba(211,70,47,.2)'; c.fillRect(10, base, w - 20, h - base - 4); c.strokeStyle = 'rgba(255,252,240,.9)'; c.lineWidth = 4; c.setLineDash([12, 9]); c.beginPath(); c.moveTo(10, base); c.lineTo(w - 10, base); c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(flagHome.x, flagHome.y, 27 * u, 0, TAU); c.stroke(); };
+  const ve3 = (d: San3D) => {
+    const size = 84 * u, M = d.met;
+    mates.forEach((m) => { if (!m.path.length) return; let xa = 0, cu: P = m; for (const p of m.path) { xa += dist(cu, p); cu = p; if (xa > 11 * u) { xa = 0; d.qua(d.P(p.x, p.y, 2 * u), [0.1, 0.03, 0.1], '#fffbe0'); } } const e = m.path[m.path.length - 1]; d.vong(d.P(e.x, e.y), 0.17, '#d3262f', 1); d.vong(d.P(e.x, e.y), 0.21, '#fffdf6', 0.04); });
+    if (carrier < 0) { d.vat('co-do', laCoDo, d.P(flagHome.x, flagHome.y), 0.3 + Math.sin(clock * 1.6) * 0.14, 1.1); if (!over) d.chi(d.P(flagHome.x, flagHome.y), 1.75); }
+    bushes.forEach((b, i) => { for (let k = 0; k < 3; k++) { const a = k * 2.1 + i; d.vat(`lau${k}`, buiLau(k), d.P(b.x + Math.cos(a) * b.r * 0.42, b.y + Math.sin(a) * b.r * 0.34), a, [b.r / M / 1.35, 0.78 + Math.sin(clock * 1.4 + i + k) * 0.02, b.r / M / 1.35]); } });
+    { const cuoi = trau.ai >= 0, g = d.thu(trau.x, trau.y, 62 * u, trau.dir, { ten: 'trau' }, { id: 't' }), p = d.P(trau.x, trau.y); if (!cuoi && trau.nghi <= 0) d.vong(p, 0.95 + Math.sin(clock * 5) * 0.05, '#ffd23f', 0.07);
+      if (cuoi && g) { const yaw = g.rotation.y, k = d.tu(trau.x, trau.y, size, OURS[trau.ai], 'cuoi', { yaw, cao: 62 * u * 0.85 - size * 0.47, id: `m${trau.ai}`, net: 'cuoi2' }); if (k && trau.ai === carrier) { const t = k.tay(1); d.vat('co-do', laCoDo, [t[0], t[1] - 0.2, t[2]], 0.4); } const e = d.P(trau.x, trau.y, 62 * u * 2.1), z = d.man(e), v = clamp(trau.t / 6.5, 0, 1), c = cv; if (c && z[2]) { c.fillStyle = INK; c.fillRect(z[0] - 25, z[1] - 4, 50, 8); c.fillStyle = v < 0.3 ? '#ff7a5c' : '#ffd23f'; c.fillRect(z[0] - 23, z[1] - 2, 46 * v, 4); } } }
+    mates.forEach((m, i) => { if (i === trau.ai) return; const id = `m${i}`; if (i === picked) d.vong(d.P(m.x, m.y), 0.45, '#ffd23f', 0.08);
+      if (m.sat) { d.tu(m.x, m.y, size, OURS[i], 'chum', { id, net: 'lo2', tay: 'vay', noi: true }); d.chu('Cứu với!', d.P(m.x, m.y, size * 1.05), 15); return; }
+      const cam = i === carrier, k = d.kid(m.x, m.y, size, OURS[i], { view: 'front', stride: m.stride, running: m.moving, arm: 0, siet: cam, mood: cam ? 'cuoi' : 'vui' }, { id, yaw: m.moving ? undefined : Math.atan2(flagHome.x - m.x, flagHome.y - m.y), dang: cam ? { tay: [null, [19, -80]] } : undefined }); if (cam && k) { const t = k.tay(1); d.vat('co-do', laCoDo, [t[0], t[1] - 0.3, t[2]], 0.4 + Math.sin(clock * 3) * 0.2, 0.9); } });
+    guards.forEach((g, i) => { const duoi = g.mode === 'duoi'; if (g.mode === 'met' && !g.moving) { d.tu(g.x, g.y, size, THEIRS, 'tho', { id: `g${i}`, net: 'lo2' }); return; } d.kid(g.x, g.y, size, THEIRS, { view: 'front', stride: g.stride, running: g.moving, arm: 0, mood: g.mode === 'met' ? 'lo' : duoi ? 'cuoi' : 'thuong' }, { id: `g${i}`, dang: duoi ? { tay: [[-14, -70], [14, -70]] } : undefined }); });
+    if (!drew && picked < 0) { const m = mates[1], k = (clock * 0.7) % 1; d.vong(d.P(m.x + Math.sin(k * 3) * s.w * 0.12, m.y - 20 - k * s.h * 0.3), 0.26, '#fffdf6', 0.26, 0.75 * (1 - k)); }
+    if (carrier >= 0 && carrier < 9) d.chi(d.P(mates[carrier].x, base + 14 * u), 0.7);
+  };
+  let cv: Ctx | null = null;
   const nhinO: [number, number] = [s.w / 2, s.h * 0.6];
   return {
+    san: { kieu: 'mat', nen: 'co', lang: 'song', met: () => 46 * u, khung: () => [16, s.h * 0.26, s.w - 16, s.h - 24], sat: s.h > s.w ? 0.78 : s.h < 480 ? 0.8 : 0.92, theo: s.h < 480 ? 0.5 : 0.3, le: s.h > s.w ? [0.17, 0.1] : undefined, vach, ve: (d, c) => { cv = c; ve3(d); } },
     layout() {
       const r = 46 * u;
       bushArt = s.layer(r * 3, r * 2.7, (c) => { const rnd = seeded(968); for (let i = 0; i < 26; i++) { const k = i / 26; reed(c, r * (0.35 + rnd() * 2.1), r * (1.5 + k * 1.15), r * (0.85 + rnd() * 0.35), (rnd() - 0.5) * r * 0.2); } });
@@ -130,7 +150,7 @@ export function create(s: Stage): Game {
     frame(dt, c) {
       step(dt);
       const { w } = s, size = 60 * u;
-      mates.forEach((m) => { // đường đã vẽ
+      if (!s.ve3(c)) { mates.forEach((m) => { // đường đã vẽ
         if (!m.path.length) return;
         c.strokeStyle = 'rgba(255,243,196,.95)'; c.lineWidth = 5; c.lineCap = 'round'; c.lineJoin = 'round'; c.setLineDash([1, 10]);
         c.beginPath(); c.moveTo(m.x, m.y); for (const p of m.path) c.lineTo(p.x, p.y); c.stroke(); c.setLineDash([]);
@@ -154,13 +174,13 @@ export function create(s: Stage): Game {
       } }); });
       for (const g of guards) list.push({ y: g.y, draw: () => { shade(c, g.x, g.y, 15 * u); kid(c, g.x, g.y, size, THEIRS, { view: 'front', stride: g.stride, running: g.moving, arm: g.mode === 'duoi' ? 0.9 : 0, mood: g.mode === 'met' ? 'lo' : g.mode === 'duoi' ? 'cuoi' : 'thuong' }); } });
       list.sort((a, b) => a.y - b.y).forEach((k) => k.draw());
-      if (!drew && picked < 0) { const m = mates[1], k = (clock * 0.7) % 1; c.globalAlpha = 1 - k; c.strokeStyle = '#fff'; c.lineWidth = 4; c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.arc(m.x + Math.sin(k * 3) * w * 0.12, m.y - 20 - k * s.h * 0.3, 15, 0, TAU); c.fill(); c.stroke(); c.globalAlpha = 1; }
+      if (!drew && picked < 0) { const m = mates[1], k = (clock * 0.7) % 1; c.globalAlpha = 1 - k; c.strokeStyle = '#fff'; c.lineWidth = 4; c.fillStyle = 'rgba(255,255,255,.4)'; c.beginPath(); c.arc(m.x + Math.sin(k * 3) * w * 0.12, m.y - 20 - k * s.h * 0.3, 15, 0, TAU); c.fill(); c.stroke(); c.globalAlpha = 1; } }
       if (!over) s.prompt(!drew ? 'Kéo từ một bạn áo đỏ để vẽ đường đi' : carrier >= 0 && carrier < 9 ? 'Đem cờ về vạch!' : left < 10 && wait <= 0 ? 'Sắp hết giờ!' : soTrau < 1 && clock > 7 ? 'Chạm vào trâu mà cưỡi, quân xanh phải dạt ra!' : flags === 0 && s.fresh ? 'Bụi lau che được mắt đối phương' : '');
     },
     down(x, y) {
-      let near = 46 * u; picked = -1;
-      mates.forEach((m, i) => { const d = Math.hypot(m.x - x, m.y - 26 * u - y); if (!m.sat && d < near) { near = d; picked = i; } });
-      if (picked >= 0) { mates[picked].path.length = 0; sfx.tap(); }
+      let near = s.san ? 60 : 46 * u; picked = -1; const tay = s.man(x, y);
+      mates.forEach((m, i) => { const q = s.san ? s.raMan(m.x, m.y, 30 * u) : null, d = q ? Math.hypot(q[0] - tay[0], q[1] - tay[1]) : Math.hypot(m.x - x, m.y - 26 * u - y); if (!m.sat && d < near) { near = d; picked = i; } });
+      if (picked < 0) return false; mates[picked].path.length = 0; sfx.tap();
     },
     move(x, y) {
       if (picked < 0) return;
