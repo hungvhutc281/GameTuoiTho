@@ -36,6 +36,7 @@ export interface Mon {
   /** Bấm nút. Trả về câu hiện lên. */ kich?(c: Cam): string | void;
   /** Giữ nút đỏ rồi thả ra. */ giu?(nhan: boolean, c: Cam): void;
   /** Nút phụ thứ `i` trong `Loai.phu`: đặt ngón là `nhan`, nhấc ngón hay mất ngón là không. */ phu?(i: number, nhan: boolean, c: Cam): string | void;
+  /** Chữ trên các nút phụ lúc này, khi chữ thay đổi theo việc đang làm. */ tenPhu?(): readonly string[]; /** Nút phụ nào đang nên bấm thì sáng lên; không có là -1. */ sangPhu?(): number;
 }
 export interface Loai {
   /** Chữ trên nút, hình trên nút. */ nut: string; hinh: string;
@@ -69,7 +70,7 @@ export class Kit {
   readonly K: KhungDuong; t = 0; dt = 0; be!: Cam; /** Các bạn đang đi cùng. */ doan: Cam[] = [];
   /** Bé phải đứng yên thêm mấy giây; bé đang chạy nhanh thêm mấy giây. */ khoa = 0; nhanh = 0; /** Giới hạn hai bên đường. */ le = 2.3; /** Máy lùi thêm bao nhiêu phần, cho món cao rộng như cây đu. */ lui = 0;
   /** Việc bên ngoài lo: hiện câu nói, chữ nổi, thú chạy tán loạn, máy quay ngó món. */
-  noi: (ai: Cam, chu: string) => void = () => {}; chu: (s: string, mau?: string) => void = () => {}; hoang: () => void = () => {}; ngo: (giay: number) => void = () => {};
+  noi: (ai: Cam, chu: string) => void = () => {}; chu: (s: string, mau?: string) => void = () => {}; hoang: () => void = () => {}; ngo: (giay: number) => void = () => {}; /** Chỗ gần nhất buộc được dây: gốc cây, cột, bụi tre, tường nhà cao quá đầu người. Trả về điểm trên mặt vật ấy ở độ cao `y`. */ choBuoc: (x: number, y: number, z: number, xa: number) => Vector3 | null = () => null;
   private tex: Texture[] = []; private vl: Material[] = []; private ds: Object3D[] = []; private kho = new Map<string, CanvasTexture>(); private kda = new Map<string, Material>(); private den_: PointLight | null = null; private denK = 0;
   readonly yeu = mayYeu();
   constructor(K: KhungDuong) { this.K = K; if (!this.yeu) { this.den_ = new PointLight('#ffb35a', 0, 9, 1.5); K.scene.add(this.den_); } }

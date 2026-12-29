@@ -135,23 +135,23 @@ export function trangLang(root: HTMLElement, o: CauHinh): () => void {
     if (d && ganLau > (dao!.xemGi ? 3.2 : 4.5) && !daXem(d.e.id)) { ghiKy(d.e.id); veKy(); choChup = d.e.id; sfx.right(); nhan(`Thêm một kỷ niệm: ${d.e.ten}!`, 2.8, true); diem.querySelector(`[data-sk-id="${d.e.id}"]`)?.classList.add('roi'); const n = soKy(); if (n === TONG_KY) { sfx.reo(); setTimeout(() => nhan('Cả trăm kỷ niệm tuổi thơ đã vào sổ rồi!', 5, true), 3000); } }
   };
   const ui: UiLang = { root, nhan, moBang: () => moBang(), vao: () => void vao(), dung: () => { buong(); loop.stop(); el.classList.add('choosing'); over.hidden = false; }, tiep: () => dongBang(), over, ten };
-  let nhipDo = 0;
+  let nhipDo = 0, chuPhu: HTMLElement[] = [];
   const loop = createLoop((dt, thieu) => {
     if (!dao || !K) return; t += dt; xenBai(dt); phong.nhip(dt, w, h); K.phong = phong.z; const l = Math.hypot(joy.x, joy.y); if (l > 0.2) daDi = true;
     for (let con = thieu; con > 0.001; con -= 0.05) dao.nhip(Math.min(0.05, con), joy.x, joy.y); dao.nhip(dt, joy.x, joy.y); tro?.nhip(dt); if (gone || !dao || !over.hidden) return; dao.ve(dt); if (choChup && !K.khongVe) { chupKy(choChup, K); choChup = ''; }
-    c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h); veJoy(c, w, h, joy, !daDi, t, 6); dao.veTren(c, st, dt); tro?.ve?.(c, w, h); if (++nhipDo % 6 === 0) { banDo(); veSk(); veSau.hidden = !dao.tuDo; } nhipSk(dt); if (!daXoay && t > 9 && !nhacXoay && !nhac.classList.contains('show')) { nhacXoay = true; nhan('Kéo tay trên màn hình để xoay nhìn quanh nhé!', 4); } nut.classList.toggle('moi', !daBam && t > 1.5);
+    c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, w, h); veJoy(c, w, h, joy, !daDi, t, 6); dao.veTren(c, st, dt); tro?.ve?.(c, w, h); if (++nhipDo % 6 === 0) { banDo(); veSk(); veSau.hidden = !dao.tuDo; const sg = dao.sangPhu; dao.tenPhu?.forEach((x, i) => { const b = chuPhu[i]; if (!b) return; if (b.textContent !== x) b.textContent = x; b.parentElement!.classList.toggle('sang', i === sg); }); } nhipSk(dt); if (!daXoay && t > 9 && !nhacXoay && !nhac.classList.contains('show')) { nhacXoay = true; nhan('Kéo tay trên màn hình để xoay nhìn quanh nhé!', 4); } nut.classList.toggle('moi', !daBam && t > 1.5);
   }, () => { K?.cham(); size(); });
 
   /* ---- Tay bấm ---- */
   /** Đang giữ nút nào thì ghi lại, để mất ngón, mở bảng hay ẩn trang là thả hết. */ const nhaNut = new Set<() => void>();
-  /** Mỗi ngón một việc: góc trái dưới là cần đi, chỗ khác là kéo xoay máy. */ const ngon = new Map<number, { k: 'di' | 'quay'; x: number; y: number }>(); let soCham = 0, lucCham = 0, daXoay = !!save.xem['dao-xoay'], nhacXoay = false; const coCham = 'ontouchstart' in window, dangChoi = () => over.hidden && !!dao;
+  /** Mỗi ngón một việc: chạm vào cần tròn ở góc trái dưới là đi, chỗ khác là kéo xoay máy. */ const ngon = new Map<number, { k: 'di' | 'quay'; x: number; y: number }>(); let soCham = 0, lucCham = 0, daXoay = !!save.xem['dao-xoay'], nhacXoay = false; const coCham = 'ontouchstart' in window, dangChoi = () => over.hidden && !!dao;
   function buong() { ngon.clear(); joy.up(); if (dao) { dao.dangXoay = false; dao.xoayPhim = 0; } for (const f of nhaNut) f(); }
   const coViec = (k: 'di' | 'quay') => [...ngon.values()].some((q) => q.k === k);
   const at = (e: PointerEvent) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
   const down = (e: PointerEvent) => {
     unlockAudio(); if (!dangChoi() || (e.target as Element).closest('button, a')) return; if (!loop.running) loop.start();
     if (ngon.size && (e.pointerType === 'mouse' || !coCham ? e.isPrimary : !soCham && e.timeStamp - lucCham > 50)) buong(); lucCham = e.timeStamp; if (ngon.has(e.pointerId)) return;
-    const [x, y] = at(e); if (dao!.chamMui(x, y)) return; const goc = x < w * 0.46 && y > h * 0.34, di = coViec('di'), quay = coViec('quay'), k = e.pointerType === 'mouse' && e.button ? 'quay' : goc && !di ? 'di' : !quay ? 'quay' : null; if (!k || (k === 'quay' && quay)) return; ngon.set(e.pointerId, { k, x, y }); try { el.setPointerCapture(e.pointerId); } catch { /* con trỏ đã nhả */ } if (k === 'di') joy.down(x, y); else dao!.dangXoay = true;
+    const [x, y] = at(e); if (dao!.chamMui(x, y)) return; const goc = joy.trong(x, y), di = coViec('di'), quay = coViec('quay'), k = e.pointerType === 'mouse' && e.button ? 'quay' : goc && !di ? 'di' : !quay ? 'quay' : null; if (!k || (k === 'quay' && quay)) return; ngon.set(e.pointerId, { k, x, y }); try { el.setPointerCapture(e.pointerId); } catch { /* con trỏ đã nhả */ } if (k === 'di') joy.down(x, y); else dao!.dangXoay = true;
   };
   const move = (e: PointerEvent) => { const q = ngon.get(e.pointerId); if (!q) return; const [x, y] = at(e); if (q.k === 'di') joy.move(x, y); else if (dao) { const dx = x - q.x, dy = y - q.y; if (dx || dy) dao.keoXoay(dx, dy, w); if (!daXoay && Math.abs(dx) > 3) { daXoay = true; save.xem['dao-xoay'] = true; persist(); } } q.x = x; q.y = y; };
   const up = (e: PointerEvent) => { unlockAudio(); const q = ngon.get(e.pointerId); if (!q) return; ngon.delete(e.pointerId); if (q.k === 'di') joy.up(); else if (dao) dao.dangXoay = false; };
@@ -171,7 +171,7 @@ export function trangLang(root: HTMLElement, o: CauHinh): () => void {
     for (const k of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) n.addEventListener(k, (e) => { if (e.pointerId === id) nha(); });
   };
   nutGiu(nut, () => { bam(); dao!.giuNut(true); }, () => dao?.giuNut(false));
-  $<HTMLElement>('[data-phu]').innerHTML = (L0.phu ?? []).map((p) => `<button>${p.hinh}<b>${p.ten}</b></button>`).join(''); root.querySelectorAll<HTMLButtonElement>('[data-phu] button').forEach((n, i) => { nutGiu(n, () => { if (!loop.running) loop.start(); dao!.bamPhu(i, true); }, () => dao?.bamPhu(i, false)); n.onclick = (e) => { if (!e.detail && e.isTrusted && dangChoi()) { dao!.bamPhu(i, true); dao!.bamPhu(i, false); } }; }); nut.onclick = (e) => { if (!e.detail && e.isTrusted && document.activeElement === nut) bam(); };
+  $<HTMLElement>('[data-phu]').innerHTML = (L0.phu ?? []).map((p) => `<button>${p.hinh}<b>${p.ten}</b></button>`).join(''); root.querySelectorAll<HTMLButtonElement>('[data-phu] button').forEach((n, i) => { nutGiu(n, () => { if (!loop.running) loop.start(); dao!.bamPhu(i, true); }, () => dao?.bamPhu(i, false)); n.onclick = (e) => { if (!e.detail && e.isTrusted && dangChoi()) { dao!.bamPhu(i, true); dao!.bamPhu(i, false); } }; }); chuPhu = [...root.querySelectorAll<HTMLElement>('[data-phu] button b')]; nut.onclick = (e) => { if (!e.detail && e.isTrusted && document.activeElement === nut) bam(); };
   $<HTMLButtonElement>('[data-nhac]').onclick = () => { unlockAudio(); sfx.tap(); if (!dangChoi()) return; baiSo++; tuDoi = false; batNhac(true); };
   $<HTMLButtonElement>('[data-canh-khac]').onclick = () => { unlockAudio(); sfx.tap(); if (dangChoi()) moBang(); };
   $<HTMLButtonElement>('[data-so]').onclick = () => { unlockAudio(); sfx.lat(); if (!dangChoi()) return; ui.dung(); moSo(over, CANH_LANG[nho.canh].id, dongBang); }; veSau.onclick = () => { unlockAudio(); sfx.tap(); if (dangChoi()) { dao!.veSauLung(); veSau.hidden = true; } };

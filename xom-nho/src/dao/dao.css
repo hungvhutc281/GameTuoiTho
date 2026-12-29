@@ -9,6 +9,8 @@
 .nut-phu button { display: grid; place-items: center; align-content: center; width: 76px; height: 76px; padding: 4px; color: var(--ink); background: #ffd23f; border: 3px solid var(--ink); border-radius: 50%; box-shadow: 0 4px 0 var(--ink); touch-action: none; -webkit-tap-highlight-color: transparent; }
 .nut-phu svg { width: 26px; height: 26px; }
 .nut-phu b { max-width: 64px; font-size: .8rem; line-height: 1.1; text-wrap: balance; }
+.nut-phu button.sang { outline: 5px solid #fffbe0; animation: nut-sang .9s ease-in-out infinite alternate; }
+@keyframes nut-sang { to { outline-color: #ff8a3c; outline-offset: 3px; } }
 .nut-phu button.an { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
 .nut-mon.moi::before { content: ''; position: absolute; inset: -11px; border: 5px solid #ffd23f; border-radius: 50%; animation: moi-bam 1.1s ease-in-out infinite; pointer-events: none; }
 @keyframes moi-bam { 50% { opacity: .15; transform: scale(1.09); } }

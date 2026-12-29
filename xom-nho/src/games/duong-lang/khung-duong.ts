@@ -101,6 +101,8 @@ export class KhungDuong {
     const b = xa < 26, m = xa < 40, u = o.userData; if (u.b === b && u.m === m) return; u.b = b; u.m = m;
     o.traverse((x) => { if (!(x instanceof Mesh)) return; if (x.material === muc) { x.visible = m; return; } x.userData.do ??= x.castShadow; x.castShadow = b && x.userData.do; });
   }
+  /** Các mặt tam giác của khúc đường thứ `i`, chín số một mặt, `z` tính từ đầu khúc. Chưa nặn xong thì không có. */
+  matKhuc(i: number) { return (this.khucs.get(this.nguon(i)[0])?.geometry.attributes.position.array as Float32Array | undefined) ?? null; }
   private xongKhuc(k: string, c: Clay) { const m = luoi(c); m.visible = false; this.khucs.set(k, m); this.nhom.add(m); return m; }
   private xay(k: string, ve: VeKhuc) { const d = this.dangXay?.k === k ? this.dangXay : null; if (d) this.dangXay = null; const c = d?.c ?? new Clay(), g = d?.g ?? ve(c); if (g) while (!g.next().done); return this.xongKhuc(k, c); }
   /** Xây thêm một khúc; trả về true khi đã đủ. */

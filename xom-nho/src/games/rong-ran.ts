@@ -167,15 +167,15 @@ export function create(s: Stage): Game {
         else speech(c, 'Thầy có nhà!', doc.x, doc.y - size * 1.22, w);
       } }
       if (!over) { veJoy(c, w, s.h, joy, !seen, clock); const a = nut(0), b = nut(1); nutTo(c, a.x, a.y, a.w, a.h, 'Giang tay!', giangNghi > 0 ? '#9a8a78' : '#c23a24', nG, 20); if (thuoc) nutTo(c, b.x, b.y, b.w, b.h, 'Vãi lá thuốc', '#3f8a3a', nT, 18); }
-      if (!over) s.prompt(!seen ? 'Kéo để dắt đoàn đi đón bạn' : danger ? 'Quay lại che đuôi, giang tay ra!' : soGiang < 1 && doc.mode === 'duoi' ? 'Thầy tới gần thì chạm Giang tay!' : '', danger);
+      if (!over) s.prompt(!seen ? 'Kéo cần tròn để dắt đoàn đi đón bạn' : danger ? 'Quay lại che đuôi, giang tay ra!' : soGiang < 1 && doc.mode === 'duoi' ? 'Thầy tới gần thì chạm Giang tay!' : '', danger);
     },
-    down(x, y) { for (const i of [0, 1]) { if (i && !thuoc) break; const b = nut(i); if (x > b.x - 6 && x < b.x + b.w + 8 && y > b.y - 4 && y < b.y + b.h + 4) { if (i) vaiThuoc(); else giangTay(); return; } } joy.down(x, y); },
+    down(x, y, n) { for (const i of [0, 1]) { if (i && !thuoc) break; const b = nut(i); if (x > b.x - 6 && x < b.x + b.w + 8 && y > b.y - 4 && y < b.y + b.h + 4) { if (i) vaiThuoc(); else giangTay(); return; } } if (!joy.down(x, y, n)) return false; },
     space(d) { if (d) giangTay(); },
     phu(_k, d) { if (d) vaiThuoc(); },
     soi: () => ({ head: [head.x, head.y], doc: [doc.x, doc.y, doc.mode, doc.t], duoi: [tail().x, tail().y], la: { ...la }, thuoc, giang, n: line.length + 1, ban: waiting.filter((k) => k.t > 0).map((k) => [k.x, k.y]), U: U(), over }),
-    move(x, y) { joy.move(x, y); },
-    up() { joy.up(); },
-    chamMan: true, tam: () => [(head.x * 3 + doc.x) / 4, (head.y * 3 + doc.y) / 4 - 30 * U()],
+    move(x, y, n) { joy.move(x, y, n); },
+    up(_x, _y, _ok, n) { joy.up(n); },
+    chamMan: true, nhieuNgon: true, tam: () => [(head.x * 3 + doc.x) / 4, (head.y * 3 + doc.y) / 4 - 30 * U()],
     phim(x, y) { joy.phim(x, y); },
   };
 }

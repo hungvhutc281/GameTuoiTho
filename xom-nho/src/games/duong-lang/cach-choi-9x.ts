@@ -2,7 +2,7 @@
 // Quay lại phim thì giữ khung 3 cột 4 hàng, mỗi hình 360x225, lưu ở public/img/9x.
 import type { Ctx } from '../../art/figures.ts';
 import { layAnh } from '../../art/anh.ts';
-import { chu, lap, tay, type CachChoi, type Ve } from '../cach-choi-net.ts';
+import { canKeo, chu, lap, tay, type CachChoi, type Ve } from '../cach-choi-net.ts';
 import { veNutTron, type Hinh, type Lenh, type Nut } from './nut-bam.ts';
 
 /** Mỗi tấm phim xếp 3 cột 4 hàng, mười hai hình nối nhau. */
@@ -19,8 +19,6 @@ const NE: Ve = (c, w, h, t) => { phim(c, w, h, t, 'chay-ne', 1.6); const k = (['
 const NHANH = (ten = 'chay-nhanh'): Ve => (c, w, h, t) => { phim(c, w, h, t, ten, 1.4); const k = lap(t, 2.4), on = k > 0.2 && k < 0.85, n = hangNut(c, w, h, t, on ? 'nhanh' : null, on ? 1 - (k - 0.2) * 1.4 : 1).nhanh; tay(c, n.x, n.y + 3, on ? 1 : 0); };
 /** Một nút tròn lớn ở góc phải, như nút Lặn, nút Cúi. */
 const motNut = (c: Ctx, w: number, h: number, t: number, hinh: Hinh, ten: string, on: boolean, ben = 1) => { const r = Math.min(30, h * 0.17), n = { x: ben > 0 ? w - r - 12 : r + 12, y: h - r - 12, r }; veNutTron(c, n, { hinh, chu: ten, bam: on }, t); tay(c, n.x, n.y + 3, on ? 1 : 0); };
-/** Cần tròn ở góc trái, ngón tay kéo núm vàng đi vòng vòng. */
-const canKeo = (c: Ctx, h: number, t: number) => { const r = Math.min(36, h * 0.2), x = r + 14, y = h - r - 14, a = t * 1.5, dx = Math.cos(a) * r * 0.6, dy = Math.sin(a) * r * 0.6; c.globalAlpha = 0.75; c.fillStyle = '#fffdf6'; c.strokeStyle = '#2b1d15'; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.stroke(); c.globalAlpha = 1; c.fillStyle = '#ffd23f'; c.beginPath(); c.arc(x + dx, y + dy, r * 0.42, 0, Math.PI * 2); c.fill(); c.stroke(); tay(c, x + dx, y + dy + 3, 1); };
 const cham = (ten: string, dai: number, x: number, y: number, T = 1.4): Ve => (c, w, h, t) => { phim(c, w, h, t, ten, dai); const k = lap(t, T); tay(c, w * x, h * y, k > 0.35 && k < 0.6 ? 1 : 0); };
 /** Giữ nút tròn, kéo ra để ngắm rồi buông: ngón tay trượt từ nút lên, nhấc lên đúng lúc ném. */
 const keoNem = (c: Ctx, w: number, h: number, t: number, hinh: Hinh, ten: string, T = 2) => { const k = lap(t, T), on = k > 0.12 && k < 0.72, q = Math.min(1, Math.max(0, (k - 0.2) / 0.4)), r = Math.min(30, h * 0.17), n = { x: w - r - 12, y: h - r - 12, r }; veNutTron(c, n, { hinh, chu: ten, bam: on }, t); const x = n.x - q * 34, y = n.y - q * 20; if (on && q > 0.1) { c.strokeStyle = '#ffd23f'; c.lineWidth = 4; c.setLineDash([5, 6]); c.beginPath(); c.moveTo(n.x, n.y); c.lineTo(x, y); c.stroke(); c.setLineDash([]); } tay(c, x, y + 3, on ? 1 : 0); };

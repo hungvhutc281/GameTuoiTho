@@ -131,7 +131,7 @@ export function create(s: Stage): Game {
     frame(dt, c) {
       step(dt);
       const { w, h } = s;
-      if (!over) s.prompt(got === 0 && mong ? (clock < 3 ? 'Kéo ngón tay để đi' : 'Nghe "be be" ở đâu thì chạy tới đó') : mong && got && !daVo ? 'Tới gần thì bấm Vồ, ôm luôn con dê!' : mong && got > 1 && !daMo ? 'Bấm Gõ mõ là con dê nào cũng kêu lên' : '');
+      if (!over) s.prompt(got === 0 && mong ? (clock < 3 ? 'Kéo cần tròn để đi' : 'Nghe "be be" ở đâu thì chạy tới đó') : mong && got && !daVo ? 'Tới gần thì bấm Vồ, ôm luôn con dê!' : mong && got > 1 && !daMo ? 'Bấm Gõ mõ là con dê nào cũng kêu lên' : '');
       if (!s.ve3(c)) { vong(c, false);
       const xep = [{ y: me.y, ve: () => { shade(c, me.x, me.y, 18 * u); const ng = vo >= 0 ? Math.min(1, vo * 7) * 1.15 : nam > 0 ? 1.5 * Math.min(1, nam * 6) : 0; if (ng) { c.save(); c.translate(me.x, me.y - (vo >= 0 ? Math.sin((vo / 0.3) * Math.PI) * 26 * u : 0)); c.rotate(ng * me.dir); kid(c, 0, 0, 84 * u, MAT, { view: 'front', stride: 0, running: false, arm: 1, mood: nam > 0 ? 'lo' : 'cuoi' }); c.restore(); return; } kid(c, me.x, me.y, 84 * u, MAT, { view: 'front', stride: me.nhip, running: me.chay, arm: 0.85, mood: mach > 0 ? 'cuoi' : 'vui' }); } },
         ...des.map((d) => ({ y: d.y, ve: () => { if (d.xong > 0 && d.xong < 0.35) return; shade(c, d.x, d.y, 20 * u); if (d.da > 0) { c.fillStyle = 'rgba(200,170,120,.7)'; for (const q of [0, 1, 2]) { c.beginPath(); c.arc(d.x - d.dir * (22 + q * 9 + ((clock * 60) % 9)) * u, d.y - q * 3 * u, (5 - q) * u, 0, TAU); c.fill(); } } goat(c, d.x + (d.da > 0 ? Math.sin(clock * 50) * 2 * u - d.dir * 6 * u : 0), d.y - (d.xong > 0 ? Math.abs(Math.sin(clock * 12)) * 9 : 0), (l > 0 && d === des[1] ? 67 : 58) * u, d.dir, d.xong > 0 ? 0 : d.nhip, ['#fffaf0', '#c98f5a', '#8a8078'][des.indexOf(d) % 3]); } }))];
@@ -146,8 +146,8 @@ export function create(s: Stage): Game {
       for (const q of songs) veSong(c, q, q.x, q.y - 20 * u, u); }
       if (!over) { veJoy(c, w, h, joy, got === 0 && !me.chay, clock); const a = nut(0), b = nut(1); nutTo(c, a.x, a.y, a.w, a.h, 'Vồ!', voNghi > 0 || nam > 0 ? '#9a8a78' : '#c23a24', nVo, 23); nutTo(c, b.x, b.y, b.w, b.h, moNghi > 0 ? `Mõ ${Math.ceil(moNghi)}` : 'Gõ mõ', moNghi > 0 ? '#9a8a78' : '#1f6f66', nMo, 18); }
     },
-    chamMan: true, tam: () => [me.x, me.y - 30 * u],
-    down: (x, y) => { for (const i of [0, 1]) { const b = nut(i); if (x > b.x - 6 && x < b.x + b.w + 8 && y > b.y - 4 && y < b.y + b.h + 4) { if (i) goMo(); else voDe(); return; } } joy.down(x, y); }, space: (d) => { if (d) voDe(); }, phu: (_k, d) => { if (d) goMo(); }, soi: () => ({ me: [me.x, me.y], de: des.map((d) => [d.x, d.y, d.xong > 0]), nam, vo, da: des[1]?.da ?? 0, lao: des[1]?.lao ?? 0, got, left, over, moNghi }), move: (x, y) => joy.move(x, y), up: () => joy.up(), phim: (x, y) => joy.phim(x, y),
+    chamMan: true, nhieuNgon: true, tam: () => [me.x, me.y - 30 * u],
+    down: (x, y, n) => { for (const i of [0, 1]) { const b = nut(i); if (x > b.x - 6 && x < b.x + b.w + 8 && y > b.y - 4 && y < b.y + b.h + 4) { if (i) goMo(); else voDe(); return; } } if (!joy.down(x, y, n)) return false; }, space: (d) => { if (d) voDe(); }, phu: (_k, d) => { if (d) goMo(); }, soi: () => ({ me: [me.x, me.y], de: des.map((d) => [d.x, d.y, d.xong > 0]), nam, vo, da: des[1]?.da ?? 0, lao: des[1]?.lao ?? 0, got, left, over, moNghi }), move: (x, y, n) => joy.move(x, y, n), up: (_x, _y, _ok, n) => { joy.up(n); }, phim: (x, y) => joy.phim(x, y),
   };
 }
 

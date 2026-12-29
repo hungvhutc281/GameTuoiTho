@@ -2,6 +2,7 @@
 import { INK, type Ctx } from '../../art/figures.ts';
 import { choCan, veCan } from '../../engine/can.ts';
 import type { Stage } from '../../engine/shell.ts';
+import { nghieng, trongCan } from '../../engine/util.ts';
 import type { Clay } from '../../stories/clay.ts';
 import type { KhungDuong } from './khung-duong.ts';
 import { LoiBay } from './loi-bay.ts';
@@ -15,20 +16,21 @@ export class LoiNoi extends LoiBay {
   ve(c: Ctx, K: KhungDuong, s: Stage, dt: number, tren: number) { const y0 = ytren(s); if (s.w < 560 && s.h >= 480 && tren > y0 + 10 && tren < y0 + 88) tren = y0 + 88; /* máy dọc: xuống dưới thẻ tên người chơi ở góc phải */ super.ve(c, K, s, dt, tren); }
 }
 
-/** Cần điều khiển nằm sẵn ở góc trái dưới; chạm chỗ khác thì cần chạy tới chỗ đó. Phím mũi tên cũng dùng được. */
+/** Cần điều khiển nằm cố định ở góc trái dưới, kéo tay đi đâu cũng chỉ có núm vàng lệch theo. Phím mũi tên cũng dùng được. */
 export class CanTay {
   private s: Stage; constructor(s: Stage) { this.s = s; }
   private get cho() { return choCan(this.s.w, this.s.h); }
-  x = 0; y = 0; /** Ngón đang giữ cần, không có thì để trống. Đừng dùng số âm thay cho "không có": iPhone đặt mã ngón tay là số âm. */ private so: number | null = null; /** Ngón vẫn đang giữ mà cần bị ngắt tạm: hễ còn kéo thì cần chạy tiếp, khỏi nhấc tay ra bấm lại. */ private con: number | null = null; private g = [0, 0]; private n = [0, 0]; private phim_ = [0, 0];
-  xuong(x: number, y: number, so: number) { const c = this.cho, trung = hypot(x - c.x, y - c.y) < c.r + 16; if (this.so !== null && !trung) return; this.so = so; this.con = null; this.g = trung ? [c.x, c.y] : [x, y]; this.n = [x, y]; this.tinh(); }
-  di(x: number, y: number, so: number) { if (so === this.con && this.so === null) { this.so = so; this.con = null; } if (so !== this.so) return; this.n = [x, y]; const dx = x - this.g[0], dy = y - this.g[1], d = hypot(dx, dy); if (d > 62) this.g = [x - (dx / d) * 62, y - (dy / d) * 62]; this.tinh(); }
+  x = 0; y = 0; /** Ngón đang giữ cần, không có thì để trống. Đừng dùng số âm thay cho "không có": iPhone đặt mã ngón tay là số âm. */ private so: number | null = null; /** Ngón vẫn đang giữ mà cần bị ngắt tạm: hễ còn kéo thì cần chạy tiếp, khỏi nhấc tay ra bấm lại. */ private con: number | null = null; private n = [0, 0]; private phim_ = [0, 0];
+  /** Chạm ngoài vòng tròn thì trả về false, cần không chạy tới đó. */
+  xuong(x: number, y: number, so: number) { if (!trongCan(this.cho, x, y)) return false; this.so = so; this.con = null; this.n = [x, y]; this.tinh(); return true; }
+  di(x: number, y: number, so: number) { if (so === this.con && this.so === null) { this.so = so; this.con = null; } if (so !== this.so) return; this.n = [x, y]; this.tinh(); }
   len(so: number) { if (so === this.con) this.con = null; if (so !== this.so) return; this.so = null; this.tinh(); }
   phim(x: number, y: number) { this.phim_ = [x, y]; this.tinh(); }
   /** Thả cần. `tam` là chỉ ngắt một lúc rồi cho đi tiếp. */
   thoi(tam = false) { this.con = tam ? this.so : null; this.so = null; this.phim_ = [0, 0]; this.tinh(); }
-  private tinh() { let x = 0, y = 0; if (this.so !== null) { x = (this.n[0] - this.g[0]) / 46; y = (this.n[1] - this.g[1]) / 46; } else [x, y] = this.phim_; const d = hypot(x, y); if (d < 0.22) { this.x = this.y = 0; return; } const k = min(1, d) / d; this.x = x * k; this.y = y * k; }
+  private tinh() { const [x, y] = this.so !== null ? nghieng(this.cho, this.n[0], this.n[1]) : this.phim_; const d = hypot(x, y); if (d < 0.22) { this.x = this.y = 0; return; } const k = min(1, d) / d; this.x = x * k; this.y = y * k; }
   /** `moi`: chưa ai chạm thì cần nhấp nháy mời bé kéo. */
-  ve(c: Ctx, moi = false, t = 0) { const o = this.cho, dung = this.so !== null; veCan(c, dung ? { x: this.g[0], y: this.g[1], r: o.r } : o, this.x, this.y, dung, moi, t); }
+  ve(c: Ctx, moi = false, t = 0) { veCan(c, this.cho, this.x, this.y, this.so !== null, moi, t); }
 }
 
 /** Nền rộng chia ô nhỏ để uốn theo chân trời. `mau(x, z)` trả về màu của từng ô, bỏ trống thì không trải. */

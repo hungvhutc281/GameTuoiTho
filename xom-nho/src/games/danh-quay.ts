@@ -190,15 +190,15 @@ export function create(s: Stage): Game {
       }
       if (joy.on && ready) { c.strokeStyle = INK; c.globalAlpha = 0.5; c.lineWidth = 3; c.beginPath(); c.moveTo(me.x, me.y); c.lineTo(me.x + joy.x * sz * 0.9, me.y + joy.y * sz * 0.9 * K); c.stroke(); c.globalAlpha = 1; } }
       if (ready && !over) veJoy(c, s.w, s.h, joy, time < 5 && s.fresh, clock);
-      if (!over) s.prompt(!ready ? 'Vuốt thật nhanh để giật dây' : time < 5 && s.fresh ? 'Kéo để lái, nhặt roi cho quay khỏe' : me.e < 22 ? 'Sắp đổ! Nhặt roi mau' : '', ready && me.e < 22);
+      if (!over) s.prompt(!ready ? 'Vuốt thật nhanh để giật dây' : time < 5 && s.fresh ? 'Kéo cần tròn để lái, nhặt roi cho quay khỏe' : me.e < 22 ? 'Sắp đổ! Nhặt roi mau' : '', ready && me.e < 22);
     },
-    down(x, y) { if (ready) joy.down(x, y); else { swipeX = x; swipeY = y; swipeT = clock; } },
-    move(x, y) { joy.move(x, y); },
-    chamMan: true, tam: () => (ready ? [me.x, me.y] : [C().x, C().y - (s.san ? 0 : C().r * 0.7)]),
+    down(x, y, n) { if (!ready) { swipeX = x; swipeY = y; swipeT = clock; } else if (!joy.down(x, y, n)) return false; },
+    move(x, y, n) { joy.move(x, y, n); },
+    chamMan: true, nhieuNgon: true, tam: () => (ready ? [me.x, me.y] : [C().x, C().y - (s.san ? 0 : C().r * 0.7)]),
     soi: () => ({ ready, me: [me.x, me.y], e: me.e, on: me.on, foes: foes.filter((f) => f.on).map((f) => [f.x, f.y]), whips: whips.filter((p) => p.on).map((p) => [p.x, p.y]), over, time }),
     phim(x, y) { if (ready) joy.phim(x, y); },
-    up(x, y, ok) {
-      if (ready) { joy.up(); return; }
+    up(x, y, ok, n) {
+      if (ready) { joy.up(n); return; }
       const d = dist({ x, y }, { x: swipeX, y: swipeY });
       if (ok && d > 40) start(clamp(d / Math.max(0.04, clock - swipeT) / (s.w * 5), 0, 1));
     },

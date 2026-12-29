@@ -81,7 +81,7 @@ export class Dao {
     const be = (this.be = nguoi(minh)); be.chinh = true; be.ten = ten; be.so = 0; be.z = -this.s; kit.be = be; K.nhanVat = be.ng; this.loi = new LoiBay(be.ng, () => false);
     const so = loai.soBan ?? max(loai.ban ?? 0, mayYeu() ? 3 : 5), khac = XOM_DAO.map((_, i) => i).filter((i) => i !== minh).slice(0, so);
     khac.forEach((i, k) => { const c = nguoi(i); c.so = k + 1; this.ban.push({ c, s: 26 + (this.dai * k) / so, ben: k % 2 ? 1 : -1, theo: false, reo: 0, chao: k * 0.4, mon: null, vui: 0 }); });
-    kit.noi = (ai, chu) => { this.loi.noi(ai.ng, chu, 2.2); }; kit.chu = (s, mau = '#fffdf6') => { this.bay = this.bay.slice(-1); for (const f of this.bay) f.t = max(f.t, 1.16); this.bay.push({ chu: s, mau, t: 0 }); }; kit.hoang = () => this.hoang(); kit.ngo = (g) => { this.ngo = max(this.ngo, g); };
+    kit.noi = (ai, chu) => { this.loi.noi(ai.ng, chu, 2.2); }; kit.chu = (s, mau = '#fffdf6') => { this.bay = this.bay.slice(-1); for (const f of this.bay) f.t = max(f.t, 1.16); this.bay.push({ chu: s, mau, t: 0 }); }; kit.hoang = () => this.hoang(); kit.ngo = (g) => { this.ngo = max(this.ngo, g); }; kit.choBuoc = (x, y, z, xa) => this.choBuoc(x, y, z, xa);
     this.tao = loai.tao(kit); this.mon = this.tao(be); for (let i = 0; i < (loai.ban ?? 0); i++) this.nhap(this.ban[i], true); this.vet = [[be.x, be.z]];
     for (const v0 of canh.thu) if (coThu(v0.ten)) { const v = { ...v0, s: this.goc[floor(v0.s / KHUC)] * KHUC + (v0.s % KHUC) }; const n = new ThuSong(v.ten, { cao: v.cao, boc: uon, nhe: mayYeu() || nacVe() > 1 }).coBong(uon); gomManh(n.b); K.scene.add(n.root); this.con.push({ v, n, td: new TuDo(n, { r: v.r, viec: v.viec, di: v.di }), so: 0, o: 1e9 }); }
     if (canh.troi === 3) this.treoTrang(); else this.treoNang(); if (canh.dieu) this.thaDieu(); this.a = this.aDich = loai.goc ?? 0.3; this.dat(0, true);
@@ -99,6 +99,17 @@ export class Dao {
     return [ten, function* (c) { const g = ve(c); if (g) yield* g; yield; const L = new LuoiDat(-13, -KHUC, 26, KHUC); yield* L.soi(c); luoi.set(ten, L); datXa(c, hat(911 + ten.length * 77 + ten.charCodeAt(ten.length - 1) * 13 + ten.charCodeAt(1)), L.mep); }];
   }
   private o(x: number, z: number): [LuoiDat, number] | null { const i = floor(-z / KHUC), L = this.luoi.get(this.khuc(i)[0]); if (!L) return null; const o = L.o(x, z + i * KHUC); return o < 0 ? null : [L, o]; }
+  /** Vật cao quá đầu người ở gần (x, z), soi trên lưới rồi tìm đúng điểm gần nhất trên mặt vật. Người, trâu, ruộng ngô thấp hơn nên không tính. */
+  private choBuoc(x: number, y: number, z: number, xa: number): Vector3 | null {
+    let g: Vector3 | null = null, d = xa; for (let i = floor(-(z + xa) / KHUC); i <= floor(-(z - xa) / KHUC); i++) {
+      const p = this.K.matKhuc(i), dz = -i * KHUC; if (!p) continue; for (let k = 0; k < p.length; k += 9) {
+        const a = p[k + 1] - y, b = p[k + 4] - y, c = p[k + 7] - y; if ((a > 0 && b > 0 && c > 0) || (a <= 0 && b <= 0 && c <= 0) || abs(p[k] - x) > xa + 3 || abs(p[k + 2] + dz - z) > xa + 3) continue;
+        const q: number[] = []; for (const [m, n, u, v] of [[k, k + 3, a, b], [k + 3, k + 6, b, c], [k + 6, k, c, a]]) if (u > 0 !== v > 0) { const f = u / (u - v); q.push(p[m] + (p[n] - p[m]) * f, p[m + 2] + (p[n + 2] - p[m + 2]) * f + dz); } if (q.length < 4) continue; // mặt này cắt ngang tầm tay thành một đoạn thẳng
+        const ex = q[2] - q[0], ez = q[3] - q[1], f = clamp(((x - q[0]) * ex + (z - q[1]) * ez) / (ex * ex + ez * ez || 1), 0, 1), px = q[0] + ex * f, pz = q[1] + ez * f, l = hypot(px - x, pz - z); if (l >= d) continue;
+        const o = this.o(px + ((px - x) / (l || 1)) * 0.05, pz + ((pz - z) / (l || 1)) * 0.05); if (!o || (o[0].tang[o[1]] & 31) !== 31) continue; d = l; g = new Vector3(px, y, pz);
+      }
+    } return g;
+  }
   /** Bước chân tới chỗ này được không: mặt đường thì luôn được, ra ngoài thì tránh tường, cây, ao, người. */
   duoc(x: number, z: number) { if (abs(x) <= 2.5) return true; if (abs(x) > XA_DUONG) return false; const q = this.o(x, z); return !!q && q[0].nen[q[1]] === 1 && !(q[0].tang[q[1]] & 7) && !this.hoi.vuong(x, z); }
   /** Bước từ chỗ này thêm một đoạn, vướng thì trượt dọc theo vật chắn. */
@@ -137,6 +148,8 @@ export class Dao {
   /** Bé nói hoặc ông bà nói câu món vừa trả về. */
   private cauMon(r: string | void) { if (typeof r !== 'string') return; if (/^(Ông|Bé|Bà): /.test(r)) this.khiLoi(r); else this.loi.noi(this.be.ng, r, 2); if (coGiong(r)) doc(r); this.be.ng.net('cuoi', 2); }
   /** Nút phụ thứ `i`, và lúc giữ, thả nút chính. */
+  get tenPhu() { return this.mon.tenPhu?.(); }
+  get sangPhu() { return this.mon.sangPhu?.() ?? -1; }
   bamPhu(i: number, nhan: boolean) { if (nhan) this.bamT = 0; this.cauMon(this.mon.phu?.(i, nhan, this.be)); }
   giuNut(nhan: boolean) { this.mon.giu?.(nhan, this.be); }
   private hoang() { for (const q of this.con) if (q.n.root.visible && hypot(q.n.root.position.x - this.be.x, q.n.root.position.z - this.be.z) < 11) { if (q.so <= 0) phat(q.v.ten === 'cho' ? 'cho' : q.v.ten === 'trau' ? 'trau' : q.v.ten === 'meo' ? 'vut' : 'ga', { to: 0.5, tre: 0.15 }); q.so = 1.9; } for (const b of this.ban) if (!b.theo) b.vui = 1; }

@@ -583,7 +583,7 @@ export function play(root: HTMLElement, info: Info, make: (s: Stage) => Game): (
     let so = 1; for (const cu = [...ngon.values()]; cu.includes(so);) so++;
     ngon.set(e.pointerId, so);
     try { stageEl.setPointerCapture(e.pointerId); } catch { /* con trỏ đã nhả */ }
-    if (game.down?.(...at(e), so) === false && sv()) { ngon.delete(e.pointerId); xoayTay.xuong(e.pointerId, e.clientX, e.clientY); }
+    if (game.down?.(...at(e), so) === false && xoayDuoc()) { ngon.delete(e.pointerId); xoayTay.xuong(e.pointerId, e.clientX, e.clientY); }
   };
   const move = (e: PointerEvent) => { if (xoayTay.di(e.pointerId, e.clientX, e.clientY)) return; const so = ngon.get(e.pointerId); if (so) game.move?.(...at(e), so); };
   const up = (e: PointerEvent) => {

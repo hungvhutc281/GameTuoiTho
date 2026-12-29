@@ -11,6 +11,15 @@ export const MAY = { a: 0 };
 export const theoMay = (x: number, y: number): [number, number] => { const c = Math.cos(MAY.a), s = Math.sin(MAY.a); return [x * c + y * s, y * c - x * s]; };
 
 /** Cần điều khiển: chạm chỗ nào cũng được, kéo hướng nào thì đi hướng đó. */
+/** Vòng tròn của cần trên màn hình. `nguoc` là cần của bạn ngồi đối diện, nằm ở góc phải trên. */
+export interface ChoCan { x: number; y: number; r: number; nguoc?: boolean }
+/** Ngón tay to hơn mũi chuột nên được chạm lố ra ngoài vòng nhiều hơn. */
+const LO = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 34 : 14;
+/** Chạm ở (x, y) có phải là nắm cần không. Lệch về phía góc màn hình thì châm chước thêm, vì ở đó chẳng có gì khác để bấm. */
+export const trongCan = (o: ChoCan, x: number, y: number) => { const k = o.nguoc ? -1 : 1, dx = (x - o.x) * k, dy = (y - o.y) * k; return Math.hypot(dx < 0 ? dx * 0.6 : dx, dy > 0 ? dy * 0.6 : dy) < o.r + LO; };
+/** Ngón ở (x, y) thì núm lệch đi đâu, dài nhất là 1. */
+export const nghieng = (o: ChoCan, x: number, y: number): [number, number] => { const dx = (x - o.x) / (o.r * 0.72), dy = (y - o.y) / (o.r * 0.72), d = Math.hypot(dx, dy); if (d < 0.16) return [0, 0]; const k = Math.min(1, d) / d; return [dx * k, dy * k]; };
+/** Cần điều khiển của các trò phải dắt nhân vật đi. */
 export class Joy {
   on = false;
   /** Núm cần đang lệch đi đâu trên màn hình, độ dài từ 0 đến 1. */
@@ -21,28 +30,15 @@ export class Joy {
   get y() { return MAY.a ? theoMay(this.rx, this.ry)[1] : this.ry; }
   set x(v) { this.rx = v; }
   set y(v) { this.ry = v; }
-  private ax = 0;
-  private ay = 0;
-  private reach: number;
-  constructor(reach = 46) { this.reach = reach; }
-  /** Chỗ cần đang vẽ sẵn trên màn, xem can.ts. Chạm trong đó thì tính từ tâm: bấm vào mũi tên nào là đi hướng đó ngay, không phải kéo. */
-  o: { x: number; y: number; r: number } | null = null;
-  get tam() { return [this.ax, this.ay] as const; }
-  down(x: number, y: number) {
-    const { o } = this; this.on = true; this.x = this.y = 0;
-    if (o && Math.hypot(x - o.x, y - o.y) < o.r + 16) { this.ax = o.x; this.ay = o.y; this.move(x, y); } else { this.ax = x; this.ay = y; }
-  }
-  move(x: number, y: number) {
-    if (!this.on) return;
-    let dx = x - this.ax, dy = y - this.ay;
-    const d = Math.hypot(dx, dy);
-    if (d > this.reach) { // tâm trôi theo ngón tay để đổi hướng nhanh
-      this.ax = x - (dx / d) * this.reach; this.ay = y - (dy / d) * this.reach;
-      dx = (dx / d) * this.reach; dy = (dy / d) * this.reach;
-    }
-    this.x = dx / this.reach; this.y = dy / this.reach;
-  }
-  up() { this.on = false; this.x = this.y = 0; }
+  /** Chỗ của cần trên màn, xem can.ts. Cần đứng yên ở đó: kéo tay đi đâu thì cũng chỉ có núm lệch theo, tính từ tâm vòng. */
+  o: ChoCan | null = null;
+  private so = 0;
+  trong(x: number, y: number) { return !!this.o && trongCan(this.o, x, y); }
+  /** Đặt ngón `so` xuống. Trả về false khi chạm ngoài vòng: chỗ ấy là để xoay nhìn quanh hay bấm nút khác, cần không chạy tới. */
+  down(x: number, y: number, so = 1) { if (!this.trong(x, y)) return false; this.on = true; this.so = so; this.move(x, y, so); return true; }
+  move(x: number, y: number, so = 1) { if (this.on && so === this.so && this.o) [this.rx, this.ry] = nghieng(this.o, x, y); }
+  /** Nhấc ngón `so`, để trống là thả hẳn. Trả về đúng là ngón đang giữ cần hay không. */
+  up(so = this.so) { if (!this.on || so !== this.so) return false; this.on = false; this.x = this.y = 0; return true; }
   /** Phím mũi tên trên máy tính. */
   phim(x: number, y: number) { if (this.on) return; const d = Math.hypot(x, y) || 1; this.x = x / d; this.y = y / d; }
 }

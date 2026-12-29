@@ -23,7 +23,7 @@ let nguoiTim = -1;
 const NOT = [392, 440, 523, 440, 587, 523, 440, 392], DOC_LAI = ['Năm…', 'Mười…', 'Mười lăm…', 'Hai mươi!'];
 
 export function create(s: Stage): Game {
-  const kieu = (s.practice && s.kieu === 2 ? 1 : s.kieu) as Kieu, muc = min(3, s.level), n = s.soBan, map = s.canh, san = (sans[map] ??= new San(map)), K = (khung3d ??= new Khung(s.khung)), joy = new Joy(44);
+  const kieu = (s.practice && s.kieu === 2 ? 1 : s.kieu) as Kieu, muc = min(3, s.level), n = s.soBan, map = s.canh, san = (sans[map] ??= new San(map)), K = (khung3d ??= new Khung(s.khung)), joy = new Joy();
   K.doiMap(map);
   if (kieu === 2 && (nguoiTim < 0 || nguoiTim >= n)) nguoiTim = floor(Math.random() * n);
   /** Bạn trốn thứ i là ai trong xóm. */
@@ -164,10 +164,10 @@ export function create(s: Stage): Game {
     if (kieu === 0) {
       if (B.pha === 'quet') return toi.o >= 0 ? 'Trong chỗ nấp thì an toàn' : 'Buông tay, đứng im!';
       if (B.pha === 'demlai') return 'Đổi chỗ được rồi, chạy nhanh!';
-      if (B.pha === 'dem') return toi.o >= 0 ? (s.fresh ? 'Nấp im ở đây, hoặc tìm chỗ xa hơn' : '') : daChay < 1.2 ? 'Kéo ngón tay để chạy đi trốn' : s.fresh ? 'Chui vào vòng trắng để nấp' : '';
+      if (B.pha === 'dem') return toi.o >= 0 ? (s.fresh ? 'Nấp im ở đây, hoặc tìm chỗ xa hơn' : '') : daChay < 1.2 ? 'Kéo cần tròn để chạy đi trốn' : s.fresh ? 'Chui vào vòng trắng để nấp' : '';
       if (toi.o < 0) return s.fresh || V.t < 6 ? 'Đang hở! Tìm chỗ nấp ngay' : ''; return s.fresh && V.t < 9 ? 'Đừng để ánh mắt vàng chiếu trúng' : '';
     }
-    if (B.pha === 'dem') return kieu === 1 ? 'Úp mặt vào gốc cây, không được hé mắt nhé!' : 'Chuẩn bị…'; return s.fresh && V.t < 7 ? 'Kéo để đi, tới sát chỗ nấp để soi' : '';
+    if (B.pha === 'dem') return kieu === 1 ? 'Úp mặt vào gốc cây, không được hé mắt nhé!' : 'Chuẩn bị…'; return s.fresh && V.t < 7 ? 'Kéo cần tròn để đi, tới sát chỗ nấp để soi' : '';
   };
 
   const buocChoi = (dt: number, c: Ctx) => {
@@ -181,7 +181,7 @@ export function create(s: Stage): Game {
   };
 
   return {
-    chamMan: true, layout() { K.co_(s.w, s.h); }, phong(z) { phong = z; }, xoay(a, b) { if (buoc === 'chon') return; dichGoc += a; dichNgua = clamp(dichNgua + b, -0.45, 0.45); },
+    chamMan: true, nhieuNgon: true, layout() { K.co_(s.w, s.h); }, phong(z) { phong = z; }, xoay(a, b) { if (buoc === 'chon') return; dichGoc += a; dichNgua = clamp(dichNgua + b, -0.45, 0.45); },
     soi: () => ({ goc, x: V.be[0].x, z: V.be[0].z, bong: V.bong.pha }),
     paint(c, w, h) { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f0b98a'); g.addColorStop(1, '#98bd5c'); c.fillStyle = g; c.fillRect(0, 0, w, h); },
     frame(dt, c) {
@@ -193,10 +193,10 @@ export function create(s: Stage): Game {
       buocChoi(dt, c);
     },
     bu(dt) { if (buoc !== 'choi') return; K.khongVe = true; buocChoi(dt, nhap); K.khongVe = false; },
-    down(x, y) { if (buoc === 'chon') { chamChon(x, y); return; } joy.down(x, y); },
-    move(x, y) { joy.move(x, y); },
-    up() { joy.up(); },
-    phim(x, y) { kx = x; ky = y; },
+    down(x, y, n) { if (buoc === 'chon') { chamChon(x, y); return; } if (!joy.down(x, y, n)) return false; },
+    move(x, y, n) { joy.move(x, y, n); },
+    up(_x, _y, _ok, n) { joy.up(n); },
+    phim(x, y) { kx = x; ky = y; joy.phim(x, y); },
     chup(c, w, h) { K.chup(c, w, h); },
     cham() { K.cham(); },
   };
